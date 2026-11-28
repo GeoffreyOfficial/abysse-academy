@@ -18,7 +18,7 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
 });
 const FAST = process.argv[2] === "rapide";
-const SCREENS = ["home", "map/n2", "map/n4", "train", "flash", "lab", "sim", "pc", "scen", "scen/s1", "calc", "tables", "profile", "club", "settings", "cours", "cours/n3", "progres", "progres/n3", "moniteur", "search/palier", "jeux", "jeux/n2", "aquarium", "quests", "story", "story/n1-mer", "story/rifap-port", "diagnostic", "boss/n2", "boss/n1", "gardien/pression", "paires", "vraifaux", "glossary", "mistakes", "backup", "parcours", "cursus", "cursus/e2", "carnet", "examen", "examen/n3/quick", "fiches/n2", "brief", "brief/gp", "brief/auto", "succ", "succ/go", "reports", "sources", "valider", "procs"];
+const SCREENS = ["home", "map/n2", "map/n4", "train", "flash", "lab", "sim", "pc", "scen", "scen/s1", "calc", "tables", "profile", "club", "settings", "cours", "cours/n3", "progres", "progres/n3", "moniteur", "search/palier", "palier", "jeux", "jeux/n2", "aquarium", "quests", "story", "story/n1-mer", "story/rifap-port", "diagnostic", "boss/n2", "boss/n1", "gardien/pression", "paires", "vraifaux", "glossary", "mistakes", "backup", "parcours", "cursus", "cursus/e2", "carnet", "examen", "examen/n3/quick", "fiches/n2", "brief", "brief/gp", "brief/auto", "succ", "succ/go", "reports", "sources", "valider", "procs"];
 const CASES = [[280, 1, "abysse"], [320, 1.4, "minuit"], [390, 1, "nacre"], [1366, 1, "abysse"]];
 
 function scan() {
@@ -62,6 +62,20 @@ function spill() {
   return out;
 }
 
+/* 2.12 : un compteur « 1 / 6 » ne se coupe jamais en deux lignes. */
+function fracs() {
+  const out = [];
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n && out.length < 4; n = w.nextNode()) {
+    const e = n.parentElement; if (!e || !e.closest("#view, #topbar") || e.closest("svg, [aria-hidden='true'], .sr-only")) continue;
+    const m = /\d+\s*\/\s*\d+/.exec(n.textContent); if (!m || !e.getClientRects().length) continue;
+    const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+    const rects = [...r.getClientRects()].filter(x => x.width > 0);
+    if (new Set(rects.map(x => Math.round(x.top))).size > 1) out.push("compteur coupé sur deux lignes : « " + m[0] + " » dans « " + e.textContent.trim().slice(0, 24) + " »");
+  }
+  return out;
+}
+
 (async () => {
   await new Promise(r => server.listen(PORT, r));
   const b = await chromium.launch(); const bad = [], errs = []; let n = 0;
@@ -84,20 +98,22 @@ function spill() {
         await p.evaluate(r => new Promise(res => { const go = () => requestAnimationFrame(() => requestAnimationFrame(res)); addEventListener("hashchange", go, { once: true }); setTimeout(res, 400); location.hash = "#/" + r; }), r);
         await p.waitForTimeout(r.startsWith("map") ? 400 : 120); n++;
         let sp = await p.evaluate(spill); if (sp.length) { await p.waitForTimeout(700); sp = await p.evaluate(spill); } /* ignore une animation en cours */
-        const out = (await p.evaluate(scan)).concat(sp);
+        const out = (await p.evaluate(scan)).concat(sp, await p.evaluate(fracs));
         if (r === "home" && !(await p.$(".run-card"))) bad.push("accueil : la carte « À reprendre » n’apparaît pas");
         out.forEach(x => bad.push(`${r} à ${w}px (${theme}, texte ×${ts}) : ${x}`));
       }
       /* Écrans de jeu : question de calcul (bouton Calculatrice), combat de boss, gardien. */
       const PLAYS = {
         "quiz calcul": () => { const Q = AA.quiz, qs = AA.content.questions.filter(q => Q.needsCalc && Q.needsCalc(q)).slice(0, 6); Q.start("module", qs, { world: "n2", title: "Calculs" }); },
+        "quiz titre long": () => AA.quiz.start("module", AA.content.byId.pression.quiz.slice(0, 6), { world: "n2", title: "Révision de tout ce que tu savais déjà" }),
+        "simulateur": () => { location.hash = "#/palier"; setTimeout(() => { const m = document.querySelector('.sx-mis[data-m="n2"]'); m && m.click(); setTimeout(() => { const g = document.querySelector("#sxGo"); g && g.click(); }, 150); }, 300); },
         "boss": () => { location.hash = "#/boss/n2"; setTimeout(() => { const g = document.querySelector("#btGo"); g && g.click(); }, 300); },
         "gardien": () => { location.hash = "#/gardien/pression"; setTimeout(() => { const g = document.querySelector("#btGo"); g && g.click(); }, 300); }
       };
       for (const [k, fn] of Object.entries(PLAYS)) {
         await p.evaluate(() => (location.hash = "#/home")); await p.waitForTimeout(200);
         await p.evaluate(fn); await p.waitForTimeout(3400); n++;
-        const out = (await p.evaluate(scan)).concat(await p.evaluate(spill));
+        const out = (await p.evaluate(scan)).concat(await p.evaluate(spill), await p.evaluate(fracs));
         out.forEach(x => bad.push(`${k} à ${w}px (${theme}, texte ×${ts}) : ${x}`));
       }
       await ctx.close();
