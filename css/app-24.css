@@ -593,3 +593,4 @@ details.dg-row>summary .grow{min-width:0}
 .rv.ch-missed{border-left:3px solid var(--bad);padding-left:8px}.rv.ch-missed b svg{width:14px;height:14px;color:var(--bad);vertical-align:-2px}
 .ch-okl{margin-top:var(--sp-3)}.ch-okl summary{cursor:pointer}
 @media (max-width:340px){.g29-intro{grid-template-columns:minmax(0,1fr)}}
+.gl-card b,.gl-card span{overflow-wrap:anywhere;hyphens:auto}
