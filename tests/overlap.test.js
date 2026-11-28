@@ -66,7 +66,9 @@ function spill() {
   await new Promise(r => server.listen(PORT, r));
   const b = await chromium.launch(); const bad = [], errs = []; let n = 0;
   try {
-    for (const [w, ts, theme] of CASES) {
+    /* Les cas tournent en parallèle (OVERLAP_JOBS=1 pour les enchaîner). */
+    const JOBS = Math.max(1, +process.env.OVERLAP_JOBS || Math.min(4, require("os").cpus().length)); let k = 0;
+    const one = async ([w, ts, theme]) => {
       const ctx = await b.newContext({ viewport: { width: w, height: 820 } }); await ctx.addInitScript(() => { window.AA_NOGUARD = 1; window.AA_PLAIN = 1; }); const p = await ctx.newPage();
       p.on("pageerror", e => errs.push(`${w}px ${e.message}`));
       await p.goto(URL); await p.waitForFunction(() => window.AA && AA.router && AA.router.name);
@@ -79,8 +81,8 @@ function spill() {
       const lessons = await p.evaluate(() => AA.content.modules.map(m => m.id));
       const routes = SCREENS.concat(FAST || w > 340 ? [] : lessons.map(id => `lesson/${id}/essentiel`));
       for (const r of routes) {
-        await p.evaluate(r => (location.hash = "#/" + r), r); await p.waitForTimeout(r.startsWith("map") ? 450 : 120);
-        await p.waitForFunction(() => !document.querySelector(".view-enter"), null, { timeout: 1500 }).catch(() => {}); n++;
+        await p.evaluate(r => new Promise(res => { const go = () => requestAnimationFrame(() => requestAnimationFrame(res)); addEventListener("hashchange", go, { once: true }); setTimeout(res, 400); location.hash = "#/" + r; }), r);
+        await p.waitForTimeout(r.startsWith("map") ? 400 : 120); n++;
         let sp = await p.evaluate(spill); if (sp.length) { await p.waitForTimeout(700); sp = await p.evaluate(spill); } /* ignore une animation en cours */
         const out = (await p.evaluate(scan)).concat(sp);
         if (r === "home" && !(await p.$(".run-card"))) bad.push("accueil : la carte « À reprendre » n’apparaît pas");
@@ -99,7 +101,8 @@ function spill() {
         out.forEach(x => bad.push(`${k} à ${w}px (${theme}, texte ×${ts}) : ${x}`));
       }
       await ctx.close();
-    }
+    };
+    await Promise.all(Array.from({ length: Math.min(JOBS, CASES.length) }, async () => { while (k < CASES.length) await one(CASES[k++]); }));
   } finally { await b.close(); server.close(); }
   bad.forEach(x => console.error("  ✗ " + x)); [...new Set(errs)].slice(0, 10).forEach(x => console.error("  ✗ erreur JS " + x));
   console.log(`\n${n} écrans vérifiés. ${bad.length + errs.length ? bad.length + errs.length + " chevauchement(s) ou erreur(s)." : "Aucun chevauchement."}`);
