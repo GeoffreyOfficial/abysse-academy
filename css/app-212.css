@@ -1,0 +1,99 @@
+/* =====================================================================
+   Abysse Academy 2.12 · simulateur de plongée, compteurs « x / y »
+   ===================================================================== */
+
+/* Compteurs « 1 / 6 » : jamais coupés en deux lignes */
+.qmeta>span:first-child{min-width:0;overflow-wrap:anywhere}
+.qmeta>span:last-child{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip.mono,span.mono,b.mono,.mono.small,.mono.xs{white-space:nowrap;font-variant-numeric:tabular-nums}
+.row>span.mono,.row>b.mono,.row.between>.mono{flex:none}
+
+/* ---------- Accueil du simulateur ---------- */
+.sx-hero{margin-top:var(--sp-3)}.sx-hero p{margin:0}.sx-hero p+p{margin-top:var(--sp-3)}
+.sx-silent{display:flex;gap:8px;align-items:flex-start;color:var(--ink-2)}.sx-silent svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--primary)}
+.sx-mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:var(--sp-3)}
+.sx-mis{display:grid;gap:6px;text-align:left;cursor:pointer;font:inherit;color:inherit;border:1px solid var(--line);align-content:start;min-width:0}
+.sx-mis:hover,.sx-mis:focus-visible{border-color:var(--primary)}
+.sx-mis b{font-size:var(--fs-lg)}
+.sx-mtop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sx-mgo{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--primary);margin-top:4px}.sx-mgo svg{width:16px;height:16px}
+.sx-how{margin-top:var(--sp-3)}.sx-how summary{cursor:pointer}
+.sx-howin{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:var(--sp-4);align-items:start;margin-top:var(--sp-3)}
+.sx-demo .sx-pc{position:static;width:100%;max-width:15rem}
+.sx-leg{margin:var(--sp-3) 0 0;display:grid;gap:8px}.sx-leg div{display:grid;grid-template-columns:minmax(4.5rem,auto) minmax(0,1fr);gap:10px}
+.sx-leg dt{font-weight:700;white-space:nowrap}.sx-leg dd{margin:0;font-size:var(--fs-sm);color:var(--ink-2)}
+.sx-fict{margin-top:var(--sp-4)}
+@media (max-width:520px){.sx-howin{grid-template-columns:minmax(0,1fr)}.sx-demo{max-width:15rem}}
+
+/* ---------- Plongée ---------- */
+.sx-ttl{font-size:var(--fs-lg);min-width:0;overflow-wrap:anywhere}
+.sx-pbtn{margin-left:auto}
+.sx-pbtn[aria-pressed="true"]{color:var(--gold)}
+.sx-stage{position:relative;height:clamp(260px,calc(100svh - 250px),680px);margin-top:var(--sp-2);border-radius:var(--r-lg);overflow:hidden;background:#12507f;box-shadow:0 10px 30px rgba(0,0,0,.25);touch-action:none;user-select:none;-webkit-user-select:none}
+.sx-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* Ordinateur de plongée (bracelet) : écran LCD, aucune couleur d'alerte.
+   Tailles en cqi : tout tient dans l'écran, quelle que soit sa largeur. */
+.sx-pc{position:absolute;bottom:10px;right:10px;width:clamp(140px,42%,210px);padding:6px;border-radius:22px;background:linear-gradient(160deg,#3a4350,#161a21);box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);z-index:2;container-type:inline-size}
+.sx-lcd{display:grid;gap:2px;padding:6px 8px;border-radius:16px;background:linear-gradient(180deg,#a9c4a0,#8fae86);color:#14231a;font-family:var(--font-mono,ui-monospace,monospace);box-shadow:inset 0 2px 6px rgba(0,0,0,.35);line-height:1.05;min-width:0}
+.sx-lcd small{font-size:max(8px,6cqi);letter-spacing:.04em;opacity:.75;font-weight:700;white-space:nowrap}
+.sx-lcd b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sx-lcd>div{min-width:0}
+.sx-l1{display:flex;align-items:flex-start;gap:3px}.sx-l1 b{font-size:max(1.3rem,19cqi);margin-left:auto;letter-spacing:-.03em;line-height:1}.sx-l1 i{font-style:normal;font-size:max(9px,7cqi);font-weight:700;align-self:flex-end}
+.sx-l2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;border-top:1px solid rgba(20,35,26,.25);padding-top:2px}.sx-l2>span{display:grid;min-width:0}.sx-l2 b{font-size:max(.8rem,9cqi)}
+.sx-l3{display:flex;align-items:baseline;gap:3px;border-top:1px solid rgba(20,35,26,.25);padding-top:2px}.sx-l3 b{font-size:max(.85rem,10cqi);margin-left:auto}.sx-arw{font-size:max(.7rem,7cqi);min-width:.8em}
+.sx-l4{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:0 4px;border-top:1px solid rgba(20,35,26,.25);padding-top:2px;min-height:2.3em}.sx-l4 b{font-size:max(.8rem,9.5cqi);text-align:right}.sx-tts{grid-column:1/-1;text-align:right}
+.sx-l5 b{font-size:max(.8rem,9cqi)}
+
+.sx-goal{position:absolute;left:10px;top:10px;max-width:min(62%,22rem);margin:0;padding:6px 9px;border-radius:12px;background:rgba(4,18,31,.55);color:#e8f6fb;backdrop-filter:blur(3px);z-index:2}
+.sx-goal b{color:#ffe08a;margin-right:4px}
+.sx-ff{position:absolute;left:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(4,18,31,.55);color:#e8f6fb;font:700 var(--fs-sm) var(--font-body,inherit);cursor:pointer;backdrop-filter:blur(3px)}
+.sx-ff svg{width:16px;height:16px}.sx-ff.on{background:#ffe08a;color:#1b1400;border-color:transparent}
+.sx-ov{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(3,14,26,.55);z-index:3}
+.sx-ov[hidden]{display:none}
+.sx-ovc{width:min(100%,24rem);display:grid;gap:10px;padding:16px;border-radius:var(--r-lg);background:var(--surface);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.4);max-height:100%;overflow:auto}
+.sx-ovc p,.sx-ovc h3{margin:0}
+
+/* Commandes : gros boutons à maintenir */
+.sx-ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:8px;margin-top:var(--sp-3)}
+.sx-btn{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:68px;padding:8px 6px;border-radius:18px;border:1px solid var(--line);background:var(--surface-2,var(--surface));color:var(--ink);font:inherit;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .08s,background .15s}
+.sx-btn b{font-size:var(--fs-sm);white-space:nowrap}.sx-btn svg{width:22px;height:22px}
+.sx-ico{font-size:1.25rem;line-height:1}
+.sx-btn.inf{background:color-mix(in srgb,var(--primary) 22%,var(--surface))}.sx-btn.pur{background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+.sx-btn.on{transform:scale(.96);background:var(--primary);color:var(--on-primary,#04121f);border-color:transparent}
+.sx-vg{position:absolute;right:9px;top:10px;bottom:10px;width:6px;border-radius:4px;background:color-mix(in srgb,var(--ink) 15%,transparent);overflow:hidden;display:flex;align-items:flex-end}
+.sx-vg i{display:block;width:100%;background:currentColor;opacity:.7;border-radius:4px;transition:height .25s}
+.sx-keys{margin-top:var(--sp-2);text-align:center}
+@media (hover:none){.sx-stage+.sx-ctl+.sx-keys{display:none}}
+@media (max-width:340px){.sx-btn b{font-size:var(--fs-xs)}.sx-goal{max-width:52%}.sx-ff span{display:none}}
+html.in-session .sx-stage{height:clamp(260px,calc(100svh - 190px),700px)}
+@media (min-width:700px){.sx-stage,html.in-session .sx-stage{height:clamp(300px,calc(100svh - 300px),680px)}}
+
+/* ---------- Débrief ---------- */
+.sx-end{margin-top:var(--sp-3)}.sx-end h2{margin:4px 0}
+.sx-stars{font-size:2rem;letter-spacing:.15em;color:color-mix(in srgb,var(--ink) 20%,transparent)}.sx-stars .on{color:var(--gold)}
+.sx-prof,.sx-deb{margin-top:var(--sp-4)}.sx-prof h3,.sx-deb h3{margin:0 0 var(--sp-3)}
+.sx-chart{display:block;width:100%;height:auto;font:600 8px var(--font-mono,monospace);fill:var(--muted)}
+.sx-c-grid{stroke:var(--line);stroke-width:.6}
+.sx-c-d{fill:none;stroke:var(--primary);stroke-width:2;stroke-linejoin:round}
+.sx-c-area{fill:color-mix(in srgb,var(--gold) 22%,transparent);stroke:var(--gold);stroke-width:1;stroke-dasharray:3 2}
+.sx-c-fast{fill:none;stroke:var(--bad);stroke-width:4;stroke-linecap:round;opacity:.85}
+.sx-c-mk circle{fill:var(--bad)}.sx-c-mk text{fill:#fff;font-size:8px}
+.sx-cleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0}.sx-cleg span{display:inline-flex;align-items:center;gap:6px}
+.sx-cleg i{display:inline-block;width:16px;height:4px;border-radius:2px}.sx-cleg .l-d{background:var(--primary)}.sx-cleg .l-c{background:var(--gold)}.sx-cleg .l-f{background:var(--bad)}
+.sx-faults{list-style:none;margin:0 0 var(--sp-4);padding:0;display:grid;gap:12px}
+.sx-fault{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.sx-fault p{margin:4px 0 0}.sx-fix{color:var(--ink-2)}
+.sx-fn{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--bad);color:#fff;font:700 12px var(--font-mono,monospace)}
+.sx-goods{list-style:none;margin:0;padding:0;display:grid;gap:6px}.sx-goods li{display:flex;gap:8px;align-items:flex-start}.sx-goods svg{flex:none;width:18px;height:18px;color:var(--ok)}
+.sx-endb{margin-top:var(--sp-4)}
+
+/* ---------- Aquarium rangé dans le Profil ---------- */
+.aq3{display:flex;align-items:center;gap:var(--sp-3);text-decoration:none;color:inherit}
+.aq3 .grow{display:grid;gap:2px;min-width:0}
+
+@media (prefers-reduced-motion:reduce){.sx-btn,.sx-vg i{transition:none}}
+.sx-fict{display:flex;gap:6px;align-items:flex-start}.sx-fict svg{flex:none;width:14px;height:14px;margin-top:2px}
+.sx-ovc .sx-silent svg{width:16px;height:16px}
+/* Compteurs des aventures par monde (« 0/2 ») */
+.st-group>span:last-child{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}

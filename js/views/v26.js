@@ -269,6 +269,7 @@
     if (n === "paires" && GM && GM.pairsLive && GM.pairsLive()) return { kind: "game", keep: true, title: t("gm.paires"), pause: () => {}, quit: null };
     if (n === "vraifaux" && GM && GM.vfLive && GM.vfLive()) return { kind: "game", keep: false, title: t("gm.vf") || "Vrai ou faux", pause: () => {}, quit: () => GM.vfDrop() };
     if (n === "flash" && c.flash && c.flash.deck && c.flash.i > 0 && c.flash.i < c.flash.deck.length) return { kind: "game", keep: true, title: t("mode.flash"), pause: () => {}, quit: null };
+    if (n === "palier" && AA.dive && AA.dive.live && AA.dive.live()) return { kind: "game", keep: true, title: t("sx.title"), pause: () => AA.dive.pause(), quit: () => AA.dive.drop() };
     if (n === "story" && document.querySelector("#view .st-choice") && (() => { const id = decodeURIComponent(String(last || "").replace(/^#\/?/, "")).split("/")[1], st = id && AA.content.storyById[id], r = st && (AA.S.story || {})[id]; return !!(r && r.node && r.node !== st.start); })()) {
       return { kind: "story", keep: true, title: (document.querySelector("#view h1, #view h2") || {}).textContent || t("story.title"), pause: () => {}, quit: null };
     }

@@ -482,19 +482,41 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(await p.evaluate(() => AA.S.xp === 321 && !localStorage.getItem("abysse-academy-corrupt") && !document.querySelector(".rec-sheet")), "récupération : données locales abîmées, la copie de l’appareil est restaurée sans rien perdre");
         /* Jeux : les 5 tuiles. */
         await p.evaluate(() => { location.hash = "#/jeux"; }); await p.waitForTimeout(300);
-        ok((await p.$$(".g29-tile")).length === 5, "jeux : 5 mises en situation dans l’espace Jeux");
-        /* Palier en direct : moteur fictif. */
-        const pl = await p.evaluate(() => { const P = AA.g29.palier;
-          const a = P.make(0, 150); a.v = P.SLOW; let g = 0; while (!a.done && g++ < 50000) P.step(a, .02);
-          const s = P.make(0, 150); g = 0; while (!s.done && g++ < 50000) { const stp = P.stop(P.ceil(s.L)), tg = stp || (s.safeT < 3 ? 3 : 0); s.v = s.d > tg + .01 || tg === 0 ? P.SLOW : 0; P.step(s, .02); }
-          const f = P.make(0, 150); f.v = P.FAST; P.step(f, .1);
-          return { direct: a.over, ok: !s.over && !s.out && s.d === 0, sc: P.score(s), safe: s.safeT >= 3, fast: f.fastN, noStop: P.ceil(P.make(4, 150).L) === 0 }; });
-        ok(pl.direct, "palier en direct : remonter d’un trait franchit le plafond");
-        ok(pl.ok && pl.safe && pl.sc >= 90, `palier en direct : paliers respectés et palier de sécurité, score ${pl.sc}`);
-        ok(pl.fast === 1 && pl.noStop, "palier en direct : alarme de vitesse comptée, plongée courte sans palier obligatoire");
-        await p.evaluate(() => { location.hash = "#/palier"; }); await p.waitForTimeout(300); await p.click("#plGo"); ok(await p.waitForSelector(".pl-lcd", { state: "attached", timeout: 5000 }).then(() => true, () => false) && await p.$(".pl-col") && /fictif/.test(await p.textContent(".pl-gauge")), "palier en direct : ordinateur, colonne d’eau et jauge « modèle fictif »");
-        await p.click('[data-v="9"]'); await p.waitForTimeout(900);
-        ok(await p.evaluate(() => AA.g29.state.palier().d < AA.g29.state.palier().dive.d), "palier en direct : la remontée avance en temps réel");
+        ok((await p.$$(".g29-tile")).length === 5 && !(await p.$('#view a[href="#/aquarium"]')), "jeux : 5 mises en situation dans l’espace Jeux, plus d’aquarium");
+        /* Simulateur de plongée (2.12) : moteur physique et ordinateur fictif. */
+        const sim = await p.evaluate(() => { const M = AA.dive.model;
+          /* pilote : vise une vitesse en réglant sa flottabilité, s'arrête aux paliers et au palier de sécurité */
+          const pilot = (id, fast) => { const s = M.make(id), p0 = M.plan(s.L, s.d); let g = 0, down = s.d === 0;
+            while (!s.done && g++ < 400000) { const st = M.plan(s.L, s.d).stops[0], goal = s.m.goal;
+              if (down && (goal ? s.goalOk : s.t > 600)) down = false;
+              const tg = down ? (goal ? goal.d : 20) : st ? st.d : s.maxD > 10 && s.safeT < 180 ? 5 : 0;
+              const want = fast ? 20 : Math.max(down ? -15 : -9, Math.min(9, (s.d - tg) * 3)), v = want / 60, ld = Math.sign(v) * 300 * v * v / 9.81, lf = M.lift(s);
+              M.step(s, 0.04, { inf: lf < ld - 0.15, pur: lf > ld + 0.15 }); }
+            return { s, p0, d: M.debrief(s) }; };
+          const ok = ["stab", "n2", "deep"].map(id => pilot(id)), rush = pilot("n2", true);
+          /* sans rien toucher, un gilet un peu trop gonflé emballe la remontée (Mariotte) */
+          const r = M.make("n2"); r.bcd += 6; for (let i = 0; i < 1500 && !r.done; i++) M.step(r, 0.04, {});
+          /* apnée en remontant */
+          const a = M.make("n2"); a.bcd += 3; for (let i = 0; i < 600; i++) M.step(a, 0.04, { hold: true });
+          return { scores: ok.map(x => x.d.score), deco: ok[1].p0.stops.length > 0 && ok[2].p0.stops.length >= 2, noDeco: ok[0].p0.stops.length === 0,
+            rush: rush.d.faults.map(f => f.k), runaway: r.vs > 12 || r.fast.length > 0, apnea: a.apnea.length > 0 }; });
+        ok(sim.scores.every(x => x >= 90), `simulateur : une remontée propre (vitesse, paliers, sécurité) donne 90+ sur chaque mission (${sim.scores.join(", ")})`);
+        ok(sim.deco && sim.noDeco, "simulateur : paliers obligatoires après 30 m et 40 m, aucun après la plongée à 12 m");
+        ok(sim.rush.includes("skip") && sim.rush.includes("fast"), "simulateur : remonter d’un trait = palier sauté et remontée trop rapide au débrief");
+        ok(sim.runaway && sim.apnea, "simulateur : le gilet se dilate et la remontée s’emballe ; respiration bloquée en remontant détectée");
+        await p.evaluate(() => { location.hash = "#/palier"; }); await p.waitForSelector(".sx-mis", { state: "attached" });
+        ok((await p.$$(".sx-mis")).length === 4 && /fictif/.test(await p.textContent(".sx-fict")), "simulateur : 4 missions et mention « modèle fictif »");
+        await p.click('.sx-mis[data-m="stab"]'); await p.waitForSelector("#sxGo"); await p.click("#sxGo");
+        ok(await p.waitForSelector(".sx-pc #sxD", { state: "attached", timeout: 5000 }).then(() => true, () => false) && await p.$(".sx-cv"), "simulateur : la mer en coupe et l’ordinateur de plongée");
+        const stageTxt = await p.textContent(".sx-stage");
+        ok(!/plafond|danger|trop vite|alarme/i.test(stageTxt) && !(await p.$(".sx-stage .warn, .sx-stage .bad")), "simulateur : pas d’alarme ni de zone rouge pendant la plongée");
+        await p.keyboard.down("ArrowDown"); await p.waitForFunction(() => AA.dive.state().d > 1, null, { timeout: 15000 }).catch(() => {}); await p.keyboard.up("ArrowDown");
+        ok(await p.evaluate(() => AA.dive.state().d > 1), "simulateur : purger au clavier fait descendre le plongeur");
+        const pb = await (await p.$('.sx-btn[data-k="inf"]')).boundingBox(), bcd0 = await p.evaluate(() => AA.dive.state().bcd);
+        await p.mouse.move(pb.x + pb.width / 2, pb.y + pb.height / 2); await p.mouse.down(); await p.waitForFunction(b => AA.dive.state().bcd > b + 1, bcd0, { timeout: 5000 }).catch(() => {}); await p.mouse.up();
+        ok(await p.evaluate(b => AA.dive.state().bcd > b + 1 && !AA.dive.run().k.inf, bcd0), "simulateur : bouton « Gonfler » maintenu puis relâché");
+        await p.evaluate(() => { const s = AA.dive.state(); s.maxD = 12; s.d = 0.3; s.v = -0.3; s.started = true; });
+        ok(await p.waitForSelector(".sx-chart", { state: "attached", timeout: 5000 }).then(() => true, () => false) && await p.$(".sx-fault") && await p.evaluate(() => (AA.S.games.palier || {}).m.stab != null), "simulateur : débrief avec profil, erreurs expliquées, score enregistré");
         /* Chasse aux erreurs. */
         await p.evaluate(() => { location.hash = "#/chasse"; }); await p.waitForTimeout(300);
         const bad = await p.evaluate(() => AA.g29.state.chasse().items.map((x, k) => x.bad ? k : -1).filter(k => k >= 0));
@@ -615,7 +637,9 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         await p.goto(URL + "#/quests"); await p.waitForTimeout(300); ok(await p.evaluate(() => AA.router.name === "quests" && !!document.querySelector(".wk-full")), "jeux de retour : quêtes, défis de la semaine");
         await p.goto(URL + "#/aquarium"); await p.waitForTimeout(300); ok(await p.evaluate(() => AA.router.name === "aquarium" && AA.content.creatures.length > 10), "jeux de retour : aquarium");
         await p.goto(URL + "#/story"); await p.waitForTimeout(300); ok(await p.evaluate(() => AA.router.name === "story" && document.querySelectorAll(".story-card").length > 0), "jeux de retour : aventures");
-        await p.goto(URL + "#/jeux"); ok(await p.waitForSelector(".gx-day", { state: "attached", timeout: 5000 }).then(() => true, () => false) && await p.$('a[href="#/aquarium"]') && await p.$('a[href="#/story"]'), "espace Jeux : quotidien, aventures et aquarium regroupés");
+        await p.goto(URL + "#/jeux"); ok(await p.waitForSelector(".gx-day", { state: "attached", timeout: 5000 }).then(() => true, () => false) && !(await p.$('#view a[href="#/aquarium"]')) && await p.$('a[href="#/story"]'), "espace Jeux : quotidien et aventures, sans l’aquarium");
+        await p.goto(URL + "#/profile"); ok(await p.waitForSelector('.aq3[href="#/aquarium"]', { state: "attached", timeout: 5000 }).then(() => true, () => false), "profil : l’aquarium est rangé dans la collection");
+        await p.goto(URL + "#/aquarium"); ok(await p.waitForSelector('.pagehead a.closebtn[href="#/profile"]', { state: "attached", timeout: 5000 }).then(() => true, () => false), "aquarium : retour vers le profil");
         await p.goto(URL + "#/home"); ok(await p.waitForSelector(".gx-home", { state: "attached", timeout: 5000 }).then(() => true, () => false) && !(await p.$(".wk-card")), "accueil calme : une seule petite carte Jeux");
         await p.evaluate(() => AA.tour.start(0)); ok(await p.waitForSelector(".tour .tour-card", { state: "attached", timeout: 5000 }).then(() => true, () => false) && (await p.$$(".tour-dots button")).length === await p.evaluate(() => AA.tour.STEPS.length), "visite guidée : s’ouvre avec ses étapes");
         await p.click('[data-tour="next"]'); await p.waitForTimeout(250); ok(await p.evaluate(() => AA.S.tour.step === 1 && !document.querySelector(".tour.free")), "visite : étape suivante, menu mis en lumière");
