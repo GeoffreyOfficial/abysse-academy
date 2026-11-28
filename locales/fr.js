@@ -728,8 +728,8 @@ AA.i18n.add("fr", {
   "g29.pl.fastN": "{n} remontée(s) trop rapide(s)", "g29.pl.speedOk": "Vitesse maîtrisée", "g29.pl.lowAir": "réserve entamée ({b} bar)", "g29.pl.airOk": "{b} bar en surface",
   "g29.pl.safeOk": "palier de sécurité fait", "g29.pl.safeNo": "palier de sécurité oublié",
   "g29.pl.l1": "Le plafond remonte pendant que tu désatures : on attend qu’il se lève avant de monter.", "g29.pl.l2": "Une remontée lente laisse le temps à l’azote de s’éliminer.", "g29.pl.l3": "Les vraies valeurs viennent de ta table ou de ton ordinateur, jamais de ce jeu.",
-  "g29.ch.t": "Chasse aux erreurs", "g29.ch.s": "Trouve les 5 dangers cachés dans la scène", "g29.ch.goal": "Touche les {n} dangers", "g29.ch.found": "{n} / {tot} trouvés",
-  "g29.ch.win": "Tous les dangers trouvés", "g29.ch.winS": "Il te restait {l} vie(s).", "g29.ch.lose": "Plus de vies", "g29.ch.loseS": "Relis les dangers ci-dessous, puis retente ta chance.", "g29.ch.all": "Les dangers de la scène",
+  "g29.ch.t": "Chasse aux erreurs", "g29.ch.s": "Des erreurs subtiles, et c’est à toi de dire quand tu les as toutes", "g29.ch.goal": "Entre {a} et {b} erreurs se cachent ici", "g29.ch.found": "{n} trouvée(s)",
+  "g29.ch.win": "Toutes les erreurs trouvées", "g29.ch.winS": "Il te restait {l} vie(s).", "g29.ch.lose": "Plus de vies", "g29.ch.loseS": "Relis les erreurs ci-dessous, puis retente ta chance.", "g29.ch.all": "Les erreurs de la scène",
   "g29.sg.t": "Signes sous l’eau", "g29.sg.s": "Reconnais les signes avant la fin du chrono", "g29.sg.rules": "{n} signes, {s} secondes pour chacun. Parfois on te donne le geste, parfois le sens.",
   "g29.sg.askMeaning": "Que veut dire ce signe ?", "g29.sg.askGesture": "Quel geste fais-tu pour dire :", "g29.sg.late": "Trop tard ! Sous l’eau, il faut répondre vite.", "g29.sg.was": "C’était : {a}",
   "g29.sg.end": "Fin de la série", "g29.sg.top": "Tu parles couramment le langage des plongeurs.", "g29.sg.mid": "Pas mal ! Revois les signes manqués.", "g29.sg.low": "Revois les signes au cours N1, puis retente.", "g29.sg.mist": "Signes à revoir",
@@ -757,4 +757,33 @@ AA.i18n.add("fr", {
   "ep.adv": "Ton aventure", "ep.advBoss": "Quête du boss", "ep.advBossS": "Vis cette aventure pour pouvoir défier {n}.", "ep.advGo": "Partir à l’aventure", "ep.advResume": "Reprendre l’aventure",
   "ep.advsT": "Aventures du niveau", "ep.advsAll": "Toutes les aventures", "ep.questOf": "Quête obligatoire avant le boss", "ep.done": "terminée", "ep.inProgress": "en cours", "ep.notYet": "à vivre",
   "ep.curAdv": "{n} aventure(s) de ce niveau"
+});
+
+/* 2.11 : maîtrise lisible, niveau bouclé avant le boss, chasse aux erreurs */
+AA.i18n.add("fr", {
+  "an.step": "Ancrer {s}/{n}", "an.title": "Notions solides de ce thème : voir le diagnostic",
+  "an.chip": "3 étapes faites · à ancrer", "an.pct": "Maîtrise {p} % · {s}/{n} notions solides",
+  "an.done": "Les 3 étapes sont faites : le gardien est vaincu. La maîtrise ({p} %, {s}/{n} notions solides) se gagne maintenant dans le temps.",
+  "an.h.all": "Toutes les notions sont solides : une révision de temps en temps suffit.",
+  "an.h.untested": "Prochain cap : {n} notion(s) jamais testée(s), refais une série du thème.",
+  "an.h.read": "Prochain cap : relis le cours, puis touche « J’ai lu ce cours ».",
+  "an.h.n": "Prochain cap : il faut au moins 5 réponses par notion ({n} notion(s) en manquent).",
+  "an.h.acc": "Prochain cap : séance ciblée, il faut 80 % de bonnes réponses sur les 10 dernières.",
+  "an.h.last": "Prochain cap : enchaîne 3 bonnes réponses d’affilée sur {n} notion(s).",
+  "an.h.run": "Prochain cap : 3 bonnes réponses d’affilée confirment le brevet sur {n} notion(s).",
+  "an.h.days": "Prochain cap : reviens un autre jour, chaque notion doit être réussie sur 3 jours différents.",
+  "an.h.fmt": "Prochain cap : réussis {n} notion(s) dans un autre format (saisie, vrai ou faux, combat, aventure).",
+  "an.h.fresh": "Prochain cap : révise, {n} notion(s) n’ont pas été revues depuis plus de 30 jours.",
+  "an.help": "<p>Chaque thème se fait en <b>3 étapes</b> : <b>Lire</b> le cours, <b>S’entraîner</b> (le quiz du thème à 50 % ou plus), puis battre son <b>Gardien</b>. Ces étapes ouvrent la suite du parcours.</p><p>La <b>maîtrise</b> vient ensuite, notion par notion, et elle demande des preuves dans le temps. Une notion est <b>solide</b> quand le cours est lu, avec au moins {n} réponses, {a} % de bonnes sur les 10 dernières, les {l} dernières justes, réussie sur {d} jours différents, dans {f} formats différents, et revue il y a moins de {r} jours. Tant qu’il manque une preuve, elle reste sous 80 %.</p><p>Le pourcentage d’un thème est la moyenne de ses notions (une notion jamais testée compte 0). Le repère <b>Ancrer</b> montre combien de notions sont solides, et le <b>prochain cap</b> dit quoi faire. C’est normal d’avoir les 3 étapes cochées et une maîtrise autour de 40 à 60 % le premier jour : revenir le lendemain compte plus qu’insister.</p><p>Statuts : <b>À lire</b>, <b>Lu · quiz à faire</b>, <b>Lu · en cours</b>, <b>3 étapes faites · à ancrer</b>, <b>En bonne voie</b>, <b>Maîtrisé</b> (toutes les notions solides), <b>Lacune à combler</b>, <b>À réviser</b>.</p>",
+  "pq.t": "Cette aventure se mérite", "pq.s": "L’aventure qui mène à {b} s’ouvre quand tous les thèmes du niveau {w} sont bouclés : cours lu, quiz réussi et gardien vaincu.",
+  "pq.prog": "{d} / {n} thèmes bouclés", "pq.left": "Ce qu’il te reste ({n})",
+  "pq.next.read": "Prochaine étape : lire le cours", "pq.next.train": "Prochaine étape : réussir le quiz du thème (50 % ou plus)", "pq.next.guard": "Prochaine étape : vaincre le gardien",
+  "pq.why": "Le boss interroge sur tout le niveau : chaque gardien vaincu est une preuve que le thème est prêt.",
+  "pq.short": "Verrouillée · {n} thème(s) à boucler d’abord",
+  "pq.bossT": "Le niveau n’est pas encore bouclé", "pq.bossS": "Il te reste {n} thème(s) à boucler (lire, réussir le quiz, vaincre le gardien). Ensuite viendra l’aventure, puis ce combat.",
+  "pq.see": "Voir ce qu’il reste ({n})", "pq.first": "Continuer : {t}",
+  "pq.homeS": "Elle s’ouvre quand tu auras bouclé les {n} thème(s) restants du niveau. {b} attendra.",
+  "g29.ch.how": "Touche ce qui pose problème. Une fausse alerte coûte une vie. Quand tu penses avoir tout trouvé, valide.",
+  "g29.ch.doneBtn": "J’ai tout trouvé", "g29.ch.missT": "Il en restait", "g29.ch.missS": "Il restait {n} erreur(s) que tu n’as pas vue(s). Elles sont expliquées ci-dessous.",
+  "g29.ch.okT": "Ce qui était correct (les leurres)"
 });

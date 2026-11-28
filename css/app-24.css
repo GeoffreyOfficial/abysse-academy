@@ -574,3 +574,21 @@ details.dg-row>summary .grow{min-width:0}
 .pagehead{flex-wrap:wrap;row-gap:6px}
 .pagehead .eyebrow.grow{flex:1 1 8rem;min-width:0;overflow-wrap:anywhere}
 .pagehead:has(.lvchip) .eyebrow.grow{min-width:max-content}
+
+/* ---------- 2.11 : repère « Ancrer », niveau bouclé avant le boss, chasse aux erreurs ---------- */
+.tu3a{display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 3px;border-radius:999px;border:1px dashed var(--gold);font:600 var(--fs-xs) var(--font-body);color:var(--gold);background:none;min-width:0;text-decoration:none}
+.tu3a .tu3-n{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold)}
+.tu3a.done{border-style:solid}.tu3a.done .tu3-n{background:var(--gold);color:var(--bg,#000)}
+.tu3s.big .tu3a{padding:6px 12px 6px 6px;font-size:var(--fs-sm)}.tu3s.big .tu3a .tu3-n{width:26px;height:26px}
+.an-hint{display:flex;gap:6px;align-items:flex-start;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.an-hint svg{width:14px;height:14px;flex:none;margin-top:2px;color:var(--gold)}
+.pq-lock{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-3);align-items:start}
+.pq-lock .medal{background:color-mix(in srgb,var(--gold) 25%,var(--surface-2));color:var(--gold)}
+.pq-prog{display:grid;gap:6px;margin-top:6px}.pq-prog b{font-size:var(--fs-sm)}
+.pq-list{gap:var(--sp-2)}
+.pq-it{display:flex;align-items:center;gap:var(--sp-2);text-decoration:none;color:var(--ink)}.pq-it .grow{display:grid;gap:6px;min-width:0}.pq-it>svg{flex:none;width:18px;height:18px;color:var(--muted)}
+.pq-bosslock{display:grid;gap:6px;margin:var(--sp-3) 0}.pq-bosslock b{display:flex;gap:6px;align-items:center}.pq-bosslock svg{width:16px;height:16px}
+.pq-see{margin-bottom:var(--sp-2)}
+.ep-qtile.lock{opacity:.8}.ep-qtile.lock .medal{background:var(--surface-2);color:var(--muted)}
+.node.quest.lock{opacity:.75}
+.rv.ch-missed{border-left:3px solid var(--bad);padding-left:8px}.rv.ch-missed b svg{width:14px;height:14px;color:var(--bad);vertical-align:-2px}
+.ch-okl{margin-top:var(--sp-3)}.ch-okl summary{cursor:pointer}
