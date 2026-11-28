@@ -156,10 +156,14 @@
     ascent: `<svg viewBox="0 0 320 120" class="g29-art" aria-hidden="true"><defs><linearGradient id="g29a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--primary)" stop-opacity=".1"/><stop offset="1" stop-color="var(--primary)" stop-opacity=".45"/></linearGradient></defs><rect width="320" height="120" fill="url(#g29a)"/><path d="M0 8 Q40 2 80 8 T160 8 T240 8 T320 8" stroke="var(--primary)" fill="none" opacity=".6"/><path d="M160 110 V20" stroke="var(--gold)" stroke-dasharray="4 5" opacity=".7"/><circle cx="160" cy="60" r="4" fill="var(--bubble,#fff)" opacity=".6"/><circle cx="166" cy="44" r="3" fill="var(--bubble,#fff)" opacity=".6"/></svg>`
   };
   let CH = null;
+  /* 2.11 : 3 à 5 erreurs tirées dans une réserve, le reste en leurres plausibles ; nombre exact caché, on valide soi-même. */
   const chNew = () => { const L = C.games29.scenes, last = CH && CH.sc.id, pool = L.filter(s => s.id !== last), sc = u.pick(pool.length ? pool : L);
-    return { sc, items: u.shuffle(sc.items.map((x, i) => ({ i, t: x[0], bad: !!x[1], e: x[2], m: x[3] }))), found: new Set(), miss: [], lives: 3, t0: Date.now(), done: false, open: null }; };
+    const R = C.games29.chRange || [3, 5], bad = sc.bad || sc.items.filter(x => x[1]).map(x => [x[0], x[2], x[3]]), ok = sc.ok || sc.items.filter(x => !x[1]).map(x => [x[0], x[2], x[3]]);
+    const nb = Math.min(bad.length, R[0] + Math.floor(Math.random() * (R[1] - R[0] + 1))), no = Math.min(ok.length, 10 - nb);
+    const pick = u.shuffle(bad.slice()).slice(0, nb).map(x => ({ t: x[0], bad: true, e: x[1], m: x[2] })).concat(u.shuffle(ok.slice()).slice(0, no).map(x => ({ t: x[0], bad: false, e: x[1], m: x[2] })));
+    return { sc, range: R, items: u.shuffle(pick).map((x, i) => Object.assign(x, { i })), found: new Set(), miss: [], left: [], lives: 3, t0: Date.now(), done: false, open: null }; };
   AA.view("chasse", {
-    tab: "train", depth: () => CH && CH.sc.id === "fond" ? 18 : CH && CH.sc.id === "remontee" ? 8 : 2,
+    tab: "train", depth: () => CH && CH.sc.id === "fond" ? 18 : CH && /remontee|descente/.test(CH.sc.id) ? 8 : 2,
     render(el) {
       if (!CH || CH.shown) CH = chNew();
       const nBad = () => CH.items.filter(x => x.bad).length;
@@ -168,21 +172,25 @@
         if (CH.done) return end();
         el.innerHTML = `${ui.head(t("g29.ch.t"), "jeux", `<span class="chip">${AA.icon("heart")} ${CH.lives}</span>`)}${hall()}
           <section class="card g29-scene"><div class="g29-artw">${ART[CH.sc.art] || ""}</div><p class="eyebrow">${esc(CH.sc.title)}</p><p class="small muted">${esc(CH.sc.sub)}</p>
-            <p class="small"><b>${t("g29.ch.goal", { n: nBad() })}</b> · ${t("g29.ch.found", { n: CH.found.size, tot: nBad() })}</p></section>
-          <div class="ch-grid">${CH.items.map((x, k) => { const st = CH.found.has(x.i) ? "hit" : CH.miss.includes(x.i) ? "miss" : ""; return `<button class="ch-it g29-opt ${st}" data-k="${k}" ${st ? "disabled" : ""}><span class="ch-ic">${AA.icon(st === "hit" ? "check" : st === "miss" ? "x" : "eye")}</span><span>${esc(x.t)}</span>${st ? `<small>${esc(x.e)}</small>` : ""}</button>`; }).join("")}</div>${validNote()}`;
+            <p class="small"><b>${t("g29.ch.goal", { a: CH.range[0], b: CH.range[1] })}</b> · ${t("g29.ch.found", { n: CH.found.size })}</p><p class="xs muted">${t("g29.ch.how")}</p></section>
+          <div class="ch-grid">${CH.items.map((x, k) => { const st = CH.found.has(x.i) ? "hit" : CH.miss.includes(x.i) ? "miss" : ""; return `<button class="ch-it g29-opt ${st}" data-k="${k}" ${st ? "disabled" : ""}><span class="ch-ic">${AA.icon(st === "hit" ? "check" : st === "miss" ? "x" : "eye")}</span><span>${esc(x.t)}</span>${st ? `<small>${esc(x.e)}</small>` : ""}</button>`; }).join("")}</div>
+          <button class="btn block ch-done" id="chDone" style="margin-top:var(--sp-3)">${AA.icon("flag")} ${t("g29.ch.doneBtn")}</button>${validNote()}`;
         u.$$(".ch-it", el).forEach(b => b.onclick = () => pick(+b.dataset.k, b));
+        u.$("#chDone", el).onclick = () => { if (CH.done) return; CH.left = CH.items.filter(x => x.bad && !CH.found.has(x.i)).map(x => x.i); CH.done = true; CH.win = !CH.left.length; CH.t1 = Date.now(); if (CH.win) fx.sfx.up(); else fx.sfx.bad(); draw(); };
       };
       const pick = (k, b) => {
         const x = CH.items[k]; if (CH.done || CH.found.has(x.i) || CH.miss.includes(x.i)) return;
-        if (x.bad) { CH.found.add(x.i); fx.sfx.ok(); fx.burstAt(b, 14, "rgba(61,220,151,.85)"); if (CH.found.size === nBad()) { CH.done = true; CH.win = true; CH.t1 = Date.now(); } }
-        else { CH.miss.push(x.i); CH.lives--; fx.sfx.bad(); fx.buzz && fx.buzz(30); shake(b); if (CH.lives <= 0) { CH.done = true; CH.win = false; CH.t1 = Date.now(); } }
+        if (x.bad) { CH.found.add(x.i); fx.sfx.ok(); fx.burstAt(b, 14, "rgba(61,220,151,.85)"); }
+        else { CH.miss.push(x.i); CH.lives--; fx.sfx.bad(); fx.buzz && fx.buzz(30); shake(b); if (CH.lives <= 0) { CH.done = true; CH.win = false; CH.t1 = Date.now(); CH.left = CH.items.filter(y => y.bad && !CH.found.has(y.i)).map(y => y.i); } }
         setTimeout(draw, x.bad ? 250 : 500);
       };
       const end = () => {
-        CH.shown = true; const sec = Math.round((CH.t1 - CH.t0) / 1000);
+        CH.shown = true; const sec = Math.round((CH.t1 - CH.t0) / 1000), out = CH.lives <= 0;
         if (!CH.res) CH.res = CH.win ? record("chasse", sec, (a, b) => a < b, CH.lives === 3 ? 30 : 20) : record("chasse-x", 0, () => false, 5);
-        el.innerHTML = `${ui.head(t("g29.ch.t"), "jeux")}${hall()}${endCard(CH.win ? "eye" : "x", t(CH.win ? "g29.ch.win" : "g29.ch.lose"), CH.win ? sec + " s" : null, CH.win ? t("g29.ch.winS", { l: CH.lives }) : t("g29.ch.loseS"), CH.res, "chAgain",
-          `<div class="section-title"><h3>${t("g29.ch.all")}</h3></div><div class="review gm-rv">${CH.items.filter(x => x.bad).map(x => `<div class="rv"><b>${esc(x.t)}</b><span class="small">${esc(x.e)}</span><a class="small" href="#/lesson/${x.m}">${esc((C.byId[x.m] || {}).title || "")}</a></div>`).join("")}</div>${validNote()}`)}`;
+        const rv = x => `<div class="rv ${CH.left.includes(x.i) ? "ch-missed" : ""}"><b>${CH.left.includes(x.i) ? AA.icon("x") + " " : ""}${esc(x.t)}</b><span class="small">${esc(x.e)}</span><a class="small" href="#/lesson/${x.m}">${esc((C.byId[x.m] || {}).title || "")}</a></div>`;
+        el.innerHTML = `${ui.head(t("g29.ch.t"), "jeux")}${hall()}${endCard(CH.win ? "eye" : "x", t(CH.win ? "g29.ch.win" : out ? "g29.ch.lose" : "g29.ch.missT"), CH.win ? sec + " s" : null, CH.win ? t("g29.ch.winS", { l: CH.lives }) : out ? t("g29.ch.loseS") : t("g29.ch.missS", { n: CH.left.length }), CH.res, "chAgain",
+          `<div class="section-title"><h3>${t("g29.ch.all")} (${nBad()})</h3></div><div class="review gm-rv">${CH.items.filter(x => x.bad).map(rv).join("")}</div>
+          <details class="card ch-okl"><summary><b>${t("g29.ch.okT")}</b></summary><div class="review gm-rv">${CH.items.filter(x => !x.bad).map(rv).join("")}</div></details>${validNote()}`)}`;
         u.$("#chAgain", el).onclick = () => { fx.sfx.tap(); CH = chNew(); draw(); };
       };
       draw();

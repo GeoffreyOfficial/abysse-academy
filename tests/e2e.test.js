@@ -437,6 +437,13 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
       ok(await p.evaluate(() => document.querySelectorAll(".tu3-card .tu3.done").length === 2 && !!document.querySelector(".tu3-card .tu3.next")), "page du cours : 3 étapes, lu et entraîné cochés, gardien en prochaine étape");
       await p.evaluate(() => { location.hash = "#/cours/n2"; }); await p.waitForTimeout(400);
       ok(await p.evaluate(() => document.querySelectorAll(".tu-step .tu3s").length === AA.content.inWorld("n2").length), "liste des cours : les 3 étapes sur chaque thème");
+      /* 2.11 : 3 étapes faites mais notions pas encore solides = « à ancrer », avec le prochain cap. */
+      await p.evaluate(m => { AA.S.minis = AA.S.minis || {}; AA.S.minis[m] = { won: 1, best: 80 }; AA.content.questions.filter(q => q.m === m).slice(0, 6).forEach(q => AA.tutor.note(q, true)); delete AA.S.stale; AA.store.save(true); location.hash = "#/home"; }, mid); await p.waitForTimeout(200);
+      await p.evaluate(() => { location.hash = "#/cours/n2"; }); await p.waitForTimeout(400);
+      const an = await p.evaluate(m => { const a = document.querySelector(`.tu-step-a[href="#/lesson/${m}"]`), A = AA.tutor.anchor(m); return { chip: AA.tutor.state(m) === "learning" || AA.tutor.state(m) === "ok" ? !!a.querySelector(".st-anchor") : true, hint: !!a.querySelector(".an-hint"), anc: !!a.querySelector(".tu3a"), txt: a.textContent, A }; }, mid);
+      ok(an.chip && an.hint && an.anc && an.txt.includes(an.A.solid + "/" + an.A.tot + " notions solides") && !an.A.all, "liste des cours : 3 étapes cochées, maîtrise expliquée (notions solides, prochain cap)");
+      await p.evaluate(m => { location.hash = "#/lesson/" + m; }, mid); await p.waitForTimeout(400);
+      ok(await p.evaluate(() => document.querySelectorAll(".tu3-card .tu3.done").length === 3 && !!document.querySelector(".tu3-card .tu3a:not(.done)") && /se gagne maintenant dans le temps/.test(document.querySelector(".tu3-card").textContent)), "page du cours : 3 étapes faites et repère « Ancrer » qui explique la maîtrise");
       /* Cursus en schéma. */
       await p.evaluate(() => { location.hash = "#/cursus"; }); await p.waitForTimeout(400);
       ok(await p.evaluate(() => document.querySelectorAll(".road > .rd-step").length >= 7 && !!document.querySelector(".rd-step.you .rd-you") && !!document.querySelector(".rd-node.st-next") && document.querySelectorAll(".rd-br .rd-node").length >= 3), "cursus : étapes numérotées reliées, « Tu es ici », prochaine étape, branches");
@@ -487,10 +494,16 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
       /* Chasse aux erreurs. */
       await p.evaluate(() => { location.hash = "#/chasse"; }); await p.waitForTimeout(300);
       const bad = await p.evaluate(() => AA.g29.state.chasse().items.map((x, k) => x.bad ? k : -1).filter(k => k >= 0));
-      ok(bad.length === 5 && (await p.$$(".ch-it")).length === 10, "chasse aux erreurs : 10 observations, 5 dangers");
-      for (const k of bad) { await p.click(`.ch-it[data-k="${k}"]`); await p.waitForTimeout(300); }
-      await p.waitForTimeout(300);
-      ok(await p.$(".g29-end") && await p.evaluate(() => AA.S.games.chasse && AA.S.games.chasse.best >= 0), "chasse aux erreurs : victoire, temps enregistré, dangers expliqués");
+      ok(bad.length >= 3 && bad.length <= 5 && (await p.$$(".ch-it")).length === 10 && !/\d \/ \d/.test(await p.textContent(".g29-scene")), "chasse aux erreurs : 10 observations, 3 à 5 erreurs, nombre exact caché");
+      /* Partie ratée : valider trop tôt révèle les erreurs manquées. */
+      await p.click(`.ch-it[data-k="${bad[0]}"]`); await p.waitForTimeout(350); await p.click("#chDone"); await p.waitForTimeout(300);
+      ok(await p.$(".g29-end") && (await p.$$(".rv.ch-missed")).length === bad.length - 1 && await p.$(".ch-okl"), "chasse aux erreurs : valider trop tôt = erreurs manquées montrées, leurres expliqués");
+      await p.click("#chAgain"); await p.waitForTimeout(300);
+      const bad2 = await p.evaluate(() => AA.g29.state.chasse().items.map((x, k) => x.bad ? k : -1).filter(k => k >= 0));
+      for (const k of bad2) { await p.click(`.ch-it[data-k="${k}"]`); await p.waitForTimeout(300); }
+      ok(!(await p.$(".g29-end")), "chasse aux erreurs : la partie ne s’arrête pas seule, c’est au joueur de valider");
+      await p.click("#chDone"); await p.waitForTimeout(300);
+      ok(await p.$(".g29-end") && await p.evaluate(() => AA.S.games.chasse && AA.S.games.chasse.best >= 0), "chasse aux erreurs : victoire, temps enregistré, erreurs expliquées");
       /* Signes sous l'eau. */
       await p.evaluate(() => { location.hash = "#/signes"; }); await p.waitForTimeout(300); await p.click("#sgGo"); await p.waitForTimeout(200);
       for (let i = 0; i < 10; i++) { const j = await p.evaluate(() => { const s = AA.g29.state.signes(); return s.rounds[s.k].i; }); await p.click(`[data-j="${j}"]`); await p.waitForTimeout(650); }
@@ -547,6 +560,19 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
     console.log("• Combats et aventures épiques (2.10)");
     { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
       await p.evaluate(() => { AA.S.unlockAll = false; delete AA.S.story["boss-n2"]; AA.store.save(true); });
+      /* 2.11 : rien n'est ouvert tant que tous les thèmes du niveau ne sont pas bouclés. */
+      await p.goto(URL + "#/story/boss-n2"); await p.waitForTimeout(400);
+      ok(await p.evaluate(() => !!document.querySelector(".pq-lock") && document.querySelectorAll(".pq-it").length === AA.content.inWorld("n2").length && !document.querySelector(".story-choices")), "aventure du boss verrouillée : la page liste chaque thème à boucler");
+      await p.goto(URL + "#/boss/n2"); await p.waitForTimeout(400);
+      ok(await p.evaluate(() => !!document.querySelector(".pq-bosslock") && !document.querySelector("#btGo") && !document.querySelector(".bt-quest")), "boss : verrou « niveau pas bouclé » avant même l’aventure");
+      await p.goto(URL + "#/home"); await p.waitForTimeout(400);
+      ok(await p.evaluate(() => { const a = document.querySelector("#epadv a[href='#/story/boss-n2']"); return !!a && a.classList.contains("ghost"); }), "accueil : la quête du boss affiche ce qu’il reste");
+      await p.goto(URL + "#/story"); await p.waitForTimeout(400); await p.evaluate(() => document.querySelector("[data-s='boss-n2']").click()); await p.waitForTimeout(400);
+      ok(await p.evaluate(() => location.hash === "#/story/boss-n2" && !!document.querySelector(".pq-lock")), "liste des aventures : la quête verrouillée mène à ce qu’il reste");
+      /* Tout sauf un gardien : toujours fermé. Puis tout. */
+      await p.evaluate(() => { const S = AA.S, l = AA.content.inWorld("n2"); S.minis = S.minis || {}; l.forEach((m, i) => { S.read[m.id] = { e: AA.u.today(), x: 1 }; S.themes[m.id] = { best: 80, tries: 1 }; if (i) S.minis[m.id] = { won: 1, best: 80 }; }); AA.store.save(true); });
+      ok(await p.evaluate(() => AA.game.prepLeft("n2").length === 1 && !AA.game.prepOk("n2")), "un seul gardien manquant suffit à garder l’aventure fermée");
+      await p.evaluate(() => { const m = AA.content.inWorld("n2")[0]; AA.S.minis[m.id] = { won: 1, best: 80 }; AA.store.save(true); });
       await p.goto(URL + "#/home"); await p.waitForTimeout(400);
       ok(!!(await p.$("#epadv a[href='#/story/boss-n2']")), "accueil : l’aventure du boss est proposée");
       await p.goto(URL + "#/boss/n2"); await p.waitForTimeout(400);
@@ -725,7 +751,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
       ok(!fightBad.length, "chaque boss se combat : arène, boss et questions " + fightBad.join(","));
       await p.evaluate(() => { AA.S.unlockAll = false; AA.store.save(true); });
       ok(await p.evaluate(() => AA.S.path.n2 !== "learn" || !AA.game.bossOpen("n2") || AA.game.questDone("n2")), "boss : la quête du gardien est demandée avant le combat");
-      await p.evaluate(() => { AA.S.story["boss-n2"] = { done: AA.u.today(), node: "q1" }; AA.store.save(true); });
+      await p.evaluate(() => { const S = AA.S; S.minis = S.minis || {}; AA.content.inWorld("n2").forEach(m => { S.read[m.id] = { e: AA.u.today(), x: 1 }; S.themes[m.id] = { best: 80, tries: 1 }; S.minis[m.id] = { won: 1, best: 80 }; }); S.story["boss-n2"] = { done: AA.u.today(), node: "q1" }; AA.store.save(true); });
       await p.goto(URL + "#/boss/n2"); await p.waitForTimeout(200); await p.click("#btGo"); await p.waitForTimeout(300);
       const hp0 = await p.evaluate(() => document.querySelectorAll("#btHp i:not(.off)").length);
       await p.evaluate(() => { const q = document.querySelector(".bt-qt").textContent, Q = AA.content.questions.find(x => x.q === q); [...document.querySelectorAll(".bt-c")].find(b => +b.dataset.ci === Q.a).click(); }); await p.waitForTimeout(700);

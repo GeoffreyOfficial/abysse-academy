@@ -165,13 +165,24 @@ C.stories.forEach(s => {
 section("Mises en situation (2.9)");
 {
   const G29 = C.games29 || {};
-  ok((G29.scenes || []).length >= 3, "chasse aux erreurs : au moins 3 scènes");
+  /* 2.11 : réserve d'erreurs et de leurres par scène, 3 à 5 erreurs tirées par partie, rien qui trahisse la réponse. */
+  const R = G29.chRange || [5, 5];
+  ok((G29.scenes || []).length >= 6, "chasse aux erreurs : au moins 6 scènes");
+  ok(R[0] < R[1], "chasse aux erreurs : nombre d’erreurs variable d’une partie à l’autre");
+  const allT = [], NEG = /(^|[\s,(])(sans|jamais|aucune?|ni|pas|ne|plus)(?=[\s,.]|$)|(^|\s)n’/i, avg = l => l.reduce((a, b) => a + b, 0) / l.length;
+  let negB = 0, negO = 0, nB = 0, nO = 0, longB = 0;
   (G29.scenes || []).forEach(sc => {
-    ok(sc.items.length === 10 && sc.items.filter(x => x[1]).length === 5, `chasse ${sc.id} : 10 observations dont 5 dangers`);
-    sc.items.forEach(x => { ok(x[2] && x[2].length > 20, `chasse ${sc.id} : explication manquante`); ok(C.byId[x[3]], `chasse ${sc.id} : module ${x[3]} inconnu`); });
-    const L = k => sc.items.filter(x => !!x[1] === k).map(x => x[0].length), avg = l => l.reduce((a, b) => a + b, 0) / l.length;
-    ok(Math.abs(avg(L(true)) - avg(L(false))) < 12, `chasse ${sc.id} : dangers et observations sûres de longueur comparable`);
+    ok(sc.bad && sc.bad.length >= 8 && sc.ok && sc.ok.length >= 9, `chasse ${sc.id} : au moins 8 erreurs et 9 leurres en réserve`);
+    ok(sc.ok.length >= 10 - R[0] && sc.bad.length >= R[1], `chasse ${sc.id} : assez d’observations pour 10 par partie`);
+    sc.items.forEach(x => { ok(x[2] && x[2].length > 20, `chasse ${sc.id} : explication manquante`); ok(C.byId[x[3]], `chasse ${sc.id} : module ${x[3]} inconnu`); allT.push(x[0]); });
+    const L = k => sc.items.filter(x => !!x[1] === k).map(x => x[0].length);
+    ok(Math.abs(avg(L(true)) - avg(L(false))) < 6, `chasse ${sc.id} : erreurs et leurres de longueur comparable (${avg(L(true)).toFixed(0)} / ${avg(L(false)).toFixed(0)})`);
+    sc.items.forEach(x => { if (x[1]) { nB++; if (NEG.test(x[0])) negB++; } else { nO++; if (NEG.test(x[0])) negO++; } });
+    const sorted = sc.items.slice().sort((a, b) => b[0].length - a[0].length); longB += sorted.slice(0, 3).filter(x => x[1]).length;
   });
+  ok(new Set(allT).size === allT.length, "chasse aux erreurs : aucune observation en double");
+  ok(Math.abs(negB / Math.max(1, nB) - negO / Math.max(1, nO)) < .3, `chasse aux erreurs : les tournures négatives ne trahissent pas les erreurs (${negB}/${nB} contre ${negO}/${nO})`);
+  ok(longB <= (G29.scenes || []).length * 3 * .7, "chasse aux erreurs : les observations les plus longues ne sont pas toujours des erreurs");
   const sg = G29.signs || [];
   ok(sg.length >= 12 && new Set(sg.map(x => x[1])).size === sg.length && new Set(sg.map(x => x[0])).size === sg.length, "signes : au moins 12, gestes et sens uniques");
   ok(C.byId[G29.signsModule], "signes : module de cours existant");
