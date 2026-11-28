@@ -17,14 +17,16 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
 });
 const FAST = process.argv[2] === "rapide";
-const SCREENS = ["home", "map/n2", "map/n4", "train", "flash", "lab", "sim", "pc", "scen", "scen/s1", "calc", "tables", "profile", "club", "settings", "cours", "cours/n3", "progres", "progres/n3", "moniteur", "search/palier", "jeux", "jeux/n2", "aquarium", "quests", "story", "boss/n2", "boss/n1", "gardien/pression", "paires", "vraifaux", "glossary", "mistakes", "backup", "parcours", "cursus", "cursus/e2", "carnet", "examen", "examen/n3/quick", "fiches/n2", "brief", "brief/gp", "brief/auto", "succ", "succ/go", "reports", "sources", "valider"];
+const SCREENS = ["home", "map/n2", "map/n4", "train", "flash", "lab", "sim", "pc", "scen", "scen/s1", "calc", "tables", "profile", "club", "settings", "cours", "cours/n3", "progres", "progres/n3", "moniteur", "search/palier", "jeux", "jeux/n2", "aquarium", "quests", "story", "boss/n2", "boss/n1", "map/decouverte", "map/n3", "fiches/e2/e2-evaluer", "palier", "chasse", "signes", "sauvetage", "incident", "story/n2-guidee", "gardien/pression", "paires", "vraifaux", "glossary", "mistakes", "backup", "parcours", "cursus", "cursus/e2", "carnet", "examen", "examen/n3/quick", "fiches/n2", "brief", "brief/gp", "brief/auto", "succ", "succ/go", "reports", "sources", "valider"];
 const CASES = FAST ? [[280, 1.4], [390, 1], [1440, 1.25]] : [[280, 1], [280, 1.4], [360, 1.25], [390, 1.4], [600, 1.4], [884, 1.4], [1024, 1], [1440, 1.4], [3840, 1]];
 
 (async () => {
   await new Promise(r => server.listen(PORT, r));
   const b = await chromium.launch(); const bad = [], errs = []; let n = 0;
   try {
-    for (const [w, ts] of CASES) {
+    /* Les largeurs tournent en parallèle (SWEEP_JOBS=1 pour les enchaîner). */
+    const JOBS = Math.max(1, +process.env.SWEEP_JOBS || Math.min(4, require("os").cpus().length)); let k = 0;
+    const one = async ([w, ts]) => {
       const ctx = await b.newContext({ viewport: { width: w, height: 800 } }); await ctx.addInitScript(() => { window.AA_NOGUARD = 1; }); const p = await ctx.newPage();
       p.on("pageerror", e => errs.push(`${w}px ${e.message}`));
       await p.goto(URL); await p.waitForFunction(() => window.AA && AA.router && AA.router.name);
@@ -33,7 +35,7 @@ const CASES = FAST ? [[280, 1.4], [390, 1], [1440, 1.25]] : [[280, 1], [280, 1.4
       const lessons = await p.evaluate(() => AA.content.modules.map(m => m.id));
       const routes = SCREENS.concat(FAST && w > 300 ? [] : lessons.flatMap(id => [`lesson/${id}/essentiel`, `lesson/${id}/approfondir`, `lesson/${id}/memo`]));
       for (const r of routes) {
-        await p.evaluate(r => (location.hash = "#/" + r), r); await p.waitForTimeout(r.startsWith("map") ? 450 : 90); await p.waitForFunction(() => !document.querySelector(".view-enter"), null, { timeout: 1500 }).catch(() => {}); n++;
+        await p.evaluate(r => new Promise(res => { const go = () => requestAnimationFrame(() => requestAnimationFrame(res)); addEventListener("hashchange", go, { once: true }); setTimeout(res, 400); location.hash = "#/" + r; }), r); if (r.startsWith("map")) await p.waitForTimeout(300); n++;
         const res = await p.evaluate(() => {
           const W = innerWidth, over = document.documentElement.scrollWidth - W, out = [];
           if (over > 1) document.querySelectorAll("#view *").forEach(e => { const rc = e.getBoundingClientRect(); if (rc.right > W + 1 && out.length < 2 && !e.closest(".tbl, .ttable, pre")) out.push(e.tagName.toLowerCase() + "." + [...e.classList].slice(0, 2).join(".") + "(+" + Math.round(rc.right - W) + ")"); });
@@ -48,7 +50,8 @@ const CASES = FAST ? [[280, 1.4], [390, 1], [1440, 1.25]] : [[280, 1], [280, 1.4
         if (res.nan) bad.push(`${r} à ${w}px : « NaN/undefined » affiché`);
       }
       await ctx.close();
-    }
+    };
+    await Promise.all(Array.from({ length: Math.min(JOBS, CASES.length) }, async () => { while (k < CASES.length) await one(CASES[k++]); }));
   } finally { await b.close(); server.close(); }
   bad.forEach(x => console.error("  ✗ " + x)); [...new Set(errs)].slice(0, 10).forEach(x => console.error("  ✗ erreur JS " + x));
   console.log(`\n${n} écrans vérifiés. ${bad.length + errs.length ? bad.length + errs.length + " problème(s)." : "Tout est vert."}`);
