@@ -873,6 +873,37 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(r.merge, "fusion : XP maximal et thèmes des deux côtés");
         await ctx.close(); }
     }],
+    ["Couleur des mises en situation (2.13)", async () => {
+      { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
+        /* Seuils : < 50 raté, 50–74 pas terrible, 75–99 réussi, 100 totalement réussi, 100 + exploit légendaire. */
+        ok(await p.evaluate(() => { const r = AA.tier.rank; return [r(null), r(0), r(49), r(50), r(74), r(75), r(99), r(100), r(100, true), r(80, true)].join() === "0,1,1,2,2,3,3,4,5,3"; }), "rangs : seuils 50 / 75 / 100 et légendaire seulement avec un sans-faute");
+        await p.evaluate(() => { location.hash = "#/jeux"; }); await p.waitForSelector(".g29-tile.tq");
+        ok(await p.evaluate(() => { const T = [...document.querySelectorAll(".g29-tile")]; return T.length === 5 && T.every(a => a.classList.contains("tq-none") && /Jamais fait/.test(a.querySelector(".tq-badge").textContent)) && document.querySelectorAll(".g29-tq .tq-key .tq-dot").length === 6; }), "jeux : 5 tuiles « Jamais fait » (icône + libellé) et légende des 6 états");
+        /* Scénario d'accident joué pour de vrai, sans faute du premier coup : légendaire. */
+        const play = async (sid, good) => { await p.evaluate(s => { location.hash = "#/scen/" + s; }, sid); await p.waitForSelector(".opt");
+          for (let i = 0; i < 9; i++) { const k = await p.evaluate(g => { const o = [...document.querySelectorAll(".opt")]; if (!o.length) return -1; const st = AA.content.scenById[location.hash.split("/")[2]].steps[AA.ctx.scen.i]; const i = st.c.findIndex(c => (c[1] ? 1 : 0) === (g ? 1 : 0)); return i; }, good); if (k < 0) break;
+            await p.click(`.opt[data-k="${k}"]`); await p.waitForSelector("#nx"); await p.click("#nx"); await p.waitForTimeout(80); } };
+        const [s1, s2, s3] = await p.evaluate(() => AA.content.scenarios.slice(0, 3).map(s => s.id));
+        await play(s1, true); await play(s2, false);
+        await p.evaluate(s => { AA.S.scen[s] = 1; AA.store.save(true); location.hash = "#/scen"; }, s3); await p.waitForSelector(".tile.tq");
+        const sc = await p.evaluate(([a, b, c]) => { const k = id => { const e = document.querySelector(`.tile[data-t="${id}"]`); return e && [...e.classList].find(x => /^tq-/.test(x)); }; return [k(a), k(b), k(c), !!document.querySelector(`.tile[data-t="${a}"] .tq-fx`), !!document.querySelector(".tq-key"), !document.querySelector(".tile .badge")]; }, [s1, s2, s3]);
+        ok(sc[0] === "tq-legend" && sc[3], "scénario sans faute du premier coup : légendaire, avec reflets et étincelles");
+        ok(sc[1] === "tq-fail" && sc[2] === "tq-top" && sc[4] && sc[5], "scénario tout faux : raté ; ancien « réussi ✓ » relu en totalement réussi ; légende affichée");
+        /* Le meilleur résultat compte : une partie ratée ne fait pas redescendre la couleur. */
+        await play(s3, false); await p.evaluate(() => { location.hash = "#/scen"; }); await p.waitForSelector(".tile.tq");
+        ok(await p.evaluate(s => document.querySelector(`.tile[data-t="${s}"]`).classList.contains("tq-top"), s3), "une partie ratée après un sans-faute : la couleur reste");
+        /* Missions du simulateur et incidents : même règle, par sous-partie. */
+        await p.evaluate(() => { const T = AA.tier; T.note("palier", "stab", 100, { run: 2 }); T.note("palier", "n2", 100, { run: 2 }); T.note("palier", "n2", 100, { run: 2 }); T.note("palier", "deep", 60); T.note("incident", "air", 80); location.hash = "#/palier"; });
+        await p.waitForSelector(".sx-mis.tq");
+        ok(await p.evaluate(() => { const c = id => [...document.querySelector(`.sx-mis[data-m="${id}"]`).classList].find(x => /^tq-/.test(x)); return c("stab") === "tq-top" && c("n2") === "tq-legend" && c("deep") === "tq-meh" && c("free") === "tq-none" && !!document.querySelector(".sx-mlist + .tq-key"); }), "simulateur : chaque mission a sa couleur (100 deux fois de suite = légendaire)");
+        await p.evaluate(() => { location.hash = "#/incident/air"; }); await p.waitForSelector('.chip[data-tq="incident:air"]');
+        ok(await p.evaluate(() => { const c = document.querySelector('.chip[data-tq="incident:air"]'); return c.classList.contains("tq-ok") && /Réussi/.test(c.querySelector(".tq-sr").textContent) && document.querySelector('.chip[data-tq="incident:courant"]').classList.contains("tq-none"); }), "incidents : puce colorée + libellé lisible par un lecteur d’écran");
+        await p.evaluate(() => { location.hash = "#/jeux"; }); await p.waitForSelector(".g29-tile.tq");
+        ok(await p.evaluate(() => { const c = id => [...document.querySelector(`.g29-tile[href="#/${id}"]`).classList].find(x => /^tq-/.test(x)); return c("palier") === "tq-legend" && c("incident") === "tq-ok" && c("chasse") === "tq-none"; }), "jeux : la tuile prend le meilleur résultat de ses missions");
+        await p.setViewportSize({ width: 280, height: 700 }); await p.waitForTimeout(200);
+        ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && [...document.querySelectorAll(".g29-tile .tq-badge, .tq-dot")].every(e => e.getBoundingClientRect().right <= innerWidth + 1)), "280 px : étiquettes et légende sans débordement");
+        await ctx.close(); }
+    }],
     ["Hors ligne", async () => {
       { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
         await p.goto(URL); await p.waitForTimeout(300); await seed(p);

@@ -2874,6 +2874,98 @@ html.in-session .sx-stage{height:clamp(260px,calc(100svh - 190px),700px)}
 .gx-claim{justify-self:start;align-self:start;margin-top:4px;gap:4px;max-width:100%;text-align:left}
 .gx-claim svg{width:14px;height:14px;flex:0 0 auto}
 
+/* css/app-213.css */
+/* =====================================================================
+   Abysse Academy 2.13 · couleur des mises en situation selon le résultat
+   6 rangs (voir js/views/v213.js) : none, fail, meh, ok, top, legend.
+   Tout part des jetons du thème (--bad, --gold, --primary, --ok…), donc
+   Abysse, Lagon, Corail, Contraste, Nacre et Minuit suivent d'eux-mêmes.
+   ===================================================================== */
+.tq{--tq:var(--muted);--tq-ink:color-mix(in srgb,var(--tq) 62%,var(--ink));position:relative;isolation:isolate;overflow:hidden}
+.tq-none{--tq:var(--muted)}
+.tq-fail{--tq:var(--bad)}
+.tq-meh{--tq:color-mix(in srgb,var(--bad) 30%,var(--gold))}
+.tq-ok{--tq:var(--primary)}
+.tq-top{--tq:var(--ok)}
+.tq-legend{--tq:var(--gold)}
+
+/* ---------- Boutons (tuiles Jeux, scénarios, missions du simulateur) ---------- */
+.gm-tile.tq,.tile.tq,.sx-mis.tq{transition:transform .15s var(--ease),border-color .2s,box-shadow .3s,background .3s}
+.gm-tile.tq-none,.tile.tq-none,.sx-mis.tq-none{border-style:dashed;border-color:color-mix(in srgb,var(--muted) 40%,transparent)}
+.gm-tile.tq-fail,.tile.tq-fail,.sx-mis.tq-fail,
+.gm-tile.tq-meh,.tile.tq-meh,.sx-mis.tq-meh{background:linear-gradient(135deg,color-mix(in srgb,var(--tq) 20%,var(--surface)) 0%,var(--surface) 75%);border-color:color-mix(in srgb,var(--tq) 50%,transparent);box-shadow:inset 4px 0 0 var(--tq)}
+.gm-tile.tq-ok,.tile.tq-ok,.sx-mis.tq-ok{background:linear-gradient(160deg,color-mix(in srgb,var(--tq) 24%,var(--surface)) 0%,color-mix(in srgb,var(--tq) 6%,var(--surface)) 100%);border-color:color-mix(in srgb,var(--tq) 55%,transparent);box-shadow:inset 4px 0 0 var(--tq),0 6px 18px color-mix(in srgb,var(--tq) 14%,transparent)}
+.gm-tile.tq-top,.tile.tq-top,.sx-mis.tq-top{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--primary) 22%,transparent),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--tq) 30%,var(--surface)) 0%,color-mix(in srgb,var(--tq) 10%,var(--surface)) 100%);border-color:var(--tq);box-shadow:inset 4px 0 0 var(--tq),0 0 0 1px color-mix(in srgb,var(--tq) 30%,transparent),0 8px 24px color-mix(in srgb,var(--tq) 24%,transparent)}
+.gm-tile.tq-legend,.tile.tq-legend,.sx-mis.tq-legend{background:radial-gradient(80% 120% at 0% 100%,color-mix(in srgb,var(--primary) 26%,transparent),transparent 65%),radial-gradient(70% 90% at 100% 0%,color-mix(in srgb,var(--gold) 34%,transparent),transparent 70%),linear-gradient(135deg,color-mix(in srgb,var(--gold) 16%,var(--surface)) 0%,var(--surface) 55%,color-mix(in srgb,#d9b8ff 12%,var(--surface)) 100%);border:1.5px solid var(--gold);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 30%,transparent),0 0 0 1px color-mix(in srgb,var(--gold) 35%,transparent),0 0 22px color-mix(in srgb,var(--gold) 30%,transparent),0 10px 28px color-mix(in srgb,var(--gold) 16%,transparent)}
+/* Bulles qui montent (totalement réussi et légendaire) */
+.gm-tile.tq-top::after,.tile.tq-top::after,.sx-mis.tq-top::after,
+.gm-tile.tq-legend::after,.tile.tq-legend::after,.sx-mis.tq-legend::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background:radial-gradient(circle at 86% 80%,color-mix(in srgb,#fff 70%,var(--tq)) 0 2px,transparent 3px),radial-gradient(circle at 92% 55%,color-mix(in srgb,#fff 60%,var(--tq)) 0 1.5px,transparent 2.5px),radial-gradient(circle at 80% 30%,color-mix(in srgb,#fff 55%,var(--tq)) 0 2.5px,transparent 3.5px),radial-gradient(circle at 95% 12%,color-mix(in srgb,#fff 50%,var(--tq)) 0 1.5px,transparent 2.5px);
+  background-size:100% 100%;animation:tqBubbles 5.5s linear infinite}
+@keyframes tqBubbles{0%{transform:translateY(30%);opacity:0}15%{opacity:.6}85%{opacity:.5}100%{transform:translateY(-40%);opacity:0}}
+/* Reflet de nacre qui balaie le bouton légendaire */
+.gm-tile.tq-legend::before,.tile.tq-legend::before,.sx-mis.tq-legend::before{content:"";position:absolute;inset:-2px;z-index:-1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,color-mix(in srgb,#fff 18%,transparent) 46%,color-mix(in srgb,#9fe8ff 16%,transparent) 50%,color-mix(in srgb,#ffc9ee 14%,transparent) 54%,transparent 62%);background-size:260% 100%;animation:tqSheen 4.8s ease-in-out infinite}
+@keyframes tqSheen{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+.tq-fx{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.tq-fx i{position:absolute;width:7px;height:7px;background:var(--gold);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:tqTwinkle 3.2s ease-in-out infinite}
+.tq-fx i:nth-child(1){top:14%;right:18%}.tq-fx i:nth-child(2){top:62%;right:8%;animation-delay:.8s;width:5px;height:5px}
+.tq-fx i:nth-child(3){top:24%;left:46%;animation-delay:1.6s;width:5px;height:5px}.tq-fx i:nth-child(4){bottom:12%;left:30%;animation-delay:2.4s}
+@keyframes tqTwinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}45%{opacity:.95;transform:scale(1.15) rotate(45deg)}}
+.gm-tile.tq:hover,.tile.tq:hover,.sx-mis.tq:hover{border-color:var(--tq)}
+.tq.tq-legend:hover{box-shadow:0 0 0 1px var(--gold),0 0 30px color-mix(in srgb,var(--gold) 45%,transparent)}
+
+/* Médaille (icône) teintée */
+.g29-tile.tq .medal{background:color-mix(in srgb,var(--tq) 20%,var(--surface-2));color:var(--tq-ink);box-shadow:0 0 0 1px color-mix(in srgb,var(--tq) 35%,transparent)}
+.g29-tile.tq-top .medal{box-shadow:0 0 0 1px var(--tq),0 0 16px color-mix(in srgb,var(--tq) 45%,transparent)}
+.g29-tile.tq-legend .medal{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,#fff 55%,var(--gold)),var(--gold) 70%);color:var(--gold-ink);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 60%,transparent),0 0 20px color-mix(in srgb,var(--gold) 55%,transparent)}
+.tile.tq .ic{color:var(--tq-ink);background:color-mix(in srgb,var(--tq) 16%,var(--surface-2))}
+.tile.tq-none .ic{color:var(--c,var(--primary))}
+.tile.tq-legend .ic{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,#fff 55%,var(--gold)),var(--gold) 70%);color:var(--gold-ink)}
+
+/* ---------- Étiquette d'état : icône + libellé (jamais la couleur seule) ---------- */
+.tq-badge,.tile .tq-badge{display:inline-flex;align-items:center;gap:5px;justify-self:start;width:max-content;max-width:100%;padding:3px 10px 3px 7px;border-radius:var(--r-pill);font:800 var(--fs-xs)/1.3 var(--font-body);letter-spacing:.01em;color:var(--tq-ink);background:color-mix(in srgb,var(--tq) 15%,transparent);border:1px solid color-mix(in srgb,var(--tq) 45%,transparent);white-space:nowrap}
+.tq-badge svg{width:14px;height:14px;flex:none}
+.tq-badge .tq-p{font:700 var(--fs-xs) var(--font-mono);font-style:normal;opacity:.8}
+.tq-badge span{color:inherit;font-size:inherit}
+.tq-none .tq-badge{border-style:dashed;color:var(--muted)}
+.tq-legend .tq-badge{color:var(--gold-ink);background:linear-gradient(100deg,var(--gold),color-mix(in srgb,#fff 45%,var(--gold)) 50%,var(--gold));border-color:var(--gold);box-shadow:0 0 12px color-mix(in srgb,var(--gold) 45%,transparent)}
+.tq-top .tq-badge{color:var(--bg,#04121a);background:var(--ok);border-color:var(--ok)}
+[data-aa-theme="lagon"] .tq-top .tq-badge,[data-aa-theme="nacre"] .tq-top .tq-badge{color:#fff}
+.sx-mis .tq-badge{margin-top:2px}
+
+/* Puces d'incident : bordure + icône de l'état */
+.chip.tq{overflow:visible;border-color:color-mix(in srgb,var(--tq) 55%,transparent)}
+.chip.tq .tq-badge{padding:0;border:0;background:none;box-shadow:none;color:var(--tq-ink)}
+.chip.tq.tq-legend .tq-badge{color:var(--gold)}
+.chip.tq.tq-legend{box-shadow:0 0 12px color-mix(in srgb,var(--gold) 40%,transparent);border-color:var(--gold)}
+.chip.tq.tq-top{border-color:var(--ok)}
+.chip.tq.tq-none{border-style:dashed}
+.chip.tq.on .tq-badge{color:inherit}
+.tq-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Légende ---------- */
+.tq-key{margin:0 0 var(--sp-3);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-lg);background:color-mix(in srgb,var(--surface) 80%,transparent);border:1px solid var(--line-soft)}
+.tq-key summary{display:grid;gap:6px;cursor:pointer;list-style:none}
+.tq-key summary::-webkit-details-marker{display:none}
+.tq-sw{display:flex;flex-wrap:wrap;gap:6px}
+.tq-dot{--tq:var(--muted);display:inline-flex;align-items:center;gap:4px;padding:2px 9px 2px 6px;border-radius:var(--r-pill);font:700 var(--fs-xs)/1.4 var(--font-body);color:color-mix(in srgb,var(--tq) 62%,var(--ink));background:color-mix(in srgb,var(--tq) 15%,transparent);border:1px solid color-mix(in srgb,var(--tq) 45%,transparent);white-space:nowrap}
+.tq-dot svg{width:12px;height:12px}
+.tq-dot.tq-fail{--tq:var(--bad)}.tq-dot.tq-meh{--tq:color-mix(in srgb,var(--bad) 30%,var(--gold))}.tq-dot.tq-ok{--tq:var(--primary)}.tq-dot.tq-top{--tq:var(--ok)}
+.tq-dot.tq-none{border-style:dashed;color:var(--muted)}
+.tq-dot.tq-legend{--tq:var(--gold);color:var(--gold-ink);background:linear-gradient(100deg,var(--gold),color-mix(in srgb,#fff 45%,var(--gold)) 50%,var(--gold));border-color:var(--gold)}
+.tq-how{color:var(--primary);text-decoration:underline;text-underline-offset:3px;justify-self:start}
+.tq-body{display:grid;gap:6px;padding-top:var(--sp-2)}
+.tq-body p,.tq-body ul{margin:0}.tq-body ul{padding-left:1.2em;display:grid;gap:3px}
+.tq-c-fail{color:var(--bad)}.tq-c-meh{color:color-mix(in srgb,var(--bad) 30%,var(--gold))}.tq-c-ok{color:var(--primary)}.tq-c-top{color:var(--ok)}.tq-c-legend{color:var(--gold)}
+.g29-tq{margin-top:calc(-1 * var(--sp-1))}
+.sx-mlist + .tq-key{margin-top:var(--sp-3)}
+
+/* ---------- Mouvement réduit ---------- */
+.reduce-motion .tq::before,.reduce-motion .tq::after,.reduce-motion .tq-fx i{animation:none!important}
+.reduce-motion .tq-fx{display:none}
+@media (prefers-reduced-motion:reduce){.tq::before,.tq::after,.tq-fx i{animation:none!important}.tq-fx{display:none}}
+
 </style>
 </head>
 <body>
@@ -2896,7 +2988,7 @@ window.AA={BUNDLED:true};
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.12.2";
+  AA.VERSION = "2.13.0";
   AA.NAME = "Abysse Academy";
 
   /* Réglages de déploiement. googleClientId : identifiant client OAuth « Application Web »
@@ -6044,7 +6136,7 @@ window.AA={BUNDLED:true};
       const st = s.steps[c.i];
       if (!st) {
         const ok = c.good === s.steps.length;
-        if (!c.saved) { c.saved = true; G.dayc().scen++; G.markDay(); if (ok && S.scen[s.id] !== 1) G.addXp(40); S.scen[s.id] = ok ? 1 : (S.scen[s.id] || 0); AA.store.save(); G.checkBadges(); if (ok) { fx.sfx.up(); fx.burst(innerWidth / 2, innerHeight / 2, 40, "rgba(61,220,151,.9)"); } }
+        if (!c.saved) { c.saved = true; if (AA.tier) AA.tier.scen(s.id, c.good, s.steps.length); G.dayc().scen++; G.markDay(); if (ok && S.scen[s.id] !== 1) G.addXp(40); S.scen[s.id] = ok ? 1 : (S.scen[s.id] || 0); AA.store.save(); G.checkBadges(); if (ok) { fx.sfx.up(); fx.burst(innerWidth / 2, innerHeight / 2, 40, "rgba(61,220,151,.9)"); } }
         el.innerHTML = `<section class="card result stack-lg"><p class="eyebrow">${u.esc(s.title)}</p><div class="big">${c.good}<span class="muted" style="font-size:.4em"> / ${s.steps.length}</span></div><p>${ok ? t("scen.perfect") : t("scen.retry")}</p>
           <div class="stack"><button class="btn block" id="re">${AA.icon("refresh")} ${t("result.again")}</button><a class="btn ghost block" href="#/scen">${t("scen.others")}</a>${s.m ? `<a class="btn ghost block" href="#/lesson/${s.m}">${t("result.toLesson", { title: u.esc(C.moduleTitle(s.m)) })}</a>` : ""}</div></section>`;
         u.$("#re").onclick = () => { AA.ctx.scen = { id: sid, i: 0, good: 0, pick: null }; AA.router.refresh(); };
@@ -12288,7 +12380,9 @@ window.AA={BUNDLED:true};
       };
       const end = () => {
         CH.shown = true; const sec = Math.round((CH.t1 - CH.t0) / 1000), out = CH.lives <= 0;
-        if (!CH.res) CH.res = CH.win ? record("chasse", sec, (a, b) => a < b, CH.lives === 3 ? 30 : 20) : record("chasse-x", 0, () => false, 5);
+        if (!CH.res) { CH.res = CH.win ? record("chasse", sec, (a, b) => a < b, CH.lives === 3 ? 30 : 20) : record("chasse-x", 0, () => false, 5);
+          /* 2.13 : toutes trouvées sans erreur 100 %, 1 vie perdue 85 %, 2 vies 70 % ; sinon raté (< 50 %). */
+          if (AA.tier) AA.tier.note("chasse", null, CH.win ? (CH.lives >= 3 ? 100 : CH.lives === 2 ? 85 : 70) : Math.min(49, Math.round(CH.found.size / Math.max(1, nBad()) * 49)), { ex: CH.win && CH.lives >= 3 && sec <= 60 }); }
         const rv = x => `<div class="rv ${CH.left.includes(x.i) ? "ch-missed" : ""}"><b>${CH.left.includes(x.i) ? AA.icon("x") + " " : ""}${esc(x.t)}</b><span class="small">${esc(x.e)}</span><a class="small" href="#/lesson/${x.m}">${esc((C.byId[x.m] || {}).title || "")}</a></div>`;
         el.innerHTML = `${ui.head(t("g29.ch.t"), "jeux")}${hall()}${endCard(CH.win ? "eye" : "x", t(CH.win ? "g29.ch.win" : out ? "g29.ch.lose" : "g29.ch.missT"), CH.win ? sec + " s" : null, CH.win ? t("g29.ch.winS", { l: CH.lives }) : out ? t("g29.ch.loseS") : t("g29.ch.missS", { n: CH.left.length }), CH.res, "chAgain",
           `<div class="section-title"><h3>${t("g29.ch.all")} (${nBad()})</h3></div><div class="review gm-rv">${CH.items.filter(x => x.bad).map(rv).join("")}</div>
@@ -12332,6 +12426,7 @@ window.AA={BUNDLED:true};
       const pick = (j, b) => {
         if (SG.lock || SG.phase !== "play") return; SG.lock = true; stop();
         const r = SG.rounds[SG.k], ok = j === r.i;
+        if (ok && SG_T - SG.left <= 5) SG.fast = (SG.fast || 0) + 1;
         if (ok) { SG.good++; fx.sfx.ok(); if (b) b.classList.add("good"); }
         else { SG.mist.push(r.i); fx.sfx.bad(); if (b) { b.classList.add("wrong"); shake(b); } const gb = u.$(`[data-j="${r.i}"]`, el); if (gb) gb.classList.add("good");
           const fb = u.$("#sgFb", el); if (fb) fb.textContent = j < 0 ? t("g29.sg.late") : t("g29.sg.was", { a: L[r.i][1] }); }
@@ -12339,7 +12434,7 @@ window.AA={BUNDLED:true};
       };
       const end = () => {
         SG.shown = true; stop();
-        if (!SG.res) SG.res = record("signes", SG.good, (a, b) => a > b, SG.good >= 8 ? 25 : 10);
+        if (!SG.res) { SG.res = record("signes", SG.good, (a, b) => a > b, SG.good >= 8 ? 25 : 10); if (AA.tier) AA.tier.note("signes", null, SG.good / SG_N * 100, { ex: SG.fast === SG_N }); }
         el.innerHTML = `${ui.head(t("g29.sg.t"), "jeux")}${hall()}${endCard("hand", t("g29.sg.end"), SG.good + " / " + SG_N, t(SG.good >= 9 ? "g29.sg.top" : SG.good >= 6 ? "g29.sg.mid" : "g29.sg.low"), SG.res, "sgAgain",
           `${SG.mist.length ? `<div class="section-title"><h3>${t("g29.sg.mist")}</h3></div><div class="review gm-rv">${SG.mist.map(i => `<div class="rv"><b>${esc(L[i][1])}</b><span class="small">${esc(L[i][0])}</span></div>`).join("")}</div>` : ""}${validNote()}`)}`;
         u.$("#sgAgain", el).onclick = () => { fx.sfx.tap(); SG = sgNew(); SG.phase = "play"; tick(); draw(); };
@@ -12395,7 +12490,9 @@ window.AA={BUNDLED:true};
       };
       const end = () => {
         SV.shown = true; const s = secs(), gg = games().sauvetage = games().sauvetage || { n: 0 }; gg.by = gg.by || {};
-        if (!SV.res) { const prev = gg.by[SV.p.id]; SV.res = record("sauvetage", s, (a, b) => a < b, SV.errs === 0 ? 25 : 15); SV.res.rec = !prev || s < prev; if (SV.res.rec) gg.by[SV.p.id] = s; AA.store.save(true); }
+        if (!SV.res) { const prev = gg.by[SV.p.id]; SV.res = record("sauvetage", s, (a, b) => a < b, SV.errs === 0 ? 25 : 15); SV.res.rec = !prev || s < prev; if (SV.res.rec) gg.by[SV.p.id] = s; AA.store.save(true);
+          /* 2.13 : 100 % sans erreur, -15 % par erreur ; légendaire = sans erreur et 4 s max par geste en moyenne. */
+          if (AA.tier) AA.tier.note("sauvetage", SV.p.id, 100 - 15 * SV.errs, { ex: SV.errs === 0 && s <= 4 * SV.groups.flat().length }); }
         el.innerHTML = `${ui.head(t("g29.sv.t"), "jeux")}${hall()}${endCard("timer", t("g29.sv.end"), s + " s", t("g29.sv.endS", { e: SV.errs, p: SV.pen }), SV.res, "svAgain",
           `<section class="card g29-learn"><p class="eyebrow">${esc(SV.p.title)}</p><ol class="small">${SV.groups.map(gr => `<li>${gr.map(esc).join(` <span class="muted">${t("g29.sv.or")}</span> `)}</li>`).join("")}</ol><p class="small">${esc(SV.p.e)}</p></section>${validNote()}`)}`;
         u.$("#svAgain", el).onclick = () => { fx.sfx.tap(); SV = svNew(); draw(); };
@@ -12423,8 +12520,9 @@ window.AA={BUNDLED:true};
         if (!here("incident")) return stop();
         if (IN.phase === "ready") {
           el.innerHTML = `${ui.head(t("g29.in.t"), "jeux")}${hall()}<section class="card g29-intro"><div class="medal">${AA.icon("bolt")}</div><div class="stack"><h2>${esc(IN.inc.title)}</h2><p>${esc(IN.inc.sub)}</p><p class="small">${t("g29.in.rules", { s: IN_T })}</p>
-            <div class="row">${C.games29.incidents.map(x => `<a class="chip ${x.id === IN.inc.id ? "on" : ""}" href="#/incident/${x.id}" aria-pressed="${x.id === IN.inc.id}">${esc(x.title)}</a>`).join("")}</div>
+            <div class="row">${C.games29.incidents.map(x => `<a class="chip ${x.id === IN.inc.id ? "on" : ""}" href="#/incident/${x.id}" data-tq="incident:${x.id}" aria-pressed="${x.id === IN.inc.id}">${esc(x.title)}</a>`).join("")}</div>
             <button class="btn block" id="inGo">${AA.icon("play")} ${t("g29.start")}</button></div></section>${validNote()}`;
+          if (AA.tier) AA.tier.deco(el);
           u.$("#inGo", el).onclick = () => { fx.sfx.up(); IN.phase = "play"; tick(); draw(); };
           return;
         }
@@ -12440,6 +12538,7 @@ window.AA={BUNDLED:true};
       const pick = (i, b) => {
         if (IN.lock || IN.phase !== "play") return; IN.lock = true; stop();
         const s = IN.inc.steps[IN.k], c = s.c[i], ok = !!(c && c.ok), right = s.c.find(x => x.ok);
+        if (ok && IN_T - IN.left <= 6) IN.fast = (IN.fast || 0) + 1;
         if (ok) { IN.good++; IN.stress = Math.max(0, IN.stress - 10); fx.sfx.ok(); b && b.classList.add("good"); }
         else { IN.stress = Math.min(100, IN.stress + (c ? c.s : 30)); fx.sfx.bad(); if (b) { b.classList.add("wrong"); shake(b); } const gi = s.c.indexOf(right), gb = u.$(`[data-i="${gi}"]`, el); if (gb) gb.classList.add("good"); }
         IN.log.push({ q: s.q, ok, t: c ? c.t : t("g29.in.late"), e: c ? c.e : t("g29.in.lateE"), right: right.t, re: right.e });
@@ -12449,7 +12548,7 @@ window.AA={BUNDLED:true};
       const end = () => {
         IN.shown = true; stop(); const n = IN.inc.steps.length, lost = IN.stress >= 100;
         const lvl = lost ? "lost" : IN.good === n ? "top" : IN.good >= 3 ? "mid" : "low";
-        if (!IN.res) IN.res = record("incident", lost ? 0 : IN.good, (a, b) => a > b, lvl === "top" ? 30 : lvl === "mid" ? 15 : 5);
+        if (!IN.res) { IN.res = record("incident", lost ? 0 : IN.good, (a, b) => a > b, lvl === "top" ? 30 : lvl === "mid" ? 15 : 5); if (AA.tier) AA.tier.note("incident", IN.inc.id, lost ? 0 : IN.good / n * 100, { ex: !lost && IN.fast === n }); }
         el.innerHTML = `${ui.head(esc(IN.inc.title), "jeux")}${hall()}${endCard(lost ? "x" : "shield", t("g29.in.end." + lvl), IN.good + " / " + n, t("g29.in.endS." + lvl), IN.res, "inAgain",
           `<section class="card g29-learn"><p class="eyebrow">${t("g29.learn")}</p><ul class="small">${IN.inc.learn.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>
            <div class="section-title"><h3>${t("g29.in.replay")}</h3></div><div class="review gm-rv">${IN.log.map(x => `<div class="rv"><b>${esc(x.q)}</b><span class="small">${x.ok ? AA.icon("check") : AA.icon("x")} ${esc(x.t)}</span>${x.ok ? "" : `<span class="small">${AA.icon("check")} ${esc(x.right)}</span>`}<span class="xs muted">${esc(x.ok ? x.e : x.re)}</span></div>`).join("")}</div>
@@ -13391,12 +13490,13 @@ window.AA={BUNDLED:true};
         el.innerHTML = `${ui.head(t("sx.title"), "jeux")}
           <section class="card sx-hero"><p>${t("sx.intro")}</p><p class="small sx-silent">${AA.icon("watch")} <span>${t("sx.silent")}</span></p></section>
           <div class="section-title"><h3>${t("sx.missions")}</h3></div>
-          <div class="sx-mlist">${missions().map(m => `<button class="card sx-mis" data-m="${m.id}"><span class="sx-mtop"><span class="chip">${esc(m.lvl)}</span><span class="xs ${bm[m.id] != null ? "" : "muted"}">${bm[m.id] != null ? t("sx.best", { n: bm[m.id] }) : t("sx.new")}</span></span><b>${esc(m.t)}</b><span class="small muted">${esc(m.s)}</span><span class="sx-mgo">${AA.icon("play")} ${t("sx.go")}</span></button>`).join("")}</div>
+          <div class="sx-mlist">${missions().map(m => `<button class="card sx-mis" data-m="${m.id}" data-tq="palier:${m.id}"><span class="sx-mtop"><span class="chip">${esc(m.lvl)}</span><span class="xs ${bm[m.id] != null ? "" : "muted"}">${bm[m.id] != null ? t("sx.best", { n: bm[m.id] }) : t("sx.new")}</span></span><b>${esc(m.t)}</b><span class="small muted">${esc(m.s)}</span><span class="sx-mgo">${AA.icon("play")} ${t("sx.go")}</span></button>`).join("")}</div>
           <details class="card sx-how"><summary><b>${t("sx.how")}</b></summary><div class="sx-howin"><div class="sx-demo">${PC.html()}</div><dl class="sx-leg">${AA.i18n.raw("sx.leg").map(([a, b]) => `<div><dt class="mono">${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div></details>
           <details class="card sx-how"><summary><b>${t("sx.ctlT")}</b></summary><dl class="sx-leg">${AA.i18n.raw("sx.ctl").map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl><p class="xs muted sx-keys">${t("sx.keys")}</p></details>
           <p class="xs g29-fict sx-fict">${AA.icon("info")} ${t("sx.fict")}</p>`;
         /* écran de démonstration figé */
         const dm = u.$(".sx-demo", el); if (dm) { const q = id => dm.querySelector(id); q("#sxD").textContent = demo.d; q("#sxT").textContent = demo.t; q("#sxM").textContent = demo.max; q("#sxV").textContent = demo.v; q("#sxArw").textContent = "▲"; q("#sxA").textContent = demo.air; q("#sxTp").textContent = demo.temp; q("#sxS").innerHTML = `<small>${demo.main.l}</small><b>${demo.main.v}</b><small class="sx-tts">${demo.main.x}</small>`; dm.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); }
+        if (AA.tier) { AA.tier.deco(el); const ml = u.$(".sx-mlist", el); if (ml) ml.insertAdjacentHTML("afterend", AA.tier.legend(["palier"])); }
         u.$$(".sx-mis", el).forEach(b => b.onclick = () => { fx.sfx.tap(); start(b.dataset.m); });
       };
       const start = id => { stop(); const s = M.make(id); R = { s, k: { inf: false, pur: false, hold: false, ex: false }, ff: false, paused: true, begun: false, raf: null, holdReal: 0, acc: 0 }; play(); };
@@ -13489,6 +13589,8 @@ window.AA={BUNDLED:true};
         const s = R.s; if (!R.deb) {
           R.deb = M.debrief(s);
           R.res = s.why === "abort" ? { rec: false, gain: 0 } : record(R.deb.score, R.deb.score >= 70 ? 30 : R.deb.score ? 15 : 5, s.id);
+          /* 2.13 : couleur de la mission = meilleur score ; légendaire = 100/100 deux fois de suite. */
+          if (s.why !== "abort" && AA.tier) AA.tier.note("palier", s.id, R.deb.score, { run: 2 });
           (s.why === "out" || R.deb.score < 45 ? fx.sfx.bad : fx.sfx.up)();
         }
         end();
@@ -13578,6 +13680,133 @@ window.AA={BUNDLED:true};
     const tiles = u.$(".tiles", el);
     if (tiles) tiles.insertAdjacentHTML("afterend", html); else (u.$(".col-main", el) || el).insertAdjacentHTML("beforeend", html);
   });
+})();
+
+/* js/views/v213.js */
+/* =====================================================================
+   Abysse Academy 2.13 · couleur des mises en situation selon le résultat
+   Chaque bouton de mise en situation (tuiles « Mises en situation » de
+   l'espace Jeux, missions du simulateur, incidents, scénarios d'accident)
+   prend la couleur de son MEILLEUR résultat enregistré :
+
+     rang  clé     libellé              condition (p = meilleur score en %)
+     0     none    Jamais fait          aucune partie
+     1     fail    Raté                 p < 50 (ou échec : air, stress, vies)
+     2     meh     Pas terrible         50 ≤ p < 75
+     3     ok      Réussi               75 ≤ p < 100
+     4     top     Totalement réussi    p = 100 (sans faute)
+     5     legend  Légendaire           sans faute + un exploit propre au jeu
+
+   Exploits (rang 5) et calcul de p : voir TIER_RULES plus bas, repris
+   mot pour mot dans la légende de l'appli (content/fr/tier213.js).
+   Stockage : AA.S.games[jeu].tq = { p, lg, n, run, by: { [sous-id]: {…} } }.
+   Les parties jouées avant 2.13 (aucun tq) sont relues depuis les records.
+   La couleur n'est jamais seule : icône + libellé écrits sur le bouton.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, u = AA.u, t = AA.t, C = AA.content, V = AA.views, esc = u.esc;
+  const games = () => { const s = AA.S; s.games = s.games || {}; return s.games; };
+  const KEYS = ["none", "fail", "meh", "ok", "top", "legend"];
+  const ICON = { none: "wave", fail: "x", meh: "doubt", ok: "check", top: "star", legend: "trophy" };
+  /* Seuils (en %) : p ≥ OK → Réussi, p ≥ MEH → Pas terrible, sinon Raté. */
+  const TH = { MEH: 50, OK: 75, TOP: 100 };
+  const rank = (p, lg) => p == null ? 0 : lg && p >= TH.TOP ? 5 : p >= TH.TOP ? 4 : p >= TH.OK ? 3 : p >= TH.MEH ? 2 : 1;
+
+  /* Score en % pour les parties jouées avant 2.13 (seul le record existait). */
+  const legacy = (id, sub) => {
+    const g = games()[id] || {};
+    switch (id) {
+      case "palier": return sub ? ((g.m || {})[sub] != null ? g.m[sub] : null) : g.best != null ? g.best : null;
+      case "chasse": return sub ? null : g.best != null ? 75 : (games()["chasse-x"] || {}).n ? 25 : null;
+      case "signes": return sub ? null : g.best != null ? Math.round(g.best * 10) : null;
+      case "sauvetage": return sub ? ((g.by || {})[sub] != null ? 75 : null) : g.n ? 75 : null;
+      case "incident": return sub ? null : g.best != null ? Math.round(g.best / 5 * 100) : null;
+      case "scen": { const v = sub && (AA.S.scen || {})[sub]; return v === 1 ? 100 : v === 0 ? 50 : null; }
+    }
+    return null;
+  };
+  const slot = (id, sub) => { const g = games()[id] = games()[id] || {}, q = g.tq = g.tq || { by: {} }; q.by = q.by || {}; return sub ? (q.by[sub] = q.by[sub] || {}) : q; };
+  const peek = (id, sub) => { const q = (games()[id] || {}).tq; return q ? (sub ? (q.by || {})[sub] : q) : null; };
+
+  /* Résultat d'un bouton : meilleur score enregistré (ou ancien record). */
+  const of = (id, sub) => {
+    const q = peek(id, sub), L = legacy(id, sub);
+    const p = q && q.p != null ? q.p : L;
+    const lg = !!(q && q.lg), r = rank(p, lg), k = KEYS[r];
+    return { r, k, p, lg, label: t("tq." + k), icon: ICON[k] };
+  };
+
+  /* Enregistre une partie. p en %, ex = exploit réalisé, run = nombre de
+     sans-faute de suite qui vaut aussi un exploit (ex. 2 ou 3). */
+  const note = (id, sub, p, opt) => {
+    opt = opt || {}; p = Math.max(0, Math.min(100, Math.round(p)));
+    const before = of(id, sub).r, perfect = p >= TH.TOP;
+    /* première partie depuis 2.13 : on part de l'ancien record, la couleur ne redescend jamais */
+    const put = (q, s_) => { if (q.n == null) { const L = legacy(id, s_); if (L != null) q.p = L; } q.n = (q.n || 0) + 1; q.run = perfect ? (q.run || 0) + 1 : 0; if (q.p == null || p > q.p) q.p = p;
+      if (perfect && (opt.ex || (opt.run && q.run >= opt.run))) q.lg = true; };
+    if (sub) put(slot(id, sub), sub);
+    const top = slot(id); put(top, null);
+    if (sub) { const L = (games()[id].tq || {}).by || {}; top.lg = top.lg || Object.keys(L).some(k => L[k].lg); }
+    AA.store.save(true);
+    const now = of(id, sub);
+    if (now.r > before && now.r >= 3 && AA.fx && AA.fx.toast) AA.fx.toast(t("tq.up", { l: now.label }), t("tq.upS." + now.k), now.icon);
+    return now;
+  };
+
+  /* Accident : bonnes étapes / total. Légendaire : sans faute du premier
+     coup, ou 3 sans-faute de suite. */
+  const scen = (sid, good, total) => {
+    const prev = peek("scen", sid), first = !(prev && prev.n) && (AA.S.scen || {})[sid] == null;
+    return note("scen", sid, total ? good / total * 100 : 0, { ex: first, run: 3 });
+  };
+
+  /* Décore tout élément [data-tq="jeu"] ou [data-tq="jeu:sous-id"] dans el. */
+  const deco = el => {
+    if (!el) return;
+    u.$$("[data-tq]", el).forEach(b => {
+      const [id, sub] = b.dataset.tq.split(":"), T = of(id, sub || null), chip = b.classList.contains("chip");
+      KEYS.forEach(k => b.classList.remove("tq-" + k)); b.classList.add("tq", "tq-" + T.k); b.dataset.tqRank = T.r;
+      let bd = b.querySelector(":scope > .tq-badge, :scope > .grow > .tq-badge");
+      const html = chip ? `${AA.icon(T.icon)}<span class="tq-sr">${esc(T.label)}</span>` : `${AA.icon(T.icon)}<span>${esc(T.label)}</span>${T.p != null && T.r && T.r < 4 ? `<i class="tq-p">${T.p} %</i>` : ""}`;
+      if (!bd) { bd = document.createElement("span"); bd.className = "tq-badge"; const host = u.$(":scope > .grow", b) || b, go = u.$(":scope > .sx-mgo", b); chip ? b.insertBefore(bd, b.firstChild) : go ? b.insertBefore(bd, go) : host.appendChild(bd); }
+      bd.innerHTML = html; bd.title = T.label;
+      if (T.r === 5 && !b.querySelector(":scope > .tq-fx")) b.insertAdjacentHTML("beforeend", `<span class="tq-fx" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`);
+      if (T.r !== 5) { const f = b.querySelector(":scope > .tq-fx"); if (f) f.remove(); }
+    });
+  };
+
+  /* Légende : 6 pastilles, détail des seuils et des exploits au clic. */
+  const legend = (games_) => `<details class="tq-key"><summary><span class="tq-sw">${KEYS.map(k => `<span class="tq-dot tq-${k}">${AA.icon(ICON[k])}<span>${t("tq." + k)}</span></span>`).join("")}</span><span class="xs tq-how">${t("tq.how")}</span></summary>
+    <div class="tq-body small"><p>${t("tq.rule")}</p><ul>${KEYS.slice(1).map(k => `<li><b class="tq-c-${k}">${t("tq." + k)}</b> · ${t("tq.r." + k)}</li>`).join("")}</ul>
+    <p class="eyebrow">${t("tq.exT")}</p><ul>${(games_ || []).map(g => `<li><b>${t("tq.g." + g)}</b> · ${t("tq.ex." + g)}</li>`).join("")}</ul><p class="xs muted">${t("tq.best")}</p></div></details>`;
+
+  AA.tier = { KEYS, TH, rank, of, note, scen, deco, legend, legacy };
+
+  /* ---------- Espace Jeux : les tuiles « Mises en situation » ---------- */
+  if (V.jeux) {
+    const j0 = V.jeux.render;
+    V.jeux.render = function (el, args) {
+      const out = j0.call(this, el, args);
+      u.$$(".g29-tile", el).forEach(a => { const id = (a.getAttribute("href") || "").replace("#/", ""); if (id && !a.dataset.tq) a.dataset.tq = id; });
+      deco(el);
+      const sec = u.$(".g29-sec", el); if (sec && !u.$(".g29-tq", el)) sec.insertAdjacentHTML("afterend", `<div class="g29-tq">${legend(["palier", "chasse", "signes", "sauvetage", "incident"])}</div>`);
+      return out;
+    };
+  }
+  /* ---------- Scénarios d'accident : la liste ---------- */
+  if (V.scen) {
+    const s0 = V.scen.render;
+    V.scen.render = function (el, args) {
+      const out = s0.call(this, el, args), sid = args && args[0];
+      if (!sid || !C.scenById[sid]) {
+        u.$$(".tile[data-t]", el).forEach(b => { if (!C.scenById[b.dataset.t]) return; b.dataset.tq = "scen:" + b.dataset.t; const bd = u.$(":scope > .badge", b); if (bd) bd.remove(); });
+        deco(el);
+        const intro = u.$(".tiles", el); if (intro && !u.$(".tq-key", el)) intro.insertAdjacentHTML("beforebegin", legend(["scen"]));
+      }
+      return out;
+    };
+  }
 })();
 
 /* locales/fr.js */
@@ -25824,6 +26053,36 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
     "gx.moreT": "Aventures", "gx.moreS": "Pour le plaisir : des plongées à choix où chaque décision compte.",
     "gx.tileS": "Quêtes, défis, événements, gardiens, boss, mini-jeux, simulateur, aventures",
     "aq3.secT": "Ta collection", "aq3.t": "Mon aquarium", "aq3.s": "{n} / {t} espèces gagnées. Décore-le, nourris tes poissons."
+  });
+})();
+
+/* content/fr/tier213.js */
+/* =====================================================================
+   Abysse Academy 2.13 · couleur des mises en situation selon le résultat
+   Libellés des 6 états, seuils et exploits (logique : js/views/v213.js).
+   ===================================================================== */
+(function () {
+  "use strict";
+  AA.i18n.add("fr", {
+    "tq.none": "Jamais fait", "tq.fail": "Raté", "tq.meh": "Pas terrible", "tq.ok": "Réussi", "tq.top": "Totalement réussi", "tq.legend": "Légendaire",
+    "tq.how": "Comment c’est calculé ?",
+    "tq.rule": "Chaque bouton prend la couleur de ton meilleur résultat. Le score est ramené en pourcentage :",
+    "tq.r.fail": "moins de 50 %, ou partie perdue (plus d’air, stress au maximum, plus de vies)",
+    "tq.r.meh": "de 50 à 74 %",
+    "tq.r.ok": "de 75 à 99 %",
+    "tq.r.top": "100 % : sans aucune faute",
+    "tq.r.legend": "sans faute ET l’exploit du jeu ci-dessous",
+    "tq.exT": "Score et exploit légendaire",
+    "tq.g.palier": "Simulateur", "tq.g.chasse": "Chasse aux erreurs", "tq.g.signes": "Signes sous l’eau", "tq.g.sauvetage": "Sauvetage chrono", "tq.g.incident": "Incident en direct", "tq.g.scen": "Scénarios d’accident",
+    "tq.ex.palier": "score du débrief. Légendaire : 100/100 deux fois de suite sur la même mission.",
+    "tq.ex.chasse": "tout trouvé sans erreur 100 %, une vie perdue 85 %, deux vies 70 %. Légendaire : sans erreur en 60 s maximum.",
+    "tq.ex.signes": "10 % par bonne réponse. Légendaire : 10/10, chaque réponse en 5 s maximum.",
+    "tq.ex.sauvetage": "100 % sans erreur, 15 % de moins par erreur. Légendaire : sans erreur, 4 s maximum par geste en moyenne.",
+    "tq.ex.incident": "20 % par bonne décision. Légendaire : 5/5, chaque décision en 6 s maximum.",
+    "tq.ex.scen": "part des bons réflexes. Légendaire : sans faute du premier coup, ou trois sans-faute de suite.",
+    "tq.best": "Seul ton meilleur résultat compte : une partie ratée ne fait jamais redescendre la couleur.",
+    "tq.up": "Nouveau rang : {l}",
+    "tq.upS.ok": "La lumière revient, continue !", "tq.upS.top": "Sans faute. Les abysses s’illuminent.", "tq.upS.legend": "Rang de nacre et d’or. Les plongeurs en parleront."
   });
 })();
 

@@ -9,6 +9,18 @@ Appli d’apprentissage de la plongée, ludique et hors ligne : N2 et PA20, RIFA
 - **Nouveautés 1.1** : fond marin qui change avec la profondeur, carte en parallaxe avec un plongeur qui descend, boss de fin de monde, aventures à choix, aquarium personnel, mode « 5 minutes », recherche globale, glossaire illustré, page « Mes erreurs fréquentes », gestes tactiles, taille du texte, mode daltonien, lecture vocale.
 - **1.1.1** : avatar au choix (plongeur, créature de ton aquarium ou initiale) qui s’équipe en 5 évolutions avec ton niveau ; simulateur avec pause (touche Espace), grandes commandes et pause automatique à la première alarme ; écran d’accueil du mode ordinateur ; question du jour gardée après fermeture ; correction des clics qui ouvraient le mauvais écran et du parcours vers E2 écrasé.
 - **1.2** : réinitialisation du profil en 3 étapes (copie de secours gardée) ; Google Drive conseillé à l’accueil et rappelé ; 19 compagnons qui évoluent en 5 formes avec scène d’évolution ; aquarium qui grandit (bocal → océan), fonds, sols, mode nuit, 20 décors à placer soi-même, surnoms, nourrir ; corrections pas à pas avec piège classique et « Revoir le cours » sans quitter la série.
+- **2.13 · couleur des mises en situation** : chaque bouton (tuiles « Mises en situation » de l’espace Jeux, missions du simulateur, incidents, scénarios d’accident) prend la couleur de son **meilleur** résultat, avec une icône et un libellé écrits (jamais la couleur seule) et une légende « Comment c’est calculé ? ». Seuils sur le meilleur score ramené en % :
+
+  | État | Condition |
+  |---|---|
+  | Jamais fait | aucune partie |
+  | Raté | moins de 50 %, ou partie perdue (plus d’air, stress au maximum, plus de vies) |
+  | Pas terrible | 50 à 74 % |
+  | Réussi | 75 à 99 % |
+  | Totalement réussi | 100 % (sans faute) |
+  | Légendaire (nacre et or, reflets et étincelles) | sans faute + l’exploit du jeu : simulateur 100/100 deux fois de suite sur la même mission ; chasse sans erreur en 60 s max ; signes 10/10 en 5 s max par réponse ; sauvetage sans erreur en 4 s max par geste en moyenne ; incident 5/5 en 6 s max par décision ; scénario sans faute du premier coup ou 3 fois de suite |
+
+  Calcul du % : simulateur = score du débrief ; chasse = 100 / 85 / 70 % selon les vies perdues, < 50 % si erreurs non trouvées ; signes = 10 % par bonne réponse ; sauvetage = 100 % − 15 % par erreur ; incident = 20 % par bonne décision ; scénario = part des bons réflexes. Code : `js/views/v213.js`, `css/app-213.css`, `content/fr/tier213.js`.
 - **Partout** : du petit téléphone (Z Fold fermé) à l’écran 4K. Sur ordinateur, menu latéral, colonnes, raccourcis clavier (`/` ou Ctrl+K pour chercher, A à D pour répondre, Entrée pour continuer).
 - **Hors ligne** : appli installable (PWA). Progression stockée sur l’appareil (IndexedDB + localStorage), copies de secours quotidiennes.
 - **Synchro** : Google Drive entre téléphone et ordinateur (un seul fichier, droit `drive.file`), ou transfert sans compte par lien ou fichier.

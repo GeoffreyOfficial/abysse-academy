@@ -186,7 +186,9 @@
       };
       const end = () => {
         CH.shown = true; const sec = Math.round((CH.t1 - CH.t0) / 1000), out = CH.lives <= 0;
-        if (!CH.res) CH.res = CH.win ? record("chasse", sec, (a, b) => a < b, CH.lives === 3 ? 30 : 20) : record("chasse-x", 0, () => false, 5);
+        if (!CH.res) { CH.res = CH.win ? record("chasse", sec, (a, b) => a < b, CH.lives === 3 ? 30 : 20) : record("chasse-x", 0, () => false, 5);
+          /* 2.13 : toutes trouvées sans erreur 100 %, 1 vie perdue 85 %, 2 vies 70 % ; sinon raté (< 50 %). */
+          if (AA.tier) AA.tier.note("chasse", null, CH.win ? (CH.lives >= 3 ? 100 : CH.lives === 2 ? 85 : 70) : Math.min(49, Math.round(CH.found.size / Math.max(1, nBad()) * 49)), { ex: CH.win && CH.lives >= 3 && sec <= 60 }); }
         const rv = x => `<div class="rv ${CH.left.includes(x.i) ? "ch-missed" : ""}"><b>${CH.left.includes(x.i) ? AA.icon("x") + " " : ""}${esc(x.t)}</b><span class="small">${esc(x.e)}</span><a class="small" href="#/lesson/${x.m}">${esc((C.byId[x.m] || {}).title || "")}</a></div>`;
         el.innerHTML = `${ui.head(t("g29.ch.t"), "jeux")}${hall()}${endCard(CH.win ? "eye" : "x", t(CH.win ? "g29.ch.win" : out ? "g29.ch.lose" : "g29.ch.missT"), CH.win ? sec + " s" : null, CH.win ? t("g29.ch.winS", { l: CH.lives }) : out ? t("g29.ch.loseS") : t("g29.ch.missS", { n: CH.left.length }), CH.res, "chAgain",
           `<div class="section-title"><h3>${t("g29.ch.all")} (${nBad()})</h3></div><div class="review gm-rv">${CH.items.filter(x => x.bad).map(rv).join("")}</div>
@@ -230,6 +232,7 @@
       const pick = (j, b) => {
         if (SG.lock || SG.phase !== "play") return; SG.lock = true; stop();
         const r = SG.rounds[SG.k], ok = j === r.i;
+        if (ok && SG_T - SG.left <= 5) SG.fast = (SG.fast || 0) + 1;
         if (ok) { SG.good++; fx.sfx.ok(); if (b) b.classList.add("good"); }
         else { SG.mist.push(r.i); fx.sfx.bad(); if (b) { b.classList.add("wrong"); shake(b); } const gb = u.$(`[data-j="${r.i}"]`, el); if (gb) gb.classList.add("good");
           const fb = u.$("#sgFb", el); if (fb) fb.textContent = j < 0 ? t("g29.sg.late") : t("g29.sg.was", { a: L[r.i][1] }); }
@@ -237,7 +240,7 @@
       };
       const end = () => {
         SG.shown = true; stop();
-        if (!SG.res) SG.res = record("signes", SG.good, (a, b) => a > b, SG.good >= 8 ? 25 : 10);
+        if (!SG.res) { SG.res = record("signes", SG.good, (a, b) => a > b, SG.good >= 8 ? 25 : 10); if (AA.tier) AA.tier.note("signes", null, SG.good / SG_N * 100, { ex: SG.fast === SG_N }); }
         el.innerHTML = `${ui.head(t("g29.sg.t"), "jeux")}${hall()}${endCard("hand", t("g29.sg.end"), SG.good + " / " + SG_N, t(SG.good >= 9 ? "g29.sg.top" : SG.good >= 6 ? "g29.sg.mid" : "g29.sg.low"), SG.res, "sgAgain",
           `${SG.mist.length ? `<div class="section-title"><h3>${t("g29.sg.mist")}</h3></div><div class="review gm-rv">${SG.mist.map(i => `<div class="rv"><b>${esc(L[i][1])}</b><span class="small">${esc(L[i][0])}</span></div>`).join("")}</div>` : ""}${validNote()}`)}`;
         u.$("#sgAgain", el).onclick = () => { fx.sfx.tap(); SG = sgNew(); SG.phase = "play"; tick(); draw(); };
@@ -293,7 +296,9 @@
       };
       const end = () => {
         SV.shown = true; const s = secs(), gg = games().sauvetage = games().sauvetage || { n: 0 }; gg.by = gg.by || {};
-        if (!SV.res) { const prev = gg.by[SV.p.id]; SV.res = record("sauvetage", s, (a, b) => a < b, SV.errs === 0 ? 25 : 15); SV.res.rec = !prev || s < prev; if (SV.res.rec) gg.by[SV.p.id] = s; AA.store.save(true); }
+        if (!SV.res) { const prev = gg.by[SV.p.id]; SV.res = record("sauvetage", s, (a, b) => a < b, SV.errs === 0 ? 25 : 15); SV.res.rec = !prev || s < prev; if (SV.res.rec) gg.by[SV.p.id] = s; AA.store.save(true);
+          /* 2.13 : 100 % sans erreur, -15 % par erreur ; légendaire = sans erreur et 4 s max par geste en moyenne. */
+          if (AA.tier) AA.tier.note("sauvetage", SV.p.id, 100 - 15 * SV.errs, { ex: SV.errs === 0 && s <= 4 * SV.groups.flat().length }); }
         el.innerHTML = `${ui.head(t("g29.sv.t"), "jeux")}${hall()}${endCard("timer", t("g29.sv.end"), s + " s", t("g29.sv.endS", { e: SV.errs, p: SV.pen }), SV.res, "svAgain",
           `<section class="card g29-learn"><p class="eyebrow">${esc(SV.p.title)}</p><ol class="small">${SV.groups.map(gr => `<li>${gr.map(esc).join(` <span class="muted">${t("g29.sv.or")}</span> `)}</li>`).join("")}</ol><p class="small">${esc(SV.p.e)}</p></section>${validNote()}`)}`;
         u.$("#svAgain", el).onclick = () => { fx.sfx.tap(); SV = svNew(); draw(); };
@@ -321,8 +326,9 @@
         if (!here("incident")) return stop();
         if (IN.phase === "ready") {
           el.innerHTML = `${ui.head(t("g29.in.t"), "jeux")}${hall()}<section class="card g29-intro"><div class="medal">${AA.icon("bolt")}</div><div class="stack"><h2>${esc(IN.inc.title)}</h2><p>${esc(IN.inc.sub)}</p><p class="small">${t("g29.in.rules", { s: IN_T })}</p>
-            <div class="row">${C.games29.incidents.map(x => `<a class="chip ${x.id === IN.inc.id ? "on" : ""}" href="#/incident/${x.id}" aria-pressed="${x.id === IN.inc.id}">${esc(x.title)}</a>`).join("")}</div>
+            <div class="row">${C.games29.incidents.map(x => `<a class="chip ${x.id === IN.inc.id ? "on" : ""}" href="#/incident/${x.id}" data-tq="incident:${x.id}" aria-pressed="${x.id === IN.inc.id}">${esc(x.title)}</a>`).join("")}</div>
             <button class="btn block" id="inGo">${AA.icon("play")} ${t("g29.start")}</button></div></section>${validNote()}`;
+          if (AA.tier) AA.tier.deco(el);
           u.$("#inGo", el).onclick = () => { fx.sfx.up(); IN.phase = "play"; tick(); draw(); };
           return;
         }
@@ -338,6 +344,7 @@
       const pick = (i, b) => {
         if (IN.lock || IN.phase !== "play") return; IN.lock = true; stop();
         const s = IN.inc.steps[IN.k], c = s.c[i], ok = !!(c && c.ok), right = s.c.find(x => x.ok);
+        if (ok && IN_T - IN.left <= 6) IN.fast = (IN.fast || 0) + 1;
         if (ok) { IN.good++; IN.stress = Math.max(0, IN.stress - 10); fx.sfx.ok(); b && b.classList.add("good"); }
         else { IN.stress = Math.min(100, IN.stress + (c ? c.s : 30)); fx.sfx.bad(); if (b) { b.classList.add("wrong"); shake(b); } const gi = s.c.indexOf(right), gb = u.$(`[data-i="${gi}"]`, el); if (gb) gb.classList.add("good"); }
         IN.log.push({ q: s.q, ok, t: c ? c.t : t("g29.in.late"), e: c ? c.e : t("g29.in.lateE"), right: right.t, re: right.e });
@@ -347,7 +354,7 @@
       const end = () => {
         IN.shown = true; stop(); const n = IN.inc.steps.length, lost = IN.stress >= 100;
         const lvl = lost ? "lost" : IN.good === n ? "top" : IN.good >= 3 ? "mid" : "low";
-        if (!IN.res) IN.res = record("incident", lost ? 0 : IN.good, (a, b) => a > b, lvl === "top" ? 30 : lvl === "mid" ? 15 : 5);
+        if (!IN.res) { IN.res = record("incident", lost ? 0 : IN.good, (a, b) => a > b, lvl === "top" ? 30 : lvl === "mid" ? 15 : 5); if (AA.tier) AA.tier.note("incident", IN.inc.id, lost ? 0 : IN.good / n * 100, { ex: !lost && IN.fast === n }); }
         el.innerHTML = `${ui.head(esc(IN.inc.title), "jeux")}${hall()}${endCard(lost ? "x" : "shield", t("g29.in.end." + lvl), IN.good + " / " + n, t("g29.in.endS." + lvl), IN.res, "inAgain",
           `<section class="card g29-learn"><p class="eyebrow">${t("g29.learn")}</p><ul class="small">${IN.inc.learn.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>
            <div class="section-title"><h3>${t("g29.in.replay")}</h3></div><div class="review gm-rv">${IN.log.map(x => `<div class="rv"><b>${esc(x.q)}</b><span class="small">${x.ok ? AA.icon("check") : AA.icon("x")} ${esc(x.t)}</span>${x.ok ? "" : `<span class="small">${AA.icon("check")} ${esc(x.right)}</span>`}<span class="xs muted">${esc(x.ok ? x.e : x.re)}</span></div>`).join("")}</div>

@@ -445,12 +445,13 @@
         el.innerHTML = `${ui.head(t("sx.title"), "jeux")}
           <section class="card sx-hero"><p>${t("sx.intro")}</p><p class="small sx-silent">${AA.icon("watch")} <span>${t("sx.silent")}</span></p></section>
           <div class="section-title"><h3>${t("sx.missions")}</h3></div>
-          <div class="sx-mlist">${missions().map(m => `<button class="card sx-mis" data-m="${m.id}"><span class="sx-mtop"><span class="chip">${esc(m.lvl)}</span><span class="xs ${bm[m.id] != null ? "" : "muted"}">${bm[m.id] != null ? t("sx.best", { n: bm[m.id] }) : t("sx.new")}</span></span><b>${esc(m.t)}</b><span class="small muted">${esc(m.s)}</span><span class="sx-mgo">${AA.icon("play")} ${t("sx.go")}</span></button>`).join("")}</div>
+          <div class="sx-mlist">${missions().map(m => `<button class="card sx-mis" data-m="${m.id}" data-tq="palier:${m.id}"><span class="sx-mtop"><span class="chip">${esc(m.lvl)}</span><span class="xs ${bm[m.id] != null ? "" : "muted"}">${bm[m.id] != null ? t("sx.best", { n: bm[m.id] }) : t("sx.new")}</span></span><b>${esc(m.t)}</b><span class="small muted">${esc(m.s)}</span><span class="sx-mgo">${AA.icon("play")} ${t("sx.go")}</span></button>`).join("")}</div>
           <details class="card sx-how"><summary><b>${t("sx.how")}</b></summary><div class="sx-howin"><div class="sx-demo">${PC.html()}</div><dl class="sx-leg">${AA.i18n.raw("sx.leg").map(([a, b]) => `<div><dt class="mono">${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div></details>
           <details class="card sx-how"><summary><b>${t("sx.ctlT")}</b></summary><dl class="sx-leg">${AA.i18n.raw("sx.ctl").map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl><p class="xs muted sx-keys">${t("sx.keys")}</p></details>
           <p class="xs g29-fict sx-fict">${AA.icon("info")} ${t("sx.fict")}</p>`;
         /* écran de démonstration figé */
         const dm = u.$(".sx-demo", el); if (dm) { const q = id => dm.querySelector(id); q("#sxD").textContent = demo.d; q("#sxT").textContent = demo.t; q("#sxM").textContent = demo.max; q("#sxV").textContent = demo.v; q("#sxArw").textContent = "▲"; q("#sxA").textContent = demo.air; q("#sxTp").textContent = demo.temp; q("#sxS").innerHTML = `<small>${demo.main.l}</small><b>${demo.main.v}</b><small class="sx-tts">${demo.main.x}</small>`; dm.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); }
+        if (AA.tier) { AA.tier.deco(el); const ml = u.$(".sx-mlist", el); if (ml) ml.insertAdjacentHTML("afterend", AA.tier.legend(["palier"])); }
         u.$$(".sx-mis", el).forEach(b => b.onclick = () => { fx.sfx.tap(); start(b.dataset.m); });
       };
       const start = id => { stop(); const s = M.make(id); R = { s, k: { inf: false, pur: false, hold: false, ex: false }, ff: false, paused: true, begun: false, raf: null, holdReal: 0, acc: 0 }; play(); };
@@ -543,6 +544,8 @@
         const s = R.s; if (!R.deb) {
           R.deb = M.debrief(s);
           R.res = s.why === "abort" ? { rec: false, gain: 0 } : record(R.deb.score, R.deb.score >= 70 ? 30 : R.deb.score ? 15 : 5, s.id);
+          /* 2.13 : couleur de la mission = meilleur score ; légendaire = 100/100 deux fois de suite. */
+          if (s.why !== "abort" && AA.tier) AA.tier.note("palier", s.id, R.deb.score, { run: 2 });
           (s.why === "out" || R.deb.score < 45 ? fx.sfx.bad : fx.sfx.up)();
         }
         end();

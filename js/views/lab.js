@@ -68,7 +68,7 @@
       const st = s.steps[c.i];
       if (!st) {
         const ok = c.good === s.steps.length;
-        if (!c.saved) { c.saved = true; G.dayc().scen++; G.markDay(); if (ok && S.scen[s.id] !== 1) G.addXp(40); S.scen[s.id] = ok ? 1 : (S.scen[s.id] || 0); AA.store.save(); G.checkBadges(); if (ok) { fx.sfx.up(); fx.burst(innerWidth / 2, innerHeight / 2, 40, "rgba(61,220,151,.9)"); } }
+        if (!c.saved) { c.saved = true; if (AA.tier) AA.tier.scen(s.id, c.good, s.steps.length); G.dayc().scen++; G.markDay(); if (ok && S.scen[s.id] !== 1) G.addXp(40); S.scen[s.id] = ok ? 1 : (S.scen[s.id] || 0); AA.store.save(); G.checkBadges(); if (ok) { fx.sfx.up(); fx.burst(innerWidth / 2, innerHeight / 2, 40, "rgba(61,220,151,.9)"); } }
         el.innerHTML = `<section class="card result stack-lg"><p class="eyebrow">${u.esc(s.title)}</p><div class="big">${c.good}<span class="muted" style="font-size:.4em"> / ${s.steps.length}</span></div><p>${ok ? t("scen.perfect") : t("scen.retry")}</p>
           <div class="stack"><button class="btn block" id="re">${AA.icon("refresh")} ${t("result.again")}</button><a class="btn ghost block" href="#/scen">${t("scen.others")}</a>${s.m ? `<a class="btn ghost block" href="#/lesson/${s.m}">${t("result.toLesson", { title: u.esc(C.moduleTitle(s.m)) })}</a>` : ""}</div></section>`;
         u.$("#re").onclick = () => { AA.ctx.scen = { id: sid, i: 0, good: 0, pick: null }; AA.router.refresh(); };
