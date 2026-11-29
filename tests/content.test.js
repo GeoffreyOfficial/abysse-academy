@@ -69,6 +69,7 @@ section("QCM sans indice (2.2.4)");
   ok(nodes === 0 || sLong / nodes <= 0.3, `aventures : la bonne réaction est nettement la plus longue dans ${sLong}/${nodes} scènes`);
 }
 
+var ABSURDE2 = /barbecue|faire joli|au hasard|n.importe (où|quoi)/i;
 section("Ordre des questions (progression)");
 const FP = path.join(__dirname, "question-ids.json");
 const now = {}; C.questions.forEach(q => (now[q.id] = crypto.createHash("sha1").update(q.q).digest("hex").slice(0, 10)));
@@ -152,7 +153,7 @@ section("Aventures");
 C.stories.forEach(s => {
   ok(s.nodes[s.start], `${s.id} : scène de départ absente`);
   const seen = new Set(), stack = [s.start];
-  while (stack.length) { const id = stack.pop(); if (seen.has(id)) continue; seen.add(id); const n = s.nodes[id]; if (!n) { ok(false, `${s.id} : scène ${id} absente`); continue; } (n.choices || []).forEach(c => c.go && stack.push(c.go)); if (n.calc && n.calc.go) stack.push(n.calc.go); }
+  while (stack.length) { const id = stack.pop(); if (seen.has(id)) continue; seen.add(id); const n = s.nodes[id]; if (!n) { ok(false, `${s.id} : scène ${id} absente`); continue; } (n.choices || []).forEach(c => c.go && stack.push(c.go)); if (n.calc && n.calc.go) stack.push(n.calc.go); if (n.rescue) [n.rescue.go, n.rescue.fail].forEach(g => g && stack.push(g)); Object.values(n.when || {}).forEach(g => stack.push(g)); }
   ok(Object.keys(s.nodes).every(id => seen.has(id)), `${s.id} : scènes inaccessibles`);
   ok([...seen].some(id => s.nodes[id] && s.nodes[id].end), `${s.id} : pas de fin atteignable`);
   Object.entries(s.nodes).forEach(([id, n]) => {
@@ -163,7 +164,12 @@ C.stories.forEach(s => {
       ok(k.e.includes(String(k.a).replace(".", ",")), `${s.id}/${id} : l’explication doit donner le résultat ${k.a}`);
       return;
     }
-    ok(n.choices && n.choices.filter(c => c.ok).length === 1, `${s.id}/${id} : exactement un bon choix attendu`);
+    if (n.rescue) { /* 2.15 : plongeur en difficulté en direct */
+      const R = n.rescue; ok(R.steps && R.steps.length >= 4 && R.steps.every(x => x.t), `${s.id}/${id} : au moins 4 gestes`); ok((R.traps || []).length >= 2 && R.traps.every(x => x.t && x.e), `${s.id}/${id} : au moins 2 pièges expliqués`);
+      ok(R.time >= 20 && R.e && R.e.length > 40 && R.go && s.nodes[R.go], `${s.id}/${id} : chrono, explication et suite du secours`); ok(!n.choices && !n.calc, `${s.id}/${id} : secours ET choix`); return;
+    }
+    ok(n.choices && n.choices.filter(c => c.ok && !c.br).length === 1, `${s.id}/${id} : exactement un bon choix attendu`);
+    n.choices.filter(c => c.slip).forEach(c => ok(!c.ok && c.flag && c.go, `${s.id}/${id} : une petite erreur (slip) a un flag et une suite`));
     n.choices.forEach(c => { ok(c.e, `${s.id}/${id} : explication manquante`); ok(!c.m || C.byId[c.m], `${s.id}/${id} : module ${c.m} inconnu`); ok(!c.ok || c.go, `${s.id}/${id} : le bon choix doit mener quelque part`); });
   });
 });
@@ -187,6 +193,32 @@ section("Aventures wahou (2.14)");
   const b = C.storyById["boss-n2"];
   ok(b && Object.values(b.nodes).filter(n => n.calc).length >= 2 && Object.values(b.nodes).some(n => n.alt), "quête du boss N2 : 2 calculs et une conséquence");
   ok(AA.t("aw.go") !== "aw.go" && AA.t("tq.g.story") !== "tq.g.story", "textes 2.14 présents");
+}
+
+section("Aventures 2.15 : secours en direct, conséquences, rôles, sites, événements");
+{
+  const NEW = ["n2-fosse", "n2-derive", "n2-grotte", "n2-lac", "n2-dp"].map(id => C.storyById[id]);
+  ok(NEW.every(Boolean), "cinq nouvelles aventures N2");
+  ok(C.stories.every(s => C.awSites[s.site] && C.awRoles[s.roleK]), "chaque aventure a un site et un rôle connus");
+  ["fosse", "epave", "grotte", "derive", "lac"].forEach(k => ok(C.stories.some(s => s.site === k), `au moins une aventure sur le site ${k}`));
+  ["auto", "enc", "gp", "dp"].forEach(k => ok(C.stories.some(s => s.roleK === k), `au moins une aventure avec le rôle ${k}`));
+  const all = C.stories.flatMap(s => Object.entries(s.nodes).map(([id, n]) => [s, id, n]));
+  ok(all.filter(([, , n]) => n.rescue).length >= 3, "au moins 3 secours en direct");
+  ok(all.filter(([, , n]) => n.talk).length >= 5, "au moins 5 dialogues");
+  ok(all.some(([, , n]) => (n.choices || []).some(c => c.br)), "au moins un embranchement (deux bons choix)");
+  all.filter(([, , n]) => n.cause).forEach(([s, id, n]) => {
+    ok(Object.values(s.nodes).some(m => (m.choices || []).some(c => c.flag === n.cause)), `${s.id}/${id} : la conséquence « ${n.cause} » vient d’un choix`);
+    ok(Object.values(s.nodes).some(m => m.when && m.when[n.cause] === id), `${s.id}/${id} : la conséquence est atteinte par « when »`);
+  });
+  ok(all.filter(([, , n]) => n.cause).length >= 4, "au moins 4 chaînes de conséquences");
+  all.filter(([, , n]) => n.rescue).forEach(([s, id, n]) => ok(n.rescue.steps.filter(x => x.asc).length === 1, `${s.id}/${id} : une remontée contrôlée à jouer`));
+  NEW.filter(s => s && s.lim).forEach(s => { let id = s.start; const seen = new Set(); while (s.nodes[id] && !s.nodes[id].end && !seen.has(id)) { seen.add(id); const n = s.nodes[id]; ok((n.depth || 0) <= s.lim, `${s.id}/${id} : sous la limite du jour`); id = n.calc ? n.calc.go : n.rescue ? n.rescue.go : n.choices.find(c => c.ok && !c.br).go; } });
+  const E = C.awEvents || [];
+  ok(E.length >= 8 && new Set(E.map(e => e.id)).size === E.length, "au moins 8 événements rares, identifiants uniques");
+  E.forEach(e => { const ch = e.node.choices; ok(e.title && e.kind && e.icon && e.node.q && ch.filter(c => c.ok).length === 1 && ch.every(c => c.e && (!c.m || C.byId[c.m])), `événement ${e.id} : complet, un seul bon choix`);
+    ok(!e.sites || e.sites.every(x => C.awSites[x]), `événement ${e.id} : sites connus`); ch.forEach(c => ok(!ABSURDE2.test(c.t), `événement ${e.id} : choix absurde`)); });
+  ok(E.filter(e => e.node.choices[0].ok).length <= E.length / 2, "événements : la bonne réponse n’est pas toujours la première");
+  ok(AA.t("aw2.rare") !== "aw2.rare" && AA.t("aw2.colT") !== "aw2.colT", "textes 2.15 présents");
 }
 
 section("Mises en situation (2.9)");

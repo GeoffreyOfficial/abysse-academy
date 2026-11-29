@@ -32,7 +32,9 @@
     /* 1.3 : parcours libre (niveaux obtenus, révision, passés, positionnement) */
     certs: {}, path: {}, placed: {}, placeDone: {},
     /* 1.4 : aide, signalements, validations du moniteur, exemples */
-    reports: [], introSeen: {}, validOk: {}
+    reports: [], introSeen: {}, validOk: {},
+    /* 2.15 : collection des aventures (événements rares vus, secours réussis) */
+    awx: { ev: {}, resc: 0 }
   });
 
   /* Migrations : de la version N vers N+1. Ajoute la suivante ici. */
@@ -198,6 +200,7 @@
     r.exams = (o.exams || []).concat(n.exams || []).filter((e, i, A) => A.findIndex(f => f.date === e.date && f.score === e.score && f.full === e.full) === i).slice(-100);
     r.table = (n.table && n.table.length ? n.table : o.table) || [];
     r.unlockAll = !!(o.unlockAll || n.unlockAll);
+    r.awx = { ev: Object.assign({}, (o.awx || {}).ev, (n.awx || {}).ev), resc: max((o.awx || {}).resc, (n.awx || {}).resc) };
     return migrate(r);
   };
 

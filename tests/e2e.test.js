@@ -957,6 +957,54 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(!errs.length, "aucune erreur JS (" + errs.slice(0, 2).join(" | ") + ")");
         await ctx.close(); }
     }],
+    ["Aventures jeu vidéo (2.15)", async () => {
+      { const { ctx, p } = await newPage(b, 320, 700); await p.goto(URL); await seed(p);
+        const errs = []; p.on("pageerror", e => errs.push(e.message));
+        const pick = async (id, sel) => { await p.waitForSelector(".st-choice"); const i = await p.evaluate(([id, sel]) => { const c = AA.ctx.story, n = AA.content.storyById[c.id].nodes[id || c.node]; return n.choices.findIndex(x => sel === "slip" ? x.slip : x.ok && !x.br); }, [id, sel]); await p.click(`.st-choice[data-i="${i}"]`); await p.waitForSelector("#stnext"); };
+        await p.evaluate(() => { AA.S.unlockAll = true; AA.S.profile.awMode = "explo"; AA.store.save(true); location.hash = "#/story/n2-fosse"; });
+        await p.waitForSelector("#awGo");
+        ok(await p.evaluate(() => !!document.querySelector(".aw-site") && !!document.querySelector(".aw-role li") && !!document.querySelector(".aw-stage.site-fosse .aw-tiles")), "briefing : site (fosse, décor carrelé) et rôle avec responsabilités");
+        await p.click("#awGo"); await p.waitForSelector(".aw-talk .aw-bub2");
+        ok(await p.evaluate(() => document.querySelectorAll(".story-scene .aw-bub2").length === 2 && !!document.querySelector(".aw-stage.x3 .x3-snow")), "dialogue : deux bulles, scène en plans (neige marine)");
+        await pick(null, "slip");
+        ok(await p.evaluate(() => !!document.querySelector(".aw-slip") && !document.querySelector(".feedback.bad") && AA.ctx.story.sec === 100 && !!AA.ctx.story.flags.tired && !!document.querySelector(".aw-talk.reply .aw-bub2.me")), "petite erreur : rien ne se voit, sécurité intacte, réponse du binôme");
+        await p.click("#stnext"); await p.waitForSelector("#awCalc"); await p.fill("#awNum", "75"); await p.click("#awCalcGo"); await p.click("#stnext");
+        await pick(); await p.click("#stnext"); await pick(); await p.click("#stnext");
+        await p.waitForSelector("#awLGo");
+        ok(await p.evaluate(() => AA.ctx.story.node === "f5x" && !!document.querySelector(".aw-cause") && AA.ctx.story.sec === 75 && AA.ctx.story.chain.length === 1 && !!document.querySelector(".aw-stage.live .aw-buddy")), "chaîne de conséquences : la scène change, sécurité −25, binôme en panique");
+        await p.click("#awLGo"); await p.waitForSelector(".aw-act");
+        await p.click('.aw-act[data-k="s1"]'); ok(await p.evaluate(() => AA.story._rs.st.wrong === 1 && /^(2[0-9])$/.test(String(Math.ceil(AA.story._rs.st.left / 1000))) ), "secours : un geste trop tôt coûte 4 s");
+        const n = await p.evaluate(() => AA.content.storyById["n2-fosse"].nodes.f5x.rescue.steps.length);
+        for (let j = 0; j < n; j++) { await p.click(`.aw-act[data-k="s${j}"]`);
+          if (await p.$("#awAsc:not([hidden])")) { await p.waitForTimeout(400); ok(await p.evaluate(() => +document.querySelector("#awAD").textContent.replace(",", ".") > 0), "remontée contrôlée : la profondeur s’affiche"); await p.evaluate(() => AA.story._rs.win()); await p.waitForSelector("#awAsc[hidden]", { state: "attached" }); } }
+        await p.waitForSelector(".aw-resfb");
+        ok(await p.evaluate(() => !!document.querySelector(".aw-resfb.bad") && document.querySelectorAll(".aw-resteps li").length === 6 && AA.ctx.story.log.some(x => x.id === "f5x" && !x.ok)), "secours avec une erreur : bilan, bons gestes dans l’ordre");
+        await p.click("#stnext"); await pick(); await p.click("#stnext");
+        await p.waitForSelector(".aw-end"); await p.waitForTimeout(300);
+        ok(await p.evaluate(() => !!document.querySelector(".x3-vic") && !!document.querySelector(".aw-chain .aw-chl") && !!document.querySelector(".aw-slipchip") && !!AA.S.story["n2-fosse"].bp), "fin : victoire cinématique, chaîne expliquée au débrief, meilleur profil gardé");
+        await p.waitForFunction(() => !document.querySelector(".x3-vic"), null, { timeout: 6000 });
+        /* Événement rare forcé, embranchement de la DP */
+        await p.evaluate(() => { AA.awEvChance = 1; AA.ctx.story = null; location.hash = "#/story/n2-derive"; }); await p.waitForSelector("#awGo"); await p.click("#awGo");
+        const ev = await p.evaluate(() => AA.ctx.story.ev);
+        ok(!!ev && !!ev.at, "événement rare tiré au départ");
+        for (let k = 0; k < 12 && !(await p.evaluate(() => AA.ctx.story.node === "__ev")); k++) { const calc = await p.evaluate(() => { const c = AA.ctx.story, n = AA.content.storyById[c.id].nodes[c.node]; return n.calc ? String(n.calc.a).replace(".", ",") : null; });
+          if (calc) { await p.fill("#awNum", calc); await p.click("#awCalcGo"); await p.waitForSelector("#stnext"); } else await pick(); await p.click("#stnext"); await p.waitForTimeout(80); }
+        ok(await p.evaluate(() => AA.ctx.story.node === "__ev" && !!document.querySelector(".aw-evhead") && !!document.querySelector(".aw-stage.rare") && !!AA.S.awx.ev[AA.ctx.story.ev.id]), "événement rare : scène dorée, ajouté à la collection");
+        await pick(); await p.click("#stnext");
+        ok(await p.evaluate(e => AA.ctx.story.node === e.at, ev), "après l’événement, la plongée reprend où elle allait");
+        await p.evaluate(() => { AA.awEvChance = 0; AA.ctx.story = null; location.hash = "#/story/n2-dp"; }); await p.waitForSelector("#awGo"); await p.click("#awGo");
+        await pick(); await p.click("#stnext"); await pick(); await p.click("#stnext"); await p.waitForSelector(".st-choice");
+        const bi = await p.evaluate(() => AA.content.storyById["n2-dp"].nodes.p3.choices.findIndex(x => x.br));
+        await p.click(`.st-choice[data-i="${bi}"]`); await p.click("#stnext");
+        ok(await p.evaluate(() => AA.ctx.story.node === "p4b" && AA.ctx.story.score === 3), "embranchement : l’autre bon choix mène à une autre suite, compté juste");
+        await p.evaluate(() => { location.hash = "#/collection"; }); await p.waitForSelector(".x3-comp.big");
+        ok(await p.evaluate(() => document.querySelectorAll(".x3-pin").length === AA.content.stories.length && document.querySelectorAll(".x3-sec.on").length >= 1 && document.querySelectorAll(".x3-ev.on").length >= 1 && !!document.querySelector(".x3-med .x3-spark")), "collection : carte, boussole, événement vu, meilleur profil");
+        ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "320 px : collection sans débordement");
+        await p.evaluate(() => { location.hash = "#/gardien/pression"; }); await p.waitForSelector(".bt-stage");
+        ok(await p.evaluate(() => !!document.querySelector(".bt-stage.x3-arena .x3-grid")), "gardien : arène en 3D");
+        ok(!errs.length, "aucune erreur JS (" + errs.slice(0, 2).join(" | ") + ")");
+        await ctx.close(); }
+    }],
     ["Hors ligne", async () => {
       { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
         await p.goto(URL); await p.waitForTimeout(300); await seed(p);
