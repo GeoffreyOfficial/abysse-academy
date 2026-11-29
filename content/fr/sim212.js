@@ -11,16 +11,16 @@
   const C = AA.content;
   C.dive = {
     missions: [
-      { id: "stab", lvl: "N1", d0: 0, bt: 0, air: 200, floor: 20, goal: { k: "stab", d: 12, s: 20 }, max: 14,
+      { id: "stab", lvl: "N1", help: 1, d0: 0, bt: 0, air: 200, floor: 20, goal: { k: "stab", d: 12, s: 20 }, max: 14,
         t: "Trouver son équilibre", s: "Descends à 12 m, reste stable 20 secondes, puis remonte en faisant ton palier de sécurité.",
         brief: "Tu es en surface, le gilet un peu gonflé. Fond de sable à 20 m. Plan : 12 m maximum." },
-      { id: "n2", lvl: "N2", d0: 30, bt: 25, air: 120, floor: 34,
+      { id: "n2", lvl: "N2", help: 0.45, d0: 30, bt: 25, air: 120, floor: 34,
         t: "Retour de 30 m", s: "25 minutes passées à 30 m. Lis ton ordinateur et remonte sans erreur.",
         brief: "Fin de plongée sur l’épave. Tu es stabilisé à 30 m. Ton ordinateur annonce peut-être des paliers : à toi de les lire." },
-      { id: "deep", lvl: "N3", d0: 40, bt: 16, air: 140, floor: 43,
+      { id: "deep", lvl: "N3", help: 0.2, d0: 40, bt: 16, air: 140, floor: 43,
         t: "Remontée de 40 m", s: "Plongée profonde, plusieurs paliers possibles, air compté.",
         brief: "Au pied du tombant, à 40 m, après 16 minutes. Chaque minute coûte de l’air : lis bien l’ordinateur." },
-      { id: "free", lvl: "Libre", d0: 0, bt: 0, air: 200, floor: 28,
+      { id: "free", lvl: "Libre", help: 0.6, d0: 0, bt: 0, air: 200, floor: 28,
         t: "Plongée libre", s: "Aucune consigne : descends, explore, remonte. Le débrief dira tout.",
         brief: "Tu es en surface. Fond à 28 m. Fais ta plongée comme tu le sens, puis reviens en surface." }
     ]
@@ -45,13 +45,20 @@
     "sx.ctlT": "Commandes",
     "sx.ctl": [["Gonfler", "Maintiens le bouton (ou ↑) : de l’air entre dans le gilet. Plus tu es profond, plus il en faut."],
       ["Purger", "Maintiens le bouton (ou ↓) : l’air sort du gilet par la purge."],
-      ["Inspirer", "Maintiens (ou Espace) : poumons pleins, tu montes un peu. Ne bloque jamais en remontant !"],
+      ["Inspirer", "Maintiens (ou Espace) : inspiration profonde, tes poumons gonflent (environ +1,5 L) et tu montes doucement. Ne bloque jamais en remontant !"],
+      ["Expirer", "Maintiens (ou E) : expiration longue, poumons presque vides (environ −1,3 L), tu descends doucement."],
+      ["Poumon ballast", "Tes poumons sont un petit gilet : le gilet pour les gros réglages, la respiration pour les petits. Relâche et tu respires normalement."],
       ["Temps ×6", "Accélère le temps pendant un palier (touche F). Il s’arrête dès que tu touches le gilet."]],
-    "sx.keys": "Clavier : ↑ gonfler · ↓ purger · Espace inspirer · F accélérer · Échap pause",
+    "sx.keys": "Clavier : ↑ gonfler · ↓ purger · Espace inspirer · E expirer · F accélérer · Échap pause",
     /* Pendant la plongée */
-    "sx.inf": "Gonfler", "sx.pur": "Purger", "sx.lung": "Inspirer", "sx.ff": "Temps ×6", "sx.vest": "Gilet",
+    "sx.inf": "Gonfler", "sx.pur": "Purger", "sx.lung": "Inspirer", "sx.exh": "Expirer", "sx.lungG": "Poumon ballast", "sx.ff": "Temps ×6", "sx.vest": "Gilet",
     "sx.pause": "Pause", "sx.resume": "Reprendre", "sx.abort": "Abandonner la plongée", "sx.paused": "Plongée en pause",
-    "sx.pc": "Ordinateur de plongée", "sx.goal": "Objectif", "sx.goalShort": "stable {s} s à {d} m, puis palier de sécurité", "sx.breathe": "Il faut respirer : tu relâches.",
+    "sx.pc": "Ordinateur de plongée", "sx.goal": "Objectif", "sx.goalShort": "stable {s} s à {d} m, puis palier de sécurité", "sx.breathe": "Il faut respirer : tu relâches.", "sx.breatheEx": "Il faut reprendre de l’air : tu relâches.",
+    "sx.tipIn": "Poumon ballast : inspiration", "sx.tipEx": "Poumon ballast : expiration",
+    "sx.tipS": "Poumons pleins, tu montes un peu ; poumons vides, tu descends un peu. Effet lent et doux : parfait pour les derniers centimètres.",
+    "sx.tipBrief": "Gilet pour les gros réglages, respiration pour les petits : inspire pour monter un peu, expire pour descendre un peu. Fais une petite correction, puis attends son effet.",
+    "sx.help3": "Aide forte : l’eau freine bien tes mouvements, idéal pour apprendre.", "sx.help2": "Aide moyenne : un peu d’amortissement.", "sx.help1": "Aide légère : presque comme en vrai, anticipe tes réglages.",
+    "sx.gs": "Tenu {n} s sur {s}", "sx.gsOk": "Tenu ! Remonte maintenant.",
     "sx.goalOk": "Objectif atteint", "sx.goalOkS": "Tu as tenu ta profondeur. Maintenant, remonte proprement.",
     "sx.stage": "Coupe de la mer : ton plongeur, la surface, le bateau et le fond",
     /* Débrief */

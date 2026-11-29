@@ -27,7 +27,11 @@
      ================================================================= */
   const M = {
     COMPS: [{ h: 5, R: 2.7 }, { h: 15, R: 2.0 }, { h: 40, R: 1.6 }], N2: 0.79,
-    CAP: 15, SUIT: 6, INF: 4, PUR: 2, LUNG: 1.6, OSC: 0.45, MASS: 200, DRAG: 300, FAST: 12, SAFE: 180,
+    CAP: 15, SUIT: 6, INF: 4, PUR: 2, LUNG: 1.6, LUNG_EX: 1.3, LUNG_T: 0.9, OSC: 0.45, MASS: 200, DRAG: 300, FAST: 12, SAFE: 180,
+    /* 2.12.2 : gonflage et purge progressifs (une petite touche = un petit réglage),
+       amortissement de l'eau (LIN) et aide à la stabilisation propre à chaque mission (HELP × m.help). */
+    RAMP: 1.2, RAMP0: 0.2, LIN: 30, HELP: 150,
+    ramp: x => Math.min(1, M.RAMP0 + (1 - M.RAMP0) * x / M.RAMP),
     P: d => 1 + d / 10,
     /* Lest net hors gilet et combinaison (kg) : le bloc s'allège en se vidant (≈ 2,9 kg d'air pour 200 bar). */
     base: air => -5 - 0.0145 * Math.max(0, air),
@@ -57,29 +61,40 @@
       return { m, id: m.id, d: m.d0, v: 0, vs: 0, t: m.bt * 60, t0: m.bt * 60, L, c: M.ceil(L), air: m.air, bcd: Math.max(0, vb * P), maxD: m.d0, floor: m.floor,
         started: m.d0 > 0, ph: 0, hold: false, holdD0: 0, apnea: [], fast: [], fastAcc: 0, fastD0: 0, fastOpen: null, ceilAcc: 0, ceilOpen: null, ceilEv: [],
         yoyo: 0, lo: Infinity, asc: false, floorHit: null, onFloor: false, safeT: 0, stab: 0, goalOk: false, goalJust: false, hadDeco: M.ceil(L) > 0.05,
-        prof: [[m.bt * 60, m.d0, M.ceil(L)]], lastS: m.bt * 60, exh: 0, done: false, why: null };
+        prof: [[m.bt * 60, m.d0, M.ceil(L)]], lastS: m.bt * 60, exh: 0, done: false, why: null,
+        help: m.help == null ? 0.5 : m.help, lung: 0, ex: false, infT: 0, purT: 0 };
     },
-    lift(s) { const P = M.P(s.d); return M.base(s.air) + M.SUIT / P + s.bcd / P + (s.hold ? M.LUNG : s.calm ? 0 : M.OSC * Math.sin(s.ph)); },
-    /* Avance de h secondes. inp = { inf, pur, hold, calm } */
+    /* Poumon ballast : s.lung est l'écart volontaire (inspiration profonde +, expiration forcée −),
+       la respiration normale (petite oscillation) s'efface quand on force l'une ou l'autre. */
+    lift(s) {
+      const P = M.P(s.d), lg = s.lung || 0, norm = s.calm ? 0 : M.OSC * Math.sin(s.ph) * (1 - Math.min(1, Math.abs(lg) / M.LUNG));
+      return M.base(s.air) + M.SUIT / P + s.bcd / P + lg + norm;
+    },
+    damp: s => M.LIN + M.HELP * (s.help || 0),
+    /* Avance de h secondes. inp = { inf, pur, hold (inspirer), ex (expirer), calm } */
     step(s, h, inp) {
       if (s.done) return s;
       inp = inp || {};
       const P = M.P(s.d);
-      if (inp.inf && s.air > 0) { s.bcd += M.INF * h; s.air -= M.INF * h / 12; }
-      if (inp.pur) s.bcd = Math.max(0, s.bcd - M.PUR * P * h);
+      s.infT = inp.inf ? (s.infT || 0) + h : 0; s.purT = inp.pur ? (s.purT || 0) + h : 0;
+      if (inp.inf && s.air > 0) { const q = M.INF * M.ramp(s.infT) * h; s.bcd += q; s.air -= q / 12; }
+      if (inp.pur) s.bcd = Math.max(0, s.bcd - M.PUR * P * M.ramp(s.purT) * h);
       if (s.bcd / P > M.CAP) s.bcd = M.CAP * P; /* soupape de surpression */
       /* Poumons : respiration normale (petite oscillation) ou inspiration bloquée. */
       if (inp.hold && !s.hold) { s.hold = true; s.holdD0 = s.d; s.holdEv = null; }
       if (!inp.hold) s.hold = false;
+      s.ex = !!inp.ex && !s.hold;
+      const lt = s.hold ? M.LUNG : s.ex ? -M.LUNG_EX : 0;
+      s.lung = (s.lung || 0) + (lt - (s.lung || 0)) * Math.min(1, h / M.LUNG_T);
       if (s.hold && s.holdD0 - s.d >= 1) {
         if (!s.holdEv) { s.holdEv = { t: s.t, d: s.holdD0, m: 0 }; s.apnea.push(s.holdEv); }
         s.holdEv.m = Math.max(s.holdEv.m, s.holdD0 - s.d);
       }
       s.calm = !!inp.calm;
       const ph0 = s.ph; s.ph += h * 2 * Math.PI / 4.5;
-      if (!s.hold && Math.sin(ph0) > 0 && Math.sin(s.ph) <= 0) s.exh++;
+      if (!s.hold && !s.ex && Math.sin(ph0) > 0 && Math.sin(s.ph) <= 0) s.exh++;
       /* Archimède, inertie, frottement */
-      const lift = M.lift(s), a = (-lift * 9.81 - M.DRAG * s.v * Math.abs(s.v)) / M.MASS;
+      const lift = M.lift(s), a = (-lift * 9.81 - M.DRAG * s.v * Math.abs(s.v) - M.damp(s) * s.v) / M.MASS;
       s.v += a * h; s.d += s.v * h;
       if (s.d <= 0) { s.d = 0; if (s.v < 0) s.v = 0; }
       if (s.d >= s.floor) { s.d = s.floor; if (s.v > 0) s.v = 0; if (!s.floorHit && s.started) s.floorHit = { t: s.t, d: s.floor }; s.onFloor = true; } else s.onFloor = false;
@@ -246,12 +261,20 @@
         ctx.beginPath(); ctx.ellipse(0, 0, 9, 4, 0, 0, 7); ctx.fill();
         ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(-15, -4 + Math.sin(f.ph) * 2); ctx.lineTo(-15, 4 + Math.sin(f.ph) * 2); ctx.fill(); ctx.restore();
       });
+      /* Repère de l'objectif (mission de stabilisation) : un simple trait, pas de zone colorée */
+      const gl = s.m.goal && !s.goalOk ? s.m.goal.d : null;
+      if (gl != null && Y(gl) > -10 && Y(gl) < H + 10) {
+        ctx.save(); ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1; ctx.setLineDash([6, 6]);
+        ctx.beginPath(); ctx.moveTo(DX() + 70, Y(gl)); ctx.lineTo(W, Y(gl)); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.font = "11px system-ui, sans-serif"; ctx.textAlign = "right"; ctx.fillText(gl + " m", W - 8, Y(gl) - 5); ctx.restore();
+      }
       /* Plongeur */
       const yD = Y(s.d), k = (ppm * 1.8) / 120, ang = clamp(s.v * 0.9, -0.45, 0.45) + (rm ? 0 : Math.sin(S.time * 0.8) * 0.03);
       const fill = clamp(s.bcd / M.P(s.d) / M.CAP, 0, 1);
       drawDiver(yD, k, ang, fill, inp);
       /* Bulles : expiration (sauf poumons bloqués), purge, gonflage */
       if (s.exh !== S.exh) { S.exh = s.exh; const [x, y] = toWorld(50, 6, k, ang, yD); for (let i = 0; i < (rm ? 3 : 7); i++) S.bubbles.push({ x: x + (Math.random() - 0.5) * 6, z: s.d + (y - yD) / ppm - Math.random() * 0.3, r: 1.5 + Math.random() * 2.2, w: Math.random() * 6 }); }
+      if (s.ex && Math.random() < dt * 16) { const [x, y] = toWorld(50, 6, k, ang, yD); S.bubbles.push({ x: x + (Math.random() - 0.5) * 5, z: s.d + (y - yD) / ppm, r: 1.2 + Math.random() * 2, w: Math.random() * 6 }); }
       if (s.calm && !s.hold && Math.random() < dt * 1.2) { const [x] = toWorld(50, 6, k, ang, yD); S.bubbles.push({ x, z: s.d, r: 2, w: 0 }); }
       if (inp.pur && s.bcd > 0.05 && Math.random() < dt * 22) { const [x, y] = toWorld(22, -20, k, ang, yD); S.bubbles.push({ x: x + (Math.random() - 0.5) * 8, z: s.d + (y - yD) / ppm, r: 3 + Math.random() * 4, w: Math.random() * 6 }); }
       if (inp.inf && Math.random() < dt * 30) { const [x, y] = toWorld(26, -14, k, ang, yD); S.hiss.push({ x, y, l: 0.35, vx: (Math.random() - 0.5) * 40, vy: -20 - Math.random() * 30 }); }
@@ -351,7 +374,7 @@
       ctx.fillStyle = "#3d434d"; ctx.beginPath(); ctx.arc(49, 5, 3.5, 0, 7); ctx.fill();
       ctx.strokeStyle = "#3d434d"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(48, 6); ctx.quadraticCurveTo(38, 14, 28, -14); ctx.stroke();
       /* poumons pleins : petit halo sur la poitrine */
-      if (s.hold) { ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(14, 2, 12, 8, 0, 0, 7); ctx.stroke(); }
+      if (s.lung > 0.3) { ctx.strokeStyle = `rgba(255,255,255,${0.5 * s.lung / M.LUNG})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(14, 2, 12, 8, 0, 0, 7); ctx.stroke(); }
       ctx.restore();
     }
     return S;
@@ -361,7 +384,7 @@
      Écran
      ================================================================= */
   let R = null; /* partie en cours : { s, scene, k, ff, paused, begun, raf, ... } */
-  const KEYS = { ArrowUp: "inf", i: "inf", I: "inf", "+": "inf", ArrowDown: "pur", p: "pur", P: "pur", "-": "pur", " ": "hold" };
+  const KEYS = { ArrowUp: "inf", i: "inf", I: "inf", "+": "inf", ArrowDown: "pur", p: "pur", P: "pur", "-": "pur", " ": "hold", e: "ex", E: "ex", x: "ex", X: "ex" };
   const PC = {
     html: () => `<div class="sx-pc" role="group" aria-label="${t("sx.pc")}"><div class="sx-lcd">
       <div class="sx-l1"><small>PROF</small><b id="sxD">0,0</b><i>m</i></div>
@@ -389,7 +412,7 @@
     }
   };
   const stop = () => { if (R && R.raf) { cancelAnimationFrame(R.raf); R.raf = null; } };
-  const release = () => { if (R) R.k = { inf: false, pur: false, hold: false }; document.querySelectorAll(".sx-btn.on").forEach(b => b.classList.remove("on")); };
+  const release = () => { if (R) R.k = { inf: false, pur: false, hold: false, ex: false }; document.querySelectorAll(".sx-btn.on").forEach(b => b.classList.remove("on")); };
   /* Son discret du gilet (souffle filtré), seulement avec le son activé. */
   const hiss = { n: null, kind: null,
     on(kind) {
@@ -430,9 +453,9 @@
         const dm = u.$(".sx-demo", el); if (dm) { const q = id => dm.querySelector(id); q("#sxD").textContent = demo.d; q("#sxT").textContent = demo.t; q("#sxM").textContent = demo.max; q("#sxV").textContent = demo.v; q("#sxArw").textContent = "▲"; q("#sxA").textContent = demo.air; q("#sxTp").textContent = demo.temp; q("#sxS").innerHTML = `<small>${demo.main.l}</small><b>${demo.main.v}</b><small class="sx-tts">${demo.main.x}</small>`; dm.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); }
         u.$$(".sx-mis", el).forEach(b => b.onclick = () => { fx.sfx.tap(); start(b.dataset.m); });
       };
-      const start = id => { stop(); const s = M.make(id); R = { s, k: { inf: false, pur: false, hold: false }, ff: false, paused: true, begun: false, raf: null, holdReal: 0, acc: 0 }; play(); };
+      const start = id => { stop(); const s = M.make(id); R = { s, k: { inf: false, pur: false, hold: false, ex: false }, ff: false, paused: true, begun: false, raf: null, holdReal: 0, acc: 0 }; play(); };
       const ov = (html) => { const o = u.$(".sx-ov", el); if (!o) return; o.innerHTML = html; o.hidden = !html; };
-      const brief = () => ov(`<div class="sx-ovc"><p class="eyebrow">${esc(R.s.m.lvl)} · ${esc(R.s.m.t)}</p><p class="small">${esc(R.s.m.brief)}</p>${R.s.m.goal ? `<p class="small"><b>${t("sx.goal")} :</b> ${esc(R.s.m.s)}</p>` : ""}<button class="btn block" id="sxGo">${AA.icon("play")} ${t("sx.go")}</button></div>`);
+      const brief = () => ov(`<div class="sx-ovc"><p class="eyebrow">${esc(R.s.m.lvl)} · ${esc(R.s.m.t)}</p><p class="small">${esc(R.s.m.brief)}</p>${R.s.m.goal ? `<p class="small"><b>${t("sx.goal")} :</b> ${esc(R.s.m.s)}</p>` : ""}<p class="small sx-tip">${AA.icon("lungs")} <span>${t("sx.tipBrief")}</span></p><p class="xs muted sx-help">${R.s.help >= 0.8 ? t("sx.help3") : R.s.help >= 0.4 ? t("sx.help2") : t("sx.help1")}</p><button class="btn block" id="sxGo">${AA.icon("play")} ${t("sx.go")}</button></div>`);
       const pauseOv = () => ov(`<div class="sx-ovc"><h3>${t("sx.paused")}</h3><button class="btn block" id="sxRes">${AA.icon("play")} ${t("sx.resume")}</button><button class="btn ghost block" id="sxAb">${AA.icon("close")} ${t("sx.abort")}</button></div>`);
       const setPause = p => {
         if (!R || R.s.done) return; R.paused = p; release(); hiss.off();
@@ -444,7 +467,14 @@
         if (!R || R.paused || R.s.done) return;
         if (R.k[k] === on) return; R.k[k] = on;
         const b = u.$(`.sx-btn[data-k="${k}"]`, el); if (b) b.classList.toggle("on", on);
-        if (on) { setFF(false); if (k === "hold") R.holdReal = 0; }
+        if (on) {
+          setFF(false);
+          if (k === "hold" || k === "ex") {
+            R.holdReal = 0; if (k === "hold" && R.k.ex) press("ex", false); if (k === "ex" && R.k.hold) press("hold", false);
+            /* Info-bulle la première fois : à quoi sert le poumon ballast */
+            R.tips = R.tips || {}; if (!R.tips[k]) { R.tips[k] = true; fx.toast(t(k === "hold" ? "sx.tipIn" : "sx.tipEx"), t("sx.tipS"), "lungs"); }
+          }
+        }
         if (k === "inf" || k === "pur") { if (R.k.inf) hiss.on("inf"); else if (R.k.pur) hiss.on("pur"); else hiss.off(); }
       };
       const play = () => {
@@ -453,19 +483,19 @@
           <div class="sx-stage" id="sxStage">
             <canvas class="sx-cv" role="img" aria-label="${t("sx.stage")}"></canvas>
             ${PC.html()}
-            ${s.m.goal ? `<p class="sx-goal xs"><b>${t("sx.goal")}</b> ${t("sx.goalShort", { s: s.m.goal.s, d: s.m.goal.d })}</p>` : ""}
+            ${s.m.goal ? `<p class="sx-goal xs"><b>${t("sx.goal")}</b> ${t("sx.goalShort", { s: s.m.goal.s, d: s.m.goal.d })}<span class="sx-gs" id="sxGs"></span></p>` : ""}
             <button class="sx-ff" id="sxFF" aria-pressed="false">${AA.icon("timer")} <span>${t("sx.ff")}</span></button>
             <div class="sx-ov" hidden></div>
           </div>
           <div class="sx-ctl">
             <button class="sx-btn pur" data-k="pur"><span class="sx-ico" aria-hidden="true">▼</span><b>${t("sx.pur")}</b></button>
-            <button class="sx-btn lung" data-k="hold">${AA.icon("lungs")}<b>${t("sx.lung")}</b></button>
+            <div class="sx-lungs" role="group" aria-label="${t("sx.lungG")}"><button class="sx-btn lung" data-k="hold">${AA.icon("lungs")}<b>${t("sx.lung")}</b></button><button class="sx-btn lung ex" data-k="ex"><span class="sx-ico" aria-hidden="true">○</span><b>${t("sx.exh")}</b></button></div>
             <button class="sx-btn inf" data-k="inf"><span class="sx-ico" aria-hidden="true">▲</span><b>${t("sx.inf")}</b><span class="sx-vg" aria-hidden="true"><i id="sxVg"></i></span></button>
           </div>
           <p class="xs muted sx-keys">${t("sx.keys")}</p>`;
         const cv = u.$(".sx-cv", el); R.scene = Scene(cv, s); R.scene.resize();
         if (window.ResizeObserver) { R.ro = new ResizeObserver(() => { if (R && R.scene) { R.scene.resize(); if (R.paused) R.scene.draw(0, R.k); } }); R.ro.observe(cv); }
-        R.scene.draw(0, R.k); PC.update(el, s); vest();
+        R.scene.draw(0, R.k); PC.update(el, s); vest(); goalTxt();
         u.$("#sxBack", el).onclick = e => { e.preventDefault(); if (!R.begun) { R = null; intro(); } else if (AA.router.leave && !window.AA_NOGUARD) AA.router.leave("jeux"); else { R = null; intro(); } };
         u.$("#sxPause", el).onclick = () => { if (!R.begun) return; fx.sfx.tap(); setPause(!R.paused); };
         u.$("#sxFF", el).onclick = () => { if (!R.begun || R.paused) return; fx.sfx.tap(); setFF(!R.ff); };
@@ -482,6 +512,12 @@
         u.on(el, "click", "#sxAb", () => { M.end(R.s, "abort"); finish(); });
         if (!R.begun) brief(); else if (R.paused) pauseOv(); else loop();
       };
+      /* Progression de l'objectif : combien de secondes tenues (rien de rouge, juste un compteur) */
+      const goalTxt = () => {
+        const b = u.$("#sxGs", el), s = R && R.s, g = s && s.m.goal; if (!b || !g) return;
+        const x = s.goalOk ? t("sx.gsOk") : t("sx.gs", { n: Math.floor(s.stab), s: g.s });
+        if (b.textContent !== x) b.textContent = x;
+      };
       const vest = () => { const v = u.$("#sxVg", el); if (v && R) v.style.height = Math.round(clamp(R.s.bcd / M.P(R.s.d) / M.CAP, 0, 1) * 100) + "%"; };
       const loop = () => {
         stop(); let last = 0;
@@ -490,13 +526,13 @@
           const dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
           const s = R.s;
           if (!R.paused && !s.done) {
-            if (R.k.hold) { R.holdReal += dt; if (R.holdReal > 8) { press("hold", false); fx.toast(t("sx.breathe"), "", "lungs"); } }
-            let sim = dt * (R.ff ? 6 : 1); const inp = { inf: R.k.inf, pur: R.k.pur, hold: R.k.hold, calm: R.ff };
+            if (R.k.hold || R.k.ex) { R.holdReal += dt; if (R.holdReal > 8) { const k = R.k.hold ? "hold" : "ex"; press(k, false); fx.toast(t(k === "hold" ? "sx.breathe" : "sx.breatheEx"), "", "lungs"); } }
+            let sim = dt * (R.ff ? 6 : 1); const inp = { inf: R.k.inf, pur: R.k.pur, hold: R.k.hold, ex: R.k.ex, calm: R.ff };
             while (sim > 1e-6 && !s.done) { const h = Math.min(0.04, sim); M.step(s, h, inp); sim -= h; }
             if (s.goalJust) { s.goalJust = false; fx.sfx.ok(); fx.toast(t("sx.goalOk"), t("sx.goalOkS"), "target"); }
           }
           R.scene.draw(dt, R.k);
-          R.acc += dt; if (R.acc > 0.25) { R.acc = 0; PC.update(el, s); vest(); }
+          R.acc += dt; if (R.acc > 0.25) { R.acc = 0; PC.update(el, s); vest(); goalTxt(); }
           if (s.done) return finish();
           R.raf = requestAnimationFrame(f);
         };

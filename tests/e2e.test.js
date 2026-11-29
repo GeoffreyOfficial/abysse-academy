@@ -490,7 +490,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
             while (!s.done && g++ < 400000) { const st = M.plan(s.L, s.d).stops[0], goal = s.m.goal;
               if (down && (goal ? s.goalOk : s.t > 600)) down = false;
               const tg = down ? (goal ? goal.d : 20) : st ? st.d : s.maxD > 10 && s.safeT < 180 ? 5 : 0;
-              const want = fast ? 20 : Math.max(down ? -15 : -9, Math.min(9, (s.d - tg) * 3)), v = want / 60, ld = Math.sign(v) * 300 * v * v / 9.81, lf = M.lift(s);
+              const want = fast ? 20 : Math.max(down ? -15 : -9, Math.min(9, (s.d - tg) * 3)), v = want / 60, ld = Math.sign(v) * (300 * v * v + M.damp(s) * Math.abs(v)) / 9.81, lf = M.lift(s);
               M.step(s, 0.04, { inf: lf < ld - 0.15, pur: lf > ld + 0.15 }); }
             return { s, p0, d: M.debrief(s) }; };
           const ok = ["stab", "n2", "deep"].map(id => pilot(id)), rush = pilot("n2", true);
@@ -498,11 +498,18 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
           const r = M.make("n2"); r.bcd += 6; for (let i = 0; i < 1500 && !r.done; i++) M.step(r, 0.04, {});
           /* apnée en remontant */
           const a = M.make("n2"); a.bcd += 3; for (let i = 0; i < 600; i++) M.step(a, 0.04, { hold: true });
-          return { scores: ok.map(x => x.d.score), deco: ok[1].p0.stops.length > 0 && ok[2].p0.stops.length >= 2, noDeco: ok[0].p0.stops.length === 0,
+          /* 2.12.2 : poumon ballast dans les deux sens, gonflage fin, aide à la stabilisation */
+          const neutral = (id, dd) => { const s = M.make(id), P = M.P(dd); s.d = dd; s.v = 0; s.started = true; s.bcd = -(M.base(s.air) + M.SUIT / P) * P; return s; };
+          const li = neutral("stab", 12), le = neutral("stab", 12); for (let i = 0; i < 150; i++) { M.step(li, 0.04, { hold: true }); M.step(le, 0.04, { ex: true }); }
+          const tap = neutral("stab", 12), b0 = tap.bcd; for (let i = 0; i < 5; i++) M.step(tap, 0.04, { inf: true });
+          const drift = neutral("stab", 12); drift.bcd += 0.3 * M.P(12); let dev = 0; for (let i = 0; i < 500; i++) { M.step(drift, 0.04, {}); dev = Math.max(dev, Math.abs(drift.d - 12)); }
+          const lungs = li.d < 11.9 && le.d > 12.1 && !le.apnea.length && le.lung < -1, fine = (tap.bcd - b0) / M.P(12) < 0.2, easy = dev < 1;
+          return { lungs, fine, easy, scores: ok.map(x => x.d.score), deco: ok[1].p0.stops.length > 0 && ok[2].p0.stops.length >= 2, noDeco: ok[0].p0.stops.length === 0,
             rush: rush.d.faults.map(f => f.k), runaway: r.vs > 12 || r.fast.length > 0, apnea: a.apnea.length > 0 }; });
         ok(sim.scores.every(x => x >= 90), `simulateur : une remontée propre (vitesse, paliers, sécurité) donne 90+ sur chaque mission (${sim.scores.join(", ")})`);
         ok(sim.deco && sim.noDeco, "simulateur : paliers obligatoires après 30 m et 40 m, aucun après la plongée à 12 m");
         ok(sim.rush.includes("skip") && sim.rush.includes("fast"), "simulateur : remonter d’un trait = palier sauté et remontée trop rapide au débrief");
+        ok(sim.lungs && sim.fine && sim.easy, "simulateur : inspirer fait monter, expirer fait descendre (sans faute d’apnée), une touche de gonflage est fine, et la mission N1 dérive lentement");
         ok(sim.runaway && sim.apnea, "simulateur : le gilet se dilate et la remontée s’emballe ; respiration bloquée en remontant détectée");
         await p.evaluate(() => { location.hash = "#/palier"; }); await p.waitForSelector(".sx-mis", { state: "attached" });
         ok((await p.$$(".sx-mis")).length === 4 && /fictif/.test(await p.textContent(".sx-fict")), "simulateur : 4 missions et mention « modèle fictif »");
@@ -515,6 +522,8 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         const pb = await (await p.$('.sx-btn[data-k="inf"]')).boundingBox(), bcd0 = await p.evaluate(() => AA.dive.state().bcd);
         await p.mouse.move(pb.x + pb.width / 2, pb.y + pb.height / 2); await p.mouse.down(); await p.waitForFunction(b => AA.dive.state().bcd > b + 1, bcd0, { timeout: 5000 }).catch(() => {}); await p.mouse.up();
         ok(await p.evaluate(b => AA.dive.state().bcd > b + 1 && !AA.dive.run().k.inf, bcd0), "simulateur : bouton « Gonfler » maintenu puis relâché");
+        await p.keyboard.down("e"); await p.waitForTimeout(400); const exOn = await p.evaluate(() => AA.dive.state().ex && !!document.querySelector('.sx-btn[data-k="ex"].on')); await p.keyboard.up("e");
+        ok(exOn && await p.evaluate(() => !AA.dive.run().k.ex && /Tenu \d+ s sur 20/.test(document.querySelector("#sxGs").textContent)), "simulateur : bouton « Expirer » (touche E) et compteur de stabilisation");
         await p.evaluate(() => { const s = AA.dive.state(); s.maxD = 12; s.d = 0.3; s.v = -0.3; s.started = true; });
         ok(await p.waitForSelector(".sx-chart", { state: "attached", timeout: 5000 }).then(() => true, () => false) && await p.$(".sx-fault") && await p.evaluate(() => (AA.S.games.palier || {}).m.stab != null), "simulateur : débrief avec profil, erreurs expliquées, score enregistré");
         /* Chasse aux erreurs. */
