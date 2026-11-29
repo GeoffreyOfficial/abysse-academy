@@ -641,6 +641,10 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         await p.goto(URL + "#/profile"); ok(await p.waitForSelector('.aq3[href="#/aquarium"]', { state: "attached", timeout: 5000 }).then(() => true, () => false), "profil : l’aquarium est rangé dans la collection");
         await p.goto(URL + "#/aquarium"); ok(await p.waitForSelector('.pagehead a.closebtn[href="#/profile"]', { state: "attached", timeout: 5000 }).then(() => true, () => false), "aquarium : retour vers le profil");
         await p.goto(URL + "#/home"); ok(await p.waitForSelector(".gx-home", { state: "attached", timeout: 5000 }).then(() => true, () => false) && !(await p.$(".wk-card")), "accueil calme : une seule petite carte Jeux");
+        { const c0 = await p.evaluate(() => { const f = AA.game.claimable0; AA.game.claimable0 = () => 2; return !!f; });
+          const lbl = async (r, sel) => { await p.goto(URL + "#/" + r); await p.waitForSelector(sel, { state: "attached", timeout: 5000 }); return p.evaluate(s => { const c = document.querySelector(s + " .gx-claim"); return c ? c.textContent.trim() : ""; }, sel); };
+          const a = await lbl("train", ".gm-entry"), h = await lbl("home", ".gx-home");
+          ok(c0 && /2 récompenses à récupérer/.test(a) && /2 récompenses à récupérer/.test(h) && !(await p.$(".gx-home > .chip")), "carte Jeux : le compteur dit ce qu’il compte (« 2 récompenses à récupérer », pas un « 2 » seul)"); }
         await p.evaluate(() => AA.tour.start(0)); ok(await p.waitForSelector(".tour .tour-card", { state: "attached", timeout: 5000 }).then(() => true, () => false) && (await p.$$(".tour-dots button")).length === await p.evaluate(() => AA.tour.STEPS.length), "visite guidée : s’ouvre avec ses étapes");
         await p.click('[data-tour="next"]'); await p.waitForTimeout(250); ok(await p.evaluate(() => AA.S.tour.step === 1 && !document.querySelector(".tour.free")), "visite : étape suivante, menu mis en lumière");
         await p.click('[data-tour-go="6"]'); await p.waitForTimeout(250); ok(await p.evaluate(() => AA.S.tour.step === 6), "visite : saut direct à une étape");

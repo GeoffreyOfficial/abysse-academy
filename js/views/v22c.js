@@ -55,15 +55,17 @@
       </div>`);
     u.$$("[data-gxj]", el).forEach(a => a.onclick = e => { e.preventDefault(); const x = document.getElementById(a.dataset.gxj); if (x) x.scrollIntoView({ behavior: "smooth", block: "start" }); });
   });
+  /* 2.12.1 : le compteur dit ce qu'il compte (avant, un « 2 » seul sous l'icône des Jeux). */
+  const claimChip = n => `<span class="chip gold gx-claim">${AA.icon("trophy")} ${t("gx.claim", { n })}</span>`;
   /* Entraîner : la carte d'entrée dit tout ce que contient l'espace Jeux. */
-  wrap("train", el => { const s = u.$(".gm-entry .small", el); if (s) s.textContent = t("gx.tileS"); const d = daily(), e = u.$(".gm-entry", el); if (e && d.claim && !u.$(".chip", e)) e.insertAdjacentHTML("beforeend", `<span class="chip gold">${d.claim}</span>`); });
+  wrap("train", el => { const s = u.$(".gm-entry .small", el); if (s) s.textContent = t("gx.tileS"); const d = daily(), e = u.$(".gm-entry", el); const g = e && u.$(".grow", e); if (g && d.claim && !u.$(".gx-claim", e)) g.insertAdjacentHTML("beforeend", claimChip(d.claim)); });
 
   /* Accueil : une seule petite carte, calme, en bas de la colonne. */
   wrap("home", el => {
     const side = u.$(".col-side", el); if (!side || u.$(".gx-home", el)) return;
     const d = daily();
     side.insertAdjacentHTML("beforeend", `<a class="card gx-home" href="#/jeux"><span class="medal">${AA.icon("swords")}</span><span class="grow"><b>${t("gx.homeT")}</b>
-      <span class="xs muted">${t("gx.homeS", { dq: d.dq, dqn: d.dqn, wk: d.wk, wkn: d.wkn })}${d.ev ? " · " + esc(d.ev.title) : ""}</span></span>${d.claim ? `<span class="chip gold">${d.claim}</span>` : ""}${AA.icon("next")}</a>`);
+      <span class="xs muted">${t("gx.homeS", { dq: d.dq, dqn: d.dqn, wk: d.wk, wkn: d.wkn })}${d.ev ? " · " + esc(d.ev.title) : ""}</span>${d.claim ? claimChip(d.claim) : ""}</span>${AA.icon("next")}</a>`);
   });
 
   /* ---------- Visite guidée ---------- */

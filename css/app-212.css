@@ -97,3 +97,7 @@ html.in-session .sx-stage{height:clamp(260px,calc(100svh - 190px),700px)}
 .sx-ovc .sx-silent svg{width:16px;height:16px}
 /* Compteurs des aventures par monde (« 0/2 ») */
 .st-group>span:last-child{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 2.12.1 : pastille « n récompenses à récupérer » dans la carte Jeux (Entraîner, Accueil) */
+.gx-claim{justify-self:start;align-self:start;margin-top:4px;gap:4px;max-width:100%;text-align:left}
+.gx-claim svg{width:14px;height:14px;flex:0 0 auto}
