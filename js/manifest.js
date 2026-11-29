@@ -4,7 +4,7 @@
    index.html charge les mêmes fichiers avec des balises <script>.
    ===================================================================== */
 var AA_FILES = {
-  css: ["assets/fonts/fonts.css", "css/tokens.css", "css/app.css", "css/app-11.css", "css/app-20.css", "css/app-22.css", "css/app-24.css", "css/app-212.css", "css/app-213.css"],
+  css: ["assets/fonts/fonts.css", "css/tokens.css", "css/app.css", "css/app-11.css", "css/app-20.css", "css/app-22.css", "css/app-24.css", "css/app-212.css", "css/app-213.css", "css/app-214.css"],
   js: [
     "js/core/ns.js", "js/core/i18n.js", "js/core/store.js", "js/core/content.js", "js/ui/icons.js", "js/ui/creatures.js", "js/ui/avatar.js", "js/ui/reset.js", "js/core/a11y.js",
     "js/core/fx.js", "js/ui/scene.js", "js/ui/gestures.js", "js/core/game.js", "js/core/path.js", "js/core/router.js", "js/ui/ui.js", "js/core/pwa.js", "js/core/sync.js",
@@ -13,7 +13,7 @@ var AA_FILES = {
     "locales/fr.js",
     "content/fr/worlds.js", "content/fr/decouverte.js", "content/fr/n1.js", "content/fr/n2.js", "content/fr/rifap.js", "content/fr/e1.js", "content/fr/n3.js", "content/fr/n4.js", "content/fr/cards.js", "content/fr/computer.js",
     "content/fr/scenarios.js", "content/fr/generators.js", "content/fr/generators-plus.js", "content/fr/diagrams.js", "content/fr/progress.js",
-    "content/fr/aquarium.js", "content/fr/companions.js", "content/fr/methods.js", "content/fr/glossary.js", "content/fr/story.js", "content/fr/pitfalls.js", "content/fr/help.js", "content/fr/lessons-plus.js", "content/fr/cursus.js", "content/fr/deep-n3.js", "content/fr/deep-n4.js", "content/fr/deep-rifap-e1.js", "content/fr/diagrams-plus.js", "content/fr/deep-audit.js", "content/fr/v19.js", "content/fr/v20.js", "content/fr/v20-art.js", "content/fr/search2.js", "content/fr/v22.js", "content/fr/v22b.js", "content/fr/n3-plus.js", "content/fr/n4-plus.js", "content/fr/e1-plus.js", "content/fr/e2-plus.js", "content/fr/rifap-nx-plus.js", "content/fr/n2-ordi.js", "content/fr/enrich-24.js", "content/fr/q25.js", "content/fr/qcm-audit.js", "content/fr/story-audit.js", "content/fr/stories-24.js", "content/fr/boss-quests.js", "content/fr/procs.js", "content/fr/sigles.js", "content/fr/games29.js", "content/fr/games211.js", "content/fr/stories-29.js", "content/fr/qcm-audit29.js", "content/fr/sim212.js", "content/fr/tier213.js",
+    "content/fr/aquarium.js", "content/fr/companions.js", "content/fr/methods.js", "content/fr/glossary.js", "content/fr/story.js", "content/fr/pitfalls.js", "content/fr/help.js", "content/fr/lessons-plus.js", "content/fr/cursus.js", "content/fr/deep-n3.js", "content/fr/deep-n4.js", "content/fr/deep-rifap-e1.js", "content/fr/diagrams-plus.js", "content/fr/deep-audit.js", "content/fr/v19.js", "content/fr/v20.js", "content/fr/v20-art.js", "content/fr/search2.js", "content/fr/v22.js", "content/fr/v22b.js", "content/fr/n3-plus.js", "content/fr/n4-plus.js", "content/fr/e1-plus.js", "content/fr/e2-plus.js", "content/fr/rifap-nx-plus.js", "content/fr/n2-ordi.js", "content/fr/enrich-24.js", "content/fr/q25.js", "content/fr/qcm-audit.js", "content/fr/story-audit.js", "content/fr/stories-24.js", "content/fr/boss-quests.js", "content/fr/procs.js", "content/fr/sigles.js", "content/fr/games29.js", "content/fr/games211.js", "content/fr/stories-29.js", "content/fr/qcm-audit29.js", "content/fr/sim212.js", "content/fr/tier213.js", "content/fr/stories-214.js",
     "js/app.js"
   ]
 };

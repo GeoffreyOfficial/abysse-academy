@@ -37,6 +37,7 @@
       case "signes": return sub ? null : g.best != null ? Math.round(g.best * 10) : null;
       case "sauvetage": return sub ? ((g.by || {})[sub] != null ? 75 : null) : g.n ? 75 : null;
       case "incident": return sub ? null : g.best != null ? Math.round(g.best / 5 * 100) : null;
+      case "story": { const r = sub && (AA.S.story || {})[sub]; if (!r) return null; return r.done ? (r.stars >= 3 ? 100 : r.stars === 2 ? 75 : 50) : r.bad ? 25 : null; }
       case "scen": { const v = sub && (AA.S.scen || {})[sub]; return v === 1 ? 100 : v === 0 ? 50 : null; }
     }
     return null;

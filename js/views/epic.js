@@ -163,7 +163,7 @@
           if (key !== lastNode && !c.fb) {
             lastNode = key; const k = c.steps + 1;
             const d = document.createElement("div"); d.className = "ep-chap" + (reduced() ? " rm" : ""); d.setAttribute("aria-hidden", "true");
-            d.innerHTML = `<span>${t("ep.chap", { n: k })}</span><b>${depth ? "−" + depth + " m" : t("story.surface")}</b>`;
+            d.innerHTML = `<span>${c.phL ? esc(c.phL) : t("ep.chap", { n: k })}</span><b>${depth ? "−" + depth + " m" : t("story.surface")}</b>`;
             sc.appendChild(d); setTimeout(() => d.remove(), 1700);
           }
         }

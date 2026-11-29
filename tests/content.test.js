@@ -152,15 +152,42 @@ section("Aventures");
 C.stories.forEach(s => {
   ok(s.nodes[s.start], `${s.id} : scène de départ absente`);
   const seen = new Set(), stack = [s.start];
-  while (stack.length) { const id = stack.pop(); if (seen.has(id)) continue; seen.add(id); const n = s.nodes[id]; if (!n) { ok(false, `${s.id} : scène ${id} absente`); continue; } (n.choices || []).forEach(c => c.go && stack.push(c.go)); }
+  while (stack.length) { const id = stack.pop(); if (seen.has(id)) continue; seen.add(id); const n = s.nodes[id]; if (!n) { ok(false, `${s.id} : scène ${id} absente`); continue; } (n.choices || []).forEach(c => c.go && stack.push(c.go)); if (n.calc && n.calc.go) stack.push(n.calc.go); }
   ok(Object.keys(s.nodes).every(id => seen.has(id)), `${s.id} : scènes inaccessibles`);
   ok([...seen].some(id => s.nodes[id] && s.nodes[id].end), `${s.id} : pas de fin atteignable`);
   Object.entries(s.nodes).forEach(([id, n]) => {
     if (n.end) return;
+    if (n.calc) { /* 2.14 : scène de calcul à taper */
+      const k = n.calc; ok(typeof k.a === "number" && isFinite(k.a), `${s.id}/${id} : réponse du calcul absente`); ok(k.e && k.e.length > 30, `${s.id}/${id} : explication du calcul absente`);
+      ok(k.go && s.nodes[k.go], `${s.id}/${id} : le calcul doit mener quelque part`); ok(!k.m || C.byId[k.m], `${s.id}/${id} : module ${k.m} inconnu`); ok(!n.choices, `${s.id}/${id} : calcul ET choix`);
+      ok(k.e.includes(String(k.a).replace(".", ",")), `${s.id}/${id} : l’explication doit donner le résultat ${k.a}`);
+      return;
+    }
     ok(n.choices && n.choices.filter(c => c.ok).length === 1, `${s.id}/${id} : exactement un bon choix attendu`);
     n.choices.forEach(c => { ok(c.e, `${s.id}/${id} : explication manquante`); ok(!c.m || C.byId[c.m], `${s.id}/${id} : module ${c.m} inconnu`); ok(!c.ok || c.go, `${s.id}/${id} : le bon choix doit mener quelque part`); });
   });
 });
+
+section("Aventures wahou (2.14)");
+{
+  const N2 = ["n2-moines", "n2-epave"].map(id => C.storyById[id]);
+  ok(N2.every(Boolean), "deux nouvelles aventures N2");
+  N2.filter(Boolean).forEach(s => {
+    const nodes = Object.values(s.nodes), main = []; let id = s.start; const seen = new Set();
+    while (s.nodes[id] && !s.nodes[id].end && !seen.has(id)) { seen.add(id); main.push(s.nodes[id]); const n = s.nodes[id]; id = n.calc ? n.calc.go : n.choices.find(c => c.ok).go; }
+    ok(main.length >= 10, `${s.id} : au moins 10 décisions (${main.length})`);
+    ok(main.filter(n => n.calc).length >= 2, `${s.id} : au moins 2 calculs à taper`);
+    ok(nodes.some(n => n.alt) && nodes.some(n => n.end && n.bad), `${s.id} : une conséquence rattrapable et une fin ratée`);
+    ok(nodes.filter(n => !n.end).every(n => typeof n.air === "number"), `${s.id} : l’air est donné à chaque scène`);
+    /* l'air ne remonte jamais le long du chemin principal */
+    ok(main.every((n, i) => !i || n.air <= main[i - 1].air), `${s.id} : le manomètre ne remonte pas`);
+    ok(main.every(n => (n.depth || 0) <= s.lim), `${s.id} : le chemin principal respecte la limite du jour`);
+    ok(main[0].depth === 0 && main[main.length - 1].depth === 0 && Math.max(...main.map(n => n.depth || 0)) >= 15, `${s.id} : préparation en surface, fond, retour en surface`);
+  });
+  const b = C.storyById["boss-n2"];
+  ok(b && Object.values(b.nodes).filter(n => n.calc).length >= 2 && Object.values(b.nodes).some(n => n.alt), "quête du boss N2 : 2 calculs et une conséquence");
+  ok(AA.t("aw.go") !== "aw.go" && AA.t("tq.g.story") !== "tq.g.story", "textes 2.14 présents");
+}
 
 section("Mises en situation (2.9)");
 {

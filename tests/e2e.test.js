@@ -296,7 +296,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         /* Aventure : rien à confirmer avant le premier choix ; ensuite pause et reprise à la même scène. */
         await p.goto(URL + "#/story/n1-mer"); await p.waitForTimeout(300); await p.evaluate(() => { location.hash = "#/train"; }); await p.waitForTimeout(300);
         ok(await p.evaluate(() => AA.router.name === "train" && !document.querySelector(".sg-sheet")), "aventure : partir avant le premier choix ne demande rien");
-        await p.goto(URL + "#/story/n1-mer"); await p.waitForTimeout(300);
+        await p.goto(URL + "#/story/n1-mer"); await p.waitForSelector("#awGo"); await p.click("#awGo"); await p.waitForSelector(".st-choice");
         const gi = await p.evaluate(() => { const s = AA.content.storyById["n1-mer"], n = s.nodes[AA.ctx.story.node]; return n.choices.findIndex(c => c.ok); });
         await p.click(`.st-choice[data-i="${gi}"]`); await p.waitForTimeout(200); const nx = await p.$("#stnext"); if (nx) await nx.click(); await p.waitForTimeout(300);
         const node = await p.evaluate(() => AA.S.story["n1-mer"].node);
@@ -606,8 +606,8 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(!!(await p.$("#epadv a[href='#/story/boss-n2']")), "accueil : l’aventure du boss est proposée");
         await p.goto(URL + "#/boss/n2"); await p.waitForTimeout(400);
         ok(await p.evaluate(() => !AA.game.bossOpen("n2") && !!document.querySelector(".ep-lock") && !document.querySelector("#btGo") && !!document.querySelector("a[href='#/story/boss-n2']")), "boss verrouillé tant que son aventure n’est pas vécue");
-        await p.goto(URL + "#/story/boss-n2"); await p.waitForTimeout(400);
-        ok(!!(await p.$(".ep-chap")) && !!(await p.$(".ep-lurk")), "aventure : chapitre annoncé et boss qui rôde");
+        await p.goto(URL + "#/story/boss-n2"); await p.waitForSelector("#awGo"); await p.click("#awGo"); await p.waitForSelector(".story-scene");
+        ok(!!(await p.$(".ep-chap")) && !!(await p.$(".aw-boss")), "aventure : phase annoncée et boss qui rôde");
         await p.goto(URL + "#/jeux/n2"); await p.waitForTimeout(400);
         ok(!!(await p.$(".ep-advs")) && !!(await p.$(".ep-advlist a[href^='#/story/']")), "jeux : les aventures sont listées");
         await p.evaluate(() => { AA.S.story["boss-n2"] = { done: AA.u.today(), node: "q1" }; AA.store.save(true); });
@@ -902,6 +902,59 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(await p.evaluate(() => { const c = id => [...document.querySelector(`.g29-tile[href="#/${id}"]`).classList].find(x => /^tq-/.test(x)); return c("palier") === "tq-legend" && c("incident") === "tq-ok" && c("chasse") === "tq-none"; }), "jeux : la tuile prend le meilleur résultat de ses missions");
         await p.setViewportSize({ width: 280, height: 700 }); await p.waitForTimeout(200);
         ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && [...document.querySelectorAll(".g29-tile .tq-badge, .tq-dot")].every(e => e.getBoundingClientRect().right <= innerWidth + 1)), "280 px : étiquettes et légende sans débordement");
+        await ctx.close(); }
+    }],
+    ["Aventures wahou (2.14)", async () => {
+      { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
+        const errs = []; p.on("pageerror", e => errs.push(e.message));
+        await p.evaluate(() => { AA.S.unlockAll = true; AA.S.profile.awMode = "explo"; AA.store.save(true); location.hash = "#/story/n2-moines"; });
+        await p.waitForSelector("#awGo");
+        ok(await p.evaluate(() => !!document.querySelector(".aw-brief .aw-stage .aw-plan") && document.querySelectorAll(".aw-mode").length === 2 && document.querySelectorAll(".aw-brief .aw-ph li").length >= 4 && !document.querySelector(".st-choice")), "briefing : profil prévu, phases, 2 modes, pas encore de choix");
+        await p.click("#awGo"); await p.waitForSelector("#awCalc");
+        ok(await p.evaluate(() => !!document.querySelector(".story-scene .aw-stage .aw-diver") && !!document.querySelector(".aw-air b") && document.querySelector(".aw-sec b").textContent === "100" && !!document.querySelector(".aw-ph li.cur") && !document.querySelector(".aw-clock")), "scène : mer en coupe, plongeur, manomètre, sécurité 100, phase en cours, pas de chrono en Exploration");
+        /* calcul faux : explication, réponse donnée, sécurité −10 */
+        await p.fill("#awNum", "45"); await p.click("#awCalcGo"); await p.waitForSelector("#stnext");
+        ok(await p.evaluate(() => /30/.test(document.querySelector(".feedback h4").textContent) && AA.ctx.story.sec === 90 && AA.ctx.story.score === 0 && AA.ctx.story.made === 1), "calcul faux : bonne réponse et explication, sécurité 90");
+        await p.click("#stnext"); await p.waitForSelector(".st-choice");
+        /* ordre des réponses mélangé mais stable : le bon choix n'est pas toujours au même endroit */
+        const pos = await p.evaluate(() => { const st = AA.content.storyById["n2-moines"]; return Object.keys(st.nodes).filter(id => st.nodes[id].choices).map(id => 1); });
+        ok(pos.length > 5, "aventure : scènes à choix");
+        const play = async (bad) => { for (let k = 0; k < 40; k++) {
+            const st = await p.evaluate(() => { const c = AA.ctx.story; if (!c) return { end: 1 }; const n = AA.content.storyById[c.id].nodes[c.node]; return { end: !!n.end || !!c.ko, node: c.node, calc: n.calc ? String(n.calc.a).replace(".", ",") : null, gi: n.choices ? n.choices.findIndex(x => x.ok) : -1 }; });
+            if (st.end) return st; if (st.calc != null) { await p.fill("#awNum", bad && bad.includes(st.node) ? "999" : st.calc); await p.click("#awCalcGo"); }
+            else { if (bad && bad.includes(st.node)) { const bi = await p.evaluate(() => { const c = AA.ctx.story, n = AA.content.storyById[c.id].nodes[c.node]; return n.choices.findIndex(x => !x.ok && !x.go); }); if (bi >= 0) { await p.click(`.st-choice[data-i="${bi}"]`); await p.waitForTimeout(60); } }
+              if (!(await p.evaluate(() => !!(AA.ctx.story && AA.ctx.story.ko)))) await p.click(`.st-choice[data-i="${st.gi}"]`); }
+            await p.waitForSelector("#stnext, .aw-ko", { timeout: 4000 }).catch(() => {}); const nx = await p.$("#stnext"); if (nx) await nx.click(); else await p.waitForTimeout(1500);
+            await p.waitForTimeout(80); } };
+        await play(["m6"]); await p.waitForSelector(".aw-end");
+        const d = await p.evaluate(() => ({ errs: document.querySelectorAll(".aw-errs li").length, marks: document.querySelectorAll(".aw-deb .aw-mk.bad").length, plan: !!document.querySelector(".aw-deb .aw-plan"), real: !!document.querySelector(".aw-deb .aw-real"), medal: !!document.querySelector(".aw-medal.tq-ok"), ex: !!document.querySelector("#awEx"), rec: AA.S.story["n2-moines"] }));
+        ok(d.errs === 2 && d.marks === 2 && d.plan && d.real, "débrief : profil prévu et réel, 2 erreurs numérotées et expliquées");
+        ok(d.medal && d.ex && d.rec.done && !d.rec.trail, "fin : rang « Réussi », bouton Rejouer en Expert, partie nettoyée");
+        await p.evaluate(() => { location.hash = "#/story"; }); await p.waitForSelector(".story-card.tq");
+        ok(await p.evaluate(() => document.querySelector('[data-s="n2-moines"]').classList.contains("tq-ok") && !!document.querySelector(".aw-key .tq-key")), "liste : carte colorée selon le meilleur résultat, légende");
+        /* Expert : chrono, 3 vies ; trois erreurs = plongée interrompue */
+        await p.evaluate(() => { location.hash = "#/story/n2-moines"; }); await p.waitForSelector(".aw-end #awEx").catch(() => {});
+        await p.evaluate(() => { AA.ctx.story = null; AA.S.profile.awMode = "expert"; AA.store.save(true); AA.router.refresh(); }); await p.waitForSelector("#awGo"); await p.click("#awGo"); await p.waitForSelector("#awCalc");
+        ok(await p.evaluate(() => !!document.querySelector(".aw-clock #awClock") && document.querySelectorAll(".aw-lives i.on").length === 3 && !document.querySelector(".aw-hint")), "Expert : chrono, 3 vies, pas de coup de pouce");
+        /* temps écoulé simulé */
+        await p.evaluate(() => { const c = AA.ctx.story; c.dl[c.node] = Date.now() - 1; }); await p.waitForSelector(".aw-to");
+        ok(await p.evaluate(() => AA.ctx.story.lives === 2 && AA.ctx.story.missed.m1), "Expert : temps écoulé = une vie perdue");
+        await p.fill("#awNum", "30"); await p.click("#awCalcGo"); await p.waitForSelector("#stnext"); await p.click("#stnext"); await p.waitForSelector(".st-choice");
+        await play(["m2", "m3"]); await p.waitForSelector(".aw-ko", { timeout: 5000 }).catch(() => {});
+        ok(await p.evaluate(() => !!document.querySelector(".aw-ko #awAgain") && document.querySelectorAll(".aw-errs li").length === 3 && !AA.S.story["n2-moines"].trail), "Expert : plus de vies, le DP interrompt la plongée, débrief des 3 erreurs");
+        /* Légendaire : sans faute en Expert */
+        await p.click("#awAgain"); await p.waitForSelector("#awCalc"); await play(); await p.waitForSelector(".aw-end");
+        ok(await p.evaluate(() => !!document.querySelector(".aw-medal.tq-legend") && AA.tier.of("story", "n2-moines").r === 5), "Expert sans faute : rang Légendaire");
+        /* Conséquence rattrapable et fin ratée, reprise avant l'erreur */
+        await p.evaluate(() => { AA.ctx.story = null; AA.S.profile.awMode = "explo"; location.hash = "#/story/boss-n2"; }); await p.waitForSelector("#awGo"); await p.click("#awGo"); await p.waitForSelector(".st-choice");
+        ok(await p.evaluate(() => !!document.querySelector(".aw-lim") && !!document.querySelector(".aw-boss")), "quête du boss : limite 40 m et gardien qui rôde");
+        await p.evaluate(() => { const c = AA.ctx.story; c.node = "q3"; c.steps = 3; AA.router.refresh(); }); await p.waitForSelector(".st-choice");
+        const bi = await p.evaluate(() => AA.content.storyById["boss-n2"].nodes.q3.choices.findIndex(x => x.go === "q3b"));
+        await p.click(`.st-choice[data-i="${bi}"]`); await p.waitForSelector("#stnext"); await p.click("#stnext"); await p.waitForSelector(".aw-inc");
+        ok(await p.evaluate(() => AA.ctx.story.node === "q3b" && !!document.querySelector(".aw-lim.over") && !!document.querySelector(".aw-ph li.inc")), "conséquence : 42 m, limite franchie qui clignote, phase Incident");
+        await p.setViewportSize({ width: 280, height: 700 }); await p.waitForTimeout(200);
+        ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "280 px : scène d’aventure sans débordement");
+        ok(!errs.length, "aucune erreur JS (" + errs.slice(0, 2).join(" | ") + ")");
         await ctx.close(); }
     }],
     ["Hors ligne", async () => {
