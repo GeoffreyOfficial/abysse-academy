@@ -411,6 +411,7 @@
       if (box.dataset.h !== html) { box.dataset.h = html; box.innerHTML = html; }
     }
   };
+  const SIDE = "(orientation: landscape) and (max-height: 540px) and (min-width: 560px)"; /* téléphone couché : commandes à droite */
   const stop = () => { if (R && R.raf) { cancelAnimationFrame(R.raf); R.raf = null; } };
   const release = () => { if (R) R.k = { inf: false, pur: false, hold: false, ex: false }; document.querySelectorAll(".sx-btn.on").forEach(b => b.classList.remove("on")); };
   /* Son discret du gilet (souffle filtré), seulement avec le son activé. */
@@ -481,8 +482,8 @@
       };
       const play = () => {
         const s = R.s;
-        el.innerHTML = `<div class="pagehead"><a class="closebtn" href="#/palier" id="sxBack" aria-label="${t("nav.back")}">${AA.icon("back")}</a><h1 class="pagetitle sx-ttl">${esc(s.m.t)}</h1><button class="iconbtn sx-pbtn" id="sxPause" aria-pressed="false" aria-label="${t("sx.pause")}">${AA.icon("pause")}</button></div>
-          <div class="sx-stage" id="sxStage">
+        el.innerHTML = `<div class="pagehead sx-head"><a class="closebtn" href="#/palier" id="sxBack" aria-label="${t("nav.back")}">${AA.icon("back")}</a><h1 class="pagetitle sx-ttl">${esc(s.m.t)}</h1><button class="iconbtn sx-pbtn" id="sxPause" aria-pressed="false" aria-label="${t("sx.pause")}">${AA.icon("pause")}</button></div>
+          <div class="sx-play"><div class="sx-stage" id="sxStage">
             <canvas class="sx-cv" role="img" aria-label="${t("sx.stage")}"></canvas>
             ${PC.html()}
             ${s.m.goal ? `<p class="sx-goal xs"><b>${t("sx.goal")}</b> ${t("sx.goalShort", { s: s.m.goal.s, d: s.m.goal.d })}<span class="sx-gs" id="sxGs"></span></p>` : ""}
@@ -493,8 +494,9 @@
             <button class="sx-btn pur" data-k="pur"><span class="sx-ico" aria-hidden="true">▼</span><b>${t("sx.pur")}</b></button>
             <div class="sx-lungs" role="group" aria-label="${t("sx.lungG")}"><button class="sx-btn lung" data-k="hold">${AA.icon("lungs")}<b>${t("sx.lung")}</b></button><button class="sx-btn lung ex" data-k="ex"><span class="sx-ico" aria-hidden="true">○</span><b>${t("sx.exh")}</b></button></div>
             <button class="sx-btn inf" data-k="inf"><span class="sx-ico" aria-hidden="true">▲</span><b>${t("sx.inf")}</b><span class="sx-vg" aria-hidden="true"><i id="sxVg"></i></span></button>
-          </div>
+          </div></div>
           <p class="xs muted sx-keys">${t("sx.keys")}</p>`;
+        fit();
         const cv = u.$(".sx-cv", el); R.scene = Scene(cv, s); R.scene.resize();
         if (window.ResizeObserver) { R.ro = new ResizeObserver(() => { if (R && R.scene) { R.scene.resize(); if (R.paused) R.scene.draw(0, R.k); } }); R.ro.observe(cv); }
         R.scene.draw(0, R.k); PC.update(el, s); vest(); goalTxt();
@@ -509,10 +511,25 @@
           b.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); press(k, true); } });
           b.addEventListener("keyup", e => { if (e.key === "Enter") up(); });
         });
-        u.on(el, "click", "#sxGo", () => { fx.sfx.up(); R.begun = true; setPause(false); });
+        u.on(el, "click", "#sxGo", () => { fx.sfx.up(); R.begun = true; document.documentElement.classList.add("in-session"); fit(); setPause(false); });
         u.on(el, "click", "#sxRes", () => { fx.sfx.tap(); setPause(false); });
         u.on(el, "click", "#sxAb", () => { M.end(R.s, "abort"); finish(); });
         if (!R.begun) brief(); else if (R.paused) pauseOv(); else loop();
+      };
+      /* 2.15.2 : la mer en coupe prend exactement la hauteur visible, pour que les
+         boutons du bas restent toujours à l'écran (PC bas, téléphone, barre du bas,
+         encoche). Mesuré en JS : la place prise au-dessus (barre du haut, titre)
+         varie selon l'écran ; le CSS (dvh) n'est que la valeur de secours. */
+      const fit = () => {
+        const st = u.$(".sx-stage", el), ctl = u.$(".sx-ctl", el); if (!st || !ctl) return;
+        const vv = window.visualViewport, vh = Math.round(vv ? vv.height : innerHeight) || innerHeight;
+        let lim = vh; const tb = document.getElementById("tabbar");
+        if (tb && getComputedStyle(tb).display !== "none") { const n = tb.querySelector("nav") || tb, r = n.getBoundingClientRect(); if (r.height && r.top > vh / 2 && r.left < innerWidth / 2 && r.width > innerWidth / 2) lim = Math.min(lim, r.top); }
+        const side = matchMedia(SIDE).matches, cs = getComputedStyle(ctl);
+        const below = side ? 0 : ctl.offsetHeight + (parseFloat(cs.marginTop) || 0);
+        const top = st.getBoundingClientRect().top + scrollY;
+        const h = Math.round(Math.max(side ? 160 : 200, Math.min(720, lim - top - below - 12)));
+        if (st.style.height !== h + "px") st.style.height = h + "px";
       };
       /* Progression de l'objectif : combien de secondes tenues (rien de rouge, juste un compteur) */
       const goalTxt = () => {
@@ -568,6 +585,9 @@
           <p class="xs g29-fict sx-fict">${AA.icon("info")} ${t("sx.fict")}</p>`;
         u.$("#sxAgain", el).onclick = () => { fx.sfx.tap(); start(s.id); };
         u.$("#sxOther", el).onclick = () => { fx.sfx.tap(); R = null; intro(); };
+        /* 2.15.2 : le retour du débrief menait à #/palier, l'adresse déjà affichée :
+           rien ne se passait. Il ramène maintenant à la liste des missions. */
+        const bk = u.$(".pagehead .closebtn", el); if (bk) bk.onclick = e => { e.preventDefault(); fx.sfx.tap(); R = null; intro(); window.scrollTo(0, 0); };
       };
       /* Clavier (posé une fois, actif seulement sur cet écran) */
       if (!AA.dive._keys) {
@@ -584,8 +604,12 @@
         const away = () => { if (R && R.begun && !R.paused && !R.s.done && AA.dive._api) AA.dive._api.pause(true); };
         document.addEventListener("visibilitychange", () => { if (document.hidden) away(); });
         window.addEventListener("blur", () => { if (R) release(); hiss.off(); });
+        let fr = 0; const refit = () => { cancelAnimationFrame(fr); fr = requestAnimationFrame(() => { if (here() && R && !R.s.done && AA.dive._api && AA.dive._api.fit) AA.dive._api.fit(); }); };
+        window.addEventListener("resize", refit); window.addEventListener("orientationchange", refit);
+        if (window.visualViewport) window.visualViewport.addEventListener("resize", refit);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
       }
-      AA.dive._api = { press, pause: setPause, ff: () => { if (R && R.begun && !R.paused) setFF(!R.ff); } };
+      AA.dive._api = { press, pause: setPause, fit, ff: () => { if (R && R.begun && !R.paused) setFF(!R.ff); } };
       if (R && !R.s.done) play(); else if (R && R.s.done) { if (!R.deb) finish(); else end(); } else intro();
     },
     leave() { stop(); hiss.off(); if (R) { release(); if (R.ro) { R.ro.disconnect(); R.ro = null; } if (R.begun && !R.s.done) R.paused = true; } }

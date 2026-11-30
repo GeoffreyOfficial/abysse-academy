@@ -29,7 +29,7 @@
 .sx-ttl{font-size:var(--fs-lg);min-width:0;overflow-wrap:anywhere}
 .sx-pbtn{margin-left:auto}
 .sx-pbtn[aria-pressed="true"]{color:var(--gold)}
-.sx-stage{position:relative;height:clamp(260px,calc(100svh - 250px),680px);margin-top:var(--sp-2);border-radius:var(--r-lg);overflow:hidden;background:#12507f;box-shadow:0 10px 30px rgba(0,0,0,.25);touch-action:none;user-select:none;-webkit-user-select:none}
+.sx-stage{position:relative;height:clamp(220px,calc(100svh - 250px),680px);height:clamp(220px,calc(100dvh - 250px),680px);margin-top:var(--sp-2);border-radius:var(--r-lg);overflow:hidden;background:#12507f;box-shadow:0 10px 30px rgba(0,0,0,.25);touch-action:none;user-select:none;-webkit-user-select:none}
 .sx-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* Ordinateur de plongée (bracelet) : écran LCD, aucune couleur d'alerte.
@@ -67,10 +67,28 @@
 .sx-vg{position:absolute;right:9px;top:10px;bottom:10px;width:6px;border-radius:4px;background:color-mix(in srgb,var(--ink) 15%,transparent);overflow:hidden;display:flex;align-items:flex-end}
 .sx-vg i{display:block;width:100%;background:currentColor;opacity:.7;border-radius:4px;transition:height .25s}
 .sx-keys{margin-top:var(--sp-2);text-align:center}
-@media (hover:none){.sx-stage+.sx-ctl+.sx-keys{display:none}}
+@media (hover:none){.sx-play+.sx-keys{display:none}}
 @media (max-width:340px){.sx-btn b{font-size:var(--fs-xs)}.sx-goal{max-width:52%}.sx-ff span{display:none}}
-html.in-session .sx-stage{height:clamp(260px,calc(100svh - 190px),700px)}
-@media (min-width:700px){.sx-stage,html.in-session .sx-stage{height:clamp(300px,calc(100svh - 300px),680px)}}
+html.in-session .sx-stage{height:clamp(220px,calc(100dvh - 210px),700px)}
+@media (min-width:700px){.sx-stage,html.in-session .sx-stage{height:clamp(220px,calc(100dvh - 260px),680px)}}
+
+/* 2.15.2 : écran de plongée toujours entier (la hauteur exacte de la mer est posée
+   en JS, voir fit() dans v212.js). Titre sur une ligne, pause toujours à droite. */
+.pagehead.sx-head{flex-wrap:nowrap;margin-bottom:var(--sp-2)}
+.sx-head .sx-ttl{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal;text-wrap:nowrap}
+.sx-head .sx-pbtn{flex:none}
+.sx-play{min-width:0}
+/* Téléphone couché ou PC très bas : commandes en colonne à droite de la mer. */
+@media (orientation:landscape) and (max-height:540px) and (min-width:560px){
+  .sx-play{display:grid;grid-template-columns:minmax(0,1fr) clamp(140px,22vw,200px);gap:10px;align-items:start}
+  .sx-play .sx-stage{margin-top:0}
+  .sx-play .sx-ctl{margin-top:0;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:6px}
+  .sx-play .sx-btn{min-height:52px;padding:6px}
+  .sx-play .sx-btn.inf{order:1}.sx-play .sx-lungs{order:2}.sx-play .sx-btn.pur{order:3}
+  .sx-play .sx-lungs{grid-template-rows:none;grid-template-columns:1fr 1fr}
+  .sx-play .sx-lungs .sx-btn{min-height:44px;grid-auto-flow:row;gap:2px}
+  .sx-head{margin-top:0}
+}
 
 /* ---------- Débrief ---------- */
 .sx-end{margin-top:var(--sp-3)}.sx-end h2{margin:4px 0}

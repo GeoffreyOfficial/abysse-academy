@@ -925,6 +925,54 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(await p.evaluate(() => { AA.S.games = { signes: { n: 1, best: 9 } }; AA.tier.note("signes", null, 40); return AA.tier.of("signes").p === 90; }), "ancien record convertible exactement (signes 9/10) : reste le meilleur résultat");
         await ctx.close(); }
     }],
+    ["Bouton retour et simulateur à la hauteur de l’écran (2.15.2)", async () => {
+      /* Cas signalé : le « < » du débrief du simulateur menait à #/palier, l'adresse déjà affichée : rien ne se passait. */
+      { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
+        await p.evaluate(() => { location.hash = "#/palier"; }); await p.waitForSelector(".sx-mis");
+        await p.click('.sx-mis[data-m="stab"]'); await p.waitForSelector("#sxGo"); await p.click("#sxGo");
+        await p.evaluate(() => { const s = AA.dive.state(); s.maxD = 12; s.d = 0.3; s.v = -0.3; s.started = true; });
+        await p.waitForSelector(".sx-chart", { state: "attached", timeout: 5000 });
+        await p.click(".pagehead .closebtn");
+        ok(await p.waitForSelector(".sx-mis", { timeout: 3000 }).then(() => true, () => false) && !(await p.$(".sx-chart")), "simulateur : le retour du débrief ramène à la liste des missions");
+        await p.click(".pagehead .closebtn"); await p.waitForFunction(() => AA.router.name === "jeux", null, { timeout: 3000 }).catch(() => {});
+        ok(await p.evaluate(() => AA.router.name === "jeux"), "simulateur : puis le retour de la liste ramène aux jeux");
+        /* Filet général : un lien vers l'adresse affichée redessine l'écran au lieu de ne rien faire. */
+        ok(await p.evaluate(() => { const v = AA.views.jeux, r0 = v.render; let n = 0; v.render = function () { n++; return r0.apply(this, arguments); };
+          const a = document.createElement("a"); a.href = "#/jeux"; document.getElementById("view").appendChild(a); a.click(); v.render = r0; return n === 1; }), "lien vers l’écran déjà affiché : l’écran est redessiné");
+        await ctx.close(); }
+      /* Geste ou bouton retour du téléphone, garde de session active : pendant la plongée il propose Pause/Quitter,
+         au débrief il ramène à l'écran précédent. */
+      { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage();
+        p.on("pageerror", e => errs.push(`retour ${e.message}`));
+        await p.goto(URL + "#/home"); await seed(p);
+        await p.evaluate(() => { location.hash = "#/jeux"; }); await p.waitForFunction(() => AA.router.name === "jeux");
+        await p.evaluate(() => { location.hash = "#/palier"; }); await p.waitForSelector(".sx-mis");
+        await p.click('.sx-mis[data-m="stab"]'); await p.waitForSelector("#sxGo"); await p.click("#sxGo");
+        await p.goBack().catch(() => {});
+        ok(await p.waitForSelector(".sheet-wrap.sg", { timeout: 3000 }).then(() => true, () => false) && await p.evaluate(() => AA.router.name === "palier"), "retour du téléphone pendant la plongée : Pause ou Quitter proposés");
+        await p.click('[data-sg="stay"]');
+        await p.evaluate(() => { const s = AA.dive.state(); s.maxD = 12; s.d = 0.3; s.v = -0.3; s.started = true; });
+        await p.waitForSelector(".sx-chart", { state: "attached", timeout: 5000 });
+        await p.goBack().catch(() => {}); await p.waitForFunction(() => AA.router.name !== "palier", null, { timeout: 3000 }).catch(() => {});
+        const nm = await p.evaluate(() => AA.router.name + " " + location.hash + " " + history.length); ok(/^jeux/.test(nm), "retour du téléphone au débrief : retour aux jeux (" + nm + ")");
+        await ctx.close(); }
+      /* Boutons du simulateur entièrement visibles, sans défiler, à toutes les hauteurs (téléphone, tablette, PC bas, téléphone couché). */
+      const cut = [];
+      for (const [w, h] of [[320, 568], [375, 667], [412, 915], [768, 1024], [1280, 650], [1366, 768], [1920, 1080], [844, 390], [1280, 500]]) {
+        const { ctx, p } = await newPage(b, w, h); await p.goto(URL + "#/home"); await seed(p);
+        await p.evaluate(() => { location.hash = "#/palier"; }); await p.waitForSelector(".sx-mis");
+        await p.evaluate(() => document.querySelector('.sx-mis[data-m="stab"]').click()); await p.waitForSelector("#sxGo");
+        await p.evaluate(() => { document.querySelector("#sxGo").click(); scrollTo(0, 0); });
+        await p.waitForFunction(() => document.documentElement.classList.contains("in-session"), null, { timeout: 3000 }).catch(() => {});
+        await p.waitForTimeout(150);
+        const r = await p.evaluate(() => { const lim = innerHeight, q = s => document.querySelector(s).getBoundingClientRect();
+          const bt = [...document.querySelectorAll(".sx-btn")].map(x => x.getBoundingClientRect()), st = q(".sx-stage"), pz = q("#sxPause");
+          return { ok: bt.every(x => x.top >= 0 && x.bottom <= lim + 0.5) && st.top >= 0 && st.height >= 150 && pz.bottom <= st.top + 1, d: Math.round(Math.max(...bt.map(x => x.bottom)) - lim) }; });
+        if (!r.ok) cut.push(`${w}x${h} (${r.d} px)`);
+        await ctx.close();
+      }
+      ok(!cut.length, "simulateur : mer, pause et boutons du bas visibles sans défiler sur toutes les hauteurs" + (cut.length ? " — coupés : " + cut.join(", ") : ""));
+    }],
     ["Aventures wahou (2.14)", async () => {
       { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
         const errs = []; p.on("pageerror", e => errs.push(e.message));

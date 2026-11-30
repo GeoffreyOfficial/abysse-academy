@@ -296,11 +296,15 @@
     });
   };
   /* Appelé par le routeur avant tout changement d'écran. */
-  R.hold = () => {
+  R.hold = back => {
     const prev = last, next = location.hash;
     if (pass) { pass = false; last = next; return false; }
     if (window.AA_NOGUARD || nameOf(prev) === nameOf(next) || !session()) { last = next; return false; } /* AA_NOGUARD : tests automatiques anciens */
-    history.replaceState(null, "", prev); last = prev;
+    /* 2.15.2 : retour du téléphone annulé : on remet l'écran en cours PAR-DESSUS
+       l'entrée précédente (pushState), sans l'écraser ; sinon le retour suivant
+       sautait un écran (débrief → accueil au lieu de → jeux). */
+    if (back) history.pushState(null, "", prev); else history.replaceState(null, "", prev);
+    last = prev;
     R.leave(next.replace(/^#\/?/, ""));
     return true;
   };

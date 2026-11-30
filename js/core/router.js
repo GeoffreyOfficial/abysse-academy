@@ -77,6 +77,18 @@
   /* 2.6.2 : garde de session. Écouteur posé avant ceux des écrans : R.hold peut
      annuler un changement d'écran (retour système, onglet, lien) pendant un
      quiz, un combat ou une aventure, pour proposer « Pause » ou « Quitter ». */
-  addEventListener("hashchange", e => { try { if (R.hold && R.hold()) e.stopImmediatePropagation(); } catch (err) { /* garde facultative */ } });
+  addEventListener("hashchange", e => { try { if (R.hold && R.hold(stack.length > 1 && stack[stack.length - 2] === (location.hash || "#/home"))) e.stopImmediatePropagation(); } catch (err) { /* garde facultative */ } });
+  /* 2.15.2 : un lien vers l'adresse déjà affichée (bouton retour d'un écran de fin
+     resté sur la même adresse) ne déclenche aucun changement d'adresse, donc rien
+     ne se passait. Filet général : la vue peut le traiter (v.same), sinon on la
+     redessine. Un écran qui gère lui-même son bouton (preventDefault) n'est pas touché. */
+  document.addEventListener("click", e => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest('a[href^="#/"]'); if (!a || a.target) return;
+    if (a.getAttribute("href") !== location.hash) return;
+    e.preventDefault();
+    if (current && current.same) { try { if (current.same() !== false) return; } catch (err) {} }
+    R.render("same"); window.scrollTo(0, 0);
+  });
   R.start = () => { addEventListener("hashchange", onHash); direction(); R.render("tab"); };
 })();
