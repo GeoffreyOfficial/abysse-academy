@@ -904,6 +904,27 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && [...document.querySelectorAll(".g29-tile .tq-badge, .tq-dot")].every(e => e.getBoundingClientRect().right <= innerWidth + 1)), "280 px : étiquettes et légende sans débordement");
         await ctx.close(); }
     }],
+    ["État de réussite des jeux (2.15.1)", async () => {
+      { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
+        /* Cas signalé : record 80 de l'ancien « Palier en direct » (2.9), puis UNE plongée ratée au simulateur (49),
+           et la note 2.13 qui avait repris le 80 comme résultat. Attendu : simulateur « Raté 49 % », record 49. */
+        await p.evaluate(() => { AA.S.games = { palier: { n: 4, best: 80, d: "2026-11-27", dn: 1, m: { stab: 49 }, tq: { p: 80, n: 1, run: 0, by: { stab: { p: 49, n: 1, run: 0 } } } },
+          chasse: { n: 1, best: 42 }, sauvetage: { n: 2, by: { p1: 30 } } }; AA.store.save(true); location.hash = "#/jeux"; });
+        await p.waitForSelector(".g29-tile.tq");
+        const r = await p.evaluate(() => { const a = document.querySelector('.g29-tile[href="#/palier"]'); const g = AA.S.games.palier; return { k: [...a.classList].find(x => /^tq-/.test(x)), txt: a.textContent, best: g.best, old: g.old, p: g.tq.p, n: g.tq.n }; });
+        ok(r.k === "tq-fail" && /Raté/.test(r.txt) && /49 %/.test(r.txt) && !/80/.test(r.txt), "simulateur : une seule plongée ratée (49) affiche Raté 49 %, plus « Réussi 80 % »");
+        ok(r.best === 49 && r.old === 80 && r.p === 49 && r.n === 1, "ancien record de « Palier en direct » mis de côté ; record et couleur recalculés sur les plongées du simulateur");
+        await p.evaluate(() => { location.hash = "#/palier"; }); await p.waitForSelector(".sx-mis.tq");
+        ok(await p.evaluate(() => document.querySelector('.sx-mis[data-m="stab"]').classList.contains("tq-fail") && document.querySelector('.sx-mis[data-m="n2"]').classList.contains("tq-none")), "missions : Trouver son équilibre Raté, les autres Jamais fait");
+        /* Réparation idempotente : une 2e lecture ne change rien, une nouvelle plongée réussie monte normalement. */
+        ok(await p.evaluate(() => { AA.tier.heal(); AA.tier.note("palier", "n2", 82); const g = AA.S.games.palier; return g.tq.p === 82 && g.tq.n === 2 && g.old === 80 && AA.tier.of("palier").k === "ok"; }), "nouvelle plongée à 82 : Réussi 82 %, 2 plongées comptées");
+        /* Sans aucune plongée au simulateur : l'ancien record ne compte pas, « Jamais fait ». */
+        ok(await p.evaluate(() => { AA.S.games = { palier: { n: 3, best: 90 } }; return AA.tier.of("palier").k === "none" && AA.S.games.palier.best == null && AA.S.games.palier.old === 90; }), "ancien record seul : simulateur Jamais fait");
+        /* Estimation (ancienne chasse gagnée = 70 au moins, vies inconnues : Pas terrible) remplacée par la vraie première partie, sans mélange. */
+        ok(await p.evaluate(() => { AA.S.games = { chasse: { n: 1, best: 42 } }; const a = AA.tier.of("chasse"); AA.tier.note("chasse", null, 30); const b = AA.tier.of("chasse"); return a.k === "meh" && a.p === 70 && b.k === "fail" && b.p === 30; }), "ancienne estimation affichée en attendant, puis remplacée par la vraie partie");
+        ok(await p.evaluate(() => { AA.S.games = { signes: { n: 1, best: 9 } }; AA.tier.note("signes", null, 40); return AA.tier.of("signes").p === 90; }), "ancien record convertible exactement (signes 9/10) : reste le meilleur résultat");
+        await ctx.close(); }
+    }],
     ["Aventures wahou (2.14)", async () => {
       { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
         const errs = []; p.on("pageerror", e => errs.push(e.message));

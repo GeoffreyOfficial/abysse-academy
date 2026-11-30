@@ -3482,7 +3482,7 @@ window.AA={BUNDLED:true};
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.15.0";
+  AA.VERSION = "2.15.1";
   AA.NAME = "Abysse Academy";
 
   /* Réglages de déploiement. googleClientId : identifiant client OAuth « Application Web »
@@ -14555,6 +14555,7 @@ window.AA={BUNDLED:true};
     off() { if (hiss.n) { try { hiss.n.src.stop(); } catch (e) {} } hiss.n = null; hiss.kind = null; }
   };
   const record = (score, xp, mid) => {
+    if (AA.tier) AA.tier.heal();
     const gs = games(), g = gs.palier = gs.palier || { n: 0 }, today = u.today(), dn = g.d === today ? (g.dn || 0) : 0;
     const rec = g.best == null || score > g.best; g.n = (g.n || 0) + 1; if (rec) g.best = score; g.d = today; g.dn = dn + 1;
     g.m = g.m || {}; const mrec = g.m[mid] == null || score > g.m[mid]; if (mrec) g.m[mid] = score;
@@ -14796,12 +14797,15 @@ window.AA={BUNDLED:true};
   const TH = { MEH: 50, OK: 75, TOP: 100 };
   const rank = (p, lg) => p == null ? 0 : lg && p >= TH.TOP ? 5 : p >= TH.TOP ? 4 : p >= TH.OK ? 3 : p >= TH.MEH ? 2 : 1;
 
-  /* Score en % pour les parties jouées avant 2.13 (seul le record existait). */
+  /* Score en % pour les parties jouées avant 2.13 (seul le record existait).
+     2.15.1 : le simulateur (2.12) a remplacé l'ancien jeu « Palier en direct » ;
+     l'ancien record (games.palier.best sans mission) n'est PAS un résultat du
+     simulateur : seul compte le record d'une mission (games.palier.m). */
   const legacy = (id, sub) => {
     const g = games()[id] || {};
     switch (id) {
-      case "palier": return sub ? ((g.m || {})[sub] != null ? g.m[sub] : null) : g.best != null ? g.best : null;
-      case "chasse": return sub ? null : g.best != null ? 75 : (games()["chasse-x"] || {}).n ? 25 : null;
+      case "palier": { const m = g.m || {}; if (sub) return m[sub] != null ? m[sub] : null; const v = Object.keys(m).map(k => m[k]).filter(x => typeof x === "number"); return v.length ? Math.max.apply(null, v) : null; }
+      case "chasse": return sub ? null : g.best != null ? 70 : (games()["chasse-x"] || {}).n ? 25 : null;
       case "signes": return sub ? null : g.best != null ? Math.round(g.best * 10) : null;
       case "sauvetage": return sub ? ((g.by || {})[sub] != null ? 75 : null) : g.n ? 75 : null;
       case "incident": return sub ? null : g.best != null ? Math.round(g.best / 5 * 100) : null;
@@ -14810,11 +14814,36 @@ window.AA={BUNDLED:true};
     }
     return null;
   };
+  /* Valeurs anciennes qu'on peut convertir EXACTEMENT dans le barème actuel :
+     elles comptent comme de vraies parties. Les autres (estimations) ne sont
+     affichées qu'en attendant la première vraie partie, jamais mélangées. */
+  const EXACT = { palier: 1, signes: 1, incident: 1, story: 1 };
+  const real = (id, sub) => { const L = legacy(id, sub); return EXACT[id] || (id === "scen" && L === 100) ? L : null; };
+
+  /* 2.15.1 · réparation (idempotente, marquée dans la sauvegarde) :
+     l'ancien record de « Palier en direct » (ex. 80) avait été repris comme
+     résultat du simulateur. On le met de côté (palier.old) et on recalcule le
+     record et la couleur générale à partir des seules plongées du simulateur. */
+  const heal = () => {
+    const g = games().palier;
+    if (!g || g.v2151) return false;
+    const mx = legacy("palier", null);
+    if (g.best != null && (mx == null || g.best > mx)) { g.old = g.best; if (mx == null) delete g.best; else g.best = mx; }
+    const q = g.tq;
+    if (q) {
+      const by = q.by || {}, ks = Object.keys(by).filter(k => by[k] && by[k].n), ps = ks.map(k => by[k].p).filter(v => v != null);
+      if (mx != null) ps.push(mx); q.p = ps.length ? Math.max.apply(null, ps) : null; q.n = ks.reduce((a, k) => a + by[k].n, 0) || null;
+      q.lg = ks.some(k => by[k].lg); q.run = 0;
+      if (q.p == null) { delete q.p; delete q.n; }
+    }
+    g.v2151 = 1; AA.store.save(true); return true;
+  };
   const slot = (id, sub) => { const g = games()[id] = games()[id] || {}, q = g.tq = g.tq || { by: {} }; q.by = q.by || {}; return sub ? (q.by[sub] = q.by[sub] || {}) : q; };
   const peek = (id, sub) => { const q = (games()[id] || {}).tq; return q ? (sub ? (q.by || {})[sub] : q) : null; };
 
   /* Résultat d'un bouton : meilleur score enregistré (ou ancien record). */
   const of = (id, sub) => {
+    heal();
     const q = peek(id, sub), L = legacy(id, sub);
     const p = q && q.p != null ? q.p : L;
     const lg = !!(q && q.lg), r = rank(p, lg), k = KEYS[r];
@@ -14824,10 +14853,11 @@ window.AA={BUNDLED:true};
   /* Enregistre une partie. p en %, ex = exploit réalisé, run = nombre de
      sans-faute de suite qui vaut aussi un exploit (ex. 2 ou 3). */
   const note = (id, sub, p, opt) => {
-    opt = opt || {}; p = Math.max(0, Math.min(100, Math.round(p)));
+    opt = opt || {}; p = Math.max(0, Math.min(100, Math.round(p))); heal();
     const before = of(id, sub).r, perfect = p >= TH.TOP;
-    /* première partie depuis 2.13 : on part de l'ancien record, la couleur ne redescend jamais */
-    const put = (q, s_) => { if (q.n == null) { const L = legacy(id, s_); if (L != null) q.p = L; } q.n = (q.n || 0) + 1; q.run = perfect ? (q.run || 0) + 1 : 0; if (q.p == null || p > q.p) q.p = p;
+    /* première partie depuis 2.13 : on part de l'ancien record seulement s'il se convertit
+       exactement (vraie partie) ; une estimation est remplacée par le vrai résultat. */
+    const put = (q, s_) => { if (q.n == null) { const L = real(id, s_); delete q.p; if (L != null) q.p = L; } q.n = (q.n || 0) + 1; q.run = perfect ? (q.run || 0) + 1 : 0; if (q.p == null || p > q.p) q.p = p;
       if (perfect && (opt.ex || (opt.run && q.run >= opt.run))) q.lg = true; };
     if (sub) put(slot(id, sub), sub);
     const top = slot(id); put(top, null);
@@ -14865,12 +14895,13 @@ window.AA={BUNDLED:true};
     <div class="tq-body small"><p>${t("tq.rule")}</p><ul>${KEYS.slice(1).map(k => `<li><b class="tq-c-${k}">${t("tq." + k)}</b> · ${t("tq.r." + k)}</li>`).join("")}</ul>
     <p class="eyebrow">${t("tq.exT")}</p><ul>${(games_ || []).map(g => `<li><b>${t("tq.g." + g)}</b> · ${t("tq.ex." + g)}</li>`).join("")}</ul><p class="xs muted">${t("tq.best")}</p></div></details>`;
 
-  AA.tier = { KEYS, TH, rank, of, note, scen, deco, legend, legacy };
+  AA.tier = { KEYS, TH, rank, of, note, scen, deco, legend, legacy, heal };
 
   /* ---------- Espace Jeux : les tuiles « Mises en situation » ---------- */
   if (V.jeux) {
     const j0 = V.jeux.render;
     V.jeux.render = function (el, args) {
+      heal();
       const out = j0.call(this, el, args);
       u.$$(".g29-tile", el).forEach(a => { const id = (a.getAttribute("href") || "").replace("#/", ""); if (id && !a.dataset.tq) a.dataset.tq = id; });
       deco(el);

@@ -427,6 +427,7 @@
     off() { if (hiss.n) { try { hiss.n.src.stop(); } catch (e) {} } hiss.n = null; hiss.kind = null; }
   };
   const record = (score, xp, mid) => {
+    if (AA.tier) AA.tier.heal();
     const gs = games(), g = gs.palier = gs.palier || { n: 0 }, today = u.today(), dn = g.d === today ? (g.dn || 0) : 0;
     const rec = g.best == null || score > g.best; g.n = (g.n || 0) + 1; if (rec) g.best = score; g.d = today; g.dn = dn + 1;
     g.m = g.m || {}; const mrec = g.m[mid] == null || score > g.m[mid]; if (mrec) g.m[mid] = score;
