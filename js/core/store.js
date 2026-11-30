@@ -34,7 +34,9 @@
     /* 1.4 : aide, signalements, validations du moniteur, exemples */
     reports: [], introSeen: {}, validOk: {},
     /* 2.15 : collection des aventures (événements rares vus, secours réussis) */
-    awx: { ev: {}, resc: 0 }
+    awx: { ev: {}, resc: 0 },
+    /* 2.16 : carnet de notes {id: {id, txt, ref, quote, pin, c, t, del}} */
+    nb: {}, nbMig: 0
   });
 
   /* Migrations : de la version N vers N+1. Ajoute la suivante ici. */
@@ -201,6 +203,9 @@
     r.table = (n.table && n.table.length ? n.table : o.table) || [];
     r.unlockAll = !!(o.unlockAll || n.unlockAll);
     r.awx = { ev: Object.assign({}, (o.awx || {}).ev, (n.awx || {}).ev), resc: max((o.awx || {}).resc, (n.awx || {}).resc) };
+    /* 2.16 : notes fusionnées une par une ; la plus récente (t) gagne, suppressions comprises. */
+    r.nb = Object.assign({}, o.nb || {}); Object.entries(n.nb || {}).forEach(([id, v]) => { const x = r.nb[id]; if (!x || (v && (v.t || 0) >= (x.t || 0))) r.nb[id] = v; });
+    r.nbMig = max(o.nbMig, n.nbMig);
     return migrate(r);
   };
 

@@ -37,7 +37,7 @@ async function runSections(list) {
   await Promise.all(Array.from({ length: Math.min(JOBS, todo.length) }, async () => {
     while (next < todo.length) {
       const i = next++, buf = [], t = Date.now();
-      try { await ALS.run(buf, todo[i][1]); } catch (e) { fails++; buf.push("  ✗ " + String(e && e.message || e).split("\n")[0]); }
+      try { await ALS.run(buf, todo[i][1]); } catch (e) { fails++; buf.push("  ✗ " + String(e && e.message || e).split("\n").slice(0, process.env.E2E_DEBUG ? 12 : 1).join("\n")); }
       done[i] = { buf, ms: Date.now() - t }; flush();
     }
   }));
@@ -972,6 +972,100 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         await ctx.close();
       }
       ok(!cut.length, "simulateur : mer, pause et boutons du bas visibles sans défiler sur toutes les hauteurs" + (cut.length ? " — coupés : " + cut.join(", ") : ""));
+    }],
+    ["Formules, sigles et notes (2.16)", async () => {
+      /* Formules : blocs mis en forme, fractions, calculs des exemples. */
+      { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
+        await p.evaluate(() => { location.hash = "#/lesson/pression/essentiel"; }); await p.waitForSelector(".formula.fx");
+        const f = await p.evaluate(() => { const fm = document.querySelector(".formula.fx"), c = document.querySelector(".callout .fx-calc");
+          return { lab: !!fm.querySelector(".fx-lab"), lhs: !!fm.querySelector(".fx-lhs"), frac: !!fm.querySelector(".fx-frac .fx-den"), calc: !!c, last: !!(c && c.querySelector(".fx-last .fx-res")), pre: document.querySelectorAll(".lesson-body .callout pre").length,
+            txt: c ? c.textContent.replace(/\s+/g, " ") : "", over: [...document.querySelectorAll(".formula.fx, .fx-calc")].filter(x => x.scrollWidth > x.clientWidth + 2).length }; });
+        ok(f.lab && f.lhs && f.frac, "formules : bloc étiqueté, membre de gauche en couleur, vraie fraction");
+        ok(f.calc && f.last && !f.pre && /35 \/ 10/.test(f.txt), "exemples chiffrés : calcul ligne à ligne, résultat mis en avant, fraction lue « 35 / 10 »");
+        ok(!f.over, "formules : rien ne déborde sur un téléphone");
+        /* Sigles : bulle au doigt et au clavier. */
+        await p.evaluate(() => { location.hash = "#/lesson/deco/essentiel"; }); await p.waitForSelector(".lesson-body abbr.sgl");
+        await p.evaluate(() => { const a = document.querySelector(".lesson-body abbr.sgl"); a.scrollIntoView({ block: "center" }); });
+        await p.click(".lesson-body abbr.sgl"); await p.waitForSelector(".sgl-pop");
+        ok(await p.evaluate(() => { const s = document.querySelector(".sgl-pop"), r = s.getBoundingClientRect(); return /Marine nationale|[a-z]{4}/.test(s.textContent) && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; }), "sigles : un appui ouvre une bulle lisible, entière à l’écran");
+        await p.keyboard.press("Escape"); ok(!(await p.$(".sgl-pop")), "sigles : Échap ferme la bulle");
+        await p.focus(".lesson-body abbr.sgl"); await p.keyboard.press("Enter"); ok(!!(await p.$(".sgl-pop")), "sigles : au clavier (Entrée) aussi");
+        await p.keyboard.press("Escape");
+        /* Question : le sigle d'une question est cliquable, pas celui d'un bouton de réponse. */
+        ok(await p.evaluate(() => { const d = document.createElement("div"); d.className = "callout"; d.innerHTML = "<p>Après un ADD, oxygène.</p><button>ADD</button>"; document.querySelector(".lesson-body").appendChild(d); AA.sigle.link(d); return d.querySelectorAll("p abbr.sgl").length === 1 && !d.querySelector("button abbr"); }), "sigles : liés dans le texte, jamais dans un bouton");
+        await ctx.close();
+      }
+      /* Notes : passage cité, note du cours, question, carnet, reprise après rechargement. */
+      { const { ctx, p } = await newPage(b, 1280, 800); await p.goto(URL); await seed(p);
+        await p.evaluate(() => { AA.S.notes.mariotte = { text: "Ancienne note (avant 2.16)", ok: "" }; AA.store.save(true); location.hash = "#/lesson/pression/essentiel"; });
+        await p.waitForSelector(".prose h3 .nb-hbtn");
+        await p.evaluate(() => { const p = [...document.querySelectorAll(".lesson-body .prose li")][0], tn = [...p.childNodes].find(n => n.nodeType === 3 && n.data.length > 12) || p.lastChild; p.scrollIntoView({ block: "center" });
+          const r = document.createRange(); r.setStart(tn, 0); r.setEnd(tn, Math.min(tn.data.length, 30)); getSelection().removeAllRanges(); getSelection().addRange(r); });
+        await p.waitForSelector(".nb-selbtn"); await p.click(".nb-selbtn"); await p.waitForSelector("#nbTa");
+        await p.keyboard.type("Passage à revoir avant l’examen"); await p.click("[data-nbok]"); await p.waitForTimeout(250);
+        const n1 = await p.evaluate(() => AA.notes.all().find(n => n.quote));
+        ok(n1 && n1.ref.k === "lesson" && n1.ref.m === "pression" && n1.ref.sec && n1.quote.length > 5 && /examen/.test(n1.txt), "notes : « Noter ce passage » garde le cours, l’intertitre et la citation");
+        ok(await p.evaluate(() => document.querySelector('.lesson-tabs [data-tab="moniteur"] .nb-count') && document.querySelector(".nb-hbtn.has")), "notes : compteur sur l’onglet et sur l’intertitre annoté");
+        await p.evaluate(() => { location.hash = "#/lesson/deco/essentiel"; }); await p.waitForSelector(".prose h3 .nb-hbtn"); await p.click(".prose h3 .nb-hbtn"); await p.waitForSelector("#nbTa"); await p.keyboard.type("Note d’intertitre"); await p.keyboard.press("Escape"); await p.waitForTimeout(150);
+        ok(await p.evaluate(() => AA.notes.all().some(n => n.txt === "Note d’intertitre" && n.ref.sec)), "notes : écrite au fil de la frappe, gardée même fermée par Échap");
+        /* Migration de l'ancienne note du cours + écriture dans l'onglet. */
+        await p.evaluate(() => { location.hash = "#/lesson/mariotte/moniteur"; }); await p.waitForSelector("#note");
+        ok(await p.evaluate(() => document.querySelector("#note").value === "Ancienne note (avant 2.16)"), "notes : l’ancienne note du cours est reprise dans le carnet");
+        await p.fill("#note", "Mariotte : zeta en absolu"); await p.waitForTimeout(450);
+        /* Question : « Noter » sous la correction, puis la note réapparaît. */
+        await p.evaluate(() => AA.quiz.module(AA.content.byId.pression)); await p.waitForSelector(".choice");
+        for (let i = 0; i < 6; i++) { /* une carte ou un exercice sans correction peut venir d'abord */
+          await p.waitForSelector(".choice, #nextq, .fc-card, .flash", { timeout: 5000 }).catch(() => {});
+          const ch = await p.$(".choice:not([disabled])"); if (ch) await ch.click();
+          if (await p.waitForSelector(".nb-qbtn", { timeout: 1500 }).then(() => true, () => false)) break;
+          const nx = await p.$("#nextq"); if (nx) await nx.click(); else await p.evaluate(() => { const c = AA.ctx; c.idx++; c.picked = null; AA.router.refresh(); });
+        }
+        await p.click(".nb-qbtn"); await p.waitForSelector("#nbTa");
+        await p.keyboard.type("Zeta toujours en absolu"); await p.keyboard.press("Control+Enter"); await p.waitForSelector(".nb-qnote");
+        const qn = await p.evaluate(() => [...document.querySelectorAll(".nb-qnote")].map(x => x.textContent).join(" | "));
+        ok(/Zeta toujours en absolu/.test(qn), "notes : sur une question, visible sous la correction" + (/Zeta toujours en absolu/.test(qn) ? "" : " — vu : " + qn));
+        /* Rechargement : tout est là. */
+        await p.evaluate(() => AA.notes.flush()); await p.evaluate(() => { location.hash = "#/notes"; }); await p.reload(); await ready(p); await p.waitForSelector(".nb-card");
+        const c = await p.evaluate(() => ({ n: document.querySelectorAll(".nb-card").length, lessonNote: AA.notes.lessonNote("mariotte") && AA.notes.lessonNote("mariotte").txt, legacy: AA.S.notes.mariotte.text }));
+        ok(c.n === 4 && c.lessonNote === "Mariotte : zeta en absolu" && c.legacy === c.lessonNote, "carnet : 4 notes après rechargement (note du cours gardée aussi pour les anciennes versions)");
+        await p.fill("#nbq", "zeta"); await p.waitForTimeout(250);
+        ok(await p.evaluate(() => document.querySelectorAll(".nb-card").length === 2 && !!document.querySelector(".nb-card mark")), "carnet : la recherche filtre et surligne");
+        await p.fill("#nbq", ""); await p.waitForTimeout(200); await p.click('[data-nbf="q"]');
+        ok(await p.evaluate(() => document.querySelectorAll(".nb-card").length === 1), "carnet : filtre « Questions »");
+        await p.click('[data-nbf="all"]'); await p.selectOption("#nbs", "course");
+        ok(await p.evaluate(() => document.querySelectorAll(".nb-grp").length >= 2), "carnet : tri par cours, groupé");
+        const before = await p.evaluate(() => AA.notes.all().length); await p.click(".nb-card [data-nbdel]"); await p.waitForTimeout(150);
+        const after = await p.evaluate(() => AA.notes.all().length);
+        await p.click("[data-nbundo]"); await p.waitForTimeout(250);
+        ok(after === before - 1 && await p.evaluate(() => AA.notes.all().length) === before, "carnet : suppression, puis annulation par le toast");
+        ok(await p.evaluate(() => { const md = AA.notes.markdown(); return /^# Mes notes/.test(md) && /Zeta toujours en absolu/.test(md) && /> /.test(md); }), "carnet : export Markdown complet (citations comprises)");
+        /* Le passage cité ramène au bon endroit du cours. */
+        await p.fill("#nbq", "examen"); await p.waitForTimeout(250); await p.click(".nb-card [data-nbgo]");
+        await p.waitForFunction(() => AA.router.name === "lesson"); await p.waitForTimeout(400);
+        ok(await p.evaluate(() => !!document.querySelector(".nb-flash, .sr-flash")), "carnet : la référence rouvre le cours sur le passage, surligné");
+        /* Recherche générale : les notes en tête. */
+        await p.evaluate(() => { location.hash = "#/search"; }); await p.waitForSelector("#sq"); await p.fill("#sq", "zeta"); await p.waitForSelector(".nb-srgrp", { timeout: 3000 }).catch(() => {});
+        ok(!!(await p.$(".nb-srgrp .nb-card")), "recherche : mes notes apparaissent dans les résultats");
+        await ctx.close();
+      }
+      /* Fusion entre appareils : note par note, la plus récente gagne, les suppressions suivent. */
+      { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
+        const r = await p.evaluate(() => { const A = JSON.parse(JSON.stringify(AA.S)), B = JSON.parse(JSON.stringify(AA.S));
+          A.nb = { a: { id: "a", txt: "A récent", t: 300 }, b: { id: "b", txt: "B ancien", t: 100 }, c: { id: "c", txt: "seulement A", t: 50 } }; A.savedAt = 10;
+          B.nb = { a: { id: "a", txt: "A ancien", t: 200 }, b: { id: "b", del: 400, t: 400 }, d: { id: "d", txt: "seulement B", t: 60 } }; B.savedAt = 20;
+          const m = AA.store.merge(A, B); return [m.nb.a.txt, !!m.nb.b.del, m.nb.c.txt, m.nb.d.txt]; });
+        ok(r[0] === "A récent" && r[1] && r[2] === "seulement A" && r[3] === "seulement B", "notes : fusion de deux appareils sans rien perdre (la plus récente gagne, suppressions comprises)");
+        await ctx.close();
+      }
+      /* « À retenir » sur ordinateur : en haut de la colonne, marges intérieures. */
+      for (const [w, h] of [[1280, 720], [1440, 900], [1920, 1080]]) {
+        const { ctx, p } = await newPage(b, w, h); await p.goto(URL); await seed(p);
+        await p.evaluate(() => { location.hash = "#/lesson/pression/essentiel"; }); await p.waitForSelector(".side-card .memo.mini");
+        const r = await p.evaluate(() => { const m = document.querySelector(".side-card .memo.mini"), d = m.firstElementChild, cs = getComputedStyle(d), tr = m.closest(".side-card").getBoundingClientRect();
+          return { pad: parseFloat(cs.paddingLeft), top: tr.top, h: innerHeight }; });
+        ok(r.pad >= 10 && r.top < r.h - 120, `« À retenir » à ${w} px : visible sans défiler la colonne, texte décollé du bord (${r.pad} px)`);
+        await ctx.close();
+      }
     }],
     ["Aventures wahou (2.14)", async () => {
       { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);

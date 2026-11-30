@@ -787,3 +787,35 @@ AA.i18n.add("fr", {
   "g29.ch.doneBtn": "J’ai tout trouvé", "g29.ch.missT": "Il en restait", "g29.ch.missS": "Il restait {n} erreur(s) que tu n’as pas vue(s). Elles sont expliquées ci-dessous.",
   "g29.ch.okT": "Ce qui était correct (les leurres)"
 });
+
+/* 2.16 : formules, sigles, carnet de notes */
+AA.i18n.add("fr", {
+  "fx.formula": "Formule", "fx.chain": "Dans l’ordre", "fx.rule": "Repère", "fx.calc": "Calcul",
+  "sg.gloss": "Fiche du glossaire",
+  "nb.title": "Mes notes", "nb.new": "Nouvelle note", "nb.newT": "Nouvelle note", "nb.editT": "Ma note",
+  "nb.intro": "Tout ce que tu notes, au même endroit : notes de cours, passages surlignés, questions, termes du glossaire. Une touche sur la référence te ramène au bon endroit du cours.",
+  "nb.syncOn": "Enregistrées sur cet appareil et sauvegardées avec Google Drive.", "nb.syncOff": "Enregistrées sur cet appareil dès que tu écris.", "nb.syncGo": "Les retrouver sur tes autres appareils",
+  "nb.searchPh": "Chercher dans mes notes", "nb.filter": "Type de note", "nb.sort": "Trier",
+  "nb.sort.recent": "Modifiées récemment", "nb.sort.old": "Plus anciennes", "nb.sort.course": "Par cours", "nb.sort.az": "De A à Z",
+  "nb.f.all": "Toutes", "nb.f.pin": "Épinglées", "nb.f.lesson": "Cours", "nb.f.q": "Questions", "nb.f.gloss": "Glossaire", "nb.f.free": "Libres",
+  "nb.free": "Note libre", "nb.qOf": "Question : {t}", "nb.qGone": "Question retirée", "nb.glOf": "Glossaire : {t}",
+  "nb.none": "Aucune note ne correspond.", "nb.allLessons": "Tous les cours",
+  "nb.emptyT": "Ton carnet est vide",
+  "nb.how1": "Dans un cours, sélectionne un passage puis « Noter ce passage ».", "nb.how2": "Touche l’icône note à côté d’un intertitre, ou écris dans l’onglet « Mes notes » du cours.",
+  "nb.how3": "Après une question, touche « Noter » sous la correction.", "nb.how4": "Partout : la touche N du clavier ouvre une note sur ce que tu regardes.",
+  "nb.export": "Exporter (Markdown)", "nb.copy": "Copier tout", "nb.copied": "Notes copiées", "nb.copyFail": "Copie impossible ici : utilise l’export.",
+  "nb.mdDate": "Exporté le {d}", "nb.mdEdited": "modifiée {d}",
+  "nb.open": "Ouvrir dans le cours", "nb.pin": "Épingler", "nb.edit": "Modifier", "nb.del": "Supprimer",
+  "nb.createdOn": "Créée {d}", "nb.editedOn": "Modifiée {d}", "nb.todayAt": "aujourd’hui à {h}", "nb.savedOn": "Enregistrée · {d}",
+  "nb.deletedT": "Note supprimée", "nb.undoBtn": "Annuler", "nb.savedT": "Note enregistrée",
+  "nb.autosave": "Enregistrée au fil de la frappe.", "nb.saved": "Enregistrée ✓", "nb.done": "Terminé",
+  "nb.unlink": "Détacher", "nb.link": "Relier à cet écran",
+  "nb.ph": "Ta note : une idée, une question pour ton moniteur, un moyen de retenir…", "nb.phQ": "Pourquoi tu t’es trompé, l’astuce pour ne plus te tromper…",
+  "nb.others": "{n} autre(s) note(s) au même endroit", "nb.all": "Toutes mes notes", "nb.kbd": "Raccourci : touche N",
+  "nb.lessonNote": "Ma note sur ce cours", "nb.inLesson": "Mes autres notes sur ce cours", "nb.inLessonS": "Sélectionne un passage du cours ou touche l’icône note d’un intertitre pour l’annoter.",
+  "nb.count": "{n} note(s)", "nb.noteSec": "Noter : {s}", "nb.noteSel": "Noter ce passage", "nb.noteIt": "Noter", "nb.myNote": "Ma note",
+  "nb.noteQ": "Noter", "nb.myNoteQ": "Ma note", "nb.yourNote": "Ta note",
+  "nb.theQ": "La question", "nb.why": "Pourquoi", "nb.toLesson": "Revoir le cours",
+  "nb.seeAll": "Voir les {n} notes", "nb.sideEmpty": "Sélectionne un passage pour le noter, ou touche + (raccourci N).",
+  "nb.tileS": "{n} note(s), recherche et export", "nb.tileS0": "Notes de cours et de questions"
+});

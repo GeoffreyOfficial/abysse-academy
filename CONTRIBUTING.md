@@ -43,10 +43,12 @@ Blocs utiles dans le HTML :
 <div class="callout ex"><span class="eyebrow">Exemple chiffré</span>… <pre>calcul</pre></div>
 <div class="callout trap"><span class="eyebrow">Piège d’examen</span>…</div>
 <div class="callout check"><span class="eyebrow">À valider avec ton moniteur</span>…</div>
-<div class="formula">P abs = 1 + profondeur / 10</div>
+<div class="formula">P abs = 1 + profondeur / 10<br>Autonomie (min) = air disponible / conso au fond</div>
 <div class="tbl"><table>…</table></div>
 <figure data-diagram="periode"></figure>   <!-- insère un schéma de content/fr/diagrams.js -->
 ```
+
+Depuis 2.16, la mise en forme est automatique (`js/views/v216.js`) : dans `.formula`, une ligne par `<br>`, le membre de gauche avant `=` en couleur, `a/b` en fraction, `(L)`, `(bar)`, `(min)` en pastille d’unité, `(une condition en mots)` en petit ; dans `<pre>` d’un exemple, une étape par ligne, le dernier résultat mis en avant, une ligne qui commence par `→` = conclusion. Un sigle employé dans un texte doit être dans `content/fr/sigles.js` pour devenir cliquable.
 
 ## Ajouter un module (un nouveau point sur la carte)
 
