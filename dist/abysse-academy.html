@@ -5772,6 +5772,485 @@ AA.content.trans("n2-ordi", {
   ]
 });
 
+},function(){
+/* content/en/rifap-1.js */
+/* Abysse Academy · EN content · RIFAP world (1/3): RIFAP = Reactions and Intervention in the Event of a Diving Accident (French first-aid course for divers). */
+AA.content.trans("r-role", {
+  title: "RIFAP",
+  sub: "What it is for, what it contains",
+  essentiel: `<p>RIFAP trains you to <b>react to a diving accident</b>, from the water until the rescue services arrive.</p>
+<ul><li><b>In the water</b>: recognise a diver in trouble, help them, bring them up, tow them at the surface.</li>
+<li><b>Out of the water</b>: get the victim out, settle them, give oxygen, alert, monitor, pass on the information.</li>
+<li>It complements general first aid (PSC1, the French basic first-aid certificate) with what is specific to diving: <b>oxygen</b>, signs of DCS, the evacuation form.</li></ul>
+<div class="formula">Protect → Examine → Alert → Help (oxygen) → Monitor</div><div class="callout check"><span class="eyebrow">Assumption to validate</span>RIFAP (Reactions and Intervention in the Event of a Diving Accident) is validated in practice with a trainer. It is generally required before starting initiator training and for N4: have the prerequisites and the exact protocol (oxygen, first-aid actions) confirmed by your club.</div>
+
+<h3>The chain of rescue</h3>
+<ol><li><b>Protect</b>: get the victim out of the water without putting yourself in danger, shelter them (sun, wind, boat movement).</li><li><b>Examine</b>: consciousness, breathing, signs of an accident.</li><li><b>Alert</b>: have the alert raised early, with a complete message.</li><li><b>Help</b>: oxygen, suitable position, resuscitation if needed, monitoring.</li></ol>
+<p>RIFAP teaches you to hold your place in this chain <b>until the rescue services arrive</b>.</p>
+<div class="callout ex"><span class="eyebrow">Example</span>On returning from a dive, a diver complains of tingling in the hand. You: settle them in shelter, warn the dive director, start the oxygen while someone alerts, and note the time.</div>{{situ:r-situ-role}}`,
+  approfondir: `<h3>The chain of rescue</h3>
+<p>Every link counts: <b>recognise</b> the accident, <b>alert</b>, <b>act</b> (first-aid actions, oxygen), <b>hand over</b> to the rescue services (assessment, dive parameters). A broken link slows down everything else.</p>
+<h3>Your role at a dive site</h3>
+<ul><li>Get the victim out of the water and make them safe, with the help of others.</li>
+<li>Set up the oxygen and the basic actions.</li><li>Help the dive director: alert, equipment, information, group management.</li></ul>
+<h3>Protect yourself first</h3><p>A rescuer who puts themselves in danger makes two victims. You assess the situation (swell, current, boat, propeller) before acting.</p><div class="callout check"><span class="eyebrow">To validate with your trainer</span>First-aid actions follow recommendations that change. Only practical training with a trainer validates your actions.</div>`,
+  memo: [["Chain", "Recognise, alert, act, hand over."], ["Priority", "Protect yourself, protect, then help."], ["Practice", "RIFAP is validated in practice, with a trainer."]],
+  moniteur: ["When can I take RIFAP at the club?", "Who are the club's first-aid trainers?"],
+  quiz: [
+    ["RIFAP stands for…", ["Reactions and Intervention in the Event of a Diving Accident", "International Federations Regulation", "Individual Ascent Air Brake Stop", "Information Network"], "It is the rescue skill specific to diving."],
+    ["RIFAP covers…", ["only the actions in the water", "the water and the care out of the water until rescue arrives", "only the alert", "the mechanics of regulators"], "From detection underwater to handover to the rescue services."],
+    ["Which product is at the heart of RIFAP?", ["Aspirin", "Oxygen", "Coffee", "Sugar"], "Oxygen is the first treatment of a diving accident."],
+    ["In what order do you act?", ["Alert, then protect", "Protect, examine, alert, help, monitor", "Help then protect", "Monitor only"], "You avoid a second accident first, then you assess, alert and act."],
+    ["Why is RIFAP useful before initiator?", ["For the stamp in the logbook", "An instructor must know how to help their students", "It is not useful", "To dive deeper"], "Supervising also means being able to intervene. Exact prerequisites to be confirmed."],
+    ["A diver surfaces and no longer responds. Before rushing in, you…", ["check that intervening does not put you in danger and you give the alert", "dive to fetch them without telling anyone", "wait for them to recover", "call your buddy to discuss it"], "Protect first (avoid a second accident), alert early, then act."],
+    ["Order of the chain of rescue?", ["Alert, protect, help, examine", "Protect, examine, alert, help", "Help, alert, protect", "Examine only"], "You protect yourself and the victim, you examine, you alert, you help."],
+    ["RIFAP prepares you to act…", ["until the rescue services arrive", "in place of doctors", "only underwater", "after the hospital"], "You are the first link: you hold on until the rescue services take over."],
+    ["Protecting is first of all…", ["avoiding a second accident, for yourself and others", "covering the victim with a survival blanket", "noting the time and taking photos for the report", "immediately removing the victim's equipment"], "No second victim."],
+    ["RIFAP is required for…", ["certain supervisor and diver certifications", "the sea intro dive only, not certifications", "filling cylinders with the club's compressor", "driving the club's dive boat"], "To check according to your path."],
+    ["At a dive site, the RIFAP diver knows…", ["where the O₂, the kit and the radio are", "the return time to port and the pilot's name", "the name and level of all the divers on board", "the weather forecast for the whole diving week"], "To act without searching."],
+    ["Examining, in the chain of rescue, is…", ["assessing the victim", "looking at the equipment", "looking for the cause of the accident", "finding someone responsible"], "Consciousness, breathing, circulation."],
+    ["Helping is…", ["doing the actions suited to the victim's condition", "driving them yourself to the nearest hospital", "giving them a medicine from the first-aid kit", "waiting for the firefighters without touching the victim"], "O₂, recovery position, resuscitation according to the assessment."],
+    ["Monitoring until the rescue services arrive is…", ["redoing the assessment and noting the evolution", "leaving them alone to rest quietly in the cabin", "going back to diving with the others meanwhile", "tidying the boat to make the rescuers' arrival easier"], "The rescue services need the evolution."],
+    ["Can a RIFAP diver give a medicine?", ["No, it is not their role", "Yes, aspirin systematically", "Yes, whatever is in their kit", "Yes, if the victim asks"], "Medicines are a doctor's job."],
+    ["RIFAP is refreshed…", ["by practising the actions regularly", "never: once learned, it is for ever", "only after living through a real accident", "by rereading the manual once a year, without practice"], "Actions are quickly forgotten."]
+  ]
+});
+
+AA.content.trans("r-alerte", {
+  title: "Raising the alarm",
+  sub: "Numbers, message, information",
+  essentiel: `<h3>Who to call</h3><div class="tbl"><table><tr><th>Where</th><th>Number</th></tr><tr><td>At sea</td><td>VHF channel 16 or 196 (CROSS)</td></tr><tr><td>On land</td><td>15 (SAMU, the emergency medical service) or 112</td></tr></table></div>
+<h3>The alert message</h3><ol><li>Who is calling, from where, and a number to call back.</li><li>Where: precise position (site, GPS, boat name).</li><li>What: diving accident, number of victims.</li><li>Victim's condition: consciousness, breathing, signs.</li><li>What has already been done: oxygen since what time.</li><li>Only hang up when told to.</li></ol>
+<h3>To prepare for the rescue services</h3><p>The <b>evacuation form</b>: identity, dive parameters (depth, time, stops, computer), time of the first signs, actions taken.</p><div class="callout check"><span class="eyebrow">Assumption to validate</span>RIFAP (Reactions and Intervention in the Event of a Diving Accident) is validated in practice with a trainer. It is generally required before starting initiator training and for N4: have the prerequisites and the exact protocol (oxygen, first-aid actions) confirmed by your club.</div>
+
+<h3>The alert message, word for word</h3>
+<ol><li><b>Who</b> is calling and from where (boat name, position, call-back number).</li><li><b>What</b>: diving accident, number of victims.</li><li><b>Condition</b> of each victim: conscious or not, breathing or not, signs.</li><li><b>Actions taken</b>: oxygen since what time.</li><li><b>Parameters</b> of the dive: depth, time, stops, mix.</li><li>You do <b>not hang up</b> first.</li></ol>
+<div class="callout ex"><span class="eyebrow">Example</span>"This is the boat Galatée, moored off the East point, call back on 06… A 42-year-old diver, conscious, knee pain for 15 minutes, dive to 38 m for 30 minutes with stops. He has been on oxygen since 14:20."</div>{{situ:r-situ-alerte}}`,
+  approfondir: `<h3>Preparing the alert before you need it</h3>
+<p>The number, the site name, the GPS position, the VHF channel: everything must be known before the dive. The DP has it on the safety record.</p>
+<h3>The standard message</h3><ol><li>Who you are and where you are calling from (boat, club, position).</li><li>What happened (diving accident, number of victims).</li><li>The condition of each victim (consciousness, breathing, signs).</li><li>What has been done (oxygen since what time).</li><li>The dive parameters (depth, time, stops, exit time).</li></ol>
+<p>You only hang up when the other person asks you to.</p><div class="callout check"><span class="eyebrow">To validate with your trainer</span>First-aid actions follow recommendations that change. Only practical training with a trainer validates your actions.</div>
+<div class="callout ex"><span class="eyebrow">Message example</span>"This is the boat <i>Mistral</i>, Calanques club, I am calling back on 06… We are at the East point of the island, GPS position 43° 12’ N, 5° 20’ E. Diving accident, one victim, conscious, pain in the shoulder and tingling since 10:40 am. She has been on oxygen since 10:45 am."</div>
+    <div class="callout trap"><span class="eyebrow">Trap</span>Hanging up too soon. It is the rescue service that ends the call: they may need a clarification.</div>`,
+  memo: [["At sea", "VHF channel 16 (or 196 by phone): CROSS."], ["On land", "15 (SAMU) or 112."], ["Message", "Who, where, what, condition, actions taken, dive parameters."]],
+  moniteur: ["Which numbers and channels do we use at our usual sites?"],
+  quiz: [
+    ["At sea, diving accident: you call…", ["17", "CROSS: VHF 16 or 196", "the club", "18 only"], "CROSS coordinates sea rescue and access to the hyperbaric chamber."],
+    ["Who hangs up first?", ["You, to save time", "The rescue service, when they tell you", "Nobody", "It does not matter"], "The operator may have questions or instructions."],
+    ["What do you say in the alert?", ["Only \"come quickly\"", "Who, where, what, the victim's condition, actions already taken", "The price of the boat", "Your diving level"], "Who, where, what, condition, actions taken: with a complete message, the rescue service can send the right means without calling back to ask."],
+    ["The evacuation form contains…", ["the dive parameters and the time of the signs", "the lunch menu", "the licence only", "nothing useful"], "Depth, time, stops, time of signs: this information lets the doctor and the chamber choose the right treatment."],
+    ["On land, you call…", ["15 or 112", "196", "3615", "the town hall"], "SAMU (15) or the European emergency number (112)."],
+    ["Before the outing, it is useful to know…", ["where the oxygen, the kit and the radio are, and which numbers to call", "the name of the neighbouring boat", "the brand of the cylinders", "nothing, the DP takes care of it"], "In an emergency, you do not search for equipment: you know where it is. The exact protocol is the club's."],
+    ["In the alert message, you also give…", ["the dive parameters", "the price of the dive", "tomorrow's weather", "nothing more"], "Depth, time, stops and mix help the doctor."],
+    ["Who hangs up first?", ["The caller", "The rescue service", "It does not matter", "Nobody hangs up"], "You wait until the rescue service has all the information and hangs up."],
+    ["CROSS coordinates…", ["sea rescue", "mountain rescue", "diving clubs", "cylinder filling"], "It triggers the appropriate means."],
+    ["196 from a mobile lets you reach…", ["CROSS", "the club", "the harbour master", "an on-call doctor"], "To check according to the area."],
+    ["Before calling, you prepare…", ["position, number of victims, condition, actions taken", "the complete list of all the club's divers", "the printed site map and the club's contact details", "the boat's papers and the pilot's insurance"], "A clear message saves time."],
+    ["Why not hang up first?", ["The rescue service may have instructions", "To keep the line busy and avoid other calls", "Out of simple politeness to the operator", "So that the call is recorded to the end"], "You wait for their agreement."],
+    ["Giving the position at sea is done by…", ["GPS coordinates or visible landmarks", "the club's name and the dive director's", "only the colour and size of the boat", "the depth of the site and the name of the dive"], "The rescue services must find you quickly."],
+    ["In the alert, you state that it is a diving accident because…", ["the rescue services direct towards a hyperbaric chamber", "it is quicker to say than to describe the signs", "it is compulsory for the insurance to cover it", "it stops the rescue services asking too many questions"], "The treatment is specific."],
+    ["During the alert, who takes care of the victim?", ["Another person, who continues the actions", "Nobody: everyone listens to the call to help", "The victim themselves, if conscious", "The pilot, driving the boat to port"], "Roles are shared out."],
+    ["VHF channel 16 is…", ["the distress and calling channel", "a chat channel between boats", "reserved for ports", "a weather channel"], "Permanently monitored by CROSS."]
+  ]
+});
+
+AA.content.trans("r-o2", {
+  title: "Oxygen and monitoring",
+  sub: "Flow rate, mask, assessment",
+  essentiel: `<ul><li>Any sign after a dive = <b>oxygen as early as possible</b>, without waiting to be sure.</li>
+<li>Victim who is breathing: <b>high-concentration mask</b>, high flow (≈ 15 L/min).</li>
+<li>Victim who is not breathing: rescue breaths with a bag-valve mask (BAVU) connected to oxygen, as part of resuscitation.</li>
+<li>Calculate the <b>oxygen cylinder's endurance</b>: volume × pressure ÷ flow.</li>
+<li>Give <b>still water</b> to drink if the victim is conscious and not nauseous.</li>
+<li>Monitor and note the evolution (consciousness, breathing, signs) every few minutes.</li></ul>
+<div class="callout ex"><span class="eyebrow">Worked example</span>5 L O₂ cylinder at 200 bar, flow 15 L/min.
+<pre>O₂ volume = 5 × 200 = 1,000 L
+Endurance = 1,000 / 15 ≈ 66 min</pre></div>
+<div class="callout trap"><span class="eyebrow">Safety</span>Oxygen and grease do not go well together (fire risk). No flame, no grease on the connections.</div><div class="callout check"><span class="eyebrow">Assumption to validate</span>RIFAP (Reactions and Intervention in the Event of a Diving Accident) is validated in practice with a trainer. It is generally required before starting initiator training and for N4: have the prerequisites and the exact protocol (oxygen, first-aid actions) confirmed by your club.</div>
+
+<h3>Starting the oxygen, step by step</h3>
+<ol><li>Check the <b>pressure</b> of the oxygen cylinder.</li><li>Open gently, set the <b>flow</b> according to the mask (high flow for a high-concentration mask, according to your training protocol).</li><li>Inflate the <b>reservoir bag</b> before placing the mask.</li><li>Place the mask, explain to the victim, note the <b>time</b>.</li><li>Monitor the oxygen <b>reserve</b>: plan the relief.</li></ol>
+<div class="callout ex"><span class="eyebrow">How long?</span>A 5 L cylinder at 200 bar holds about 1,000 L of oxygen. At 15 L/min, that makes about <b>66 minutes</b>. Less if the starting pressure is lower: you calculate early.</div>
+<div class="callout trap"><span class="eyebrow">Safety</span>No grease on oxygen equipment, no flame or cigarette nearby.</div>{{situ:r-o2-situ}}`,
+  approfondir: `<h3>Calculating an oxygen cylinder's endurance</h3>
+<div class="formula">Endurance (min) = volume (L) × pressure (bar) ÷ flow (L/min)</div>
+<div class="callout ex"><span class="eyebrow">Worked example</span>5 L cylinder at 200 bar, flow 15 L/min:<pre>5 × 200 = 1,000 L ; 1,000 / 15 ≈ 66 min</pre>If the evacuation takes longer, you must plan a second cylinder.</div>
+<h3>Inhale or insufflate</h3><ul><li><b>Victim who is breathing</b>: high-concentration mask, high flow.</li><li><b>Victim who is not breathing</b>: rescue breaths with the bag (with oxygen reserve), in addition to chest compressions.</li></ul>
+<h3>Oxygen safety</h3><p>No grease or flame near the equipment, you open gently, you monitor the remaining pressure.</p><div class="callout check"><span class="eyebrow">To validate with your trainer</span>First-aid actions follow recommendations that change. Only practical training with a trainer validates your actions.</div>`,
+  memo: [["Endurance", "Volume × pressure ÷ flow."], ["Flow", "High flow (≈ 15 L/min) with the high-concentration mask."], ["Safety", "No grease, no flame."]],
+  moniteur: ["What oxygen equipment does the club have and how do we check it?"],
+  quiz: [
+    ["When should you give oxygen after a dive?", ["Only if you are sure of DCS", "At the slightest suspicious sign", "Never before the doctor", "After 2 h"], "At the slightest doubt. Oxygen does no harm in this case, waiting does."],
+    ["Conscious victim who is breathing: which equipment?", ["High-concentration mask, high flow", "Oxygen glasses 2 L/min", "Nothing", "A diving regulator"], "High-concentration mask ≈ 15 L/min (protocol to be confirmed)."],
+    ["5 L O₂ cylinder at 200 bar, flow 15 L/min. Endurance?", ["≈ 13 min", "≈ 66 min", "≈ 200 min", "≈ 33 min"], "O₂ volume = 5 × 200 = 1,000 L. At 15 L/min, 1,000 ÷ 15 ≈ 66 min. If the evacuation is longer, you need another cylinder."],
+    ["Can you grease an oxygen connection?", ["Yes, for the seal", "No, fire risk", "With olive oil", "Only in winter"], "Grease in contact with pressurised oxygen can ignite."],
+    ["While waiting for the rescue services…", ["you monitor and note the evolution", "you leave the victim alone", "you remove the oxygen every 5 min", "you make them walk"], "Monitoring lets you report a worsening."],
+    ["3 L O₂ cylinder at 200 bar, flow 15 L/min. Approximate endurance?", ["40 min", "66 min", "20 min", "90 min"], "3 × 200 = 600 L of oxygen; 600 ÷ 15 = 40 min. A small cylinder empties quickly: you plan a relief if the evacuation is long."],
+    ["A 5 L O₂ cylinder at 150 bar, flow 15 L/min. Approximate endurance?", ["≈ 25 min", "≈ 50 min", "≈ 100 min", "≈ 10 min"], "O₂ volume = 5 × 150 = 750 L. At 15 L/min: 750 ÷ 15 = 50 min. A cylinder that is not full lasts less: you check its pressure before the outing."],
+    ["Before placing the high-concentration mask, you…", ["inflate the reservoir bag", "cut the oxygen", "grease the regulator", "wait 10 minutes"], "The bag must be full so that the victim breathes pure oxygen from the start."],
+    ["Why note the time the oxygen was started?", ["For the rescue services and the doctor", "For the invoice", "Out of habit", "It is not useful"], "The duration of oxygen therapy guides the rest of the care."],
+    ["The usual O₂ flow with the high-concentration mask?", ["15 L/min", "2 L/min", "50 L/min", "0.5 L/min"], "Reservoir bag inflated before placing the mask."],
+    ["The endurance of an O₂ cylinder is calculated…", ["volume × pressure ÷ flow", "pressure ÷ volume, multiplied by the flow", "flow × volume, divided by 10", "volume ÷ flow, without taking pressure into account"], "Litres available ÷ L/min."],
+    ["Near oxygen, you forbid…", ["flames, cigarettes and grease", "fresh water and spray on the regulator", "survival blankets on the victim", "the VHF radio switched on nearby"], "O₂ violently feeds combustion."],
+    ["A victim who is not breathing receives oxygen…", ["by rescue breaths (BAVU), if trained", "through the high-concentration mask, maximum flow", "through a diving regulator put in the mouth", "not at all: oxygen is useless in this case"], "The mask only works if they are breathing."],
+    ["If the O₂ endurance is insufficient for the wait for rescue…", ["you say so when alerting", "you lower the flow to 2 L/min", "you stop the O₂ to save it", "you do not mention it"], "The rescue services can organise themselves."],
+    ["Before the outing, you check the O₂ cylinder…", ["pressure, regulator, masks", "only the colour and the label of the cylinder", "the purchase date written on the cylinder", "nothing more: it is sealed by the supplier"], "Unchecked equipment can fail."],
+    ["A DCS victim on O₂ feels better. The O₂…", ["continues until the rescue services arrive", "is stopped to save the cylinder for another", "is stopped after 10 minutes, when the signs have gone", "is lowered to 1 L/min to last longer"], "Only the rescue services decide."]
+  ]
+});
+
+AA.content.trans("r-vict", {
+  title: "Unconscious victim",
+  sub: "Recovery position, resuscitation, drowning",
+  essentiel: `<h3>Assess</h3><ul><li>Do they respond? No: <b>unconscious</b>. Free the airway (tilt the head back).</li><li>Are they breathing normally? Look, listen, feel, 10 seconds.</li></ul>
+<h3>Act</h3><div class="tbl"><table><tr><th>Situation</th><th>Reaction</th></tr>
+<tr><td>Unconscious, breathing</td><td>Recovery position (PLS), oxygen, alert, monitoring.</td></tr>
+<tr><td>Unconscious, not breathing</td><td>Alert, cardiopulmonary resuscitation (compressions and rescue breaths), defibrillator as soon as possible, oxygen on the bag.</td></tr></table></div>
+<h3>Drowning</h3><p>In a drowning victim, lack of oxygen is the main cause: protocols often start with <b>rescue breaths</b> before compressions.</p>
+<div class="callout check"><span class="eyebrow">Compulsory practice</span>These actions are learned on a manikin with a trainer. Rhythms and the number of rescue breaths follow the recommendations in force: have them validated in training.</div><div class="callout check"><span class="eyebrow">Assumption to validate</span>RIFAP (Reactions and Intervention in the Event of a Diving Accident) is validated in practice with a trainer. It is generally required before starting initiator training and for N4: have the prerequisites and the exact protocol (oxygen, first-aid actions) confirmed by your club.</div>
+
+<h3>The assessment in 4 questions</h3>
+<ol><li>Do they respond? (consciousness)</li><li>Are they breathing normally? (look, listen, feel, 10 seconds)</li><li>Are they bleeding?</li><li>What happened? (dive, symptoms, time)</li></ol>
+<div class="tbl"><table><tr><th>Condition</th><th>Action (according to your training)</th></tr>
+<tr><td>Conscious</td><td>Comfortable position (often lying down), oxygen, water if they can drink, monitoring.</td></tr>
+<tr><td>Unconscious, breathing</td><td>Recovery position (PLS), oxygen, monitoring of breathing.</td></tr>
+<tr><td>Unconscious, not breathing</td><td>Alert, cardiopulmonary resuscitation (compressions and rescue breaths), defibrillator as soon as it arrives.</td></tr></table></div>
+<p>After a drowning, resuscitation often starts with <b>rescue breaths</b>: lack of oxygen is the cause. Follow the protocol learned in training.</p>{{situ:r-situ-vict}}`,
+  approfondir: `<h3>The assessment, in order</h3><ol><li><b>Consciousness</b>: do they react to voice, to touch?</li><li><b>Breathing</b>: free the airway, look, listen, feel ≈ 10 s.</li><li><b>Signs</b>: pain, tingling, dizziness, difficulty breathing, skin.</li></ol>
+<h3>Resuscitation</h3><ul><li>Chest compressions in the centre of the chest, about 100 to 120 per minute, alternating with rescue breaths.</li><li>Defibrillator as soon as it is available: it guides you by voice.</li><li>After a drowning, recommendations often provide initial rescue breaths, because the cause is lack of oxygen.</li></ul><div class="callout check"><span class="eyebrow">To validate with your trainer</span>First-aid actions follow recommendations that change. Only practical training with a trainer validates your actions.</div>
+<div class="callout ex"><span class="eyebrow">Example</span>A diver is brought out of the water, they do not respond. You tilt their head back, chin lifted, and you look, listen, feel for 10 seconds: they are breathing. You put them in the recovery position, on oxygen, and have the alert raised. Every minute, you check they are still breathing.</div>
+    <div class="callout trap"><span class="eyebrow">Trap</span>Mistaking "gasps" (rare, noisy breaths) for normal breathing. If in doubt, you consider they are not breathing and you resuscitate.</div>`,
+  memo: [["Unconscious, breathing", "Recovery position, oxygen, alert, monitoring."], ["Not breathing", "Alert, resuscitation, defibrillator, oxygen."], ["Drowning", "Cause: lack of oxygen. Rescue breaths essential."]],
+  moniteur: ["Can we practise on a manikin at the club?"],
+  quiz: [
+    ["Unconscious victim who is breathing: position?", ["Sitting", "Recovery position (PLS)", "Standing", "On the stomach"], "The PLS keeps the airway clear. Plus oxygen and monitoring."],
+    ["Unconscious victim who is not breathing:", ["PLS and wait", "Alert and cardiopulmonary resuscitation, defibrillator as soon as possible", "Give them something to drink", "Put them in the water"], "Without breathing, the brain lacks oxygen within minutes: alert, compressions, rescue breaths and defibrillator as soon as possible."],
+    ["To check breathing, you take about…", ["1 second", "10 seconds", "1 minute", "5 minutes"], "Look, listen, feel for about ten seconds."],
+    ["In a drowning victim, the main cause of the arrest is often…", ["a purely cardiac problem", "lack of oxygen", "cold alone", "narcosis"], "Hence the importance of rescue breaths in drowning protocols."],
+    ["Where do you really learn these actions?", ["In an app", "On a manikin with a trainer", "By reading once", "By watching a video"], "The app helps you memorise. Validation is practical."],
+    ["A conscious victim complains of joint pain after the dive: you…", ["give them oxygen, alert and monitor them", "tell them to rest and see tomorrow", "have them dive a little again", "massage the joint"], "Pain after a dive can be decompression sickness: oxygen, alert, monitoring."],
+    ["Unconscious victim who is breathing. Position?", ["Sitting", "Recovery position (PLS)", "Standing", "On the stomach, head in the water"], "The PLS puts the victim on their side: the tongue does not block the throat and vomit flows out instead of going into the lungs."],
+    ["To check breathing, you look, listen and feel for…", ["2 seconds", "about 10 seconds", "1 minute", "5 minutes"], "About ten seconds is enough to see if the chest rises normally. Longer, you lose time if they are not breathing."],
+    ["Unconscious victim who is not breathing: you…", ["wait for the rescue services without doing anything", "alert and start resuscitation", "give them something to drink", "put them in the PLS"], "Without breathing, every minute counts: alert and CPR, defibrillator as soon as possible."],
+    ["The PLS protects the victim…", ["from choking (tongue, vomit)", "from the cold, by keeping them tight against the ground", "from DCS, by limiting blood circulation", "from a fall if they wake up suddenly"], "The airway stays clear."],
+    ["A victim in the PLS on oxygen must be…", ["monitored continuously", "left alone to rest", "stood up regularly", "covered completely, face included"], "They may stop breathing."],
+    ["A conscious victim who is breathing badly is placed…", ["in the position where they breathe best", "in the PLS, even if conscious and refusing", "face down to ease breathing", "lying head down to irrigate the brain"], "You respect their comfortable position."],
+    ["An unconscious victim who vomits…", ["is turned on their side immediately", "stays on their back, head tilted back", "sits up to vomit more easily", "drinks a little water to rinse their mouth"], "To avoid inhalation."],
+    ["A drowning can get worse…", ["several hours later, even if they seem fine", "never, if they are fine on leaving the water", "only while they stay in the cold water", "only in children, rarely in adults"], "Always a medical opinion."],
+    ["For a diver's PLS, you first remove…", ["the cylinder and the weights", "the hood and gloves only", "the fins, to turn them more easily", "the whole wetsuit, before anything"], "They must be able to be turned onto their side."],
+    ["An unconscious victim, at the assessment, is…", ["always a life-threatening emergency", "often not serious if they are breathing", "to be left to sleep quietly until port", "to be woken by making them drink water"], "Alert and breathing assessment immediately."]
+  ]
+});
+
+},function(){
+/* content/en/rifap-2.js */
+/* Abysse Academy · EN content · RIFAP world (2/3). */
+AA.content.trans("r-cas", {
+  title: "Practical cases",
+  sub: "Three situations, the right reflexes",
+  essentiel: `<p>RIFAP is assessed in <b>scenarios</b>. Here are three cases to practise chaining the actions.</p>
+<h3>Case 1 · Pain after the dive</h3>
+<p>Thirty minutes after a dive to 35 m, Lina complains of a shoulder pain that is getting worse. <b>Reflexes</b>: think DCS, lay her down in shelter, oxygen, give water to drink, alert, note the time and the parameters, monitor.</p>
+<h3>Case 2 · Diver brought up unconscious</h3>
+<p>A diver is brought up unconscious. <b>Reflexes</b>: get them out of the water, assessment (are they breathing?), immediate alert, recovery position and oxygen if they breathe, resuscitation if not, defibrillator.</p>
+<h3>Case 3 · Feeling unwell on the boat</h3>
+<p>Even before the dive, a diver is pale and nauseous (seasick?). <b>Reflexes</b>: they do not dive, you settle them in the fresh air, you monitor; if signs appear after a dive, you think first of a diving accident.</p>
+<div class="callout trap"><span class="eyebrow">Golden rule</span>Any abnormal sign after a dive is a <b>diving accident until proven otherwise</b>.</div>{{situ:r-situ-cas}}`,
+  approfondir: `<h3>Three reflexes common to all cases</h3><p>Whatever the accident, you find the same thread: protect, examine, alert, give oxygen, monitor. What changes is the order of priority. A victim who is not breathing comes before everything else; pain after a dive is treated as DCS until proven otherwise.</p>
+    <div class="callout ex"><span class="eyebrow">Case 4 · your turn</span>One hour after the dive, Paul says his "leg is numb". He thinks it is a bad position. Your reflex: think neurological DCS, lay him down, oxygen 15 L/min, still water if no nausea, alert with his parameters, and note the exact time of the first signs.</div>
+    <div class="callout trap"><span class="eyebrow">Trap</span>Waiting "to see if it passes". Oxygen is given at the slightest doubt, as early as possible.</div>`,
+  memo: [["After a dive", "Any sign = diving accident until proven otherwise."], ["Unconscious", "Assessment, alert, recovery position or CPR, oxygen."], ["Pain", "Think DCS: oxygen, water, alert."]],
+  moniteur: [],
+  quiz: [
+    ["Knee pain 40 min after a deep dive. First reflex?", ["A painkiller and forget it", "Think DCS: oxygen and alert", "A massage", "Another dive"], "Any sign after a dive is an accident until proven otherwise."],
+    ["A diver who is ill before the dive…", ["dives anyway", "does not dive", "dives deeper", "dives alone"], "You do not dive ill: the risk increases for them and for the dive group."],
+    ["A diver brought up unconscious is breathing. You…", ["put them in the recovery position on oxygen and alert", "sit them up", "wait for them to wake up", "give them water to drink"], "Recovery position, oxygen, alert and monitoring of breathing."],
+    ["Why note the time of the first signs?", ["It helps doctors decide the treatment", "For the logbook", "For the insurance only", "It is not useful"], "The evolution over time is important medical information."],
+    ["A conscious DCS victim may drink…", ["still water, if they have no problems", "alcohol", "strong coffee", "nothing at all, ever"], "Hydration helps, if the victim is conscious and can swallow (according to the protocol)."],
+    ["The defibrillator is applied…", ["as soon as it arrives, on a victim who is not breathing", "never in diving", "only at the hospital", "on a conscious victim"], "The defibrillator guides the actions: you use it as soon as possible in an arrest."],
+    ["Case: a diver comes out tired, pale, with no other sign. You…", ["monitor them, hydrate them, O₂ at the slightest doubt", "let them drive home", "suggest a shorter second dive", "give them a hot coffee and sugar"], "Unusual fatigue can be a first sign."],
+    ["Case: two victims at the same time, only one O₂ cylinder. You…", ["say so when alerting and organise priority", "give it to the calmer of the two victims", "give it to nobody to avoid choosing", "share a single mask, alternating every minute"], "The rescue services organise accordingly."],
+    ["Case: elbow pain 2 h after the dive, on land. You…", ["call 15 or 112, O₂ if available", "wait until the next day to see if it persists", "gently massage the elbow to make the pain go", "put the wetsuit back on to warm the joint"], "DCS can be late."],
+    ["Case: a diver ascends too fast but has no signs. You…", ["inform the DP and monitor them", "do nothing", "make them go back down for a stop", "make them exert themselves to see"], "Signs can appear later."],
+    ["Case: unconscious victim not breathing on the boat. Order?", ["Alert, resuscitate, AED as soon as it arrives", "O₂ with the high-concentration mask and wait", "Recovery position, blanket and monitoring until port", "Warm them up first, then check breathing"], "Cardiac arrest: resuscitation without waiting."],
+    ["Case: a diver vomits and feels dizzy after the dive. You…", ["think possible DCS: O₂, assessment, alert", "think seasickness, doing nothing", "give them a medicine for nausea", "make them lie down alone in the cabin"], "Dizziness after a dive is suspicious."],
+    ["Case: the victim refuses oxygen. You…", ["explain why, insist, then alert", "give up and do not call the rescue services", "force it on them by holding the mask", "wait for them to change their mind before anything else"], "You explain; you alert anyway."],
+    ["Case: you are the only RIFAP-trained person on the boat. Your priority?", ["Share out the roles: alert, O₂, monitoring", "Do everything alone, to avoid others' mistakes", "Wait for a more senior supervisor to take over", "Get back to port as fast as possible before acting"], "You delegate the alert."],
+    ["Case: the evacuation form is incomplete when the rescue services arrive. You…", ["give orally what you know", "make them wait to fill it in", "say nothing", "invent the parameters"], "Accurate information, even partial."],
+    ["Case: the victim's buddy has the same parameters. You…", ["monitor them too", "send them home", "make them dive again", "ignore them"], "Same exposure, same risk."]
+  ]
+});
+
+AA.content.trans("r-bilan", {
+  title: "Making an assessment",
+  sub: "Consciousness, breathing, circulation, complaints",
+  essentiel: `<p>The assessment is used to find out <b>what threatens life</b>, then to give the rescue services <b>precise information</b>.</p>
+<h3>The vital assessment, in order</h3>
+<ol><li><b>Consciousness</b>: you talk to them, ask them to squeeze your hand, open their eyes.</li>
+<li><b>Breathing</b>: you gently tilt the head back, chin lifted, then you look at the belly, listen, feel the breath for <b>10 seconds</b>.</li>
+<li><b>Circulation</b>: bleeding, skin colour, sweating.</li></ol>
+<h3>The complementary assessment</h3>
+<ul><li><b>Complaints</b>: pain, fatigue, tingling, difficulty breathing, vision, balance.</li>
+<li><b>What you see</b>: paralysis, mottling, cough, foam at the lips.</li>
+<li><b>The dive</b>: depth, time, stops, incidents, fast ascent.</li>
+<li><b>The time</b> of the first signs.</li></ul>
+<h3>Monitoring</h3>
+<p>An assessment is not done once and for all: you <b>redo it regularly</b> and you <b>note</b> the evolution on the form. A sign that gets worse changes the urgency.</p>
+<h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · the assessment in 30 seconds</span><p>Victim lying on the deck. <b>Consciousness</b>: "Can you hear me? Squeeze my hand." They respond. <b>Breathing</b>: regular. <b>Circulation</b>: no major bleeding. Then the complementary one: where does it hurt, since when, dive profile, stop done? And you start again regularly: an assessment that changes is information for the rescue services.</p></div>{{situ:r-situ-bilan}}`,
+  memo: [["Vital", "Consciousness, breathing (10 s), circulation."], ["Complementary", "Complaints, signs seen, parameters, time."], ["Monitor", "Redo and note."]],
+  moniteur: ["How does the club organise the evacuation form?"],
+  quiz: [
+    ["What does the vital assessment start with?", ["Breathing, by looking at the belly", "Consciousness", "The dive parameters", "Looking for joint pain"], "You talk to them and ask them to squeeze your hand."],
+    ["To free the airway, you…", ["tilt the head back, chin lifted", "sit the victim up, head bent forward", "turn their head to the side and wait", "give them a little water to clear it"], "The tongue no longer blocks the passage of air."],
+    ["You check breathing for about…", ["2 to 3 seconds, to be quick", "10 seconds", "1 minute, to be sure", "30 seconds, watch in hand"], "Look, listen, feel."],
+    ["The complementary assessment includes…", ["only taking the pulse and blood pressure", "complaints, signs seen, parameters, time", "only the day's dive parameters", "the name of the club, the DP and the boat pilot"], "This information guides the rescue services."],
+    ["Why redo the assessment regularly?", ["To keep the victim busy and reassured while waiting", "Because a condition can get worse", "Because the rescue services ask for it every minute", "To check the first assessment, which is often wrong"], "You note every change."],
+    ["Tingling in a hand after the dive is…", ["a sign to take seriously: O₂ and alert", "a simple effect of the cold, of no importance", "normal after a deep dive, it passes by itself", "a sign of fatigue that will pass with rest and sugar"], "A possible sign of neurological DCS."],
+    ["The time of the first signs is used…", ["to fill in the dive director's safety record", "by doctors to decide the treatment", "to calculate the total dive time", "to know what time to go back to port"], "It is part of the evacuation form."],
+    ["Victim who does not respond but is breathing. Next?", ["Recovery position, oxygen, alert", "Chest compressions straight away", "Sit them up and give them a drink", "Wait for them to wake up by themselves, in peace"], "Recovery position to protect their airway."],
+    ["Skin mottling after a dive suggests…", ["a simple allergy to the wetsuit", "skin DCS, to be taken seriously", "sunburn during the return trip", "irritation caused by salt"], "Oxygen, alert, monitoring."],
+    ["To assess consciousness, you ask the victim…", ["to tell the whole dive in order", "to squeeze your hand, to open their eyes", "to stand up and walk a few steps", "to give their dive parameters"], "Simple orders."],
+    ["In the assessment, \"circulation\" mainly looks at…", ["bleeding, skin colour, sweating", "the ascent speed recorded on the computer", "the air consumption during the dive", "the water temperature at the bottom and at the surface"], "Heavy bleeding is treated immediately."],
+    ["Where do you note the evolution of the signs?", ["On the evacuation or monitoring form", "In the victim's personal logbook", "In a message sent to the club the next day", "Nowhere: you pass it on by word of mouth only"], "It goes with the victim."],
+    ["A conscious victim says \"I am fine\", but is pale and slow. You…", ["believe them and leave them in peace", "complete the assessment and monitor them", "suggest they dive again to check", "let them go home"], "What you see counts as much as what they say."],
+    ["The vital assessment comes before the complementary one because…", ["it is shorter to write on the form", "it looks for what threatens life", "the rescue services only ask for it on the phone", "it requires no particular training"], "You treat the life-threatening emergency first."],
+    ["A diver coughs and spits pinkish foam. You think of…", ["a simple chill during the return trip", "a drowning or lung overpressure injury", "seasickness irritating the throat", "a cramp of the breathing muscles"], "Oxygen, alert, comfortable position, monitoring."],
+    ["The dive parameters given to the rescue services include…", ["depth, time, stops, incidents", "only the maximum depth reached", "the air and water temperature of the day", "the name of the boat and the dive site"], "They help the hyperbaric doctor."]
+  ]
+});
+
+AA.content.trans("r-rcp", {
+  title: "Resuscitation and defibrillator",
+  sub: "Compressions, rescue breaths, AED",
+  essentiel: `<p>An <b>unconscious victim who is not breathing</b> (or breathes abnormally, in gasps) is in <b>cardiac arrest</b>. Every minute counts.</p>
+<h3>The actions</h3>
+<ol><li><b>Alert</b> (or have someone alert) and have the <b>defibrillator</b> brought.</li>
+<li><b>Chest compressions</b>: in the centre of the chest, arms straight, hard and fast, letting the chest come back up between each.</li>
+<li><b>Rescue breaths</b>: with a bag-valve mask (BAVU) connected to oxygen if you are trained, otherwise mouth-to-mouth.</li>
+<li>Alternate <b>30 compressions and 2 rescue breaths</b>.</li>
+<li>Apply the <b>defibrillator</b> as soon as it arrives and follow its voice instructions.</li></ol>
+<h3>The drowning victim</h3>
+<p>In a drowning victim, the arrest comes from <b>lack of oxygen</b>: you often start with <b>initial rescue breaths</b> before compressions.</p>
+<h3>You do not stop</h3>
+<p>You continue until the rescue services arrive, normal breathing resumes or you are exhausted. You <b>take turns</b> every two minutes if possible.</p>
+<div class="callout trap"><span class="eyebrow">To have validated</span>Rhythm, depth of compressions, number of initial rescue breaths in a drowning victim: according to the recommendations in force. These actions are learned on a manikin with a trainer.</div>
+<h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · the sequence</span><p>The victim does not respond and is not breathing normally. You have the alert raised and the defibrillator brought. You start <b>30 compressions</b> in the centre of the chest, then <b>2 rescue breaths</b>. The defibrillator arrives: you switch it on and follow its instructions, resuming compressions as soon as it says so. You only stop when the rescue services arrive or if they resume normal breathing.</p></div>{{situ:r-rcp-situ}}`,
+  memo: [["Recognise", "Unconscious + not breathing (or gasps) = arrest."], ["Cycle", "30 compressions, 2 rescue breaths."], ["AED", "As soon as it arrives, follow the voice."]],
+  moniteur: ["What are the current recommendations for CPR on a drowning victim?"],
+  quiz: [
+    ["An unconscious victim breathes with rare gasps. This is…", ["sufficient breathing, you put them in the recovery position", "a sign of cardiac arrest: you resuscitate", "a sign of imminent waking", "a normal reaction to cold"], "Abnormal breathing = cardiac arrest."],
+    ["Compressions are done…", ["on the left side, just above the heart", "in the centre of the chest, arms straight", "on the belly, just under the ribs", "on the upper chest, under the neck"], "Hard, fast, letting it come back up."],
+    ["The classic cycle in an adult?", ["15 compressions and 1 rescue breath", "30 compressions and 2 rescue breaths", "10 compressions and 5 rescue breaths", "Compressions only, always"], "To be validated with the recommendations in force."],
+    ["The defibrillator is applied…", ["after 10 minutes of compressions", "as soon as it arrives", "only if the doctor is there", "when the victim wakes up"], "It analyses and guides by voice."],
+    ["In a drowning victim, you often start with…", ["initial rescue breaths", "the recovery position to empty the water from the lungs", "slaps on the back to make them cough", "warming them up before any other action"], "The arrest comes from lack of oxygen."],
+    ["When do you stop resuscitation?", ["After 5 minutes with no visible result", "When the rescue services arrive, normal breathing resumes or you are exhausted", "When the defibrillator does not deliver a shock", "As soon as you have done three complete cycles"], "You do not stop of your own accord."],
+    ["Why take turns for the compressions?", ["Fatigue quickly makes them less effective", "So that everyone can learn the action on the spot", "Because the defibrillator always asks for it", "So as to phone the rescue services in turn"], "Every two minutes if possible."],
+    ["The BAVU connected to oxygen is used to…", ["blow oxygen-enriched air in", "give O₂ to a conscious victim", "measure breathing", "suck water out of the lungs"], "Reserved for trained people."],
+    ["Between two compressions, the chest must…", ["stay pressed down", "come back up fully", "be held with the hand", "be massaged on the side"], "That is what lets the heart fill."],
+    ["The defibrillator delivers a shock. Afterwards…", ["you wait for them to wake up without touching them", "you resume compressions straight away", "you remove the electrodes to cover them", "you put them in the recovery position to monitor them"], "You follow the voice instructions."],
+    ["During the defibrillator's analysis, you…", ["keep compressing harder", "no longer touch the victim", "give them water", "remove their oxygen mask and wetsuit"], "Movement distorts the analysis."],
+    ["Before applying the electrodes to a diver taken out of the water, you…", ["quickly dry the chest", "wait until they are completely dry", "leave them in their wetsuit", "pour fresh water on them"], "You open or cut the wetsuit and dry."],
+    ["Who must raise the alert during resuscitation?", ["The rescuer themselves, after 10 minutes", "Another person, straight away", "Nobody before getting back to port", "The victim, if they wake up in the meantime"], "You have the alert raised and the AED brought."],
+    ["Compressions must be…", ["gentle so as not to hurt", "hard and fast", "slow and regular", "done with one hand"], "A cracked rib is better than a stopped heart."],
+    ["The victim resumes normal breathing. You…", ["put them in the recovery position on O₂ and monitor", "resume compressions as a precaution", "sit them up and give them sugary water", "remove the defibrillator and let them rest"], "The electrodes stay in place."],
+    ["Where do you really learn these actions?", ["On a manikin with a trainer", "In a well-made online video", "By reading this lesson twice in a row", "On a club mate, at the poolside"], "Practical training is essential."]
+  ]
+});
+
+},function(){
+/* content/en/rifap-3.js */
+/* Abysse Academy · EN content · RIFAP world (3/3). */
+AA.content.trans("r-sortie", {
+  title: "Getting the victim out of the water",
+  sub: "Surface, towing, removing gear, exit",
+  essentiel: `<p>Between the accident and the oxygen, there is often <b>water to cross</b>. Each step must be safe, for the victim and for you.</p>
+<h3>At the surface</h3>
+<ul><li>Give <b>positive buoyancy</b>: inflate the victim's BCD (and your own), drop the weights if needed.</li>
+<li>Keep the <b>face out of the water</b>, remove the mask if it hinders breathing.</li>
+<li>Make the <b>distress signal</b> to the boat.</li></ul>
+<h3>Towing</h3>
+<p>You tow the victim <b>on their back</b>, holding the head or the valve, face out of the water, kicking on your back. You talk to the victim if they are conscious.</p>
+<h3>Removing gear and getting out</h3>
+<ul><li>You remove the <b>weights and the cylinder in the water</b>, with the help of the crew.</li>
+<li>You bring the victim out <b>lying flat if possible</b>, with several people, without making them strain.</li>
+<li>As soon as they are out: <b>assessment, oxygen, alert</b>.</li></ul>
+<h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · getting out onto a RIB</span><p>The victim is at the surface against the tube. You inflate their BCD, you remove the weights and the cylinder in the water. Two people on board grab them under the arms, a third helps in the water, and you pass them over in one movement, keeping the head protected. Then: assessment, oxygen, alert.</p></div>{{situ:r-situ-sortie}}`,
+  memo: [["Surface", "Buoyancy, face out of the water, distress."], ["Towing", "On the back, head held."], ["Exit", "Remove gear in the water, bring out flat, with several people."]],
+  moniteur: ["How do we get a victim out on the club's boat?"],
+  quiz: [
+    ["At the surface, the first action on the victim?", ["Remove their cylinder", "Give them positive buoyancy", "Give them fresh water to drink", "Tow them to the edge immediately"], "They must not sink again."],
+    ["During the tow, the victim is…", ["on their stomach, head in the water", "on their back, face out of the water", "vertical, held by the cylinder", "behind you, hanging on your BCD"], "Their airway stays clear."],
+    ["The distress signal at the surface is for…", ["telling the boat everything is fine", "calling the boat, launching rescue", "asking a nearby buddy for air", "calling the next dive group so it waits"], "Arm moving up and down."],
+    ["You remove the cylinder and weights…", ["in the water, with the help of the crew", "once the victim is hauled onto the deck", "never: you save time by getting out fully equipped", "before leaving the bottom, to ascend lighter"], "The exit is easier and safer."],
+    ["The victim is out of the water. Next?", ["Assessment, oxygen, alert", "You let them rest", "You tidy their equipment", "You wait for the return to port"], "Do not lose time."],
+    ["Why bring the victim out lying flat if possible?", ["So as not to make them strain", "So that they dry faster on the deck", "Because it is the fastest method", "So as to be able to weigh them and dose the oxygen"], "With several people, without rushing."],
+    ["The victim's mask, at the surface…", ["is removed if it hinders breathing", "must absolutely stay in place", "is put on the forehead so that they can see", "is handed to the crew first"], "You clear whatever hinders the air."],
+    ["If the victim's BCD is not enough to make them float…", ["you drop their weights", "you remove their cylinder at the bottom", "you carry them on your shoulders", "you wait for the boat without doing anything"], "That is what quick-release weights are for."],
+    ["During the tow of a conscious victim, you…", ["talk to them to reassure them", "stay silent to save air", "ask them to kick hard", "let them hold their head alone"], "Reassuring limits stress."],
+    ["To tow, you hold…", ["the head or the valve", "the fins", "the victim's arm held out", "the regulator hose"], "You keep the face out of the water."],
+    ["You too, at the surface, you…", ["inflate your BCD to float", "keep your BCD empty to tow faster", "remove your mask and fins", "let go of your cylinder"], "A rescuer who sinks helps nobody."],
+    ["On reaching the boat's ladder, the unconscious victim…", ["is hauled up by several people, without the ladder", "climbs the ladder alone, guided by voice", "waits in the water for the boat to return to port", "is tied to the ladder while waiting for the rescue services"], "The crew helps bring them out flat."],
+    ["Why avoid the victim making an effort to get out?", ["The effort can worsen DCS", "They might damage the boat", "They risk losing their equipment", "It delays the crew"], "Even a conscious victim lets themselves be helped."],
+    ["Bringing a victim up from the bottom is done…", ["by controlling the speed", "as fast as possible, BCD full", "by letting them ascend alone", "holding the breath to go faster"], "A too-fast ascent adds an accident."],
+    ["On the boat, the conscious victim who is breathing is placed…", ["in the position where they feel best", "always standing, to breathe better", "always in the recovery position, even if conscious", "head down, to irrigate the brain"], "Often lying down or half-sitting if they breathe badly."],
+    ["Throughout the exit from the water, you think of…", ["your own safety", "tomorrow's weather", "filling in the logbook", "photographing the scene"], "Protect, always first."]
+  ]
+});
+
+AA.content.trans("r-acc", {
+  title: "Recognising an accident",
+  sub: "DCS, overpressure, drowning, cold",
+  essentiel: `<p>RIFAP does not ask you to <b>diagnose</b>, but to <b>recognise that something is happening</b> and act fast.</p>
+<h3>Signs that should alert you</h3>
+<ul><li><b>DCS</b>: unusual fatigue, joint pain, tingling, weakness of a limb, problems with vision, balance, speech, urge to urinate without being able to, mottling. Often within the hour, sometimes later.</li>
+<li><b>Lung overpressure injury</b>: after a fast or blocked ascent, chest pain, cough, spitting blood, breathing difficulty, neurological problems.</li>
+<li><b>Drowning</b>: cough, foam, difficult breathing, bluish skin, unconsciousness.</li>
+<li><b>Hypothermia</b>: shivering, slow movements, confusion.</li></ul>
+<h3>A common action</h3>
+<p>Whatever the cause: <b>oxygen, alert, assessment, monitoring, evacuation form</b>. A conscious victim can drink <b>still water</b> if they have no problems.</p>
+<h3>Denial</h3>
+<p>Many divers play down their signs ("it is nothing, it is the cold"). The right reflex is to <b>take it seriously</b> and <b>act</b>: oxygen does no harm, delay does.</p>
+<h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · denial</span><p>"No, no, it is nothing, I must have banged it." Marc has tingling in his arm and refuses oxygen. You insist calmly: "It costs nothing, and if it is a diving accident, every minute counts." You warn the DP. Denial is a frequent sign: it must not delay the rescue.</p></div>{{situ:r-situ-acc}}`,
+  memo: [["DCS", "Fatigue, pain, tingling, disorders, mottling."], ["Action", "O₂, alert, assessment, monitoring, form."], ["Denial", "Take it seriously, act fast."]],
+  moniteur: [],
+  quiz: [
+    ["In RIFAP, faced with suspicious signs, you mostly have to…", ["make a precise diagnosis before acting", "recognise that something is happening", "wait for a doctor's opinion for the oxygen", "compare with an accident already seen"], "Acting does not require a diagnosis."],
+    ["Unusual fatigue after a dive…", ["is normal after a dive, nothing to do", "can be a sign of DCS to monitor", "only comes from a lack of sleep the night before", "is cured by diving again the next morning"], "Assessment, monitoring, oxygen if in doubt."],
+    ["Chest pain and cough after a fast ascent: you think of…", ["lung overpressure injury", "a simple intercostal cramp", "seasickness", "late narcosis"], "Oxygen, alert, comfortable position."],
+    ["The diver says \"it is nothing, it is the cold\" but has tingling. You…", ["believe them and leave them in peace", "take it seriously: oxygen and alert", "offer a hot drink and rest", "wait for them to complain a second time"], "Denial is frequent; oxygen does no harm."],
+    ["Most DCS cases appear…", ["during the descent, from the first metres", "within the hour after exiting", "the next day only, after sleep", "always at the bottom, before the ascent"], "Sometimes later: you monitor."],
+    ["A conscious victim with no problems may drink…", ["still water", "a coffee to warm up", "a fizzy drink", "alcohol to relax"], "They hydrate, without a stimulant."],
+    ["Urge to urinate without being able to after a dive…", ["can be a sign of spinal-cord DCS", "is due to the cold, harmless", "comes from the wetsuit being too tight", "is common and unimportant"], "Serious sign: oxygen and alert."],
+    ["Shivering, slow movements and confusion suggest…", ["hypothermia", "narcosis", "skin DCS", "overpressure injury"], "You warm them up, you monitor."],
+    ["The common action in all these accidents?", ["O₂, alert, assessment, monitoring, form", "Recompression in the water, at the 6 m stop", "Complete rest and waiting until the next morning", "Massage of the painful areas and a hot drink"], "Treatment is a doctor's job."],
+    ["Why not re-immerse a diver to \"redo their stop\"?", ["It often makes the accident worse", "Because the victim's cylinder is almost empty", "Because it takes too long to organise on the boat", "Because they are cold and risk hypothermia"], "You give oxygen at the surface."],
+    ["Speech problems after the dive…", ["are a serious neurological sign", "come from mouthpiece fatigue", "are normal after a long dive", "are due to salt"], "Oxygen, immediate alert."],
+    ["Cough, foam at the lips and bluish skin: you think of…", ["a drowning", "heatstroke", "joint DCS", "a cramp"], "Oxygen, and resuscitation if arrest."],
+    ["Can oxygen do harm if in doubt?", ["No: delay, however, is dangerous", "Yes, it must only be given on medical advice", "Yes, it worsens the diver's hypothermia", "Yes, it causes narcosis at the surface"], "In doubt, oxygen."],
+    ["Shoulder pain 30 min after a deep dive. You…", ["think DCS: oxygen and alert", "massage the shoulder to relieve it", "wait until the next day to see", "give a painkiller and that is all"], "Joint pain after a dive is suspicious."],
+    ["The evacuation form goes with…", ["the victim to the rescue services", "the dive director on return to port", "the boat, filed with the ship's papers", "the club logbook, for statistics"], "It contains the parameters and the evolution."],
+    ["A diver in the dive group has the same parameters as the victim. You…", ["monitor them too", "let them go home", "make them dive again", "do not bother with them"], "They were exposed to the same risk."]
+  ]
+});
+
+},function(){
+/* content/en/nitrox-1.js */
+/* Abysse Academy · EN content · Nitrox world (1/2). */
+AA.content.trans("nx-base", {
+  title: "What is nitrox?",
+  sub: "More oxygen, less nitrogen",
+  essentiel: `<p><b>Nitrox</b> is a mix of nitrogen and oxygen <b>richer in oxygen than air</b> (for example 32% or 36% O₂).</p>
+<h3>The benefit</h3><p>Less nitrogen breathed → <b>less dissolved nitrogen</b> → longer no-stop times or a bigger safety margin.</p>
+<h3>The limit</h3><p>More oxygen → the Pp O₂ rises faster → <b>lower maximum depth</b>.</p>
+<div class="formula">Maximum depth (MOD) = (max Pp O₂ ÷ %O₂ − 1) × 10</div>
+<div class="callout ex"><span class="eyebrow">Example</span>Nitrox 32%, max Pp O₂ 1.4 bar: 1.4 ÷ 0.32 = 4.375 bar → 3.375 × 10 ≈ <b>33 m</b>. With 1.6 bar: 1.6 ÷ 0.32 = 5 bar → <b>40 m</b>.</div>
+<h3>Equivalent air depth (EAD)</h3>
+<div class="formula">EAD = (P abs × %N₂ of the mix ÷ 0.79 − 1) × 10</div>
+<p>It gives the depth at which air would make you breathe the same amount of nitrogen: it is what you use to read an air table.</p>
+<div class="callout trap"><span class="eyebrow">Always</span><b>Analyse your mix</b> yourself before the dive, and note the % and the MOD on the cylinder. <i>Limits (1.4 or 1.6 bar) and training: to be checked.</i></div>
+<h3>Method: the maximum depth (MOD)</h3>
+<ol><li>Choose the <b>maximum Pp O₂</b> (often 1.4 or 1.6 bar depending on the federation and use).</li><li>Divide by the <b>oxygen fraction</b>: you get the maximum absolute pressure.</li><li>Subtract 1 bar (the air), multiply by 10.</li><li><b>Round down</b>.</li></ol>
+<div class="callout ex"><span class="eyebrow">Example</span>Nitrox 33%, max Pp O₂ 1.4 bar: 1.4 ÷ 0.33 ≈ 4.24 bar; − 1 = 3.24; × 10 ≈ <b>32 m</b>.</div>
+<h3>Why less nitrogen = less decompression</h3>
+<p>With 32% O₂, there is only 68% nitrogen instead of 79%. At the same depth, you dissolve less nitrogen: it is as if you were diving <b>shallower</b> for decompression (equivalent air depth).</p>{{situ:nx-situ}}`,
+  approfondir: `<h3>Why less nitrogen changes everything</h3><p>At the same depth, a 32% nitrox makes you breathe 68% nitrogen instead of 79%. The body absorbs less: on an equal profile, you keep more margin (or you can stay a little longer without a stop). In exchange, oxygen reaches its limit sooner: the maximum depth goes down.</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>At 30 m (4 bar), Pp N₂ on air: 4 × 0.79 = 3.16 bar. On 32% nitrox: 4 × 0.68 = 2.72 bar. It is as if you were breathing air at about 24 m (equivalent air depth).</div>
+    <div class="callout trap"><span class="eyebrow">Trap</span>Believing that nitrox removes narcosis or lets you dive deeper: it is the opposite for depth.</div>`,
+  memo: [["Nitrox", "More O₂, less N₂."], ["MOD", "(Pp max ÷ %O₂ − 1) × 10."], ["EAD", "Equivalent air depth for nitrogen."], ["Before", "Analyse your mix, label the cylinder."]],
+  moniteur: ["Which maximum Pp O₂ do we use at the club: 1.4 or 1.6 bar?"],
+  quiz: [
+    ["Compared with air, nitrox contains…", ["more oxygen and less nitrogen", "less oxygen", "helium", "exactly the same"], "Example: 32% O₂ and 68% N₂ instead of 21/79."],
+    ["Maximum depth of a 32% nitrox with a max Pp O₂ of 1.6 bar?", ["33 m", "40 m", "56 m", "66 m"], "MOD: 1.6 ÷ 0.32 = 5 bar absolute, i.e. 4 bar of water → 40 m. Beyond that, the Pp O₂ would exceed 1.6 bar."],
+    ["The main advantage of nitrox?", ["Going deeper", "Less dissolved nitrogen", "Breathing less", "Being less cold"], "Less nitrogen: more margin with regard to decompression."],
+    ["Before diving on nitrox, you…", ["analyse your mix yourself", "trust your neighbour", "check nothing", "taste the air"], "A mix error changes the maximum depth: you always analyse."],
+    ["Why is the maximum depth lower than on air?", ["The mix is heavier", "The Pp O₂ reaches the limit sooner", "Nitrogen is toxic", "The cylinder is smaller"], "More oxygen = higher Pp O₂ at equal depth."],
+    ["EAD of a 36% nitrox at 30 m (approximately)?", ["≈ 22 m", "≈ 30 m", "≈ 36 m", "≈ 10 m"], "4 × 0.64 = 2.56 bar of nitrogen; ÷ 0.79 = 3.24 bar → (3.24 − 1) × 10 ≈ 22 m."],
+    ["Nitrox 30%, max Pp O₂ 1.4 bar. MOD about?", ["36 m", "43 m", "50 m", "26 m"], "1.4 ÷ 0.30 ≈ 4.67 bar; − 1 = 3.67; × 10 ≈ 36 m."],
+    ["You round the MOD…", ["down", "up", "at random", "never"], "Rounding down keeps the Pp O₂ under the limit. Rounding up, you would exceed it by a few hundredths."],
+    ["Nitrox 36%, max Pp O₂ 1.6 bar. MOD about?", ["34 m", "44 m", "54 m", "28 m"], "1.6 ÷ 0.36 ≈ 4.44 bar; − 1 = 3.44; × 10 ≈ 34 m."],
+    ["A nitrox contains…", ["more oxygen and less nitrogen than air", "less oxygen than air", "helium", "only oxygen"], "Air enriched in oxygen: nitrogen decreases accordingly."],
+    ["The higher the O₂ percentage, the more the MOD…", ["decreases", "increases", "does not change", "depends on temperature"], "Oxygen reaches its limit Pp sooner: the maximum depth goes down."],
+    ["A 32% nitrox contains about…", ["32% O₂ and 68% nitrogen", "32% nitrogen and 68% O₂", "21% O₂ and 79% nitrogen", "50% of each"], "The percentage given is that of O₂."],
+    ["Does nitrox reduce narcosis?", ["Not really: O₂ would be narcotic too", "Yes, it removes it completely at any depth", "Yes, it halves it thanks to less nitrogen", "It always increases it because of oxygen"], "You do not count on it."],
+    ["Nitrox is mostly useful…", ["between about 15 and 35 m", "beyond 50 m, to reduce narcosis", "at the surface and in the first 6 m", "only in a pool, for training"], "Where the decompression gain is useful and the MOD compatible."],
+    ["Does nitrox tire you less?", ["Often felt, not a safety argument", "Yes, it is proven and guaranteed by studies", "No, it tires more because of oxygen", "It removes all fatigue after the dive"], "You rely on decompression, not on impressions."],
+    ["To dive on nitrox, you need…", ["the appropriate nitrox qualification", "only N1 and a recent computer", "no training, just the filler's agreement", "a computer set to 21% to be cautious"], "Specific training."]
+  ]
+});
+
+AA.content.trans("nx-securite", {
+  title: "Diving nitrox safely",
+  sub: "Analysis, labelling, computer, oxygen",
+  essentiel: `<p>Diving on nitrox adds <b>three reflexes</b> to those of air.</p>
+<ol><li><b>Analyse</b>: an oxygen analyser gives the real % of the cylinder. You write it on a label with the <b>MOD</b>, the date and your name.</li>
+<li><b>Set the computer</b> to the right O₂ %. Otherwise its calculations (stops, alarms) are wrong.</li>
+<li><b>Respect the MOD</b>: never exceed it, even by a few metres.</li></ol>
+<h3>The best mix for a dive</h3>
+<div class="formula">Ideal % O₂ = max Pp O₂ ÷ P abs at the planned depth</div>
+<div class="callout ex"><span class="eyebrow">Example</span>Dive planned at 30 m (4 bar), max Pp O₂ 1.4 bar: 1.4 ÷ 4 = 0.35 → a <b>35% nitrox</b> at most (you round down).</div>
+<div class="callout trap"><span class="eyebrow">Equipment</span>Above a certain O₂ %, the equipment must be <b>oxygen compatible</b> (cleaning, greases). <i>Limits and rules: to be checked.</i></div>
+<h3>The golden rules of nitrox</h3>
+<ul><li><b>Analyse your cylinder yourself</b> before diving and note the percentage.</li><li><b>Set the computer</b> to the right mix.</li><li>Never exceed the <b>MOD</b> written on the cylinder.</li><li>Use <b>oxygen-compatible</b> equipment for rich mixes.</li></ul>{{situ:nx-situ-secu}}`,
+  approfondir: `<figure data-diagram="mod"></figure><h3>Reading the diagram</h3><p>For each mix, the bar shows how deep you can go without exceeding the limit Pp O₂. The more oxygen, the shorter the bar. With a limit of 1.4 bar, you keep more margin than with 1.6.</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>Dive planned at 28 m. Nitrox 36%: MOD at 1.4 bar ≈ 28.9 m. It is tight: you would prefer a 32% (MOD ≈ 33 m) to keep some margin.</div>
+    <div class="callout trap"><span class="eyebrow">Trap</span>Rounding the MOD up. You always round down.</div>`,
+  memo: [["Analyse", "Yourself, label % and MOD."], ["Computer", "Set to the right %."], ["MOD", "Never exceeded."], ["Best mix", "Max Pp ÷ planned P abs."]],
+  moniteur: ["Which analysis and labelling procedure do we use at the club?"],
+  quiz: [
+    ["Your computer is set to 21% but you dive on 32% nitrox. Consequence?", ["None", "The oxygen alarms are wrong: risk of exceeding the MOD without warning", "It calculates more stops, that is all", "It switches off"], "The computer does not know your real mix: its Pp O₂ alarms no longer protect you."],
+    ["Best mix for 30 m with a max Pp O₂ of 1.4 bar?", ["28%", "35%", "40%", "21%"], "At 30 m, P abs = 4 bar. 1.4 ÷ 4 = 0.35: above 35% O₂, the Pp O₂ would exceed 1.4 bar at 30 m."],
+    ["What do you write on a nitrox cylinder's label?", ["The O₂ %, the MOD, the date and the name", "The colour of the cylinder", "Nothing", "The price"], "Anyone who takes the cylinder must know what it contains."],
+    ["Who analyses the mix before the dive?", ["The diver themselves", "Nobody", "The pilot", "The first person who comes along"], "You do not dive a mix you have not checked yourself."],
+    ["Exceeding the MOD by a few metres is…", ["harmless", "to be absolutely avoided: the Pp O₂ exceeds the limit", "recommended", "compulsory"], "The MOD is calculated so that the Pp O₂ does not exceed the chosen limit: beyond it, the risk of oxygen toxicity increases."],
+    ["Equipment for O₂-rich mixes must be…", ["oxygen compatible", "bigger", "yellow", "unimportant"], "Oxygen favours combustion: suitable greases and cleaning are necessary."],
+    ["Who analyses the nitrox cylinder's mix?", ["The diver themselves, before the dive", "Nobody", "The filler only", "The computer alone"], "Everyone checks their own gas: a mix error can be serious."],
+    ["Your computer is set to air but you dive on 32 nitrox. Consequence?", ["It calculates more cautious decompression but does not monitor your Pp O₂", "Nothing", "It explodes", "It gives you too much time"], "It will not monitor oxygen toxicity: always set it to the right mix."],
+    ["Exceeding the MOD mostly exposes you to…", ["the neurological toxicity of oxygen", "narcosis alone", "hypothermia", "nothing"], "Beyond the MOD, the Pp O₂ exceeds the chosen limit: risk of seizures."],
+    ["With nitrox, narcosis…", ["still exists (oxygen can be narcotic too)", "disappears totally", "necessarily increases", "only exists at the surface"], "You stay careful: nitrox is not an \"anti-narcosis\" mix."],
+    ["A Pp O₂ alarm on the computer. You…", ["ascend a few metres", "carry on the dive watching the screen", "go down a little to check the depth", "mute the alarm and finish the planned route"], "Lower the Pp O₂ straight away."],
+    ["Two divers in a dive group have different mixes. The MOD used…", ["is the lower of the two", "is the deeper one, that of the poorer mix", "is the average of the two calculated MODs", "is the guide's, who leads the dive group"], "The dive group respects the most restrictive."],
+    ["An unlabelled nitrox cylinder…", ["is not dived before analysis and labelling", "is dived like an air cylinder, without precautions", "is dived limiting the depth to 20 m", "is returned to the club without telling the filler"], "You do not guess a mix."],
+    ["Does nitrox allow longer no-stop dives?", ["Yes, at equal depth, generally", "No, never: the safety curve is the same", "Yes, with no limit of time at depth", "Only beyond 40 m depth"], "Less nitrogen, more margin."],
+    ["Diving nitrox with a computer set to air remains…", ["cautious for deco, if you monitor the MOD yourself", "forbidden in all cases by federal regulations", "more dangerous for decompression than diving on air", "with no consequence, neither on deco nor on O₂"], "The computer no longer tracks the Pp O₂."],
+    ["The main risk specific to nitrox?", ["Oxygen toxicity", "Narcosis, stronger than on air", "DCS, more frequent than on air", "Cold, due to the drier gas"], "Hence the MOD."]
+  ]
+});
+
+AA.content.trans("nx-pratique", {
+  title: "Nitrox in practice",
+  sub: "Analyse, label, set, dive",
+  essentiel: `<h3>Before the dive</h3>
+<ol><li><b>Analysis</b>: the analyser is calibrated on air (21%), then you measure the cylinder. You note the percentage, the MOD, the date and your name on the label or the register.</li><li><b>Labelling</b>: a nitrox cylinder is identified (band, label) so it is not mistaken for an air cylinder.</li><li><b>Computer</b>: set the O₂ percentage and the maximum Pp O₂.</li></ol>
+<h3>During the dive</h3>
+<p>You respect the <b>MOD</b>. The computer warns if the Pp O₂ becomes too high. Decompression is shorter at equal depth, but you keep good habits (slow speed, routine safety stop).</p>
+<h3>Afterwards</h3>
+<p>Nitrox does not remove the risk of decompression sickness: it reduces it if you keep the same profile as on air.</p>
+<div class="callout ex"><span class="eyebrow">Example</span>Cylinder analysed at 31.6%: do you use 32% to set the computer? No: you set <b>the measured value</b> (31 or 32% depending on the computer, staying cautious) and you calculate the MOD with it.</div>{{situ:nx-situ-pratique}}`,
+  approfondir: `<h3>Why so many checks</h3><p>A nitrox cylinder looks like an air cylinder. If you get the mix or the setting wrong, the computer calculates wrongly and the MOD is no longer the right one. Analysis, label and computer setting are three barriers against the same error.</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>The analyser reads 21.0% on air, then 33.2% on your cylinder. You note "33% · MOD 32 m (1.4) · date · your name", you set the computer to 33% and 1.4 bar. The dive planned at 30 m is fine.</div>
+    <div class="callout trap"><span class="eyebrow">Trap</span>Leaving the computer on "air" or on yesterday's mix.</div>`,
+  memo: [["Analysis", "Calibrate at 21%, measure, note."], ["Labelling", "Nitrox cylinder identified."], ["Computer", "Right percentage, right max Pp O₂."]],
+  moniteur: [],
+  quiz: [
+    ["You calibrate the oxygen analyser…", ["on air (21%)", "in the water", "at 100% only", "never"], "The simplest reference is ambient air at 21%."],
+    ["Why label a nitrox cylinder?", ["So it is not mistaken for an air cylinder", "For decoration", "To weigh it", "No reason"], "A cylinder mix-up can distort the MOD and the computer."],
+    ["Does nitrox remove the risk of DCS?", ["No, it reduces it if the profile stays that of air", "Yes, totally", "It increases it", "It has no link"], "Less nitrogen, less risk, but never zero."],
+    ["On the analysis label, you note…", ["the percentage, the MOD, the date, the name", "the colour of the cylinder", "the weather", "nothing"], "Everyone can check the mix before the dive: the label stops a cylinder being taken for another."],
+    ["Before diving on nitrox, the computer must be set to…", ["the measured O₂ percentage and the max Pp O₂", "air", "the temperature", "the date"], "Otherwise it monitors neither oxygen toxicity nor the right decompression."],
+    ["Your cylinder is analysed at 34%. What was written on yesterday's label says 32%. You use…", ["34%, your own measurement", "32%, it is written", "21%", "the average"], "You rely on your own analysis of the day: the MOD changes with the mix."],
+    ["Analysis: the analyser shows 23% in open air. You…", ["recalibrate it before measuring your cylinder", "measure your cylinder anyway", "add 2% to the result", "ignore it"], "On air, it must read 21%: otherwise you recalibrate."],
+    ["On a nitrox cylinder's label, you note at least…", ["the analysed O₂ %, the MOD, the date and the name of who analysed", "only the colour of the cylinder", "the regulator's brand", "nothing, the analysis is enough"], "The label lets everyone check the mix before diving."],
+    ["Who must analyse the mix before the dive?", ["the diver who is going to use it", "only the filler", "nobody", "the buddy only after the dive"], "You analyse your own cylinder: it is the basic nitrox rule."],
+    ["Your computer is set to air while you dive on 32% nitrox. Consequence?", ["it is more cautious on desaturation but does not monitor your Pp O₂", "it is dangerous for desaturation", "no difference", "it refuses to switch on"], "Better to set it to the right mix to follow the MOD and the oxygen (to be validated)."],
+    ["You analyse a nitrox cylinder…", ["just before the dive, valve slightly open", "once a season, after filling", "only after the dive, to check", "cylinder closed, from the filler's label"], "Low flow to the analyser."],
+    ["The analyser reads 31.6%. You note…", ["31.6% and the calculated MOD", "32%, the nearest round value", "30%, rounding down", "the value asked of the filler, 32%"], "You note the measured value."],
+    ["The nitrox filler's log is used to…", ["trace every filling and every analysis", "note all the dives made by the club", "calculate the stops of each nitrox diver", "reserve the nitrox cylinders for the next outing"], "Traceability of each mix."],
+    ["A nitrox cylinder is often recognised by…", ["a specific marking", "a compulsory red valve colour", "its smaller size", "its lighter weight"], "The marking depends on the rules in force."],
+    ["During a nitrox dive, you also monitor…", ["the depth against the MOD", "the colour of the water and the visibility at the bottom", "the cylinder temperature, which heats up on nitrox", "nothing more than on air: only the deco changes"], "Never exceed the MOD."],
+    ["After the nitrox dive, the computer…", ["keeps track of nitrogen and O₂", "clears itself automatically on leaving the water", "must be reset to air before the next dive", "records nothing in nitrox mode"], "It is used for the following dives."]
+  ]
+});
+
 }]};
 
 /* js/core/ns.js */
