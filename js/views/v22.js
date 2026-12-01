@@ -63,6 +63,8 @@
     /* Gardien d'un petit thème : on complète avec les autres thèmes lus du niveau, sans répéter. */
     const need = def.hp + def.lives + 3;
     if (new Set(pool.map(AA.quiz.key)).size < need && def.kind === "mini") { const more = qsOf(C.inWorld(def.wid).filter(m => m.id !== def.mid && T.isRead(m.id))); pool = pool.concat(u.shuffle(more).slice(0, need * 2)); }
+    /* Questions croisées : plusieurs cours lus à la fois (gardien du thème ou boss du niveau). */
+    if (AA.quiz.mixPool) pool = pool.concat(AA.quiz.mixPool(def.kind === "mini" ? [def.mid] : mods.map(m => m.id), def.kind === "mini"));
     clearT();
     B = { def, qs: pickQs(pool, def.hp + def.lives + 3), i: 0, hp: def.hp, lives: def.lives, combo: 0, phase: 1, answers: [], picked: null, done: false, won: false, xp: 0, timers: [], fresh: true };
     B.order = B.qs.map(q => u.shuffle(q.c.map((_, k) => k)));

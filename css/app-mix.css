@@ -1,0 +1,11 @@
+/* Abysse Academy · questions à plusieurs réponses et questions croisées */
+.mx-help{margin:0 0 .5rem}
+.mx-ch .choice.mx-o.sel{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 14%,transparent);box-shadow:0 3px 0 color-mix(in srgb,var(--primary) 45%,transparent)}
+.mx-ch .choice.mx-o.sel .k{background:var(--primary);color:var(--primary-ink)}
+.mx-ch .choice.mx-o.miss{border-color:var(--ok);border-style:dashed;background:transparent}
+.mx-ch .choice.mx-o.miss .mk{color:var(--ok)}
+#mxGo{margin-top:.6rem}
+#mxGo[disabled]{opacity:.55;cursor:not-allowed}
+.mx-ok{margin:.2rem 0 .6rem;padding-left:1.2rem}
+.mx-ok li{margin:.15rem 0}
+.chip.mx-cross{font-weight:700}

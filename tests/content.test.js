@@ -276,11 +276,44 @@ section("Questions ni devinables ni répétées (2.9.1)");
   C.modules.forEach(m => ok(m.quiz.some(q => /pourquoi|\b(tu|ton|ta|tes)\b|\d|^(un|une|le|la|si|pendant|face) [^?…]{5,90}[.,] /i.test(q.q)), `${m.id} : aucune question de compréhension ou de situation`));
 }
 
+section("Questions croisées et à plusieurs réponses");
+{
+  const L = C.mix || [], ids = new Set(), base = new Set(C.questions.map(q => q.id)), len = s => String(s).length;
+  ok(L.length >= 150, `${L.length} questions croisées ou à plusieurs réponses (mini 150)`);
+  L.forEach(q => {
+    const w = q.id + " « " + String(q.q).slice(0, 40) + " »";
+    ok(!ids.has(q.id) && !base.has(q.id), w + " : identifiant en double"); ids.add(q.id);
+    ok(C.byId[q.m] && q.world, w + " : thème inconnu");
+    ok(typeof q.e === "string" && q.e.length > 20 && q.q.length > 10, w + " : énoncé ou explication manquant");
+    if (q.mods) { ok(q.mods.length >= 2 && new Set(q.mods).size === q.mods.length && q.mods.every(m => C.byId[m]), w + " : au moins 2 cours différents et connus"); }
+    if (q.type === "multi") {
+      ok(Array.isArray(q.opts) && q.opts.length >= 4 && q.opts.length <= 6 && new Set(q.opts).size === q.opts.length, w + " : 4 à 6 propositions différentes");
+      ok(Array.isArray(q.ok) && q.ok.length >= 2 && q.ok.length < q.opts.length && q.ok.every(i => Number.isInteger(i) && i >= 0 && i < q.opts.length) && new Set(q.ok).size === q.ok.length, w + " : au moins 2 bonnes réponses, et au moins une fausse");
+      ok(q.c.length === 2 && q.a === 0, w + " : résumé de la bonne combinaison");
+      q.opts.forEach((x, i) => { if (!q.ok.includes(i)) ok(!ABSURDE.test(x), `${q.id} : proposition absurde « ${x} »`); });
+    } else {
+      ok(Array.isArray(q.c) && q.c.length === 4 && new Set(q.c).size === 4 && Number.isInteger(q.a) && q.a >= 0 && q.a < 4, w + " : 4 choix différents et une bonne réponse");
+      const a = len(q.c[q.a]), o = Math.max(...q.c.filter((_, i) => i !== q.a).map(len));
+      ok(!(a > o * 1.3 && a - o > 8), w + " : la bonne réponse est nettement la plus longue");
+      q.c.forEach((x, i) => { if (i !== q.a) ok(!ABSURDE.test(x), `${q.id} : choix absurde « ${x} »`); });
+    }
+  });
+  /* Chaque thème a au moins une question à plusieurs réponses ; chaque niveau a des croisées. */
+  C.modules.forEach(m => ok(L.some(q => q.type === "multi" && !q.mods && q.m === m.id), `${m.id} : aucune question à plusieurs réponses`));
+  C.worlds.filter(w => C.inWorld(w.id).length >= 2).forEach(w => ok(L.filter(q => q.mods && q.world === w.id).length >= 3, `${w.id} : moins de 3 questions croisées`));
+  /* Le nombre de bonnes réponses varie (sinon on devine « toujours 3 »). */
+  const nOk = new Set(L.filter(q => q.type === "multi").map(q => q.ok.length));
+  ok(nOk.size >= 3, "plusieurs réponses : le nombre de bonnes réponses varie (2, 3 ou 4)");
+  /* Réécritures de l'audit : la bonne réponse et sa place n'ont pas bougé. */
+  (C.auditMix ? C.auditMix.W : []).forEach(id => ok(C.qById[id] && new Set(C.qById[id].c).size === C.qById[id].c.length, `${id} : distracteurs réécrits invalides`));
+  ok(C.auditMixStories && C.auditMixStories.length >= 15, "aventures : réactions réécrites appliquées");
+}
+
 section("Doublons d’énoncé (2.7.1)");
 {
   /* Même clé que AA.quiz.key : énoncé normalisé, chiffres masqués. Les doublons déjà publiés restent
      (on ne supprime pas de questions) mais ne peuvent plus revenir dans une même série. Tout NOUVEAU doublon bloque. */
-  const KNOWN = 11; /* 2.9.1 : 11 doublons réécrits */
+  const KNOWN = 6; /* 2.9.1 : 11 ; audit des quiz : 6 (calculs aux chiffres différents) */
   const normQ = s => String(s || "").replace(/<[^>]+>/g, " ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/\d+/g, "#");
   const g = {}; C.questions.forEach(q => { const k = normQ(q.q); (g[k] = g[k] || []).push(q.id); });
   const dups = Object.values(g).filter(l => l.length > 1);

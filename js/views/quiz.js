@@ -266,6 +266,28 @@
       fx.sfx.tap(); box.innerHTML = ordInner(c, it, false);
     };
   }
+  /* Plusieurs bonnes réponses : on coche tout ce qui est juste, puis on valide.
+     Juste seulement si la sélection est exactement la bonne (rien de trop, rien d'oublié). */
+  Q.multiOk = (q, sel) => (sel || []).slice().sort().join() === q.ok.slice().sort().join();
+  function mulInner(c, it, answered) {
+    const q = it.q, good = new Set(q.ok), show = answered && !NOFB(c.mode);
+    return `${answered ? "" : `<p class="small muted mx-help">${t("mx.help")}</p>`}<div class="choices mx-ch" role="group" aria-labelledby="qtext">${it.mo.map((oi, k) => {
+      const on = it.sel.includes(oi); let cls = on ? "sel" : "";
+      if (show) cls = good.has(oi) ? (on ? "good" : "miss") : on ? "wrong" : "";
+      const mk = show ? (good.has(oi) || on ? AA.icon(good.has(oi) ? "check" : "x") : "") : on ? AA.icon("check") : "";
+      return `<button class="choice mx-o ${cls}" data-mo="${oi}" aria-pressed="${on}" ${answered ? "disabled" : ""}><span class="k">${"ABCDEF"[k]}</span><span>${u.esc(q.opts[oi])}</span><span class="mk">${mk}</span></button>`;
+    }).join("")}</div>${answered ? "" : `<button class="btn block" id="mxGo" ${it.sel.length ? "" : "disabled"}>${AA.icon("check")} ${t("mx.go", { n: it.sel.length })}</button>`}`;
+  }
+  function bindMul(el, c, it) {
+    const box = u.$("#mx", el); if (!box || c.picked != null) return;
+    box.onclick = e => {
+      const b = e.target.closest("button"); if (!b || b.disabled) return;
+      if (b.id === "mxGo") { if (!it.sel.length) return; return answer(c, Q.multiOk(it.q, it.sel) ? it.q.a : 1 - it.q.a, b); }
+      if (b.dataset.mo == null) return;
+      const oi = +b.dataset.mo, k = it.sel.indexOf(oi); if (k >= 0) it.sel.splice(k, 1); else it.sel.push(oi);
+      fx.sfx.tap(); box.innerHTML = mulInner(c, it, false);
+    };
+  }
   function numHtml(c, it, answered) {
     const q = it.q, unit = unitOf(q.c[q.a]);
     if (answered) { const ok = c.picked === q.a; return `<div class="numres ${ok ? "good" : "wrong"}">${AA.icon(ok ? "check" : "x")}<span>${t("num.yours")} <b>${it.typed != null ? u.esc(it.typed) : "—"}</b></span></div>`; }
@@ -296,14 +318,18 @@
     const q = it.q, n = c.mode === "apnee" ? null : c.items.length, answered = c.picked != null;
     const isOrd = q.type === "order" && Array.isArray(q.steps);
     if (isOrd && !it.pool) { it.pool = u.shuffle(flatSteps(q).concat(q.extra || [])); it.seq = []; }
-    if (!isOrd && it.inp == null) it.inp = !window.AA_PLAIN && c.mode !== "duel" && c.mode !== "rduel" && Q.canType(q) && Math.random() < (Q.typeRate || .6);
-    const isNum = !isOrd && it.inp;
+    const isMul = q.type === "multi" && Array.isArray(q.opts);
+    if (isMul && !it.mo) { it.mo = u.shuffle(q.opts.map((_, i) => i)); it.sel = []; }
+    if (!isOrd && !isMul && it.inp == null) it.inp = !window.AA_PLAIN && c.mode !== "duel" && c.mode !== "rduel" && Q.canType(q) && Math.random() < (Q.typeRate || .6);
+    const isNum = !isOrd && !isMul && it.inp;
     const okNow = answered && c.picked === q.a;
     const prog = c.mode === "apnee" ? c.time / 60 : (c.idx + (answered ? 1 : 0)) / n;
     const tags = [];
     if (q.m && C.byId[q.m]) tags.push(`<span class="chip">${u.esc(C.byId[q.m].title)}</span>`);
     if (isOrd) tags.push(`<span class="chip warn">${AA.icon("plan")}${t("ord.chip")}</span>`);
     if (isNum) tags.push(`<span class="chip pri">${AA.icon("edit")}${t("num.chip")}</span>`);
+    if (Array.isArray(q.mods) && q.mods.length > 1) tags.splice(0, q.m && C.byId[q.m] ? 1 : 0, `<span class="chip gold mx-cross">${AA.icon("layers")}${t("mx.cross", { n: q.mods.length })}</span>`, ...q.mods.filter(id => C.byId[id]).map(id => `<span class="chip">${u.esc(C.byId[id].title)}</span>`));
+    if (isMul) tags.push(`<span class="chip warn mx-chip">${AA.icon("check")}${t("mx.chip")}</span>`);
     if (q.calc) tags.push(`<span class="chip gold">${AA.icon("calc")}${t("quiz.calc")}</span>`);
     if (q.lvl === 2) tags.push(`<span class="chip pri">${AA.icon("layers")}${t("lesson.deep")}</span>`);
     if (c.mode === "duel") tags.unshift(`<span class="chip warn">${u.esc(c.players[c.turn])}</span>`);
@@ -319,8 +345,8 @@
         <div class="qtag">${tags.join("")}</div>
         ${c.mode === "pc" ? AA.lab.computerScreen(q.scr) : ""}
         <div class="qhead"><h2 class="qtext" id="qtext">${u.esc(q.q)}</h2>${AA.a11y.button("#qc .qread", t("a11y.listenQ"))}</div>
-        <div class="qread" hidden>${u.esc(q.q)} ${isOrd ? it.pool.map(u.esc).join(". ") : isNum ? "" : it.order.map((ci, k) => "ABCD"[k] + ". " + u.esc(q.c[ci]) + ".").join(" ")}</div>
-        ${isOrd ? `<div class="ord" id="ord">${ordInner(c, it, answered)}</div>` : isNum ? numHtml(c, it, answered) : `<div class="choices ${c.mode !== "pc" && q.c.every(x => String(x).length <= 38) ? "two" : ""}" role="group" aria-labelledby="qtext">${it.order.map((ci, k) => {
+        <div class="qread" hidden>${u.esc(q.q)} ${isOrd ? it.pool.map(u.esc).join(". ") : isMul ? it.mo.map((oi, k) => "ABCDEF"[k] + ". " + u.esc(q.opts[oi]) + ".").join(" ") : isNum ? "" : it.order.map((ci, k) => "ABCD"[k] + ". " + u.esc(q.c[ci]) + ".").join(" ")}</div>
+        ${isOrd ? `<div class="ord" id="ord">${ordInner(c, it, answered)}</div>` : isMul ? `<div class="mx" id="mx">${mulInner(c, it, answered)}</div>` : isNum ? numHtml(c, it, answered) : `<div class="choices ${c.mode !== "pc" && q.c.every(x => String(x).length <= 38) ? "two" : ""}" role="group" aria-labelledby="qtext">${it.order.map((ci, k) => {
           let cls = ""; if (answered) { if (ci === q.a) cls = "good"; else if (ci === c.picked) cls = "wrong"; }
           const mk = answered && (ci === q.a || ci === c.picked) ? AA.icon(ci === q.a ? "check" : "x") : "";
           return `<button class="choice ${cls}" data-ci="${ci}" ${answered ? "disabled" : ""}><span class="k">${"ABCD"[k]}</span><span>${u.esc(q.c[ci])}</span><span class="mk">${mk}</span></button>`;
@@ -330,9 +356,9 @@
         ${!answered && c.mode !== "duel" ? `<div class="qactions qdk-row"><button class="btn ghost sm qdk" id="qdk">${AA.icon("doubt")} ${t("quiz.dk")}</button></div>` : ""}
         ${answered ? `<div class="feedback ${okNow ? "ok" : "bad"}" role="status"><h4>${okNow ? u.pick(AA.i18n.raw("quiz.okList")) : c.picked === -1 ? t("quiz.dkT") : t("quiz.bad")}</h4>
           ${Q.context ? Q.context(q, !okNow) : ""}
-          ${isOrd ? (() => { const r = Q.procCheck(q, it.seq); return `<p class="small"><b>${t("ord.score", { g: r.good, n: r.n })}</b></p>${okNow ? "" : `<p><b>${t("ord.right")}</b></p><ol class="ord-ok">${q.steps.map(g => `<li>${Array.isArray(g) ? g.map(u.esc).join(" <i>+</i> ") + ` <span class="chip">${t("ord.free")}</span>` : u.esc(g)}</li>`).join("")}</ol>${(q.extra || []).some(x => it.seq.includes(x)) ? `<p class="small"><b>${t("ord.extraT")}</b> ${(q.extra || []).filter(x => it.seq.includes(x)).map(u.esc).join(" · ")}</p>` : ""}`}`; })() : okNow ? "" : `<p><b>${t("quiz.answer")}</b> ${u.esc(q.c[q.a])}</p>`}<p>${u.esc(q.e)}</p>
+          ${isMul ? (okNow ? "" : `<p><b>${t("mx.right")}</b></p><ul class="mx-ok">${q.ok.map(i => `<li>${u.esc(q.opts[i])}</li>`).join("")}</ul>`) : isOrd ? (() => { const r = Q.procCheck(q, it.seq); return `<p class="small"><b>${t("ord.score", { g: r.good, n: r.n })}</b></p>${okNow ? "" : `<p><b>${t("ord.right")}</b></p><ol class="ord-ok">${q.steps.map(g => `<li>${Array.isArray(g) ? g.map(u.esc).join(" <i>+</i> ") + ` <span class="chip">${t("ord.free")}</span>` : u.esc(g)}</li>`).join("")}</ol>${(q.extra || []).some(x => it.seq.includes(x)) ? `<p class="small"><b>${t("ord.extraT")}</b> ${(q.extra || []).filter(x => it.seq.includes(x)).map(u.esc).join(" · ")}</p>` : ""}`}`; })() : okNow ? "" : `<p><b>${t("quiz.answer")}</b> ${u.esc(q.c[q.a])}</p>`}<p>${u.esc(q.e)}</p>
           ${c.doubt && okNow ? `<p class="small muted">${t("quiz.doubtNote")}</p>` : ""}
-          ${okNow || isOrd || !C.byId[q.m] ? "" : `<button class="btn exp-btn block" id="qexp">${AA.icon("play")} ${t("exp.btn")}<span class="xs">${t("exp.btnS")}</span></button>`}${Q.explain(q, okNow)}<div class="row" style="justify-content:flex-end">${AA.reportBtn('id="qrep"')}</div></div>
+          ${okNow || isOrd || isMul || !C.byId[q.m] ? "" : `<button class="btn exp-btn block" id="qexp">${AA.icon("play")} ${t("exp.btn")}<span class="xs">${t("exp.btnS")}</span></button>`}${Q.explain(q, okNow)}<div class="row" style="justify-content:flex-end">${AA.reportBtn('id="qrep"')}</div></div>
           <div class="qactions"><button class="btn block" id="nextq">${isEnd(c) ? t("quiz.seeResult") : t("quiz.next")} ${AA.icon("next")}</button></div>` : ""}
       </div>`;
     u.$("#qclose").onclick = () => AA.ui.confirm(t("quiz.quitQ"), t("quiz.quitYes"), () => { clearInterval(c.timer); AA.router.go(c.back || "home"); }, c.answers.length === 0);
@@ -340,14 +366,14 @@
     const rp = u.$("#qrep"); if (rp) rp.onclick = () => AA.report({ type: "question", q });
     const qx = u.$("#qexp"); if (qx) qx.onclick = () => AA.explainMe(q, c.picked < 0 ? null : c.picked);
     if (AA.oral && AA.oral.quizHook && c.mode !== "duel") try { AA.oral.quizHook(q, answered, okNow); } catch (e) {}
-    u.$$(".choice", el).forEach(b => {
+    u.$$(".choice[data-ci]", el).forEach(b => {
       b.onclick = () => answer(c, +b.dataset.ci, b);
       if (answered) return;
       /* Gestes : balayer un choix vers la droite = répondre ; appui long = répondre avec « Je doute ». */
       AA.gest.swipe(b, { right: () => answer(c, +b.dataset.ci, b) });
       if (!NOFB(c.mode)) AA.gest.hold(b, () => { c.doubt = true; AA.S.gestHint = (AA.S.gestHint || 0) + 1; fx.toast(t("gest.doubtT"), t("gest.doubtS"), "doubt"); answer(c, +b.dataset.ci, b); });
     });
-    if (isOrd) bindOrd(el, c, it); else if (isNum) bindNum(el, c, it);
+    if (isOrd) bindOrd(el, c, it); else if (isMul) bindMul(el, c, it); else if (isNum) bindNum(el, c, it);
     const d = u.$("#doubt"); if (d) d.onclick = () => { c.doubt = !c.doubt; fx.sfx.tap(); draw(el, c); };
     const dk = u.$("#qdk"); if (dk) dk.onclick = () => answer(c, -1, dk);
     const goNext = () => { if (c.timeUp || (c.mode === "boss" && c.bossHp <= 0)) return finish(c); c.idx++; c.picked = null; c.doubt = false; c.hit = false; AA.router.refresh(); };
@@ -360,6 +386,7 @@
     c.answers.push({ q, picked: ci, ok, player: c.turn, doubt: c.doubt });
     if (it.inp && it.typed != null && ci >= 0) c.answers[c.answers.length - 1].typed = it.typed;
     if (q.type === "order" && it.seq) c.answers[c.answers.length - 1].seq = ci < 0 ? [] : it.seq.slice();
+    if (q.type === "multi" && it.sel) c.answers[c.answers.length - 1].sel = ci < 0 ? [] : it.sel.slice();
     if (c.mode === "boss") { c.hit = ok; if (ok) c.bossHp = Math.max(0, c.bossHp - 1); }
     if (c.mode !== "duel") {
       const prev = G.qPrev(q);

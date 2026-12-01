@@ -586,6 +586,43 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(r.neg && !r.exVf, "vrai ou faux : jamais sur une question négative ni en brevet blanc");
         await ctx.close(); }
     }],
+    ["Questions croisées et à plusieurs réponses", async () => {
+      { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
+        const r = await p.evaluate(() => { const Q = AA.quiz, C = AA.content, T = AA.tutor; window.AA_PLAIN = 0;
+          C.inWorld("n2").forEach(m => T.isRead(m.id) || (AA.S.read[m.id] = { e: AA.u.today() }));
+          let mul = 0, cross = 0, crossOk = true;
+          for (let i = 0; i < 4; i++) { Q.module(C.byId.dalton); AA.ctx.items.forEach(it => { if (it.q.type === "multi") mul++; if (it.q.mods) { cross++; crossOk = crossOk && it.q.mods.includes("dalton"); } }); location.hash = "#/home"; }
+          const ex = Q.examPlan("n2", true), exMix = ex.filter(q => q.mods || q.type === "multi").length;
+          const pool = Q.mixPool(C.inWorld("n2").map(m => m.id), false);
+          /* Une croisée dont un cours n'est pas lu ne sort pas. */
+          const x = C.mix.find(q => q.mods && q.mods.includes("pression")); const keep = AA.S.read.pression; delete AA.S.read.pression;
+          const hidden = !Q.mixPlayable(x) && !Q.mixFor("dalton").concat(Q.mixFor("mariotte")).some(q => q.mods && q.mods.includes("pression")); AA.S.read.pression = keep;
+          window.AA_PLAIN = 1; let plain = 0; Q.module(C.byId.dalton); AA.ctx.items.forEach(it => { if (it.q.mods || it.q.type === "multi") plain++; }); location.hash = "#/home";
+          return { mul, cross, crossOk, exMix, pool: pool.length, poolQcm: pool.every(q => q.type !== "multi"), hidden, plain }; });
+        ok(r.mul === 4 && r.cross === 4 && r.crossOk, `série de thème : 1 question à plusieurs réponses et 1 croisée qui touche le thème (${r.mul}/4, ${r.cross}/4)`);
+        ok(r.exMix >= 4, `brevet blanc complet : ${r.exMix} questions croisées ou à plusieurs réponses`);
+        ok(r.pool >= 10 && r.poolQcm, `boss N2 : ${r.pool} questions croisées dans le tirage, toutes en QCM`);
+        ok(r.hidden, "une question croisée ne sort pas tant qu’un de ses cours n’est pas lu");
+        ok(r.plain === 0, "AA_PLAIN : aucune question croisée ni à plusieurs réponses injectée");
+        /* Jouer une question à plusieurs réponses : sélection exacte = juste, sinon raté. */
+        const play = async (good) => {
+          await p.evaluate(() => { const Q = AA.quiz, q = AA.content.qById["mu-dalton-1"]; Q.start("drill", [q, AA.content.qById["dalton-1"]], { title: "Test", back: "home" }); });
+          await p.waitForSelector("#mx .mx-o", { timeout: 5000 });
+          const disabled = await p.evaluate(() => document.querySelector("#mxGo").disabled);
+          await p.evaluate(g => { const q = AA.content.qById["mu-dalton-1"], want = g ? q.ok : q.ok.slice(0, 1); want.forEach(i => document.querySelector(`#mx .mx-o[data-mo="${i}"]`).click()); }, good);
+          const sel = await p.evaluate(() => document.querySelectorAll("#mx .mx-o.sel").length);
+          await p.click("#mxGo"); await p.waitForSelector(".feedback", { timeout: 5000 });
+          return p.evaluate(() => ({ ok: !!document.querySelector(".feedback.ok"), miss: document.querySelectorAll(".mx-o.miss").length, chip: !!document.querySelector(".mx-chip"), list: document.querySelectorAll(".mx-ok li").length, sel: AA.ctx.answers[0].sel.length }))
+            .then(o => Object.assign(o, { disabled, selN: sel }));
+        };
+        const g = await play(true), w = await play(false);
+        ok(g.disabled && g.chip && g.ok && g.miss === 0 && g.sel === g.selN, "plusieurs réponses : bouton inactif sans coche, bonne sélection = bonne réponse");
+        ok(!w.ok && w.miss >= 1 && w.list >= 2, "plusieurs réponses : sélection incomplète = raté, oublis montrés et liste des bonnes réponses");
+        await p.evaluate(() => { const C = AA.content; AA.quiz.start("drill", [C.mix.find(q => q.mods && q.type !== "multi"), C.qById["dalton-1"]], { title: "Test", back: "home" }); });
+        await p.waitForSelector(".qcard .choice", { timeout: 5000 });
+        ok(await p.evaluate(() => !!document.querySelector(".mx-cross") && document.querySelectorAll(".qtag .chip").length >= 3), "question croisée : étiquette et titres des cours concernés");
+        await ctx.close(); }
+    }],
     ["Combats et aventures épiques (2.10)", async () => {
       { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
         await p.evaluate(() => { AA.S.unlockAll = false; delete AA.S.story["boss-n2"]; AA.store.save(true); });
