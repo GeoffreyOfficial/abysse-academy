@@ -163,6 +163,7 @@ const ASSETS = [
  "content/fr/plongee-cours-plus-c.js?v=2.32.0",
  "content/fr/faune.js?v=2.32.0",
  "js/app.js?v=2.32.0",
+ "content/en/titres.js?v=2.32.0",
  "assets/faune/anemone.webp",
  "assets/faune/araignee.webp",
  "assets/faune/barracuda.webp",

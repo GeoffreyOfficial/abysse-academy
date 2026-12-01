@@ -67,7 +67,7 @@ var AA_FILES = {
    (un champ non traduit reste en français). Fichiers à part pour le site, fonctions embarquées dans la
    version un seul fichier. Une langue n'est proposée que si locales/<code>.js existe. */
 var AA_LANG_FILES = {
-  "en": []
+  "en": ["content/en/titres.js"]
 };
 AA_FILES.lang = AA_LANG_FILES;
 if (typeof module !== "undefined") module.exports = AA_FILES;

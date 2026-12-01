@@ -19,6 +19,7 @@
      unlock : null (ouvert), {world, stars, count} (count modules étoilés dans world)
               ou {world, all:true} (tous les modules de world étoilés). */
   C.world = def => {
+    if (C.worldById[def.id]) return Object.assign(C.worldById[def.id], def);
     const w = Object.assign({ order: C.worlds.length, unlock: null, color: "--world-n2", soon: false }, def);
     C.worlds.push(w); C.worlds.sort((a, b) => a.order - b.order); C.worldById[w.id] = w;
     return w;
@@ -33,6 +34,11 @@
     if (C.translating) m.tr = true; /* texte du cours fourni par un fichier de langue (content/<langue>/) */
     if (C.byId[m.id]) Object.assign(C.byId[m.id], m); else { C.modules.push(m); C.byId[m.id] = m; }
     return m;
+  };
+  /* Traduction des titres sans toucher au reste : worlds {id: {short,title,sub,surface,boss:{…}}}, modules {id: [title, sub]}. */
+  C.rename = ({ worlds = {}, modules = {} }) => {
+    for (const id in worlds) { const w = C.worldById[id], t = worlds[id]; if (!w) continue; const { boss, ...r } = t; Object.assign(w, r); if (boss && w.boss) Object.assign(w.boss, boss); }
+    for (const id in modules) { const m = C.byId[id]; if (m) { m.title = modules[id][0]; if (modules[id][1] != null) m.sub = modules[id][1]; } }
   };
   /* Ajoute des questions à un module existant (pratique pour un pack d'extension). */
   C.addQuestions = (id, qs) => { const m = C.byId[id]; if (m) m.quiz.push(...qs); };
