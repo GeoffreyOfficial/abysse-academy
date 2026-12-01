@@ -20,4 +20,4 @@ jobs:
       - name: Tests dans le navigateur
         run: node tests/e2e.test.js
       - name: Débordements et chevauchements (rapide)
-        run: node tests/sweep.test.js rapide && node tests/overlap.test.js rapide
+        run: node tests/sweep.test.js rapide && node tests/overlap.test.js rapide && node tests/stage.test.js rapide

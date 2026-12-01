@@ -111,9 +111,11 @@
   }
   /* Le plongeur (vue de profil, tête vers la droite). */
   const diverSvg = () => `<svg viewBox="0 0 64 40" aria-hidden="true"><g class="dv-body">
+    <path d="M40 20l5 6 6-1" class="dv-arm far"/>
     <rect x="18" y="9" width="22" height="8" rx="4" class="dv-tank"/>
     <path d="M14 20c4-5 18-6 30-3l6 2c3 1 3 5 0 6l-8 1c-10 1-22 1-28-1z" class="dv-suit"/>
     <circle cx="50" cy="19" r="6" class="dv-head"/><rect x="51" y="15" width="7" height="5" rx="2" class="dv-mask"/>
+    <path d="M42 22l5 6 7-2" class="dv-arm near"/>
     <path d="M14 21L3 16M14 25L2 28" class="dv-fin"/><path d="M5 13l-4 4 6 1zM4 26l-3 5 6-1z" class="dv-fins"/></g>
     <g class="dv-bub"><circle cx="58" cy="9" r="2"/><circle cx="61" cy="3" r="1.4"/></g></svg>`;
   let ropePath = null, ropeStops = [];

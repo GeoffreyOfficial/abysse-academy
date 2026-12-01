@@ -27,7 +27,10 @@
 .site-grotte .x3-caus{opacity:.15}
 .site-fosse .x3-snow{opacity:.18}
 
-@media (min-width:900px){.story-scene.aw .aw-stage.m-play{max-height:440px;margin:0 auto;border-radius:0 0 var(--r-lg) var(--r-lg)}}
+/* 2.15.3 : la scène occupe toute la largeur de la carte ; sa hauteur reste raisonnable
+   (écran bas, paysage) et le dessin s'adapte à la forme du cadre (fit dans story.js). */
+.story-scene.aw .aw-stage.m-play{width:auto;justify-self:stretch;max-height:max(150px,56vh)}
+@media (min-width:900px){.story-scene.aw .aw-stage.m-play{max-height:min(440px,52vh);border-radius:0 0 var(--r-lg) var(--r-lg)}}
 /* Décors de site */
 .aw-wall{fill:#0B2536}
 .aw-gorg{fill:none;stroke:#E2574C;stroke-width:1.6;stroke-linecap:round;transform-box:fill-box;transform-origin:100% 100%;animation:awSway 5s ease-in-out infinite}
