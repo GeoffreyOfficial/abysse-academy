@@ -522,7 +522,11 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(await p.waitForSelector(".sx-pc #sxD", { state: "attached", timeout: 5000 }).then(() => true, () => false) && await p.$(".sx-cv"), "simulateur : la mer en coupe et l’ordinateur de plongée");
         const stageTxt = await p.textContent(".sx-stage");
         ok(!/plafond|danger|trop vite|alarme/i.test(stageTxt) && !(await p.$(".sx-stage .warn, .sx-stage .bad")), "simulateur : pas d’alarme ni de zone rouge pendant la plongée");
-        await p.keyboard.down("ArrowDown"); await p.waitForFunction(() => AA.dive.state().d > 1, null, { timeout: 15000 }).catch(() => {}); await p.keyboard.up("ArrowDown");
+        /* Machine chargée (GitHub, sections en parallèle) : la page peut perdre le focus (blur relâche les touches) ; on réessaie, la page au premier plan. */
+        for (let tr = 0; tr < 3 && !(await p.evaluate(() => AA.dive.state().d > 1)); tr++) {
+          await p.bringToFront(); await p.evaluate(() => { if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); });
+          await p.keyboard.down("ArrowDown"); await p.waitForFunction(() => AA.dive.state().d > 1, null, { timeout: 8000 }).catch(() => {}); await p.keyboard.up("ArrowDown");
+        }
         ok(await p.evaluate(() => AA.dive.state().d > 1), "simulateur : purger au clavier fait descendre le plongeur");
         const pb = await (await p.$('.sx-btn[data-k="inf"]')).boundingBox(), bcd0 = await p.evaluate(() => AA.dive.state().bcd);
         await p.mouse.move(pb.x + pb.width / 2, pb.y + pb.height / 2); await p.mouse.down(); await p.waitForFunction(b => AA.dive.state().bcd > b + 1, bcd0, { timeout: 5000 }).catch(() => {}); await p.mouse.up();
@@ -1068,6 +1072,17 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(f.lab && f.lhs && f.frac, "formules : bloc étiqueté, membre de gauche en couleur, vraie fraction");
         ok(f.calc && f.last && !f.pre && /35 \/ 10/.test(f.txt), "exemples chiffrés : calcul ligne à ligne, résultat mis en avant, fraction lue « 35 / 10 »");
         ok(!f.over, "formules : rien ne déborde sur un téléphone");
+        /* 2.22 : variante « en mer » sur sa ligne, cas « eau douce / mer », « À retenir » et corrections. */
+        const v = await p.evaluate(() => { const fm = document.querySelector(".formula.fx"), vr = fm.querySelector(".fx-row.fx-var");
+          const d = document.createElement("div"); d.className = "feedback"; d.innerHTML = "<p>(200 − 50) × 15 = 2 250 L. Conso à 20 m = 20 × 3 = 60 L/min.</p>"; document.body.appendChild(d); AA.fmx.run(d);
+          const pills = [...d.querySelectorAll(".fx-xp")].map(x => x.textContent.replace(/\s+/g, " ")); d.remove();
+          return { rows: fm.querySelectorAll(".fx-row").length, tag: vr ? vr.querySelector(".fx-tag").textContent : "", sub: !!(vr && vr.querySelector(".fx-lhs sub")), fr: !!(vr && vr.querySelector(".fx-frac")), pills }; });
+        ok(v.rows === 2 && v.tag === "en mer" && v.sub && v.fr, "formules : « en mer : » passe à la ligne, étiquette au-dessus, P abs en indice, vraie fraction");
+        ok(v.pills.length === 2 && v.pills[0] === "(200 − 50) × 15 = 2 250 L" && v.pills[1] === "20 × 3 = 60 L/min", "corrections : les calculs d’une phrase deviennent des formules en ligne");
+        await p.evaluate(() => { location.hash = "#/lesson/archimede/essentiel"; }); await p.waitForSelector(".formula.fx .fx-cases");
+        ok(await p.evaluate(() => [...document.querySelectorAll(".fx-case .fx-tag")].map(x => x.textContent).join("|") === "en eau douce|en mer"), "formules : « (1 en eau douce, ≈ 1,03 en mer) » donne une ligne par cas");
+        await p.evaluate(() => { location.hash = "#/lesson/pression/memo"; }); await p.waitForSelector(".memo .fx-memo .fx-disp .fx-frac");
+        ok(await p.evaluate(() => { const m = document.querySelector(".memo .fx-memo"); return /en mer/.test(m.querySelector(".fx-note").textContent) && m.scrollWidth <= m.clientWidth + 2; }), "« À retenir » : la formule sur sa ligne, la précision dessous");
         /* Sigles : bulle au doigt et au clavier. */
         await p.evaluate(() => { location.hash = "#/lesson/deco/essentiel"; }); await p.waitForSelector(".lesson-body abbr.sgl");
         await p.evaluate(() => { const a = document.querySelector(".lesson-body abbr.sgl"); a.scrollIntoView({ block: "center" }); });

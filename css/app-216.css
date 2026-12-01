@@ -198,3 +198,31 @@ button.nb-refbtn:hover>span{text-decoration:underline}
 .nb-tools{grid-template-columns:minmax(0,1fr)}
 .nb-tools>*,.nb-row2>*{min-width:0}
 .nb-kinds{max-width:100%}
+
+/* ---------- 2.22 : variantes, cas, termes insécables, formules des « À retenir » ---------- */
+.fx-t{white-space:nowrap}
+.fx-tag{display:inline-block;font:700 .66rem/1.2 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fxc,var(--primary));background:color-mix(in srgb,var(--fxc,var(--primary)) 14%,transparent);border-radius:var(--r-pill);padding:3px 9px;white-space:nowrap}
+.fx-row.fx-var>.fx-tag{display:table;margin:0 0 2px;line-height:1.2}
+.fx-cases{display:grid;gap:6px;margin:6px 0 2px;line-height:1.5}
+.fx-case{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.fx-case .fx-in{font-size:.95em}
+.memo .fx-memo{display:grid;gap:6px;justify-items:start}
+.fx-disp{display:inline-block;max-width:100%;font-weight:700;color:var(--ink);line-height:1.9;padding:4px 12px;border-radius:10px;background:color-mix(in srgb,var(--primary) 11%,transparent);border-left:3px solid var(--primary);font-variant-numeric:tabular-nums;--fxc:var(--primary)}
+.fx-disp .fx-lhs{color:var(--primary)}
+.fx-disp sub{font-size:.68em;vertical-align:-.32em;line-height:0;font-weight:600}
+.fx-disp .fx-frac{font-size:.85em}
+.fx-memo>.fx-note{font-size:.86em}
+.fx-rest{display:block}
+.memo.mini .fx-disp{font-size:.95em;padding:2px 10px}
+.fx-in.fx-xp{white-space:nowrap}
+.fx-in sub{font-size:.68em}
+@media (max-width:420px){.fx-in.fx-xp{white-space:normal}}
+.memo .fx-memo span{display:inline;font-size:inherit}
+.memo .fx-memo>.fx-disp{display:inline-block}
+.memo .fx-memo>.fx-note,.memo .fx-memo>.fx-rest{display:block}
+.memo .fx-disp .fx-frac{display:inline-flex}
+.memo .fx-disp .fx-num,.memo .fx-disp .fx-den{display:block}
+.memo .fx-disp .fx-u{display:inline-block}
+.formula.fx{min-width:0;max-width:100%}
+.fx-disp .fx-t{white-space:normal}
+@media (max-width:340px){.fx-t{white-space:normal}}

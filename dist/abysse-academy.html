@@ -3923,6 +3923,34 @@ button.nb-refbtn:hover>span{text-decoration:underline}
 .nb-tools>*,.nb-row2>*{min-width:0}
 .nb-kinds{max-width:100%}
 
+/* ---------- 2.22 : variantes, cas, termes insécables, formules des « À retenir » ---------- */
+.fx-t{white-space:nowrap}
+.fx-tag{display:inline-block;font:700 .66rem/1.2 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fxc,var(--primary));background:color-mix(in srgb,var(--fxc,var(--primary)) 14%,transparent);border-radius:var(--r-pill);padding:3px 9px;white-space:nowrap}
+.fx-row.fx-var>.fx-tag{display:table;margin:0 0 2px;line-height:1.2}
+.fx-cases{display:grid;gap:6px;margin:6px 0 2px;line-height:1.5}
+.fx-case{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.fx-case .fx-in{font-size:.95em}
+.memo .fx-memo{display:grid;gap:6px;justify-items:start}
+.fx-disp{display:inline-block;max-width:100%;font-weight:700;color:var(--ink);line-height:1.9;padding:4px 12px;border-radius:10px;background:color-mix(in srgb,var(--primary) 11%,transparent);border-left:3px solid var(--primary);font-variant-numeric:tabular-nums;--fxc:var(--primary)}
+.fx-disp .fx-lhs{color:var(--primary)}
+.fx-disp sub{font-size:.68em;vertical-align:-.32em;line-height:0;font-weight:600}
+.fx-disp .fx-frac{font-size:.85em}
+.fx-memo>.fx-note{font-size:.86em}
+.fx-rest{display:block}
+.memo.mini .fx-disp{font-size:.95em;padding:2px 10px}
+.fx-in.fx-xp{white-space:nowrap}
+.fx-in sub{font-size:.68em}
+@media (max-width:420px){.fx-in.fx-xp{white-space:normal}}
+.memo .fx-memo span{display:inline;font-size:inherit}
+.memo .fx-memo>.fx-disp{display:inline-block}
+.memo .fx-memo>.fx-note,.memo .fx-memo>.fx-rest{display:block}
+.memo .fx-disp .fx-frac{display:inline-flex}
+.memo .fx-disp .fx-num,.memo .fx-disp .fx-den{display:block}
+.memo .fx-disp .fx-u{display:inline-block}
+.formula.fx{min-width:0;max-width:100%}
+.fx-disp .fx-t{white-space:normal}
+@media (max-width:340px){.fx-t{white-space:normal}}
+
 /* css/app-mix.css */
 /* Abysse Academy · questions à plusieurs réponses et questions croisées */
 .mx-help{margin:0 0 .5rem}
@@ -4237,7 +4265,7 @@ window.AA={BUNDLED:true};
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.21.0";
+  AA.VERSION = "2.22.0";
   AA.NAME = "Abysse Academy";
 
   /* Réglages de déploiement. googleClientId : identifiant client OAuth « Application Web »
@@ -16631,7 +16659,7 @@ window.AA={BUNDLED:true};
   const UNITW = /^(?:L|bar|bars|min|kg|m|s|h|K|km)$/;
   const OPS = { "=": "eq", "≈": "eq", "×": "mul", "÷": "div", "+": "add", "−": "sub", "→": "arw", "⇒": "arw", "≤": "cmp", "≥": "cmp", "<": "cmp", ">": "cmp", "/": "div" };
   const NUM = /\d{1,3}(?:[   ]\d{3})+(?:,\d+)?|\d+(?:[,.]\d+)?/g;
-  const nums = s => esc(s).replace(/\d{1,3}(?:(?: | | )\d{3})+(?:,\d+)?|\d+(?:[,.]\d+)?/g, m => `<span class="fx-n">${m}</span>`);
+  const nums = s => esc(s).replace(/\d{1,3}(?:(?: | | )\d{3})+(?:,\d+)?|\d+(?:[,.]\d+)?/g, m => `<span class="fx-n">${m}</span>`).replace(/\bP ?(abs|atm|hydro|amb|rel)\b/g, "P<sub>$1</sub>");
   /* Opérateurs (espacés et colorés) puis nombres. inline : la barre « / » reste un opérateur. */
   const ops = (s, inline, mid) => {
     let out = "", last = 0;
@@ -16651,6 +16679,8 @@ window.AA={BUNDLED:true};
     let out = "", last = 0;
     s.replace(FRAC, (m, a, b, i) => {
       if (UNITW.test(a) || UNITW.test(b) || UNIT.test(a + "/" + b)) return m;
+      /* « Air disponible / Conso au fond » : un mot pris au milieu d'une expression en mots ne fait pas une fraction. */
+      if (/[A-Za-zÀ-ÿ]{3,}/.test(a) && /[A-Za-zÀ-ÿ’]\s+$/.test(s.slice(0, i)) || /[A-Za-zÀ-ÿ]{3,}/.test(b) && /^\s+[a-zà-ÿ]/.test(s.slice(i + m.length))) return m;
       out += ops(s.slice(last, i), false, mid || last > 0) + `<span class="fx-frac"><span class="fx-num">${nums(a)}</span><span class="fx-sr"> / </span><span class="fx-den">${nums(b)}</span></span>`; last = i + m.length; return m;
     });
     return out + ops(s.slice(last), false, mid || last > 0);
@@ -16662,7 +16692,7 @@ window.AA={BUNDLED:true};
       const k = inner.trim();
       let h;
       if (UNIT.test(k)) h = `<span class="fx-u">${esc(k)}</span>`;
-      else if (/[a-zà-ÿ]{3,}/i.test(k) && !/=/.test(k) && k.replace(/[^a-zà-ÿ]/gi, "").length > 6 && !/^[A-Za-z₀-₉ ]+[×÷+−/]/.test(k)) h = `<span class="fx-note">(${esc(k)})</span>`;
+      else if (/[a-zà-ÿ]{3,}/i.test(k) && !/=/.test(k) && k.replace(/[^a-zà-ÿ]/gi, "").length > 6 && !/^[A-Za-z₀-₉ ]+[×÷+−/]/.test(k) && !/\s[×÷+−]\s/.test(k)) h = `<span class="fx-note">(${esc(k)})</span>`;
       else h = `<span class="fx-par">(</span>${fracs(inner, inline)}<span class="fx-par">)</span>`;
       out += fracs(s.slice(last, i), inline, mid || last > 0) + h; last = i + m.length; return m;
     });
@@ -16671,7 +16701,7 @@ window.AA={BUNDLED:true};
   const frag = html => { const tp = document.createElement("template"); tp.innerHTML = html; return tp.content; };
   /* Remplace les nœuds texte d'un élément (sauf indices/exposants) par leur version mise en forme. */
   const textNodes = (el, skip) => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), a = []; while (w.nextNode()) if (!skip || !w.currentNode.parentNode.closest(skip)) a.push(w.currentNode); return a; };
-  const mathify = (el, inline) => textNodes(el, "sub,sup,.fx-n,.fx-op,.fx-u,.fx-note,.sgl,.gl").forEach(nd => { if (!nd.data.trim()) return; const pv = nd.previousSibling, mid = !!(pv && (pv.textContent || "").trim()) || (nd.parentNode !== el && !!nd.parentNode.previousSibling); nd.replaceWith(frag(F.math(nd.data.replace(/ {2,}/g, " "), inline, mid))); });
+  const mathify = (el, inline) => textNodes(el, "sub,sup,.fx-n,.fx-op,.fx-u,.fx-note,.fx-tag,.sgl,.gl").forEach(nd => { if (!nd.data.trim()) return; const pv = nd.previousSibling, mid = !!(pv && (pv.textContent || "").trim()) || (nd.parentNode !== el && !!nd.parentNode.previousSibling); nd.replaceWith(frag(F.math(nd.data.replace(/ {2,}/g, " "), inline, mid))); });
   /* Membre de gauche (avant le premier « = ») mis en couleur ; résultat (après le dernier « = ») en gras. */
   const wrapRange = (row, from, to, cls) => { const sp = document.createElement("span"); sp.className = cls; let n = from; const stop = to; while (n && n !== stop) { const nx = n.nextSibling; sp.appendChild(n); n = nx; } row.insertBefore(sp, stop || null); return sp; };
   const firstEq = row => Array.from(row.children).find(c => c.dataset && c.dataset.op === "eq");
@@ -16687,8 +16717,46 @@ window.AA={BUNDLED:true};
     });
     return out.filter(l => l.some(n => (n.textContent || "").trim()));
   };
+  /* 2.22 : « … → en mer : formule » et « A = B → C = D » : chaque variante sur sa propre ligne, son étiquette au-dessus. */
+  F.variants = el => {
+    const h0 = el.innerHTML;
+    let h = h0.replace(/(?:\s|&nbsp;)*→(?:\s|&nbsp;)*([A-Za-zÀ-ÿ’' ]{2,28}?)\s*:(?:\s|&nbsp;)*/g, (m, lab) => `<br><span class="fx-tag">${esc(lab.trim())}</span>`);
+    h = h.split(/<br\s*\/?>/).map(seg => { const pr = seg.split(/(?:\s|&nbsp;)+→(?:\s|&nbsp;)+/); return pr.length === 2 && /=/.test(pr[0]) && /=/.test(pr[1]) ? pr[0] + `<br><span class="fx-tag">${esc(t("fx.so"))}</span>` + pr[1] : seg; }).join("<br>");
+    if (h !== h0) el.innerHTML = h;
+  };
+  /* Cas en mots entre parenthèses « (1 en eau douce, ≈ 1,03 en mer) » : une ligne par cas sous la formule, avec la grandeur qui précède. */
+  const CASE = /^(.*\d.*?)\s((?:en|à|au|dans|sous)\s[^\d]+)$/;
+  const cases = row => {
+    u.$$(".fx-note", row).forEach(nt => {
+      const parts = nt.textContent.trim().replace(/^\(|\)$/g, "").split(/\s*[,;]\s+/);
+      if (parts.length < 2 || !parts.every(x => CASE.test(x.trim()))) return;
+      const pv = nt.previousSibling, name = pv && pv.nodeType === 3 && pv.data.trim().length < 30 ? pv.data.trim() : "";
+      const box = document.createElement("span"); box.className = "fx-cases";
+      box.innerHTML = parts.map(x => { const m = CASE.exec(x.trim()), v = m[1].trim(), approx = /^[≈~]/.test(v);
+        return `<span class="fx-case"><span class="fx-tag">${esc(m[2])}</span><span class="fx-in">${name ? esc(name) + ` <span class="fx-op fx-eq" data-op="eq">${approx ? "≈" : "="}</span> ` : ""}${F.math(v.replace(/^[≈~]\s*/, ""), true, true)}</span></span>`; }).join("");
+      nt.replaceWith(box);
+    });
+  };
+  /* Les termes restent d'un seul tenant : une formule ne se coupe qu'avant un opérateur, jamais au milieu de « P abs » ou d'une fraction. */
+  const glue = row => {
+    const groups = [[]];
+    Array.from(row.childNodes).forEach(n => { if (n.nodeType === 1 && n.classList.contains("fx-op") && groups[groups.length - 1].some(x => (x.textContent || "").trim())) groups.push([]); groups[groups.length - 1].push(n); });
+    if (groups.length < 2) return;
+    groups.forEach(g => {
+      const len = g.reduce((a, n) => a + (n.textContent || "").length, 0);
+      if (len > 24 || g.some(n => n.nodeType === 1 && /fx-cases|fx-tag/.test(n.className))) return;
+      /* Les espaces des bords restent hors du bloc insécable : c'est là que la ligne peut se couper. */
+      const a = g[0], z = g[g.length - 1];
+      if (a.nodeType === 3 && /^\s/.test(a.data)) { row.insertBefore(document.createTextNode(" "), a); a.data = a.data.replace(/^\s+/, ""); }
+      const sp = document.createElement("span"); sp.className = "fx-t"; row.insertBefore(sp, a); g.forEach(n => sp.appendChild(n));
+      /* Dernier texte du groupe, même au fond d'un élément (membre de gauche) : son espace final sort du bloc. */
+      let lt = z; while (lt && lt.nodeType === 1) lt = lt.lastChild;
+      if (lt && lt.nodeType === 3 && /\s$/.test(lt.data)) { lt.data = lt.data.replace(/\s+$/, ""); row.insertBefore(document.createTextNode(" "), sp.nextSibling); }
+    });
+  };
   F.block = el => {
     if (el.classList.contains("fx")) return; el.classList.add("fx");
+    F.variants(el);
     const rows = lines(el); el.textContent = "";
     let kind = "rule";
     const body = document.createElement("div"); body.className = "fx-rows";
@@ -16699,7 +16767,13 @@ window.AA={BUNDLED:true};
         /* Enchaînement d'étapes : pastilles reliées par des flèches. */
         row.className = "fx-row fx-chain"; row.innerHTML = txt.split("→").map(x => `<span class="fx-chip">${esc(x.trim())}</span>`).join(`<span class="fx-op fx-arw" aria-hidden="true">→</span>`);
         if (kind === "rule") kind = "chain";
-      } else { mathify(row); lhs(row); if (/=|≈/.test(txt)) kind = "formula"; }
+      } else {
+        /* Variante (« en mer », « soit ») : l'étiquette passe au-dessus, la formule dessous. */
+        const tag = row.firstElementChild && row.firstElementChild.classList.contains("fx-tag") && !(row.firstChild.nodeType === 3 && row.firstChild.data.trim()) ? row.firstElementChild : null;
+        if (tag) tag.remove();
+        mathify(row); cases(row); lhs(row); glue(row); if (/=|≈/.test(txt)) kind = "formula";
+        if (tag) { row.classList.add("fx-var"); row.insertBefore(tag, row.firstChild); }
+      }
       body.appendChild(row);
     });
     el.insertAdjacentHTML("afterbegin", `<span class="fx-lab">${AA.icon(kind === "formula" ? "calc" : kind === "chain" ? "next" : "bulb")}${t("fx." + kind)}</span>`);
@@ -16715,7 +16789,7 @@ window.AA={BUNDLED:true};
       const txt = row.textContent.trim();
       if (/^→/.test(txt)) row.classList.add("fx-then");
       else if (/^\d+[.)]\s/.test(txt)) row.classList.add("fx-stepl");
-      mathify(row); if (!row.classList.contains("fx-then")) result(row);
+      mathify(row); if (!row.classList.contains("fx-then")) { result(row); glue(row); }
       if (i === rows.length - 1 && rows.length > 1 && /=|≈/.test(txt)) row.classList.add("fx-last");
       box.appendChild(row);
     });
@@ -16729,9 +16803,35 @@ window.AA={BUNDLED:true};
     if (sp.dataset.fx || sp.children.length) return; sp.dataset.fx = 1;
     const s = sp.textContent; let m = /^([^=.;:]{1,40}=[^.;:(]*?)(\s*\(|\.\s|\s?:\s|;|\.$|$)/.exec(s);
     /* Sans « = » : une ligne courte faite d'opérations (« Conso surface × P abs. »). */
-    if (!m && s.length <= 80 && /[×÷]|\s[+−]\s/.test(s) && !/[,;:]/.test(s)) m = [s, s.replace(/\.$/, "")];
-    if (!m || !/[=×÷≈]|\s[+−]\s|\d\s?\/\s?\d/.test(m[1]) || m[1].length > 90) return;
-    sp.innerHTML = `<span class="fx-in">${F.math(m[1].trim(), true)}</span>${esc(s.slice(m[1].length))}`;
+    if (!m) { const k = /^((?:[^,;:]|,(?=\d)){3,70}?)(,\s|;|\s?:\s|\.\s|\.$|$)/.exec(s); if (k && /[×÷]|\s[+−]\s/.test(k[1])) m = k; }
+    /* 2.22 : une équivalence en mots (« Frissons = on écourte ») reste du texte ; seule une vraie formule passe en affichage. */
+    if (!m || !/[=×÷≈]|\s[+−]\s|\d\s?\/\s?\d/.test(m[1]) || m[1].length > 90 || !/\d|[×÷/]|\bP ?abs|\bPp\b|F[ON]₂|%/.test(m[1])) { F.prose(sp); return; }
+    /* Formule sur sa propre ligne (vraies fractions, indices), précision et suite du texte dessous. */
+    let rest = s.slice(m[1].length).trim().replace(/^[.,:;]\s*/, ""), note = "";
+    const pm = /^\(([^()]*)\)\.?\s*([\s\S]*)$/.exec(rest); if (pm) { note = pm[1]; rest = pm[2]; }
+    sp.classList.add("fx-memo");
+    sp.innerHTML = `<span class="fx-disp">${F.math(m[1].trim(), false)}</span>${note ? `<span class="fx-note">${esc(note)}</span>` : ""}${rest ? `<span class="fx-rest">${esc(rest)}</span>` : ""}`;
+    const d = sp.firstChild; lhs(d); glue(d);
+    const r = sp.querySelector(".fx-rest"); if (r) F.prose(r);
+  };
+  /* 2.22 : calculs glissés dans une phrase (corrections, débriefs, exemples) : « (200 − 50) × 15 = 2 250 L » devient une formule en ligne. */
+  const TERM = String.raw`\(?\s?(?:\d{1,3}(?:[   ]\d{3})+(?:,\d+)?|\d+(?:,\d+)?|P\s?(?:abs|atm|hydro)\b|Pp\s?[ON]₂|[PVT][₀-₉]?(?![A-Za-zÀ-ÿ’']))(?:\s?(?:L\/min|bar|hPa|kg|min|L|m|%)(?![A-Za-zÀ-ÿ]))?\s?\)?`;
+  const RUN = new RegExp(`${TERM}(?:\\s?[=≈×÷+−→/]\\s?${TERM})+`, "g");
+  F.prose = el => {
+    if (!el || el.dataset.fxp) return; el.dataset.fxp = 1;
+    textNodes(el, "b,strong,a,button,code,pre,svg,sub,sup,.fx-in,.fx-n,.fx-op,.fx-calc,.fx,.fx-note,.fx-tag,.sgl,.gl,.chip").forEach(nd => {
+      const s = nd.data; if (!/\d/.test(s) || !/[=≈×÷+−→/]/.test(s)) return;
+      let out = "", last = 0, hit = false;
+      s.replace(RUN, (m, i) => {
+        /* « à 20 m = 20 × 3 » : la profondeur appartient à la phrase, pas au calcul. */
+        const dm = /^\s*\d+(?:,\d+)?\s?m\s?=\s?/.exec(m); if (dm && i > 0 && /[A-Za-zÀ-ÿ]\s*$/.test(s.slice(0, i))) { i += dm[0].length; m = m.slice(dm[0].length); }
+        const core = m.trim(); if (!/[=×÷+−]/.test(core) && !/\d\s?\/\s?\d.*[=≈]|[=≈].*\d\s?\/\s?\d/.test(core)) return m;
+        if (!/\d/.test(core) || (core.match(/\(/g) || []).length !== (core.match(/\)/g) || []).length) return m;
+        const lead = m.length - m.trimStart().length, tail = m.length - m.trimEnd().length;
+        out += esc(s.slice(last, i + lead)) + `<span class="fx-in fx-xp">${F.math(core, true)}</span>`; last = i + m.length - tail; hit = true; return m;
+      });
+      if (!hit) return; out += esc(s.slice(last)); nd.replaceWith(frag(out));
+    });
   };
   F.SEL = ".formula:not(.fx), .callout pre:not(.fx-done), .prose pre:not(.fx-done), .ex-sol pre:not(.fx-done)";
   F.run = root => {
@@ -16741,6 +16841,7 @@ window.AA={BUNDLED:true};
     all(".callout pre:not(.fx-done), .prose pre:not(.fx-done), .ex-sol pre:not(.fx-done), .feedback pre:not(.fx-done)").forEach(e => { try { F.calc(e); } catch (er) { console.error(er); } });
     all(".prose b, .prose strong, .ex-steps b, .method b, .feedback b, .callout b, .exp-step b, .memo b").forEach(e => { try { F.inline(e); } catch (er) {} });
     all(".memo > div > span").forEach(e => { try { F.memo(e); } catch (er) {} });
+    all(".prose p, .prose li, .callout, .feedback p, .feedback li, .rv .small, .rv .xs, .bt-fb span, .ex-sol p, .ex-steps li, .exp-step, .aw-deb p, .aw-deb li, .aw-fact, .aw-text, .situ-why, .pit-why, .st-text").forEach(e => { try { F.prose(e); } catch (er) { console.error(er); } });
   };
 
   /* =================================================================
@@ -17085,7 +17186,7 @@ window.AA={BUNDLED:true};
       const sec = AA.ctx.nbSec, quote = AA.ctx.nbQuote; AA.ctx.nbSec = AA.ctx.nbQuote = null;
       setTimeout(() => {
         let to = sec ? u.$$(".prose h3", body).find(h => norm(secText(h)) === norm(sec)) : null;
-        if (quote) { const q = norm(quote).slice(0, 60); const p = u.$$(".prose p, .prose li, .prose td, .prose .callout", body).find(x => norm(x.textContent).includes(q)); if (p) { p.classList.add("nb-flash"); setTimeout(() => p.classList.remove("nb-flash"), 2600); to = to && !quote ? to : p; } }
+        if (quote) { const q = norm(quote).slice(0, 60); const p = u.$$(".prose p, .prose li, .prose .callout", body).find(x => norm(x.textContent).includes(q)); if (p) { p.classList.add("nb-flash"); setTimeout(() => p.classList.remove("nb-flash"), 2600); to = to && !quote ? to : p; } }
         if (to) { if (to.tagName === "H3") { to.classList.add("sr-flash"); setTimeout(() => to.classList.remove("sr-flash"), 2400); } to.scrollIntoView({ block: to.tagName === "H3" ? "start" : "center", behavior: AA.a11y.reduced() ? "auto" : "smooth" }); }
       }, 160);
     }
@@ -19002,7 +19103,7 @@ AA.i18n.add("fr", {
 
 /* 2.16 : formules, sigles, carnet de notes */
 AA.i18n.add("fr", {
-  "fx.formula": "Formule", "fx.chain": "Dans l’ordre", "fx.rule": "Repère", "fx.calc": "Calcul",
+  "fx.formula": "Formule", "fx.so": "soit", "fx.chain": "Dans l’ordre", "fx.rule": "Repère", "fx.calc": "Calcul",
   "sg.gloss": "Fiche du glossaire",
   "nb.title": "Mes notes", "nb.new": "Nouvelle note", "nb.newT": "Nouvelle note", "nb.editT": "Ma note",
   "nb.intro": "Tout ce que tu notes, au même endroit : notes de cours, passages surlignés, questions, termes du glossaire. Une touche sur la référence te ramène au bon endroit du cours.",

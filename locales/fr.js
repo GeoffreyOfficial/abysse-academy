@@ -790,7 +790,7 @@ AA.i18n.add("fr", {
 
 /* 2.16 : formules, sigles, carnet de notes */
 AA.i18n.add("fr", {
-  "fx.formula": "Formule", "fx.chain": "Dans l’ordre", "fx.rule": "Repère", "fx.calc": "Calcul",
+  "fx.formula": "Formule", "fx.so": "soit", "fx.chain": "Dans l’ordre", "fx.rule": "Repère", "fx.calc": "Calcul",
   "sg.gloss": "Fiche du glossaire",
   "nb.title": "Mes notes", "nb.new": "Nouvelle note", "nb.newT": "Nouvelle note", "nb.editT": "Ma note",
   "nb.intro": "Tout ce que tu notes, au même endroit : notes de cours, passages surlignés, questions, termes du glossaire. Une touche sur la référence te ramène au bon endroit du cours.",
