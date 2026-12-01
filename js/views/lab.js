@@ -77,7 +77,7 @@
       const answered = c.pick != null;
       el.innerHTML = `<div class="pagehead"><a class="closebtn" href="#/scen" aria-label="${t("nav.back")}">${AA.icon("back")}</a><span class="eyebrow grow">${u.esc(s.title)} · ${t("scen.step", { i: c.i + 1, n: s.steps.length })}</span></div>
         <section class="qcard">${c.i === 0 ? `<p class="story">${u.esc(s.intro)}</p>` : ""}<h2 class="qtext">${u.esc(st.q)}</h2>
-        ${st.c.map((o, k) => `<button class="opt ${answered ? (o[1] ? "good" : k === c.pick ? "wrong" : "") : ""}" data-k="${k}" ${answered ? "disabled" : ""}>${u.esc(o[0])}</button>`).join("")}
+        ${st.c.map((o, k) => `<button class="opt ${answered ? (o[1] ? "good" : k === c.pick ? "wrong" : "") : ""}" data-k="${k}" ${answered ? "disabled" : ""}>${u.esc(o[0])}${answered && AA.fix && !(st.c[c.pick] || [])[1] && (o[1] || k === c.pick) ? AA.fix.qTag(o[1] ? "right" : "you") : ""}</button>`).join("")}
         ${answered ? `<div class="feedback ${st.c[c.pick][1] ? "ok" : "bad"}"><h4>${st.c[c.pick][1] ? t("scen.good") : t("scen.bad")}</h4><p>${u.esc(st.c[c.pick][2])}${st.c[c.pick][1] ? "" : " " + t("scen.right", { a: u.esc(st.c.find(o => o[1])[0]) })}</p></div><div class="qactions"><button class="btn block" id="nx">${t("quiz.next")} ${AA.icon("next")}</button></div>` : ""}</section>`;
       u.$$(".opt", el).forEach(b => b.onclick = () => { c.pick = +b.dataset.k; const ok = st.c[c.pick][1]; if (ok) { c.good++; fx.sfx.ok(); fx.buzz(15); } else { fx.sfx.bad(); fx.buzz([40, 40, 40]); } G.markDay(); AA.router.refresh(); });
       const nx = u.$("#nx"); if (nx) { nx.focus({ preventScroll: true }); nx.onclick = () => { c.i++; c.pick = null; AA.router.refresh(); }; }

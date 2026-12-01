@@ -429,7 +429,7 @@
       const R = n.rescue;
       fbHtml = `<div class="feedback ${fb.ok ? "ok" : "bad"} aw-resfb" role="status"><h4>${fb.ok ? t("aw2.resOk") : fb.tout ? t("aw2.resTo") : t("aw2.resBad")}</h4>
         <ul class="aw-resum"><li>${t("aw2.resTime", { s: fb.secs })}</li><li>${t("aw2.resErr", { n: fb.wrong })}</li>${fb.asc ? `<li>${t("aw2.resAsc", { v: fb.vmax, f: String(fb.fast).replace(".", ",") })}</li>` : ""}</ul>
-        <p>${esc(R.e)}</p><p class="eyebrow">${t("aw2.resOrder")}</p><ol class="aw-resteps">${R.steps.map(x => `<li>${esc(x.t)}</li>`).join("")}</ol>
+        <p>${esc(R.e)}</p><p class="eyebrow">${t("aw2.resOrder")}</p>${AA.fix && fb.live ? AA.fix.live(R.steps.map(x => x.t), fb.live, { title: false }) : `<ol class="aw-resteps">${R.steps.map(x => `<li>${esc(x.t)}</li>`).join("")}</ol>`}
         ${R.m && C.byId[R.m] ? `<a class="small" href="#/lesson/${R.m}">${t("result.toLesson", { title: esc(C.moduleTitle(R.m)) })}</a>` : ""}</div>
         <button class="btn block" id="stnext" style="margin-top:var(--sp-3)">${t("story.continue")} ${AA.icon("next")}</button>`;
     } else if (fb && isCalc) {
@@ -608,7 +608,7 @@
     const L = u.$("#awLive", el); if (!L) return;
     const R = n.rescue, span = +L.dataset.span * 1000, A = u.$("#awActs", L), M = u.$("#awLMsg", L), LS = u.$("#awLS", L), T = u.$("#awLT", L), B = u.$("#awLB", L);
     const stg = u.$(".aw-stage", el), dv = u.$(".aw-diver", el), Dmax = stg ? +stg.dataset.dmax : 30, dx = dv ? +dv.dataset.x : 60;
-    const st = { i: 0, wrong: 0, left: span, used: 0, run: false, asc: null, done: false, vmax: 0, fast: 0, ascOk: null, beat: 0 };
+    const st = { i: 0, wrong: 0, left: span, used: 0, run: false, asc: null, done: false, vmax: 0, fast: 0, ascOk: null, beat: 0, early: {}, traps: [] };
     const keys = new AbortController();
     let raf = 0, last = 0;
     const msg = (x, k) => { M.textContent = x; M.className = "small " + (k || ""); };
@@ -616,8 +616,9 @@
     const finish = tout => {
       if (st.done) return; st.done = true; cancelAnimationFrame(raf); keys.abort();
       const ok = !tout && !st.wrong && st.ascOk !== false;
-      c.fb = { ok, tout: !!tout, wrong: st.wrong, secs: Math.round(st.used / 1000), asc: st.ascOk != null ? 1 : 0, vmax: Math.round(st.vmax), fast: Math.round(st.fast * 10) / 10 };
-      const pts = decide(ok, { pick: t("aw2.resPick", { n: st.wrong, s: c.fb.secs }) + (st.ascOk === false ? " · " + t("aw2.ascBad") : ""), e: tout ? t("aw2.resTo") : st.ascOk === false ? t("aw2.ascBadE") : "", m: R.m });
+      const live = { done: R.steps.slice(0, st.i).map(x => x.t), early: st.early, traps: st.traps, stop: !!tout };
+      c.fb = { ok, tout: !!tout, wrong: st.wrong, secs: Math.round(st.used / 1000), asc: st.ascOk != null ? 1 : 0, vmax: Math.round(st.vmax), fast: Math.round(st.fast * 10) / 10, live };
+      const pts = decide(ok, { pick: t("aw2.resPick", { n: st.wrong, s: c.fb.secs }) + (st.ascOk === false ? " · " + t("aw2.ascBad") : ""), e: tout ? t("aw2.resTo") : st.ascOk === false ? t("aw2.ascBadE") : "", m: R.m, live, steps: R.steps.map(x => x.t) });
       if (ok) { const X = awx(); X.resc++; if (pts) G.addXp(20); fx.sfx.up(); fx.burst(innerWidth / 2, innerHeight * .35, 36, "rgba(61,220,151,.9)"); }
       else { fx.sfx.bad(); fx.buzz([60, 40, 60]); }
       after();
@@ -683,9 +684,9 @@
           if (R.steps[j].asc) return startAsc();
           st.i++; msg(R.steps[j].ok || t("aw2.stepOk"), "ok");
           if (st.i >= R.steps.length) finish(false);
-        } else { st.wrong++; st.left -= 4000; msg(t("aw2.tooSoon"), "bad"); fx.sfx.bad(); b.classList.remove("shake"); b.getBoundingClientRect(); b.classList.add("shake"); }
+        } else { st.wrong++; st.left -= 4000; st.early[R.steps[j].t] = (st.early[R.steps[j].t] || 0) + 1; msg(t("aw2.tooSoon"), "bad"); fx.sfx.bad(); b.classList.remove("shake"); b.getBoundingClientRect(); b.classList.add("shake"); }
       } else {
-        const tr = (R.traps || [])[j] || {}; st.wrong++; st.left -= 4000; b.disabled = true; b.classList.add("wrong");
+        const tr = (R.traps || [])[j] || {}; st.wrong++; st.left -= 4000; b.disabled = true; b.classList.add("wrong"); if (tr.t) st.traps.push(tr.t);
         msg(tr.e || t("aw2.tooSoon"), "bad"); fx.sfx.bad(); fx.buzz([30, 30, 30]); hit();
       }
     };
@@ -757,7 +758,7 @@
       ${c.ev && c.ev.shown ? `<p class="callout small aw-evdeb">${AA.icon("sparkle")} ${t("aw2.evDeb", { t: esc(((C.awEvents || []).find(e => e.id === c.ev.id) || {}).title || "") })}</p>` : ""}
       ${errs.length ? `<div class="aw-errs"><p class="eyebrow">${t("aw.errT", { n: errs.length })}</p><ol>${errs.map(x => `<li>${x.sc ? `<span class="xs muted aw-esc">${esc(x.sc)}</span>` : ""}<b class="aw-eq">${esc(x.q)}</b>
           <span class="aw-ey">${AA.icon("x")} ${t("aw.yours")} ${esc(x.pick || "")}${x.slip ? ` <em class="aw-slipchip">${t("aw2.slipChip")}</em>` : ""}</span>${x.e ? `<span class="small aw-ee">${esc(x.e)}</span>` : ""}
-          <span class="aw-eg">${AA.icon("check")} ${t("aw.right")} ${esc(x.good || "")}</span>${x.ge ? `<span class="small aw-ee">${esc(x.ge)}</span>` : ""}
+          ${AA.fix && x.live && x.steps ? AA.fix.live(x.steps, x.live, { title: false, compact: true }) : `<span class="aw-eg">${AA.icon("check")} ${t("aw.right")} ${esc(x.good || "")}</span>`}${x.ge ? `<span class="small aw-ee">${esc(x.ge)}</span>` : ""}
           ${x.m && C.byId[x.m] ? `<a class="small" href="#/lesson/${x.m}">${t("result.toLesson", { title: esc(C.moduleTitle(x.m)) })}</a>` : ""}</li>`).join("")}</ol></div>`
         : win ? `<p class="callout ok small aw-perfect">${AA.icon("star")} ${t("aw.perfect")}</p>` : ""}
     </div>`;

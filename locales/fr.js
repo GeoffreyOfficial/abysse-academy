@@ -817,5 +817,22 @@ AA.i18n.add("fr", {
   "nb.noteQ": "Noter", "nb.myNoteQ": "Ma note", "nb.yourNote": "Ta note",
   "nb.theQ": "La question", "nb.why": "Pourquoi", "nb.toLesson": "Revoir le cours",
   "nb.seeAll": "Voir les {n} notes", "nb.sideEmpty": "Sélectionne un passage pour le noter, ou touche + (raccourci N).",
-  "nb.tileS": "{n} note(s), recherche et export", "nb.tileS0": "Notes de cours et de questions"
+  "nb.tileS": "{n} note(s), recherche et export", "nb.tileS0": "Notes de cours et de questions",
+  /* 2.24 · corrections lisibles (js/views/v224.js) */
+    "cx.you": "Ta réponse", "cx.right": "Bonne réponse", "cx.n": "N°",
+    "cx.okRow": "Bien placé", "cx.free": "ordre libre",
+    "cx.swap": "inversé avec n°{n}", "cx.move": "à mettre en n°{n}", "cx.trap": "geste à ne pas faire",
+    "cx.empty": "rien", "cx.miss": "oublié", "cx.at": "tu l’as mis en n°{n}", "cx.over": "—",
+    "cx.sOk": { one: "{n} bien placé", other: "{n} bien placés" }, "cx.sSwap": { one: "{n} inversion", other: "{n} inversions" },
+    "cx.sMove": { one: "{n} mal placé", other: "{n} mal placés" }, "cx.sTrap": { one: "{n} piège", other: "{n} pièges" },
+    "cx.sMiss": { one: "{n} oublié", other: "{n} oubliés" },
+    "cx.allOk": "Tout est dans le bon ordre.",
+    "cx.liveT": "Le bon enchaînement et ton parcours",
+    "cx.lDone": "fait", "cx.lEarly": { one: "touché trop tôt", other: "touché trop tôt ×{n}" }, "cx.lStop": "tu en étais là", "cx.lTodo": "pas atteint",
+    "cx.lTraps": { one: "Piège touché :", other: "Pièges touchés :" },
+    "cx.mGood": "bien cochée", "cx.mMiss": "oubliée", "cx.mWrong": "cochée à tort", "cx.mSkip": "bien laissée",
+    "cx.smGood": { one: "{n} bien cochée", other: "{n} bien cochées" }, "cx.smMiss": { one: "{n} oubliée", other: "{n} oubliées" },
+    "cx.smWrong": { one: "{n} en trop", other: "{n} en trop" },
+    "cx.qYou": "Ta réponse", "cx.qRight": "Bonne réponse",
+    "cx.tagYou": "ta réponse", "cx.tagRight": "bonne réponse"
 });

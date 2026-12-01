@@ -106,7 +106,8 @@
     if (!String(q.id).startsWith("tab-")) { if (ok) delete S().errors[q.id]; else S().errors[q.id] = (S().errors[q.id] || 0) + 1; }
     B.answers.push({ q, ok, picked: ci });
     const dkb = u.$("#btDk"); if (dkb) dkb.remove();
-    u.$$(".bt-c").forEach(b => { b.disabled = true; const c = +b.dataset.ci; if (c === q.a) b.classList.add("good"); else if (c === ci) b.classList.add("bad"); });
+    u.$$(".bt-c").forEach(b => { b.disabled = true; const c = +b.dataset.ci; if (c === q.a) b.classList.add("good"); else if (c === ci) b.classList.add("bad");
+      const g = u.$(".grow", b) || b.lastElementChild; if (g && ci !== q.a && AA.fix && (c === q.a || c === ci)) g.insertAdjacentHTML("beforeend", AA.fix.qTag(c === q.a ? "right" : "you")); });
     const A = u.$("#btA"), boss = u.$("#btBoss"), me = u.$("#btMe"), fb = u.$("#btFb");
     if (ok) {
       B.combo++; const crit = B.combo >= 3 && B.combo % 3 === 0, dmg = Math.min(B.hp, crit ? 2 : 1);
@@ -214,7 +215,7 @@
       <div class="stack"><button class="btn block" id="btAgain">${AA.icon("refresh")} ${t("gm.again")}</button>
       ${gaps[0] ? `<button class="btn ghost block" data-tufix="${gaps[0]}">${AA.icon("buoy")} ${t("gm.fixGap")}</button>` : ""}
       <a class="btn ghost block" href="#/${d.back}">${AA.icon("map")} ${t("gm.backMap")}</a><a class="btn ghost block" href="#/jeux/${d.wid}">${AA.icon("swords")} ${t("gm.backHub")}</a></div></section>
-      ${wrong.length ? `<div class="section-title"><h3>${t("gm.review")}</h3></div><div class="review gm-rv">${wrong.map(a => `<div class="rv"><b>${esc(a.q.q)}</b><span class="small">${AA.icon("check")} ${esc(a.q.c[a.q.a])}</span>${a.q.e ? `<span class="xs muted">${esc(a.q.e)}</span>` : ""}<a class="small" href="#/lesson/${a.q.m}">${esc(C.byId[a.q.m].title)}</a></div>`).join("")}</div>` : ""}`;
+      ${wrong.length ? `<div class="section-title"><h3>${t("gm.review")}</h3></div><div class="review gm-rv">${wrong.map(a => `<div class="rv"><b>${esc(a.q.q)}</b><span class="small">${AA.fix ? AA.fix.qcm(a.picked >= 0 ? esc(a.q.c[a.picked]) : null, esc(a.q.c[a.q.a]), a.picked === -1) : AA.icon("check") + " " + esc(a.q.c[a.q.a])}</span>${a.q.e ? `<span class="xs muted">${esc(a.q.e)}</span>` : ""}<a class="small" href="#/lesson/${a.q.m}">${esc(C.byId[a.q.m].title)}</a></div>`).join("")}</div>` : ""}`;
   };
   function renderBattle(el, def) {
     if (!def) { el.innerHTML = ui.empty("swords", t("search.none"), ""); return; }

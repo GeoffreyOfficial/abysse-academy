@@ -250,7 +250,7 @@
       }
       if (c.phase === 0.5) {
         el.innerHTML = `${briefHead(c, 1)}<section class="card stack"><h3>${t("br.p1R", { g: c.p1.good, n: c.p1.tot })}${c.p1.bad ? " · " + t("br.p1Bad", { n: c.p1.bad }) : ""}</h3>
-          <div class="br-items">${c.items.map((x, i) => { const s = !!c.sel[i], cls = x.ok ? (s ? "good" : "miss") : (s ? "wrong" : "skip"); return `<div class="br-it res ${cls}"><span class="ck">${AA.icon(x.ok ? "check" : "x")}</span><span><b class="small">${u.esc(x.t)}</b>${cls !== "good" && cls !== "skip" || !x.ok ? `<span class="xs muted" style="display:block">${u.esc(x.w)}</span>` : ""}</span></div>`; }).join("")}</div>
+          <div class="br-items">${c.items.map((x, i) => { const s = !!c.sel[i], cls = x.ok ? (s ? "good" : "miss") : (s ? "wrong" : "skip"); return `<div class="br-it res ${cls}"><span class="ck">${AA.icon(x.ok ? "check" : "x")}</span><span><b class="small">${u.esc(x.t)}</b>${AA.fix ? AA.fix.multiTag(cls) : ""}${cls !== "good" && cls !== "skip" || !x.ok ? `<span class="xs muted" style="display:block">${u.esc(x.w)}</span>` : ""}</span></div>`; }).join("")}</div>
           <button class="btn block" id="brn">${t("quiz.next")} ${AA.icon("next")}</button></section>`;
         u.$("#brn").onclick = () => { c.phase = 1; AA.router.refresh(); };
         return;
@@ -258,7 +258,7 @@
       if (c.phase === 1) {
         const done = c.order.length === c.plan.length;
         el.innerHTML = `${briefHead(c, 2)}<h2 class="qtext">${t("br.p2")}</h2><p class="small muted">${t("br.p2S")}</p>
-          <ol class="br-order">${c.order.map((k, i) => { const x = c.plan.find(p => p.i === k); return `<li class="${c.checked ? (x.i === i ? "good" : "wrong") : ""}"><span class="br-n">${i + 1}</span>${u.esc(x.t)}${c.checked && x.i !== i ? `<span class="xs muted"> · ${t("br.pos", { n: x.i + 1 })}</span>` : ""}</li>`; }).join("")}</ol>
+          ${c.checked && AA.fix ? AA.fix.order(c.plan.slice().sort((a, b) => a.i - b.i).map(p => p.t), c.order.map(k => c.plan.find(p => p.i === k).t)) : `<ol class="br-order">${c.order.map((k, i) => { const x = c.plan.find(p => p.i === k); return `<li class="${c.checked ? (x.i === i ? "good" : "wrong") : ""}"><span class="br-n">${i + 1}</span>${u.esc(x.t)}${c.checked && x.i !== i ? `<span class="xs muted"> · ${t("br.pos", { n: x.i + 1 })}</span>` : ""}</li>`; }).join("")}</ol>`}
           ${c.checked ? "" : `<div class="br-pool">${c.plan.filter(p => !c.order.includes(p.i)).map(p => `<button class="btn ghost" data-p="${p.i}">${u.esc(p.t)}</button>`).join("")}</div>`}
           <div class="row" style="margin-top:var(--sp-4);gap:var(--sp-2)">${c.checked ? `<button class="btn block" id="brn">${t("quiz.next")} ${AA.icon("next")}</button>` : `<button class="btn ghost" id="brr" ${c.order.length ? "" : "disabled"}>${AA.icon("refresh")} ${t("br.undo")}</button><button class="btn grow" id="brv" ${done ? "" : "disabled"}>${t("br.check")}</button>`}</div>
           ${c.checked ? `<p class="small muted">${t("br.p2Note")}</p>` : ""}`;
@@ -272,7 +272,7 @@
         const q = c.qs[c.qi], ans = c.pick != null;
         el.innerHTML = `${briefHead(c, 3)}<p class="eyebrow">${t("br.p3")} · ${c.qi + 1}/${c.qs.length}</p>
           <section class="qcard"><p class="story">${AA.icon("chat")} ${t("br.asks")}</p><h2 class="qtext">${u.esc(q.q)}</h2>
-          ${q.c.map((o, k) => `<button class="opt ${ans ? (k === q.a ? "good" : k === c.pick ? "wrong" : "") : ""}" data-k="${k}" ${ans ? "disabled" : ""}>${u.esc(o)}</button>`).join("")}
+          ${q.c.map((o, k) => `<button class="opt ${ans ? (k === q.a ? "good" : k === c.pick ? "wrong" : "") : ""}" data-k="${k}" ${ans ? "disabled" : ""}>${u.esc(o)}${ans && c.pick !== q.a && AA.fix && (k === q.a || k === c.pick) ? AA.fix.qTag(k === q.a ? "right" : "you") : ""}</button>`).join("")}
           ${ans ? `<div class="feedback ${c.pick === q.a ? "ok" : "bad"}"><h4>${c.pick === q.a ? t("scen.good") : t("scen.bad")}</h4><p>${u.esc(q.e)}</p></div><div class="qactions"><button class="btn block" id="brn">${t("quiz.next")} ${AA.icon("next")}</button></div>` : ""}</section>`;
         u.$$(".opt", el).forEach(x => x.onclick = () => { c.pick = +x.dataset.k; const ok = c.pick === q.a; if (ok) { c.sc[2] += 1 / c.qs.length; fx.sfx.ok(); fx.buzz(15); } else { fx.sfx.bad(); fx.buzz([40, 40, 40]); } G.markDay(); AA.router.refresh(); });
         const nn = u.$("#brn"); if (nn) { nn.focus({ preventScroll: true }); nn.onclick = () => { c.qi++; c.pick = null; if (c.qi >= c.qs.length) c.phase = 3; AA.router.refresh(); }; }
@@ -362,7 +362,7 @@
       const ans = c.pick != null;
       el.innerHTML = `<div class="pagehead"><a class="closebtn" href="#/succ" aria-label="${t("nav.back")}">${AA.icon("back")}</a><span class="eyebrow grow">${t("su.title")} · ${t("scen.step", { i: c.i + 1, n: c.steps.length })}</span></div>
         ${caseCard}<section class="qcard" style="margin-top:var(--sp-3)"><h2 class="qtext">${u.esc(q.q)}</h2>
-        ${q.c.map((o, k) => `<button class="opt ${ans ? (k === q.a ? "good" : k === c.pick ? "wrong" : "") : ""}" data-k="${k}" ${ans ? "disabled" : ""}>${u.esc(o)}</button>`).join("")}
+        ${q.c.map((o, k) => `<button class="opt ${ans ? (k === q.a ? "good" : k === c.pick ? "wrong" : "") : ""}" data-k="${k}" ${ans ? "disabled" : ""}>${u.esc(o)}${ans && c.pick !== q.a && AA.fix && (k === q.a || k === c.pick) ? AA.fix.qTag(k === q.a ? "right" : "you") : ""}</button>`).join("")}
         ${ans ? `<div class="feedback ${c.pick === q.a ? "ok" : "bad"}"><h4>${c.pick === q.a ? t("scen.good") : t("scen.bad")}</h4><p>${u.esc(q.e)}</p></div><div class="qactions"><button class="btn block" id="sun">${t("quiz.next")} ${AA.icon("next")}</button></div>` : ""}</section>`;
       u.$$(".opt", el).forEach(x => x.onclick = () => { c.pick = +x.dataset.k; const ok = c.pick === q.a; bump("ans"); if (ok) { c.good++; bump("ok"); if (/\d/.test(q.c[q.a])) bump("calcOk"); fx.sfx.ok(); fx.buzz(15); } else { fx.sfx.bad(); fx.buzz([40, 40, 40]); } G.markDay(); AA.router.refresh(); });
       const nn = u.$("#sun"); if (nn) { nn.focus({ preventScroll: true }); nn.onclick = () => { c.i++; c.pick = null; AA.router.refresh(); }; }

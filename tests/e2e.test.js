@@ -202,13 +202,18 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok((await p.$$(".ord-pool .ord-it")).length >= 13, "procédures : longue liste de gestes avec pièges");
         const steps = await p.evaluate(() => AA.content.qById["proc-n2-assist"].steps.flat());
         for (const s of steps) { await p.evaluate(x => [...document.querySelectorAll(".ord-pool .ord-it")].find(b => b.dataset.p === x).click(), s); await p.waitForTimeout(30); }
-        await p.click("#ordGo"); ok(await p.waitForSelector(".feedback.ok", { state: "attached", timeout: 5000 }).then(() => true, () => false) && (await p.$$(".ord-seq .ord-it.good")).length === steps.length, "procédures : bon enchaînement validé");
+        await p.click("#ordGo"); ok(await p.waitForSelector(".feedback.ok", { state: "attached", timeout: 5000 }).then(() => true, () => false) && (await p.$$(".cx-ord .cx-r.ok")).length === steps.length && !(await p.$(".cx-ord .cx-r.bad")), "procédures : bon enchaînement validé");
         ok(await p.evaluate(() => !!(AA.S.procs || {})["proc-n2-assist"]), "procédures : réussite enregistrée");
         await p.evaluate(() => AA.quiz.procs([AA.content.qById["proc-n1-perte"]])); await p.waitForTimeout(300);
         const fl = await p.evaluate(() => AA.content.qById["proc-n1-perte"]), bad = [fl.steps[0][0], fl.extra[0]];
         for (const s of bad) { await p.evaluate(x => [...document.querySelectorAll(".ord-pool .ord-it")].find(b => b.dataset.p === x).click(), s); await p.waitForTimeout(30); }
-        await p.click("#ordGo"); ok(await p.waitForSelector(".feedback.bad .ord-ok", { state: "attached", timeout: 5000 }).then(() => true, () => false) && await p.$(".ord-seq .ord-it.wrong"), "procédures : erreur corrigée avec le bon enchaînement");
+        await p.click("#ordGo"); ok(await p.waitForSelector(".feedback.bad", { state: "attached", timeout: 5000 }).then(() => true, () => false) && await p.$(".cx-ord .cx-r.bad .cx-c.you.trap .cx-tag.trap") && await p.$(".cx-ord .cx-c.ans.miss .cx-tag.miss") && await p.$(".cx-ord .cx-sum .cx-chip.trap"), "procédures : erreur corrigée avec le bon enchaînement");
         ok(await p.evaluate(() => { const ids = []; for (let k = 0; k < 4; k++) AA.quiz.examPlan("n2", true).forEach(q => q.proc && ids.push(q.id)); return ids.length === 8; }), "procédures : 2 par brevet blanc complet");
+        ok(await p.evaluate(() => { const D = AA.fix.orderDiag(["a", "b", "c", ["d", "e"], "f"], ["b", "a", "c", "e", "x", "f"]);
+          return D.good === 3 && D.swaps === 1 && D.traps === 1 && D.missing === 1 && D.moved === 0 && D.rows[3].ok && D.rows[0].yt[0] === "swap" && D.rows[1].yt[0] === "swap" && D.rows[4].yt[0] === "trap" && D.rows[4].at[0] === "miss"; }),
+          "correction d’un ordre : inversion, piège, oubli et ordre libre reconnus");
+        ok(await p.evaluate(() => { const D = AA.fix.orderDiag(["a", "b", "c", "d"], ["a", "c", "d"]); return D.missing === 1 && D.rows[1].yt[0] === "move" && D.rows[3].yt[0] === "empty" && D.rows[1].at[0] === "miss"; }),
+          "correction d’un ordre : geste oublié, gestes décalés et case vide");
         const typed = await p.evaluate(() => { const G = AA.game, k = G.genKeys().find(k => AA.quiz.canType(G.gen(k))), q = G.gen(k); AA.quiz.start("place", [q], { title: "t" }); return q.c[q.a]; });
         await p.waitForTimeout(250); await p.evaluate(() => { AA.ctx.items[0].inp = true; AA.router.refresh(); }); await p.waitForTimeout(250);
         await p.fill("#numv", typed.replace(/\s*[^\d,.\s-].*$/, "")); await p.click("#numGo"); ok(await p.waitForSelector(".numres.good", { state: "attached", timeout: 5000 }).then(() => true, () => false) && await p.$(".feedback.ok"), "calcul à taper : bonne réponse acceptée (virgule, sans unité)");
@@ -557,6 +562,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(await p.evaluate(() => AA.g29.state.sauvetage().pen === 8), "sauvetage chrono : un geste dangereux coûte 8 s");
         for (let i = 0; i < 12; i++) { const k = await p.evaluate(() => { const s = AA.g29.state.sauvetage(); if (s.done) return -1; return s.pool.findIndex(x => !x.used && x.gi === s.gi && s.left.includes(x.txt)); }); if (k < 0) break; await p.click(`.sv-it[data-k="${k}"]`); await p.waitForTimeout(120); }
         ok(await p.$(".g29-end") && await p.evaluate(() => AA.S.games.sauvetage.by["proc-n2-air"] > 0), "sauvetage chrono : procédure terminée, temps enregistré par situation");
+        ok(await p.evaluate(() => document.querySelectorAll(".cx-live .cx-l.done").length >= 4 && !!document.querySelector(".cx-traps .cx-trapit")), "sauvetage chrono : correction avec les gestes faits et le piège touché");
         /* Incident en direct. */
         await p.evaluate(() => { location.hash = "#/incident/air"; }); await p.waitForTimeout(300); await p.click("#inGo"); await p.waitForTimeout(200);
         for (let i = 0; i < 5; i++) { const k = await p.evaluate(() => { const s = AA.g29.state.incident(); return s.inc.steps[s.k].c.findIndex(c => c.ok); }); await p.click(`[data-i="${k}"]`); await p.waitForTimeout(1450); }
@@ -621,7 +627,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
           await p.evaluate(g => { const q = AA.content.qById["mu-dalton-1"], want = g ? q.ok : q.ok.slice(0, 1); want.forEach(i => document.querySelector(`#mx .mx-o[data-mo="${i}"]`).click()); }, good);
           const sel = await p.evaluate(() => document.querySelectorAll("#mx .mx-o.sel").length);
           await p.click("#mxGo"); await p.waitForSelector(".feedback", { timeout: 5000 });
-          return p.evaluate(() => ({ ok: !!document.querySelector(".feedback.ok"), miss: document.querySelectorAll(".mx-o.miss").length, chip: !!document.querySelector(".mx-chip"), list: document.querySelectorAll(".mx-ok li").length, sel: AA.ctx.answers[0].sel.length }))
+          return p.evaluate(() => ({ ok: !!document.querySelector(".feedback.ok"), miss: document.querySelectorAll(".mx-o.miss").length, chip: !!document.querySelector(".mx-chip"), list: document.querySelectorAll("#mx .mx-o .cx-tag").length === AA.content.qById["mu-dalton-1"].opts.length ? document.querySelectorAll("#mx .cx-tag.m-miss").length + 1 : 0, sel: AA.ctx.answers[0].sel.length }))
             .then(o => Object.assign(o, { disabled, selN: sel }));
         };
         const g = await play(true), w = await play(false);
@@ -742,7 +748,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         for (const i of idx) await p.click(`.br-it[data-i="${i}"]`);
         await p.click("#brv"); ok(await p.waitForSelector(".br-it.res.good", { state: "attached", timeout: 5000 }).then(() => true, () => false) && !(await p.$(".br-it.res.wrong")), "briefing : correction du contenu"); await p.click("#brn"); await p.waitForTimeout(150);
         for (let i = 0; i < 6; i++) { await p.click(`[data-p="${i}"]`); await p.waitForTimeout(60); }
-        await p.click("#brv"); await p.waitForTimeout(120); ok((await p.$$(".br-order li.good")).length === 6, "briefing : ordre des parties vérifié"); await p.click("#brn"); await p.waitForTimeout(150);
+        await p.click("#brv"); await p.waitForTimeout(120); ok((await p.$$(".cx-ord .cx-r.ok")).length === 6, "briefing : ordre des parties vérifié"); await p.click("#brn"); await p.waitForTimeout(150);
         for (let i = 0; i < 8 && !(await p.$(".result")); i++) { const a = await p.evaluate(() => AA.ctx.brief.qs[AA.ctx.brief.qi].a); await p.click(`.opt[data-k="${a}"]`); await p.waitForTimeout(80); await p.click("#brn"); await p.waitForTimeout(100); }
         ok(await p.$(".result") && await p.$(".br-model .br-step") && await p.evaluate(() => AA.S.v19.brief === 1 && AA.v19.week().c.brief === 1), "briefing : réussi, briefing modèle, compté pour les défis");
         await p.goto(URL + "#/succ"); await p.waitForTimeout(250); await p.click('.tile[data-t="go"]'); ok(await p.waitForSelector(".su-case .su-svg", { state: "attached", timeout: 5000 }).then(() => true, () => false), "successives : cas illustré (profil des deux plongées)");
@@ -1265,7 +1271,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         for (let j = 0; j < n; j++) { await p.click(`.aw-act[data-k="s${j}"]`);
           if (await p.$("#awAsc:not([hidden])")) { await p.waitForTimeout(400); ok(await p.evaluate(() => +document.querySelector("#awAD").textContent.replace(",", ".") > 0), "remontée contrôlée : la profondeur s’affiche"); await p.evaluate(() => AA.story._rs.win()); await p.waitForSelector("#awAsc[hidden]", { state: "attached" }); } }
         await p.waitForSelector(".aw-resfb");
-        ok(await p.evaluate(() => !!document.querySelector(".aw-resfb.bad") && document.querySelectorAll(".aw-resteps li").length === 6 && AA.ctx.story.log.some(x => x.id === "f5x" && !x.ok)), "secours avec une erreur : bilan, bons gestes dans l’ordre");
+        ok(await p.evaluate(() => !!document.querySelector(".aw-resfb.bad") && document.querySelectorAll(".aw-resfb .cx-live .cx-l").length === 6 && !!document.querySelector(".aw-resfb .cx-l.early") && AA.ctx.story.log.some(x => x.id === "f5x" && !x.ok)), "secours avec une erreur : bilan, bons gestes dans l’ordre");
         await p.click("#stnext"); await pick(); await p.click("#stnext");
         await p.waitForSelector(".aw-end"); await p.waitForTimeout(300);
         ok(await p.evaluate(() => !!document.querySelector(".x3-vic") && !!document.querySelector(".aw-chain .aw-chl") && !!document.querySelector(".aw-slipchip") && !!AA.S.story["n2-fosse"].bp), "fin : victoire cinématique, chaîne expliquée au débrief, meilleur profil gardé");

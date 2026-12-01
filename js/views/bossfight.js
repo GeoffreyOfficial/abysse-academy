@@ -309,7 +309,9 @@
     if (!String(q.id).startsWith("tab-")) { if (ok) delete S().errors[q.id]; else S().errors[q.id] = (S().errors[q.id] || 0) + 1; }
     X.answers.push({ q, ok, picked: ci, atk: tr.atk });
     u.$$(".bx-tools").forEach(x => x.remove());
-    u.$$(".bt-c").forEach(b => { b.disabled = true; const c = +b.dataset.ci; if (c === q.a) b.classList.add("good"); else if (c === ci) b.classList.add("bad"); });
+    u.$$(".bt-c").forEach(b => { b.disabled = true; const c = +b.dataset.ci; if (c === q.a) b.classList.add("good"); else if (c === ci) b.classList.add("bad");
+      /* 2.24 : « ta réponse » / « bonne réponse » écrit sur les boutons. */
+      const g = u.$(".grow", b); if (g && !ok && AA.fix && (c === q.a || c === ci)) g.insertAdjacentHTML("beforeend", AA.fix.qTag(c === q.a ? "right" : "you")); });
     const fb = u.$("#btFb"); let msg = "";
     /* À l'aveugle : choisir alors qu'une réponse au moins est encore cachée. */
     const blind = ci >= 0 && murky(tr);
@@ -402,7 +404,7 @@
       return;
     }
     if (c.g !== tr.gi) {
-      tr.bad++; const loss = Math.round(6 * X.cfg.hurt); X.air = Math.max(0, X.air - loss); fx.sfx.bad(); shake(btn, "shake");
+      tr.bad++; tr.early = tr.early || {}; tr.early[c.s] = (tr.early[c.s] || 0) + 1; const loss = Math.round(6 * X.cfg.hurt); X.air = Math.max(0, X.air - loss); fx.sfx.bad(); shake(btn, "shake");
       btn.classList.add("bx-early"); setTimeout(() => btn.classList.remove("bx-early"), 700);
       if (A) { const [mx, my] = center(u.$("#bxMano") || A); spawn(A, "bx-loss", `−${loss} bar · pas encore`, mx, my - 30); }
       air(); if (X.air <= 0) return procEnd(false, -3);
@@ -418,13 +420,15 @@
     const p = cur(), tr = turn(); X.picked = okAll ? 0 : code; X.st.procs++;
     const ok = okAll && tr.bad === 0; if (okAll) X.st.procOk++;
     const prev = G.qPrev(p); G.record(p, ok, false, null);
-    X.answers.push({ q: p, ok: okAll, picked: X.picked, atk: "proc" });
+    const card = k => (tr.cards.find(x => x.k === k) || {}).s;
+    const trace = { done: tr.done.map(card), early: tr.early || {}, traps: (tr.trap || []).map(card) };
+    X.answers.push({ q: p, ok: okAll, picked: X.picked, atk: "proc", live: trace });
     u.$$(".bx-tools").forEach(x => x.remove()); u.$$(".bx-st").forEach(b => { b.disabled = true; });
-    const fb = u.$("#btFb"), order = `<ol class="bx-right">${p.steps.map(g => `<li>${Array.isArray(g) ? g.map(esc).join(" <i>+</i> ") : esc(g)}</li>`).join("")}</ol>`;
+    const fb = u.$("#btFb"), order = AA.fix ? AA.fix.live(p.steps, trace, { title: false }) : `<ol class="bx-right">${p.steps.map(g => `<li>${Array.isArray(g) ? g.map(esc).join(" <i>+</i> ") : esc(g)}</li>`).join("")}</ol>`;
     if (okAll) {
       const r = hitBoss({ atk: "charge" }, null, false);
       const xp = G.answerXp(p, prev, { mode: "boss", combo: X.combo }); X.xp += xp; G.addXp(xp);
-      fb.innerHTML = `<p class="callout ok bt-fb"><b>Procédure réussie : contre-attaque !</b>${tr.bad ? `<span class="small">${tr.bad} faux geste${tr.bad > 1 ? "s" : ""} en route : à retravailler.</span>` : ""}<span class="small">${esc(p.e)}</span></p>`;
+      fb.innerHTML = `<p class="callout ok bt-fb"><b>Procédure réussie : contre-attaque !</b>${tr.bad ? `<span class="small">${tr.bad} faux geste${tr.bad > 1 ? "s" : ""} en route : à retravailler.</span>${AA.fix ? AA.fix.live(p.steps, Object.assign({ stop: false }, trace), { title: false, compact: true }) : ""}` : ""}<span class="small">${esc(p.e)}</span></p>`;
       void r;
     } else {
       const loss = hurtMe(tr, 1, code);
@@ -567,8 +571,8 @@
       ${gaps[0] ? `<button class="btn ghost block" data-tufix="${gaps[0]}">${AA.icon("buoy")} ${t("gm.fixGap")}</button>` : ""}
       <a class="btn ghost block" href="#/${d.back}">${AA.icon("map")} ${t("gm.backMap")}</a><a class="btn ghost block" href="#/jeux/${d.wid}">${AA.icon("swords")} ${t("gm.backHub")}</a></div></section>
       ${wrong.length ? `<div class="section-title"><h3>${t("gm.review")}</h3></div><div class="review gm-rv">${wrong.map(a => a.q.proc
-        ? `<div class="rv"><b>${esc(a.q.title)}</b><span class="small">${AA.icon("check")} ${esc(a.q.steps.map(g => (Array.isArray(g) ? g.join(" + ") : g)).join(" → "))}</span><span class="xs muted">${esc(a.q.e)}</span>${C.byId[a.q.m] ? `<a class="small" href="#/lesson/${a.q.m}">${esc(C.byId[a.q.m].title)}</a>` : ""}</div>`
-        : `<div class="rv"><b>${esc(a.q.q)}</b><span class="small">${AA.icon("check")} ${esc(a.q.c[a.q.a])}</span>${a.q.e ? `<span class="xs muted">${esc(a.q.e)}</span>` : ""}${C.byId[a.q.m] ? `<a class="small" href="#/lesson/${a.q.m}">${esc(C.byId[a.q.m].title)}</a>` : ""}</div>`).join("")}</div>` : ""}`;
+        ? `<div class="rv"><b>${esc(a.q.title)}</b>${AA.fix && a.live ? AA.fix.live(a.q.steps, a.live, { title: false, compact: true }) : `<span class="small">${AA.icon("check")} ${esc(a.q.steps.map(g => (Array.isArray(g) ? g.join(" + ") : g)).join(" → "))}</span>`}<span class="xs muted">${esc(a.q.e)}</span>${C.byId[a.q.m] ? `<a class="small" href="#/lesson/${a.q.m}">${esc(C.byId[a.q.m].title)}</a>` : ""}</div>`
+        : `<div class="rv"><b>${esc(a.q.q)}</b><span class="small">${AA.fix ? AA.fix.qcm(a.picked >= 0 ? esc(a.q.c[a.picked]) : null, esc(a.q.c[a.q.a]), a.picked === -1) : AA.icon("check") + " " + esc(a.q.c[a.q.a])}</span>${a.q.e ? `<span class="xs muted">${esc(a.q.e)}</span>` : ""}${C.byId[a.q.m] ? `<a class="small" href="#/lesson/${a.q.m}">${esc(C.byId[a.q.m].title)}</a>` : ""}</div>`).join("")}</div>` : ""}`;
   };
   function render(el, def) {
     if (!def) { el.innerHTML = ui.empty("swords", t("search.none"), ""); return; }

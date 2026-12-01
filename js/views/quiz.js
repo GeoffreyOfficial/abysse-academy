@@ -247,9 +247,11 @@
     const dec = ((String(q.c[q.a]).match(/[.,](\d+)/) || [, ""])[1] || "").length;
     return Math.max(.5 * Math.pow(10, -dec), Math.min(Math.abs(ans) * .02, gap / 2 * .98));
   };
-  Q.yours = a => (a.typed != null ? u.esc(a.typed) : a.seq ? u.esc(a.seq.join(" → ") || "—") : u.esc(a.q.c[a.picked]));
+  Q.yours = a => (a.typed != null ? u.esc(a.typed) : a.seq ? u.esc(a.seq.join(" → ") || "—") : a.sel && a.q.opts ? u.esc(a.sel.map(i => a.q.opts[i]).join(" + ") || "—") : u.esc(a.q.c[a.picked]));
   function ordInner(c, it, answered) {
     const q = it.q, chk = answered ? Q.procCheck(q, it.seq) : null;
+    /* 2.24 : corrigé = « ta réponse / bonne réponse » côte à côte, erreurs nommées. */
+    if (answered && AA.fix) return AA.fix.order(q.steps, it.seq);
     const seq = it.seq.map((s, k) => `<li><button class="ord-it on ${chk ? (chk.marks[k] ? "good" : "wrong") : ""}" data-s="${k}" ${answered ? "disabled" : ""}><b>${k + 1}</b><span>${u.esc(s)}</span>${answered ? AA.icon(chk.marks[k] ? "check" : "x") : AA.icon("close")}</button></li>`).join("");
     const pool = it.pool.filter(p => !it.seq.includes(p)).map(p => `<button class="ord-it" data-p="${u.esc(p)}" ${answered ? "disabled" : ""}><span>${u.esc(p)}</span>${AA.icon("plus")}</button>`).join("");
     return `<p class="xs muted ord-help">${t("ord.help", { n: flatSteps(q).length })}</p>
@@ -271,11 +273,12 @@
   Q.multiOk = (q, sel) => (sel || []).slice().sort().join() === q.ok.slice().sort().join();
   function mulInner(c, it, answered) {
     const q = it.q, good = new Set(q.ok), show = answered && !NOFB(c.mode);
-    return `${answered ? "" : `<p class="small muted mx-help">${t("mx.help")}</p>`}<div class="choices mx-ch" role="group" aria-labelledby="qtext">${it.mo.map((oi, k) => {
+    return `${answered ? (show && AA.fix ? AA.fix.multiSum(q.ok, it.sel) : "") : `<p class="small muted mx-help">${t("mx.help")}</p>`}<div class="choices mx-ch" role="group" aria-labelledby="qtext">${it.mo.map((oi, k) => {
       const on = it.sel.includes(oi); let cls = on ? "sel" : "";
       if (show) cls = good.has(oi) ? (on ? "good" : "miss") : on ? "wrong" : "";
       const mk = show ? (good.has(oi) || on ? AA.icon(good.has(oi) ? "check" : "x") : "") : on ? AA.icon("check") : "";
-      return `<button class="choice mx-o ${cls}" data-mo="${oi}" aria-pressed="${on}" ${answered ? "disabled" : ""}><span class="k">${"ABCDEF"[k]}</span><span>${u.esc(q.opts[oi])}</span><span class="mk">${mk}</span></button>`;
+      const tg = show && AA.fix ? AA.fix.multiTag(AA.fix.mState(good.has(oi), on)) : "";
+      return `<button class="choice mx-o ${cls} ${show && !cls ? "skip" : ""}" data-mo="${oi}" aria-pressed="${on}" ${answered ? "disabled" : ""}><span class="k">${"ABCDEF"[k]}</span><span>${u.esc(q.opts[oi])}${tg}</span><span class="mk">${mk}</span></button>`;
     }).join("")}</div>${answered ? "" : `<button class="btn block" id="mxGo" ${it.sel.length ? "" : "disabled"}>${AA.icon("check")} ${t("mx.go", { n: it.sel.length })}</button>`}`;
   }
   function bindMul(el, c, it) {
@@ -349,14 +352,15 @@
         ${isOrd ? `<div class="ord" id="ord">${ordInner(c, it, answered)}</div>` : isMul ? `<div class="mx" id="mx">${mulInner(c, it, answered)}</div>` : isNum ? numHtml(c, it, answered) : `<div class="choices ${c.mode !== "pc" && q.c.every(x => String(x).length <= 38) ? "two" : ""}" role="group" aria-labelledby="qtext">${it.order.map((ci, k) => {
           let cls = ""; if (answered) { if (ci === q.a) cls = "good"; else if (ci === c.picked) cls = "wrong"; }
           const mk = answered && (ci === q.a || ci === c.picked) ? AA.icon(ci === q.a ? "check" : "x") : "";
-          return `<button class="choice ${cls}" data-ci="${ci}" ${answered ? "disabled" : ""}><span class="k">${"ABCD"[k]}</span><span>${u.esc(q.c[ci])}</span><span class="mk">${mk}</span></button>`;
+          const tg = answered && c.picked !== q.a && AA.fix && (ci === q.a || ci === c.picked) ? AA.fix.qTag(ci === q.a ? "right" : "you") : "";
+          return `<button class="choice ${cls}" data-ci="${ci}" ${answered ? "disabled" : ""}><span class="k">${"ABCD"[k]}</span><span>${u.esc(q.c[ci])}${tg}</span><span class="mk">${mk}</span></button>`;
         }).join("")}</div>`}
         ${!answered && !NOFB(c.mode) ? `<div class="qactions"><button class="chip ${c.doubt ? "warn" : ""}" id="doubt" aria-pressed="${c.doubt}">${AA.icon("doubt")}${t("quiz.doubt")}</button></div>
           ${AA.S.profile.gestures !== false && (AA.S.gestHint || 0) < 4 ? `<p class="xs muted gesture-hint">${AA.icon("hand")} ${t("gest.quizHint")}</p>` : ""}` : ""}
         ${!answered && c.mode !== "duel" ? `<div class="qactions qdk-row"><button class="btn ghost sm qdk" id="qdk">${AA.icon("doubt")} ${t("quiz.dk")}</button></div>` : ""}
         ${answered ? `<div class="feedback ${okNow ? "ok" : "bad"}" role="status"><h4>${okNow ? u.pick(AA.i18n.raw("quiz.okList")) : c.picked === -1 ? t("quiz.dkT") : t("quiz.bad")}</h4>
           ${Q.context ? Q.context(q, !okNow) : ""}
-          ${isMul ? (okNow ? "" : `<p><b>${t("mx.right")}</b></p><ul class="mx-ok">${q.ok.map(i => `<li>${u.esc(q.opts[i])}</li>`).join("")}</ul>`) : isOrd ? (() => { const r = Q.procCheck(q, it.seq); return `<p class="small"><b>${t("ord.score", { g: r.good, n: r.n })}</b></p>${okNow ? "" : `<p><b>${t("ord.right")}</b></p><ol class="ord-ok">${q.steps.map(g => `<li>${Array.isArray(g) ? g.map(u.esc).join(" <i>+</i> ") + ` <span class="chip">${t("ord.free")}</span>` : u.esc(g)}</li>`).join("")}</ol>${(q.extra || []).some(x => it.seq.includes(x)) ? `<p class="small"><b>${t("ord.extraT")}</b> ${(q.extra || []).filter(x => it.seq.includes(x)).map(u.esc).join(" · ")}</p>` : ""}`}`; })() : okNow ? "" : `<p><b>${t("quiz.answer")}</b> ${u.esc(q.c[q.a])}</p>`}<p>${u.esc(q.e)}</p>
+          ${isMul ? (okNow || AA.fix ? "" : `<p><b>${t("mx.right")}</b></p><ul class="mx-ok">${q.ok.map(i => `<li>${u.esc(q.opts[i])}</li>`).join("")}</ul>`) : isOrd ? (() => { const r = Q.procCheck(q, it.seq); return `<p class="small"><b>${t("ord.score", { g: r.good, n: r.n })}</b></p>${okNow || AA.fix ? "" : `<p><b>${t("ord.right")}</b></p><ol class="ord-ok">${q.steps.map(g => `<li>${Array.isArray(g) ? g.map(u.esc).join(" <i>+</i> ") + ` <span class="chip">${t("ord.free")}</span>` : u.esc(g)}</li>`).join("")}</ol>${(q.extra || []).some(x => it.seq.includes(x)) ? `<p class="small"><b>${t("ord.extraT")}</b> ${(q.extra || []).filter(x => it.seq.includes(x)).map(u.esc).join(" · ")}</p>` : ""}`}`; })() : okNow ? "" : `<p><b>${t("quiz.answer")}</b> ${u.esc(q.c[q.a])}</p>`}<p>${u.esc(q.e)}</p>
           ${c.doubt && okNow ? `<p class="small muted">${t("quiz.doubtNote")}</p>` : ""}
           ${okNow || isOrd || isMul || !C.byId[q.m] ? "" : `<button class="btn exp-btn block" id="qexp">${AA.icon("play")} ${t("exp.btn")}<span class="xs">${t("exp.btnS")}</span></button>`}${Q.explain(q, okNow)}<div class="row" style="justify-content:flex-end">${AA.reportBtn('id="qrep"')}</div></div>
           <div class="qactions"><button class="btn block" id="nextq">${isEnd(c) ? t("quiz.seeResult") : t("quiz.next")} ${AA.icon("next")}</button></div>` : ""}
@@ -493,7 +497,7 @@
       <a class="btn ghost block" href="#/${c.mode === "module" ? "map/" + (m ? m.world : "") : c.back || "home"}">${t("result.continue")}</a></div></section>
       ${c.answers.length ? `<div class="section-title"><h3>${t("result.review")}</h3><span class="muted small">${t("result.reviewHint")}</span></div>
       <div class="review">${c.answers.filter(a => !a.card).map(a => `<div class="rv ${a.ok ? "ok" : ""}"><b>${u.esc(a.q.q)}</b>
-        <span class="small">${a.ok ? t("result.yours") + " " + Q.yours(a) + " ✓" : (a.picked < 0 ? t("quiz.dkYours") : t("result.yours") + " " + Q.yours(a)) + "<br>" + t("quiz.answer") + " <b>" + u.esc(a.q.c[a.q.a]) + "</b>"}</span>
+        ${Q.rvBody ? Q.rvBody(a) : `<span class="small">${a.ok ? t("result.yours") + " " + Q.yours(a) + " ✓" : (a.picked < 0 ? t("quiz.dkYours") : t("result.yours") + " " + Q.yours(a)) + "<br>" + t("quiz.answer") + " <b>" + u.esc(a.q.c[a.q.a]) + "</b>"}</span>`}
         <p class="small muted" style="margin:6px 0 0">${u.esc(a.q.e)}</p>${!a.ok && a.q.m && C.byId[a.q.m] ? `<div class="row rv-acts"><a class="small" href="#/lesson/${a.q.m}">${t("result.toLesson", { title: u.esc(C.byId[a.q.m].title) })}</a>${C.qById[a.q.id] && !a.q.steps ? `<button class="btn ghost sm" data-expq="${a.q.id}" data-pk="${a.picked}">${AA.icon("play")} ${t("exp.btn")}</button>` : ""}</div>` : ""}</div>`).join("")}</div>` : ""}`;
     u.$("#again").onclick = () => Q.restart(c);
     u.$("#rclose").onclick = () => AA.router.go(c.back || "home");

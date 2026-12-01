@@ -4253,6 +4253,123 @@ button.nb-refbtn:hover>span{text-decoration:underline}
 .dir .aw-inc{z-index:5;top:8px;left:8px}
 .dir .aw-rec{z-index:5;top:8px;right:8px;left:auto;bottom:auto}
 
+/* css/app-224.css */
+/* =====================================================================
+   Abysse Academy 2.24 · corrections lisibles (js/views/v224.js)
+   « Ta réponse / Bonne réponse » côte à côte, erreurs nommées.
+   ===================================================================== */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Pastilles de résumé */
+.cx-sum{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.cx-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 8px;border-radius:var(--r-pill);font-size:.8rem;font-weight:700;line-height:1.2;border:1px solid currentColor;background:color-mix(in srgb,currentColor 12%,transparent)}
+.cx-chip svg{width:14px;height:14px;flex:0 0 auto}
+.cx-chip.ok{color:var(--ok)} .cx-chip.swap,.cx-chip.move{color:var(--gold)} .cx-chip.trap{color:var(--bad)} .cx-chip.miss{color:var(--accent)}
+
+/* Étiquettes dans une case */
+.cx-tag{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;width:max-content;max-width:100%;margin-top:5px;padding:2px 8px;border-radius:var(--r-pill);font-style:normal;font-size:.72rem;font-weight:700;line-height:1.3;letter-spacing:.01em;color:var(--ink);background:var(--surface-3);white-space:normal}
+.cx-tag svg{width:12px;height:12px;flex:0 0 auto}
+.cx-tag.swap,.cx-tag.move,.cx-tag.early,.cx-tag.stop{background:var(--gold);color:var(--gold-ink)}
+.cx-tag.trap{background:var(--bad);color:#fff}
+.cx-tag.miss{background:var(--accent);color:var(--accent-ink)}
+.cx-tag.at,.cx-tag.empty,.cx-tag.todo{background:var(--surface-3);color:var(--muted)}
+.cx-tag.free{background:transparent;color:var(--muted);border:1px dashed var(--line);margin-left:6px;margin-top:0;vertical-align:1px}
+
+/* ----- Ordre : tableau côte à côte ----- */
+.cx-ord{display:block;margin:2px 0 4px}
+.cx-hd,.cx-r{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);gap:6px}
+.cx-hd{margin:0 0 6px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cx-hd span{display:flex;align-items:center;gap:5px;min-width:0}
+.cx-hd span:first-child{justify-content:center}
+.cx-hd svg{width:13px;height:13px;flex:0 0 auto}
+.cx-hd span:nth-child(3){color:var(--ok)}
+.cx-rows{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cx-n{display:grid;place-items:center;align-self:start;width:26px;height:26px;margin-top:6px;border-radius:50%;font-size:.8rem;font-weight:800;background:var(--surface-3);color:var(--ink)}
+.cx-n svg{width:14px;height:14px}
+.cx-r.ok .cx-n{background:var(--ok);color:#04231a}
+.cx-r.bad .cx-n{background:var(--bad);color:#fff}
+.cx-c{display:flex;flex-direction:column;min-width:0;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2);font-size:.88rem;line-height:1.32;overflow-wrap:anywhere;color:var(--ink)}
+.cx-c .cx-t{display:block}
+.cx-c.both{grid-column:2/span 2;flex-direction:row;align-items:flex-start;gap:8px;border-color:color-mix(in srgb,var(--ok) 55%,var(--line));background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.cx-c.both>svg{flex:0 0 auto;width:16px;height:16px;margin-top:2px;color:var(--ok)}
+.cx-c.you.swap,.cx-c.you.move{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 13%,var(--surface))}
+.cx-c.you.trap{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,var(--surface))}
+.cx-c.you.trap .cx-t{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 75%,transparent);text-decoration-thickness:2px}
+.cx-c.you.empty{border-style:dashed;background:transparent;color:var(--muted)}
+.cx-c.ans{border-color:color-mix(in srgb,var(--ok) 60%,var(--line));background:color-mix(in srgb,var(--ok) 6%,var(--surface))}
+.cx-c.ans.miss{border-color:var(--accent);border-style:dashed;background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.cx-c.ans.none{border-style:dashed;border-color:var(--line);background:transparent}
+.cx-r.free .cx-n{outline:2px dashed color-mix(in srgb,var(--muted) 50%,transparent);outline-offset:2px}
+.cx-ord.compact .cx-c{font-size:.8rem;padding:6px 8px}
+.cx-ord.compact .cx-sum{margin-bottom:8px}
+.cx-ord.compact .cx-n{width:22px;height:22px;font-size:.72rem;margin-top:4px}
+.cx-ord.compact .cx-hd,.cx-ord.compact .cx-r{grid-template-columns:24px minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:359px){.cx-hd,.cx-r{grid-template-columns:22px minmax(0,1fr) minmax(0,1fr);gap:4px}.cx-c{padding:6px 7px;font-size:.82rem}.cx-n{width:22px;height:22px}}
+@media (min-width:700px){.cx-c{font-size:.92rem;padding:9px 12px}.cx-hd,.cx-r{gap:8px}}
+
+/* ----- Enchaînement en direct ----- */
+.cx-live-w{display:block;margin:6px 0}
+.cx-live-w>.eyebrow{margin:0 0 6px}
+.cx-live{list-style:none;margin:0;padding:0;display:grid;gap:5px;text-align:left}
+.cx-l{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;padding:7px 10px 7px 7px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2);font-size:.88rem;line-height:1.32}
+.cx-l .cx-n{margin-top:0;width:24px;height:24px}
+.cx-l .cx-t{display:flex;flex-wrap:wrap;align-items:center;column-gap:4px;min-width:0;overflow-wrap:anywhere}
+.cx-l .cx-t>i{font-style:normal;color:var(--muted);font-weight:700}
+.cx-l .cx-tag{margin-left:2px;margin-top:3px}
+.cx-l.done{border-color:color-mix(in srgb,var(--ok) 50%,var(--line));background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
+.cx-l.done .cx-n{background:var(--ok);color:#04231a}
+.cx-l.early{border-color:var(--gold)}
+.cx-l.stop{border-color:var(--gold);border-width:2px;background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
+.cx-l.stop .cx-n{background:var(--gold);color:var(--gold-ink)}
+.cx-l.todo{border-style:dashed;background:transparent}
+.cx-l.todo .cx-t>span:not(.cx-tag){color:var(--ink)}
+.cx-traps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:.85rem}
+.cx-traps>b{display:inline-flex;align-items:center;gap:4px;color:var(--bad)}
+.cx-traps>b svg{width:14px;height:14px}
+.cx-trapit{padding:3px 9px;border-radius:var(--r-pill);border:1px solid var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 70%,transparent);overflow-wrap:anywhere}
+.cx-live-w.compact .cx-l{font-size:.8rem;padding:5px 8px 5px 5px}
+.callout .cx-live-w,.bt-fb .cx-live-w{width:100%}
+
+/* ----- Plusieurs réponses ----- */
+.mx-ch .choice.mx-o .cx-tag{display:flex;margin-top:6px}
+.mx-ch .choice.mx-o.miss{border-color:var(--ok);border-style:dashed;border-width:2px}
+.mx-ch .choice.mx-o.skip{opacity:.62}
+.mx-ch .choice.mx-o.skip .k{background:var(--surface-3)}
+.cx-tag.m-good{background:var(--ok);color:#04231a}
+.cx-tag.m-miss{background:var(--accent);color:var(--accent-ink)}
+.cx-tag.m-wrong{background:var(--bad);color:#fff}
+.cx-tag.m-skip{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.mx .cx-sum{margin:0 0 10px}
+.cx-mlist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.cx-mlist li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.82rem;line-height:1.3;padding:5px 8px;border-radius:10px;border:1px solid var(--line)}
+.cx-mlist li>svg{width:14px;height:14px;flex:0 0 auto}
+.cx-mlist li>span{flex:1 1 60%;min-width:0;overflow-wrap:anywhere}
+.cx-mlist li .cx-tag{margin-top:0}
+.cx-mlist .m-good{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))} .cx-mlist .m-good>svg{color:var(--ok)}
+.cx-mlist .m-miss{border-color:var(--accent);border-style:dashed} .cx-mlist .m-miss>svg{color:var(--ok)}
+.cx-mlist .m-wrong{border-color:var(--bad)} .cx-mlist .m-wrong>svg{color:var(--bad)} .cx-mlist .m-wrong>span{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 70%,transparent)}
+.cx-mlist .m-skip{opacity:.6} .cx-mlist .m-skip>svg{color:var(--muted)}
+
+/* ----- QCM ----- */
+.choice .cx-tag.q-you,.choice .cx-tag.q-right{display:flex;margin-top:6px}
+.cx-tag.q-you{background:var(--bad);color:#fff}
+.cx-tag.q-right{background:var(--ok);color:#04231a}
+.cx-qcm{display:grid;gap:6px;margin-top:2px}
+.cx-qy,.cx-qr{display:flex;align-items:flex-start;gap:8px;padding:6px 10px;border-radius:10px;border:1px solid}
+.cx-qy{border-color:color-mix(in srgb,var(--bad) 60%,var(--line));background:color-mix(in srgb,var(--bad) 9%,transparent)}
+.cx-qy.dk{border-color:var(--line);background:transparent;color:var(--muted)}
+.cx-qr{border-color:color-mix(in srgb,var(--ok) 60%,var(--line));background:color-mix(in srgb,var(--ok) 9%,transparent);font-weight:600}
+.cx-qy>svg,.cx-qr>svg{flex:0 0 auto;width:15px;height:15px;margin-top:2px}
+.cx-qy>svg{color:var(--bad)} .cx-qr>svg{color:var(--ok)}
+.cx-qy small,.cx-qr small{display:block;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cx-rvok{display:flex!important;align-items:flex-start;gap:6px;color:var(--ok)}
+.cx-rvok svg{width:15px;height:15px;flex:0 0 auto;margin-top:2px}
+.rv .cx-ord,.rv .cx-sum,.rv .cx-mlist,.rv .cx-live-w{margin-top:6px}
+.rv .cx-qcm{margin-top:4px}
+.opt .cx-tag.q-you,.opt .cx-tag.q-right{display:flex;margin-top:6px}
+.rv b.cx-n{display:grid;margin-bottom:0}.rv .cx-c .cx-t,.rv .cx-l .cx-t{font-weight:400}
+ol.cx-live,ol.cx-rows{padding-left:0!important;margin-left:0!important}
+
 </style>
 </head>
 <body>
@@ -4275,7 +4392,7 @@ window.AA={BUNDLED:true};
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.23.0";
+  AA.VERSION = "2.24.0";
   AA.NAME = "Abysse Academy";
 
   /* Réglages de déploiement. googleClientId : identifiant client OAuth « Application Web »
@@ -7013,9 +7130,11 @@ window.AA={BUNDLED:true};
     const dec = ((String(q.c[q.a]).match(/[.,](\d+)/) || [, ""])[1] || "").length;
     return Math.max(.5 * Math.pow(10, -dec), Math.min(Math.abs(ans) * .02, gap / 2 * .98));
   };
-  Q.yours = a => (a.typed != null ? u.esc(a.typed) : a.seq ? u.esc(a.seq.join(" → ") || "—") : u.esc(a.q.c[a.picked]));
+  Q.yours = a => (a.typed != null ? u.esc(a.typed) : a.seq ? u.esc(a.seq.join(" → ") || "—") : a.sel && a.q.opts ? u.esc(a.sel.map(i => a.q.opts[i]).join(" + ") || "—") : u.esc(a.q.c[a.picked]));
   function ordInner(c, it, answered) {
     const q = it.q, chk = answered ? Q.procCheck(q, it.seq) : null;
+    /* 2.24 : corrigé = « ta réponse / bonne réponse » côte à côte, erreurs nommées. */
+    if (answered && AA.fix) return AA.fix.order(q.steps, it.seq);
     const seq = it.seq.map((s, k) => `<li><button class="ord-it on ${chk ? (chk.marks[k] ? "good" : "wrong") : ""}" data-s="${k}" ${answered ? "disabled" : ""}><b>${k + 1}</b><span>${u.esc(s)}</span>${answered ? AA.icon(chk.marks[k] ? "check" : "x") : AA.icon("close")}</button></li>`).join("");
     const pool = it.pool.filter(p => !it.seq.includes(p)).map(p => `<button class="ord-it" data-p="${u.esc(p)}" ${answered ? "disabled" : ""}><span>${u.esc(p)}</span>${AA.icon("plus")}</button>`).join("");
     return `<p class="xs muted ord-help">${t("ord.help", { n: flatSteps(q).length })}</p>
@@ -7037,11 +7156,12 @@ window.AA={BUNDLED:true};
   Q.multiOk = (q, sel) => (sel || []).slice().sort().join() === q.ok.slice().sort().join();
   function mulInner(c, it, answered) {
     const q = it.q, good = new Set(q.ok), show = answered && !NOFB(c.mode);
-    return `${answered ? "" : `<p class="small muted mx-help">${t("mx.help")}</p>`}<div class="choices mx-ch" role="group" aria-labelledby="qtext">${it.mo.map((oi, k) => {
+    return `${answered ? (show && AA.fix ? AA.fix.multiSum(q.ok, it.sel) : "") : `<p class="small muted mx-help">${t("mx.help")}</p>`}<div class="choices mx-ch" role="group" aria-labelledby="qtext">${it.mo.map((oi, k) => {
       const on = it.sel.includes(oi); let cls = on ? "sel" : "";
       if (show) cls = good.has(oi) ? (on ? "good" : "miss") : on ? "wrong" : "";
       const mk = show ? (good.has(oi) || on ? AA.icon(good.has(oi) ? "check" : "x") : "") : on ? AA.icon("check") : "";
-      return `<button class="choice mx-o ${cls}" data-mo="${oi}" aria-pressed="${on}" ${answered ? "disabled" : ""}><span class="k">${"ABCDEF"[k]}</span><span>${u.esc(q.opts[oi])}</span><span class="mk">${mk}</span></button>`;
+      const tg = show && AA.fix ? AA.fix.multiTag(AA.fix.mState(good.has(oi), on)) : "";
+      return `<button class="choice mx-o ${cls} ${show && !cls ? "skip" : ""}" data-mo="${oi}" aria-pressed="${on}" ${answered ? "disabled" : ""}><span class="k">${"ABCDEF"[k]}</span><span>${u.esc(q.opts[oi])}${tg}</span><span class="mk">${mk}</span></button>`;
     }).join("")}</div>${answered ? "" : `<button class="btn block" id="mxGo" ${it.sel.length ? "" : "disabled"}>${AA.icon("check")} ${t("mx.go", { n: it.sel.length })}</button>`}`;
   }
   function bindMul(el, c, it) {
@@ -7115,14 +7235,15 @@ window.AA={BUNDLED:true};
         ${isOrd ? `<div class="ord" id="ord">${ordInner(c, it, answered)}</div>` : isMul ? `<div class="mx" id="mx">${mulInner(c, it, answered)}</div>` : isNum ? numHtml(c, it, answered) : `<div class="choices ${c.mode !== "pc" && q.c.every(x => String(x).length <= 38) ? "two" : ""}" role="group" aria-labelledby="qtext">${it.order.map((ci, k) => {
           let cls = ""; if (answered) { if (ci === q.a) cls = "good"; else if (ci === c.picked) cls = "wrong"; }
           const mk = answered && (ci === q.a || ci === c.picked) ? AA.icon(ci === q.a ? "check" : "x") : "";
-          return `<button class="choice ${cls}" data-ci="${ci}" ${answered ? "disabled" : ""}><span class="k">${"ABCD"[k]}</span><span>${u.esc(q.c[ci])}</span><span class="mk">${mk}</span></button>`;
+          const tg = answered && c.picked !== q.a && AA.fix && (ci === q.a || ci === c.picked) ? AA.fix.qTag(ci === q.a ? "right" : "you") : "";
+          return `<button class="choice ${cls}" data-ci="${ci}" ${answered ? "disabled" : ""}><span class="k">${"ABCD"[k]}</span><span>${u.esc(q.c[ci])}${tg}</span><span class="mk">${mk}</span></button>`;
         }).join("")}</div>`}
         ${!answered && !NOFB(c.mode) ? `<div class="qactions"><button class="chip ${c.doubt ? "warn" : ""}" id="doubt" aria-pressed="${c.doubt}">${AA.icon("doubt")}${t("quiz.doubt")}</button></div>
           ${AA.S.profile.gestures !== false && (AA.S.gestHint || 0) < 4 ? `<p class="xs muted gesture-hint">${AA.icon("hand")} ${t("gest.quizHint")}</p>` : ""}` : ""}
         ${!answered && c.mode !== "duel" ? `<div class="qactions qdk-row"><button class="btn ghost sm qdk" id="qdk">${AA.icon("doubt")} ${t("quiz.dk")}</button></div>` : ""}
         ${answered ? `<div class="feedback ${okNow ? "ok" : "bad"}" role="status"><h4>${okNow ? u.pick(AA.i18n.raw("quiz.okList")) : c.picked === -1 ? t("quiz.dkT") : t("quiz.bad")}</h4>
           ${Q.context ? Q.context(q, !okNow) : ""}
-          ${isMul ? (okNow ? "" : `<p><b>${t("mx.right")}</b></p><ul class="mx-ok">${q.ok.map(i => `<li>${u.esc(q.opts[i])}</li>`).join("")}</ul>`) : isOrd ? (() => { const r = Q.procCheck(q, it.seq); return `<p class="small"><b>${t("ord.score", { g: r.good, n: r.n })}</b></p>${okNow ? "" : `<p><b>${t("ord.right")}</b></p><ol class="ord-ok">${q.steps.map(g => `<li>${Array.isArray(g) ? g.map(u.esc).join(" <i>+</i> ") + ` <span class="chip">${t("ord.free")}</span>` : u.esc(g)}</li>`).join("")}</ol>${(q.extra || []).some(x => it.seq.includes(x)) ? `<p class="small"><b>${t("ord.extraT")}</b> ${(q.extra || []).filter(x => it.seq.includes(x)).map(u.esc).join(" · ")}</p>` : ""}`}`; })() : okNow ? "" : `<p><b>${t("quiz.answer")}</b> ${u.esc(q.c[q.a])}</p>`}<p>${u.esc(q.e)}</p>
+          ${isMul ? (okNow || AA.fix ? "" : `<p><b>${t("mx.right")}</b></p><ul class="mx-ok">${q.ok.map(i => `<li>${u.esc(q.opts[i])}</li>`).join("")}</ul>`) : isOrd ? (() => { const r = Q.procCheck(q, it.seq); return `<p class="small"><b>${t("ord.score", { g: r.good, n: r.n })}</b></p>${okNow || AA.fix ? "" : `<p><b>${t("ord.right")}</b></p><ol class="ord-ok">${q.steps.map(g => `<li>${Array.isArray(g) ? g.map(u.esc).join(" <i>+</i> ") + ` <span class="chip">${t("ord.free")}</span>` : u.esc(g)}</li>`).join("")}</ol>${(q.extra || []).some(x => it.seq.includes(x)) ? `<p class="small"><b>${t("ord.extraT")}</b> ${(q.extra || []).filter(x => it.seq.includes(x)).map(u.esc).join(" · ")}</p>` : ""}`}`; })() : okNow ? "" : `<p><b>${t("quiz.answer")}</b> ${u.esc(q.c[q.a])}</p>`}<p>${u.esc(q.e)}</p>
           ${c.doubt && okNow ? `<p class="small muted">${t("quiz.doubtNote")}</p>` : ""}
           ${okNow || isOrd || isMul || !C.byId[q.m] ? "" : `<button class="btn exp-btn block" id="qexp">${AA.icon("play")} ${t("exp.btn")}<span class="xs">${t("exp.btnS")}</span></button>`}${Q.explain(q, okNow)}<div class="row" style="justify-content:flex-end">${AA.reportBtn('id="qrep"')}</div></div>
           <div class="qactions"><button class="btn block" id="nextq">${isEnd(c) ? t("quiz.seeResult") : t("quiz.next")} ${AA.icon("next")}</button></div>` : ""}
@@ -7259,7 +7380,7 @@ window.AA={BUNDLED:true};
       <a class="btn ghost block" href="#/${c.mode === "module" ? "map/" + (m ? m.world : "") : c.back || "home"}">${t("result.continue")}</a></div></section>
       ${c.answers.length ? `<div class="section-title"><h3>${t("result.review")}</h3><span class="muted small">${t("result.reviewHint")}</span></div>
       <div class="review">${c.answers.filter(a => !a.card).map(a => `<div class="rv ${a.ok ? "ok" : ""}"><b>${u.esc(a.q.q)}</b>
-        <span class="small">${a.ok ? t("result.yours") + " " + Q.yours(a) + " ✓" : (a.picked < 0 ? t("quiz.dkYours") : t("result.yours") + " " + Q.yours(a)) + "<br>" + t("quiz.answer") + " <b>" + u.esc(a.q.c[a.q.a]) + "</b>"}</span>
+        ${Q.rvBody ? Q.rvBody(a) : `<span class="small">${a.ok ? t("result.yours") + " " + Q.yours(a) + " ✓" : (a.picked < 0 ? t("quiz.dkYours") : t("result.yours") + " " + Q.yours(a)) + "<br>" + t("quiz.answer") + " <b>" + u.esc(a.q.c[a.q.a]) + "</b>"}</span>`}
         <p class="small muted" style="margin:6px 0 0">${u.esc(a.q.e)}</p>${!a.ok && a.q.m && C.byId[a.q.m] ? `<div class="row rv-acts"><a class="small" href="#/lesson/${a.q.m}">${t("result.toLesson", { title: u.esc(C.byId[a.q.m].title) })}</a>${C.qById[a.q.id] && !a.q.steps ? `<button class="btn ghost sm" data-expq="${a.q.id}" data-pk="${a.picked}">${AA.icon("play")} ${t("exp.btn")}</button>` : ""}</div>` : ""}</div>`).join("")}</div>` : ""}`;
     u.$("#again").onclick = () => Q.restart(c);
     u.$("#rclose").onclick = () => AA.router.go(c.back || "home");
@@ -7496,7 +7617,7 @@ window.AA={BUNDLED:true};
       const answered = c.pick != null;
       el.innerHTML = `<div class="pagehead"><a class="closebtn" href="#/scen" aria-label="${t("nav.back")}">${AA.icon("back")}</a><span class="eyebrow grow">${u.esc(s.title)} · ${t("scen.step", { i: c.i + 1, n: s.steps.length })}</span></div>
         <section class="qcard">${c.i === 0 ? `<p class="story">${u.esc(s.intro)}</p>` : ""}<h2 class="qtext">${u.esc(st.q)}</h2>
-        ${st.c.map((o, k) => `<button class="opt ${answered ? (o[1] ? "good" : k === c.pick ? "wrong" : "") : ""}" data-k="${k}" ${answered ? "disabled" : ""}>${u.esc(o[0])}</button>`).join("")}
+        ${st.c.map((o, k) => `<button class="opt ${answered ? (o[1] ? "good" : k === c.pick ? "wrong" : "") : ""}" data-k="${k}" ${answered ? "disabled" : ""}>${u.esc(o[0])}${answered && AA.fix && !(st.c[c.pick] || [])[1] && (o[1] || k === c.pick) ? AA.fix.qTag(o[1] ? "right" : "you") : ""}</button>`).join("")}
         ${answered ? `<div class="feedback ${st.c[c.pick][1] ? "ok" : "bad"}"><h4>${st.c[c.pick][1] ? t("scen.good") : t("scen.bad")}</h4><p>${u.esc(st.c[c.pick][2])}${st.c[c.pick][1] ? "" : " " + t("scen.right", { a: u.esc(st.c.find(o => o[1])[0]) })}</p></div><div class="qactions"><button class="btn block" id="nx">${t("quiz.next")} ${AA.icon("next")}</button></div>` : ""}</section>`;
       u.$$(".opt", el).forEach(b => b.onclick = () => { c.pick = +b.dataset.k; const ok = st.c[c.pick][1]; if (ok) { c.good++; fx.sfx.ok(); fx.buzz(15); } else { fx.sfx.bad(); fx.buzz([40, 40, 40]); } G.markDay(); AA.router.refresh(); });
       const nx = u.$("#nx"); if (nx) { nx.focus({ preventScroll: true }); nx.onclick = () => { c.i++; c.pick = null; AA.router.refresh(); }; }
@@ -8507,7 +8628,7 @@ window.AA={BUNDLED:true};
       const R = n.rescue;
       fbHtml = `<div class="feedback ${fb.ok ? "ok" : "bad"} aw-resfb" role="status"><h4>${fb.ok ? t("aw2.resOk") : fb.tout ? t("aw2.resTo") : t("aw2.resBad")}</h4>
         <ul class="aw-resum"><li>${t("aw2.resTime", { s: fb.secs })}</li><li>${t("aw2.resErr", { n: fb.wrong })}</li>${fb.asc ? `<li>${t("aw2.resAsc", { v: fb.vmax, f: String(fb.fast).replace(".", ",") })}</li>` : ""}</ul>
-        <p>${esc(R.e)}</p><p class="eyebrow">${t("aw2.resOrder")}</p><ol class="aw-resteps">${R.steps.map(x => `<li>${esc(x.t)}</li>`).join("")}</ol>
+        <p>${esc(R.e)}</p><p class="eyebrow">${t("aw2.resOrder")}</p>${AA.fix && fb.live ? AA.fix.live(R.steps.map(x => x.t), fb.live, { title: false }) : `<ol class="aw-resteps">${R.steps.map(x => `<li>${esc(x.t)}</li>`).join("")}</ol>`}
         ${R.m && C.byId[R.m] ? `<a class="small" href="#/lesson/${R.m}">${t("result.toLesson", { title: esc(C.moduleTitle(R.m)) })}</a>` : ""}</div>
         <button class="btn block" id="stnext" style="margin-top:var(--sp-3)">${t("story.continue")} ${AA.icon("next")}</button>`;
     } else if (fb && isCalc) {
@@ -8686,7 +8807,7 @@ window.AA={BUNDLED:true};
     const L = u.$("#awLive", el); if (!L) return;
     const R = n.rescue, span = +L.dataset.span * 1000, A = u.$("#awActs", L), M = u.$("#awLMsg", L), LS = u.$("#awLS", L), T = u.$("#awLT", L), B = u.$("#awLB", L);
     const stg = u.$(".aw-stage", el), dv = u.$(".aw-diver", el), Dmax = stg ? +stg.dataset.dmax : 30, dx = dv ? +dv.dataset.x : 60;
-    const st = { i: 0, wrong: 0, left: span, used: 0, run: false, asc: null, done: false, vmax: 0, fast: 0, ascOk: null, beat: 0 };
+    const st = { i: 0, wrong: 0, left: span, used: 0, run: false, asc: null, done: false, vmax: 0, fast: 0, ascOk: null, beat: 0, early: {}, traps: [] };
     const keys = new AbortController();
     let raf = 0, last = 0;
     const msg = (x, k) => { M.textContent = x; M.className = "small " + (k || ""); };
@@ -8694,8 +8815,9 @@ window.AA={BUNDLED:true};
     const finish = tout => {
       if (st.done) return; st.done = true; cancelAnimationFrame(raf); keys.abort();
       const ok = !tout && !st.wrong && st.ascOk !== false;
-      c.fb = { ok, tout: !!tout, wrong: st.wrong, secs: Math.round(st.used / 1000), asc: st.ascOk != null ? 1 : 0, vmax: Math.round(st.vmax), fast: Math.round(st.fast * 10) / 10 };
-      const pts = decide(ok, { pick: t("aw2.resPick", { n: st.wrong, s: c.fb.secs }) + (st.ascOk === false ? " · " + t("aw2.ascBad") : ""), e: tout ? t("aw2.resTo") : st.ascOk === false ? t("aw2.ascBadE") : "", m: R.m });
+      const live = { done: R.steps.slice(0, st.i).map(x => x.t), early: st.early, traps: st.traps, stop: !!tout };
+      c.fb = { ok, tout: !!tout, wrong: st.wrong, secs: Math.round(st.used / 1000), asc: st.ascOk != null ? 1 : 0, vmax: Math.round(st.vmax), fast: Math.round(st.fast * 10) / 10, live };
+      const pts = decide(ok, { pick: t("aw2.resPick", { n: st.wrong, s: c.fb.secs }) + (st.ascOk === false ? " · " + t("aw2.ascBad") : ""), e: tout ? t("aw2.resTo") : st.ascOk === false ? t("aw2.ascBadE") : "", m: R.m, live, steps: R.steps.map(x => x.t) });
       if (ok) { const X = awx(); X.resc++; if (pts) G.addXp(20); fx.sfx.up(); fx.burst(innerWidth / 2, innerHeight * .35, 36, "rgba(61,220,151,.9)"); }
       else { fx.sfx.bad(); fx.buzz([60, 40, 60]); }
       after();
@@ -8761,9 +8883,9 @@ window.AA={BUNDLED:true};
           if (R.steps[j].asc) return startAsc();
           st.i++; msg(R.steps[j].ok || t("aw2.stepOk"), "ok");
           if (st.i >= R.steps.length) finish(false);
-        } else { st.wrong++; st.left -= 4000; msg(t("aw2.tooSoon"), "bad"); fx.sfx.bad(); b.classList.remove("shake"); b.getBoundingClientRect(); b.classList.add("shake"); }
+        } else { st.wrong++; st.left -= 4000; st.early[R.steps[j].t] = (st.early[R.steps[j].t] || 0) + 1; msg(t("aw2.tooSoon"), "bad"); fx.sfx.bad(); b.classList.remove("shake"); b.getBoundingClientRect(); b.classList.add("shake"); }
       } else {
-        const tr = (R.traps || [])[j] || {}; st.wrong++; st.left -= 4000; b.disabled = true; b.classList.add("wrong");
+        const tr = (R.traps || [])[j] || {}; st.wrong++; st.left -= 4000; b.disabled = true; b.classList.add("wrong"); if (tr.t) st.traps.push(tr.t);
         msg(tr.e || t("aw2.tooSoon"), "bad"); fx.sfx.bad(); fx.buzz([30, 30, 30]); hit();
       }
     };
@@ -8835,7 +8957,7 @@ window.AA={BUNDLED:true};
       ${c.ev && c.ev.shown ? `<p class="callout small aw-evdeb">${AA.icon("sparkle")} ${t("aw2.evDeb", { t: esc(((C.awEvents || []).find(e => e.id === c.ev.id) || {}).title || "") })}</p>` : ""}
       ${errs.length ? `<div class="aw-errs"><p class="eyebrow">${t("aw.errT", { n: errs.length })}</p><ol>${errs.map(x => `<li>${x.sc ? `<span class="xs muted aw-esc">${esc(x.sc)}</span>` : ""}<b class="aw-eq">${esc(x.q)}</b>
           <span class="aw-ey">${AA.icon("x")} ${t("aw.yours")} ${esc(x.pick || "")}${x.slip ? ` <em class="aw-slipchip">${t("aw2.slipChip")}</em>` : ""}</span>${x.e ? `<span class="small aw-ee">${esc(x.e)}</span>` : ""}
-          <span class="aw-eg">${AA.icon("check")} ${t("aw.right")} ${esc(x.good || "")}</span>${x.ge ? `<span class="small aw-ee">${esc(x.ge)}</span>` : ""}
+          ${AA.fix && x.live && x.steps ? AA.fix.live(x.steps, x.live, { title: false, compact: true }) : `<span class="aw-eg">${AA.icon("check")} ${t("aw.right")} ${esc(x.good || "")}</span>`}${x.ge ? `<span class="small aw-ee">${esc(x.ge)}</span>` : ""}
           ${x.m && C.byId[x.m] ? `<a class="small" href="#/lesson/${x.m}">${t("result.toLesson", { title: esc(C.moduleTitle(x.m)) })}</a>` : ""}</li>`).join("")}</ol></div>`
         : win ? `<p class="callout ok small aw-perfect">${AA.icon("star")} ${t("aw.perfect")}</p>` : ""}
     </div>`;
@@ -10243,7 +10365,7 @@ window.AA={BUNDLED:true};
       }
       if (c.phase === 0.5) {
         el.innerHTML = `${briefHead(c, 1)}<section class="card stack"><h3>${t("br.p1R", { g: c.p1.good, n: c.p1.tot })}${c.p1.bad ? " · " + t("br.p1Bad", { n: c.p1.bad }) : ""}</h3>
-          <div class="br-items">${c.items.map((x, i) => { const s = !!c.sel[i], cls = x.ok ? (s ? "good" : "miss") : (s ? "wrong" : "skip"); return `<div class="br-it res ${cls}"><span class="ck">${AA.icon(x.ok ? "check" : "x")}</span><span><b class="small">${u.esc(x.t)}</b>${cls !== "good" && cls !== "skip" || !x.ok ? `<span class="xs muted" style="display:block">${u.esc(x.w)}</span>` : ""}</span></div>`; }).join("")}</div>
+          <div class="br-items">${c.items.map((x, i) => { const s = !!c.sel[i], cls = x.ok ? (s ? "good" : "miss") : (s ? "wrong" : "skip"); return `<div class="br-it res ${cls}"><span class="ck">${AA.icon(x.ok ? "check" : "x")}</span><span><b class="small">${u.esc(x.t)}</b>${AA.fix ? AA.fix.multiTag(cls) : ""}${cls !== "good" && cls !== "skip" || !x.ok ? `<span class="xs muted" style="display:block">${u.esc(x.w)}</span>` : ""}</span></div>`; }).join("")}</div>
           <button class="btn block" id="brn">${t("quiz.next")} ${AA.icon("next")}</button></section>`;
         u.$("#brn").onclick = () => { c.phase = 1; AA.router.refresh(); };
         return;
@@ -10251,7 +10373,7 @@ window.AA={BUNDLED:true};
       if (c.phase === 1) {
         const done = c.order.length === c.plan.length;
         el.innerHTML = `${briefHead(c, 2)}<h2 class="qtext">${t("br.p2")}</h2><p class="small muted">${t("br.p2S")}</p>
-          <ol class="br-order">${c.order.map((k, i) => { const x = c.plan.find(p => p.i === k); return `<li class="${c.checked ? (x.i === i ? "good" : "wrong") : ""}"><span class="br-n">${i + 1}</span>${u.esc(x.t)}${c.checked && x.i !== i ? `<span class="xs muted"> · ${t("br.pos", { n: x.i + 1 })}</span>` : ""}</li>`; }).join("")}</ol>
+          ${c.checked && AA.fix ? AA.fix.order(c.plan.slice().sort((a, b) => a.i - b.i).map(p => p.t), c.order.map(k => c.plan.find(p => p.i === k).t)) : `<ol class="br-order">${c.order.map((k, i) => { const x = c.plan.find(p => p.i === k); return `<li class="${c.checked ? (x.i === i ? "good" : "wrong") : ""}"><span class="br-n">${i + 1}</span>${u.esc(x.t)}${c.checked && x.i !== i ? `<span class="xs muted"> · ${t("br.pos", { n: x.i + 1 })}</span>` : ""}</li>`; }).join("")}</ol>`}
           ${c.checked ? "" : `<div class="br-pool">${c.plan.filter(p => !c.order.includes(p.i)).map(p => `<button class="btn ghost" data-p="${p.i}">${u.esc(p.t)}</button>`).join("")}</div>`}
           <div class="row" style="margin-top:var(--sp-4);gap:var(--sp-2)">${c.checked ? `<button class="btn block" id="brn">${t("quiz.next")} ${AA.icon("next")}</button>` : `<button class="btn ghost" id="brr" ${c.order.length ? "" : "disabled"}>${AA.icon("refresh")} ${t("br.undo")}</button><button class="btn grow" id="brv" ${done ? "" : "disabled"}>${t("br.check")}</button>`}</div>
           ${c.checked ? `<p class="small muted">${t("br.p2Note")}</p>` : ""}`;
@@ -10265,7 +10387,7 @@ window.AA={BUNDLED:true};
         const q = c.qs[c.qi], ans = c.pick != null;
         el.innerHTML = `${briefHead(c, 3)}<p class="eyebrow">${t("br.p3")} · ${c.qi + 1}/${c.qs.length}</p>
           <section class="qcard"><p class="story">${AA.icon("chat")} ${t("br.asks")}</p><h2 class="qtext">${u.esc(q.q)}</h2>
-          ${q.c.map((o, k) => `<button class="opt ${ans ? (k === q.a ? "good" : k === c.pick ? "wrong" : "") : ""}" data-k="${k}" ${ans ? "disabled" : ""}>${u.esc(o)}</button>`).join("")}
+          ${q.c.map((o, k) => `<button class="opt ${ans ? (k === q.a ? "good" : k === c.pick ? "wrong" : "") : ""}" data-k="${k}" ${ans ? "disabled" : ""}>${u.esc(o)}${ans && c.pick !== q.a && AA.fix && (k === q.a || k === c.pick) ? AA.fix.qTag(k === q.a ? "right" : "you") : ""}</button>`).join("")}
           ${ans ? `<div class="feedback ${c.pick === q.a ? "ok" : "bad"}"><h4>${c.pick === q.a ? t("scen.good") : t("scen.bad")}</h4><p>${u.esc(q.e)}</p></div><div class="qactions"><button class="btn block" id="brn">${t("quiz.next")} ${AA.icon("next")}</button></div>` : ""}</section>`;
         u.$$(".opt", el).forEach(x => x.onclick = () => { c.pick = +x.dataset.k; const ok = c.pick === q.a; if (ok) { c.sc[2] += 1 / c.qs.length; fx.sfx.ok(); fx.buzz(15); } else { fx.sfx.bad(); fx.buzz([40, 40, 40]); } G.markDay(); AA.router.refresh(); });
         const nn = u.$("#brn"); if (nn) { nn.focus({ preventScroll: true }); nn.onclick = () => { c.qi++; c.pick = null; if (c.qi >= c.qs.length) c.phase = 3; AA.router.refresh(); }; }
@@ -10355,7 +10477,7 @@ window.AA={BUNDLED:true};
       const ans = c.pick != null;
       el.innerHTML = `<div class="pagehead"><a class="closebtn" href="#/succ" aria-label="${t("nav.back")}">${AA.icon("back")}</a><span class="eyebrow grow">${t("su.title")} · ${t("scen.step", { i: c.i + 1, n: c.steps.length })}</span></div>
         ${caseCard}<section class="qcard" style="margin-top:var(--sp-3)"><h2 class="qtext">${u.esc(q.q)}</h2>
-        ${q.c.map((o, k) => `<button class="opt ${ans ? (k === q.a ? "good" : k === c.pick ? "wrong" : "") : ""}" data-k="${k}" ${ans ? "disabled" : ""}>${u.esc(o)}</button>`).join("")}
+        ${q.c.map((o, k) => `<button class="opt ${ans ? (k === q.a ? "good" : k === c.pick ? "wrong" : "") : ""}" data-k="${k}" ${ans ? "disabled" : ""}>${u.esc(o)}${ans && c.pick !== q.a && AA.fix && (k === q.a || k === c.pick) ? AA.fix.qTag(k === q.a ? "right" : "you") : ""}</button>`).join("")}
         ${ans ? `<div class="feedback ${c.pick === q.a ? "ok" : "bad"}"><h4>${c.pick === q.a ? t("scen.good") : t("scen.bad")}</h4><p>${u.esc(q.e)}</p></div><div class="qactions"><button class="btn block" id="sun">${t("quiz.next")} ${AA.icon("next")}</button></div>` : ""}</section>`;
       u.$$(".opt", el).forEach(x => x.onclick = () => { c.pick = +x.dataset.k; const ok = c.pick === q.a; bump("ans"); if (ok) { c.good++; bump("ok"); if (/\d/.test(q.c[q.a])) bump("calcOk"); fx.sfx.ok(); fx.buzz(15); } else { fx.sfx.bad(); fx.buzz([40, 40, 40]); } G.markDay(); AA.router.refresh(); });
       const nn = u.$("#sun"); if (nn) { nn.focus({ preventScroll: true }); nn.onclick = () => { c.i++; c.pick = null; AA.router.refresh(); }; }
@@ -11602,7 +11724,8 @@ window.AA={BUNDLED:true};
     if (!String(q.id).startsWith("tab-")) { if (ok) delete S().errors[q.id]; else S().errors[q.id] = (S().errors[q.id] || 0) + 1; }
     B.answers.push({ q, ok, picked: ci });
     const dkb = u.$("#btDk"); if (dkb) dkb.remove();
-    u.$$(".bt-c").forEach(b => { b.disabled = true; const c = +b.dataset.ci; if (c === q.a) b.classList.add("good"); else if (c === ci) b.classList.add("bad"); });
+    u.$$(".bt-c").forEach(b => { b.disabled = true; const c = +b.dataset.ci; if (c === q.a) b.classList.add("good"); else if (c === ci) b.classList.add("bad");
+      const g = u.$(".grow", b) || b.lastElementChild; if (g && ci !== q.a && AA.fix && (c === q.a || c === ci)) g.insertAdjacentHTML("beforeend", AA.fix.qTag(c === q.a ? "right" : "you")); });
     const A = u.$("#btA"), boss = u.$("#btBoss"), me = u.$("#btMe"), fb = u.$("#btFb");
     if (ok) {
       B.combo++; const crit = B.combo >= 3 && B.combo % 3 === 0, dmg = Math.min(B.hp, crit ? 2 : 1);
@@ -11710,7 +11833,7 @@ window.AA={BUNDLED:true};
       <div class="stack"><button class="btn block" id="btAgain">${AA.icon("refresh")} ${t("gm.again")}</button>
       ${gaps[0] ? `<button class="btn ghost block" data-tufix="${gaps[0]}">${AA.icon("buoy")} ${t("gm.fixGap")}</button>` : ""}
       <a class="btn ghost block" href="#/${d.back}">${AA.icon("map")} ${t("gm.backMap")}</a><a class="btn ghost block" href="#/jeux/${d.wid}">${AA.icon("swords")} ${t("gm.backHub")}</a></div></section>
-      ${wrong.length ? `<div class="section-title"><h3>${t("gm.review")}</h3></div><div class="review gm-rv">${wrong.map(a => `<div class="rv"><b>${esc(a.q.q)}</b><span class="small">${AA.icon("check")} ${esc(a.q.c[a.q.a])}</span>${a.q.e ? `<span class="xs muted">${esc(a.q.e)}</span>` : ""}<a class="small" href="#/lesson/${a.q.m}">${esc(C.byId[a.q.m].title)}</a></div>`).join("")}</div>` : ""}`;
+      ${wrong.length ? `<div class="section-title"><h3>${t("gm.review")}</h3></div><div class="review gm-rv">${wrong.map(a => `<div class="rv"><b>${esc(a.q.q)}</b><span class="small">${AA.fix ? AA.fix.qcm(a.picked >= 0 ? esc(a.q.c[a.picked]) : null, esc(a.q.c[a.q.a]), a.picked === -1) : AA.icon("check") + " " + esc(a.q.c[a.q.a])}</span>${a.q.e ? `<span class="xs muted">${esc(a.q.e)}</span>` : ""}<a class="small" href="#/lesson/${a.q.m}">${esc(C.byId[a.q.m].title)}</a></div>`).join("")}</div>` : ""}`;
   };
   function renderBattle(el, def) {
     if (!def) { el.innerHTML = ui.empty("swords", t("search.none"), ""); return; }
@@ -12274,7 +12397,9 @@ window.AA={BUNDLED:true};
     if (!String(q.id).startsWith("tab-")) { if (ok) delete S().errors[q.id]; else S().errors[q.id] = (S().errors[q.id] || 0) + 1; }
     X.answers.push({ q, ok, picked: ci, atk: tr.atk });
     u.$$(".bx-tools").forEach(x => x.remove());
-    u.$$(".bt-c").forEach(b => { b.disabled = true; const c = +b.dataset.ci; if (c === q.a) b.classList.add("good"); else if (c === ci) b.classList.add("bad"); });
+    u.$$(".bt-c").forEach(b => { b.disabled = true; const c = +b.dataset.ci; if (c === q.a) b.classList.add("good"); else if (c === ci) b.classList.add("bad");
+      /* 2.24 : « ta réponse » / « bonne réponse » écrit sur les boutons. */
+      const g = u.$(".grow", b); if (g && !ok && AA.fix && (c === q.a || c === ci)) g.insertAdjacentHTML("beforeend", AA.fix.qTag(c === q.a ? "right" : "you")); });
     const fb = u.$("#btFb"); let msg = "";
     /* À l'aveugle : choisir alors qu'une réponse au moins est encore cachée. */
     const blind = ci >= 0 && murky(tr);
@@ -12367,7 +12492,7 @@ window.AA={BUNDLED:true};
       return;
     }
     if (c.g !== tr.gi) {
-      tr.bad++; const loss = Math.round(6 * X.cfg.hurt); X.air = Math.max(0, X.air - loss); fx.sfx.bad(); shake(btn, "shake");
+      tr.bad++; tr.early = tr.early || {}; tr.early[c.s] = (tr.early[c.s] || 0) + 1; const loss = Math.round(6 * X.cfg.hurt); X.air = Math.max(0, X.air - loss); fx.sfx.bad(); shake(btn, "shake");
       btn.classList.add("bx-early"); setTimeout(() => btn.classList.remove("bx-early"), 700);
       if (A) { const [mx, my] = center(u.$("#bxMano") || A); spawn(A, "bx-loss", `−${loss} bar · pas encore`, mx, my - 30); }
       air(); if (X.air <= 0) return procEnd(false, -3);
@@ -12383,13 +12508,15 @@ window.AA={BUNDLED:true};
     const p = cur(), tr = turn(); X.picked = okAll ? 0 : code; X.st.procs++;
     const ok = okAll && tr.bad === 0; if (okAll) X.st.procOk++;
     const prev = G.qPrev(p); G.record(p, ok, false, null);
-    X.answers.push({ q: p, ok: okAll, picked: X.picked, atk: "proc" });
+    const card = k => (tr.cards.find(x => x.k === k) || {}).s;
+    const trace = { done: tr.done.map(card), early: tr.early || {}, traps: (tr.trap || []).map(card) };
+    X.answers.push({ q: p, ok: okAll, picked: X.picked, atk: "proc", live: trace });
     u.$$(".bx-tools").forEach(x => x.remove()); u.$$(".bx-st").forEach(b => { b.disabled = true; });
-    const fb = u.$("#btFb"), order = `<ol class="bx-right">${p.steps.map(g => `<li>${Array.isArray(g) ? g.map(esc).join(" <i>+</i> ") : esc(g)}</li>`).join("")}</ol>`;
+    const fb = u.$("#btFb"), order = AA.fix ? AA.fix.live(p.steps, trace, { title: false }) : `<ol class="bx-right">${p.steps.map(g => `<li>${Array.isArray(g) ? g.map(esc).join(" <i>+</i> ") : esc(g)}</li>`).join("")}</ol>`;
     if (okAll) {
       const r = hitBoss({ atk: "charge" }, null, false);
       const xp = G.answerXp(p, prev, { mode: "boss", combo: X.combo }); X.xp += xp; G.addXp(xp);
-      fb.innerHTML = `<p class="callout ok bt-fb"><b>Procédure réussie : contre-attaque !</b>${tr.bad ? `<span class="small">${tr.bad} faux geste${tr.bad > 1 ? "s" : ""} en route : à retravailler.</span>` : ""}<span class="small">${esc(p.e)}</span></p>`;
+      fb.innerHTML = `<p class="callout ok bt-fb"><b>Procédure réussie : contre-attaque !</b>${tr.bad ? `<span class="small">${tr.bad} faux geste${tr.bad > 1 ? "s" : ""} en route : à retravailler.</span>${AA.fix ? AA.fix.live(p.steps, Object.assign({ stop: false }, trace), { title: false, compact: true }) : ""}` : ""}<span class="small">${esc(p.e)}</span></p>`;
       void r;
     } else {
       const loss = hurtMe(tr, 1, code);
@@ -12532,8 +12659,8 @@ window.AA={BUNDLED:true};
       ${gaps[0] ? `<button class="btn ghost block" data-tufix="${gaps[0]}">${AA.icon("buoy")} ${t("gm.fixGap")}</button>` : ""}
       <a class="btn ghost block" href="#/${d.back}">${AA.icon("map")} ${t("gm.backMap")}</a><a class="btn ghost block" href="#/jeux/${d.wid}">${AA.icon("swords")} ${t("gm.backHub")}</a></div></section>
       ${wrong.length ? `<div class="section-title"><h3>${t("gm.review")}</h3></div><div class="review gm-rv">${wrong.map(a => a.q.proc
-        ? `<div class="rv"><b>${esc(a.q.title)}</b><span class="small">${AA.icon("check")} ${esc(a.q.steps.map(g => (Array.isArray(g) ? g.join(" + ") : g)).join(" → "))}</span><span class="xs muted">${esc(a.q.e)}</span>${C.byId[a.q.m] ? `<a class="small" href="#/lesson/${a.q.m}">${esc(C.byId[a.q.m].title)}</a>` : ""}</div>`
-        : `<div class="rv"><b>${esc(a.q.q)}</b><span class="small">${AA.icon("check")} ${esc(a.q.c[a.q.a])}</span>${a.q.e ? `<span class="xs muted">${esc(a.q.e)}</span>` : ""}${C.byId[a.q.m] ? `<a class="small" href="#/lesson/${a.q.m}">${esc(C.byId[a.q.m].title)}</a>` : ""}</div>`).join("")}</div>` : ""}`;
+        ? `<div class="rv"><b>${esc(a.q.title)}</b>${AA.fix && a.live ? AA.fix.live(a.q.steps, a.live, { title: false, compact: true }) : `<span class="small">${AA.icon("check")} ${esc(a.q.steps.map(g => (Array.isArray(g) ? g.join(" + ") : g)).join(" → "))}</span>`}<span class="xs muted">${esc(a.q.e)}</span>${C.byId[a.q.m] ? `<a class="small" href="#/lesson/${a.q.m}">${esc(C.byId[a.q.m].title)}</a>` : ""}</div>`
+        : `<div class="rv"><b>${esc(a.q.q)}</b><span class="small">${AA.fix ? AA.fix.qcm(a.picked >= 0 ? esc(a.q.c[a.picked]) : null, esc(a.q.c[a.q.a]), a.picked === -1) : AA.icon("check") + " " + esc(a.q.c[a.q.a])}</span>${a.q.e ? `<span class="xs muted">${esc(a.q.e)}</span>` : ""}${C.byId[a.q.m] ? `<a class="small" href="#/lesson/${a.q.m}">${esc(C.byId[a.q.m].title)}</a>` : ""}</div>`).join("")}</div>` : ""}`;
   };
   function render(el, def) {
     if (!def) { el.innerHTML = ui.empty("swords", t("search.none"), ""); return; }
@@ -15054,7 +15181,7 @@ window.AA={BUNDLED:true};
     const L = procs(), p = (id && L.find(x => x.id === id)) || u.pick(L.filter(x => !SV || x.id !== SV.p.id)) || L[0];
     const groups = p.steps.map(s => [].concat(s)), extra = u.shuffle((p.extra || []).slice()).slice(0, 2);
     const pool = u.shuffle(groups.flatMap((g, gi) => g.map(txt => ({ txt, gi }))).concat(extra.map(txt => ({ txt, gi: -1 }))));
-    return { p, groups, pool, placed: [], gi: 0, left: groups[0].slice(), pen: 0, errs: 0, t0: 0, done: false };
+    return { p, groups, pool, placed: [], gi: 0, left: groups[0].slice(), pen: 0, errs: 0, t0: 0, done: false, early: {}, traps: [] };
   };
   AA.view("sauvetage", {
     tab: "train", depth: 10,
@@ -15084,7 +15211,9 @@ window.AA={BUNDLED:true};
           if (!SV.left.length) { SV.gi++; if (SV.gi >= SV.groups.length) { SV.done = true; SV.t1 = Date.now(); stop(); fx.sfx.up(); } else SV.left = SV.groups[SV.gi].slice(); }
           draw();
         } else {
-          SV.errs++; SV.pen += x.gi < 0 ? 8 : 5; fx.sfx.bad(); fx.buzz && fx.buzz(30); shake(b);
+          SV.errs++; SV.pen += x.gi < 0 ? 8 : 5; fx.sfx.bad();
+          /* 2.24 : on garde la trace pour la correction (geste trop tôt, piège). */
+          if (x.gi < 0) SV.traps.push(x.txt); else SV.early[x.txt] = (SV.early[x.txt] || 0) + 1; fx.buzz && fx.buzz(30); shake(b);
           if (x.gi < 0) { x.used = true; fx.toast(t("g29.sv.trapT"), t("g29.sv.trapS"), "x"); setTimeout(draw, 500); }
           else fx.float && fx.float("+5 s", b, "var(--bad)");
         }
@@ -15095,7 +15224,7 @@ window.AA={BUNDLED:true};
           /* 2.13 : 100 % sans erreur, -15 % par erreur ; légendaire = sans erreur et 4 s max par geste en moyenne. */
           if (AA.tier) AA.tier.note("sauvetage", SV.p.id, 100 - 15 * SV.errs, { ex: SV.errs === 0 && s <= 4 * SV.groups.flat().length }); }
         el.innerHTML = `${ui.head(t("g29.sv.t"), "jeux")}${hall()}${endCard("timer", t("g29.sv.end"), s + " s", t("g29.sv.endS", { e: SV.errs, p: SV.pen }), SV.res, "svAgain",
-          `<section class="card g29-learn"><p class="eyebrow">${esc(SV.p.title)}</p><ol class="small">${SV.groups.map(gr => `<li>${gr.map(esc).join(` <span class="muted">${t("g29.sv.or")}</span> `)}</li>`).join("")}</ol><p class="small">${esc(SV.p.e)}</p></section>${validNote()}`)}`;
+          `<section class="card g29-learn"><p class="eyebrow">${esc(SV.p.title)}</p>${AA.fix ? AA.fix.live(SV.p.steps, { done: SV.placed, early: SV.early, traps: SV.traps, stop: false }, { title: false }) : `<ol class="small">${SV.groups.map(gr => `<li>${gr.map(esc).join(` <span class="muted">${t("g29.sv.or")}</span> `)}</li>`).join("")}</ol>`}<p class="small">${esc(SV.p.e)}</p></section>${validNote()}`)}`;
         u.$("#svAgain", el).onclick = () => { fx.sfx.tap(); SV = svNew(); draw(); };
       };
       draw();
@@ -18339,6 +18468,140 @@ window.AA={BUNDLED:true};
   }
 })();
 
+/* js/views/v224.js */
+/* =====================================================================
+   Abysse Academy 2.24 · corrections lisibles
+   AA.fix fabrique les corrections visuelles communes, pour ne plus
+   comparer à la main :
+   - order(steps, seq) : « Ta réponse / Bonne réponse » côte à côte, ligne
+     par ligne. Une ligne juste se fond en une seule case verte ; une ligne
+     fausse dit pourquoi (inversé avec le n°…, à mettre en n°…, geste à ne
+     pas faire, oublié, rien). Un tableau dans steps = gestes à ordre libre.
+   - live(steps, trace) : pour les jeux où l'on enchaîne les gestes en
+     direct (boss, Sauvetage chrono, secours des aventures) : les gestes
+     faits, ceux touchés trop tôt, où l'on s'est arrêté, les pièges.
+   - multiTag / multiSum / multiList : questions à plusieurs réponses
+     (bien cochée, oubliée, cochée à tort, bien laissée).
+   - qcm(you, right) : « Ta réponse ✗ / Bonne réponse ✓ » en deux lignes.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, u = AA.u, t = AA.t, esc = u.esc;
+
+
+  const groupsOf = steps => (steps || []).map(g => [].concat(g));
+  const sum = parts => `<div class="cx-sum" role="status">${parts.filter(p => p[1] > 0).map(([k, n, ic, key]) => `<span class="cx-chip ${k}">${AA.icon(ic)}${t(key, { n })}</span>`).join("")}</div>`;
+
+  /* ---------- Ordre : diagnostic ligne par ligne ---------- */
+  function orderDiag(steps, seq) {
+    const G = groupsOf(steps), range = new Map(), right = [], free = [];
+    let s0 = 0;
+    G.forEach(g => { g.forEach(x => range.set(x, [s0, s0 + g.length - 1])); s0 += g.length; });
+    const n = s0; seq = (seq || []).slice();
+    /* Colonne « bonne réponse » : dans un groupe à ordre libre, on garde l'ordre choisi
+       quand il est juste, et on complète avec les gestes du groupe qui manquent. */
+    s0 = 0;
+    G.forEach(g => {
+      const e = s0 + g.length - 1, mine = new Set();
+      for (let k = s0; k <= e; k++) if (g.includes(seq[k]) && !mine.has(seq[k])) { right[k] = seq[k]; mine.add(seq[k]); }
+      const rest = g.filter(x => !mine.has(x));
+      for (let k = s0; k <= e; k++) { if (right[k] == null) right[k] = rest.shift(); free[k] = g.length > 1; }
+      s0 = e + 1;
+    });
+    const L = Math.max(n, seq.length), rows = [];
+    const inR = (x, k) => { const r = range.get(x); return r && k >= r[0] && k <= r[1]; };
+    const lab = x => { const r = range.get(x); return r[0] === r[1] ? String(r[0] + 1) : (r[0] + 1) + "–" + (r[1] + 1); };
+    let good = 0, swaps = 0, moved = 0, traps = 0, missing = 0;
+    for (let k = 0; k < L; k++) {
+      const you = seq[k] != null ? seq[k] : null, ans = k < n ? right[k] : null, ok = you != null && you === ans;
+      const row = { k, you, ans, ok, free: !!free[k], yt: null, at: null };
+      if (ok) good++;
+      else {
+        if (you == null) row.yt = ["empty", t("cx.empty")];
+        else if (!range.has(you)) { row.yt = ["trap", t("cx.trap")]; traps++; }
+        else {
+          const j = seq.findIndex((x, i) => i !== k && inR(x, k) && inR(you, i) && x !== right[i]);
+          if (j >= 0) { row.yt = ["swap", t("cx.swap", { n: j + 1 })]; if (j > k) swaps++; }
+          else { row.yt = ["move", t("cx.move", { n: lab(you) })]; moved++; }
+        }
+        if (ans != null) { const i = seq.indexOf(ans); if (i < 0) { row.at = ["miss", t("cx.miss")]; missing++; } else row.at = ["at", t("cx.at", { n: i + 1 })]; }
+      }
+      rows.push(row);
+    }
+    return { rows, n, good, swaps, moved, traps, missing, ok: good === n && seq.length === n };
+  }
+
+  const tag = x => x ? `<em class="cx-tag ${x[0]}">${x[0] === "swap" ? AA.icon("transfer") : x[0] === "trap" ? AA.icon("x") : x[0] === "miss" ? AA.icon("doubt") : ""}${esc(x[1])}</em>` : "";
+  const sr = k => `<span class="sr-only">${t(k)} : </span>`;
+  function order(steps, seq, opts) {
+    opts = opts || {}; const D = orderDiag(steps, seq);
+    const head = D.ok ? `<div class="cx-sum ok" role="status"><span class="cx-chip ok">${AA.icon("check")}${t("cx.allOk")}</span></div>`
+      : sum([["ok", D.good, "check", "cx.sOk"], ["swap", D.swaps, "transfer", "cx.sSwap"], ["move", D.moved, "layers", "cx.sMove"], ["trap", D.traps, "x", "cx.sTrap"], ["miss", D.missing, "doubt", "cx.sMiss"]]);
+    const rows = D.rows.map(r => {
+      const fr = r.free ? `<em class="cx-tag free">${t("cx.free")}</em>` : "";
+      if (r.ok) return `<li class="cx-r ok ${r.free ? "free" : ""}"><b class="cx-n">${r.k + 1}</b><div class="cx-c both">${AA.icon("check")}<span>${sr("cx.okRow")}${esc(r.you)}${fr}</span></div></li>`;
+      return `<li class="cx-r bad ${r.free ? "free" : ""}"><b class="cx-n">${r.k + 1}</b>
+        <div class="cx-c you ${r.yt ? r.yt[0] : ""}">${sr("cx.you")}${r.you != null ? `<span class="cx-t">${esc(r.you)}</span>` : ""}${tag(r.yt)}</div>
+        <div class="cx-c ans ${r.at ? r.at[0] : "none"}">${sr("cx.right")}${r.ans != null ? `<span class="cx-t">${esc(r.ans)}</span>${fr}` : `<span class="cx-t muted">${t("cx.over")}</span>`}${tag(r.at)}</div></li>`;
+    }).join("");
+    return `<div class="cx-ord ${opts.compact ? "compact" : ""}">${head}
+      ${D.ok ? "" : `<div class="cx-hd" aria-hidden="true"><span>${t("cx.n")}</span><span>${AA.icon("user")}${t("cx.you")}</span><span>${AA.icon("check")}${t("cx.right")}</span></div>`}
+      <ol class="cx-rows ${D.ok ? "allok" : ""}">${rows}</ol></div>`;
+  }
+
+  /* ---------- Enchaînement en direct ----------
+     trace = { done: [textes faits], early: { texte: nb de touches trop tôt }, traps: [pièges touchés], stop: bool } */
+  function live(steps, tr, opts) {
+    opts = opts || {}; tr = tr || {};
+    const done = new Set(tr.done || []), early = tr.early || {}, G = groupsOf(steps);
+    let stopAt = G.findIndex(g => !g.every(x => done.has(x)));
+    const lis = G.map((g, i) => {
+      const isDone = g.every(x => done.has(x)), nE = g.reduce((a, x) => a + (early[x] || 0), 0);
+      const st = isDone ? "done" : i === stopAt && tr.stop !== false ? "stop" : "todo";
+      const tags = [];
+      if (nE) tags.push(["early", t("cx.lEarly", { n: nE })]);
+      if (st === "stop") tags.push(["stop", t("cx.lStop")]); else if (st === "todo") tags.push(["todo", t("cx.lTodo")]);
+      return `<li class="cx-l ${st} ${nE ? "early" : ""}"><b class="cx-n">${isDone ? AA.icon("check") : i + 1}</b><span class="cx-t">${g.map(x => `<span class="${done.has(x) || isDone ? "" : "nd"}">${esc(x)}</span>`).join(` <i>+</i> `)}${g.length > 1 ? `<em class="cx-tag free">${t("cx.free")}</em>` : ""}${tags.map(x => `<em class="cx-tag ${x[0]}">${x[0] === "early" ? AA.icon("timer") : ""}${esc(x[1])}</em>`).join("")}</span></li>`;
+    }).join("");
+    const traps = (tr.traps || []).filter(Boolean);
+    return `<div class="cx-live-w ${opts.compact ? "compact" : ""}">${opts.title === false ? "" : `<p class="eyebrow">${t("cx.liveT")}</p>`}
+      <ol class="cx-live">${lis}</ol>
+      ${traps.length ? `<div class="cx-traps"><b>${AA.icon("x")} ${t("cx.lTraps", { n: traps.length })}</b>${traps.map(x => `<span class="cx-trapit">${esc(x)}</span>`).join("")}</div>` : ""}</div>`;
+  }
+
+  /* ---------- Plusieurs réponses ---------- */
+  const mState = (isGood, on) => isGood ? (on ? "good" : "miss") : on ? "wrong" : "skip";
+  const MT = { good: "cx.mGood", miss: "cx.mMiss", wrong: "cx.mWrong", skip: "cx.mSkip" };
+  const multiTag = st => `<em class="cx-tag m-${st}">${t(MT[st])}</em>`;
+  const multiSum = (okIdx, sel) => {
+    const good = new Set(okIdx), s = new Set(sel || []);
+    const g = okIdx.filter(i => s.has(i)).length, m = okIdx.length - g, w = [...s].filter(i => !good.has(i)).length;
+    return sum([["ok", g, "check", "cx.smGood"], ["miss", m, "doubt", "cx.smMiss"], ["trap", w, "x", "cx.smWrong"]]);
+  };
+  /* Liste compacte (revue de fin de série). */
+  const multiList = (opts, okIdx, sel) => {
+    const good = new Set(okIdx), s = new Set(sel || []);
+    return `<ul class="cx-mlist">${opts.map((o, i) => { const st = mState(good.has(i), s.has(i)); return `<li class="m-${st}">${AA.icon(st === "good" || st === "miss" ? "check" : "x")}<span>${esc(o)}</span>${st === "skip" ? "" : multiTag(st)}</li>`; }).join("")}</ul>`;
+  };
+
+  /* ---------- QCM : deux lignes nettes ---------- */
+  const qcm = (you, right, dk) => `<span class="cx-qcm">${dk ? `<span class="cx-qy dk">${AA.icon("doubt")}<span>${t("quiz.dkYours")}</span></span>`
+    : you != null && you !== right ? `<span class="cx-qy">${AA.icon("x")}<span><small>${t("cx.qYou")}</small>${you}</span></span>` : ""}<span class="cx-qr">${AA.icon("check")}<span><small>${t("cx.qRight")}</small>${right}</span></span></span>`;
+  const qTag = k => `<em class="cx-tag q-${k}">${t(k === "you" ? "cx.tagYou" : "cx.tagRight")}</em>`;
+
+  AA.fix = { orderDiag, order, live, mState, multiTag, multiSum, multiList, qcm, qTag };
+
+  /* ---------- Revue de fin de série (quiz, brevet blanc, procédures) ---------- */
+  const Q = AA.quiz;
+  if (Q) Q.rvBody = a => {
+    const q = a.q;
+    if (q.steps && Array.isArray(a.seq)) return a.ok ? `<span class="small cx-rvok">${AA.icon("check")} ${t("cx.allOk")}</span>` : order(q.steps, a.seq, { compact: true });
+    if (q.type === "multi" && Array.isArray(q.opts)) return a.ok ? `<span class="small cx-rvok">${AA.icon("check")} ${esc(q.ok.map(i => q.opts[i]).join(" · "))}</span>` : `${multiSum(q.ok, a.sel)}${multiList(q.opts, q.ok, a.sel)}`;
+    if (a.ok) return `<span class="small cx-rvok">${AA.icon("check")} ${Q.yours(a)}</span>`;
+    return `<span class="small">${qcm(a.picked < 0 ? null : Q.yours(a), esc(q.c[q.a]), a.picked < 0)}</span>`;
+  };
+})();
+
 /* locales/fr.js */
 /* =====================================================================
    Abysse Academy · textes de l'interface en français
@@ -19159,7 +19422,24 @@ AA.i18n.add("fr", {
   "nb.noteQ": "Noter", "nb.myNoteQ": "Ma note", "nb.yourNote": "Ta note",
   "nb.theQ": "La question", "nb.why": "Pourquoi", "nb.toLesson": "Revoir le cours",
   "nb.seeAll": "Voir les {n} notes", "nb.sideEmpty": "Sélectionne un passage pour le noter, ou touche + (raccourci N).",
-  "nb.tileS": "{n} note(s), recherche et export", "nb.tileS0": "Notes de cours et de questions"
+  "nb.tileS": "{n} note(s), recherche et export", "nb.tileS0": "Notes de cours et de questions",
+  /* 2.24 · corrections lisibles (js/views/v224.js) */
+    "cx.you": "Ta réponse", "cx.right": "Bonne réponse", "cx.n": "N°",
+    "cx.okRow": "Bien placé", "cx.free": "ordre libre",
+    "cx.swap": "inversé avec n°{n}", "cx.move": "à mettre en n°{n}", "cx.trap": "geste à ne pas faire",
+    "cx.empty": "rien", "cx.miss": "oublié", "cx.at": "tu l’as mis en n°{n}", "cx.over": "—",
+    "cx.sOk": { one: "{n} bien placé", other: "{n} bien placés" }, "cx.sSwap": { one: "{n} inversion", other: "{n} inversions" },
+    "cx.sMove": { one: "{n} mal placé", other: "{n} mal placés" }, "cx.sTrap": { one: "{n} piège", other: "{n} pièges" },
+    "cx.sMiss": { one: "{n} oublié", other: "{n} oubliés" },
+    "cx.allOk": "Tout est dans le bon ordre.",
+    "cx.liveT": "Le bon enchaînement et ton parcours",
+    "cx.lDone": "fait", "cx.lEarly": { one: "touché trop tôt", other: "touché trop tôt ×{n}" }, "cx.lStop": "tu en étais là", "cx.lTodo": "pas atteint",
+    "cx.lTraps": { one: "Piège touché :", other: "Pièges touchés :" },
+    "cx.mGood": "bien cochée", "cx.mMiss": "oubliée", "cx.mWrong": "cochée à tort", "cx.mSkip": "bien laissée",
+    "cx.smGood": { one: "{n} bien cochée", other: "{n} bien cochées" }, "cx.smMiss": { one: "{n} oubliée", other: "{n} oubliées" },
+    "cx.smWrong": { one: "{n} en trop", other: "{n} en trop" },
+    "cx.qYou": "Ta réponse", "cx.qRight": "Bonne réponse",
+    "cx.tagYou": "ta réponse", "cx.tagRight": "bonne réponse"
 });
 
 /* content/fr/worlds.js */

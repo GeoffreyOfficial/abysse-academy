@@ -259,7 +259,7 @@
     const L = procs(), p = (id && L.find(x => x.id === id)) || u.pick(L.filter(x => !SV || x.id !== SV.p.id)) || L[0];
     const groups = p.steps.map(s => [].concat(s)), extra = u.shuffle((p.extra || []).slice()).slice(0, 2);
     const pool = u.shuffle(groups.flatMap((g, gi) => g.map(txt => ({ txt, gi }))).concat(extra.map(txt => ({ txt, gi: -1 }))));
-    return { p, groups, pool, placed: [], gi: 0, left: groups[0].slice(), pen: 0, errs: 0, t0: 0, done: false };
+    return { p, groups, pool, placed: [], gi: 0, left: groups[0].slice(), pen: 0, errs: 0, t0: 0, done: false, early: {}, traps: [] };
   };
   AA.view("sauvetage", {
     tab: "train", depth: 10,
@@ -289,7 +289,9 @@
           if (!SV.left.length) { SV.gi++; if (SV.gi >= SV.groups.length) { SV.done = true; SV.t1 = Date.now(); stop(); fx.sfx.up(); } else SV.left = SV.groups[SV.gi].slice(); }
           draw();
         } else {
-          SV.errs++; SV.pen += x.gi < 0 ? 8 : 5; fx.sfx.bad(); fx.buzz && fx.buzz(30); shake(b);
+          SV.errs++; SV.pen += x.gi < 0 ? 8 : 5; fx.sfx.bad();
+          /* 2.24 : on garde la trace pour la correction (geste trop tôt, piège). */
+          if (x.gi < 0) SV.traps.push(x.txt); else SV.early[x.txt] = (SV.early[x.txt] || 0) + 1; fx.buzz && fx.buzz(30); shake(b);
           if (x.gi < 0) { x.used = true; fx.toast(t("g29.sv.trapT"), t("g29.sv.trapS"), "x"); setTimeout(draw, 500); }
           else fx.float && fx.float("+5 s", b, "var(--bad)");
         }
@@ -300,7 +302,7 @@
           /* 2.13 : 100 % sans erreur, -15 % par erreur ; légendaire = sans erreur et 4 s max par geste en moyenne. */
           if (AA.tier) AA.tier.note("sauvetage", SV.p.id, 100 - 15 * SV.errs, { ex: SV.errs === 0 && s <= 4 * SV.groups.flat().length }); }
         el.innerHTML = `${ui.head(t("g29.sv.t"), "jeux")}${hall()}${endCard("timer", t("g29.sv.end"), s + " s", t("g29.sv.endS", { e: SV.errs, p: SV.pen }), SV.res, "svAgain",
-          `<section class="card g29-learn"><p class="eyebrow">${esc(SV.p.title)}</p><ol class="small">${SV.groups.map(gr => `<li>${gr.map(esc).join(` <span class="muted">${t("g29.sv.or")}</span> `)}</li>`).join("")}</ol><p class="small">${esc(SV.p.e)}</p></section>${validNote()}`)}`;
+          `<section class="card g29-learn"><p class="eyebrow">${esc(SV.p.title)}</p>${AA.fix ? AA.fix.live(SV.p.steps, { done: SV.placed, early: SV.early, traps: SV.traps, stop: false }, { title: false }) : `<ol class="small">${SV.groups.map(gr => `<li>${gr.map(esc).join(` <span class="muted">${t("g29.sv.or")}</span> `)}</li>`).join("")}</ol>`}<p class="small">${esc(SV.p.e)}</p></section>${validNote()}`)}`;
         u.$("#svAgain", el).onclick = () => { fx.sfx.tap(); SV = svNew(); draw(); };
       };
       draw();
