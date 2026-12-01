@@ -102,3 +102,15 @@ L’état est dans `js/core/store.js`. Si tu changes sa forme, augmente `SCHEMA`
 ## Tester
 
 Lance un petit serveur dans le dossier (`python3 -m http.server`) puis ouvre `http://localhost:8000`. Le service worker ne fonctionne qu’en `http(s)`, pas en `file://`.
+
+## Mise en scène des aventures (2.20)
+
+Chaque scène d’aventure est dessinée par `js/views/scene-dir.js` à partir de son texte : décor, personnages du `cast`, situation et victime, réplique en bulle. Quand le dessin automatique se trompe, ajoute un champ `st` à la scène (ou `stage: { z }` à l’aventure pour le décor par défaut des scènes en surface), de préférence dans `content/fr/stage-dir.js` :
+
+- `z` : `deck`, `quay`, `beach`, `poolside`, `shore`, `club`, `surf`, `shallow`, `palier`, `deep`, `pool` ;
+- `who` : clés des personnages présents (`me` = toi) ; `add` : figurants `{ clé: { name, place } }` ;
+- `ev: { k, who }` : situation (`air`, `flow`, `panic`, `breath`, `narco`, `limp`, `unwell`, `cold`, `ear`, `mask`, `rise`, `sink`, `lost`, `comp`, `calc`…), `ev: 0` pour aucune ;
+- `lie` : personnage allongé ; `far: { k, p }` : personnage au loin ; `share` : receveur de ton octopus ; `a: { clé: pose }` à terre (`sit`, `kneel`, `phone`…) ;
+- `props` (`o2`, `phone`, `slate`, `para`, `heli`, `rescue`), `fx`, `cap` (légende), `say: [[clé, texte]]` ; dans une quête de boss, `boss: far | near | face`.
+
+`node tests/content.test.js` vérifie que ces champs désignent des personnages et des décors connus.

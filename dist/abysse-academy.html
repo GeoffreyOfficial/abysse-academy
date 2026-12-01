@@ -4059,6 +4059,160 @@ button.nb-refbtn:hover>span{text-decoration:underline}
 @keyframes situPulse{50%{transform:scale(1.25);opacity:.5}}
 @media (max-width:360px){.situ-dots{display:none}.situ-nav [data-situ-go="1"]{white-space:normal;text-align:center;line-height:1.2}}
 
+/* css/app-dir.css */
+/* =====================================================================
+   Abysse Academy 2.17 · mise en scène des aventures (js/views/scene-dir.js)
+   ===================================================================== */
+.dir{position:relative;display:block;height:clamp(210px,min(64vw,54vh),440px);margin:0 calc(-1*var(--sp-5)) var(--sp-1);overflow:hidden;background:#06233C;isolation:isolate;border-radius:var(--r-xl) var(--r-xl) 0 0;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.dir.end{border-radius:var(--r-lg);margin:0 0 var(--sp-3)}
+.dir-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.story-scene.has-dir .ep-lurk{display:none}
+.dir::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 60%,rgba(0,8,20,.5));z-index:1}
+.dir.z-deck::after,.dir.z-quay::after,.dir.z-beach::after,.dir.z-shore::after,.dir.z-club::after,.dir.z-poolside::after{background:radial-gradient(130% 100% at 50% 40%,transparent 70%,rgba(0,8,20,.35))}
+
+/* Couches et caméra */
+.dir-world{transform-origin:50% 50%}
+.dir .dir-far{transform:translate(calc(var(--tx,0)*-5px),calc(var(--ty,0)*-3px));transition:transform .4s ease-out}
+.dir .dir-acts{transform:translate(calc(var(--tx,0)*4px),calc(var(--ty,0)*2px));transition:transform .4s ease-out}
+.dir.ascent .dir-acts{transition:none}
+.cam-down{animation:dirDown 1.1s cubic-bezier(.2,.7,.2,1) both}
+.cam-up{animation:dirUp 1.1s cubic-bezier(.2,.7,.2,1) both}
+.cam-in{animation:dirIn .9s cubic-bezier(.2,.7,.2,1) both}
+.cam-splash{animation:dirSplash 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes dirDown{from{transform:translateY(-42px) scale(1.06)}to{transform:none}}
+@keyframes dirUp{from{transform:translateY(42px) scale(1.06)}to{transform:none}}
+@keyframes dirIn{from{transform:scale(1.08);opacity:.4}to{transform:none;opacity:1}}
+@keyframes dirSplash{0%{transform:scale(1.15);filter:blur(6px) brightness(1.6)}60%{filter:blur(0) brightness(1.1)}100%{transform:none;filter:none}}
+
+/* Ambiance */
+.dir-ray{animation:dirRay 7s ease-in-out infinite alternate}
+@keyframes dirRay{from{opacity:.15}to{opacity:.55}}
+.dir-sun{fill:#FFF3B0;filter:drop-shadow(0 0 8px #FFE27A)}
+.dir-wave{animation:dirWave 3.2s linear infinite}
+@keyframes dirWave{to{transform:translateX(20px)}}
+.dir-snow{animation:dirSnow 14s linear infinite}
+@keyframes dirSnow{from{transform:translate(0,10px)}to{transform:translate(-24px,-60px)}}
+.dir-school{animation:dirSchool 26s linear infinite}
+@keyframes dirSchool{from{transform:translateX(0)}to{transform:translateX(calc(-100% - 900px))}}
+.dir-weed,.dir-gorg{transform-box:fill-box;transform-origin:50% 100%;animation:dirSway 4s ease-in-out infinite alternate}
+@keyframes dirSway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.dir-flag{transform-box:fill-box;transform-origin:0 50%;animation:dirFlag 1.4s ease-in-out infinite alternate}
+@keyframes dirFlag{to{transform:scaleX(.86) skewY(4deg)}}
+.dir-boat{animation:dirRock 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.dir-boat.far{animation-duration:4s}
+@keyframes dirRock{from{transform:rotate(-1deg) translateY(0)}to{transform:rotate(1deg) translateY(2px)}}
+.dir-fmk text{font:700 8px var(--font-mono,monospace);fill:#fff;opacity:.55}
+.dir-thermo{animation:dirTh 3s ease-in-out infinite alternate}
+@keyframes dirTh{to{transform:translateY(4px);opacity:.6}}
+
+/* Personnages */
+.dir-bob{animation:dirBob 3.4s ease-in-out infinite alternate;animation-delay:var(--ph,0s)}
+@keyframes dirBob{from{transform:translateY(-2px)}to{transform:translateY(3px)}}
+.z-deck .dir-bob,.z-club .dir-bob{animation:none}
+.dir-act.lost{opacity:.35;filter:blur(1.2px)}
+.dir-act.shiver .dir-bob{animation:dirShiver .12s linear infinite}
+@keyframes dirShiver{0%{transform:translate(0,0)}50%{transform:translate(.8px,-.6px)}100%{transform:translate(-.6px,.4px)}}
+.dir-act.sway .dir-bob{animation:dirSwayD 3s ease-in-out infinite alternate}
+@keyframes dirSwayD{from{transform:rotate(-4deg) translateY(-3px)}to{transform:rotate(5deg) translateY(4px)}}
+.dir-act.rise .dir-bob{animation:dirRise 2.6s ease-in-out infinite alternate}
+@keyframes dirRise{from{transform:translateY(8px)}to{transform:translateY(-10px)}}
+.dir-act.alarm{filter:drop-shadow(0 0 6px #FF4D4D)}
+.dir-act.me{filter:drop-shadow(0 0 3px rgba(62,230,240,.55))}
+.dir-bb{fill:#E8FBFF;fill-opacity:.75;stroke:#fff;stroke-opacity:.5;stroke-width:.4;animation:dirBub 3s linear infinite;animation-delay:var(--d,0s)}
+.dir-bb.fast{animation-duration:1.4s}
+.dir-bb.big{animation-duration:1.1s}
+@keyframes dirBub{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(6px,-90px);opacity:0}}
+.dir-hose{stroke-dasharray:4 0}
+.dir-cr.boss{filter:drop-shadow(0 0 10px var(--glow));animation:dirLurk 6s ease-in-out infinite alternate}
+.dir-cr.boss.k-far{opacity:.32;filter:blur(1px) drop-shadow(0 0 8px var(--glow))}
+.dir-cr.boss.k-near{opacity:.85}
+.dir-cr.boss.k-face{opacity:1;animation:dirFace 4s ease-in-out infinite alternate}
+@keyframes dirLurk{from{transform:translate(0,0)}to{transform:translate(-26px,8px)}}
+@keyframes dirFace{from{transform:scale(1)}to{transform:scale(1.05) translateY(-4px)}}
+.dir-cr:not(.boss){animation:dirCr 5s ease-in-out infinite alternate}
+@keyframes dirCr{to{transform:translate(-10px,-4px)}}
+.dir-dolph{animation:dirDolph 9s linear infinite}
+@keyframes dirDolph{from{transform:translateX(0)}to{transform:translateX(-140%)}}
+
+/* Effets */
+.dir-cur path{stroke:#E8FBFF;stroke-opacity:.45;stroke-width:1.2;stroke-linecap:round;animation:dirCur 1.6s linear infinite}
+@keyframes dirCur{from{transform:translateX(-80px);opacity:0}30%{opacity:1}to{transform:translateX(110vw);opacity:0}}
+.dir.ev-current .dir-act.dv{transform:skewX(-3deg)}
+.dir-murk circle{fill:#8A7A5A;opacity:.38;animation:dirMurk 5s ease-in-out infinite alternate}
+@keyframes dirMurk{to{transform:translate(14px,-8px);opacity:.55}}
+.dir-dark{fill:#00050C;opacity:.86}
+.ev-dark .dir-dark{animation:dirFlick 2.2s steps(2) infinite}
+@keyframes dirFlick{0%,60%{opacity:.86}70%{opacity:.95}80%{opacity:.8}100%{opacity:.92}}
+.dir-flash{opacity:0;animation:dirFlash 5s linear infinite}
+@keyframes dirFlash{0%,88%,100%{opacity:0}90%{opacity:.7}92%{opacity:0}94%{opacity:.4}}
+.dir.ev-narco .dir-world{animation:dirNarco 6s ease-in-out infinite alternate}
+@keyframes dirNarco{from{filter:saturate(1) hue-rotate(0)}to{filter:saturate(1.5) hue-rotate(25deg) blur(.4px)}}
+.dir.st-ok.ev-narco .dir-world{animation:none}
+.dir-hit{position:absolute;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 0 3px rgba(255,77,77,.9),inset 0 0 60px rgba(255,40,40,.55);animation:dirHit 1.2s ease-out both}
+@keyframes dirHit{0%{opacity:1}100%{opacity:.25}}
+.dir.st-bad,.dir.st-conseq,.dir.st-to{animation:dirShake .4s}
+@keyframes dirShake{25%{transform:translateX(-5px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+.dir.ev-air.st-q::before,.dir.ev-panic.st-q::before,.dir.ev-flow.st-q::before,.dir.ev-limp.st-q::before,.dir.ev-rise.st-q::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 50px rgba(255,50,50,.45);animation:dirAlarm 1.1s ease-in-out infinite alternate}
+@keyframes dirAlarm{from{opacity:.25}to{opacity:1}}
+
+/* Noms, émoticônes, bulles, légende */
+.dir-ov,.dir-says{position:absolute;inset:0;pointer-events:none;z-index:3}
+.dir-tag{position:absolute;transform:translate(-50%,0);padding:1px 7px;border-radius:999px;font:700 10px/1.4 var(--font-body,system-ui);color:#fff;background:rgba(3,18,34,.62);border:1px solid color-mix(in srgb,var(--c) 70%,transparent);white-space:nowrap;letter-spacing:.02em}
+.dir-tag.me{background:#FFD23F;color:#1A1300;border-color:#FFE98A;box-shadow:0 0 10px rgba(255,210,63,.6)}
+.dir-emo{position:absolute;transform:translate(var(--ax,-50%),-100%);display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 5px;border-radius:999px;font:800 11px/1.2 var(--font-body,system-ui);color:#fff;background:#0E6BA8;box-shadow:0 4px 14px rgba(0,0,0,.4);white-space:nowrap;animation:dirPop .5s .3s cubic-bezier(.3,1.6,.5,1) both}
+.dir-emo svg{width:14px;height:14px}
+.dir-emo.bad{background:#D93636;animation:dirPop .5s .3s cubic-bezier(.3,1.6,.5,1) both,dirPulse 1s 1s ease-in-out infinite alternate}
+.dir-emo.warn{background:#C77A12}
+.dir-emo.ok{background:#1E9E5A}
+.dir-emo.up svg{transform:rotate(-90deg)}
+.dir-emo.info{background:#2F5D8A}
+@keyframes dirPop{from{transform:translate(var(--ax,-50%),-60%) scale(.3);opacity:0}to{transform:translate(var(--ax,-50%),-100%) scale(1);opacity:1}}
+@keyframes dirPulse{to{box-shadow:0 0 0 5px rgba(255,77,77,.3),0 4px 14px rgba(0,0,0,.4)}}
+.dir-say{position:absolute;transform:translate(var(--ax,-50%),-100%);max-width:min(64%,330px);width:max-content;padding:6px 10px 7px;border-radius:14px;background:#FDFEFF;color:#0B1726;box-shadow:0 6px 22px rgba(0,0,0,.38);font:500 12.5px/1.32 var(--font-body,system-ui);opacity:0;animation:dirSayIn .45s var(--in) cubic-bezier(.3,1.4,.5,1) forwards,dirSayOut .3s var(--out) ease-in forwards;border-top:3px solid var(--c)}
+.dir-say.last{animation:dirSayIn .45s var(--in) cubic-bezier(.3,1.4,.5,1) forwards}
+.dir-say::after{content:"";position:absolute;bottom:-7px;left:var(--tail,50%);width:12px;height:12px;background:#FDFEFF;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.dir-say.low{transform:translate(var(--ax,-50%),0)}
+.dir-say.low::after{bottom:auto;top:-7px}
+.dir-say.off{transform:none;left:8px!important;top:8px!important}
+.dir-say.off::after{display:none}
+.dir-say.me{background:#E6FBFF}.dir-say.me::after{background:#E6FBFF}
+.dir-say b{display:block;font:800 10px/1.3 var(--font-body,system-ui);text-transform:uppercase;letter-spacing:.06em;color:color-mix(in srgb,var(--c) 60%,#0B1726)}
+.dir-say b i{font-style:normal;font-weight:600;text-transform:none;opacity:.7}
+@keyframes dirSayIn{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@keyframes dirSayOut{to{opacity:0;scale:.9}}
+.dir-caps{position:absolute;left:8px;bottom:8px;z-index:4;pointer-events:none;max-width:calc(100% - 110px)}
+.dir-cap{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;font:800 11px/1.2 var(--font-body,system-ui);letter-spacing:.04em;text-transform:uppercase;color:#fff;background:rgba(3,18,34,.75);border-left:3px solid #9ED8F0;animation:dirCap .5s .15s both}
+.dir-cap svg{width:14px;height:14px}
+.dir-cap.bad{border-color:#FF4D4D;background:rgba(80,8,8,.8)}
+.dir-cap.warn{border-color:#FFB020}
+.dir-cap.ok{border-color:#3DDC97;background:rgba(6,60,34,.82)}
+.dir-cap.info{border-color:#5CE1E6}
+@keyframes dirCap{from{transform:translateX(-20px);opacity:0}to{transform:none;opacity:1}}
+.dir-map{position:absolute;right:8px;bottom:8px;z-index:4;display:grid;justify-items:end;gap:1px;padding:4px 6px 3px;border-radius:8px;background:rgba(3,18,34,.6);pointer-events:none}
+.dir-map svg{width:84px;height:34px;display:block}
+.dir-map b{font:700 10px/1 var(--font-mono,monospace);color:#E8FBFF}
+.story-scene.has-dir .ep-chap{z-index:5}
+
+/* Mouvement réduit */
+.dir.rm *,.reduce-motion .dir *{animation:none!important;transition:none!important}
+.dir.rm .dir-say,.reduce-motion .dir .dir-say{opacity:0}
+.dir.rm .dir-say.last,.reduce-motion .dir .dir-say.last{opacity:1}
+@media (prefers-reduced-motion:reduce){.dir *{animation:none!important}.dir .dir-say{opacity:0}.dir .dir-say.last{opacity:1}}
+@media (max-width:420px){.dir-say{font-size:11.5px;max-width:72%}.dir-tag{font-size:9px}.dir-emo{font-size:10px}.dir-cap{font-size:10px}.dir-map svg{width:64px;height:28px}}
+.story-scene.has-dir .aw-hud{margin-top:0}
+.dir-heli{animation:dirHeli 3s ease-in-out infinite alternate}
+@keyframes dirHeli{from{transform:translate(-6px,-2px)}to{transform:translate(8px,3px)}}
+.dir-rotor{transform-box:fill-box;transform-origin:50% 50%;animation:dirRotor .18s linear infinite}
+@keyframes dirRotor{50%{transform:scaleX(.2)}}
+.dir-blink{animation:dirBlink .6s steps(2) infinite}
+@keyframes dirBlink{50%{fill:#E5484D}}
+/* Événement rare : cadre doré */
+.dir.rare{box-shadow:inset 0 0 0 2px #FFD23F,inset 0 0 46px rgba(255,210,63,.38)}
+.dir.rare::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(120% 80% at 50% 0%,rgba(255,214,102,.22),transparent 60%)}
+/* Étiquettes reprises de l'ancienne coupe : incident (haut gauche), en direct (haut droite) */
+.dir .aw-inc{z-index:5;top:8px;left:8px}
+.dir .aw-rec{z-index:5;top:8px;right:8px;left:auto;bottom:auto}
+
 </style>
 </head>
 <body>
@@ -4081,7 +4235,7 @@ window.AA={BUNDLED:true};
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.19.1";
+  AA.VERSION = "2.20.0";
   AA.NAME = "Abysse Academy";
 
   /* Réglages de déploiement. googleClientId : identifiant client OAuth « Application Web »
@@ -17265,6 +17419,794 @@ window.AA={BUNDLED:true};
   });
 })();
 
+/* js/views/scene-dir.js */
+/* =====================================================================
+   Abysse Academy 2.17 · mise en scène des aventures (AA.dir)
+   La scène animée raconte ce que dit le texte : chaque scène montre les
+   personnages de l'aventure (toi, ton binôme, le guide, le DP sur le
+   bateau…), le lieu (bateau, quai, plage, bord de fosse, sous l'eau, au
+   palier, en surface), la mise en situation (panne d'air, essoufflement,
+   narcose, froid, oreilles, remontée trop rapide, plongeur perdu, malaise
+   à bord…) et la façon dont elle se règle quand tu choisis le bon geste
+   (partage d'air, remontée contrôlée, oxygène…). Les répliques
+   apparaissent en bulles au-dessus de celui qui parle.
+
+   Mise en scène pilotée par les données :
+   - auto(s, id, n) déduit tout du texte de la scène (lieu, personnages,
+     situation, victime, résolution, décor, créatures) ;
+   - une scène peut tout préciser ou corriger avec un champ « st » :
+       st: {
+         z:  "deck" | "quay" | "beach" | "poolside" | "shore" | "club" |
+             "surf" | "shallow" | "palier" | "deep" | "pool",   (lieu)
+         bot: 1 | 0,                    (fond visible)
+         who: ["me", "sam", …],         (personnages présents, dans l'ordre)
+         add: { rem: { name: "Rémi", place: "water" } },   (figurants)
+         a:  { sam: { p: "panic", x: 40, y: 120, f: -1, sc: .9, e: "air" } },
+                                        (pose, position, regard, émoticône)
+         ev: { k: "air", who: "sam" },  (situation avant la réponse)
+         ok: { k: "share", who: "sam" },(résolution après la bonne réponse)
+         fx: ["current", "murk", "dark", "cold", "storm", "night", "narco"],
+         props: ["para", "line", "o2", "heli", "phone", "slate", "ladder"],
+         cr: [{ sh: "grouper", x: 120, y: 190, sc: 1 }],   (créatures)
+         boss: "far" | "near" | "face" | "hide",           (quêtes des boss)
+         cap: "Légende de la situation", say: [["sam", "Réplique"]]
+       }
+   - AA.dir.spec(s, id, n, fb) renvoie la mise en scène finale (testée).
+
+   Rendu : un SVG dont la largeur suit le cadre (jamais coupé), une
+   couche HTML pour les noms, les émoticônes, les bulles et la légende.
+   Les animations suivent « Réduire les animations ».
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, u = AA.u, t = AA.t, C = AA.content, fx = AA.fx, esc = u.esc, V = AA.views || {};
+  const D = (AA.dir = {});
+  const reduced = () => (AA.a11y && AA.a11y.reduced ? AA.a11y.reduced() : false);
+  const H = 240;
+  const f1 = x => (Math.round(x * 10) / 10).toString();
+  const rad = a => a * Math.PI / 180;
+  const hash = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const rnd = seed => () => { seed = (seed + 0x6D2B79F5) >>> 0; let x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+  const norm = s => String(s || "").toLowerCase().replace(/[’']/g, "'");
+  const mix = (a, b, k) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, "0")).join(""); };
+
+
+
+  /* ---------- Personnages ---------- */
+  const SKIN = ["#F1C7A5", "#E0AC84", "#C98E66", "#9A6644", "#6E4630", "#F5D0B5"];
+  const HAIR = ["#2B1D14", "#5A3A22", "#C9A15E", "#1A1A1A", "#8C4A2F", "#D8D2C8"];
+  const ACC = [["#FF7A45", "#F2C230"], ["#B48CFF", "#C9D3DD"], ["#4ADE80", "#E5484D"], ["#FF5FA2", "#F2C230"], ["#FFD166", "#5B8DEF"], ["#5EEAD4", "#F97316"], ["#F472B6", "#94A3B8"]];
+  const BOATR = /directeur|directrice|\bDP\b|pilote|gonfleu|sœur|soeur|surveill|capitaine/i;
+  function castOf(s) {
+    if (s._dir) return s._dir;
+    const L = [], hs = hash(s.id);
+    L.push({ k: "me", name: t("dir.me"), me: 1, place: s.roleK === "dp" ? "boat" : "water", acc: "#3EE6F0", tank: "#FFD23F", skin: SKIN[hs % SKIN.length], hair: HAIR[hs % HAIR.length], role: s.role || "" });
+    Object.entries(s.cast || {}).forEach(([k, lab], i) => {
+      const parts = String(lab).split(","), name = parts[0].trim(), role = parts.slice(1).join(",").trim(), h = hash(k + name), P = ACC[(i + hs) % ACC.length];
+      L.push({ k, name, role, place: BOATR.test(role) || k === "dp" ? "boat" : "water", acc: P[0], tank: P[1], skin: SKIN[h % SKIN.length], hair: HAIR[(h >> 3) % HAIR.length],
+        dp: /directeur|directrice|\bDP\b/i.test(role) || k === "dp", pilot: /pilote|capitaine/i.test(role), kid: /\b1[0-2] ans|enfant/i.test(role) });
+    });
+    return (s._dir = { L, by: Object.fromEntries(L.map(a => [a.k, a])) });
+  }
+  const actorOf = (s, k, add) => castOf(s).by[k] || (add && add[k] ? Object.assign({ k, acc: ACC[hash(k) % ACC.length][0], tank: ACC[hash(k) % ACC.length][1], skin: SKIN[hash(k) % SKIN.length], hair: HAIR[hash(k) % HAIR.length], place: "water" }, add[k]) : null);
+
+  /* ---------- Lecture du texte : lieu, situation, victime ---------- */
+  const LAND = ["deck", "quay", "beach", "poolside", "shore", "club"];
+  const isLand = z => LAND.includes(z);
+  function zoneOf(s, n, T) {
+    const d = n.depth || 0, site = s.site || "mer";
+    if (d === 0 && s.roleK === "dp") return /port|quai/.test(T) && !/mouillage/.test(T) ? "quay" : "deck";
+    if (d > 0) {
+      if (site === "fosse") return "pool";
+      if (d <= 6 && /palier|parachute|houle/.test(T)) return "palier";
+      return d <= 4 ? "shallow" : "deep";
+    }
+    if (/gonflage|vestiaire|\bclub\b|salle|local/.test(T)) return "club";
+    if (/bassin|fosse|petit bain/.test(T) || site === "fosse") return "poolside";
+    if (/berge/.test(T) || site === "lac") return "shore";
+    if (/plage|lagon/.test(T)) return "beach";
+    if (/ponton|quai|\bport\b|au port/.test(T) && !/sur le bateau|à bord/.test(T)) return "quay";
+    if (/surface|dans l'eau|tenue par|clapot|en attendant le bateau|fait surface|à 20 m du bateau/.test(T) && !/à bord|sur le bateau|hiss|sur le pont/.test(T)) return "surf";
+    return "deck";
+  }
+  /* Situation : la première qui correspond, dans cet ordre. */
+  const EV = [
+    ["net", /fil de pêche|filet/],
+    ["air", /plus d'air|tranche la gorge|panne d'air|n'a plus d'air|chute à vue|je n'ai plus d'air/],
+    ["flow", /débit continu|fuse|torrent de bulles|colonne de bulles|givre/],
+    ["limp", /s'effondre|ne répond (plus|pas)(?! à)|inconscient|tête bascule|ne respire/],
+    ["panic", /panique|s'écarquill|veut monter|arracher son détendeur|gestes rapides|pousse sur ses palmes/],
+    ["breath", /essouffl|respire (très |trop )?vite|petites bouffées|bulles sortent en continu|respire vite|crispé/],
+    ["narco", /narcose|euphori|rit dans son détendeur|rit, te montre|regard vide|l'air absent|ne répond plus à (tes|ses) signes|tout te fait rire|fixe le bleu|longtemps à répondre|pensées aussi|tout semble lent|vision se rétrécit|lèvres tremblent|plane/],
+    ["ear", /oreille|tympan|sinus|front, au-dessus/],
+    ["unwell", /fourmis|douleur|mal (à|au|aux) |démangeaisons|marbrures|fatigué|faible|soif|nausée|pâle|serre fort|en larmes|stressée|serre ton bras/],
+    ["cold", /grelott|frisson|le froid te gagne|il fait 2/],
+    ["mask", /masque se remplit|eau dans son masque|filet d'eau|laisse entrer l'eau|vide son masque|ne retrouve plus (son|l')embout|lâche l'embout|tâtonne derrière|bu la tasse/],
+    ["rise", /monte sans|remonte seule|monte doucement|au-dessus de vous|remontée rapide|montes trop vite|plus en plus vite|vitesse excessive|tire vers le haut|gonfle tout seul|se met à gonfler|monte, descend/],
+    ["sink", /tu coules|te fait couler|descends un peu trop vite|palme fort pour descendre|vont bientôt toucher|kilos de trop/],
+    ["lost", /a disparu|n'est plus derrière|ne sont pas en surface|perdus?\b|décroche/],
+    ["boat", /bruit de moteur|moteur grandit/],
+    ["storm", /orage|grondement/],
+    ["dark", /lampe.*(clignote|éteint|faiblit)|il fait noir|noir autour|jaunit/],
+    ["murk", /vase|plus rien ne se voit|ne vois plus tes mains/],
+    ["comp", /bipe|alarme|ordinateur.*(clignote|noir|affiche|annonce|demande)|ne disent pas la même|annonce plus de paliers|affiche un palier|analyseur/],
+    ["gauge", /manomètre|\d+ ?bar\b/],
+    ["current", /courant (forcit|tire|monte|vous pousse)|dérivez|emporté par le courant|sans avancer|le bout tire/]
+  ];
+  const SECOND = /\b(tu|ton|ta|tes)\b|\bt'/g;
+  const CREAT = [["octopus", /poulpe|pieuvre/], ["grouper", /mérou|gardien/], ["moray", /murène/], ["crab", /crabe/], ["conger", /congre/], ["ray", /\braie\b/], ["barracuda", /barracuda/], ["sunfish", /poisson-lune/], ["jelly", /méduse/], ["turtle", /tortue/], ["dolphin", /dauphin/]];
+
+  /* Qui vit la situation ? Le nom le plus proche avant le mot-clé ; « tu, ton » = toi ; « je » d'une réplique = celui qui parle. */
+  function victimOf(T, idx, present, n, text) {
+    if (n.who && text && /\bj'|\bje\b|\bmoi\b|\bmon\b|\bma\b/.test(norm(text)) && present.some(a => a.k === n.who) && norm(text).indexOf(T.slice(idx, idx + 6)) >= 0) return n.who;
+    let best = null, bi = -1;
+    present.forEach(a => { if (a.me) return; const nm = norm(a.name); let i = T.lastIndexOf(nm, idx); if (i < 0 && T.indexOf(nm) >= 0 && T.indexOf(nm) < idx + 60) i = T.indexOf(nm) - 200; if (i > bi) { bi = i; best = a.k; } });
+    let m, pi = -1; SECOND.lastIndex = 0; while ((m = SECOND.exec(T)) && m.index <= idx) pi = m.index;
+    if (pi > bi || (!best && pi >= 0)) return "me";
+    return best || "me";
+  }
+
+  /* Ce que donne le bon choix, d'après son texte. */
+  function okKind(txt, ev) {
+    const g = norm(txt);
+    if (/octopus|détendeur de secours|second détendeur|lui donne|donner mon|lui tends mon|son octopus|sur ton octopus/.test(g)) return "share";
+    if (/oxygène|inhalateur|haute concentration|o₂/.test(g)) return "o2";
+    if (/latérale|\bpls\b/.test(g)) return "pls";
+    if (/appel|cross|\b15\b|\b112\b|\b196\b|vhf|radio|alerte/.test(g)) return "phone";
+    if (/parachute/.test(g)) return "para";
+    if (/saisi|prends? .*bras|par le bras|le tiens|la tiens|tenir|sangle|contrôle|attrape|par son gilet|le rattrape|la rattrape|face à (lui|elle)/.test(g)) return "hold";
+    if (/purge/.test(g)) return "purge";
+    if (/équilibr|pince|souffle doucement|valsalva|remonte d'un mètre|remonter d'un mètre/.test(g)) return "ear";
+    if (/lampe de secours/.test(g)) return "light";
+    if (/rocher|à l'abri|près du fond|demi-tour/.test(g) && ev === "current") return "shelter";
+    if (/regroup|on se retrouve|minute|cherche|tour d'horizon|tour sur moi/.test(g) && ev === "lost") return "regroup";
+    if (/palier/.test(g)) return "palier";
+    if (/remont/.test(g)) return "ascend";
+    if (/descend|descente/.test(g)) return "descend";
+    if (/distance|observe|regarde|sans (le|la|les) toucher/.test(g)) return "watch";
+    if (/signe|ça va|rond/.test(g)) return "sign";
+    return "calm";
+  }
+  const signOf = txt => { const g = norm(txt); return /ne va pas|problème|\?/.test(g) ? "q" : /remont|pouce lev|monte/.test(g) ? "up" : /réserve|50 bar/.test(g) ? "res" : /stop|arrête/.test(g) ? "stop" : /descend/.test(g) ? "down" : "ok"; };
+
+  /* ---------- La mise en scène d'une scène ---------- */
+  const goodOf = n => (n.choices || []).find(c => c.ok && !c.br) || (n.choices || []).find(c => c.ok);
+  function auto(s, id, n, zf) {
+    const T = norm([n.scene, n.text, (n.talk || []).map(x => x[1]).join(" ")].join(" ")), TQ = T + " " + norm(n.q), site = s.site || "mer";
+    const cast = castOf(s), d = n.depth || 0, z = zf || zoneOf(s, n, norm(n.scene) || T);
+    /* Personnages présents : sous l'eau, la palanquée ; à terre ou à bord, tout le monde. */
+    let who = cast.L.filter(a => isLand(z) || z === "surf" ? true : a.place === "water").map(a => a.k);
+    if (z === "surf") who = cast.L.filter(a => a.place === "water").map(a => a.k).concat(cast.L.filter(a => a.place === "boat").map(a => a.k));
+    if (z === "pool") who = cast.L.filter(a => a.place === "water").map(a => a.k);
+    const present = who.map(k => cast.by[k]).filter(Boolean);
+    const sp = { z, d, site, who, a: {}, fx: [], props: [], cr: [], bot: 0 };
+    /* Fond visible */
+    const mx = Math.max(10, ...Object.values(s.nodes).map(x => x.depth || 0));
+    sp.bot = z === "pool" || (d > 0 && (d >= mx * .8 || /fond|sable|herbier|épave|pont|cale|gorgone|rocher|faille|pied du|salle|jarre|genoux|hélice|posidonie|tombant/.test(T))) ? 1 : 0;
+    if (site === "grotte" && d > 0 && /grotte|salle|sortie|lampe/.test(T)) sp.fx.push("dark");
+    /* Situation */
+    let ev = null;
+    if (n.rescue) {
+      const R = norm(n.rescue.steps.map(x => x.t).join(" ") + " " + T);
+      ev = { k: /plus d'air|octopus|détendeur/.test(R) ? "air" : /inconscient|ne répond/.test(R) ? "limp" : "panic" };
+      const m = present.find(a => !a.me && T.indexOf(norm(a.name)) >= 0); ev.who = m ? m.k : (present.find(a => !a.me) || {}).k || "me";
+    } else {
+      for (const [k, re] of EV) {
+        const m = re.exec(T); if (!m) continue;
+        if (k === "gauge" && (ev || isLand(z) || z === "surf")) continue;
+        if (isLand(z) && /current|murk|dark|storm/.test(k)) continue;
+        if (k === "current") { sp.fx.push("current"); if (!ev) ev = { k, who: null }; continue; }
+        if (k === "murk") { sp.fx.push("murk"); if (!ev) ev = { k, who: null }; continue; }
+        if (k === "dark") { if (!sp.fx.includes("dark")) sp.fx.push("dark"); sp.fx.push("flicker"); if (!ev) ev = { k, who: victimOf(T, m.index, present, n, n.text) }; continue; }
+        if (k === "storm") { sp.fx.push("storm"); if (!ev) ev = { k, who: null }; continue; }
+        if (ev) continue;
+        if (isLand(z) && !/unwell|limp|cold|ear|comp|net/.test(k)) continue;
+        if (z === "surf" && !/unwell|limp|cold|ear|breath|panic|air|lost|boat|storm/.test(k)) continue;
+        ev = { k, who: victimOf(T, m.index, present, n, n.text) };
+        if (k === "gauge") { const b = /(\d+) ?bar/.exec(T); ev.bar = b ? +b[1] : null; }
+      }
+    }
+    if (ev && ev.who && !who.includes(ev.who)) ev.who = "me";
+    if (ev) sp.ev = ev;
+    if (/froid|°c|grelott/.test(T) && (site === "lac" || /froid|grelott|1[0-4] °c|[0-9] °c/.test(T)) && d > 0) sp.fx.push("cold");
+    if (site === "lac" && d >= 8) sp.fx.push("thermo");
+    if (/nuit|soir|19 h|20 h/.test(T) && isLand(z) && site !== "fosse") sp.fx.push("dusk");
+    /* Créatures */
+    if (!isLand(z)) CREAT.forEach(([sh, re]) => { if (re.test(T) && !(sh === "grouper" && /^boss-/.test(s.id) && /gardien/.test(T) && !/mérou/.test(T))) sp.cr.push({ sh }); });
+    if (sp.cr.length && !ev) sp.ev = { k: "animal", who: null };
+    /* Accessoires */
+    if (/parachute/.test(T)) sp.props.push("para");
+    { const m = /(\S+) respire sur (?:ton|mon) octopus/.exec(T); const sh = m && castOf(s).L.find(x => !x.me && norm(x.name) === m[1]); if (sh) sp.share = sh.k; }
+    if (/oxygène|o₂/.test(T) && isLand(z)) sp.props.push("o2");
+    if (/hélicoptère/.test(T)) sp.props.push("heli");
+    if (/pompiers|secours arrivent|arrivée des secours/.test(T)) sp.props.push("rescue");
+    if (/radio|téléphone|alerte|médecin régulateur|alerter/.test(TQ) && isLand(z)) sp.props.push("phone");
+    if (/ardoise|cahier|carte|calcul|fiche|briefing/.test(T) || n.calc) sp.props.push("slate");
+    if (/bout|mouillage|ligne/.test(T) && (z === "deep" || z === "shallow" || z === "palier")) sp.props.push("line");
+    if (/jarre/.test(T)) sp.props.push("jar");
+    if (n.calc && !sp.ev) sp.ev = { k: "calc", who: "me" };
+    if (!sp.ev && /briefing/.test(T)) sp.ev = { k: "brief", who: n.who || null };
+    /* Résolution */
+    const g = goodOf(n);
+    if (n.rescue) sp.ok = { k: sp.ev && sp.ev.k === "air" ? "share" : "ascend", who: sp.ev ? sp.ev.who : null };
+    else if (n.calc) sp.ok = { k: "done", who: "me" };
+    else if (g) { const k = okKind(g.t, sp.ev && sp.ev.k); sp.ok = { k, who: sp.ev && sp.ev.who && sp.ev.who !== "me" ? sp.ev.who : (present.find(a => !a.me && a.place === "water") || {}).k || null, sign: k === "sign" ? signOf(g.t) : null }; }
+    return sp;
+  }
+
+  /* Mise en scène finale : auto + champ st de la scène + état de la réponse. */
+  function spec(s, id, n, fb) {
+    const nst = n.st || {}, dz = s.stage && s.stage.z && !(n.depth > 0) ? s.stage.z : null;
+    const st = Object.assign({}, dz ? { z: dz } : {}, nst);
+    const A = auto(s, id, n, st.z);
+    const sp = Object.assign({}, A, st, { a: Object.assign({}, st.a || {}), fx: (st.fx || A.fx).slice(), props: (st.props || A.props).slice(), cr: (st.cr || A.cr).slice() });
+    if (st.add) sp.who = sp.who.concat(Object.keys(st.add).filter(k => !sp.who.includes(k)));
+    if (st.ev === 0) delete sp.ev;
+    if (st.far) sp.who = sp.who.filter(k => k !== st.far.k);
+    if (st.ok === 0) delete sp.ok;
+    sp.state = !fb ? "q" : fb.to ? "to" : fb.slip ? "slip" : fb.ok ? "ok" : (n.calc || n.rescue) ? "ok" : (n.choices && n.choices[fb.i] && n.choices[fb.i].go) ? "conseq" : "bad";
+    if ((n.calc || n.rescue) && fb && !fb.ok) sp.state = "bad";
+    if (fb && !fb.to && n.choices && n.choices[fb.i]) sp.pick = n.choices[fb.i];
+    return sp;
+  }
+  D.spec = spec; D.auto = auto; D.castOf = castOf;
+
+  /* ---------- Dessins : plongeur (de profil, tête à droite, à plat) ---------- */
+  const SUIT = "#141A24", HOOD = "#10151E", GLOVE = "#1A1F28";
+  /* Poses : angle du corps (négatif = tête en haut), bras près [épaule, coude], bras loin, battement, bulles, gilet gonflé. */
+  const POSE = {
+    swim: { a: -4, arm: [100, -85], arm2: [112, -92], kick: 1.7, bub: 1 },
+    hover: { a: -14, arm: [92, -105], arm2: [104, -98], kick: 3.2, bub: 1 },
+    down: { a: -62, arm: [35, -73], arm2: [100, -90], kick: 0, bub: 1 },
+    up: { a: -70, arm: [-18, -26], arm2: [96, -94], kick: 4, bub: 1 },
+    palier: { a: -58, arm: [10, -60], arm2: [98, -96], kick: 3.6, bub: 1 },
+    sign: { a: -10, arm: [8, -14], arm2: [104, -98], kick: 2.6, bub: 1 },
+    give: { a: -12, arm: [22, -40], arm2: [104, -98], kick: 2.6, bub: 1 },
+    recv: { a: -12, arm: [35, -73], arm2: [104, -98], kick: 2.6, bub: 1 },
+    hold: { a: -18, arm: [-2, -6], arm2: [14, -12], kick: 2.4, bub: 1 },
+    air: { a: -30, arm: [28, -118], arm2: [96, -92], kick: 2, bub: 0 },
+    flow: { a: -28, arm: [-30, -40], arm2: [96, -92], kick: 2, bub: 3 },
+    panic: { a: -78, arm: [-40, -30], arm2: [-70, 30], kick: .6, bub: 3, wave: 1 },
+    breath: { a: -24, arm: [92, -105], arm2: [104, -98], kick: 1, bub: 2 },
+    narco: { a: -6, arm: [70, 10], arm2: [88, 6], kick: 0, bub: 1, sway: 1 },
+    limp: { a: 18, arm: [80, 4], arm2: [95, 2], kick: 0, bub: 0 },
+    cold: { a: -30, arm: [70, -140], arm2: [80, -140], kick: 0, bub: 1, shiver: 1 },
+    ear: { a: -55, arm: [35, -73], arm2: [100, -90], kick: 3, bub: 1 },
+    mask: { a: -40, arm: [20, -75], arm2: [100, -90], kick: 2.6, bub: 1 },
+    look: { a: -22, arm: [60, -40], arm2: [104, -98], kick: 2, bub: 1, scan: 1 },
+    surf: { a: -80, arm: [96, -60], arm2: [104, -98], kick: 3, bub: 0, bcd: 1 },
+    surfok: { a: -80, arm: [-60, -70], arm2: [104, -98], kick: 3, bub: 0, bcd: 1 },
+    wave: { a: -80, arm: [-80, -10], arm2: [104, -98], kick: 2, bub: 0, bcd: 1, wave: 1 },
+    sink: { a: -50, arm: [92, -105], arm2: [104, -98], kick: 1, bub: 1 },
+    kneel: { a: -82, arm: [60, -60], arm2: [80, -80], kick: 0, bub: 1, knee: 1 },
+    slate: { a: -16, arm: [40, -70], arm2: [60, -60], kick: 3, bub: 1, slate: 1 }
+  };
+  const limb = (sx, sy, a1, a2, L1, L2) => { const ex = sx + L1 * Math.cos(rad(a1)), ey = sy + L1 * Math.sin(rad(a1)); return { ex, ey, hx: ex + L2 * Math.cos(rad(a1 + a2)), hy: ey + L2 * Math.sin(rad(a1 + a2)) }; };
+  function armSvg(a, col, w, acc) {
+    const L = limb(11, 2.5, a[0], a[1], 11, 10);
+    return `<path d="M11 2.5L${f1(L.ex)} ${f1(L.ey)}L${f1(L.hx)} ${f1(L.hy)}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${f1(L.hx)}" cy="${f1(L.hy)}" r="2.6" fill="${GLOVE}" stroke="${acc}" stroke-width=".6"/>`;
+  }
+  function legSvg(y0, fin, acc, far) {
+    const ax = -41, ay = y0 + 1;
+    return `<path d="M-11 ${y0}L-27 ${y0 + 1.6}L${ax} ${ay}" stroke="${far ? "#0D1219" : SUIT}" stroke-width="${far ? 5 : 5.6}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M${ax + 1} ${ay - 2.4}L${ax - 21} ${ay - 5.5}Q${ax - 25} ${ay + .6} ${ax - 21} ${ay + 6.2}L${ax + 1} ${ay + 2.6}Z" fill="${far ? "#0B1016" : fin}"/>${far ? "" : `<path d="M${ax - 2} ${ay - 2}L${ax - 20} ${ay - 4.6}" stroke="${acc}" stroke-width=".9" opacity=".8"/>`}`;
+  }
+  function diverSvg(o, R) {
+    const P = POSE[o.p] || POSE.swim, kick = P.kick && !R ? P.kick : 0, bcd = P.bcd;
+    const kickA = (ph) => kick ? `<animateTransform attributeName="transform" type="rotate" values="-7 -11 0;8 -11 0;-7 -11 0" dur="${kick}s" begin="${ph}s" repeatCount="indefinite"/>` : "";
+    const knee = P.knee ? `<path d="M-11 1L-2 14L-18 18" stroke="${SUIT}" stroke-width="5.6" fill="none" stroke-linecap="round"/><path d="M-18 18l-20 -1 -1 6 21 0z" fill="${o.fin}"/>` : "";
+    const legs = P.knee ? knee : `<g>${kickA(-(o.ph || 0))}${legSvg(-1.5, o.fin, o.acc, 1)}</g><g>${kickA(-(o.ph || 0) - kick / 2)}${legSvg(2, o.fin, o.acc, 0)}</g>`;
+    const armA = P.wave && !R ? `<animateTransform attributeName="transform" type="rotate" values="-14 11 2.5;16 11 2.5;-14 11 2.5" dur=".7s" repeatCount="indefinite"/>` : "";
+    const scan = P.scan && !R ? `<animateTransform attributeName="transform" type="rotate" values="-6 22 -1;8 22 -1;-6 22 -1" dur="2.4s" repeatCount="indefinite"/>` : "";
+    return `${legs}
+      <g opacity=".95">${armSvg(o.arm2 || P.arm2, "#0D1219", 4.2, o.acc)}</g>
+      <rect x="-17" y="-15.5" width="29" height="8.6" rx="4.3" fill="${o.tank}"/><rect x="-15" y="-14.3" width="25" height="1.7" rx=".85" fill="#fff" opacity=".38"/><path d="M12 -13.6h3v-2.4h2.6v4.8h-5.6z" fill="#8A96A3"/>
+      <path d="M-14 -6.5Q0 -9 13 -7Q20 -1 15 6.5Q0 9.5 -14 6.5Q-17 0 -14 -6.5Z" fill="${SUIT}"/>
+      <path d="M-12 2.8Q0 4.8 13 2.8" stroke="${o.acc}" stroke-width="1.7" fill="none" opacity=".95"/>
+      <path d="${bcd ? "M-11 -10Q2 -13 14 -10L15.5 7Q2 10.5 -11 7Z" : "M-9 -8Q2 -9.6 12 -8L13 5Q2 7 -9 5Z"}" fill="#2A3342"/><rect x="-5" y="${bcd ? 1 : 0}" width="9" height="4" rx="1.5" fill="${o.acc}" opacity=".9"/>
+      <g>${scan}<circle cx="22.5" cy="-1" r="6.3" fill="${HOOD}"/><path d="M24.4 -5.9h6a1.7 1.7 0 0 1 1.7 1.7v3.5a1.7 1.7 0 0 1 -1.7 1.7h-6z" fill="#8FE0FF" stroke="${o.acc}" stroke-width=".9"/><path d="M26 -4.7h2.8" stroke="#fff" stroke-width=".8" opacity=".85"/>
+      <path d="M15 -13Q24 -14.5 27.6 -3L28.4 2" stroke="#1E2228" stroke-width="1.5" fill="none"/><rect x="27" y="1.4" width="4.4" height="3.5" rx="1.2" fill="#2B2F36"/></g>
+      ${P.slate ? `<rect x="22" y="6" width="11" height="8" rx="1.2" fill="#F2F5F7" stroke="#9AA7B4" stroke-width=".6" transform="rotate(-20 27 10)"/>` : ""}
+      <g>${armA}${armSvg(o.arm || P.arm, SUIT, 4.6, o.acc)}</g>`;
+  }
+  /* Position monde d'un point du plongeur (pour les bulles, les noms, les bulles de dialogue). */
+  const toWorld = (o, x, y) => { const a = rad(o.ang), S = o.sc, F = o.f || 1; return [o.x + F * S * (x * Math.cos(a) - y * Math.sin(a)), o.y + S * (x * Math.sin(a) + y * Math.cos(a))]; };
+
+  /* ---------- Personne debout (bateau, quai, plage, bord du bassin) ---------- */
+  const SPOSE = { stand: [96, -10], point: [-8, -6], wave: [-70, -20], clip: [62, -84], phone: [-110, -150], kneel: [40, 0], sit: [70, -30], down: [96, -10] };
+  function personSvg(o, R) {
+    const a = SPOSE[o.p] || SPOSE.stand, suit = o.dry ? (o.dp ? "#F3F5F7" : o.pilot ? "#2F6FB0" : "#5D6B7E") : SUIT, pants = o.dry ? (o.dp ? "#22324A" : "#2B3442") : SUIT;
+    const sit = o.p === "sit", kneel = o.p === "kneel";
+    const legs = sit ? `<path d="M-2 -22L10 -21L11 -4" stroke="${pants}" stroke-width="5.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 -22L13 -20L15 -3" stroke="${pants}" stroke-width="5.4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`
+      : kneel ? `<path d="M-2 -22L4 -10L-12 -2" stroke="${pants}" stroke-width="5.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 -22L12 -12L12 0" stroke="${pants}" stroke-width="5.4" fill="none" stroke-linecap="round" opacity=".85"/>`
+      : `<path d="M-2.5 -26L-3.5 -1" stroke="${pants}" stroke-width="5.2" stroke-linecap="round"/><path d="M2.5 -26L3.5 -1" stroke="${pants}" stroke-width="5.2" stroke-linecap="round" opacity=".85"/><path d="M-6 0h6M1 0h6" stroke="#1B222C" stroke-width="2.6" stroke-linecap="round"/>`;
+    const dy = sit ? 14 : kneel ? 10 : 0;
+    const L = limb(4, -40 + dy, a[0], a[1], 10.5, 10), L2 = limb(-3, -40 + dy, 100, -8, 10.5, 10);
+    const wave = o.p === "wave" && !R ? `<animateTransform attributeName="transform" type="rotate" values="-16 4 ${-40 + dy};14 4 ${-40 + dy};-16 4 ${-40 + dy}" dur=".8s" repeatCount="indefinite"/>` : "";
+    const tank = o.tank && !o.dry ? `<rect x="-13" y="${-47 + dy}" width="7.5" height="22" rx="3.4" fill="${o.tank}"/><path d="M-11 ${-47 + dy}v-3h3v3" fill="#8A96A3"/>` : "";
+    const head = `<circle cx="1" cy="${-51 + dy}" r="6.2" fill="${o.skin}"/>${o.dp || o.pilot ? `<path d="M-5.6 ${-53 + dy}Q1 ${-61 + dy} 7 ${-53 + dy}L11 ${-52 + dy}L-5.6 ${-52 + dy}Z" fill="${o.dp ? "#E5484D" : "#1E3A5F"}"/>` : o.dry ? `<path d="M-5.8 ${-52 + dy}Q-4 ${-59 + dy} 2 ${-58.4 + dy}Q7 ${-58 + dy} 7 ${-53 + dy}Q2 ${-55 + dy} -1 ${-54 + dy}Q-3 ${-50 + dy} -5.8 ${-49 + dy}Z" fill="${o.hair}"/>` : `<path d="M-5.6 ${-51 + dy}Q-5 ${-59 + dy} 1.5 ${-58.6 + dy}Q7.6 ${-58 + dy} 7.2 ${-51 + dy}L5 ${-51.5 + dy}Q1 ${-55 + dy} -3 ${-51 + dy}Z" fill="${HOOD}"/>`}
+      <circle cx="4.4" cy="${-51.6 + dy}" r=".9" fill="#1B222C"/>${o.me ? "" : ""}`;
+    const prop = o.p === "clip" ? `<rect x="${f1(L.hx - 3)}" y="${f1(L.hy - 7)}" width="8" height="10" rx="1" fill="#F2E8CF" stroke="#8B7355" stroke-width=".7"/>` : o.p === "phone" ? `<rect x="${f1(L.hx - 1.5)}" y="${f1(L.hy - 3)}" width="3.4" height="6" rx="1" fill="#1B222C"/>` : "";
+    return `<g transform="translate(0 0)">${tank}${legs}
+      <path d="M-3 ${-40 + dy}L${f1(L2.ex)} ${f1(L2.ey)}L${f1(L2.hx)} ${f1(L2.hy)}" stroke="${o.dry ? mix(suit, "#000000", .25) : "#0D1219"}" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+      <path d="M-7 ${-44 + dy}Q0 ${-47.5 + dy} 7.2 ${-44 + dy}L6.4 ${-25 + dy}Q0 ${-23 + dy} -6.4 ${-25 + dy}Z" fill="${suit}"/>${o.dry ? "" : `<path d="M5.6 ${-43 + dy}L5 ${-27 + dy}" stroke="${o.acc}" stroke-width="1.8"/>`}
+      ${o.dp ? `<text x="-4.2" y="${-32 + dy}" font-size="5.4" font-weight="800" fill="#E5484D">DP</text>` : ""}
+      ${head}<g>${wave}<path d="M4 ${-40 + dy}L${f1(L.ex)} ${f1(L.ey)}L${f1(L.hx)} ${f1(L.hy)}" stroke="${o.dry ? suit : SUIT}" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${f1(L.hx)}" cy="${f1(L.hy)}" r="2.3" fill="${o.skin}"/>${prop}</g></g>`;
+  }
+  /* Victime allongée (bateau, quai) : masque à oxygène possible. */
+  function lyingSvg(o) {
+    return `<g><path d="M-30 -5Q-6 -9 16 -6L18 2Q-6 4 -30 2Z" fill="${o.dry ? "#5D6B7E" : SUIT}"/>${o.dry ? "" : `<path d="M-28 -1H16" stroke="${o.acc}" stroke-width="1.4"/>`}
+      <path d="M-30 -2L-52 -1" stroke="${o.dry ? "#2B3442" : SUIT}" stroke-width="5.6" stroke-linecap="round"/><path d="M-30 1L-51 3" stroke="${o.dry ? "#2B3442" : SUIT}" stroke-width="5.2" stroke-linecap="round" opacity=".85"/>
+      <circle cx="24" cy="-3" r="6" fill="${o.skin}"/>${o.o2 ? `<path d="M26 -6.5q5 1 5 4.5t-5 4.5z" fill="#7FE3A8" opacity=".9"/><path d="M31 -2Q40 2 46 0" stroke="#7FE3A8" stroke-width="1.4" fill="none"/>` : ""}
+      ${o.pls ? `<path d="M6 -6L14 -14L20 -10" stroke="${o.dry ? "#5D6B7E" : SUIT}" stroke-width="4" fill="none" stroke-linecap="round"/>` : `<path d="M8 -4L14 4" stroke="${o.dry ? "#5D6B7E" : SUIT}" stroke-width="4" stroke-linecap="round"/>`}</g>`;
+  }
+
+  /* ---------- Décors ---------- */
+  function seaColors(site, d) {
+    const P = (AA.story && AA.story.PAL && AA.story.PAL[site]) || { sea: ["#2EC1DC", "#127AA6", "#031B36"] };
+    const k = Math.min(1, d / 42);
+    return { top: mix(P.sea[0], P.sea[1], Math.min(1, k * 1.25)), bot: mix(P.sea[1], P.sea[2], Math.min(1, .35 + k * .8)), sky: (P.sky || ["#7DD3F0", "#D8F4FB"]), bed: P.bed || "#0E2B3F" };
+  }
+  function boatSvg(cx, y, L, o) {
+    o = o || {};
+    const x0 = cx - L / 2, x1 = cx + L / 2, cab0 = cx + L * .08, cab1 = cx + L * .36;
+    const rail = Array.from({ length: Math.floor(L / 26) }, (_, i) => `<path d="M${f1(x0 + 14 + i * 26)} ${y}v-11"/>`).join("");
+    return `<g class="dir-boat ${o.cls || ""}">
+      <path d="M${f1(x0 - 6)} ${y}L${f1(x1 + 10)} ${y}L${f1(x1 - 14)} ${y + 30}Q${f1(cx)} ${y + 36} ${f1(x0 + 8)} ${y + 28}Z" fill="#F4F7F9"/>
+      <path d="M${f1(x0 - 3)} ${y + 8}L${f1(x1 + 6)} ${y + 8}" stroke="#2F6FB0" stroke-width="4"/><path d="M${f1(x0 + 4)} ${y + 22}Q${f1(cx)} ${y + 30} ${f1(x1 - 10)} ${y + 22}" stroke="#C9D3DD" stroke-width="1.4" fill="none"/>
+      <rect x="${f1(cab0)}" y="${y - 34}" width="${f1(cab1 - cab0)}" height="34" rx="4" fill="#E9EEF2"/><rect x="${f1(cab0 + 6)}" y="${y - 28}" width="${f1((cab1 - cab0) * .38)}" height="11" rx="2" fill="#2B4A66"/><rect x="${f1(cab0 + (cab1 - cab0) * .52)}" y="${y - 28}" width="${f1((cab1 - cab0) * .38)}" height="11" rx="2" fill="#2B4A66"/>
+      <path d="M${f1(cab0 - 2)} ${y - 34}h${f1(cab1 - cab0 + 4)}" stroke="#C9D3DD" stroke-width="3"/>
+      <path d="M${f1(cab1 - 8)} ${y - 34}v-26" stroke="#3A4654" stroke-width="1.6"/><g class="dir-flag"><path d="M${f1(cab1 - 8)} ${y - 60}h16l-5 5 5 5h-16z" fill="#fff"/><path d="M${f1(cab1)} ${y - 60}h8l-5 5 5 5h-8z" fill="#1E4FB8"/></g>
+      <g stroke="#B7C2CC" stroke-width="1.3">${rail}<path d="M${f1(x0 + 8)} ${y - 11}H${f1(cab0 - 4)}"/></g>
+      ${o.tanks !== false ? [0, 1, 2, 3].map(i => `<rect x="${f1(cab0 - 18 - i * 9)}" y="${y - 20}" width="7" height="20" rx="3.2" fill="${["#F2C230", "#C9D3DD", "#E5484D", "#5B8DEF"][i]}"/>`).join("") : ""}
+      <g stroke="#9AA7B4" stroke-width="1.6"><path d="M${f1(x0 + 6)} ${y}l-6 34M${f1(x0 + 14)} ${y}l-6 34"/>${[8, 16, 24, 32].map(k => `<path d="M${f1(x0 + 6 - k * .176)} ${y + k}h8"/>`).join("")}</g>
+      ${o.o2 ? `<g transform="translate(${f1(cab0 - 56)} ${y - 13})"><rect width="18" height="13" rx="2" fill="#F4F7F9" stroke="#E5484D" stroke-width="1.2"/><path d="M9 3v7M5.5 6.5h7" stroke="#E5484D" stroke-width="2"/><rect x="20" y="-12" width="6" height="25" rx="2.8" fill="#4ADE80"/><path d="M21 -12v-3h4v3" fill="#8A96A3"/></g>` : ""}</g>`;
+  }
+  function underBoat(cx, y, L) {
+    return `<g class="dir-hull"><path d="M${f1(cx - L / 2)} ${y}L${f1(cx + L / 2)} ${y}L${f1(cx + L / 2 - 14)} ${y + 22}Q${f1(cx)} ${y + 28} ${f1(cx - L / 2 + 8)} ${y + 20}Z" fill="#0A2235" opacity=".85"/><path d="M${f1(cx - L / 2 + 20)} ${y + 24}v-6M${f1(cx - L / 2 + 30)} ${y + 24}v-6" stroke="#0A2235" stroke-width="2"/></g>`;
+  }
+  function paraSvg(x, y, top) {
+    return `<g class="dir-para"><path d="M${f1(x)} ${f1(y)}L${f1(x + 6)} ${f1(top + 30)}" stroke="#F8FAFC" stroke-width=".8" stroke-dasharray="2 2"/><path d="M${f1(x - 2)} ${f1(top + 30)}q8 -34 16 0z" fill="#FF6B1A"/><path d="M${f1(x)} ${f1(top + 30)}q6 -24 12 0" fill="none" stroke="#FFD0A8" stroke-width=".8"/></g>`;
+  }
+  function decor(sp, W, r, R) {
+    const { z, site, d, bot } = sp, cx = W / 2, sc = seaColors(site, isLand(z) || z === "surf" ? 2 : d), out = { back: "", mid: "", front: "", sky: "" };
+    const ray = (x, w, op) => `<path class="dir-ray" style="animation-delay:-${f1(r() * 6)}s" d="M${f1(x)} 0h${f1(w)}l${f1(-w * 1.6)} ${H}h${f1(-w * 1.3)}z" fill="url(#dRay)" opacity="${f1(op)}"/>`;
+    const snow = n => Array.from({ length: n }, () => `<circle class="dir-snow" style="animation-delay:-${f1(r() * 14)}s;animation-duration:${f1(10 + r() * 10)}s" cx="${f1(r() * W)}" cy="${f1(r() * H)}" r="${f1(.5 + r() * 1.1)}"/>`).join("");
+    const fishes = (y0, n, col) => `<g class="dir-school" style="animation-delay:-${f1(r() * 20)}s">${Array.from({ length: n }, (_, i) => { const x = W + 20 + (i % 4) * 14 + r() * 8, y = y0 + Math.floor(i / 4) * 9 + r() * 6; return `<path d="M${f1(x)} ${f1(y)}q-6 -4 -12 0q6 4 12 0zm-12 0l-5 -3v6z" fill="${col}"/>`; }).join("")}</g>`;
+    const surfaceY = z === "deck" ? 172 : z === "surf" ? 118 : (z === "shallow" || z === "palier") ? 30 : z === "quay" ? 162 : z === "beach" ? 164 : z === "poolside" ? 122 : z === "shore" ? 150 : -1;
+    out.surfaceY = surfaceY;
+    if (z === "club") {
+      out.back = `<rect width="${W}" height="${H}" fill="#1F2A38"/><rect y="184" width="${W}" height="56" fill="#2A3646"/><path d="M0 184H${W}" stroke="#3A4A5E" stroke-width="2"/>
+        <rect x="${f1(cx - 150)}" y="40" width="64" height="44" rx="4" fill="#9ED8F0" opacity=".55"/><path d="M${f1(cx - 118)} 40v44M${f1(cx - 150)} 62h64" stroke="#1F2A38" stroke-width="3"/>
+        <g>${Array.from({ length: 7 }, (_, i) => `<rect x="${f1(cx + 60 + i * 12)}" y="128" width="9" height="56" rx="4" fill="${["#F2C230", "#C9D3DD", "#4ADE80", "#5B8DEF", "#F2C230", "#E5484D", "#C9D3DD"][i]}"/><path d="M${f1(cx + 62.5 + i * 12)} 128v-5h4v5" fill="#8A96A3"/>`).join("")}</g>
+        <rect x="${f1(cx + 40)}" y="80" width="70" height="40" rx="4" fill="#3C4C60"/><text x="${f1(cx + 46)}" y="96" font-size="7" fill="#9ED8F0">${/nitrox|analy/.test(sp.txt || "") ? "NITROX" : "GONFLAGE"}</text><circle cx="${f1(cx + 98)}" cy="106" r="7" fill="#1F2A38" stroke="#9ED8F0"/><path d="M${f1(cx + 98)} 106l4 -4" stroke="#FFD23F" stroke-width="1.4"/>`;
+      return out;
+    }
+    const sky = sp.fx.includes("storm") ? ["#3B4656", "#6B7787"] : sp.fx.includes("dusk") ? ["#3A2E5C", "#F2A65A"] : site === "lac" ? ["#AFC0C9", "#E3E9EC"] : sc.sky;
+    if (surfaceY > 0) {
+      out.sky = `<rect width="${W}" height="${surfaceY + 2}" fill="url(#dSky)"/>${site === "fosse" || z === "poolside" ? "" : `<circle class="dir-sun" cx="${f1(W - 46)}" cy="${f1(Math.min(30, surfaceY * .3))}" r="10"/>`}`;
+      if (sp.fx.includes("storm")) out.sky += `<rect class="dir-flash" width="${W}" height="${surfaceY}" fill="#fff"/>`;
+      out.skyC = sky;
+    }
+    if (z === "deck" || z === "surf" || z === "quay" || z === "beach" || z === "shore" || z === "poolside") {
+      const wy = surfaceY;
+      out.back += `<rect y="${wy}" width="${W}" height="${H - wy}" fill="url(#dSea)"/>`;
+      if (z !== "poolside") out.back += `<path d="M0 ${wy - 1}H${W}" stroke="#fff" stroke-opacity=".5"/>` + (site === "lac" ? `<g fill="#3E5A4F">${Array.from({ length: Math.ceil(W / 22) }, (_, i) => `<path d="M${i * 22 + 4} ${wy - 1}l7 -${12 + (i % 3) * 5} 7 ${12 + (i % 3) * 5}z"/>`).join("")}</g>` : `<path d="M0 ${wy - 1}Q${f1(W * .25)} ${wy - 8} ${f1(W * .5)} ${wy - 2}T${W} ${wy - 4}V${wy}H0Z" fill="#5B7A8C" opacity=".35"/>`);
+      out.front += `<path class="dir-wave" d="M-40 ${wy}${Array.from({ length: Math.ceil(W / 20) + 4 }, () => " q5 -3 10 0 t10 0").join("")} v4 H-40z" fill="#fff" opacity=".35"/>`;
+      out.back += fishes(wy + 50, 6, "rgba(255,255,255,.25)");
+    }
+    if (z === "quay") out.back += `<rect x="0" y="${surfaceY - 12}" width="${f1(cx + 30)}" height="${H}" fill="#9AA3AD"/><path d="M0 ${surfaceY - 12}H${f1(cx + 30)}" stroke="#C9D0D7" stroke-width="3"/>${Array.from({ length: 6 }, (_, i) => `<path d="M${f1(i * (cx + 30) / 6)} ${surfaceY - 10}V${H}" stroke="#87909A" stroke-width="1"/>`).join("")}<rect x="${f1(cx + 18)}" y="${surfaceY - 22}" width="6" height="10" rx="2" fill="#3A4654"/>`;
+    if (z === "beach") out.back += `<path d="M0 ${surfaceY - 22}Q${f1(cx * .6)} ${surfaceY - 18} ${f1(cx + 20)} ${surfaceY + 2}L${f1(cx + 60)} ${H}H0Z" fill="#E8D2A6"/><path d="M0 ${surfaceY - 22}Q${f1(cx * .6)} ${surfaceY - 18} ${f1(cx + 20)} ${surfaceY + 2}" stroke="#F5E6C4" stroke-width="2" fill="none"/>`;
+    if (z === "shore") out.back += `<path d="M0 ${surfaceY - 16}Q${f1(cx * .5)} ${surfaceY - 22} ${f1(cx + 10)} ${surfaceY}L${f1(cx + 40)} ${H}H0Z" fill="#4E5B4A"/><path d="M0 ${surfaceY - 16}Q${f1(cx * .5)} ${surfaceY - 22} ${f1(cx + 10)} ${surfaceY}" stroke="#DDE6EA" stroke-width="2.4" fill="none" opacity=".8"/>`;
+    if (z === "poolside") out.back = `<rect width="${W}" height="${surfaceY}" fill="#3A4E66"/><rect width="${W}" height="18" fill="#2A3A4E"/>${[.2, .5, .8].map(k => `<circle cx="${f1(W * k)}" cy="10" r="4" fill="#FFF6D0"/><path d="M${f1(W * k - 30)} 14L${f1(W * k)} 10L${f1(W * k + 30)} 14" fill="#FFF6D0" opacity=".15"/>`).join("")}
+        <rect y="${surfaceY}" width="${W}" height="${H - surfaceY}" fill="url(#dSea)"/>${Array.from({ length: Math.ceil(W / 18) }, (_, i) => `<path d="M${i * 18} ${surfaceY}V${H}" stroke="#fff" stroke-opacity=".07"/>`).join("")}${[0, 1, 2, 3, 4].map(i => `<path d="M0 ${surfaceY + 20 + i * 24}H${W}" stroke="#fff" stroke-opacity=".07"/>`).join("")}
+        <rect x="0" y="${surfaceY - 8}" width="${f1(cx - 30)}" height="${H}" fill="#C9D6DE"/><path d="M0 ${surfaceY - 8}H${f1(cx - 30)}" stroke="#E8F0F4" stroke-width="3"/><path d="M${f1(cx - 30)} ${surfaceY - 8}V${H}" stroke="#AFC0CA" stroke-width="2"/>
+        <g stroke="#B7C2CC" stroke-width="2" fill="none"><path d="M${f1(cx - 22)} ${surfaceY - 20}v40M${f1(cx - 14)} ${surfaceY - 20}v40"/><path d="M${f1(cx - 22)} ${surfaceY - 20}q4 -6 8 0"/></g>`;
+    if (sp.props.includes("rescue") && z === "deck" && !sp.props.includes("heli")) sp.props.push("heli");
+    if (sp.props.includes("heli")) out.sky += `<g transform="translate(${f1(W * .3)} 30)"><g class="dir-heli"><path d="M-26 0q0 -12 18 -12h14q14 0 16 12q-2 9 -16 9h-18q-14 0 -14 -9z" fill="#E5484D"/><path d="M6 -4h12v6h-12z" fill="#9ED8F0"/><path d="M-26 -2h-30l-4 -6h4l6 4h24z" fill="#E5484D"/><path class="dir-rotor" d="M-40 -16h80" stroke="#1B222C" stroke-width="2"/><path d="M-4 -12v-4" stroke="#1B222C" stroke-width="2"/><path d="M-16 9l-4 6h34l-4 -6" stroke="#1B222C" stroke-width="1.6" fill="none"/><path d="M0 9v${f1(70)}" stroke="#F2E8CF" stroke-width="1" stroke-dasharray="3 2"/></g></g>`;
+    if (sp.props.includes("rescue") && isLand(z) && z !== "deck") out.mid += `<g transform="translate(14 ${z === "quay" ? 150 : 128})"><rect x="0" y="-30" width="64" height="26" rx="3" fill="#D93636"/><rect x="40" y="-24" width="20" height="10" rx="2" fill="#9ED8F0"/><rect x="6" y="-22" width="28" height="3" fill="#fff"/><circle cx="14" cy="-3" r="5" fill="#1B222C"/><circle cx="50" cy="-3" r="5" fill="#1B222C"/><rect class="dir-blink" x="24" y="-35" width="10" height="5" rx="2" fill="#5B8DEF"/></g>`;
+    if (z === "deck") out.mid += boatSvg(cx, 150, Math.min(W - 30, 440), { o2: sp.props.includes("o2") });
+    if (z === "quay") out.mid += boatSvg(cx + Math.min(W * .35, 170), surfaceY - 8, Math.min(W * .55, 260), { cls: "far", o2: false });
+    if (z === "surf" && site !== "lac" && site !== "fosse") out.mid += `<g transform="translate(${f1(W - 92)} ${surfaceY - 4}) scale(.6)">${boatSvg(0, 0, 260, { cls: "far" })}</g>`;
+    if (z === "shallow" || z === "palier" || (z === "deep" && d <= 12)) {
+      /* Vu du dessous : surface qui scintille, coque du bateau, bout de mouillage. */
+      const sy = z === "deep" ? -40 : 30;
+      if (sy > 0) out.sky = `<rect width="${W}" height="${sy}" fill="url(#dSurf)"/><path class="dir-wave" d="M-40 ${sy}${Array.from({ length: Math.ceil(W / 20) + 4 }, () => " q5 3 10 0 t10 0").join("")}" stroke="#E8FBFF" stroke-width="1.4" fill="none" opacity=".7"/>`;
+      if (sy > 0 && site !== "lac" && site !== "fosse") out.back += underBoat(W * .68, sy - 6, Math.min(170, W * .4));
+      if (sp.props.includes("line") || z === "palier") out.back += `<path class="dir-line" d="M${f1(W * .62)} ${sy > 0 ? sy + 16 : 0}Q${f1(W * .6)} ${H * .6} ${f1(W * .64)} ${H}" stroke="#F2E8CF" stroke-width="1.6" fill="none"/>`;
+    }
+    /* Sous l'eau */
+    if (!isLand(z) && z !== "surf") {
+      const deepK = Math.min(1, d / 40);
+      out.back = `<rect width="${W}" height="${H}" fill="url(#dSea)"/>` + out.back;
+      if (z !== "pool") out.back += [.18, .42, .7, .9].map(k => ray(W * k, 18 + r() * 26, .5 * (1 - deepK * .8))).join("");
+      if (site === "tombant" || (site === "mer" && /tombant/.test(sp.txt || ""))) {
+        let p = `M${W} 0`; for (let y = 0; y <= H; y += 16) p += ` L${f1(W - 70 - r() * 26 - Math.sin(y / 40) * 10)} ${y}`;
+        out.back += `<path d="${p} L${W} ${H}Z" fill="${mix(sc.bed, "#000000", .15)}"/><path d="${p}" stroke="${mix(sc.top, "#ffffff", .15)}" stroke-opacity=".25" fill="none"/>`;
+        out.back += [0, 1, 2, 3].map(i => { const y = 30 + i * 52 + r() * 16, x = W - 86 - r() * 14; return `<path class="dir-gorg" style="animation-delay:-${f1(r() * 4)}s" d="M${f1(x)} ${f1(y)}q-14 -10 -10 -26M${f1(x)} ${f1(y)}q-4 -16 3 -24M${f1(x)} ${f1(y)}q-16 -2 -22 -14M${f1(x)} ${f1(y)}q-12 4 -20 -2" stroke="#E5484D" stroke-width="2" fill="none" stroke-linecap="round"/>`; }).join("");
+      }
+      if (site === "epave" && (bot || d >= 25)) {
+        const wy = bot ? 150 : 205, wx = cx - 40;
+        out.back += `<g class="dir-wreck"><path d="M${f1(wx - 160)} ${wy + 40}L${f1(wx - 130)} ${wy}H${f1(wx + 200)}L${f1(wx + 230)} ${wy + 30}V${H}H${f1(wx - 170)}Z" fill="#3A2A24"/><path d="M${f1(wx - 130)} ${wy}H${f1(wx + 200)}" stroke="#7A5A44" stroke-width="2"/>
+          ${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${f1(wx - 100 + i * 48)}" cy="${wy + 18}" r="5" fill="#120C0A" stroke="#6B4E3A" stroke-width="1.4"/>`).join("")}<path d="M${f1(wx + 120)} ${wy}l26 -90" stroke="#4A362C" stroke-width="5"/><path d="M${f1(wx - 40)} ${wy}v-24h50v24" fill="#2E211C"/>
+          ${bot ? `<g transform="translate(${f1(wx + 220)} ${wy + 34})"><circle r="5" fill="#8C6A3A"/>${[0, 120, 240].map(a => `<path d="M0 0q14 -8 18 4" fill="#A9824A" transform="rotate(${a})"/>`).join("")}</g>` : ""}
+          <path d="M${f1(wx - 120)} ${wy + 4}q4 -10 10 -14M${f1(wx + 60)} ${wy + 2}q-4 -12 4 -18" stroke="#E5484D" stroke-width="1.6" fill="none"/></g>`;
+      }
+      if (site === "fosse" || z === "pool") {
+        out.back += `${Array.from({ length: Math.ceil(W / 22) }, (_, i) => `<path d="M${i * 22} 0V${H}" stroke="#fff" stroke-opacity=".08"/>`).join("")}${Array.from({ length: 11 }, (_, i) => `<path d="M0 ${i * 22}H${W}" stroke="#fff" stroke-opacity=".08"/>`).join("")}
+          <g class="dir-fmk">${[5, 10, 15, 20].map(m => `<text x="${f1(W - 26)}" y="${f1(30 + (m - Math.max(0, d - 10)) * 9)}">${m} m</text>`).join("")}</g>`;
+      }
+      if (bot && site !== "fosse" && z !== "pool") {
+        let bed = `M0 ${H - 34}`; for (let x = 0; x <= W; x += 24) bed += ` L${x} ${f1(H - 30 - r() * 14)}`; bed += ` L${W} ${H}L0 ${H}Z`;
+        out.mid += `<path d="${bed}" fill="${site === "lac" ? "#2B3A30" : mix(sc.bed, "#C9B48A", site === "epave" || site === "grotte" ? .08 : .22)}"/>`;
+        out.mid += Array.from({ length: Math.ceil(W / 60) }, () => `<ellipse cx="${f1(r() * W)}" cy="${f1(H - 22 + r() * 10)}" rx="${f1(10 + r() * 18)}" ry="${f1(5 + r() * 6)}" fill="${mix(sc.bed, "#000000", .3)}"/>`).join("");
+        if (site !== "lac") out.mid += Array.from({ length: Math.ceil(W / 40) }, () => { const x = r() * W, h = 12 + r() * 20; return `<path class="dir-weed" style="animation-delay:-${f1(r() * 4)}s" d="M${f1(x)} ${H - 22}q${f1(-4 + r() * 8)} ${f1(-h / 2)} 0 ${f1(-h)}" stroke="#2F8F6A" stroke-width="2.2" fill="none" stroke-linecap="round"/>`; }).join("");
+        if (site === "lac") out.mid += `<path d="M${f1(W * .15)} ${H - 26}l18 -40l6 8l-4 -22M${f1(W * .15 + 18)} ${H - 66}l14 -6" stroke="#5A4A3A" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      }
+      if (sp.props.includes("jar")) out.mid += `<g transform="translate(${f1(cx + 70)} ${H - 40})"><path d="M-10 -24q-4 -6 2 -8h16q6 2 2 8q14 10 8 26q-6 12 -18 12t-18 -12q-6 -16 8 -26z" fill="#B0703C"/><ellipse cx="0" cy="-28" rx="7" ry="2.4" fill="#3A2412"/><circle cx="-2" cy="-27" r="1.4" fill="#FFD23F"/><circle cx="3" cy="-27" r="1.4" fill="#FFD23F"/></g>`;
+      if (site === "lac" && sp.fx.includes("thermo")) out.front += `<g class="dir-thermo"><rect y="${f1(H * .34)}" width="${W}" height="10" fill="#C9F0FF" opacity=".12"/><path d="M0 ${f1(H * .34 + 5)}Q${f1(W / 4)} ${f1(H * .34)} ${f1(W / 2)} ${f1(H * .34 + 5)}T${W} ${f1(H * .34 + 5)}" stroke="#E8FBFF" stroke-opacity=".35" fill="none"/></g>`;
+      if (site !== "fosse" && z !== "pool") out.back += fishes(60 + r() * 60, 7, "rgba(200,240,255,.28)");
+      out.front += `<g class="dir-snows" fill="#fff" opacity=".55">${snow(R ? 10 : 26)}</g>`;
+    }
+    return out;
+  }
+
+  /* ---------- Créatures ---------- */
+  function creatureSvg(c, W, i, boss) {
+    const sh = c.sh;
+    if (sh === "dolphin") {
+      return `<g class="dir-cr dir-dolph" style="--y:${f1(c.y || 80)}px"><path transform="translate(${f1(W + 40)} ${f1(c.y || 80)}) scale(-1.3 1.3)" d="M0 0q20 -14 46 -6q8 2 12 0l-4 6q-4 4 -12 4q-22 6 -42 -4zM18 -10l4 -10l6 10zM-2 0l-8 -6v12z" fill="#7C97AE"/></g>`;
+    }
+    const w = (c.sc || 1) * (boss ? 120 : sh === "jelly" ? 34 : 64), h = w * 80 / 120;
+    const x = c.x != null ? c.x : W - w - 14 - i * 30, y = c.y != null ? c.y : H - h - 18;
+    const svg = AA.creature(sh, c.colors || null, boss ? "premium dir-crs" : "dir-crs").replace("<svg ", `<svg x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" `);
+    return `<g class="dir-cr ${boss ? "boss " + (c.k || "") : ""} ${c.f === -1 ? "flip" : ""}" style="--glow:${c.glow || "#5CE1E6"};transform-origin:${f1(x + w / 2)}px ${f1(y + h / 2)}px">${svg}</g>`;
+  }
+
+  /* ---------- Placement des personnages ---------- */
+  const WATER_SLOTS = { me: [-40, 132], v: [42, 116], o: [[-118, 98, .86], [116, 150, .92], [-150, 160, .8], [150, 92, .78]] };
+  function layout(s, sp, W) {
+    const cast = castOf(s), cx = W / 2, spread = Math.min(1.15, Math.max(.7, (W - 70) / 300)), z = sp.z, R = [];
+    const add = sp.add || {};
+    const ppl = sp.who.map(k => actorOf(s, k, add)).filter(Boolean);
+    const victim = sp.ev && sp.ev.who && sp.ev.who !== "me" ? sp.ev.who : null;
+    const st = sp.state, ok = st === "ok" && sp.ok, evk = sp.ev ? sp.ev.k : null;
+    const okk = ok ? sp.ok.k : null, okWho = ok ? (sp.ok.who || victim) : null;
+    if (isLand(z)) {
+      /* À terre ou à bord : les plongeurs côté échelle (gauche), l'encadrement côté cabine (droite). */
+      const floor = z === "deck" ? 150 : z === "quay" ? 150 : z === "beach" ? 150 : z === "shore" ? 140 : z === "poolside" ? 114 : 184;
+      const left = ppl.filter(a => a.place !== "boat"), right = ppl.filter(a => a.place === "boat");
+      const span = z === "deck" ? Math.min(W - 60, 400) : z === "club" ? W - 80 : Math.min(cx + 10, 260);
+      const x0 = z === "deck" ? cx - span / 2 + 34 : z === "club" ? 40 : 30;
+      const order = left.concat(right), stepX = Math.min(62, (span - 40) / Math.max(1, order.length));
+      const inWater = z === "poolside" && (/dans l'eau|petit bain|t'attendent/.test(sp.txt || "") || st === "x");
+      order.forEach((a, i) => {
+        const lying = (sp.lie === a.k) || (a.k === (sp.ev || {}).who && (evk === "limp" || (evk === "unwell" && /allong|effondr/.test(sp.txt || "")))) || (okWho === a.k && (okk === "o2" || okk === "pls") && (evk === "limp" || evk === "unwell"));
+        let p = "stand";
+        if (a.dp && sp.props.includes("slate")) p = "clip";
+        if (sp.props.includes("phone") && (a.me && (okk === "phone" || evk !== "limp"))) p = "phone";
+        if (a.k === (sp.ev || {}).who && evk === "unwell") p = "sit";
+        if (sp.a && sp.a[a.k] && SPOSE[sp.a[a.k]]) p = sp.a[a.k];
+        const o = Object.assign({}, a, { kind: lying ? "lying" : "person", p, x: x0 + i * stepX + (a.place === "boat" && z === "deck" ? 30 : 0), y: floor, sc: z === "club" ? 1.3 : z === "deck" ? 1.3 : 1.2, dry: a.place === "boat" || z === "club" || (z === "quay" && !/combinaison/.test(sp.txt || "")), f: a.place === "boat" ? -1 : 1, tankOn: z === "deck" && sp.d === 0 });
+        if (lying) { o.o2 = sp.props.includes("o2") || okk === "o2" || (sp.lie === a.k && sp.props.includes("o2")); o.pls = okk === "pls"; o.y = floor - 3; o.x = Math.max(70, o.x); }
+        if (z === "poolside" && a.place === "water" && !a.me && inWater) { o.kind = "diver"; o.p = "surf"; o.x = cx + 20 + i * 40; o.y = floor + 22; o.sc = .8; o.ang = POSE.surf.a; }
+        R.push(o);
+      });
+      /* un rescapé allongé : quelqu'un s'agenouille à côté */
+      const ly = R.find(o => o.kind === "lying");
+      if (ly) ly.x = Math.max(70, Math.min.apply(null, R.map(o => o.x)) + 30);
+      if (ly) { const helper = R.find(o => o.me) || R.find(o => o !== ly); if (helper) { helper.p = sp.props.includes("phone") && !(okk === "o2") ? "phone" : "kneel"; helper.x = ly.x + 56; helper.f = -1; } }
+      if (ly) { const hp = R.find(o => o.kind !== "lying" && Math.abs(o.x - (ly.x + 56)) < 1); let nx = (hp ? hp.x : ly.x) + 46; R.filter(o => o !== ly && o !== hp && o.kind !== "diver").sort((a, b) => a.x - b.x).forEach(o => { o.x = Math.max(o.x, nx); nx = o.x + 44; }); }
+      if (sp.far) { const a = actorOf(s, sp.far.k, add); if (a) R.push(Object.assign({}, a, { kind: "diver", p: sp.far.p || "limp", x: W - 46, y: (z === "deck" ? 172 : 140) + 8, sc: .5, f: -1, farA: 1 })); }
+      return R;
+    }
+    if (z === "surf") {
+      const water = ppl.filter(a => a.place !== "boat");
+      water.forEach((a, i) => {
+        const slot = a.me ? -60 : [20, 80, -120, 130][R.length % 4];
+        let p = "surf";
+        if (a.k === (sp.ev || {}).who && (evk === "limp")) p = "limp";
+        else if (a.k === (sp.ev || {}).who && (evk === "breath" || evk === "panic")) p = "panic";
+        else if (a.me && (okk === "sign" || okk === "calm")) p = "surfok";
+        else if (/détresse|agite le bras/.test(sp.txt || "") && a.k === (sp.ev || {}).who) p = "wave";
+        R.push(Object.assign({}, a, { kind: "diver", p, x: Math.min(W - 190, cx + slot * spread), y: 132, sc: .92 }));
+      });
+      if (sp.site !== "lac" && sp.site !== "fosse") ppl.filter(a => a.place === "boat").forEach((a, i) => R.push(Object.assign({}, a, { kind: "person", p: a.dp && sp.props.includes("slate") ? "clip" : "stand", x: W - 150 + i * 30, y: 114, sc: .78, dry: 1, f: -1 })));
+      return R;
+    }
+    /* Sous l'eau */
+    const others = ppl.filter(a => !a.me && a.place !== "boat");
+    let oi = 0;
+    const base = z === "palier" ? "palier" : z === "shallow" && sp.d <= 2 ? "hover" : sp.ph === "desc" ? "down" : sp.ph === "rem" ? "up" : "swim";
+    ppl.filter(a => a.place !== "boat" || a.me).forEach(a => {
+      let x, y, sc = 1;
+      if (a.me) { x = WATER_SLOTS.me[0]; y = WATER_SLOTS.me[1]; }
+      else if (a.k === victim || (!victim && oi === 0 && others.length === 1)) { x = WATER_SLOTS.v[0]; y = WATER_SLOTS.v[1]; }
+      else { const sl = WATER_SLOTS.o[oi % 4]; oi++; x = sl[0]; y = sl[1]; sc = sl[2]; }
+      if (z === "palier" || z === "shallow") y = Math.max(y, 120);
+      if (sp.bot && y > 150) y = 150;
+      if (z === "pool" && sp.d >= 15) y = Math.min(y, 160);
+      R.push(Object.assign({}, a, { kind: "diver", p: base, x: cx + x * spread, y, sc }));
+    });
+    /* Situation (avant la réponse) */
+    const vic = R.find(o => o.k === (sp.ev || {}).who), me = R.find(o => o.me);
+    if (vic && sp.ev) {
+      const k = sp.ev.k, P = { air: "air", flow: "flow", panic: "panic", breath: "breath", narco: "narco", limp: "limp", cold: "cold", ear: "ear", mask: "mask", rise: "up", sink: "sink", unwell: "breath", net: "look" }[k];
+      if (P) vic.p = P;
+      if (k === "rise") { vic.y -= 62; vic.rise = 1; }
+      if (k === "sink") vic.y = Math.min(H - 40, vic.y + 26);
+      if (k === "lost" && !vic.me) { vic.lost = 1; vic.x = Math.min(W - 20, vic.x + 120); vic.sc = .55; }
+      if (k === "lost" && me) me.p = "look";
+      if (k === "comp" || k === "gauge" || k === "calc") { vic.p = k === "calc" ? "slate" : "sign"; }
+    }
+    if (sp.ev && sp.ev.k === "lost" && !vic && me) me.p = "look";
+    /* Partage d'air déjà en cours (st.share = clé du receveur) : ils restent liés quoi qu'il arrive. */
+    const shTg = sp.share && R.find(o => o.k === sp.share && !o.me);
+    if (shTg && me) { if (!vic || vic !== me) me.p = "give"; shTg.p = "recv"; shTg.x = me.x + 64 * me.sc; shTg.y = me.y - 14; shTg.f = -1; shTg.sc = Math.max(shTg.sc, .95); me.share = shTg; }
+    /* Résolution (après la bonne réponse) */
+    if (ok && me) {
+      const tg = R.find(o => o.k === okWho && !o.me);
+      if (tg) { tg.rise = 0; tg.lost = 0; tg.sc = Math.max(tg.sc, .95); }
+      if (okk === "share" && tg) { me.p = "give"; tg.p = "recv"; tg.x = me.x + 64 * me.sc; tg.y = me.y - 14; tg.f = -1; me.share = tg; }
+      else if (okk === "hold" && tg) { me.p = "hold"; tg.p = evk === "panic" ? "breath" : evk === "limp" ? "limp" : "hover"; tg.x = me.x + 36; tg.y = me.y - 4; tg.f = -1; }
+      else if (okk === "ascend" || okk === "palier") { R.forEach(o => { o.p = okk === "palier" ? "palier" : "up"; }); if (tg && evk === "air") { me.p = "give"; tg.p = "recv"; tg.x = me.x + 64; tg.y = me.y - 14; tg.f = -1; me.share = tg; } }
+      else if (okk === "descend") R.forEach(o => { o.p = "down"; });
+      else if (okk === "regroup" || okk === "shelter") R.forEach((o, i) => { o.lost = 0; o.p = "hover"; if (!o.me) { o.x = me.x + (i % 2 ? 46 : -46) * (1 + Math.floor(i / 2) * .6); o.y = me.y - 10 + (i % 2) * 12; o.sc = .95; } });
+      else if (okk === "sign" && tg) { me.p = "sign"; me.f = tg.x < me.x ? -1 : 1; }
+      else if (okk === "ear" || okk === "purge" || okk === "light" || okk === "calm" || okk === "watch" || okk === "done") { if (tg && /air|panic|breath|narco|cold|ear|mask|unwell/.test(evk || "")) tg.p = evk === "ear" ? "ear" : "hover"; if (okk === "ear" && me && sp.ev && sp.ev.who === "me") me.p = "ear"; }
+    }
+    if (shTg && me) { shTg.x = me.x + 64 * me.sc; shTg.y = me.y - 14; me.share = shTg; }
+    if ((st === "bad" || st === "conseq" || st === "to") && vic && sp.ev && /panic|air|breath|rise/.test(sp.ev.k)) vic.alarm = 1;
+    return R;
+  }
+
+  /* ---------- Bulles de dialogue ---------- */
+  const cut = (x, n) => { x = String(x || "").replace(/^«\s*|\s*»$/g, ""); return x.length > n ? x.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : x; };
+  /* Une phrase qui parle de quelqu'un à la 3e personne n'est pas une réplique. */
+  const isNarr = (s, k, x) => { const a = castOf(s).by[k], g = norm(x); return !!a && (g.indexOf(norm(a.name)) >= 0 || /^(il|elle|ses|son|sa) /.test(g)) && !/^«/.test(x.trim()); };
+  function lines(s, n, sp) {
+    const L = [];
+    if (sp.say) sp.say.forEach(x => L.push({ k: x[0], x: x[1] }));
+    else if (n.talk) n.talk.forEach(x => L.push({ k: x[0], x: x[1] }));
+    else if (n.who && n.text && !isNarr(s, n.who, n.text)) { const q = /«\s*([^»]+?)\s*»/.exec(n.text); L.push({ k: n.who, x: q && /»\s*\S/.test(n.text) ? q[1] : n.text.replace(/^«\s*|\s*»$/g, "") }); }
+    else if (n.text) { const m = /«\s*([^»]{12,})»/.exec(n.text); if (m) { const v = n.who || (sp.ev && sp.ev.who && sp.ev.who !== "me" ? sp.ev.who : null); if (v) L.push({ k: v, x: m[1] }); } }
+    if (sp.state === "ok" || sp.state === "conseq" || sp.state === "bad" || sp.state === "slip") {
+      const ch = sp.pick;
+      const after = [];
+      if (ch && ch.t) after.push({ k: "me", x: ch.t });
+      if (ch && ch.say) after.push({ k: ch.say[0], x: ch.say[1] });
+      return after.length ? after : L.slice(-1);
+    }
+    return L;
+  }
+
+  /* ---------- Assemblage ---------- */
+  const store = new Map(); let seq = 0, prevKey = "", prevDepth = null, prevZone = "";
+  function draw(s, n, sp, W, opts) {
+    const R = reduced(), r = rnd(hash(s.id + ":" + (opts.id || "")));
+    sp.txt = norm([n.scene, n.text, n.q].join(" "));
+    const dec = decor(sp, W, r, R), sc = seaColors(sp.site, isLand(sp.z) || sp.z === "surf" ? 3 : sp.d);
+    const actors = layout(s, sp, W);
+    actors.forEach((o, i) => { if (o.kind === "diver" && !isLand(sp.z) && sp.z !== "surf") o.sc *= 1.14; o.ph = (hash(o.k) % 100) / 60; if (o.kind === "diver") o.ang = (POSE[o.p] || POSE.swim).a; o.f = o.f || 1; o.fin = mix(o.acc, "#000000", .55); });
+    /* boss qui rôde */
+    let boss = "";
+    const fd = /^boss-/.test(s.id) && AA.games && AA.games.final ? AA.games.final(s.world) : null;
+    if (fd && sp.boss !== "hide" && !isLand(sp.z) && sp.z !== "surf") {
+      const k = sp.boss || (opts.prog > .75 ? "near" : "far");
+      const bw = k === "face" ? Math.min(W * .62, 300) : k === "near" ? 132 : 96;
+      const bx = k === "face" ? W / 2 - bw / 2 + 40 : W - bw - 6, by = k === "face" ? 40 : k === "near" ? 10 : 30;
+      boss = creatureSvg({ sh: fd.shape, colors: fd.colors, glow: fd.glow, x: bx, y: by, sc: bw / 120, k: "k-" + k }, W, 0, true);
+    }
+    const crs = sp.cr.map((c, i) => creatureSvg(c, W, i, false)).join("");
+    /* plongeurs et personnes */
+    const bubs = [], tags = [], emo = [];
+    const body = actors.map(o => {
+      if (o.kind === "lying") return `<g class="dir-act" transform="translate(${f1(o.x)} ${f1(o.y)}) scale(${o.f || 1} 1)">${lyingSvg(o)}</g>`;
+      if (o.kind === "person") return `<g class="dir-act ${o.me ? "me" : ""}" transform="translate(${f1(o.x)} ${f1(o.y)}) scale(${f1((o.f || 1) * o.sc)} ${f1(o.sc)})">${personSvg(Object.assign({}, o, { tank: o.tankOn ? o.tank : null }), R)}</g>`;
+      const P = POSE[o.p] || POSE.swim;
+      const g = `<g class="dir-act dv ${o.me ? "me" : ""} ${o.lost ? "lost" : ""} ${o.alarm ? "alarm" : ""} ${P.shiver ? "shiver" : ""} ${P.sway ? "sway" : ""} ${o.rise ? "rise" : ""}" style="--ph:-${f1(o.ph)}s">
+        <g class="dir-bob"><g transform="translate(${f1(o.x)} ${f1(o.y)}) scale(${f1(o.f * o.sc)} ${f1(o.sc)}) rotate(${o.ang})">${o.me ? `<circle cx="0" cy="0" r="34" fill="url(#dHalo)"/>` : ""}${diverSvg(o, R)}</g></g></g>`;
+      /* bulles d'air */
+      const nb = o.lost ? 1 : P.bub === 3 ? 9 : P.bub === 2 ? 6 : P.bub ? 3 : 0;
+      if (nb && (sp.z !== "surf")) { const [hx, hy] = toWorld(o, 30, 3); for (let i = 0; i < nb; i++) bubs.push(`<circle class="dir-bb ${P.bub >= 2 ? "fast" : ""}" style="--d:-${f1(i * (P.bub >= 2 ? .25 : .9) + o.ph)}s" cx="${f1(hx + (r() - .5) * 4)}" cy="${f1(hy)}" r="${f1((P.bub === 3 ? 1.8 : 1.2) + r() * 1.4)}"/>`); }
+      if (o.p === "flow") { const [vx, vy] = toWorld(o, 15, -15); for (let i = 0; i < 12; i++) bubs.push(`<circle class="dir-bb fast big" style="--d:-${f1(i * .14)}s" cx="${f1(vx + (r() - .5) * 8)}" cy="${f1(vy)}" r="${f1(1.6 + r() * 2.6)}"/>`); }
+      return g;
+    }).join("");
+    /* octopus partagé : flexible jaune entre les deux */
+    const hoses = actors.filter(o => o.share).map(o => { const [ax, ay] = toWorld(o, 6, 6), [bx, by] = toWorld(o.share, 29, 4); return `<path class="dir-hose" d="M${f1(ax)} ${f1(ay)}Q${f1((ax + bx) / 2)} ${f1(Math.max(ay, by) + 16)} ${f1(bx)} ${f1(by)}" stroke="#FFD23F" stroke-width="2" fill="none"/>`; }).join("");
+    /* noms, émoticônes */
+    actors.forEach(o => {
+      const top = o.kind === "diver" ? toWorld(o, 22, -14)[1] - 8 * o.sc : o.kind === "lying" ? o.y - 20 : o.y - 62 * o.sc - (o.p === "sit" ? -14 : o.p === "kneel" ? -10 : 0);
+      const hx = o.kind === "diver" ? toWorld(o, 14, 0)[0] : o.kind === "lying" ? o.x + (o.f || 1) * 18 : o.x;
+      o.hx = hx; o.top = top;
+      if (!o.lost) tags.push(`<span class="dir-tag ${o.me ? "me" : ""}" style="left:${f1(hx / W * 100)}%;top:${f1((o.kind === "diver" ? toWorld(o, 0, 12)[1] + 6 : o.y + 4) / H * 100)}%;--c:${o.acc}">${esc(o.me ? t("dir.me") : o.name)}</span>`);
+    });
+    const evk = sp.ev && sp.ev.k, vic = actors.find(o => sp.ev && o.k === sp.ev.who);
+    const emote = (o, ic, txt, cls) => { const x = Math.max(2, Math.min(98, o.hx / W * 100)); emo.push(`<span class="dir-emo ${cls || ""}" style="left:${f1(x)}%;top:${f1(Math.max(9, o.top / H * 100))}%;--ax:-${f1(x)}%">${AA.icon(ic)}<b>${esc(txt)}</b></span>`); };
+    const EMO = { air: ["tank", "air", "bad"], flow: ["tank", "flow", "bad"], panic: ["bolt", "panic", "bad"], breath: ["lungs", "breath", "warn"], narco: ["brain", "narco", "warn"], limp: ["heart", "limp", "bad"], unwell: ["heart", "unwell", "warn"],
+      cold: ["wave", "cold", "warn"], ear: ["sound", "ear", "warn"], mask: ["eye", "mask", "warn"], rise: ["balloon", "rise", "bad"], sink: ["scale", "sink", "warn"], lost: ["doubt", "lost", "warn"], comp: ["watch", "comp", "warn"], dark: ["bulb", "dark", "warn"], calc: ["calc", "calc", "info"], net: ["shield", "mask", "warn"] };
+    if (sp.state === "q" || sp.state === "bad" || sp.state === "conseq" || sp.state === "to" || sp.state === "slip") {
+      if (vic && EMO[evk]) { const E = EMO[evk]; emote(vic, E[0], t("dir.e." + E[1]), E[2]); }
+      else if (vic && evk === "gauge" && sp.ev.bar != null) emote(vic, "gauge", sp.ev.bar + " bar", sp.ev.bar <= 50 ? "bad" : "info");
+    } else if (sp.state === "ok") {
+      const me = actors.find(o => o.me);
+      const sg = sp.ok && sp.ok.sign, okk = sp.ok && sp.ok.k;
+      if (me) emote(me, okk === "share" ? "tank" : okk === "o2" ? "o2" : okk === "phone" ? "phone" : okk === "ascend" ? "next" : "check", sg ? t("dir.e." + sg) : t("dir.ok." + (okk || "done")), "ok" + (okk === "ascend" ? " up" : ""));
+    }
+    /* bulles de dialogue */
+    const L = lines(s, n, sp), byK = Object.fromEntries(actors.map(o => [o.k, o]));
+    const per = 2.9;
+    const said = L.map((l, i) => {
+      const o = byK[l.k], name = l.k === "me" ? t("dir.me") : ((actorOf(s, l.k, sp.add) || {}).name || l.k);
+      const off = !o, x = o ? Math.max(3, Math.min(97, o.hx / W * 100)) : 24, y = o ? Math.max(4, o.top / H * 100 - 14) : 4;
+      const tail = Math.max(6, Math.min(94, x));
+      const last = i === L.length - 1;
+      return `<div class="dir-say ${off ? "off" : ""} ${l.k === "me" ? "me" : ""} ${last ? "last" : ""} ${y < 14 ? "low" : ""}" style="left:${f1(x)}%;top:${f1(y)}%;--ax:-${f1(x)}%;--tail:${f1(tail)}%;--in:${f1(.5 + i * per)}s;--out:${f1(.5 + (i + 1) * per)}s;--c:${(o || actorOf(s, l.k, sp.add) || { acc: "#9ED8F0" }).acc}" data-i="${i}"><b>${esc(name)}${off ? ` · <i>${t("dir.boat")}</i>` : ""}</b><span>${esc(cut(l.x, 110))}</span></div>`;
+    }).join("");
+    /* légende : la mise en situation */
+    let cap = "";
+    const stt = sp.state;
+    if (stt === "ok") cap = `<span class="dir-cap ok">${AA.icon("check")} ${esc(sp.capOk || t("dir.ok." + ((sp.ok && sp.ok.k) || "done")))}</span>`;
+    else if (stt === "conseq") cap = `<span class="dir-cap bad">${AA.icon("bolt")} ${t("dir.conseq")}</span>`;
+    else if (stt === "bad") cap = `<span class="dir-cap bad">${AA.icon("x")} ${t("dir.bad")}</span>`;
+    else if (stt === "to") cap = `<span class="dir-cap bad">${AA.icon("timer")} ${t("dir.to")}</span>`;
+    else if (stt === "slip") cap = `<span class="dir-cap">${AA.icon("note")} ${t("dir.slip")}</span>`;
+    else if (sp.cap || evk) { const danger = /air|flow|panic|limp|rise|lost|storm|boat/.test(evk || ""); cap = `<span class="dir-cap ${danger ? "bad" : evk === "animal" || evk === "brief" || evk === "calc" ? "info" : "warn"}">${AA.icon(danger ? "bolt" : evk === "animal" ? "fish" : evk === "calc" ? "calc" : evk === "brief" ? "plan" : "info")} ${esc(sp.cap || t("dir.ev." + evk))}${vic && !vic.me && evk !== "animal" ? ` · ${esc(vic.name)}` : ""}</span>`; }
+    /* ambiance : effets */
+    const F = sp.fx, darkOn = F.includes("dark") && !isLand(sp.z);
+    const beams = darkOn ? actors.filter(o => o.kind === "diver" && !(F.includes("flicker") && o.k === (sp.ev || {}).who && stt !== "ok")).map(o => { const [hx, hy] = toWorld(o, 26, -2), dir = o.f || 1; return `<path d="M${f1(hx)} ${f1(hy - 3)}L${f1(hx + dir * 150)} ${f1(hy - 44)}L${f1(hx + dir * 150)} ${f1(hy + 40)}Z" fill="#000"/><circle cx="${f1(hx)}" cy="${f1(hy)}" r="22" fill="#000"/>`; }).join("") : "";
+    const fxs = (F.includes("current") ? `<g class="dir-cur">${Array.from({ length: 9 }, (_, i) => `<path style="animation-delay:-${f1(r() * 2)}s" d="M0 ${f1(20 + i * 24 + r() * 10)}h${f1(30 + r() * 50)}"/>`).join("")}</g>` : "")
+      + (F.includes("murk") ? `<g class="dir-murk">${Array.from({ length: 7 }, () => `<circle cx="${f1(r() * W)}" cy="${f1(80 + r() * 160)}" r="${f1(40 + r() * 50)}"/>`).join("")}</g>` : "")
+      + (darkOn ? `<mask id="dMask${seq}"><rect width="${W}" height="${H}" fill="#fff"/>${beams}</mask><rect class="dir-dark" width="${W}" height="${H}" mask="url(#dMask${seq})"/>` : "")
+      + (F.includes("cold") ? `<rect class="dir-cold" width="${W}" height="${H}" fill="url(#dCold)"/>` : "")
+      + (F.includes("storm") && !isLand(sp.z) ? `<rect class="dir-flash" width="${W}" height="${H}" fill="#fff"/>` : "");
+    const mini = opts.mini && !isLand(sp.z) ? miniMap(s, opts.c, n) : "";
+    const camCls = opts.cam || "";
+    const grad = `<defs>
+      <linearGradient id="dSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sp.z === "pool" || sp.z === "poolside" ? "#5BD6F0" : sc.top}"/><stop offset="1" stop-color="${sp.z === "pool" || sp.z === "poolside" ? "#1E7FC0" : sc.bot}"/></linearGradient>
+      <linearGradient id="dSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${(dec.skyC || sc.sky)[0]}"/><stop offset="1" stop-color="${(dec.skyC || sc.sky)[1]}"/></linearGradient>
+      <linearGradient id="dSurf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8FBFF"/><stop offset="1" stop-color="${sc.top}"/></linearGradient>
+      <linearGradient id="dRay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="dHalo"><stop offset="0" stop-color="#3EE6F0" stop-opacity=".28"/><stop offset="1" stop-color="#3EE6F0" stop-opacity="0"/></radialGradient>
+      <radialGradient id="dCold" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#CFF4FF" stop-opacity="0"/><stop offset="1" stop-color="#CFF4FF" stop-opacity=".45"/></radialGradient></defs>`;
+    const front = sp.z === "surf" || sp.z === "deck" || sp.z === "quay" || sp.z === "beach" || sp.z === "shore" ? `<rect y="${dec.surfaceY + 3}" width="${W}" height="${H - dec.surfaceY}" fill="${sc.top}" opacity="${sp.z === "surf" ? .5 : .35}"/>` : "";
+    seq++;
+    return `<svg class="dir-svg" viewBox="0 0 ${f1(W)} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${grad}
+      <g class="dir-world ${camCls}"><g class="dir-far">${dec.sky || ""}${dec.back}${boss}</g><g class="dir-midl">${dec.mid}${crs}</g>
+      <g class="dir-acts">${hoses}${body}<g class="dir-bbs">${bubs.join("")}</g></g>${front}${dec.front}${fxs}</g></svg>
+      <div class="dir-ov" aria-hidden="true">${tags.join("")}${emo.join("")}</div>
+      <div class="dir-says" ${said ? `role="log" aria-label="${t("aw2.fTalk")}"` : ""}>${said}</div>
+      ${cap ? `<div class="dir-caps">${cap}</div>` : ""}${mini}
+      ${sp.state === "bad" || sp.state === "conseq" || sp.state === "to" ? `<i class="dir-hit"></i>` : ""}`;
+  }
+
+  /* Mini-carte : profil réel de la plongée. */
+  function miniMap(s, c, n) {
+    if (!c || !c.trail) return "";
+    const ds = c.trail.map(p => p.d).concat([n.depth || 0]), mx = Math.max(10, s.lim || 0, ...Object.values(s.nodes).map(x => x.depth || 0)) * 1.1;
+    const w = 84, h = 34, N = Math.max(4, ds.length), X = i => 4 + i * (w - 8) / (N - 1), Y = d => 4 + d / mx * (h - 8);
+    const pts = ds.map((d, i) => `${f1(X(i))} ${f1(Y(d))}`).join(" L");
+    return `<div class="dir-map" aria-hidden="true"><svg viewBox="0 0 ${w} ${h}"><path d="M2 4H${w - 2}" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/>${s.lim ? `<path class="dir-lim${(n.depth || 0) > s.lim ? " over" : ""}" d="M2 ${f1(Y(s.lim))}H${w - 2}" stroke="#FF6B6B" stroke-width=".8" stroke-dasharray="2 2"/>` : ""}<path d="M${pts}" stroke="#FFD23F" stroke-width="1.6" fill="none" stroke-linejoin="round"/><circle cx="${f1(X(ds.length - 1))}" cy="${f1(Y(ds[ds.length - 1]))}" r="2.4" fill="#3EE6F0"/></svg><b>${n.depth ? "−" + n.depth + " m" : t("story.surface")}</b></div>`;
+  }
+
+  /* ---------- API ---------- */
+  D.html = (s, id, n, c, opts) => {
+    opts = opts || {};
+    const fb = c && c.node === id ? c.fb : null, sp = spec(s, id, n, fb);
+    sp.ph = AA.story && AA.story.phaseOf ? AA.story.phaseOf(s, id) : "";
+    const key = s.id + ":" + id, k = "d" + (++seq);
+    let cam = "";
+    if (key !== prevKey) {
+      if (prevZone && isLand(prevZone) !== isLand(sp.z) || (prevZone === "surf") !== (sp.z === "surf")) cam = "cam-splash";
+      else if (prevDepth != null && (n.depth || 0) > prevDepth + 1) cam = "cam-down";
+      else if (prevDepth != null && (n.depth || 0) < prevDepth - 1) cam = "cam-up";
+      else cam = "cam-in";
+      prevKey = key; prevDepth = n.depth || 0; prevZone = sp.z;
+    }
+    const total = AA.story && AA.story.mainPath ? AA.story.mainPath(s).length : 6;
+    const args = { s, n, sp, id, opts: Object.assign({ id, prog: c ? Math.min(1, (c.steps + 1) / Math.max(1, total)) : 1, c, mini: !!opts.mini, cam }, opts) };
+    store.set(k, args);
+    if (store.size > 12) store.delete(store.keys().next().value);
+    const evk = sp.ev ? sp.ev.k : "";
+    return `<div class="dir x3 z-${sp.z} site-${sp.site} ${evk ? "ev-" + evk : ""} st-${sp.state} ${s.lim && (n.depth || 0) > s.lim ? "lim-over" : ""} ${reduced() ? "rm" : ""} ${opts.cls || ""}" data-dk="${k}" data-z="${sp.z}" data-ev="${evk}" data-who="${esc(sp.who.join(","))}" data-lim="${s.lim || ""}" style="--W:360">${draw(s, n, sp, 360, args.opts)}</div>`;
+  };
+  /* Redessine à la vraie largeur du cadre (rien n'est coupé). */
+  D.mount = root => {
+    (root || document).querySelectorAll(".dir[data-dk]").forEach(el => {
+      const a = store.get(el.dataset.dk); if (!a) return;
+      const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
+      const W = Math.round(H * w / h);
+      if (Math.abs(W - (+el.dataset.w || 360)) >= 3) { const tags = [...el.querySelectorAll(":scope > .aw-inc, :scope > .aw-rec")]; el.dataset.w = W; el.innerHTML = draw(a.s, a.n, a.sp, W, a.opts); tags.forEach(x => el.appendChild(x)); bindSay(el); }
+      fitSay(el, h);
+    });
+  };
+  /* Une bulle trop haute descend juste assez pour rester entière dans le cadre. */
+  function fitSay(el, h) {
+    el.querySelectorAll(".dir-say:not(.low):not(.off)").forEach(b => {
+      if (!b.dataset.top) b.dataset.top = parseFloat(b.style.top) || 0;
+      const need = (b.offsetHeight + 6) / h * 100, top = +b.dataset.top;
+      b.style.top = f1(Math.max(top, need)) + "%";
+    });
+  }
+  /* Les répliques s'enchaînent ; un toucher passe à la suivante. */
+  function bindSay(el) {
+    const L = el.querySelectorAll(".dir-say"); if (L.length < 2) return;
+    el.onclick = e => {
+      if (e.target.closest("a,button")) return;
+      const cur = [...L].findIndex(x => { const r = getComputedStyle(x); return +r.opacity > .5; });
+      const nx = cur < 0 ? 0 : cur + 1; if (nx >= L.length) return;
+      L.forEach((x, i) => { x.style.animation = "none"; x.style.opacity = i === nx ? "1" : "0"; });
+      if (fx.sfx && fx.sfx.tap) fx.sfx.tap();
+    };
+  }
+  let rz = 0;
+  addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => D.mount(document.getElementById("view")), 120); });
+
+  /* Remontée en direct : les plongeurs suivent la profondeur affichée. */
+  let live = 0;
+  function follow(el) {
+    cancelAnimationFrame(live);
+    const L = el.querySelector("#awLive"); if (!L) return;
+    const dir = el.querySelector(".dir"); if (!dir) return;
+    let d0 = null;
+    const loop = () => {
+      if (!document.body.contains(L) || !document.body.contains(dir)) return;
+      const asc = el.querySelector("#awAsc"), ad = el.querySelector("#awAD");
+      const acts = dir.querySelector(".dir-acts");
+      if (asc && !asc.hidden && ad && acts) {
+        const d = parseFloat(String(ad.textContent).replace(",", "."));
+        if (isFinite(d)) { if (d0 == null) d0 = Math.max(1, d); acts.setAttribute("transform", `translate(0 ${f1(-(1 - d / d0) * 96)})`); dir.classList.add("ascent"); }
+      }
+      dir.classList.toggle("live-run", L.classList.contains("run"));
+      const done = el.querySelectorAll("#awLS li.done").length; dir.style.setProperty("--stp", done);
+      live = requestAnimationFrame(loop);
+    };
+    live = requestAnimationFrame(loop);
+  }
+
+  /* ---------- Branchement sur le moteur d'aventures ---------- */
+  if (V.story) {
+    const r0 = V.story.render;
+    V.story.render = function (el, args) {
+      const out = r0.call(this, el, args);
+      try {
+        const sid = args && args[0], s = sid && C.storyById[sid], c = AA.ctx && AA.ctx.story;
+        if (s && c && c.id === s.id) {
+          const n = s.nodes[c.node];
+          const old = el.querySelector(".story-scene .aw-stage.m-play");
+          if (old && n && !n.end) {
+            const keep = ["rare", "live", "alt"].filter(k => old.classList.contains(k)).join(" ");
+            old.insertAdjacentHTML("beforebegin", D.html(s, c.node, n, c, { mini: true, cls: keep }));
+            const nd = old.previousElementSibling;
+            if (nd && nd.classList.contains("dir")) old.querySelectorAll(":scope > .aw-inc, :scope > .aw-rec").forEach(x => nd.appendChild(x));
+            old.remove();
+            const sc = el.querySelector(".story-scene"); if (sc) sc.classList.add("has-dir");
+            D.mount(el); el.querySelectorAll(".dir").forEach(bindSay);
+            if (n.rescue) follow(el);
+            hype(s, n, c);
+          }
+          /* Fin d'une quête de boss : le face-à-face. */
+          const end = el.querySelector(".story-end:not(.bad)");
+          if (end && n && n.end && /^boss-/.test(s.id) && !end.querySelector(".dir")) {
+            const fake = Object.assign({}, n, { depth: n.depth || 20, st: Object.assign({ z: (n.depth || 20) > 0 ? "deep" : "deck", boss: "face", ev: 0, ok: 0, bot: 1 }, n.st || {}) });
+            end.insertAdjacentHTML("afterbegin", D.html(s, c.node, fake, null, { cls: "end" }));
+            D.mount(end);
+          }
+        }
+      } catch (e) { console.error(e); }
+      return out;
+    };
+  }
+  /* Sons de mise en scène (seulement à l'arrivée dans une scène). */
+  let hyped = "";
+  function hype(s, n, c) {
+    const key = s.id + ":" + c.node; if (key === hyped || c.fb) return; hyped = key;
+    const sp = spec(s, c.node, n, null), k = sp.ev && sp.ev.k;
+    if (/^boss-/.test(s.id) && (sp.boss === "near" || sp.boss === "face") && AA.epicSnd) AA.epicSnd.roar();
+    else if (/air|flow|panic|limp/.test(k || "") && AA.x3 && AA.x3.heart) { AA.x3.heart(); setTimeout(() => AA.x3.heart(), 700); }
+  }
+})();
+
 /* locales/fr.js */
 /* =====================================================================
    Abysse Academy · textes de l'interface en français
@@ -30220,6 +31162,601 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
 
   /* Les événements rares utilisent « _ » : remplacé par la scène d'arrivée au moment du tirage. */
   tagAll();
+})();
+
+/* content/fr/boss-epic.js */
+/* =====================================================================
+   Abysse Academy 2.17 · les quêtes des boss, version épique
+   Chaque quête mène au gardien du niveau : plus de scènes, des
+   dialogues, un secours en direct ou un calcul, une erreur qui revient
+   plus tard, et le gardien qui se rapproche scène après scène jusqu'au
+   face-à-face. Chaque scène porte sa mise en scène (champ « st », voir
+   js/views/scene-dir.js) : lieu, personnages, situation, résolution.
+   Personnages et lieux inventés. Règles : Code du sport et cursus FFESSM.
+   Les identifiants de départ (q1) et de fin (end) sont gardés.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const C = AA.content;
+  /* Textes de la mise en scène (js/views/scene-dir.js) */
+  AA.i18n.add("fr", {
+    "dir.me": "Toi", "dir.boat": "hors champ", "dir.skip": "Réplique suivante",
+    "dir.ev.air": "Panne d’air", "dir.ev.flow": "Débit continu", "dir.ev.panic": "Panique", "dir.ev.breath": "Essoufflement", "dir.ev.narco": "Narcose",
+    "dir.ev.limp": "Malaise", "dir.ev.unwell": "Symptômes", "dir.ev.cold": "Froid", "dir.ev.ear": "Oreilles", "dir.ev.mask": "Masque, embout", "dir.ev.rise": "Remontée incontrôlée",
+    "dir.ev.sink": "Ça coule !", "dir.ev.lost": "Palanquée séparée", "dir.ev.comp": "Alarme de l’ordinateur", "dir.ev.gauge": "Manomètre", "dir.ev.dark": "Panne de lampe", "dir.ev.murk": "Plus de visibilité",
+    "dir.ev.current": "Courant", "dir.ev.animal": "Rencontre", "dir.ev.calc": "Calcul", "dir.ev.brief": "Briefing", "dir.ev.storm": "Orage", "dir.ev.boat": "Moteur au-dessus", "dir.ev.net": "Pris dans un fil",
+    "dir.ok.share": "Partage d’air", "dir.ok.hold": "Tu le tiens", "dir.ok.ascend": "Remontée contrôlée", "dir.ok.descend": "Descente contrôlée", "dir.ok.calm": "Tout va bien", "dir.ok.sign": "Message passé",
+    "dir.ok.o2": "Oxygène", "dir.ok.pls": "Position latérale", "dir.ok.phone": "Alerte donnée", "dir.ok.para": "Parachute lancé", "dir.ok.purge": "Gilet purgé", "dir.ok.ear": "Oreilles équilibrées",
+    "dir.ok.regroup": "Palanquée regroupée", "dir.ok.shelter": "À l’abri du courant", "dir.ok.light": "Lampe de secours", "dir.ok.done": "Bonne décision", "dir.ok.palier": "Palier tenu", "dir.ok.watch": "À distance",
+    "dir.bad": "Mauvais réflexe", "dir.conseq": "Ça tourne mal…", "dir.slip": "Ça passe… pour l’instant", "dir.to": "Trop tard !",
+    "dir.e.air": "Plus d’air !", "dir.e.flow": "Ça fuse !", "dir.e.panic": "Panique", "dir.e.breath": "Essoufflement", "dir.e.narco": "Narcose ?", "dir.e.limp": "Inconscient", "dir.e.unwell": "Ça ne va pas",
+    "dir.e.cold": "Froid", "dir.e.ear": "Oreille", "dir.e.mask": "Masque", "dir.e.rise": "Remontée rapide !", "dir.e.sink": "Il coule", "dir.e.lost": "Introuvable", "dir.e.comp": "Bip bip", "dir.e.dark": "Noir",
+    "dir.e.ok": "OK", "dir.e.up": "On remonte", "dir.e.down": "On descend", "dir.e.q": "Ça va ?", "dir.e.stop": "Stop", "dir.e.calc": "Calcul", "dir.e.res": "Réserve"
+  });
+  const O = (t, e, m, go, x) => Object.assign({ t, ok: 1, e, m, go }, x || {});
+  const X = (t, e, m, go, x) => Object.assign(go ? { t, ok: 0, e, m, go } : { t, ok: 0, e, m }, x || {});
+  const SL = (t, e, m, go, flag, x) => Object.assign({ t, ok: 0, e, m, go, slip: 1, flag }, x || {});
+  const K = (a, unit, e, m, go, hint, tol) => ({ a, unit, e, m, go, hint, tol });
+  const Q = (id, o) => {
+    const s = C.storyById[id]; if (!s) return;
+    ["_path", "_ph", "_max", "_dir"].forEach(k => delete s[k]);
+    Object.assign(s, o);
+  };
+
+  /* ---------- Découverte : le défi du poulpe ---------- */
+  Q("boss-decouverte", {
+    title: "Le défi du poulpe", sub: "Ta deuxième plongée. Au fond de la crique, un poulpe malicieux t’attend… et il ne laisse passer que ceux qui ont retenu les bases.",
+    site: "mer", roleK: "bapt", role: "Plongée découverte", lim: 6, xp: 70,
+    cast: { karim: "Karim, moniteur", zoe: "Zoé, ta copine qui plonge aussi" },
+    bossIntro: "Au fond de la crique, entre deux pierres, le poulpe t’a suivi du regard toute la plongée. Il vire au rouge : il veut voir si tu as retenu les bases.",
+    epilogue: "Le poulpe file se cacher dans sa jarre en lâchant un petit nuage d’encre. Karim rit : « Il t’a adopté. Le Niveau 1 t’attend. »",
+    nodes: {
+      q1: { depth: 0, scene: "La crique, 10 h. Le soleil tape sur la plage.", st: { z: "beach" },
+        talk: [["karim", "Aujourd’hui, on va jusqu’à la jarre du poulpe, 6 mètres."], ["zoe", "Le poulpe ? Il paraît qu’il défie tous les plongeurs !"], ["karim", "Alors montrez-moi d’abord comment vous me dites que tout va bien."]],
+        q: "Quel signe fais-tu à Karim ?",
+        choices: [
+          X("Le pouce levé, bien visible devant le masque.", "Sous l’eau, le pouce levé veut dire « on remonte ». Pour « ça va », c’est le rond pouce-index.", "n1-signes"),
+          O("Le rond avec le pouce et l’index, les autres doigts tendus.", "Le rond pouce-index, c’est « ça va ». On le révise au briefing pour être sûrs de se comprendre.", "n1-signes", "q2", { say: ["karim", "Parfait. Et si ça ne va pas, la main à plat qui bascule."] }),
+          X("La main à plat qui oscille doucement de gauche à droite.", "La main qui oscille veut dire « ça ne va pas ». Pour « ça va », c’est le rond.", "n1-signes") ] },
+      q2: { depth: 0, scene: "Dans l’eau jusqu’à la taille. Karim t’aide à mettre ton gilet.", st: { z: "surf", ev: { k: "breath", who: "me" } },
+        text: "Tu mets la tête sous l’eau pour la première fois aujourd’hui. Ta respiration résonne, fort, et ton cœur s’emballe un peu.", q: "Que fais-tu ?",
+        choices: [
+          X("Je respire vite pour avoir assez d’air dans les poumons.", "Respirer vite et court, c’est le début de l’essoufflement. On souffle longuement, puis on inspire calmement.", "d-bapteme"),
+          X("Je retiens ma respiration le temps de m’habituer au bruit.", "Sous l’eau, on ne bloque jamais sa respiration. On respire calmement, en insistant sur l’expiration.", "d-bapteme"),
+          O("Je souffle longuement dans le détendeur, puis j’inspire calmement.", "Une longue expiration calme le rythme. Le bruit des bulles, c’est normal : c’est ta respiration.", "d-bapteme", "q3") ] },
+      q3: { depth: 2, scene: "2 m, le long d’un rocher couvert d’algues. Ça appuie sur tes oreilles.", st: { ev: { k: "ear", who: "me" }, boss: "far" }, q: "Que fais-tu ?",
+        choices: [
+          X("J’attends d’avoir vraiment mal pour être sûr d’en avoir besoin.", "On équilibre avant d’avoir mal, souvent, dès les premiers mètres.", "d-oreilles"),
+          X("Je descends plus vite pour passer cette zone désagréable.", "Plus vite, c’est plus d’écart de pression d’un coup : la douleur augmente.", "d-oreilles", "q3x"),
+          O("Je pince le nez et je souffle doucement, souvent.", "Nez pincé, souffle léger : l’air passe derrière le tympan. On le refait tous les mètres.", "d-oreilles", "q4") ] },
+      q3x: { depth: 4, alt: true, scene: "4 m. Une douleur vive dans l’oreille droite.", st: { ev: { k: "ear", who: "me" } }, text: "Karim voit ta grimace et te fait signe : « ça ne va pas ? »", q: "Que fais-tu ?",
+        choices: [
+          X("Je force en soufflant très fort, nez pincé, pour que ça passe.", "Souffler fort peut abîmer l’oreille interne. On remonte un peu et on souffle doucement.", "d-oreilles"),
+          O("Je montre mon oreille, je remonte d’un mètre et je souffle doucement.", "En remontant un peu, l’écart de pression diminue : l’oreille passe plus facilement. Si ça ne passe pas, on arrête.", "d-oreilles", "q4"),
+          X("Je continue : la douleur finira bien par passer toute seule.", "Une douleur d’oreille ne se force pas. On le dit au moniteur et on remonte un peu.", "d-oreilles") ] },
+      q4: { depth: 4, scene: "4 m. Un filet d’eau entre dans ton masque.", st: { ev: { k: "mask", who: "me" }, boss: "far" }, q: "Comment le vides-tu ?",
+        choices: [
+          X("Je retire le masque pour le remettre bien en place.", "Retirer le masque n’est pas nécessaire : on le vide en soufflant par le nez.", "d-materiel"),
+          O("Je souffle par le nez en tenant le haut du masque.", "L’air chasse l’eau par le bas. Tête légèrement relevée, et c’est fait.", "d-materiel", "q5"),
+          X("Je fais signe à Karim que je veux remonter le vider en surface.", "On peut le vider sous l’eau sans remonter : souffle par le nez, haut du masque tenu.", "d-materiel") ] },
+      q5: { depth: 5, scene: "5 m. Devant toi, une jarre ancienne. Deux yeux dorés te fixent.", st: { boss: "near", props: ["jar"], ev: { k: "animal" }, cap: "Le poulpe malicieux" },
+        talk: [["zoe", "Il est trop beau ! Je vais le caresser…"]], q: "Que fais-tu ?",
+        choices: [
+          X("Je tends doucement la main avec Zoé pour qu’il vienne la toucher.", "On ne touche pas : on le stresse, on abîme sa peau et on peut se faire mordre. On observe.", "n1-milieu"),
+          O("Je retiens Zoé, on reste à distance, immobiles, et on l’observe.", "Rester calme et à distance : il sort souvent de lui-même par curiosité.", "n1-milieu", "q6", { say: ["zoe", "Regarde, il change de couleur !"] }),
+          X("Je fais tourner la jarre pour le voir en entier.", "On ne déplace rien : la jarre est sa maison.", "n1-milieu") ] },
+      q6: { depth: 5, scene: "Pfff ! Le poulpe lâche un nuage d’encre juste devant ton masque.", st: { boss: "near", fx: ["murk"], ev: { k: "breath", who: "me" }, cap: "Nuage d’encre !" },
+        text: "Surpris, tu respires vite et tu as envie de filer vers la surface.", q: "Que fais-tu ?",
+        choices: [
+          O("Je m’arrête, je souffle longuement et je cherche Karim du regard.", "On s’arrête, on reprend une respiration lente, on retrouve son moniteur. L’encre se dissipe en quelques secondes.", "d-bapteme", "q7"),
+          X("Je palme vite vers la surface pour sortir du nuage.", "Monter vite sous le coup de la surprise, c’est dangereux : on s’arrête et on souffle.", "d-bapteme", "q6x"),
+          X("Je ferme les yeux et je retiens mon souffle en attendant.", "On ne retient jamais son souffle sous l’eau. On s’arrête et on respire calmement.", "d-bapteme") ] },
+      q6x: { depth: 2, alt: true, scene: "2 m. Karim t’a rattrapé par la sangle du gilet.", st: { ev: { k: "rise", who: "me" } }, who: "karim", text: "Il te regarde dans les yeux et te montre sa main qui monte doucement.", q: "Que fais-tu ?",
+        choices: [
+          O("Je respire calmement et je le laisse régler notre vitesse.", "Le moniteur règle la vitesse : lentement, en respirant normalement.", "d-bapteme", "q7"),
+          X("Je me dégage pour finir de remonter tout seul.", "On ne remonte jamais seul et vite : c’est le moniteur qui guide.", "d-bapteme"),
+          X("Je bloque mon souffle jusqu’à la surface pour aller plus vite.", "Jamais d’apnée en remontant : l’air se dilate dans les poumons.", "d-bapteme") ] },
+      q7: { depth: 3, scene: "Karim lève le pouce : on remonte.", st: { ph: "rem", boss: "near" }, q: "Comment remontes-tu ?",
+        choices: [
+          X("En gardant mon souffle pour arriver avec de l’air en réserve.", "Jamais d’apnée en remontant : l’air se dilate dans les poumons.", "d-bapteme", "q7bad"),
+          O("Doucement, avec Karim, en respirant normalement.", "On respire normalement et on suit le rythme du moniteur.", "d-bapteme", "q8"),
+          X("En palmant vite vers la lumière pour sortir avant Karim.", "Le moniteur règle la vitesse : on remonte doucement avec lui.", "d-bapteme") ] },
+      q7bad: { end: true, bad: true, depth: 0, title: "Karim t’arrête net", text: "Karim t’a vu gonfler les joues et t’a stoppé. En surface, il t’explique : en remontant, l’air des poumons se dilate.", why: "Bloquer sa respiration en remontant expose à la surpression pulmonaire. On respire toujours normalement.", retry: "q7",
+        learn: ["Jamais d’apnée en remontant.", "Le moniteur règle la vitesse."] },
+      q8: { depth: 0, scene: "Surface. Le bateau de l’école est à 20 m.", st: { z: "surf" }, who: "karim", text: "Dis au bateau que tout va bien !", q: "Quel signe fais-tu vers le bateau ?",
+        choices: [
+          X("Je fais de grands signes avec les deux bras au-dessus de la tête.", "Agiter les bras, c’est un appel à l’aide : le bateau viendrait te secourir.", "n1-signes"),
+          X("Le rond pouce-index, bien tendu devant mon masque.", "De loin, un petit rond ne se voit pas. En surface, le « ça va » se fait avec le bras.", "n1-signes"),
+          O("Le bras en rond au-dessus de la tête, la main posée dessus.", "En surface, le bras en arc au-dessus de la tête veut dire « tout va bien » : on le voit de loin.", "n1-signes", "end") ] },
+      end: { depth: 5, end: true, boss: "decouverte", title: "Le poulpe te défie", text: "Le lendemain, tu retournes à la jarre. Le poulpe déroule ses bras, rouge vif : c’est son défi. Karim sourit derrière son masque. Prêt ?",
+        learn: ["Rond pouce-index = ça va ; pouce levé = on remonte.", "On équilibre tôt et doucement.", "On observe sans toucher.", "En surface : le bras en rond au-dessus de la tête."] }
+    }
+  });
+
+  /* ---------- N1 : le passage du crabe ---------- */
+  Q("boss-n1", {
+    title: "Le passage du crabe", sub: "Avec Maëlle et Paul, jusqu’à la faille du crabe géant, 20 m. Une petite négligence au fond peut te rattraper au palier…",
+    site: "mer", roleK: "enc1", role: "Plongeur encadré (N1)", lim: 20, xp: 90,
+    cast: { maelle: "Maëlle, guide de palanquée", paul: "Paul, N1 comme toi", odile: "Odile, directrice de plongée" },
+    bossIntro: "Au fond de la faille, à 20 m, un crabe immense ferme le passage vers le large. Il agite ses pinces : signes, pression, sécurité, il veut tout vérifier.",
+    epilogue: "Le crabe recule de côté et libère le passage. Maëlle te serre la main en surface : « Tu es prêt pour le Niveau 2. »",
+    nodes: {
+      q1: { depth: 0, air: 200, scene: "Sur le bateau, 8 h 45. Mer calme, eau à 18 °C.", talk: [["odile", "Maëlle, tu prends Paul et le petit nouveau. Faille du crabe, 20 m maxi, 40 minutes."], ["maelle", "Ton bloc est prêt ?"]], q: "Que vérifies-tu ?",
+        choices: [
+          X("Qu’il est bien sanglé ; il a été gonflé et contrôlé ce matin.", "On ouvre, on lit la pression et on respire sur les deux détendeurs : on ne se fie pas à ce qu’on suppose.", "n1-secu"),
+          O("Je l’ouvre, je lis la pression, je respire sur les deux détendeurs.", "C’est le contrôle de base avant chaque plongée : bloc ouvert, 200 bar, deux détendeurs qui fonctionnent.", "n1-secu", "q2"),
+          X("Je le garde fermé jusqu’à la mise à l’eau pour économiser l’air.", "Un bloc fermé, c’est la panne d’air à la première inspiration.", "n1-secu") ] },
+      q2: { depth: 0, air: 200, scene: "Briefing, la carte du site sur les genoux.", st: { props: ["slate"] }, who: "maelle", text: "On revient avec au moins 50 bar. Quand ton manomètre arrive à 100 bar, tu me le montres.", q: "Quel est ton rôle dans la palanquée ?",
+        choices: [
+          X("Suivre Maëlle : c’est elle qui surveille l’air de tout le monde.", "Le guide surveille, mais chacun regarde son manomètre et prévient sans attendre.", "n1-secu"),
+          O("Rester près d’elle, surveiller mon air et Paul, prévenir au moindre souci.", "Un N1 plonge encadré, mais il reste acteur de sa sécurité : air, binôme, signes.", "n1-secu", "q3"),
+          X("Prendre des photos : Maëlle s’occupe de la sécurité.", "Les photos attendront : tu restes attentif à ton air et à ta palanquée.", "n1-secu") ] },
+      q3: { depth: 0, air: 200, scene: "Assis sur le bord du bateau, dos à la mer. Maëlle compte : « trois, deux… »", q: "Juste avant la bascule arrière ?",
+        choices: [
+          O("Une main sur le masque et le détendeur, l’autre sur la sangle, je regarde derrière.", "Masque et détendeur tenus, et on vérifie qu’il n’y a personne dans l’eau derrière soi.", "n1-secu", "q4"),
+          X("Je gonfle mon gilet à fond pour remonter vite après l’entrée.", "Un gilet un peu gonflé suffit pour flotter. La priorité : masque, détendeur, et personne derrière.", "n1-secu"),
+          X("J’enlève mon masque pour qu’il ne parte pas dans l’eau.", "Le masque se tient d’une main : sans lui, tu ne vois rien en arrivant dans l’eau.", "n1-secu") ] },
+      q4: { depth: 6, air: 195, scene: "6 m, le long du bout. Paul s’arrête et se tient l’oreille.", st: { props: ["line"], ph: "desc" }, q: "Que fais-tu ?",
+        choices: [
+          X("Je continue : Maëlle va s’en occuper, elle est juste à côté.", "Ton binôme est ta responsabilité aussi : tu t’arrêtes et tu préviens.", "n1-secu"),
+          O("Je m’arrête avec lui et je fais signe à Maëlle.", "On reste ensemble. Paul remonte d’un mètre et équilibre doucement, Maëlle attend.", "d-oreilles", "q5", { say: ["maelle", "On attend Paul. Doucement."] }),
+          X("Je lui fais signe de pincer son nez et de souffler très fort.", "Souffler fort peut blesser l’oreille. On remonte d’un mètre et on souffle doucement.", "d-oreilles") ] },
+      q5: { depth: 12, air: 180, scene: "12 m. Maëlle te montre son ardoise.", st: { props: ["slate"], ev: { k: "calc", who: "maelle" } }, who: "maelle", text: "À 20 m, la pression absolue sera de… ?", q: "Pression absolue à 20 m, en bar ?",
+        calc: K(3, "bar", "1 bar d’air au-dessus de la mer + 2 bar d’eau (1 bar tous les 10 m) = 3 bar absolus.", "n1-physique", "q6", "Pression absolue = 1 + profondeur / 10.") },
+      q6: { depth: 18, air: 160, scene: "18 m. Ton gilet te fait couler un peu.", st: { ev: { k: "sink", who: "me" }, boss: "far", bot: 1 }, q: "Que fais-tu ?",
+        choices: [
+          X("Je palme vers le haut pour rester au même niveau.", "Palmer fatigue et consomme : c’est le gilet qui corrige.", "n1-physique"),
+          O("Une petite injection dans le gilet, puis je règle avec la respiration.", "L’air du gilet s’écrase en descendant (Mariotte) : on en ajoute un peu, puis le poumon ballast affine.", "n1-physique", "q7"),
+          X("Je vide le gilet pour me poser au fond près de la faille.", "Vider le gilet te ferait couler encore plus, sur la vie fixée.", "n1-milieu") ] },
+      q7: { depth: 20, air: 100, scene: "20 m, devant la faille. Ton manomètre affiche 100 bar.", st: { boss: "near", bot: 1, ev: { k: "gauge", who: "me", bar: 100 } }, text: "Au fond, deux pinces énormes dépassent d’une roche.", q: "Que fais-tu ?",
+        choices: [
+          SL("Je profite du crabe : je montrerai ma pression à Maëlle un peu plus tard.", "Maëlle avait demandé de lui montrer à 100 bar. En attendant, tu consommes sans qu’elle le sache.", "n1-secu", "q8", "late"),
+          O("Je montre mon manomètre à Maëlle : 100 bar, comme convenu.", "On applique ce qu’on a convenu au briefing : le guide peut prévoir le demi-tour à temps.", "n1-secu", "q8", { say: ["maelle", "Ok. On regarde le crabe et on fait demi-tour."] }),
+          X("Je respire moins pour faire durer l’air jusqu’au crabe.", "Retenir sa respiration provoque l’essoufflement. On respire normalement et on prévient.", "n1-accidents") ] },
+      q8: { depth: 20, air: 80, scene: "20 m. Le crabe sort de la faille et lève ses pinces.", st: { boss: "near", bot: 1, ev: { k: "animal" }, cap: "Le crabe des rochers" }, q: "Paul veut aller lui chatouiller la pince. Que fais-tu ?",
+        choices: [
+          X("Je le laisse faire, ça fera une belle photo.", "On ne touche pas la faune : on la dérange et on peut se blesser.", "n1-milieu"),
+          X("Je vais chercher un bâton pour le faire sortir davantage.", "On ne provoque pas un animal : on l’observe sans le déranger.", "n1-milieu"),
+          O("Je fais non de la main à Paul et on reste à distance.", "On observe sans toucher : le crabe reste chez lui, et vous restez en sécurité.", "n1-milieu", "q9") ] },
+      q9: { depth: 8, air: 70, scene: "Remontée. Ton gilet te tire vers le haut.", st: { ph: "rem", ev: { k: "rise", who: "me" } }, q: "Que fais-tu ?",
+        choices: [
+          X("Je palme vers le bas pour garder la même vitesse que Maëlle.", "L’air du gilet se dilate en remontant : il faut le purger, pas lutter.", "n1-physique"),
+          O("Je purge un peu le gilet et je remonte au rythme de Maëlle.", "En remontant, l’air du gilet se dilate (Mariotte) : on purge régulièrement pour garder une vitesse lente.", "n1-physique", "q10"),
+          X("Je gonfle un peu plus pour remonter sans effort.", "C’est la remontée en ballon assurée : trop rapide, dangereuse.", "n1-physique", "q9bad") ] },
+      q9bad: { end: true, bad: true, depth: 0, title: "Remontée en ballon", text: "Ton gilet t’emporte jusqu’à la surface en quelques secondes. Maëlle remonte en catastrophe derrière toi.", why: "En gonflant en remontée, l’air se dilate encore plus : la vitesse s’emballe. On purge.", retry: "q9",
+        learn: ["En remontée, on purge le gilet.", "Vitesse lente, au rythme du guide."] },
+      q10: { depth: 3, air: 60, scene: "Palier de sécurité de 3 minutes à 3 m.", when: { late: "q10x" }, st: { z: "palier" }, q: "Comment tiens-tu ton palier ?",
+        choices: [
+          X("Accroché au bout, je me laisse monter et descendre avec la houle.", "La houle te fait faire du yo-yo : on se stabilise au gilet, près du bout sans s’y pendre.", "n1-physique"),
+          O("Stable au gilet, près de Maëlle, en regardant mon ordinateur.", "Stabilisé, sans palmer, à la profondeur demandée, près du guide.", "deco", "q11"),
+          X("Je le raccourcis : 3 m, c’est presque la surface.", "Le palier de sécurité se fait en entier : c’est lui qui aide à éliminer l’azote.", "deco") ] },
+      q10x: { depth: 3, air: 35, cause: "late", inc: 1, scene: "Palier à 3 m. Ton manomètre : 35 bar.", st: { z: "palier", ev: { k: "gauge", who: "me", bar: 35 } }, who: "maelle", text: "Elle découvre ta pression et écarquille les yeux : tu es sous la réserve.", q: "Que fais-tu ?",
+        choices: [
+          O("Je fais le palier en entier à côté d’elle, prêt à prendre son octopus.", "On termine le palier : il reste assez d’air pour 3 minutes à 3 m. Le guide reste collé à toi, octopus prêt.", "n1-secu", "q11"),
+          X("Je sors tout de suite pour garder de l’air.", "Sauter le palier pour garder de l’air n’a pas de sens : tu as de quoi le faire, avec le guide à côté.", "deco"),
+          X("Je respire le moins possible jusqu’à la fin du palier.", "Retenir sa respiration essouffle. Respire normalement, Maëlle est là.", "n1-accidents") ] },
+      q11: { depth: 0, air: 55, scene: "Surface. Le bateau est à 30 m.", st: { z: "surf" }, q: "Que fais-tu en arrivant en surface ?",
+        choices: [
+          X("J’enlève mon détendeur et je respire l’air frais.", "On garde le détendeur (ou le tuba) tant qu’on n’est pas à bord : une vague arrive vite.", "n1-secu"),
+          O("Je gonfle mon gilet, je garde le détendeur et je fais « tout va bien » au bateau.", "Flottabilité d’abord, détendeur en bouche, puis le signe « ça va » au bateau, bras en rond au-dessus de la tête.", "n1-secu", "end"),
+          X("Je nage vers le bateau sans attendre Paul.", "La palanquée reste groupée jusqu’au bateau.", "n1-secu") ] },
+      end: { depth: 20, end: true, boss: "n1", title: "Le crabe bloque la faille", text: "La plongée suivante, tu retournes à la faille. Le crabe est là, pinces levées. Maëlle sourit derrière son masque : c’est ton examen.",
+        learn: ["3 bar à 20 m.", "Le manomètre se montre aux repères convenus.", "On purge le gilet en remontant.", "Palier stable, sans yo-yo."] }
+    }
+  });
+
+  /* ---------- N2 : vers le grand bleu ---------- */
+  const flowRescue = {
+    time: 36, m: "accidents",
+    e: "Débit continu : le détendeur de Sam fuse et vide son bloc. Il continue à respirer dessus, bouche entrouverte, pendant que tu lui présentes ton octopus. Une fois l’échange fait, on se tient, on prévient le guide, et on remonte ensemble à vitesse contrôlée en gérant les gilets. Au palier, on reste tenus.",
+    steps: [
+      { t: "Lui présenter mon octopus, embout vers lui", ok: "Il le prend et respire. Ses yeux se calment." },
+      { t: "Le tenir par la sangle du gilet", ok: "Vous êtes liés : il ne partira pas en flèche." },
+      { t: "Faire signe au guide : panne d’air, on remonte", ok: "Yanis arrive et ferme le robinet de Sam." },
+      { t: "Remonter ensemble en purgeant nos gilets", asc: 1 } ],
+    traps: [
+      { t: "Remonter seul chercher de l’aide au bateau", e: "On ne laisse jamais un plongeur en panne d’air : tu es sa seule source d’air." },
+      { t: "Lui arracher son détendeur qui fuse", e: "Tant qu’il fuse, il donne encore de l’air. Il le garde jusqu’à ce qu’il ait ton octopus en bouche." },
+      { t: "Gonfler son gilet pour le faire remonter vite", e: "Remontée incontrôlée : surpression pulmonaire et accident de désaturation." } ]
+  };
+  Q("boss-n2", {
+    title: "Vers le grand bleu", sub: "Encadré à 40 m, au pied du tombant du Gardien. Narcose, calculs, un débit continu en direct… Le Gardien ne laisse passer que ceux qui savent.",
+    site: "tombant", roleK: "enc", role: "Plongeur encadré à 40 m (N2)", lim: 40, xp: 140,
+    cast: { lou: "Lou, directrice de plongée", yanis: "Yanis, guide de palanquée (N4)", sam: "Sam, ton binôme N2" },
+    bossIntro: "Au pied du tombant, à 40 m, une ombre immense se détache du bleu. Le Gardien, un mérou centenaire, te fixe. Physique, physiologie, calculs, règles : il ne laisse passer que ceux qui savent.",
+    epilogue: "Le Gardien s’écarte lentement et retourne dans sa faille. Lou t’attend en surface : « Le grand bleu t’est ouvert. RIFAP et N3, à toi de choisir. »",
+    nodes: {
+      q1: { depth: 0, air: 200, scene: "Le bateau. Lou déplie la carte du tombant.", st: { props: ["slate"] },
+        talk: [["lou", "Le Gardien vit à 40 m. Vous y allez encadrés par Yanis : c’est la limite de votre niveau."], ["yanis", "Avant de sauter, une question : la pression, là-bas ?"]], q: "Pression absolue à 40 m en mer ?",
+        choices: [
+          X("4 bar", "C’est la pression relative (l’eau seule). Avec l’atmosphère : 5 bar.", "pression"),
+          O("5 bar", "1 bar d’air + 4 bar d’eau = 5 bar absolus.", "pression", "q2"),
+          X("40 bar", "On ajoute 1 bar tous les 10 m, pas par mètre.", "pression") ] },
+      q2: { depth: 0, air: 200, scene: "Sam fait ses calculs, l’ardoise sur les genoux.", st: { props: ["slate"] }, who: "sam", text: "Je consomme 20 L/min en surface. Et à 40 m ?", q: "Sa consommation au fond ?",
+        choices: [
+          X("80 L/min", "Tu as multiplié par la pression relative (4). Il faut l’absolue : 5.", "mariotte"),
+          O("100 L/min", "20 × 5 bar = 100 L/min. Le bloc se vide cinq fois plus vite qu’en surface.", "mariotte", "q2c"),
+          X("60 L/min", "Ce serait vrai à 20 m (3 bar). À 40 m : 5 bar.", "mariotte") ] },
+      q2c: { depth: 0, air: 200, scene: "Sam sort son ardoise.", st: { props: ["slate"] }, who: "sam", text: "Mon bloc fait 15 L, gonflé à 200 bar. Je garde 50 bar de réserve. Et au fond, je consomme 100 L/min.", q: "Combien de minutes au fond, au maximum, avant d’entamer sa réserve ?",
+        calc: K(22.5, "min", "Air utilisable : (200 − 50) × 15 = 2 250 L. À 100 L/min au fond : 2 250 / 100 = 22,5 minutes, descente comprise. En réalité on garde de la marge pour la remontée.", "mariotte", "q3", "Litres utilisables = (pression − réserve) × volume du bloc, puis divisé par la consommation au fond.", .5) },
+      q3: { depth: 38, air: 170, scene: "38 m. Le tombant plonge dans le bleu.", st: { boss: "far", ev: { k: "narco", who: "sam" } }, text: "Sam rit, te montre un poisson… puis le vide, l’air absent.", q: "Ton analyse ?",
+        choices: [
+          X("Il s’amuse : je le laisse profiter de la vue.", "Un équipier qui ne répond plus normalement, c’est une alerte.", "accidents"),
+          O("Narcose possible : je le prends par le bras, on remonte de quelques mètres.", "La narcose dépend de la pression partielle d’azote : elle s’atténue en remontant de quelques mètres.", "dalton", "q35", { say: ["yanis", "Bien vu. On remonte à 35 m."] }),
+          X("On descend encore pour voir si ça passe en s’habituant.", "Plus profond = narcose plus forte, et au-delà de 40 m tu sors des prérogatives du N2. Voyons…", "dalton", "q3b") ] },
+      q3b: { depth: 42, alt: true, air: 160, scene: "42 m. Ton ordinateur bipe : vous avez dépassé les 40 m.", st: { boss: "near", ev: { k: "narco", who: "sam" }, fx: ["narco"] }, text: "Sam plane, le regard vide. Tu as du mal à lire tes propres instruments.", q: "Que fais-tu ?",
+        choices: [
+          X("Je fixe mon ordinateur jusqu’à ce que ça passe.", "La narcose ne passe pas en restant à la même profondeur.", "dalton"),
+          O("Je prends Sam par le bras et je fais signe à Yanis : on remonte de quelques mètres.", "Remonter de quelques mètres fait baisser la pression partielle d’azote : la narcose se dissipe.", "dalton", "q35"),
+          X("Je descends chercher Yanis, qui est un peu plus bas.", "Descendre aggrave la narcose. On remonte et on se signale.", "dalton") ] },
+      q35: { depth: 36, air: 150, scene: "36 m. Une ombre énorme sort d’une faille. Le Gardien.", st: { boss: "near", cap: "Le Gardien des 40 mètres", ev: { k: "animal" } },
+        talk: [["sam", "Il est immense ! Je vais lui caresser la tête…"]], q: "Que fais-tu ?",
+        choices: [
+          X("Je lui tends un morceau de poisson pour qu’il s’approche.", "On ne nourrit pas la faune : ça change son comportement. On observe.", "environnement"),
+          O("Je retiens Sam d’un geste : on reste à distance, on l’observe.", "Le mérou est protégé : ni contact, ni nourriture. C’est lui qui décide de s’approcher.", "environnement", "q4", { say: ["yanis", "Parfait. Il nous regarde partir."] }),
+          X("Je descends sous lui pour le photographier par en dessous.", "Descendre sous la palanquée, c’est sortir du cadre fixé et prendre le risque de dépasser 40 m.", "environnement") ] },
+      q4: { depth: 30, air: 120, scene: "30 m. Ton ordinateur et celui de Sam ne disent pas la même chose.", st: { ev: { k: "comp", who: "me" }, boss: "far" }, q: "Lequel suivez-vous ?",
+        choices: [
+          X("Celui qui donne le plus de temps : c’est le plus récent.", "La palanquée suit le plus pénalisant, pas le plus arrangeant.", "n2-ordi"),
+          X("On fait la moyenne pour ne pas trop rallonger.", "Une moyenne n’a pas de sens pour la décompression.", "deco"),
+          O("Celui qui demande le plus de paliers : le plus pénalisant.", "C’est la règle de la palanquée : on suit l’ordinateur le plus prudent.", "n2-ordi", "q4r") ] },
+      q4r: { depth: 25, air: 100, scene: "25 m. Pschhhh ! Le détendeur de Sam se met à fuser.", st: { ev: { k: "flow", who: "sam" } }, q: "Débit continu ! Interviens !", inc: 1,
+        rescue: Object.assign({}, flowRescue, { go: "q4c" }) },
+      q4c: { depth: 20, air: 90, scene: "Sam respire sur ton octopus. Ton gilet se met à gonfler tout seul.", st: { ev: { k: "rise", who: "me" }, share: "sam", ok: { k: "purge" } }, text: "À 30 m, il contenait 3 litres d’air.", q: "Sans purger, combien de litres contiendra-t-il à 5 m ?",
+        calc: K(8, "L", "P × V reste constant (loi de Mariotte). À 30 m, 4 bar × 3 L = 12. À 5 m, la pression absolue est de 1,5 bar : 12 / 1,5 = 8 L. Le gilet a presque triplé : on purge en remontant.", "mariotte", "q5", "P1 × V1 = P2 × V2, avec les pressions absolues (1 + profondeur / 10).", .2) },
+      q5: { depth: 3, air: 60, scene: "Palier à 3 m. Le Gardien vous a suivis du regard, tout en bas.", st: { z: "palier", boss: "near" }, q: "Sam a encore respiré sur ton octopus. Comment faites-vous le palier ?",
+        choices: [
+          X("Chacun de son côté : Sam a récupéré son propre détendeur.", "Son bloc est presque vide après le débit continu : il reste sur ton octopus, et vous restez tenus.", "accidents"),
+          O("Ensemble, tenus par la sangle, Sam sur mon octopus, Yanis à côté.", "Le palier se fait en entier, ensemble. Après une panne d’air, on reste liés jusqu’à la surface.", "accidents", "q6"),
+          X("On le saute : après un incident, mieux vaut sortir vite.", "Sauter le palier ajoute un risque d’accident de désaturation. Il y a assez d’air pour le faire.", "deco") ] },
+      q6: { depth: 0, air: 55, scene: "À bord. Lou vous écoute raconter.", st: { z: "deck" }, who: "lou", text: "Une dernière question avant que je vous laisse affronter le Gardien.", q: "Qui fixe les paramètres d’une palanquée autonome de N2 ?",
+        choices: [
+          X("Les plongeurs eux-mêmes, puisqu’ils sont autonomes.", "Ils préparent la plongée, mais dans le cadre fixé par le DP.", "regles"),
+          O("Le directeur de plongée.", "Le DP fixe profondeur et durée ; la palanquée s’organise dedans.", "regles", "end"),
+          X("Le plus expérimenté de la palanquée, selon son carnet.", "C’est le directeur de plongée qui fixe le cadre.", "regles") ] },
+      end: { depth: 40, end: true, boss: "n2", title: "Le Gardien vous attend", text: "Le lendemain, Lou te confie : « Le Gardien ne laisse passer que ceux qui maîtrisent tout le N2. Aujourd’hui, c’est ton tour. »",
+        learn: ["5 bar à 40 m, consommation × 5.", "Narcose : on remonte de quelques mètres.", "Débit continu : octopus, on se tient, remontée contrôlée.", "On suit l’ordinateur le plus pénalisant."] }
+    }
+  });
+  /* ---------- RIFAP : la trousse du récif ---------- */
+  const towRescue = {
+    time: 40, m: "r-sortie",
+    e: "Plongeur inanimé sous la surface : on le saisit fermement, on le remonte en contrôlant la vitesse avec les gilets, puis en surface on lui donne de la flottabilité, on dégage ses voies aériennes (détendeur retiré, tête en arrière), on alerte le bateau et on le remorque visage hors de l’eau jusqu’à l’échelle.",
+    steps: [
+      { t: "Le saisir fermement par la sangle du gilet", ok: "Tu le tiens. Il ne coulera pas plus." },
+      { t: "Le remonter en gérant nos gilets", asc: 1 },
+      { t: "Gonfler son gilet, retirer son détendeur, basculer sa tête en arrière", ok: "Il flotte, ses voies aériennes sont dégagées. Il respire, faiblement." },
+      { t: "Faire le signe de détresse au bateau", ok: "Nadia a vu : le bateau s’approche." },
+      { t: "Le remorquer, visage hors de l’eau, vers l’échelle", ok: "Vous arrivez à l’échelle. Lisa t’aide à le hisser." } ],
+    traps: [
+      { t: "Lui laisser son masque et son détendeur pour qu’il respire", e: "Inconscient, il ne tient plus son détendeur : il risque d’avaler de l’eau. En surface, on le retire et on bascule la tête en arrière." },
+      { t: "Le laisser flotter pour aller chercher de l’aide", e: "On ne laisse jamais une victime seule dans l’eau. On alerte par signe et on la ramène." },
+      { t: "Gonfler son gilet à fond pour qu’il remonte seul", e: "Une remontée incontrôlée aggrave tout : surpression pulmonaire, accident de désaturation. On remonte avec lui." } ]
+  };
+
+  Q("boss-rifap", {
+    title: "La trousse du récif", sub: "Un plongeur remonte en détresse au large du récif. Sortie de l’eau en direct, oxygène, alerte : la murène garde la trousse et observe chaque geste.",
+    site: "mer", roleK: "secu", role: "Secouriste (RIFAP)", xp: 140,
+    cast: { nadia: "Nadia, directrice de plongée", lisa: "Lisa, secouriste comme toi", bruno: "Bruno, plongeur de la palanquée 3" },
+    bossIntro: "La trousse de secours a glissé au fond du récif. La murène s’est enroulée autour. Alerte, oxygène, bilan : prouve que tu sais réagir sans hésiter, et elle te la rendra.",
+    epilogue: "La murène déroule ses anneaux et pousse la trousse vers toi. Nadia hoche la tête : « Initiateur, maintenant. Tu sais protéger les autres. »",
+    nodes: {
+      q1: { depth: 0, scene: "Sur le bateau, 11 h. Bruno fait surface à 20 m, seul.", st: { z: "deck", far: { k: "bruno", p: "wave" }, ev: { k: "limp", who: "bruno" }, cap: "Plongeur en détresse" },
+        text: "Il agite le bras… puis sa tête bascule en arrière.", q: "Ta première action ?",
+        choices: [
+          X("J’appelle les secours tout de suite avec la VHF.", "L’alerte viendra vite, mais d’abord : le DP doit savoir, et quelqu’un doit aller chercher Bruno.", "r-alerte"),
+          O("Je crie à Nadia et je me mets à l’eau, équipé, pour aller le chercher.", "On prévient le DP et on intervient vite : chaque seconde compte pour un plongeur inconscient en surface.", "r-sortie", "q2", { say: ["nadia", "Vas-y ! Lisa, prépare l’oxygène."] }),
+          X("J’attends de voir s’il reprend ses esprits tout seul.", "Une tête qui bascule en surface, c’est une perte de connaissance : on intervient tout de suite.", "r-vict") ] },
+      q2: { depth: 4, scene: "Le temps d’arriver, Bruno a coulé : il est inerte à 4 m, détendeur hors de la bouche.", st: { z: "shallow", boss: "far", ev: { k: "limp", who: "bruno" } }, q: "Ramène-le au bateau !", inc: 1,
+        rescue: Object.assign({}, towRescue, { go: "q3" }) },
+      q3: { depth: 0, scene: "Bruno est allongé sur le pont. Il ne répond pas quand on lui parle, mais il respire.", st: { z: "deck", ev: { k: "limp", who: "bruno" } }, q: "Que fais-tu de lui ?",
+        choices: [
+          X("Je le laisse sur le dos et je surélève ses jambes.", "Inconscient qui respire : on protège ses voies aériennes en le mettant sur le côté.", "r-vict"),
+          O("Je le mets en position latérale de sécurité et Lisa prépare l’oxygène.", "La PLS garde les voies aériennes libres. Oxygène tout de suite, au masque à haute concentration.", "r-o2", "q4"),
+          X("Je l’assois contre la cabine pour qu’il respire mieux.", "Assis, un inconscient risque de basculer et d’étouffer. On le met sur le côté.", "r-vict") ] },
+      q4: { depth: 0, scene: "Lisa ouvre la bouteille d’oxygène.", st: { z: "deck", props: ["o2"], ev: { k: "limp", who: "bruno" } }, who: "lisa", text: "Quel débit je règle ?", q: "Que lui réponds-tu ?",
+        choices: [
+          X("2 L/min, pour faire durer la bouteille le plus longtemps possible.", "Trop faible : avec le masque à haute concentration, il faut 15 L/min pour respirer de l’oxygène presque pur.", "r-o2"),
+          O("15 L/min, au masque à haute concentration, ballon gonflé.", "15 L/min avec le ballon réserve gonflé : la victime respire une concentration d’oxygène maximale.", "r-o2", "q5", { say: ["lisa", "Quinze litres. Le ballon se gonfle."] }),
+          X("Au maximum de la bouteille, à fond, pour aller plus vite.", "Le débit recommandé est de 15 L/min. Au-delà, on vide la bouteille sans bénéfice.", "r-o2") ] },
+      q5: { depth: 0, scene: "Nadia te tend la VHF.", st: { z: "deck", props: ["phone", "o2"], lie: "bruno" }, who: "nadia", text: "Passe l’alerte. On est en mer, à deux milles du port.", q: "Qui appelles-tu ?",
+        choices: [
+          X("Le 15 sur mon téléphone portable, comme à terre.", "En mer, c’est le CROSS qui coordonne : VHF canal 16 (ou le 196 depuis un portable).", "r-alerte"),
+          X("Le club, pour qu’il prévienne la famille et les secours.", "On appelle directement les secours en mer : le CROSS, par VHF canal 16 ou le 196.", "r-alerte"),
+          O("Le CROSS, sur la VHF canal 16.", "En mer, le CROSS coordonne les secours (VHF 16, ou le 196 au téléphone). Il fait le lien avec le médecin.", "r-alerte", "q6") ] },
+      q6: { depth: 0, scene: "La bouteille d’oxygène : 5 litres, à 200 bar. Débit : 15 L/min.", st: { z: "deck", props: ["o2", "slate"], lie: "bruno", ev: { k: "calc", who: "me" } }, q: "Combien de minutes d’oxygène, environ ?",
+        calc: K(66, "min", "5 L × 200 bar = 1 000 L d’oxygène. À 15 L/min : 1 000 / 15 ≈ 66 minutes. On prévoit donc un relais si l’hélicoptère est loin.", "r-o2", "q7", "Litres disponibles = volume × pression, divisé par le débit.", 2) },
+      q7: { depth: 0, scene: "Dix minutes plus tard. Bruno ouvre les yeux.", st: { z: "deck", props: ["o2"], lie: "bruno", ev: { k: "unwell", who: "bruno" } }, who: "bruno", text: "C’est bon, je vais bien… enlevez-moi ce masque.", q: "Et l’oxygène ?",
+        choices: [
+          O("On le garde jusqu’à l’avis du médecin, et je reste à côté de lui.", "Même s’il va mieux, l’oxygène continue jusqu’à la prise en charge médicale. On le rassure et on surveille.", "r-o2", "q8", { say: ["bruno", "D’accord… Merci."] }),
+          X("Je l’enlève puisqu’il est réveillé et qu’il va mieux.", "L’amélioration ne veut pas dire guérison : l’oxygène continue jusqu’à l’avis médical.", "r-o2", "q7x"),
+          X("Je baisse à 5 L/min pour économiser la bouteille.", "Sous 15 L/min, le masque à haute concentration perd son efficacité. On garde le débit.", "r-o2") ] },
+      q7x: { depth: 0, alt: true, scene: "Cinq minutes sans oxygène. Bruno pâlit, il se plaint de fourmis dans les jambes.", st: { z: "deck", ev: { k: "unwell", who: "bruno" } }, q: "Que fais-tu ?",
+        choices: [
+          X("Je lui donne un café sucré pour le requinquer.", "Pas de boisson excitante. On remet l’oxygène et on signale l’aggravation.", "r-acc"),
+          O("Je remets l’oxygène à 15 L/min et je signale l’aggravation au CROSS.", "Les signes reviennent : oxygène immédiatement, et l’évolution est transmise aux secours.", "r-o2", "q8"),
+          X("Je le fais marcher sur le pont pour relancer la circulation.", "L’effort aggrave un accident de désaturation. Repos, oxygène, alerte.", "r-acc") ] },
+      q8: { depth: 0, scene: "L’hélicoptère arrive au-dessus du bateau.", st: { z: "deck", props: ["heli", "o2"], lie: "bruno" }, q: "Que transmets-tu au secouriste ?",
+        choices: [
+          X("Juste son nom : ils feront le bilan eux-mêmes.", "Les secours ont besoin de tout ce que vous savez : plongée, symptômes, heure, soins donnés.", "r-bilan"),
+          X("Son carnet de plongée : tout y est écrit.", "Le carnet ne dit pas ce qui s’est passé aujourd’hui. On transmet la fiche d’évacuation complète.", "r-bilan"),
+          O("La fiche d’évacuation : profil de plongée, symptômes, heures, oxygène donné.", "Profondeur, durée, paliers, heure des symptômes, évolution, oxygène depuis quelle heure : tout aide le caisson.", "r-bilan", "end") ] },
+      end: { depth: 6, end: true, boss: "rifap", title: "La murène et la trousse", text: "Le soir, tu plonges sur le récif. Au fond, la trousse rouge… et la murène enroulée autour, gueule ouverte. Elle attend de voir si tu sais vraiment.",
+        learn: ["Inconscient en surface : flottabilité, voies aériennes, signe de détresse, remorquage.", "Inconscient qui respire : PLS et oxygène.", "Oxygène : 15 L/min au masque à haute concentration.", "En mer : le CROSS, VHF 16 ou 196."] }
+    }
+  });
+
+  /* ---------- N3 : l'épave du Congre ---------- */
+  Q("boss-n3", {
+    title: "L’épave du Congre", sub: "Autonomes à 55 m, vers l’épave du Congre. Narcose, débit continu, froid au palier, et un symptôme à bord : la tête froide jusqu’au bout.",
+    site: "epave", roleK: "n3", role: "Plongeur autonome (N3)", lim: 60, xp: 150,
+    cast: { lina: "Lina, N3", remi: "Rémi, N3", odile: "Odile, directrice de plongée" },
+    bossIntro: "Au pied du tombant, un congre gris sort de l’épave, aussi long qu’un plongeur. Narcose, oxygène, décompression : garde la tête froide.",
+    epilogue: "Le congre rentre dans l’épave. Odile t’attend sur le pont : « Le N4 t’ouvre ses portes. Guide, maintenant. »",
+    nodes: {
+      q1: { depth: 0, air: 230, scene: "Préparation. Blocs de 15 L à 230 bar, deux premiers étages chacun.", st: { z: "deck", props: ["slate"] },
+        talk: [["odile", "Autonomes jusqu’à 55 m. Je veux une règle d’air claire."], ["lina", "On fait le tiers ? Ou la moitié plus la réserve ?"]], q: "Quelle règle choisissez-vous ?",
+        choices: [
+          X("On remonte quand le premier arrive à 50 bar.", "À 55 m, 50 bar part en quelques minutes. Il faut une règle qui garde de l’air pour la remontée, les paliers et un partage.", "n3-gaz"),
+          O("Demi-tour au tiers, remontée avant la moitié, réserve gardée pour un partage.", "La règle des tiers garde de quoi revenir et assister un équipier. À cette profondeur, c’est indispensable.", "n3-gaz", "q2"),
+          X("Chacun suit son ordinateur, il calcule l’autonomie tout seul.", "L’ordinateur ne connaît pas la consommation de ton équipier : la palanquée se fixe une règle commune.", "n3-gaz") ] },
+      q2: { depth: 0, air: 230, scene: "Rémi fait ses calculs.", st: { z: "deck", props: ["slate"] }, who: "remi", text: "Je consomme 20 L/min en surface. À 55 m ?", q: "Sa consommation au fond, en L/min ?",
+        calc: K(130, "L/min", "À 55 m, la pression absolue est de 6,5 bar : 20 × 6,5 = 130 L/min. Son bloc de 15 L se vide d’environ 9 bar par minute.", "n3-gaz", "q3", "Consommation au fond = consommation en surface × (1 + profondeur / 10).", 1) },
+      q3: { depth: 45, air: 200, scene: "45 m, descente le long du tombant. Tout semble lent, tes pensées aussi.", st: { ev: { k: "narco", who: "me" }, fx: ["narco"], boss: "far" }, q: "Que fais-tu ?",
+        choices: [
+          O("Je le signale à mes équipiers et on remonte de quelques mètres.", "La narcose s’atténue en remontant : on se signale, on adapte la profondeur.", "n3-physio", "q4"),
+          X("Je continue : c’est normal à cette profondeur, ça passera.", "La narcose ne passe pas en restant : elle peut te faire rater un manomètre ou un équipier.", "n3-physio"),
+          X("J’accélère la descente pour arriver vite à l’épave.", "Descendre vite aggrave la narcose et l’essoufflement.", "n3-physio") ] },
+      q4: { depth: 55, air: 160, scene: "55 m, l’épave. Une porte ouverte vers les cales.", st: { boss: "near", bot: 1, ev: { k: "animal" }, cap: "Le Congre de l’épave" }, who: "lina", text: "On jette un œil dedans ? Juste deux mètres…", q: "On y entre ?",
+        choices: [
+          X("Juste à l’entrée, avec une lampe : on ne va pas loin.", "Sans fil d’Ariane ni formation, la pénétration est interdite : la vase se lève et on perd la sortie.", "n3-speciales", "q4x"),
+          X("Oui, mais seulement Lina et moi, Rémi nous attend dehors.", "On ne sépare pas la palanquée, et on n’entre pas sans formation et matériel.", "n3-speciales"),
+          O("Non : on reste à l’extérieur, ce n’était pas prévu ni préparé.", "Pénétrer une épave demande une formation, un fil et une planification. On l’admire du dehors.", "n3-speciales", "q5") ] },
+      q4x: { depth: 56, alt: true, air: 150, scene: "Dans la cale. Ta palme soulève la vase : plus rien ne se voit.", st: { fx: ["murk", "dark"], ev: { k: "murk" } }, text: "Tu as encore la main sur la tôle de la porte.", q: "Que fais-tu ?",
+        choices: [
+          O("Je ne lâche pas la tôle et je ressors à reculons, doucement.", "Le contact avec la sortie est ta seule référence : on ressort calmement, sans palmer vers le fond.", "n3-speciales", "q5"),
+          X("Je palme fort pour sortir plus vite du nuage.", "Palmer fort soulève encore plus de vase et tu peux t’enfoncer dans la cale.", "n3-speciales"),
+          X("J’attends que la vase retombe, sans bouger.", "Dans une cale, ça peut prendre de longues minutes à 56 m. On garde le contact et on ressort.", "n3-speciales") ] },
+      q5: { depth: 50, air: 130, scene: "50 m. Le premier étage de Rémi se met en débit continu.", st: { ev: { k: "flow", who: "remi" } }, text: "Un torrent de bulles. Il te regarde.", q: "Que fait la palanquée ?", inc: 1,
+        choices: [
+          X("On remonte vite pour économiser son air.", "Remonter vite à 50 m est dangereux. Il passe sur son autre premier étage et ferme celui qui fuse.", "n3-materiel"),
+          O("Il passe sur son 2e premier étage, on ferme le robinet qui fuse, on remonte.", "Deux premiers étages, c’est fait pour ça : on bascule, on ferme le robinet en débit continu et on termine la plongée.", "n3-materiel", "q6"),
+          X("Je lui donne mon octopus et on reste finir la visite.", "Après un débit continu à 50 m, la plongée s’arrête : son bloc s’est vidé vite.", "n3-materiel") ] },
+      q6: { depth: 30, air: 110, scene: "Remontée vers les paliers.", st: { ph: "rem", ev: { k: "comp", who: "me" } }, q: "Ton ordinateur annonce plus de paliers que celui de Lina. Que faites-vous ?",
+        choices: [
+          O("On suit le plus pénalisant : le mien.", "La palanquée suit l’ordinateur le plus prudent.", "n3-deco", "q7"),
+          X("On suit celui de Lina, il a un algorithme plus moderne.", "Moderne ou pas, on suit celui qui protège le plus.", "n3-deco"),
+          X("Chacun suit le sien, et on se retrouve en surface.", "On ne sépare pas la palanquée : on suit le plus pénalisant, ensemble.", "n3-deco") ] },
+      q7: { depth: 6, air: 60, scene: "Palier à 6 m. Il reste 8 minutes. L’eau est à 14 °C.", st: { z: "palier", ev: { k: "cold", who: "lina" }, fx: ["cold"], boss: "near" }, who: "lina", text: "Elle te montre son manomètre : 40 bar. Elle grelotte.", q: "Que faites-vous ?",
+        choices: [
+          X("On abrège le palier : le froid, c’est dangereux aussi.", "Sauter des paliers obligatoires, c’est l’accident de désaturation assuré. On gère le froid autrement.", "n3-deco"),
+          O("On reste collés, je lui donne mon octopus si besoin, et on lance le parachute.", "Le palier se fait en entier. On partage l’air si besoin, on se signale au bateau et on se serre contre le froid.", "n3-deco", "q8"),
+          X("Elle remonte seule pour se réchauffer, je finis le palier.", "On ne laisse jamais un équipier remonter seul, surtout avec des paliers à faire.", "n3-autonomie") ] },
+      q8: { depth: 0, air: 45, scene: "Sur le bateau, vingt minutes plus tard.", st: { z: "deck", ev: { k: "unwell", who: "lina" } }, who: "lina", text: "J’ai des démangeaisons sur le ventre, et des marbrures violettes.", q: "Que fais-tu ?",
+        choices: [
+          X("Je lui passe de la crème : c’est sûrement une allergie.", "Après une plongée profonde, des marbrures, c’est un accident de désaturation cutané : on le traite comme tel.", "n3-accidents"),
+          O("Oxygène tout de suite, je préviens Odile qui alerte le CROSS.", "Marbrures = accident de désaturation possible : oxygène à 15 L/min, alerte, eau plate à boire si elle est consciente.", "n3-accidents", "end"),
+          X("On attend de voir si ça passe d’ici le retour au port.", "Plus on attend, plus les séquelles sont possibles. Oxygène et alerte, sans attendre.", "n3-accidents") ] },
+      end: { depth: 55, end: true, boss: "n3", title: "Le congre sort de l’épave", text: "Lina va bien, l’oxygène a fait son effet. La semaine suivante, tu retournes à l’épave. Le congre sort sa tête grise : il veut voir si tu as gardé la tête froide.",
+        learn: ["Règle des tiers à grande profondeur.", "Narcose : on remonte de quelques mètres.", "Débit continu : 2e premier étage, on ferme, on remonte.", "Marbrures : oxygène et alerte."] }
+    }
+  });
+
+  /* ---------- Initiateur : la séance de l'île ---------- */
+  Q("boss-e1", {
+    title: "La séance de l’île", sub: "Ta séance d’initiateur dans le lagon : trois élèves, un embout perdu, un élève qui file… et une raie qui observe chaque geste.",
+    site: "mer", roleK: "init", role: "Initiateur (E1)", lim: 6, xp: 120,
+    cast: { helene: "Hélène, monitrice responsable", lea: "Léa, élève", tom: "Tom, élève", noe: "Noé, élève, 14 ans" },
+    bossIntro: "Une raie manta tourne autour de l’île. Prouve que tu sais préparer, conduire et sécuriser une séance.",
+    epilogue: "La raie t’effleure d’un battement d’aile et repart vers le large. Hélène te serre la main : « Tu enseignes, maintenant. »",
+    nodes: {
+      q1: { depth: 0, scene: "Bord du lagon, 9 h. L’eau est turquoise.", st: { z: "beach" }, talk: [["helene", "Trois élèves, un objectif : lâcher et reprendre l’embout. Je te regarde faire."], ["noe", "On va voir la raie ?"]], q: "Comment prépares-tu ta séance ?",
+        choices: [
+          X("Je montre directement l’exercice à 6 m, ils comprendront en voyant.", "Une séance se prépare : objectif, démonstration en surface, consignes de sécurité, lieu adapté.", "e1-cours"),
+          O("Objectif clair, démo en surface, consignes et signes révisés, lieu à 2-3 m.", "On annonce l’objectif, on montre d’abord à la surface, on revoit les signes et on choisit une profondeur faible.", "e1-cours", "q2"),
+          X("Je laisse Noé, le plus à l’aise, montrer aux autres.", "La démonstration, c’est toi : un élève peut montrer une erreur.", "e1-cours") ] },
+      q2: { depth: 2, scene: "2 m, à genoux sur le sable, en arc de cercle face à toi.", st: { a: { me: { p: "kneel" } } }, q: "Comment présentes-tu le geste ?",
+        choices: [
+          X("Vite, une fois, puis chacun essaie en même temps.", "Lentement, en décomposant, puis un par un : tu ne peux surveiller qu’un élève à la fois de près.", "e1-apprendre"),
+          O("Lentement, en décomposant, puis chacun à son tour, face à moi.", "Démonstration lente et décomposée, puis l’essai de chacun sous ton regard.", "e1-apprendre", "q3"),
+          X("Je l’explique avec mon ardoise, sans le montrer.", "Le geste se montre : les élèves imitent ce qu’ils voient.", "e1-apprendre") ] },
+      q3: { depth: 2, scene: "Léa lâche l’embout… et ne le retrouve plus. Elle tâtonne derrière son épaule.", st: { ev: { k: "mask", who: "lea" } }, q: "Que fais-tu ?",
+        choices: [
+          O("Je lui présente l’embout devant la bouche, en la regardant dans les yeux.", "On reste calme, on lui redonne l’embout, puis on lui remontre le balayage du bras.", "e1-exercices", "q4", { say: ["lea", "Ouf… Merci."] }),
+          X("Je la remonte tout de suite en surface.", "À 2 m, le plus simple et le plus sûr : lui présenter l’embout. Remonter une élève sans air est un risque inutile.", "e1-exercices", "q3x"),
+          X("Je lui fais signe de chercher encore, elle doit apprendre.", "Une élève sans air n’apprend rien : on lui redonne l’embout d’abord.", "e1-exercices") ] },
+      q3x: { depth: 0, alt: true, scene: "En surface. Léa tousse. Tom et Noé sont seuls au fond.", st: { z: "surf", ev: { k: "lost", who: "noe" } }, q: "Que fais-tu ?",
+        choices: [
+          X("Je reste avec Léa et j’attends qu’ils remontent.", "Deux élèves seuls au fond, c’est inacceptable. Léa reste avec quelqu’un en surface et tu redescends.", "e1-cadre"),
+          O("Je confie Léa à Hélène et je redescends tout de suite vers Tom et Noé.", "Ton groupe ne reste jamais seul. On confie l’élève en surface et on rejoint les autres.", "e1-cadre", "q4"),
+          X("Je leur fais signe de remonter depuis la surface.", "Ils ne te voient pas depuis le fond. On redescend les chercher.", "e1-cadre") ] },
+      q4: { depth: 2, scene: "Tom monte doucement, sans s’en rendre compte : déjà 1 m au-dessus de vous.", st: { ev: { k: "rise", who: "tom" } }, q: "Que fais-tu ?",
+        choices: [
+          X("Je le laisse : à 2 m, ce n’est pas grave.", "Une montée incontrôlée, même faible, c’est une habitude dangereuse. On le stabilise.", "e1-exercices"),
+          X("Je lui fais signe de descendre depuis ma place.", "Il ne te regarde pas. On va le chercher et on l’aide à purger.", "e1-exercices"),
+          O("Je le rattrape par la sangle et je l’aide à purger son gilet.", "On reste proche de ses élèves pour les rattraper. On corrige, puis on reprend l’exercice.", "e1-exercices", "q5") ] },
+      q5: { depth: 3, scene: "Au loin, une ombre noire glisse : la raie. Noé la montre du doigt.", st: { boss: "near", ev: { k: "animal" }, cap: "La raie des îles" }, who: "noe", text: "On va la voir ? Elle est vers le tombant, à 15 m !", q: "Que réponds-tu ?",
+        choices: [
+          O("Non : on reste à 3 m, on la regarde d’ici, c’est la séance.", "Tu enseignes jusqu’à 6 m, avec un objectif précis. On profite du spectacle sans quitter le cadre.", "e1-cadre", "q6", { say: ["noe", "D’accord… elle est quand même magnifique."] }),
+          X("Oui, rapidement, juste pour une photo.", "Un initiateur intervient jusqu’à 6 m. Et un élève de 14 ans a ses propres limites de profondeur.", "e1-cadre"),
+          X("Oui, mais seulement Noé, il est le plus à l’aise.", "On ne sépare pas le groupe et on ne sort pas du cadre de la séance.", "e1-cadre") ] },
+      q6: { depth: 3, scene: "Vingt minutes. Léa a les lèvres bleues et grelotte.", st: { ev: { k: "cold", who: "lea" }, fx: ["cold"] }, q: "Que fais-tu ?",
+        choices: [
+          X("Encore cinq minutes : l’exercice est presque réussi.", "Le froid fatigue et peut faire paniquer. La séance s’arrête.", "e1-public"),
+          O("On arrête la séance et on remonte tous ensemble.", "Un élève qui a froid, c’est la fin de la séance pour tout le groupe.", "e1-public", "q7"),
+          X("Léa remonte seule, on continue sans elle.", "Un élève ne remonte jamais seul : on remonte ensemble.", "e1-cadre") ] },
+      q7: { depth: 0, scene: "Sur la plage, au chaud dans les serviettes.", st: { z: "beach" }, who: "helene", text: "Comment tu termines ta séance ?", q: "Ton débriefing ?",
+        choices: [
+          X("Je dis qui a réussi et qui a raté, en public.", "On parle à chacun avec bienveillance, sans humilier. Ce qui va, ce qu’on améliore.", "e1-cours"),
+          O("Ce qui a réussi, ce qu’on reverra, et je fais parler chacun.", "Débriefing positif, concret, où chaque élève s’exprime : c’est là qu’on apprend.", "e1-cours", "end"),
+          X("Je n’en fais pas : ils étaient fatigués.", "Le débriefing fait partie de la séance, même court.", "e1-cours") ] },
+      end: { depth: 6, end: true, boss: "e1", title: "La raie s’approche", text: "Le lendemain, la raie revient tourner autour de l’île. Hélène te fait signe : à toi de prouver que tu sais enseigner.",
+        learn: ["Objectif, démo en surface, consignes, faible profondeur.", "Démonstration lente, puis chacun son tour.", "On reste proche pour rattraper.", "Un élève a froid : fin de séance."] }
+    }
+  });
+
+  /* ---------- N4 : les barracudas du large ---------- */
+  const airRescue = {
+    time: 34, m: "n4-assistance",
+    e: "Panne d’air : le guide donne son octopus tout de suite, tient le plongeur par la sangle, prévient le reste de la palanquée et remonte à vitesse contrôlée en gérant les deux gilets. Il garde un œil sur les autres plongeurs pendant toute la remontée.",
+    steps: [
+      { t: "Lui présenter mon octopus", ok: "Max respire. Il s’accroche à ton bras." },
+      { t: "Le tenir par la sangle de son gilet", ok: "Vous êtes liés." },
+      { t: "Faire signe à Ana et Léo : on remonte, collés à moi", ok: "Ana et Léo se placent à ta hauteur." },
+      { t: "Remonter en gérant nos deux gilets", asc: 1 } ],
+    traps: [
+      { t: "Le confier à Léo et finir la plongée avec Ana", e: "Le guide garde le plongeur en difficulté : c’est sa responsabilité, et la plongée s’arrête pour tous." },
+      { t: "Lui donner mon détendeur principal et prendre l’octopus", e: "Ça marche aussi en théorie, mais ici ton octopus est prêt : on le donne, c’est plus rapide." },
+      { t: "Lâcher mon lest pour remonter plus vite", e: "Une remontée incontrôlée à deux : accident de désaturation et surpression pulmonaire assurés." } ]
+  };
+  Q("boss-n4", {
+    title: "Les barracudas du large", sub: "Tu guides trois N2 vers le banc de barracudas, 35 m. Air, narcose, panne d’air en direct : garde toute ta palanquée en sécurité.",
+    site: "mer", roleK: "gp", role: "Guide de palanquée (N4)", lim: 40, xp: 150,
+    cast: { claire: "Claire, directrice de plongée", ana: "Ana, N2", leo: "Léo, N2", max: "Max, N2" },
+    bossIntro: "Un banc de barracudas tourne autour de ta palanquée. Rôle du guide, gestion de l’air, assistance : garde tout le monde en sécurité.",
+    epilogue: "Le banc s’écarte et file vers le large. Claire te tape dans le dos : « Tes plongeurs sont rentrés souriants. C’est ça, un guide. »",
+    nodes: {
+      q1: { depth: 0, scene: "Sur le bateau. Claire te confie trois N2.", st: { z: "deck", props: ["slate"] }, talk: [["claire", "Le banc de barracudas, 35 m maxi, 40 minutes."], ["max", "Moi, je consomme beaucoup, je préviens…"]], q: "Ton briefing contient…",
+        choices: [
+          X("Le site et les poissons à voir, le reste ils le connaissent.", "Un briefing de guide : paramètres, air, signes, conduite en cas de perte, ordre dans la palanquée.", "n4-guide"),
+          O("Paramètres, repères d’air, signes, conduite si on se perd, place de chacun.", "Tout ce qui permet à la palanquée de réagir sans hésiter. Et Max sera près de toi.", "n4-guide", "q2"),
+          X("Juste l’heure de sortie : ce sont des N2 autonomes.", "Encadrés à 35 m, ils dépendent de ton briefing.", "n4-guide") ] },
+      q2: { depth: 35, scene: "35 m. Le banc arrive, des centaines de barracudas en spirale.", st: { boss: "near", ev: { k: "animal" }, cap: "Le banc de barracudas" }, q: "Où places-tu ta palanquée ?",
+        choices: [
+          X("Devant toi, pour qu’ils voient mieux le banc.", "Tu dois voir tes plongeurs, et eux te voir : on se place côte à côte, groupés.", "n4-guide"),
+          O("Groupés à côté de moi, face au banc, Max à ma droite.", "Une palanquée groupée, visible d’un coup d’œil, le plus consommateur près du guide.", "n4-guide", "q3"),
+          X("Chacun se place où il veut, on se retrouve au mouillage.", "Le guide garde sa palanquée groupée en permanence.", "n4-guide") ] },
+      q3: { depth: 35, scene: "Vous comparez les manomètres. Ana et Léo : 140 bar. Max : 90 bar.", st: { ev: { k: "gauge", who: "max", bar: 90 } }, q: "Que décides-tu ?",
+        choices: [
+          SL("On reste encore 5 minutes : le banc est là, Max a encore de la marge.", "Le demi-tour se décide sur le plus consommateur. Max va manquer de marge pour la remontée.", "n4-air", "q4", "late"),
+          O("Demi-tour pour toute la palanquée, réglé sur l’air de Max.", "La palanquée se règle sur le plus consommateur : on fait demi-tour pour lui.", "n4-air", "q4", { say: ["max", "Merci… je commençais à stresser."] }),
+          X("Max remonte seul, on finit la plongée sans lui.", "On ne laisse jamais un plongeur remonter seul. Toute la palanquée fait demi-tour.", "n4-air") ] },
+      q4: { depth: 38, scene: "38 m. Léo a suivi le banc vers le bas. Il rit dans son détendeur.", st: { ev: { k: "narco", who: "leo" }, boss: "near" }, q: "Que fais-tu ?",
+        choices: [
+          X("Je le laisse, il revient toujours.", "Un plongeur qui descend en riant : narcose probable. On va le chercher.", "n4-physio"),
+          O("Je le rejoins, je le prends par le bras et je le remonte de quelques mètres.", "Narcose : on remonte de quelques mètres et elle s’atténue. On reste au contact.", "n4-physio", "q5"),
+          X("Je lui fais signe d’arrêter depuis la palanquée.", "Sous narcose, il peut ne pas réagir. On va au contact.", "n4-physio") ] },
+      q5: { depth: 25, scene: "25 m, sur le chemin du retour. Max fait le signe : plus d’air.", when: { late: "q5x" }, st: { ev: { k: "air", who: "max" } }, q: "Max n’a plus d’air. Interviens !", inc: 1,
+        rescue: Object.assign({}, airRescue, { go: "q6" }) },
+      q5x: { depth: 28, cause: "late", inc: 1, scene: "28 m. Max a vidé son bloc plus tôt que prévu : il arrache presque ton octopus.", st: { ev: { k: "air", who: "max" } }, q: "Max n’a plus d’air, et vous êtes plus profond. Interviens !",
+        rescue: Object.assign({}, airRescue, { time: 28, go: "q6" }) },
+      q6: { depth: 5, scene: "5 m. Max respire sur ton octopus. Le banc vous a suivis.", st: { z: "palier", boss: "near", ok: { k: "palier" } }, q: "Pendant le palier ?",
+        choices: [
+          X("Je tiens Max, Ana et Léo se débrouillent à côté.", "Le guide reste responsable de tous : il garde Ana et Léo dans son champ de vision.", "n4-guide"),
+          O("Je tiens Max, je garde Ana et Léo collés à moi, je lance le parachute.", "Palier groupé, plongeur assisté tenu, parachute pour signaler votre position au bateau.", "n4-guide", "q7"),
+          X("On saute le palier, Max a besoin d’air frais en surface.", "Il respire sur ton octopus : il y a de quoi faire le palier. On ne le saute pas.", "n4-deco") ] },
+      q7: { depth: 0, scene: "À bord. Claire t’attend.", st: { z: "deck" }, who: "claire", text: "Raconte-moi.", q: "Que dis-tu à Claire ?",
+        choices: [
+          X("Rien de spécial : tout s’est bien fini.", "Un incident se raconte toujours au DP : il surveille Max et adapte les plongées suivantes.", "n4-resp"),
+          O("La panne d’air de Max à 25 m, la remontée assistée, la narcose de Léo.", "Le DP doit tout savoir : il surveille les plongeurs, donne l’oxygène si besoin, remplit la fiche.", "n4-resp", "end"),
+          X("Que Max consomme trop et ne devrait plus plonger profond.", "Le DP a besoin des faits, pas d’un jugement. Raconte ce qui s’est passé.", "n4-resp") ] },
+      end: { depth: 35, end: true, boss: "n4", title: "Le banc t’encercle", text: "Le lendemain, le banc revient. Des centaines de barracudas tournent autour de toi : prouve que tu sais guider.",
+        learn: ["Briefing complet du guide.", "On se règle sur le plus consommateur.", "Narcose : on remonte de quelques mètres, au contact.", "Panne d’air : octopus, on tient, on remonte, on surveille les autres."] }
+    }
+  });
+
+  /* ---------- Moniteur : le poisson-lune du large ---------- */
+  Q("boss-e2", {
+    title: "Le poisson-lune du large", sub: "Ta séance de moniteur en mer avec deux élèves N1 : exercice, validation, courant qui se lève, sinus en surface… sous l’œil d’un géant.",
+    site: "mer", roleK: "mon", role: "Moniteur (E2)", lim: 20, xp: 150,
+    cast: { bastien: "Bastien, directeur de plongée", clara: "Clara, élève N1", yanis: "Yanis, élève N1" },
+    bossIntro: "Un poisson-lune immense observe ta séance. Objectif, démonstration, sécurité : enseigne comme un pro.",
+    epilogue: "Le poisson-lune repart vers le large. Bastien sourit : « Tu as parcouru toute l’appli. Bravo, moniteur. »",
+    nodes: {
+      q1: { depth: 0, scene: "Préparation de la séance, sur le pont.", st: { z: "deck", props: ["slate"] }, talk: [["clara", "Aujourd’hui on fait quoi ?"], ["yanis", "J’ai un peu peur de lâcher l’embout…"]], q: "Comment construis-tu la séance ?",
+        choices: [
+          X("Je fais tout l’exercice à 12 m, ils iront plus vite.", "On commence là où l’élève est en sécurité : faible profondeur, puis on progresse.", "e2-seance"),
+          O("Objectif, démo en surface, exercice à 6 m, puis petite exploration.", "Une séance progressive, avec un objectif clair et le plaisir à la fin.", "e2-seance", "q2", { say: ["yanis", "Ok, si on commence doucement…"] }),
+          X("On improvise selon la météo en arrivant au fond.", "Une séance se prépare : objectif, déroulé, sécurité.", "e2-seance") ] },
+      q2: { depth: 0, scene: "Avant de partir.", st: { z: "deck" }, who: "bastien", text: "Tu pars où, avec qui, combien de temps ?", q: "Que lui annonces-tu ?",
+        choices: [
+          O("Clara et Yanis, 6 m puis 12 m maximum, 40 minutes, retour au mouillage.", "Le DP doit connaître la palanquée, les paramètres et l’heure de retour.", "e2-orga", "q3"),
+          X("On va juste à côté, je te fais signe en remontant.", "Le DP a besoin de paramètres précis pour la fiche de sécurité.", "e2-orga"),
+          X("Rien : je suis moniteur, je gère.", "Même moniteur, on travaille dans le cadre fixé par le DP.", "e2-orga") ] },
+      q3: { depth: 6, scene: "6 m, à genoux sur le sable. Clara lâche l’embout et ne le retrouve plus.", st: { ev: { k: "mask", who: "clara" }, boss: "far", a: { me: { p: "kneel" } } }, q: "Que fais-tu ?",
+        choices: [
+          X("Je la laisse chercher : c’est l’exercice.", "Une élève sans air ne doit pas chercher longtemps. On lui redonne l’embout.", "e2-n1mer"),
+          O("Je lui présente l’embout, puis je refais la démo du balayage du bras.", "On sécurise d’abord, puis on corrige le geste.", "e2-n1mer", "q4"),
+          X("Je la remonte en surface pour lui expliquer.", "À 6 m, on peut lui redonner l’embout sur place, sans remontée inutile.", "e2-n1mer") ] },
+      q4: { depth: 6, scene: "Du coin de l’œil, tu vois Yanis qui monte doucement, à 4 m déjà.", st: { ev: { k: "rise", who: "yanis" } }, q: "Que fais-tu ?",
+        choices: [
+          X("Je finis avec Clara, puis je m’occupe de Yanis.", "Une montée incontrôlée se rattrape tout de suite. Et on ne laisse pas Clara seule : on y va ensemble.", "e2-securite", "q4bad"),
+          O("Je prends Clara avec moi et je rattrape Yanis.", "On ne laisse aucun élève seul, ni celui qui monte, ni celle qui reste.", "e2-securite", "q5"),
+          X("Je lui fais de grands signes pour qu’il redescende.", "Il ne te regarde pas : on va le chercher, avec Clara.", "e2-securite") ] },
+      q4bad: { end: true, bad: true, depth: 0, title: "Yanis en surface", text: "Yanis est arrivé seul en surface, essoufflé. Bastien l’a récupéré, inquiet.", why: "Un élève qui monte se rattrape immédiatement, en gardant l’autre avec soi.", retry: "q4",
+        learn: ["On surveille tous ses élèves.", "On ne laisse personne seul."] },
+      q5: { depth: 6, scene: "Fin des exercices. Clara a réussi deux fois sur trois.", st: { ev: { k: "calc", who: "me" }, props: ["slate"] }, q: "Tu valides la compétence ?",
+        choices: [
+          X("Oui : deux sur trois, c’est la majorité.", "Valider, c’est constater que la compétence est acquise et reproductible.", "e2-evaluer"),
+          O("Pas encore : on la refera à la prochaine séance, et je la note en progrès.", "Une compétence se valide quand elle est maîtrisée de façon fiable. On encourage et on reprogramme.", "e2-evaluer", "q6"),
+          X("Non, et je lui dis qu’elle n’est pas prête pour le N1.", "On reste positif : ce qu’elle a réussi, ce qu’on va retravailler.", "e2-evaluer") ] },
+      q6: { depth: 12, scene: "Petite exploration à 12 m. Le courant monte. Clara respire vite et fort.", st: { fx: ["current"], ev: { k: "breath", who: "clara" }, boss: "near" }, q: "Que fais-tu ?",
+        choices: [
+          O("Je la prends au contact, on s’abrite derrière le relief et on fait demi-tour.", "Contact, abri du courant, expiration calme, et on écourte : l’essoufflement passe.", "e2-incidents", "q7"),
+          X("On palme fort tous les trois pour sortir du courant.", "Palmer fort aggrave l’essoufflement. On s’abrite et on repart avec le courant.", "e2-incidents"),
+          X("On remonte vite en surface pour qu’elle respire.", "Remonter vite un plongeur essoufflé, c’est risquer la surpression pulmonaire.", "e2-incidents") ] },
+      q7: { depth: 3, scene: "Palier de sécurité. Le poisson-lune passe juste sous vous, immense.", st: { z: "palier", boss: "near", ev: { k: "animal" }, cap: "Le poisson-lune" }, who: "yanis", text: "Il est énorme ! On descend le voir ?", q: "Que réponds-tu ?",
+        choices: [
+          X("Oui, vite, il va partir.", "On ne redescend pas pendant le palier : profil en yo-yo, mauvais pour la décompression.", "deco"),
+          O("Non : on termine le palier et on le regarde d’ici.", "On profite du spectacle sans casser le palier.", "deco", "q8", { say: ["yanis", "Ok… il nous regarde, en plus !"] }),
+          X("Toi oui, Clara et moi on t’attend ici.", "On ne sépare pas la palanquée, et pas de yo-yo au palier.", "e2-securite") ] },
+      q8: { depth: 0, scene: "À bord.", st: { z: "deck", ev: { k: "unwell", who: "yanis" } }, who: "yanis", text: "J’ai mal au front, au-dessus des yeux.", q: "Que fais-tu ?",
+        choices: [
+          X("Je lui donne un antidouleur de ma trousse personnelle.", "On ne donne pas de médicament. On évalue et on prévient le DP.", "e2-incidents"),
+          O("Barotraumatisme du sinus probable : il ne replonge pas et je préviens Bastien.", "Douleur au front après la plongée : sinus. Pas de nouvelle plongée, avis médical si ça persiste.", "e2-incidents", "end"),
+          X("Rien : ça passera avant la plongée de cet après-midi.", "Un sinus douloureux interdit de replonger. On prévient le DP.", "e2-incidents") ] },
+      end: { depth: 20, end: true, boss: "e2", title: "Le géant observe", text: "La semaine suivante, le poisson-lune revient, immense et calme. Il tourne autour de toi : montre-lui le moniteur que tu es devenu.",
+        learn: ["Séance progressive, objectif clair.", "On annonce sa palanquée au DP.", "On valide une compétence acquise de façon fiable.", "Sinus douloureux : pas de nouvelle plongée."] }
+    }
+  });
+})();
+
+/* content/fr/stage-dir.js */
+/* Abysse Academy 2.17 : mise en scène des aventures (réglages scène par scène).
+   s.stage.z : décor par défaut des scènes en surface ; n.st : champs lus par AA.dir.spec
+   (z, who, add, a, ev, ok, fx, props, cr, boss, cap, say, far, lie). */
+(function () {
+  "use strict";
+  const C = window.AA.content;
+  const S = (id, stage, nodes) => {
+    const s = C.storyById[id]; if (!s) return;
+    if (stage) s.stage = Object.assign({}, s.stage || {}, stage);
+    Object.entries(nodes || {}).forEach(([k, st]) => { if (s.nodes[k]) s.nodes[k].st = Object.assign({}, s.nodes[k].st || {}, st); });
+    delete s._dir;
+  };
+
+  /* Malaise au port : Didier sous oxygène, sur le quai. */
+  S("rifap-port", { z: "quay" }, {
+    r1: { ev: { k: "unwell", who: "didier" }, a: { didier: "sit" } },
+    r2: { lie: "didier", props: ["o2"] },
+    r3: { lie: "didier", props: ["o2"] },
+    r4: { lie: "didier", props: ["o2", "phone"] },
+    r5: { lie: "didier", props: ["o2"] },
+    r6: { lie: "didier", props: ["o2"], ev: { k: "limp", who: "didier" } },
+    r7: { lie: "didier", props: ["o2", "rescue"] },
+  });
+
+  /* Alerte au récif : le plongeur inconnu, d'abord au loin, puis à bord. */
+  const VIC = { vic: { name: "Le plongeur", place: "water" } };
+  S("recif", { z: "deck" }, {
+    r1: { add: VIC, far: { k: "vic", p: "limp" }, ev: { k: "limp", who: "vic" } },
+    r2: { add: VIC, who: ["me", "lou", "vic"], lie: "vic", ev: { k: "limp", who: "vic" } },
+    r3: { add: VIC, who: ["me", "lou", "vic"], lie: "vic", props: ["o2", "phone"] },
+    r4: { add: VIC, who: ["me", "lou", "vic"], lie: "vic", props: ["o2"] },
+    r5: { add: VIC, who: ["me", "lou", "vic"], lie: "vic", props: ["o2", "heli"] },
+  });
+
+  /* Directeur de plongée d'un jour. */
+  S("n2-dp", { z: "deck" }, {
+    p4a: { who: ["me", "nadia", "bastien"], ev: { k: "lost", who: "lou" }, cap: "Lou et Max manquent à l’appel" },
+    p5a: { who: ["me", "nadia", "bastien"], far: { k: "lou", p: "surf" }, props: ["para"], ev: { k: "lost", who: "lou" } },
+    p4b: { z: "surf", ev: { k: "breath", who: "jade" } },
+    p5b: { a: { jade: "sit" }, ev: { k: "unwell", who: "jade" } },
+    p5bx: { lie: "jade", props: ["o2"], ev: { k: "unwell", who: "jade" } },
+  });
+
+  /* Nitrox sur l'épave : l'analyse du mélange se fait au club. */
+  S("nx-epave", null, { x1: { z: "club" }, x2: { z: "club", ev: { k: "calc", who: "me" }, cap: "Analyseur : 33 % d’oxygène" }, x3: { z: "club", ev: { k: "calc", who: "me" } } });
 })();
 
 /* content/fr/boss-fights.js */

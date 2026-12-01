@@ -348,6 +348,25 @@ ok(new Set((C.companions || []).map(f => f.id)).size === (C.companions || []).le
 C.decor.forEach(d => ok(d.how && d.test, `décor ${d.id} : condition manquante`));
 C.worlds.filter(w => w.boss).forEach(w => { ok(new RegExp("\\b" + w.boss.creature + ":").test(shapes), `boss ${w.id} : créature inconnue`); ok(w.boss.hp <= w.boss.n, `boss ${w.id} : plus de points de vie que de questions`); });
 
+section("Mise en scène des aventures (2.17)");
+{ const Z = new Set(["deck", "quay", "beach", "poolside", "shore", "club", "surf", "shallow", "palier", "deep", "pool"]), BOSS = new Set(["far", "near", "face", "hide"]);
+  C.stories.forEach(s => {
+    if (s.stage && s.stage.z) ok(Z.has(s.stage.z), `${s.id} : décor par défaut inconnu (${s.stage.z})`);
+    Object.entries(s.nodes).forEach(([k, n]) => { const st = n.st; if (!st) return;
+      const keys = new Set(["me"].concat(Object.keys(s.cast || {}), Object.keys(st.add || {}))), w = `${s.id}/${k}`;
+      if (st.z) ok(Z.has(st.z), `${w} : décor inconnu (${st.z})`);
+      (st.who || []).forEach(x => ok(keys.has(x), `${w} : personnage inconnu ${x}`));
+      if (st.lie) ok(keys.has(st.lie), `${w} : personnage allongé inconnu ${st.lie}`);
+      if (st.far) ok(keys.has(st.far.k), `${w} : personnage au loin inconnu ${st.far.k}`);
+      if (st.ev && st.ev.who) ok(keys.has(st.ev.who), `${w} : victime inconnue ${st.ev.who}`);
+      if (st.say) ok(keys.has(st.say[0]) && typeof st.say[1] === "string", `${w} : réplique mal formée`);
+      if (st.boss) ok(BOSS.has(st.boss), `${w} : position du boss inconnue (${st.boss})`);
+      if (st.boss) ok(/^boss-/.test(s.id), `${w} : boss hors d’une quête de boss`);
+    });
+  });
+  C.stories.filter(s => /^boss-/.test(s.id)).forEach(s => ok(Object.values(s.nodes).some(n => n.st && /far|near/.test(n.st.boss || "")), `${s.id} : le gardien n’apparaît dans aucune scène`));
+}
+
 section("Textes d'interface");
 const dict = {}; vm.runInContext("AA.i18n", sandbox);
 const used = new Set();

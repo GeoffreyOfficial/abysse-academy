@@ -692,7 +692,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         await p.goto(URL + "#/boss/n2"); await p.waitForTimeout(400);
         ok(await p.evaluate(() => !AA.game.bossOpen("n2") && !!document.querySelector(".ep-lock") && !document.querySelector("#btGo") && !!document.querySelector("a[href='#/story/boss-n2']")), "boss verrouillé tant que son aventure n’est pas vécue");
         await p.goto(URL + "#/story/boss-n2"); await p.waitForSelector("#awGo"); await p.click("#awGo"); await p.waitForSelector(".story-scene");
-        ok(!!(await p.$(".ep-chap")) && !!(await p.$(".aw-boss")), "aventure : phase annoncée et boss qui rôde");
+        ok(!!(await p.$(".ep-chap")) && !!(await p.$(".dir[data-who*=',']")), "aventure : phase annoncée et toute la palanquée en scène");
         await p.goto(URL + "#/jeux/n2"); await p.waitForTimeout(400);
         ok(!!(await p.$(".ep-advs")) && !!(await p.$(".ep-advlist a[href^='#/story/']")), "jeux : les aventures sont listées");
         await p.evaluate(() => { AA.S.story["boss-n2"] = { done: AA.u.today(), node: "q1" }; AA.store.save(true); });
@@ -1160,7 +1160,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         await p.waitForSelector("#awGo");
         ok(await p.evaluate(() => !!document.querySelector(".aw-brief .aw-stage .aw-plan") && document.querySelectorAll(".aw-mode").length === 2 && document.querySelectorAll(".aw-brief .aw-ph li").length >= 4 && !document.querySelector(".st-choice")), "briefing : profil prévu, phases, 2 modes, pas encore de choix");
         await p.click("#awGo"); await p.waitForSelector("#awCalc");
-        ok(await p.evaluate(() => !!document.querySelector(".story-scene .aw-stage .aw-diver") && !!document.querySelector(".aw-air b") && document.querySelector(".aw-sec b").textContent === "100" && !!document.querySelector(".aw-ph li.cur") && !document.querySelector(".aw-clock")), "scène : mer en coupe, plongeur, manomètre, sécurité 100, phase en cours, pas de chrono en Exploration");
+        ok(await p.evaluate(() => !!document.querySelector(".story-scene .dir .dir-acts") && !!document.querySelector(".aw-air b") && document.querySelector(".aw-sec b").textContent === "100" && !!document.querySelector(".aw-ph li.cur") && !document.querySelector(".aw-clock")), "scène : mise en scène, plongeurs, manomètre, sécurité 100, phase en cours, pas de chrono en Exploration");
         /* calcul faux : explication, réponse donnée, sécurité −10 */
         await p.fill("#awNum", "45"); await p.click("#awCalcGo"); await p.waitForSelector("#stnext");
         ok(await p.evaluate(() => /30/.test(document.querySelector(".feedback h4").textContent) && AA.ctx.story.sec === 90 && AA.ctx.story.score === 0 && AA.ctx.story.made === 1), "calcul faux : bonne réponse et explication, sécurité 90");
@@ -1196,11 +1196,11 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(await p.evaluate(() => !!document.querySelector(".aw-medal.tq-legend") && AA.tier.of("story", "n2-moines").r === 5), "Expert sans faute : rang Légendaire");
         /* Conséquence rattrapable et fin ratée, reprise avant l'erreur */
         await p.evaluate(() => { AA.ctx.story = null; AA.S.profile.awMode = "explo"; location.hash = "#/story/boss-n2"; }); await p.waitForSelector("#awGo"); await p.click("#awGo"); await p.waitForSelector(".st-choice");
-        ok(await p.evaluate(() => !!document.querySelector(".aw-lim") && !!document.querySelector(".aw-boss")), "quête du boss : limite 40 m et gardien qui rôde");
+        ok(await p.evaluate(() => document.querySelector(".dir").dataset.lim === "40"), "quête du boss : limite 40 m");
         await p.evaluate(() => { const c = AA.ctx.story; c.node = "q3"; c.steps = 3; AA.router.refresh(); }); await p.waitForSelector(".st-choice");
         const bi = await p.evaluate(() => AA.content.storyById["boss-n2"].nodes.q3.choices.findIndex(x => x.go === "q3b"));
         await p.click(`.st-choice[data-i="${bi}"]`); await p.waitForSelector("#stnext"); await p.click("#stnext"); await p.waitForSelector(".aw-inc");
-        ok(await p.evaluate(() => AA.ctx.story.node === "q3b" && !!document.querySelector(".aw-lim.over") && !!document.querySelector(".aw-ph li.inc")), "conséquence : 42 m, limite franchie qui clignote, phase Incident");
+        ok(await p.evaluate(() => AA.ctx.story.node === "q3b" && !!document.querySelector(".dir.lim-over") && !!document.querySelector(".dir .dir-cr.boss") && !!document.querySelector(".aw-ph li.inc")), "conséquence : 42 m, gardien tout proche, limite franchie qui clignote, phase Incident");
         await p.setViewportSize({ width: 280, height: 700 }); await p.waitForTimeout(200);
         ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "280 px : scène d’aventure sans débordement");
         ok(!errs.length, "aucune erreur JS (" + errs.slice(0, 2).join(" | ") + ")");
@@ -1214,13 +1214,13 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         await p.waitForSelector("#awGo");
         ok(await p.evaluate(() => !!document.querySelector(".aw-site") && !!document.querySelector(".aw-role li") && !!document.querySelector(".aw-stage.site-fosse .aw-tiles")), "briefing : site (fosse, décor carrelé) et rôle avec responsabilités");
         await p.click("#awGo"); await p.waitForSelector(".aw-talk .aw-bub2");
-        ok(await p.evaluate(() => document.querySelectorAll(".story-scene .aw-bub2").length === 2 && !!document.querySelector(".aw-stage.x3 .x3-snow")), "dialogue : deux bulles, scène en plans (neige marine)");
+        ok(await p.evaluate(() => document.querySelectorAll(".story-scene .aw-bub2").length === 2 && document.querySelectorAll(".dir .dir-say").length >= 2 && !!document.querySelector(".dir.x3")), "dialogue : deux bulles, répliques dans la scène");
         await pick(null, "slip");
         ok(await p.evaluate(() => !!document.querySelector(".aw-slip") && !document.querySelector(".feedback.bad") && AA.ctx.story.sec === 100 && !!AA.ctx.story.flags.tired && !!document.querySelector(".aw-talk.reply .aw-bub2.me")), "petite erreur : rien ne se voit, sécurité intacte, réponse du binôme");
         await p.click("#stnext"); await p.waitForSelector("#awCalc"); await p.fill("#awNum", "75"); await p.click("#awCalcGo"); await p.click("#stnext");
         await pick(); await p.click("#stnext"); await pick(); await p.click("#stnext");
         await p.waitForSelector("#awLGo");
-        ok(await p.evaluate(() => AA.ctx.story.node === "f5x" && !!document.querySelector(".aw-cause") && AA.ctx.story.sec === 75 && AA.ctx.story.chain.length === 1 && !!document.querySelector(".aw-stage.live .aw-buddy")), "chaîne de conséquences : la scène change, sécurité −25, binôme en panique");
+        ok(await p.evaluate(() => AA.ctx.story.node === "f5x" && !!document.querySelector(".aw-cause") && AA.ctx.story.sec === 75 && AA.ctx.story.chain.length === 1 && !!document.querySelector(".dir.ev-air, .dir.ev-panic")), "chaîne de conséquences : la scène change, sécurité −25, binôme en panique");
         await p.click("#awLGo"); await p.waitForSelector(".aw-act");
         await p.click('.aw-act[data-k="s1"]'); ok(await p.evaluate(() => AA.story._rs.st.wrong === 1 && /^(2[0-9])$/.test(String(Math.ceil(AA.story._rs.st.left / 1000))) ), "secours : un geste trop tôt coûte 4 s");
         const n = await p.evaluate(() => AA.content.storyById["n2-fosse"].nodes.f5x.rescue.steps.length);
@@ -1238,7 +1238,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(!!ev && !!ev.at, "événement rare tiré au départ");
         for (let k = 0; k < 12 && !(await p.evaluate(() => AA.ctx.story.node === "__ev")); k++) { const calc = await p.evaluate(() => { const c = AA.ctx.story, n = AA.content.storyById[c.id].nodes[c.node]; return n.calc ? String(n.calc.a).replace(".", ",") : null; });
           if (calc) { await p.fill("#awNum", calc); await p.click("#awCalcGo"); await p.waitForSelector("#stnext"); } else await pick(); await p.click("#stnext"); await p.waitForTimeout(80); }
-        ok(await p.evaluate(() => AA.ctx.story.node === "__ev" && !!document.querySelector(".aw-evhead") && !!document.querySelector(".aw-stage.rare") && !!AA.S.awx.ev[AA.ctx.story.ev.id]), "événement rare : scène dorée, ajouté à la collection");
+        ok(await p.evaluate(() => AA.ctx.story.node === "__ev" && !!document.querySelector(".aw-evhead") && !!document.querySelector(".dir.rare") && !!AA.S.awx.ev[AA.ctx.story.ev.id]), "événement rare : scène dorée, ajouté à la collection");
         await pick(); await p.click("#stnext");
         ok(await p.evaluate(e => AA.ctx.story.node === e.at, ev), "après l’événement, la plongée reprend où elle allait");
         await p.evaluate(() => { AA.awEvChance = 0; AA.ctx.story = null; location.hash = "#/story/n2-dp"; }); await p.waitForSelector("#awGo"); await p.click("#awGo");
@@ -1251,6 +1251,43 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "320 px : collection sans débordement");
         await p.evaluate(() => { location.hash = "#/gardien/pression"; }); await p.waitForSelector(".bt-stage");
         ok(await p.evaluate(() => !!document.querySelector(".bt-stage.x3-arena .x3-grid")), "gardien : arène en 3D");
+        ok(!errs.length, "aucune erreur JS (" + errs.slice(0, 2).join(" | ") + ")");
+        await ctx.close(); }
+    }],
+    ["Mise en scène des aventures (2.17)", async () => {
+      { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
+        const errs = []; p.on("pageerror", e => errs.push(e.message));
+        await p.evaluate(() => { AA.S.unlockAll = true; AA.S.profile.awMode = "explo"; AA.store.save(true); });
+        /* Toutes les scènes : décor connu, personnages connus, victime présente, rendu sans erreur. */
+        const bad = await p.evaluate(() => { const Z = /^(deck|quay|beach|poolside|shore|club|surf|shallow|palier|deep|pool)$/, out = [];
+          AA.content.stories.forEach(s => Object.entries(s.nodes).forEach(([k, n]) => { if (n.end) return;
+            try { const sp = AA.dir.spec(s, k, n, null), add = sp.add || {}, known = x => !!AA.dir.castOf(s).by[x] || !!add[x];
+              if (!Z.test(sp.z)) out.push(s.id + "/" + k + " décor " + sp.z);
+              sp.who.forEach(x => { if (!known(x)) out.push(s.id + "/" + k + " inconnu " + x); });
+              if (sp.ev && sp.ev.who && sp.ev.who !== "me" && sp.ev.k !== "lost" && !sp.who.includes(sp.ev.who) && !(sp.far && sp.far.k === sp.ev.who)) out.push(s.id + "/" + k + " victime absente " + sp.ev.who);
+              if (!/class="dir /.test(AA.dir.html(s, k, n, { trail: [], steps: 1 }, { mini: true }))) out.push(s.id + "/" + k + " rendu vide");
+            } catch (e) { out.push(s.id + "/" + k + " " + e.message); } }));
+          return out; });
+        ok(!bad.length, "toutes les scènes ont un décor, des personnages et une victime cohérents (" + bad.slice(0, 3).join(" | ") + ")");
+        /* Une scène avec dialogue : tous les plongeurs de l'aventure, répliques dans la scène. */
+        const go = (id, node) => p.evaluate(([id, node]) => { AA.ctx.story = { id, node, score: 0, made: 0, missed: {}, decided: {}, fb: null, steps: 2, trail: [{ d: 0 }, { d: 5 }], log: [], mode: "explo", lives: 3, sec: 100, dl: {}, go: true, flags: {}, chain: [], ev: null, cz: {} }; if (location.hash !== "#/story/" + id) location.hash = "#/story/" + id; else AA.router.refresh(); }, [id, node]);
+        await go("n2-dp", "p1"); await p.waitForSelector(".story-scene .dir .dir-acts"); await p.waitForTimeout(300);
+        ok(await p.evaluate(() => document.querySelectorAll(".dir .dir-tag").length >= 5 && document.querySelectorAll(".dir .dir-say").length >= 1 && !!document.querySelector(".story-scene.has-dir") && !document.querySelector(".story-scene .aw-stage.m-play")), "DP d’un jour : les cinq personnages sur le bateau, répliques en bulles");
+        ok(await p.evaluate(() => { const d = document.querySelector(".dir").getBoundingClientRect(); return [...document.querySelectorAll(".dir .dir-say")].every(x => { const r = x.getBoundingClientRect(); return r.left >= d.left - 1 && r.right <= d.right + 1 && r.top >= d.top - 1; }); }), "bulles entières dans le cadre");
+        /* Panne d'air : après la bonne réponse, le partage d'air se voit. */
+        const air = await p.evaluate(() => { for (const s of AA.content.stories) for (const [k, n] of Object.entries(s.nodes)) { if (!n.choices || n.rescue) continue; const sp = AA.dir.spec(s, k, n, { i: 0, ok: 1 }); const g = n.choices.findIndex(c => c.ok && !c.br); if (sp.ev && sp.ev.k === "air" && sp.ok && sp.ok.k === "share" && g >= 0) return [s.id, k, g]; } return null; });
+        ok(!!air, "une scène de panne d’air existe");
+        if (air) { await go(air[0], air[1]); await p.waitForSelector(".st-choice");
+          ok(await p.evaluate(() => !!document.querySelector(".dir.ev-air.st-q")), "panne d’air : la victime est en scène avant la réponse");
+          await p.click(`.st-choice[data-i="${air[2]}"]`); await p.waitForSelector("#stnext"); await p.waitForTimeout(300);
+          ok(await p.evaluate(() => !!document.querySelector(".dir.st-ok .dir-hose")), "bonne réponse : on voit l’octopus passer au binôme"); }
+        /* Boss : le gardien rôde dans la quête, puis face-à-face à la fin. */
+        await go("boss-n2", "q3b"); await p.waitForSelector(".dir"); await p.waitForTimeout(200);
+        ok(await p.evaluate(() => !!document.querySelector(".dir .dir-cr.boss") && !!document.querySelector(".dir.lim-over")), "quête du boss : le gardien tout proche quand on dépasse la limite");
+        for (const w of [280, 320, 768, 1280]) { await p.setViewportSize({ width: w, height: w > 700 ? 900 : 700 }); await p.waitForTimeout(250);
+          ok(await p.evaluate(() => { const d = document.querySelector(".dir"), sv = d && d.querySelector("svg"); return document.documentElement.scrollWidth <= innerWidth + 1 && !!sv && Math.abs(sv.getBoundingClientRect().width - d.getBoundingClientRect().width) < 3; }), w + " px : scène à pleine largeur, sans débordement"); }
+        await p.evaluate(() => { const s = AA.content.storyById["boss-n2"], e = Object.keys(s.nodes).find(k => s.nodes[k].end && !s.nodes[k].bad && !/bad/.test(k)); AA.ctx.story.node = e; AA.router.refresh(); }); await p.waitForTimeout(400);
+        ok(await p.evaluate(() => !!document.querySelector(".story-end .dir.end .dir-cr.boss")), "fin de quête : face-à-face avec le gardien");
         ok(!errs.length, "aucune erreur JS (" + errs.slice(0, 2).join(" | ") + ")");
         await ctx.close(); }
     }],
