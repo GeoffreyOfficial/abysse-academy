@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.31.0";
+  AA.VERSION = "2.32.0";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -28,9 +28,17 @@
     { id: "contraste", preview: ["#000000", "#00F0FF", "#FFE14D"], dark: true, meta: "#000000" }
   ];
 
-  /* Langues disponibles : ajoute une entrée ici et les fichiers
-     locales/<code>.js + content/<code>/*.js (voir CONTRIBUTING.md). */
-  AA.LANGS = [{ id: "fr", name: "Français", locale: "fr-FR" }];
+  /* Langues disponibles : ajoute une entrée ici, les textes de l'interface
+     dans locales/<code>.js et la liste des contenus traduits dans
+     js/manifest.js (AA_LANG_FILES). Voir CONTRIBUTING.md. Ce qui n'est pas
+     traduit reste en français (repli automatique). */
+  AA.LANGS = [
+    { id: "fr", name: "Français", locale: "fr-FR", short: "FR", title: "Abysse Academy · apprendre la plongée en jouant",
+      desc: "Apprendre la plongée en jouant : cours, quiz, révisions espacées. N2, PA20, RIFAP, initiateur." },
+    { id: "en", name: "English", locale: "en-GB", short: "EN", title: "Abysse Academy · learn scuba diving by playing",
+      desc: "Learn scuba diving by playing: lessons, quizzes, spaced revision. Based on the French FFESSM levels (N1, N2, RIFAP, instructor)." }
+  ];
+  AA.LANG_KEY = "abysse-academy-lang";
 
   const u = (AA.u = {});
   u.$ = (sel, root) => (root || document).querySelector(sel);

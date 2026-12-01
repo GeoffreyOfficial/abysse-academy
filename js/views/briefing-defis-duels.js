@@ -173,7 +173,7 @@
      Briefing de palanquée
      ===================================================================== */
   const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-  const DIVERS = { n1: { l: "N1", pe: 20, pa: 0 }, n1d: { l: "N1 débutant", pe: 20, pa: 0 }, n2: { l: "N2", pe: 40, pa: 20 }, n3: { l: "N3", pe: 60, pa: 60 } };
+  const DIVERS = { n1: { l: "N1", pe: 20, pa: 0 }, n1d: { get l() { return AA.L("N1 débutant", "Beginner N1"); }, pe: 20, pa: 0 }, n2: { l: "N2", pe: 40, pa: 20 }, n3: { l: "N3", pe: 60, pa: 60 } };
   V.newBrief = role => {
     const B = C.brief, site = u.pick(B.sites), cond = u.pick(B.conds);
     role = role === "auto" ? "auto" : "gp";

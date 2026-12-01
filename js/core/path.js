@@ -51,7 +51,7 @@
   P.certify = (wid, mode) => { const s = S(); s.certs = s.certs || {}; s.certs[wid] = u.today(); P.setMode(wid, mode || "review"); if (s.profile.goal === wid) s.profile.goal = P.suggestGoal(); };
   P.uncertify = wid => { const s = S(); if (s.certs) delete s.certs[wid]; if (P.mode(wid) !== "learn") s.path[wid] = "learn"; };
 
-  u.fmtDate = u.fmtDate || (d => { try { return new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return d; } });
+  u.fmtDate = u.fmtDate || (d => { try { return new Date(d + "T12:00:00").toLocaleDateString(AA.i18n.locale, { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return d; } });
   /* Modes conseillés pour un niveau, sans rien écrire (accueil). */
   P.defaults = (id, opts = {}) => {
     const lv = P.LEVELS.find(l => l.id === id) || P.LEVELS[0];

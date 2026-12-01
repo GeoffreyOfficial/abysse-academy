@@ -30,6 +30,7 @@
      gen [clés de générateurs liés], after (id du module précédent, sinon ordre d'ajout). */
   C.module = def => {
     const m = Object.assign({ memo: [], moniteur: [], quiz: [], gen: [], approfondir: "" }, def);
+    if (C.translating) m.tr = true; /* texte du cours fourni par un fichier de langue (content/<langue>/) */
     if (C.byId[m.id]) Object.assign(C.byId[m.id], m); else { C.modules.push(m); C.byId[m.id] = m; }
     return m;
   };
@@ -61,7 +62,7 @@
   C.addCreatures = list => C.creatures.push(...list);
   C.addDecor = list => C.decor.push(...list);
   /* Terme : {id, t (terme), alt [synonymes], d (définition), m (module), art (illustration), see [ids]} */
-  C.addGlossary = list => { list.forEach(g => { if (C.glossById[g.id]) Object.assign(C.glossById[g.id], g); else { C.glossary.push(g); C.glossById[g.id] = g; } }); C.glossary.sort((a, b) => a.t.localeCompare(b.t, "fr")); };
+  C.addGlossary = list => { list.forEach(g => { if (C.glossById[g.id]) Object.assign(C.glossById[g.id], g); else { C.glossary.push(g); C.glossById[g.id] = g; } }); C.glossary.sort((a, b) => a.t.localeCompare(b.t, AA.i18n.locale)); };
   /* Histoire : {id, title, sub, world, unlock (condition), start, nodes:{id:{depth, text, choices:[{t, go, ok, e, m}] | end}}} */
   C.addStory = s => { C.stories.push(s); C.storyById[s.id] = s; };
   /* Piège : {id, title, why, fix, m [modules], gen [générateurs], re (expression sur la question)} */
@@ -77,7 +78,7 @@
     C.situs.push(def); C.situById[def.id] = def;
     C.diagrams["situ-" + def.id] = () => (AA.situHtml ? AA.situHtml(def) : "");
     const m = C.byId[def.m]; if (!m) return;
-    const block = `<h3>En plongée · ${def.title}</h3><figure data-diagram="situ-${def.id}"></figure>`;
+    const block = `<h3>${AA.L("En plongée", "Underwater")} · ${def.title}</h3><figure data-diagram="situ-${def.id}"></figure>`;
     const k = def.tab === "approfondir" ? "approfondir" : "essentiel", at = def.before ? (m[k] || "").indexOf(def.before) : -1;
     m[k] = at >= 0 ? m[k].slice(0, at) + block + m[k].slice(at) : (m[k] || "") + block;
   };

@@ -67,7 +67,7 @@
         seen.add(hit.id); found.push(hit.id);
         const mid = node.splitText(hit.i), after = mid.splitText(hit.len);
         const b = document.createElement("span"); b.className = "fau"; b.dataset.fau = hit.id; b.tabIndex = 0; b.setAttribute("role", "button");
-        const sp = F.byId(hit.id); b.setAttribute("aria-label", mid.data + " : voir la photo (" + sp.n + ")"); b.title = "Voir la photo : " + sp.n;
+        const sp = F.byId(hit.id); b.setAttribute("aria-label", AA.t("fau.seePhotoA", { d: mid.data, n: sp.n })); b.title = AA.t("fau.seePhoto", { n: sp.n });
         b.textContent = mid.data; mid.replaceWith(b); node = after;
       }
     });
@@ -79,7 +79,7 @@
     while ((m = R.re.exec(txt))) { if (!m[0].length) { R.re.lastIndex++; continue; } const id = R.ids[m.slice(1).findIndex(x => x !== undefined)]; if (okMatch(id, txt, m.index, m[0].length) && !ids.includes(id)) ids.push(id); }
     return ids;
   };
-  const card = (s, ctx) => `<button class="fau-card" type="button" data-fauc="${s.id}" data-ctx="${esc(ctx || "")}" aria-label="${esc(s.n)} : agrandir la photo">
+  const card = (s, ctx) => `<button class="fau-card" type="button" data-fauc="${s.id}" data-ctx="${esc(ctx || "")}" aria-label="${esc(AA.t("fau.zoom", { n: s.n }))}">
       <span class="fau-ph"><img src="${F.src(s)}" alt="${esc(s.n)} (${esc(s.sci)})" loading="lazy" decoding="async" width="${s.w || 4}" height="${s.h || 3}"></span>
       <span class="fau-cap"><span class="fau-nm">${esc(s.n)}</span><span class="fau-sci">${esc(s.sci)}</span></span></button>`;
   F.strip = (ids, ctx) => `<div class="fau-strip no-sg" data-fau-strip><p class="fau-eb">${AA.icon("eye")} En photo <span class="fau-hint">toucher pour agrandir</span><a class="fau-more" href="#/faune">Toutes les espèces</a></p>
@@ -109,12 +109,12 @@
     const m = s.m && C.byId[s.m];
     const d = document.createElement("div"); d.className = "fau-lb"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", s.n);
     d.innerHTML = `<div class="fau-lb-in">
-      <button class="iconbtn fau-x" type="button" data-faux aria-label="Fermer">${AA.icon("close")}</button>
-      <figure class="fau-fig"><div class="fau-big"><img src="${F.src(s)}" alt="${esc(s.n)} (${esc(s.sci)}), photo de ${esc(s.by)}" width="${s.w || 4}" height="${s.h || 3}"></div>
+      <button class="iconbtn fau-x" type="button" data-faux aria-label="${AA.L("Fermer", "Close")}">${AA.icon("close")}</button>
+      <figure class="fau-fig"><div class="fau-big"><img src="${F.src(s)}" alt="${esc(s.n)} (${esc(s.sci)}), ${AA.L("photo de", "photo by")} ${esc(s.by)}" width="${s.w || 4}" height="${s.h || 3}"></div>
         <figcaption><p class="fau-t"><b>${esc(s.n)}</b> <i>${esc(s.sci)}</i></p><p class="fau-d">${esc(s.d)}</p>
-        <p class="fau-cr">Photo : ${esc(s.by)} · ${esc(s.lic)} · <a href="${esc(s.url)}" target="_blank" rel="noopener">iNaturalist</a></p></figcaption></figure>
-      ${seq.length > 1 ? `<div class="fau-nav"><button class="btn ghost sm" type="button" data-faup aria-label="Espèce précédente">${AA.icon("back")}</button><span class="xs muted" aria-live="polite">${k + 1} / ${seq.length}</span><button class="btn ghost sm" type="button" data-faun aria-label="Espèce suivante">${AA.icon("next")}</button></div>` : ""}
-      ${(location.hash || "").indexOf("#/faune") === 0 ? "" : `<a class="fau-all xs" href="#/faune">Toutes les espèces en photo</a>`}
+        <p class="fau-cr">${AA.t("fau.photoBy")} ${esc(s.by)} · ${esc(s.lic)} · <a href="${esc(s.url)}" target="_blank" rel="noopener">iNaturalist</a></p></figcaption></figure>
+      ${seq.length > 1 ? `<div class="fau-nav"><button class="btn ghost sm" type="button" data-faup aria-label="${AA.t("fau.prev")}">${AA.icon("back")}</button><span class="xs muted" aria-live="polite">${k + 1} / ${seq.length}</span><button class="btn ghost sm" type="button" data-faun aria-label="${AA.t("fau.next")}">${AA.icon("next")}</button></div>` : ""}
+      ${(location.hash || "").indexOf("#/faune") === 0 ? "" : `<a class="fau-all xs" href="#/faune">${AA.t("fau.all")}</a>`}
     </div>`;
     document.body.appendChild(d); lb = d; document.documentElement.classList.add("fau-open");
     const go = dir => F.open(seq[(k + dir + seq.length) % seq.length], seq.join(","));
@@ -179,11 +179,11 @@
   AA.view("faune", {
     tab: "map", depth: 2,
     render(el) {
-      const L = list(), groups = [["Protégées ou fragiles", "prot"], ["Ça pique, ça mord, ça brûle", "pique"], ["À observer", "obs"]];
-      el.innerHTML = `${ui.head("Faune et flore en photo", "map")}
-        <p class="muted small">${L.length} espèces citées dans les cours, en vraies photos. Touche une photo pour l’agrandir. Règle d’or : on regarde, on ne touche pas.</p>
+      const L = list(), groups = [[AA.t("fau.g.prot"), "prot"], [AA.t("fau.g.pique"), "pique"], [AA.t("fau.g.obs"), "obs"]];
+      el.innerHTML = `${ui.head(AA.t("fau.title"), "map")}
+        <p class="muted small">${AA.t("fau.intro", { n: L.length })}</p>
         ${groups.map(([title, k]) => { const g = L.filter(s => (s.g || "obs") === k); return g.length ? `<h2 class="fau-h">${esc(title)}</h2><div class="fau-grid">${g.map(s => card(s, "")).join("")}</div>` : ""; }).join("")}
-        <p class="xs muted fau-credits">Photos : contributeurs d’<a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a>, sous licences Creative Commons (auteur et licence indiqués sous chaque photo agrandie).</p>`;
+        <p class="xs muted fau-credits">${AA.t("fau.credits", { site: `<a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a>` })}</p>`;
     }
   });
 })();

@@ -42,10 +42,15 @@
   };
   AA.epicSnd = SND;
 
-  const ATTACKS = ["Tourbillon d’azote", "Vague de froid", "Nuage d’encre", "Courant traître", "Morsure des profondeurs", "Piège à bulles", "Narcose hypnotique", "Remontée sauvage", "Coup de houle", "Brouillard de vase"];
-  const TAUNTS2 = ["Tu crois connaître tes paliers ?", "Les abysses ne pardonnent pas l’à-peu-près.", "Ta réserve fond, plongeur…"];
-  const TAUNTS3 = ["Dernier souffle ! Montre ce que tu sais !", "Tu ne remonteras pas sans prouver ton niveau !", "Je suis le gardien de ces profondeurs !"];
-  AA.epic = { ATTACKS, TAUNTS2, TAUNTS3 };
+  const ATTACKS_FR = ["Tourbillon d’azote", "Vague de froid", "Nuage d’encre", "Courant traître", "Morsure des profondeurs", "Piège à bulles", "Narcose hypnotique", "Remontée sauvage", "Coup de houle", "Brouillard de vase"];
+  const ATTACKS_EN = ["Nitrogen whirlwind", "Cold wave", "Ink cloud", "Treacherous current", "Bite of the deep", "Bubble trap", "Hypnotic narcosis", "Wild ascent", "Heavy swell", "Silt fog"];
+  const TAUNTS2_FR = ["Tu crois connaître tes paliers ?", "Les abysses ne pardonnent pas l’à-peu-près.", "Ta réserve fond, plongeur…"];
+  const TAUNTS2_EN = ["Think you know your stops?", "The deep does not forgive approximations.", "Your reserve is melting, diver…"];
+  const TAUNTS3_FR = ["Dernier souffle ! Montre ce que tu sais !", "Tu ne remonteras pas sans prouver ton niveau !", "Je suis le gardien de ces profondeurs !"];
+  const TAUNTS3_EN = ["Last breath! Show what you know!", "You will not surface without proving your level!", "I am the guardian of these depths!"];
+  /* Choisis à l'affichage : la langue n'est connue qu'au démarrage. */
+  const E = { get ATTACKS() { return AA.i18n.lang === "en" ? ATTACKS_EN : ATTACKS_FR; }, get TAUNTS2() { return AA.i18n.lang === "en" ? TAUNTS2_EN : TAUNTS2_FR; }, get TAUNTS3() { return AA.i18n.lang === "en" ? TAUNTS3_EN : TAUNTS3_FR; } };
+  AA.epic = E;
 
   /* ---------- Combats ---------- */
   let lastQs = null;
@@ -81,13 +86,13 @@
         if (crit) fly(A, "ep-crit", `<b>${t("ep.crit")}</b>`, 1300);
       } else if (n.classList.contains("bt-wave")) {
         SND.attack();
-        fly(A, "ep-atk", `<span class="xs">${esc(def.name || "")}</span><b>${esc(n.dataset.atk || u.pick(ATTACKS))} !</b>`, 1500);
+        fly(A, "ep-atk", `<span class="xs">${esc(def.name || "")}</span><b>${esc(n.dataset.atk || u.pick(E.ATTACKS))} !</b>`, 1500);
       }
     }))).observe(A, { childList: true });
     let ph = 1;
     new MutationObserver(() => {
       const p = A.classList.contains("ph3") ? 3 : A.classList.contains("ph2") ? 2 : 1;
-      if (p > ph) { ph = p; if (A.classList.contains("bx-arena")) return; /* 2.19 : le boss a sa propre cinématique de phase */ setTimeout(() => fly(A, "ep-taunt", `<b>${esc(def.name || "")}</b><span>« ${esc(u.pick(p === 3 ? TAUNTS3 : TAUNTS2))} »</span>`, 2600), 700); }
+      if (p > ph) { ph = p; if (A.classList.contains("bx-arena")) return; /* 2.19 : le boss a sa propre cinématique de phase */ setTimeout(() => fly(A, "ep-taunt", `<b>${esc(def.name || "")}</b><span>« ${esc(u.pick(p === 3 ? E.TAUNTS3 : E.TAUNTS2))} »</span>`, 2600), 700); }
     }).observe(A, { attributes: true, attributeFilter: ["class"] });
     const lv = u.$("#btLives", A);
     const danger = () => { const n = u.$$("#btLives span:not(.off)", A).length; A.classList.toggle("ep-danger", n === 1); };

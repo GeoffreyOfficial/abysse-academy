@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   const AA = window.AA, u = AA.u;
-  const esc = s => u.esc(s), fr = n => String(Math.round(n * 10) / 10).replace(".", ",");
+  const esc = s => u.esc(s), fr = n => AA.i18n.lang === "fr" ? String(Math.round(n * 10) / 10).replace(".", ",") : String(Math.round(n * 10) / 10);
   const W = 360, H = 200, SURF = 36, X0 = 72, X1 = 338, YB = 186;
 
   function geom(def) {
@@ -36,7 +36,7 @@
     const y = 64, [x0] = g.pts[0];
     const dots = def.steps.map((s, i) => { const x = g.pts[i][0], c = s.mood === "bad" ? "d-bad" : s.mood === "warn" ? "d-gold" : s.mood === "ok" ? "d-ok" : "d-pri";
       return `<circle cx="${x}" cy="${y}" r="7" class="${c}"/><text x="${x}" y="${y + 28}" class="situ-tick" text-anchor="middle">${typeof s.t === "number" ? (s.t < 1 && s.t > 0 ? Math.round(s.t * 60) + " s" : fr(s.t) + " min") : i + 1}</text>`; }).join("");
-    return `<svg class="situ-svg situ-tlsvg" viewBox="0 0 ${W} 110" role="img" aria-label="${esc(def.title)} : déroulé dans le temps">
+    return `<svg class="situ-svg situ-tlsvg" viewBox="0 0 ${W} 110" role="img" aria-label="${esc(def.title)} : ${AA.L("déroulé dans le temps", "timeline")}">
       <line x1="${X0 - 20}" x2="${X1 + 10}" y1="${y}" y2="${y}" class="situ-tlline"/>${dots}
       <polyline points="${x0},${y}" class="situ-trace"/>
       <g class="situ-move" style="transform:translate(${x0}px,${y}px)"><g class="situ-tilt"><circle r="13" class="situ-you"/><circle r="4.5" class="d-acc"/></g></g>
@@ -54,7 +54,7 @@
     const team = Math.max(1, Math.min(4, def.team || 2)), offs = [[0, 0], [-24, 9], [-20, -11], [-42, 2]];
     const divers = offs.slice(0, team).map(([x, y], i) => diver(x * 1.25, y * 1.25, i ? 1.05 : 1.3, i ? "situ-buddy" : "situ-me")).join("");
     const [x0, y0] = pts[0];
-    return `<svg class="situ-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(def.title)} : profil de la plongée">
+    return `<svg class="situ-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(def.title)} : ${AA.L("profil de la plongée", "dive profile")}">
       <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="situ-s1"/><stop offset="1" class="situ-s2"/></linearGradient></defs>
       <rect x="0" y="0" width="${W}" height="${SURF}" class="situ-sky"/>
       <rect x="0" y="${SURF}" width="${W}" height="${H - SURF}" fill="url(#${id})"/>
@@ -69,9 +69,9 @@
 
   /* Instruments d'une étape. */
   function hud(def, s) {
-    const flat = def.steps.every(x => !x.d), items = flat ? [] : [`<span class="situ-chip"><i>Profondeur</i><b>${s.d ? fr(s.d) + " m" : "surface"}</b></span>`];
-    if (!def.noP && !flat) items.push(`<span class="situ-chip"><i>P absolue</i><b>${fr((def.patm || 1) + (s.d || 0) / 10)} bar</b></span>`);
-    if (typeof s.t === "number" && !def.noT) items.push(`<span class="situ-chip"><i>Temps</i><b>${fr(s.t)} min</b></span>`);
+    const flat = def.steps.every(x => !x.d), items = flat ? [] : [`<span class="situ-chip"><i>${AA.L("Profondeur", "Depth")}</i><b>${s.d ? fr(s.d) + " m" : AA.L("surface", "surface")}</b></span>`];
+    if (!def.noP && !flat) items.push(`<span class="situ-chip"><i>${AA.L("P absolue", "Abs. pressure")}</i><b>${fr((def.patm || 1) + (s.d || 0) / 10)} bar</b></span>`);
+    if (typeof s.t === "number" && !def.noT) items.push(`<span class="situ-chip"><i>${AA.L("Temps", "Time")}</i><b>${fr(s.t)} min</b></span>`);
     (s.hud || []).forEach(h => {
       if (Array.isArray(h)) items.push(`<span class="situ-chip ${h[2] || ""}"><i>${esc(h[0])}</i><b>${esc(h[1])}</b></span>`);
       else if (h.g === "bar") {
@@ -82,7 +82,7 @@
         const r = Math.max(5, Math.min(26, 12 * Math.sqrt(h.v)));
         items.push(`<span class="situ-bal ${h.cls || ""}"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="${r}" class="situ-balc"/></svg><span><i>${esc(h.l)}</i><b>${esc(h.txt || "× " + fr(h.v))}</b></span></span>`);
       } else if (h.g === "ordi") {
-        items.push(`<span class="situ-ordi ${h.cls || ""}"><i>Ordinateur</i><span class="situ-lcd"><b>${esc(h.a)}</b><span>${esc(h.b || "")}</span>${h.c ? `<em>${esc(h.c)}</em>` : ""}</span></span>`);
+        items.push(`<span class="situ-ordi ${h.cls || ""}"><i>${AA.L("Ordinateur", "Computer")}</i><span class="situ-lcd"><b>${esc(h.a)}</b><span>${esc(h.b || "")}</span>${h.c ? `<em>${esc(h.c)}</em>` : ""}</span></span>`);
       }
     });
     return `<div class="situ-hud">${items.join("")}</div>`;
@@ -91,16 +91,16 @@
   AA.situHtml = def => {
     const g = geom(def), n = def.steps.length;
     const steps = def.steps.map((s, i) => `<section class="situ-step ${s.mood || ""}" data-i="${i}" ${i ? "hidden" : ""}>
-        <p class="situ-when">${AA.icon ? AA.icon(s.mood === "bad" ? "stop" : s.mood === "warn" ? "eye" : s.mood === "ok" ? "check" : "dive") : ""}<span>Étape ${i + 1}/${n}${typeof s.t === "number" ? " · " + fr(s.t) + " min" : ""}${s.d != null && !g.flat ? " · " + (s.d ? fr(s.d) + " m" : "surface") : ""}</span></p>
-        <h4>${esc(s.h)}</h4><p>${s.p}</p>${s.why ? `<p class="situ-why"><b>Pourquoi ?</b> ${s.why}</p>` : ""}${hud(def, s)}</section>`).join("");
-    const end = `<div class="situ-end" hidden><p class="eyebrow">${AA.icon ? AA.icon("bulb") : ""} Ce qu’il faut retenir</p><ul>${(def.retenir || []).map(r => `<li>${r}</li>`).join("")}</ul>
-        ${def.defi ? `<div class="situ-defi"><p><b>À toi :</b> ${def.defi[0]}</p><button class="btn ghost sm" data-situ-defi>Voir la réponse</button><p class="situ-ans" hidden>${def.defi[1]}</p></div>` : ""}</div>`;
+        <p class="situ-when">${AA.icon ? AA.icon(s.mood === "bad" ? "stop" : s.mood === "warn" ? "eye" : s.mood === "ok" ? "check" : "dive") : ""}<span>${AA.L("Étape", "Step")} ${i + 1}/${n}${typeof s.t === "number" ? " · " + fr(s.t) + " min" : ""}${s.d != null && !g.flat ? " · " + (s.d ? fr(s.d) + " m" : "surface") : ""}</span></p>
+        <h4>${esc(s.h)}</h4><p>${s.p}</p>${s.why ? `<p class="situ-why"><b>${AA.L("Pourquoi ?", "Why?")}</b> ${s.why}</p>` : ""}${hud(def, s)}</section>`).join("");
+    const end = `<div class="situ-end" hidden><p class="eyebrow">${AA.icon ? AA.icon("bulb") : ""} ${AA.L("Ce qu’il faut retenir", "Key takeaways")}</p><ul>${(def.retenir || []).map(r => `<li>${r}</li>`).join("")}</ul>
+        ${def.defi ? `<div class="situ-defi"><p><b>${AA.L("À toi :", "Your turn:")}</b> ${def.defi[0]}</p><button class="btn ghost sm" data-situ-defi>${AA.L("Voir la réponse", "Show the answer")}</button><p class="situ-ans" hidden>${def.defi[1]}</p></div>` : ""}</div>`;
     return `<figure class="situ" data-situ="${esc(def.id)}" data-pts="${g.pts.map(p => p.join(",")).join(";")}" data-i="0">
-      <figcaption class="situ-head"><span class="eyebrow">${AA.icon ? AA.icon("play") : ""} Mise en situation</span><b>${esc(def.title)}</b>${def.ctx ? `<span class="situ-ctx">${def.ctx}</span>` : ""}</figcaption>
+      <figcaption class="situ-head"><span class="eyebrow">${AA.icon ? AA.icon("play") : ""} ${AA.L("Mise en situation", "Scenario")}</span><b>${esc(def.title)}</b>${def.ctx ? `<span class="situ-ctx">${def.ctx}</span>` : ""}</figcaption>
       <div class="situ-grid2"><div class="situ-stage">${scene(def, g)}</div><div class="situ-text">${steps}</div></div>
-      <div class="situ-nav"><button class="btn ghost sm" data-situ-go="-1" disabled aria-label="Étape précédente">${AA.icon ? AA.icon("back") : "‹"}</button>
-        <div class="situ-dots">${def.steps.map((s, i) => `<button data-situ-to="${i}" class="${s.mood || ""}" aria-label="Étape ${i + 1}" ${i ? "" : 'aria-current="step"'}></button>`).join("")}</div>
-        <button class="btn sm" data-situ-go="1">Étape suivante ${AA.icon ? AA.icon("next") : "›"}</button></div>${end}</figure>`;
+      <div class="situ-nav"><button class="btn ghost sm" data-situ-go="-1" disabled aria-label="${AA.L("Étape précédente", "Previous step")}">${AA.icon ? AA.icon("back") : "‹"}</button>
+        <div class="situ-dots">${def.steps.map((s, i) => `<button data-situ-to="${i}" class="${s.mood || ""}" aria-label="${AA.L("Étape", "Step")} ${i + 1}" ${i ? "" : 'aria-current="step"'}></button>`).join("")}</div>
+        <button class="btn sm" data-situ-go="1">${AA.L("Étape suivante", "Next step")} ${AA.icon ? AA.icon("next") : "›"}</button></div>${end}</figure>`;
   };
 
   function go(fig, i) {
@@ -123,7 +123,7 @@
     u.$(".situ-text", fig).hidden = last && fig.classList.contains("compact");
     const prevB = u.$('[data-situ-go="-1"]', fig), next = u.$('[data-situ-go="1"]', fig);
     if (prevB) prevB.disabled = i === 0;
-    if (next) next.innerHTML = last ? `${AA.icon ? AA.icon("refresh") : ""} Revoir depuis le début` : i === n - 1 ? `Ce qu’il faut retenir ${AA.icon ? AA.icon("next") : ""}` : `Étape suivante ${AA.icon ? AA.icon("next") : ""}`;
+    if (next) next.innerHTML = last ? `${AA.icon ? AA.icon("refresh") : ""} ${AA.L("Revoir depuis le début", "Watch again from the start")}` : i === n - 1 ? `${AA.L("Ce qu’il faut retenir", "Key takeaways")} ${AA.icon ? AA.icon("next") : ""}` : `${AA.L("Étape suivante", "Next step")} ${AA.icon ? AA.icon("next") : ""}`;
     if (last && end && !AA.a11y.reduced()) end.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
   AA.situGo = go;

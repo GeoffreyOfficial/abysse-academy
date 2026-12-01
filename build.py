@@ -18,6 +18,7 @@ man = (ROOT / "js/manifest.js").read_text(encoding="utf-8")
 man_sans_commentaires = "\n".join(l for l in man.splitlines() if not l.strip().startswith("//"))
 FILES = json.loads(re.search(r"var AA_FILES = (\{.*?\});", man_sans_commentaires, re.S).group(1)
                    .replace("css:", '"css":').replace("js:", '"js":'))
+LANG_FILES = json.loads(re.search(r"var AA_LANG_FILES = (\{.*?\});", man_sans_commentaires, re.S).group(1))
 VERSION = re.search(r'AA\.VERSION = "([^"]+)"', (ROOT / "js/core/ns.js").read_text(encoding="utf-8")).group(1)
 
 HEAD = """<!doctype html>
@@ -62,11 +63,12 @@ links = "\n".join([
     '<link rel="preload" href="assets/fonts/Unbounded-80da0c63.woff2" as="font" type="font/woff2" crossorigin>',
     '<link rel="preload" href="assets/fonts/Figtree-dab710cf.woff2" as="font" type="font/woff2" crossorigin>'])
 styles = "\n".join(f'<link rel="stylesheet" href="{c}?v={VERSION}">' for c in FILES["css"])
-scripts = "\n".join(f'<script src="{j}?v={VERSION}"></script>' for j in FILES["js"])
+lang_urls = {k: [f"{f}?v={VERSION}" for f in v] for k, v in LANG_FILES.items()}
+scripts = f'<script>window.AA_LANG_FILES={json.dumps(lang_urls)};</script>\n' + "\n".join(f'<script src="{j}?v={VERSION}"></script>' for j in FILES["js"])
 write("index.html", HEAD.format(links=links, styles=styles, scripts=scripts))
 
 # 2. sw.js
-assets = ["./", "index.html", "manifest.webmanifest"] + [f"{f}?v={VERSION}" for f in FILES["css"] + FILES["js"]]
+assets = ["./", "index.html", "manifest.webmanifest"] + [f"{f}?v={VERSION}" for f in FILES["css"] + FILES["js"] + [x for v in LANG_FILES.values() for x in v]]
 assets += sorted(str(p.relative_to(ROOT)) for p in (ROOT / "assets").rglob("*") if p.is_file() and p.suffix in (".woff2", ".png", ".svg", ".webp"))
 sw = (ROOT / "sw.template.js").read_text(encoding="utf-8").replace("__VERSION__", VERSION).replace("__ASSETS__", json.dumps(assets, indent=1))
 write("sw.js", sw)
@@ -83,6 +85,11 @@ for c in FILES["css"]:
     if c.endswith("fonts.css"): txt = font_inline(txt, (ROOT / c).parent)
     css += f"/* {c} */\n{txt}\n"
 js = "window.AA={BUNDLED:true};\n" + "".join(f"\n/* {j} */\n" + (ROOT / j).read_text(encoding="utf-8").replace("</script", "<\\/script") for j in FILES["js"])
+# Contenus traduits : chaque fichier devient une fonction, exécutée seulement si la langue est choisie.
+lang_js = "window.AA.LANG_FILES={" + ",".join(
+    json.dumps(k) + ":[" + ",".join("function(){\n/* " + f + " */\n" + (ROOT / f).read_text(encoding="utf-8").replace("</script", "<\\/script") + "\n}" for f in v) + "]"
+    for k, v in LANG_FILES.items()) + "};\n"
+js = js.replace("window.AA={BUNDLED:true};\n", "window.AA={BUNDLED:true};\n" + lang_js, 1)
 # Photos de faune et flore (2.25) : incluses dans la version un seul fichier.
 fau = {p.stem: "data:image/webp;base64," + base64.b64encode(p.read_bytes()).decode() for p in sorted((ROOT / "assets/faune").glob("*.webp"))}
 if fau: js = js.replace("window.AA={BUNDLED:true};\n", "window.AA={BUNDLED:true};\n/* assets/faune */\nwindow.AA.FAUNE_IMG=" + json.dumps(fau, separators=(",", ":")) + ";\n", 1)

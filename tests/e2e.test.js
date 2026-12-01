@@ -45,7 +45,7 @@ async function runSections(list) {
 }
 
 async function newPage(b, w, h, rich) {
-  const ctx = await b.newContext({ viewport: { width: w, height: h } }); const p = await ctx.newPage();
+  const ctx = await b.newContext({ locale: "fr-FR", viewport: { width: w, height: h } }); const p = await ctx.newPage();
   /* Les anciens parcours répondent par QCM : sans procédures ni calculs à taper (testés à part). */
   if (!rich) await ctx.addInitScript(() => { window.AA_PLAIN = 1; });
   /* La garde de session (2.6.2) a son propre test : les anciens parcours naviguent librement. */

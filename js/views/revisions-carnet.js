@@ -89,7 +89,7 @@
     const on = navigator.onLine, sw = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
     let cached = false; try { cached = !!(window.caches && (await caches.keys()).some(k => /abysse/i.test(k))); } catch (e) {}
     let snaps = []; try { snaps = await AA.store.snapshots(); } catch (e) {}
-    const when = S().savedAt ? new Date(S().savedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "—";
+    const when = S().savedAt ? new Date(S().savedAt).toLocaleTimeString(AA.i18n.locale, { hour: "2-digit", minute: "2-digit" }) : "—";
     const row = (ok, title, sub) => `<div class="net-row ${ok ? "ok" : "warn"}">${AA.icon(ok ? "check" : "info")}<div><b>${title}</b><span class="small muted">${sub}</span></div></div>`;
     const close = ui.sheet(`<div class="help-sheet stack"><div class="help-ic">${AA.icon(on ? "shield" : "offline")}</div><h3>${t(on ? "net.onT" : "net.offT")}</h3>
       ${row(true, t("net.saveT", { h: when }), t("net.saveS"))}

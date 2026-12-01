@@ -22,7 +22,8 @@
       let h = "";
       if (o.step === 0) {
         const mods = Object.keys(S.themes).length;
-        h = `<div class="logo-big">${AA.logo()}</div><div><p class="eyebrow">${t("onb.eyebrow")}</p><h1>${t("app.name")}</h1><p class="muted">${t("onb.tagline")}</p></div>
+        const langs = `<div class="seg onb-lang" role="group" aria-label="Langue · Language">${AA.LANGS.map(l => `<button data-lang="${l.id}" lang="${l.id}" aria-pressed="${l.id === AA.i18n.lang}">${l.name}</button>`).join("")}</div>${AA.i18n.lang !== "fr" ? `<p class="xs muted center" style="margin:6px 0 0">${t("lang.partial")}</p>` : ""}`;
+        h = `${AA.LANGS.length > 1 ? langs : ""}<div class="logo-big">${AA.logo()}</div><div><p class="eyebrow">${t("onb.eyebrow")}</p><h1>${t("app.name")}</h1><p class="muted">${t("onb.tagline")}</p></div>
           ${P.imported ? `<div class="card soft"><b>${t("onb.importedT")}</b><p class="muted small" style="margin:4px 0 0">${t("onb.importedS", { xp: S.xp, n: mods })}</p></div>` : ""}
           <ul class="onb-points">${["onb.p1", "onb.p2", "onb.p3"].map((k, i) => `<li>${AA.icon(["book", "sparkle", "refresh"][i])}<span>${t(k)}</span></li>`).join("")}</ul>
           ${nav(t("onb.start"), `<a class="linkbtn" href="#/backup">${AA.icon("transfer")} ${t("onb.have")}</a>`)}`;
@@ -57,6 +58,7 @@
       }
       el.innerHTML = `<section class="onb">${h}${o.step ? `<button class="linkbtn" id="oback">${t("nav.back")}</button>` : ""}</section>`;
       const save = () => { const n = u.$("#oname"); if (n) o.name = n.value.trim(); const e = u.$("#oexam"); if (e) o.exam = e.value; const pl = u.$("#oplace"); if (pl) o.place = pl.checked; };
+      u.$$("[data-lang]", el).forEach(b => b.onclick = () => { if (b.dataset.lang !== AA.i18n.lang) { fx.sfx.tap(); AA.i18n.choose(b.dataset.lang); } });
       u.$$("[data-lv]", el).forEach(b => b.onclick = () => { o.lv = b.dataset.lv; fx.sfx.tap(); AA.router.refresh(); });
       AA.pathView.wireExtras(o, () => AA.router.refresh());
       u.$$("[data-dives]", el).forEach(b => b.onclick = () => { o.dives = +b.dataset.dives; fx.sfx.tap(); AA.router.refresh(); });

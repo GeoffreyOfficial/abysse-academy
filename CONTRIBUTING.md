@@ -204,10 +204,13 @@ Dans `content/fr/progress.js`. Les conditions sont déclaratives, par exemple `{
 
 ## Traduire l’appli
 
-1. Copie `locales/fr.js` en `locales/en.js`, remplace `AA.i18n.add("fr"` par `AA.i18n.add("en"` et traduis les valeurs.
-2. Crée `content/en/` avec les fichiers à traduire. Garde **les mêmes `id`** : un module redéclaré remplace la version française. Tout ce qui n’est pas traduit reste en français.
-3. Dans `js/core/ns.js`, ajoute la langue : `{ id: "en", name: "English", locale: "en-GB", files: ["locales/en.js", "content/en/n2.js"] }`.
-4. Le choix de la langue apparaît dans les Réglages dès qu’il y en a deux.
+L’anglais est déjà en place (choix au premier lancement et dans Réglages). Le français reste la langue de référence.
+
+1. **Interface** : `locales/en.js` (clés de `locales/fr.js`) et `locales/en-jeux.js` (clés des blocs `i18n.add` des fichiers `content/fr/*.js`). Mêmes clés, mêmes `{variables}`.
+2. **Texte dans le code** : `AA.L("français", "English")`, ou une clé `AA.t("…")`. Pour une table construite avant le choix de la langue, utilise un getter.
+3. **Contenu** : les fichiers de `content/en/` sont listés dans `AA_LANG_FILES.en` (`js/manifest.js`). Ils sont chargés seulement en anglais, après le français. Garde **les mêmes `id`** : un module redéclaré remplace la version française. Ce qui n’est pas traduit reste en français, avec la pastille « pas encore traduit » sur les cours.
+4. `node tests/i18n.test.js` vérifie les clés, les variables, l’absence de français dans les textes anglais et, dans Chromium, le texte affiché en anglais sur chaque écran. `tests/i18n-pending.js` liste les écrans dont le contenu n’est pas encore traduit.
+5. Pour une autre langue : ajoute-la dans `AA.LANGS` (`js/core/ns.js`) et crée `locales/<id>.js`.
 
 ## Faire évoluer la sauvegarde
 

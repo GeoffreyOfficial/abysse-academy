@@ -231,6 +231,7 @@
           <div class="row" style="margin-top:var(--sp-4)">
             <span class="chip ${read.e ? "ok" : ""}">${AA.icon("book")} ${read.e ? t("lesson.readOk") : t("lesson.toRead")}</span>
             <span class="chip">${AA.icon("timer")} ${t("lesson.readTime", { n: readMin(m) })}</span>
+            ${AA.i18n.lang !== "fr" && !m.tr ? `<span class="chip warn" lang="fr">${AA.icon("info")} ${t("lang.notYet")}</span>` : ""}
             ${acc != null ? `<span class="chip">${AA.icon("target")} ${Math.round(acc * 100)} %</span>` : ""}
             ${note.ok ? `<span class="chip gold">${AA.icon("check")} ${t("lesson.coachOk")}</span>` : ""}
             ${G.isStale(m.id) ? `<span class="chip warn">${AA.icon("refresh")} ${t("map.stale")}</span>` : ""}

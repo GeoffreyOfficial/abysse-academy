@@ -125,7 +125,7 @@
       const sw = (id, on, title, sub) => `<label class="setting"><span class="grow"><b>${title}</b><span>${sub}</span></span><span class="switch"><input type="checkbox" id="${id}" ${on ? "checked" : ""}><i></i></span></label>`;
       el.innerHTML = `${ui.head(t("nav.settings"), "profile")}
         <section class="card"><h3>${t("set.look")}</h3><p class="small muted">${t("set.lookS")}</p>${ui.swatches(p.theme)}
-          ${AA.LANGS.length > 1 ? `<div class="field" style="margin-top:var(--sp-4)"><label for="lang">${t("set.lang")}</label><select class="input" id="lang">${AA.LANGS.map(l => `<option value="${l.id}" ${l.id === p.lang ? "selected" : ""}>${l.name}</option>`).join("")}</select></div>` : ""}</section>
+          ${AA.LANGS.length > 1 ? `<div class="field" style="margin-top:var(--sp-4)"><label>Langue · Language</label><div class="seg" id="lang" role="group" aria-label="Langue · Language">${AA.LANGS.map(l => `<button data-lang="${l.id}" lang="${l.id}" aria-pressed="${l.id === AA.i18n.lang}">${l.name}</button>`).join("")}</div></div>` : ""}</section>
         <section class="card" style="margin-top:var(--sp-4)"><h3>${t("set.me")}</h3>
           <div class="field" style="margin-top:var(--sp-3)"><label for="sname">${t("set.name")}</label><input class="input" id="sname" maxlength="24" value="${u.esc(p.name)}"></div>
           <div class="field" style="margin-top:var(--sp-3)"><label for="exd">${t("set.exam")}</label><input class="input" type="date" id="exd" value="${u.esc(p.examDate)}"></div>
@@ -142,7 +142,7 @@
         <section class="card" style="margin-top:var(--sp-4)"><h3>${t("set.comfort")}</h3>
           ${sw("snd", p.sound, t("set.sound"), t("set.soundS"))}${sw("hap", p.haptics, t("set.haptics"), t("set.hapticsS"))}${sw("unl", S.unlockAll, t("set.unlock"), t("set.unlockS"))}</section>
         <a class="card linkcard" href="#/backup" style="margin-top:var(--sp-4)"><span class="medal">${AA.icon("save")}</span><span class="grow"><b>${t("bk.title")}</b><span class="small muted">${t("set.backupS")}</span></span>${AA.icon("next")}</a>
-        <a class="card linkcard" href="#/about" id="aboutlink" style="margin-top:var(--sp-4)"><span class="medal">${AA.icon("info")}</span><span class="grow"><b>À propos et crédits</b><span class="small muted">Version, contact, mentions légales, crédits des photos</span></span>${AA.icon("next")}</a>
+        <a class="card linkcard" href="#/about" id="aboutlink" style="margin-top:var(--sp-4)"><span class="medal">${AA.icon("info")}</span><span class="grow"><b>${t("about.title")}</b><span class="small muted">${t("about.tileS")}</span></span>${AA.icon("next")}</a>
         <section class="card" style="margin-top:var(--sp-4)" id="install"><h3>${t("set.install")}</h3><p class="small muted">${t("set.installS")}</p>
           <div class="stack"><button class="btn block" id="dlapp">${AA.icon("install")} ${t("set.installBtn")}</button></div>
           <p class="small" id="dlmsg" role="status"></p>
@@ -152,7 +152,7 @@
         <section class="card danger-zone" style="margin-top:var(--sp-4)"><h3>${AA.icon("info")} ${t("set.danger")}</h3><p class="small muted">${t("rs.zoneS")}</p><button class="btn ghost block danger" id="reset">${t("set.reset")}</button></section>
         <p class="center xs muted" style="margin-top:var(--sp-5)">${t("app.name")} · v${AA.VERSION}<br>${t("set.about")}</p>`;
       u.$$("[data-theme]", el).forEach(b => b.onclick = () => { p.theme = b.dataset.theme; AA.store.save(); ui.applyTheme(); fx.sfx.tap(); AA.router.refresh(); });
-      const lg = u.$("#lang"); if (lg) lg.onchange = () => { p.lang = lg.value; AA.store.save(true); location.reload(); };
+      u.$$("#lang [data-lang]", el).forEach(b => b.onclick = () => { if (b.dataset.lang !== AA.i18n.lang) AA.i18n.choose(b.dataset.lang); });
       u.$("#sname").onchange = e => { p.name = e.target.value.trim(); AA.store.save(); };
       u.$("#exd").onchange = e => { p.examDate = e.target.value; AA.store.save(); ui.hud(); };
       u.$$("[data-goal]", el).forEach(b => b.onclick = () => { p.goal = b.dataset.goal; AA.store.save(); AA.router.refresh(); });

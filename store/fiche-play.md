@@ -46,6 +46,49 @@ CONÇUE POUR TOI
 Abysse Academy est un outil de révision. Elle ne remplace ni un moniteur, ni une formation dans une structure agréée, ni tes tables ou ton ordinateur de plongée. Abysse Academy est un projet indépendant : elle n'est ni affiliée, ni approuvée, ni sponsorisée par la FFESSM, l'ANMP ou toute autre fédération. Les noms de fédérations et de brevets ne servent qu'à décrire les programmes de formation.
 ```
 
+## English listing (Play Console, add the language "English (United Kingdom)")
+
+**App name** (30 characters max): `Abysse Academy: Dive Course`
+
+**Short description** (80 characters max):
+```
+Learn scuba diving like a game: lessons, quizzes and adventures, N1 to E2.
+```
+(74 characters)
+
+**Full description** (4000 characters max):
+```
+Abysse Academy helps you learn scuba diving like a game: short illustrated lessons, smart quizzes, choice-driven adventures and boss fights to revise without getting bored. Built first to pass the written exam of the French level 2 (N2) diving certification, then to aim for instructor levels (E1, E2).
+
+A PATH BASED ON THE FRENCH TRAINING PROGRAMMES
+• Discovery, N1, N2, first aid (RIFAP), Nitrox, N3, N4, E1 and E2. N1 to N4 are the diver levels, E1 and E2 are instructor levels of the FFESSM, the French underwater federation. They are not official equivalents of PADI, CMAS or ISO levels
+• Layered lessons: the essentials for the exam, "Go deeper" to understand, "Key takeaways" to remember
+• Each lesson ends with an animated scenario: a dive told step by step, with the sea in cross-section, air, dive computer and partial pressures
+
+LEARN BY PLAYING
+• Varied quizzes: multiple choice, multiple answers, actions to put in order, calculations to type with a built-in calculator
+• Mock exam in real conditions
+• Spaced repetition (flashcards) and mistake rescue to remember for good
+• Stars, XP, ranks, quests and trophies
+• Adventures staged like a video game: out of air, controlled ascent, safety stop, diver in trouble… your choices have consequences
+• Boss fights at the end of each world
+• Dive simulator (BCD, computer) and dive computer mode
+• Personal aquarium: your companions grow with your progress
+
+WILDLIFE IN REAL PHOTOS
+• 36 Mediterranean and worldwide species with their Latin name and what to know underwater
+• Photos from iNaturalist under Creative Commons licences, with credits
+
+DESIGNED FOR YOU
+• Works offline: everything is in the app
+• No account, no ads, no data collection: your progress stays on your phone
+• Several visual themes, adjustable text size, colour-blind mode, read-aloud
+• Back up and share your progress when you decide
+
+Abysse Academy is a revision tool. It does not replace an instructor, training in an approved organisation, or your tables and dive computer. It is an independent project, not affiliated with, endorsed by or sponsored by FFESSM, ANMP or any other federation. Federation and certification names only describe the training programmes.
+```
+(Note: lessons are being translated in batches; until then the English app shows some lessons in French with a "not translated yet" tag. Publish the English listing once lessons are translated.)
+
 ## Visuels à envoyer
 | Emplacement console | Fichier |
 |---|---|

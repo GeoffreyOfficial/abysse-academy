@@ -36,7 +36,7 @@ var AA_FILES = {
     "js/views/formules-sigles-notes.js", "js/views/quiz-varies.js", "js/views/plongee-par-cours.js", "js/views/mise-en-scene.js",
     "js/views/corrections-lisibles.js", "js/views/faune.js", "js/views/about.js",
     // Textes de l'interface
-    "locales/fr.js",
+    "locales/fr.js", "locales/en.js", "locales/en-jeux.js",
     // Contenus (mondes, cours, questions, aventures, jeux) : toujours chargés avant app.js
     "content/fr/worlds.js", "content/fr/decouverte.js", "content/fr/n1.js", "content/fr/n2.js",
     "content/fr/rifap.js", "content/fr/e1.js", "content/fr/n3.js", "content/fr/n4.js", "content/fr/cards.js",
@@ -63,4 +63,11 @@ var AA_FILES = {
     "js/app.js"
   ]
 };
+/* Contenus traduits, par langue : mêmes identifiants que content/fr/, chargés APRÈS le français et par-dessus
+   (un champ non traduit reste en français). Fichiers à part pour le site, fonctions embarquées dans la
+   version un seul fichier. Une langue n'est proposée que si locales/<code>.js existe. */
+var AA_LANG_FILES = {
+  "en": []
+};
+AA_FILES.lang = AA_LANG_FILES;
 if (typeof module !== "undefined") module.exports = AA_FILES;

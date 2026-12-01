@@ -836,3 +836,35 @@ AA.i18n.add("fr", {
     "cx.qYou": "Ta réponse", "cx.qRight": "Bonne réponse",
     "cx.tagYou": "ta réponse", "cx.tagRight": "bonne réponse"
 });
+
+/* 2.32 : À propos et crédits, écrans qui avaient du français écrit en dur */
+AA.i18n.add("fr", {
+  "about.title": "À propos et crédits", "about.tileS": "Version, contact, mentions légales, crédits des photos",
+  "about.version": "Version", "about.android": " · appli Android",
+  "about.tagline": "Apprendre la plongée en jouant : cours, quiz, aventures et révisions, du niveau 1 à l’E2. Fonctionne sans connexion.",
+  "about.pubT": "Éditeur et contact", "about.rights": "Abysse Academy © 2026 Geoffrey. Tous droits réservés.",
+  "about.contact": "Une question, une erreur dans un cours, une idée ? Écris à {mail}.",
+  "about.warnT": "À savoir avant de plonger",
+  "about.warn1": "Abysse Academy est un outil de révision. Elle ne remplace ni un moniteur, ni une formation encadrée, ni tes tables ou ton ordinateur de plongée. La plongée est une activité à risque : les contenus sont pédagogiques, sans garantie d’exactitude pour tes décisions en immersion. Plonge toujours avec un moniteur ou une structure agréée.",
+  "about.warn2": "Abysse Academy n’est affiliée à aucune fédération et n’est ni approuvée ni soutenue par la FFESSM, l’ANMP, la CMAS, PADI ou tout autre organisme. Ces noms appartiennent à leurs propriétaires et ne servent qu’à décrire les formations.",
+  "about.dataT": "Données personnelles",
+  "about.data1": "Aucune donnée n’est collectée par l’éditeur : ta progression reste sur ton appareil. Pas de compte, pas de publicité, pas de mesure d’audience.",
+  "about.privacy": "Politique de confidentialité complète", "about.privacyOpen": "(ouvre ton navigateur)",
+  "about.photosT": "Photos de faune et de flore",
+  "about.photos1": "Photos tirées d’observations publiées sur {site} par leurs auteurs, sous licence Creative Commons (CC0 ou CC BY selon la photo). Elles ont été redimensionnées. Ces licences ne concernent que les photos.",
+  "about.photosList": "Auteurs et licences ({n} photos)", "about.source": "source",
+  "about.fontsT": "Polices et bibliothèques",
+  "about.fonts1": "Polices Figtree, Unbounded et JetBrains Mono, sous licence SIL Open Font License 1.1.",
+  "about.fonts2": "Version Android : Capacitor (licence MIT) et composants AndroidX (licence Apache 2.0).",
+  "about.third": "Liste complète des éléments de tiers : fichier THIRD-PARTY.md du projet.",
+  "fau.prev": "Espèce précédente", "fau.next": "Espèce suivante", "fau.all": "Toutes les espèces en photo", "fau.zoom": "{n} : agrandir la photo",
+  "fau.seePhoto": "Voir la photo : {n}", "fau.seePhotoA": "{d} : voir la photo ({n})",
+  "fau.g.prot": "Protégées ou fragiles", "fau.g.pique": "Ça pique, ça mord, ça brûle", "fau.g.obs": "À observer"
+});
+AA.i18n.add("fr", {
+  "fau.title": "Faune et flore en photo", "fau.intro": "{n} espèces citées dans les cours, en vraies photos. Touche une photo pour l’agrandir. Règle d’or : on regarde, on ne touche pas.",
+  "fau.credits": "Photos : contributeurs d’{site}, sous licences Creative Commons (auteur et licence indiqués sous chaque photo agrandie).", "fau.photoBy": "Photo :"
+});
+AA.i18n.add("fr", {
+  "lang.notYet": "Pas encore traduit : cours en français", "lang.partial": "Interface en anglais · cours en cours de traduction", "lang.name.fr": "Français", "lang.name.en": "English"
+});
