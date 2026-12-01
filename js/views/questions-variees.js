@@ -24,13 +24,12 @@
   };
 
   /* ---------- Vrai ou faux ---------- */
-  const NOVF = /parmi|lequel|laquelle|lesquel|quelle affirmation|toutes|aucune|faux|vrai|n[’']est pas|ne .{1,30} pas|sauf|inexact|intrus|ordre/i;
-  Q.vfOk = q => !!(q && C.qById[q.id] && !q.gen && !q.calc && !q.proc && !q.card && Array.isArray(q.c) && q.c.length >= 3 && !NOVF.test(q.q) && !q.c.some(c => /toutes|aucune|les deux|ci-dessus/i.test(c)));
+  /* L'énoncé vient de AA.vf (js/core/vrai-faux.js) : toujours une affirmation, jamais une question ouverte. */
+  Q.vfOk = q => !!(q && C.qById[q.id] && AA.vf.ok(q));
   Q.toVf = (q, truth) => {
     truth = truth == null ? Math.random() < .5 : truth;
     const wrong = q.c.map((_, i) => i).filter(i => i !== q.a), shown = truth ? q.a : u.pick(wrong);
-    const lead = /[…?]\s*$/.test(q.q) ? q.q.replace(/\s*\?\s*$/, " :") : q.q + " :";
-    return { id: "vf:" + q.id, vf: q.id, m: q.m, world: q.world, lvl: q.lvl, q: AA.t("vf2.lead") + " " + lead + " « " + q.c[shown] + " »", c: [AA.t("gm.vf.true"), AA.t("gm.vf.false")], a: truth ? 0 : 1,
+    return { id: "vf:" + q.id, vf: q.id, vfShown: shown, m: q.m, world: q.world, lvl: q.lvl, q: AA.t("vf2.lead") + " " + AA.vf.say(q, shown), c: [AA.t("gm.vf.true"), AA.t("gm.vf.false")], a: truth ? 0 : 1,
       e: (truth ? AA.t("vf2.true") : AA.t("vf2.false", { a: q.c[q.a] })) + " " + q.e };
   };
   const VF_N = { module: 2, daily: 1, tutor: 1 };

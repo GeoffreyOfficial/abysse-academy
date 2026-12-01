@@ -4510,7 +4510,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.30.3";
+  AA.VERSION = "2.31.0";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -4936,6 +4936,44 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
     C.computer.forEach((s, i) => { const id = "pc-" + i; Object.assign(s, { id, m: "computer", world: "lab" }); C.qById[id] = s; });
   };
   C.moduleTitle = id => (C.byId[id] ? C.byId[id].title : id);
+})();
+
+/* js/core/vrai-faux.js */
+/* =====================================================================
+   Abysse Academy · Vrai ou faux : transformer un QCM en affirmation
+   AA.vf.ok(q)        le QCM se prête-t-il à un « vrai ou faux » ?
+   AA.vf.say(q, i)    l'affirmation qui propose le choix i (toujours une
+                      phrase affirmative, jamais une question ouverte)
+   Trois formes, de la plus naturelle à la plus sûre :
+   1. un modèle écrit à la main dans la question (champ `vfModele`, avec « {} »
+      à la place du choix proposé) ;
+   2. la phrase à compléter (« … ») : le choix la complète ;
+   3. toute autre question : « À la question « … ? », la bonne réponse est « … ». »
+   La vérité de l'affirmation vient du QCM : bonne réponse = vrai.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, VF = (AA.vf = {});
+  const NOVF = /parmi|lequel|laquelle|lesquel|quelle affirmation|toutes|aucune|faux|vrai|n[’']est pas|ne .{1,30} pas|sauf|inexact|intrus|ordre/i;
+  const BAD_CHOICE = /toutes|aucune|les deux|ci-dessus/i;
+  const end = s => (/[.!?»)\]]$/.test(s) ? s : s + ".");
+  /* Un choix qui commence par une majuscule (« Je suis essoufflé ») reste entre guillemets ; un sigle ou un nombre se lit tel quel. */
+  const join = (stem, c) => (/^[A-ZÀ-Ý][a-zà-ÿ’']/.test(c) && !/^(Pp|Pa)\b/.test(c) ? stem + " « " + c + " »." : stem + " " + end(c));
+  const inner = s => s.replace(/«\s?/g, "“").replace(/\s?»/g, "”");
+  const complement = q => /…\s*$/.test(q);
+  /* Questions courtes de la forme « Pp O₂ de l’air à 40 m ? » → « La Pp O₂ de l’air à 40 m vaut 1,05 bar. » */
+  const PPO2 = /^(Pp [ON]₂) ((?:de |d’|du ).+? à \d+(?:,\d+)? m)(?: environ)? ?\?$/;
+  VF.ok = q => !!(q && !q.gen && !q.calc && !q.proc && !q.card && q.type !== "multi" && Array.isArray(q.c) && q.c.length >= 3 && !NOVF.test(q.q) && !q.c.some(c => BAD_CHOICE.test(c)));
+  VF.say = (q, i) => {
+    const c = String(q.c[i]).trim(), s = String(q.q).trim();
+    if (q.vfModele) return q.vfModele.replace("{}", c);
+    if (complement(s)) return join(s.replace(/\s*…\s*$/, ""), c);
+    const p = s.match(PPO2);
+    if (p) return "La " + p[1] + " " + p[2] + " vaut " + end(c.replace(/^≈\s*/, "environ "));
+    return "À la question « " + inner(s.replace(/\s*\?\s*$/, "")) + " ? », la bonne réponse est « " + c.replace(/[.]$/, "") + " ».";
+  };
+  /* Reste vrai si le QCM est corrigé plus tard : jamais de « ? » dans une affirmation. */
+  VF.isStatement = s => !/\?\s*$/.test(s) && !/^\s*(quel|quelle|quels|quelles|combien|pourquoi|comment|où|qui|que|dans quel)/i.test(s);
 })();
 
 /* js/ui/icons.js */
@@ -12054,7 +12092,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   AA.view("vraifaux", {
     tab: "train", depth: 8,
     render(el) {
-      const pool = qsOf(C.modules.filter(m => T.isRead(m.id))).filter(q => q.c.length >= 2 && !/laquelle|lequel|lesquel|quelle affirmation|toutes|aucune|faux \?|n’est pas|n'est pas/i.test(q.q) && !q.c.some(c => /toutes|aucune|les deux/i.test(c)));
+      const pool = qsOf(C.modules.filter(m => T.isRead(m.id))).filter(q => AA.vf.ok(q));
       if (pool.length < 5) { el.innerHTML = `${ui.head(t("gm.vf"), "jeux")}${ui.empty("bolt", t("gm.vf"), t("gm.needRead"))}`; return; }
       const s = store(), g = s.games.vf = s.games.vf || {};
       if (!VF || VF.shown) VF = { phase: "ready" };
@@ -12081,7 +12119,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
         el.innerHTML = `${ui.head(t("gm.vf"), "jeux", `<span class="chip gold mono" id="vfT">60 s</span>`)}
           <div class="bar vf-bar"><i id="vfBar" style="width:${Math.max(0, (VF.end - Date.now()) / 600)}%"></i></div>
           <div class="row between vf-score"><span>${t("gm.vf.score")} <b>${VF.good}</b></span>${VF.combo >= 3 ? `<span class="chip ok">${t("gm.combo", { n: VF.combo })}</span>` : ""}</div>
-          <div class="card vf-card" id="vfCard"><p class="xs muted">${esc(C.byId[it.q.m].title)}</p><p class="vf-q">${esc(it.q.q)}</p><p class="vf-a">${AA.icon("next")} ${esc(it.q.c[it.ci])}</p><div class="vf-fb" id="vfFb"></div></div>
+          <div class="card vf-card" id="vfCard"><p class="xs muted">${esc(C.byId[it.q.m].title)}</p><p class="vf-q">${esc(AA.vf.say(it.q, it.ci))}</p><div class="vf-fb" id="vfFb"></div></div>
           <div class="vf-btns"><button class="btn vf-no" data-v="0">${AA.icon("x")} ${t("gm.vf.false")}</button><button class="btn vf-yes" data-v="1">${AA.icon("check")} ${t("gm.vf.true")}</button></div>`;
         const card = u.$("#vfCard", el);
         u.$$("[data-v]", el).forEach(b => b.onclick = () => pick(b.dataset.v === "1"));
@@ -15483,13 +15521,12 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   };
 
   /* ---------- Vrai ou faux ---------- */
-  const NOVF = /parmi|lequel|laquelle|lesquel|quelle affirmation|toutes|aucune|faux|vrai|n[’']est pas|ne .{1,30} pas|sauf|inexact|intrus|ordre/i;
-  Q.vfOk = q => !!(q && C.qById[q.id] && !q.gen && !q.calc && !q.proc && !q.card && Array.isArray(q.c) && q.c.length >= 3 && !NOVF.test(q.q) && !q.c.some(c => /toutes|aucune|les deux|ci-dessus/i.test(c)));
+  /* L'énoncé vient de AA.vf (js/core/vrai-faux.js) : toujours une affirmation, jamais une question ouverte. */
+  Q.vfOk = q => !!(q && C.qById[q.id] && AA.vf.ok(q));
   Q.toVf = (q, truth) => {
     truth = truth == null ? Math.random() < .5 : truth;
     const wrong = q.c.map((_, i) => i).filter(i => i !== q.a), shown = truth ? q.a : u.pick(wrong);
-    const lead = /[…?]\s*$/.test(q.q) ? q.q.replace(/\s*\?\s*$/, " :") : q.q + " :";
-    return { id: "vf:" + q.id, vf: q.id, m: q.m, world: q.world, lvl: q.lvl, q: AA.t("vf2.lead") + " " + lead + " « " + q.c[shown] + " »", c: [AA.t("gm.vf.true"), AA.t("gm.vf.false")], a: truth ? 0 : 1,
+    return { id: "vf:" + q.id, vf: q.id, vfShown: shown, m: q.m, world: q.world, lvl: q.lvl, q: AA.t("vf2.lead") + " " + AA.vf.say(q, shown), c: [AA.t("gm.vf.true"), AA.t("gm.vf.false")], a: truth ? 0 : 1,
       e: (truth ? AA.t("vf2.true") : AA.t("vf2.false", { a: q.c[q.a] })) + " " + q.e };
   };
   const VF_N = { module: 2, daily: 1, tutor: 1 };
@@ -20258,7 +20295,7 @@ En mer, à 15 m : 2,5 / 1 = 2,5
   /* Questions : ajoute à la fin, ne réordonne pas (la progression y est liée). lvl:2 = niveau « Approfondir ». */
   quiz: [
     {"q":"Quelle est la pression absolue à 30 m en mer ?","c":["3 bar","4 bar","3,1 bar","30 bar"],"a":1,"e":"P abs = 1 (atm) + 30/10 (eau) = 4 bar."},
-    {"q":"Dans quelle tranche la variation relative de pression est-elle la plus forte ?","c":["0 à 10 m","10 à 20 m","20 à 30 m","30 à 40 m"],"a":0,"e":"De 0 à 10 m on passe de 1 à 2 bar : la pression double. De 30 à 40 m on passe de 4 à 5 bar : seulement +25 %. D’où la vigilance près de la surface."},
+    {"q":"Dans quelle tranche la variation relative de pression est-elle la plus forte ?","c":["0 à 10 m","10 à 20 m","20 à 30 m","30 à 40 m"],"a":0,"vfModele":"La variation relative de pression est la plus forte dans la tranche {}.","e":"De 0 à 10 m on passe de 1 à 2 bar : la pression double. De 30 à 40 m on passe de 4 à 5 bar : seulement +25 %. D’où la vigilance près de la surface."},
     {"q":"Le manomètre de ton bloc affiche 180 bar. C’est une pression…","c":["relative","absolue","partielle","hydrostatique"],"a":0,"e":"Le manomètre mesure l’écart avec la pression ambiante : c’est une pression relative."},
     {"q":"Lac à 1 500 m (P atm ≈ 0,85 bar). Pression absolue à 20 m ?","c":["3 bar","2,85 bar","2,15 bar","2,7 bar"],"a":1,"e":"0,85 + 2 = 2,85 bar. On ajoute la pression de l’eau à la pression atmosphérique du lieu."},
     {"q":"Quelle est la pression hydrostatique à 25 m en mer ?","c":["3,5 bar","2,5 bar","25 bar","1,25 bar"],"a":1,"e":"Pression hydrostatique = profondeur / 10 = 2,5 bar. La pression absolue serait 3,5 bar."},
@@ -25667,7 +25704,7 @@ ${VAL}Les limites de vent et de houle retenues pour plonger dépendent du site, 
     { q: "Pendant l’assistance, la victime doit…", c: ["bloquer sa respiration pour garder l’air", "expirer (ou au moins ne pas bloquer)", "palmer fort pour aider à la remontée", "gonfler son gilet pour aider le guide"], a: 1, e: "On surveille l’expiration pendant la remontée : risque de surpression." },
     { q: "Le reste de la palanquée pendant une assistance ?", c: ["Il termine la plongée avec le plus gradé", "Il suit, en sécurité, si possible avec un serre-file", "Il remonte directement, chacun à son rythme", "Il attend au fond le retour du guide"], a: 1, e: "Le guide garde ses autres plongeurs en sécurité, idéalement avec l’aide d’un plongeur expérimenté." },
     { q: "Arrivé en surface avec une victime, le premier geste ?", c: ["Faire le signe OK au bateau pour le rassurer", "Gonfler les gilets et faire le signe de détresse", "Retirer son lest et celui de la victime", "Lui retirer le masque et le détendeur"], a: 1, e: "Flotter et alerter : le bateau vient, les secours se préparent." },
-    { q: "Une victime inconsciente est ramenée à bord. On commence par…", c: ["la déséquiper complètement dans l’eau", "la sortir de l’eau puis bilan : respire-t-elle ?", "lui faire boire de l’eau", "l’asseoir"], a: 1, e: "Sortie, allongement, bilan : PLS sous O₂ si elle respire, RCP sinon." },
+    { q: "Une victime inconsciente est ramenée à bord. On commence par…", c: ["la déséquiper complètement dans l’eau", "la sortir de l’eau puis contrôler sa respiration", "lui faire boire de l’eau", "l’asseoir"], a: 1, e: "Sortie, allongement, bilan : PLS sous O₂ si elle respire, RCP sinon." },
     { q: "Pour assister un plongeur, la prise la plus courante ?", c: ["Par les palmes", "Face à face ou de côté, au gilet", "Par le bloc, par derrière seulement", "Par le détendeur"], a: 1, e: "Une prise ferme permet de contrôler la position, l’expiration et les gilets." },
     { q: "Pendant l’assistance, le guide surveille aussi…", c: ["la direction du bateau et du mouillage", "son propre air et ses paliers", "le temps total de plongée prévu au départ", "la palanquée voisine pour demander de l’aide"], a: 1, e: "Il ne doit pas devenir une deuxième victime." }
   ] });

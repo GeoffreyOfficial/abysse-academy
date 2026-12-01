@@ -306,7 +306,7 @@
   AA.view("vraifaux", {
     tab: "train", depth: 8,
     render(el) {
-      const pool = qsOf(C.modules.filter(m => T.isRead(m.id))).filter(q => q.c.length >= 2 && !/laquelle|lequel|lesquel|quelle affirmation|toutes|aucune|faux \?|n’est pas|n'est pas/i.test(q.q) && !q.c.some(c => /toutes|aucune|les deux/i.test(c)));
+      const pool = qsOf(C.modules.filter(m => T.isRead(m.id))).filter(q => AA.vf.ok(q));
       if (pool.length < 5) { el.innerHTML = `${ui.head(t("gm.vf"), "jeux")}${ui.empty("bolt", t("gm.vf"), t("gm.needRead"))}`; return; }
       const s = store(), g = s.games.vf = s.games.vf || {};
       if (!VF || VF.shown) VF = { phase: "ready" };
@@ -333,7 +333,7 @@
         el.innerHTML = `${ui.head(t("gm.vf"), "jeux", `<span class="chip gold mono" id="vfT">60 s</span>`)}
           <div class="bar vf-bar"><i id="vfBar" style="width:${Math.max(0, (VF.end - Date.now()) / 600)}%"></i></div>
           <div class="row between vf-score"><span>${t("gm.vf.score")} <b>${VF.good}</b></span>${VF.combo >= 3 ? `<span class="chip ok">${t("gm.combo", { n: VF.combo })}</span>` : ""}</div>
-          <div class="card vf-card" id="vfCard"><p class="xs muted">${esc(C.byId[it.q.m].title)}</p><p class="vf-q">${esc(it.q.q)}</p><p class="vf-a">${AA.icon("next")} ${esc(it.q.c[it.ci])}</p><div class="vf-fb" id="vfFb"></div></div>
+          <div class="card vf-card" id="vfCard"><p class="xs muted">${esc(C.byId[it.q.m].title)}</p><p class="vf-q">${esc(AA.vf.say(it.q, it.ci))}</p><div class="vf-fb" id="vfFb"></div></div>
           <div class="vf-btns"><button class="btn vf-no" data-v="0">${AA.icon("x")} ${t("gm.vf.false")}</button><button class="btn vf-yes" data-v="1">${AA.icon("check")} ${t("gm.vf.true")}</button></div>`;
         const card = u.$("#vfCard", el);
         u.$$("[data-v]", el).forEach(b => b.onclick = () => pick(b.dataset.v === "1"));

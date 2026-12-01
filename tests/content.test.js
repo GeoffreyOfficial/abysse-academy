@@ -18,7 +18,7 @@ const section = s => console.log("• " + s);
 const sandbox = { window: {}, console, Intl, Math, Date, JSON, navigator: {}, matchMedia: () => ({ matches: false }) };
 sandbox.window = sandbox; vm.createContext(sandbox);
 const load = f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), sandbox, { filename: f });
-["js/core/ns.js", "js/core/i18n.js", "js/core/content.js"].forEach(load);
+["js/core/ns.js", "js/core/i18n.js", "js/core/content.js", "js/core/vrai-faux.js"].forEach(load);
 vm.runInContext("AA.game = { mkCalc: null }; AA.S = { profile: {} };", sandbox);
 /* mkCalc (game.js) sert aux générateurs : on le charge à part. */
 const gameSrc = fs.readFileSync(path.join(ROOT, "js/core/game.js"), "utf8");
@@ -39,6 +39,19 @@ C.questions.forEach(q => {
 });
 C.modules.forEach(m => ok(m.quiz.length >= 6, m.id + " : au moins 6 questions"));
 ok(new Set(C.questions.map(q => q.id)).size === C.questions.length, "identifiants de questions uniques");
+
+section("Vrai ou faux : des affirmations, jamais des questions");
+{
+  const eligible = C.questions.filter(q => AA.vf.ok(q));
+  ok(eligible.length >= 800, "au moins 800 QCM se prêtent au vrai ou faux (" + eligible.length + ")");
+  eligible.forEach(q => q.c.forEach((c, i) => {
+    const s = AA.vf.say(q, i), where = q.id + " choix " + i;
+    ok(AA.vf.isStatement(s), where + " : l’énoncé vrai/faux n’est pas une affirmation : " + s.slice(0, 70));
+    ok(s.includes(String(c).replace(/[.]$/, "").replace(/^≈\s*/, "")), where + " : le choix proposé n’apparaît pas dans l’affirmation");
+    ok(!/\{\}|undefined|\.\.|…/.test(s), where + " : affirmation mal formée : " + s.slice(0, 70));
+  }));
+  ok(AA.vf.say(C.qById["n2-pression-6"] || eligible.find(q => q.vfModele), 0).includes("variation relative de pression est la plus forte"), "question de la tranche de pression reformulée en affirmation");
+}
 
 section("Mises en situation (2.18)");
 {

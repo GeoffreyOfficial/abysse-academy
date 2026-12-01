@@ -17,7 +17,7 @@ var AA_FILES = {
   ],
   js: [
     // Noyau : espace de noms, textes, sauvegarde, utilitaires, effets, règles du jeu, navigation
-    "js/core/ns.js", "js/core/i18n.js", "js/core/store.js", "js/core/content.js", "js/ui/icons.js",
+    "js/core/ns.js", "js/core/i18n.js", "js/core/store.js", "js/core/content.js", "js/core/vrai-faux.js", "js/ui/icons.js",
     "js/ui/creatures.js", "js/ui/avatar.js", "js/ui/reset.js", "js/core/a11y.js", "js/core/fx.js", "js/ui/scene.js",
     "js/ui/gestures.js", "js/core/game.js", "js/core/path.js", "js/core/router.js", "js/ui/ui.js", "js/core/pwa.js",
     "js/core/sync.js",

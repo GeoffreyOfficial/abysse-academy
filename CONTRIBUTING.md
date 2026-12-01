@@ -10,7 +10,7 @@ Règle de nommage : **un fichier porte le nom de ce qu'il fait** (jamais un num�
 |---|---|
 | `index.html`, `sw.js` | **générés** par `python3 build.py` : ne pas les modifier à la main (`sw.js` vient de `sw.template.js`) |
 | `js/manifest.js` | la liste des fichiers chargés, **dans l'ordre** (source unique : build, Android, tests) |
-| `js/core/` | le moteur : espace de noms (`ns.js`, version), sauvegarde (`store.js`), règles du jeu (`game.js`), navigation (`router.js`), hors ligne (`pwa.js`), synchro (`sync.js`) |
+| `js/core/` | le moteur : espace de noms (`ns.js`, version), énoncés vrai/faux (`vrai-faux.js` : transforme un QCM en affirmation ; `vfModele` dans une question pour l’écrire à la main), sauvegarde (`store.js`), règles du jeu (`game.js`), navigation (`router.js`), hors ligne (`pwa.js`), synchro (`sync.js`) |
 | `js/ui/` | les petits éléments d'interface : icônes, créatures, avatar, scène animée, gestes |
 | `js/views/` | les écrans, un fichier par écran ou par fonction (`quiz.js`, `tuteur.js`, `simulateur-plongee.js`, `aventures.js`, `combats-epiques.js`…). Les fichiers chargés plus tard **complètent ou remplacent** les premiers : lis l'en-tête avant de modifier |
 | `js/app.js` | le démarrage |

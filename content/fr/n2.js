@@ -63,7 +63,7 @@ En mer, à 15 m : 2,5 / 1 = 2,5
   /* Questions : ajoute à la fin, ne réordonne pas (la progression y est liée). lvl:2 = niveau « Approfondir ». */
   quiz: [
     {"q":"Quelle est la pression absolue à 30 m en mer ?","c":["3 bar","4 bar","3,1 bar","30 bar"],"a":1,"e":"P abs = 1 (atm) + 30/10 (eau) = 4 bar."},
-    {"q":"Dans quelle tranche la variation relative de pression est-elle la plus forte ?","c":["0 à 10 m","10 à 20 m","20 à 30 m","30 à 40 m"],"a":0,"e":"De 0 à 10 m on passe de 1 à 2 bar : la pression double. De 30 à 40 m on passe de 4 à 5 bar : seulement +25 %. D’où la vigilance près de la surface."},
+    {"q":"Dans quelle tranche la variation relative de pression est-elle la plus forte ?","c":["0 à 10 m","10 à 20 m","20 à 30 m","30 à 40 m"],"a":0,"vfModele":"La variation relative de pression est la plus forte dans la tranche {}.","e":"De 0 à 10 m on passe de 1 à 2 bar : la pression double. De 30 à 40 m on passe de 4 à 5 bar : seulement +25 %. D’où la vigilance près de la surface."},
     {"q":"Le manomètre de ton bloc affiche 180 bar. C’est une pression…","c":["relative","absolue","partielle","hydrostatique"],"a":0,"e":"Le manomètre mesure l’écart avec la pression ambiante : c’est une pression relative."},
     {"q":"Lac à 1 500 m (P atm ≈ 0,85 bar). Pression absolue à 20 m ?","c":["3 bar","2,85 bar","2,15 bar","2,7 bar"],"a":1,"e":"0,85 + 2 = 2,85 bar. On ajoute la pression de l’eau à la pression atmosphérique du lieu."},
     {"q":"Quelle est la pression hydrostatique à 25 m en mer ?","c":["3,5 bar","2,5 bar","25 bar","1,25 bar"],"a":1,"e":"Pression hydrostatique = profondeur / 10 = 2,5 bar. La pression absolue serait 3,5 bar."},
