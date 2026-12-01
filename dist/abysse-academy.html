@@ -7020,6 +7020,1030 @@ AA.content.trans("n3-speciales", {
   ]
 });
 
+},function(){
+/* content/en/n4-1.js */
+/* Abysse Academy · EN content · N4 world (1/3). */
+AA.content.trans("n4-physique", {
+  title: "The leader's physics",
+  sub: "Exam calculations, buoyancy, optics",
+  essentiel: `<p>At the dive group leader exam, physics is graded with <b>multi-step problems</b>. The laws are those of N3; what changes is the rigour and the traps.</p>
+<h3>A 5-step method</h3>
+<ol><li>Make a <b>diagram</b>: surface, bottom, what moves.</li><li>Note the <b>data</b> with their units (bar, L, kg).</li><li>Choose the <b>law</b>: Archimedes, Boyle-Mariotte, Dalton, Charles.</li><li>Calculate <b>step by step</b>, in absolute pressure.</li><li>Check that the result is <b>plausible</b> and answer the question asked.</li></ol>
+<h3>Boyle-Mariotte working for the leader</h3>
+<div class="callout ex"><span class="eyebrow">Example</span>A diver inflates their 4 L BCD at 35 m then ascends without venting up to 10 m. Abs. P: 4.5 bar → 2 bar. Volume: 4 × 4.5 ÷ 2 = <b>9 L</b>, i.e. 5 L more upthrust: uncontrolled ascent if nobody vents.</div>
+<h3>Archimedes and lifting</h3>
+<div class="callout ex"><span class="eyebrow">Example</span>An 80 kg engine, volume 20 L, at 25 m in the sea. Apparent weight = 80 − 20 × 1.03 = 59.4 kg → ≈ 60 L of air at the bottom. At 3.5 bar, that is 210 L at surface volume: ≈ 14 bar in a 15 L.</div>
+<h3>Dalton and the mix</h3>
+<p>The maximum depth of a mix is calculated from the Pp O₂ limit: max abs. P = max Pp O₂ ÷ O₂ fraction. The equivalent air depth (EAD) compares the Pp N₂ of a nitrox with that of air.</p>
+<h3>Optics</h3>
+<p>Light changes medium when going from water to the air of the mask: it is <b>refracted</b> (refractive index of water ≈ 1.33). Result: objects closer (≈ ¾) and bigger (≈ 4/3), a <b>reduced field of view</b>. Water also absorbs light: colours lost, visibility reduced by particles (turbidity).</p>{{situ:n4-situ-phys}}`,
+  approfondir: `<h3>The classic traps</h3>
+<ul><li>Using <b>gauge</b> pressure instead of absolute.</li>
+<li>Forgetting the <b>density</b> of sea water (1.03).</li>
+<li>Calculating Charles in <b>°C</b> instead of kelvins (K = °C + 273).</li>
+<li>Answering in "bottom" litres when the question asks for bar used from the cylinder.</li></ul>
+<h3>The real gas</h3>
+<p>Beyond 200 bar, air no longer follows Boyle-Mariotte perfectly: a cylinder at 300 bar contains a little less than "1.5 times" a cylinder at 200 bar. In the exam, you calculate with a perfect gas unless stated otherwise.</p>`,
+  memo: [["Method", "Diagram, data, law, calculation in abs. P, check."], ["BCD", "Volume × abs. P bottom ÷ abs. P arrival."], ["Lifting", "Apparent weight → L at the bottom → × abs. P → ÷ cylinder volume."], ["MOD", "Max abs. P = max Pp O₂ ÷ O₂ fraction."], ["Optics", "Refraction: ¾ of the distance, 4/3 of the size, reduced field."], ["Traps", "Gauge instead of absolute, density 1.03, Celsius instead of kelvins."]],
+  moniteur: ["Can you give me past physics papers from the GP exam?", "What level of detail does the jury expect in writing up a calculation?"],
+  quiz: [
+    ["4 L of air in a BCD at 35 m. Volume at 10 m without venting?", ["9 L", "14 L", "8 L", "4.5 L"], "4.5 bar → 2 bar: 4 × 4.5 ÷ 2 = 9 L. The trap: using the ratio of depths (35/10)."],
+    ["Object of 80 kg, 20 L, in the sea. Air to put in at the bottom to balance it?", ["≈ 60 L", "≈ 80 L", "≈ 20 L", "≈ 100 L"], "Apparent weight = 80 − 20 × 1.03 = 59.4 kg → ≈ 60 L of air at the bottom."],
+    ["60 L of air at the bottom at 25 m. Litres at surface volume taken from the cylinder?", ["150 L", "210 L", "60 L", "250 L"], "Abs. P = 3.5 bar: 60 × 3.5 = 210 L. With 2.5 (gauge pressure), you get 150 L: the trap."],
+    ["A cylinder filled to 230 bar at 47 °C. At 17 °C, it reads about…", ["≈ 85 bar", "≈ 208 bar", "≈ 230 bar", "≈ 252 bar"], "230 × (17 + 273) ÷ (47 + 273) = 230 × 290 ÷ 320 ≈ 208 bar. In °C you would get 85 bar: absurd."],
+    ["MOD of a nitrox 32% with a max Pp O₂ of 1.4 bar?", ["≈ 33 m", "≈ 40 m", "≈ 34 m", "≈ 44 m"], "1.4 ÷ 0.32 = 4.375 bar absolute → 33.75 m, rounded down: 33 m. At 1.6 bar you would find 40 m."],
+    ["Refractive index of water, about?", ["1", "1.33", "1.03", "4"], "It is what explains the ¾ and 4/3. 1.03 is the density of sea water: do not confuse them."],
+    ["Why is the field of view reduced with a mask?", ["The window is too thick", "Refraction and the mask skirt", "Water absorbs the colours", "Cold contracts the eye"], "Refraction narrows the field, the skirt hides the sides: the leader often turns to see their divers."],
+    ["A diver of 85 kg equipped, volume 88 L, in the sea. Without weights, they are…", ["negative by 5.6 kg", "positive by about 5.6 kg", "balanced", "positive by 3 kg"], "Upthrust = 88 × 1.03 = 90.6 kg > 85 kg: they float with ≈ 5.6 kg of excess upthrust, to be offset with weights."],
+    ["A classic error in a Boyle-Mariotte calculation?", ["Using gauge pressure", "Using litres and not m³", "Making a diagram before calculating", "Rounding only at the end"], "Boyle-Mariotte is always calculated in absolute pressure."],
+    ["A 30 L lifting bag filled at 20 m, closed at the bottom, rises. Theoretical volume at the surface?", ["60 L", "90 L", "30 L", "120 L"], "3 bar → 1 bar: 30 × 3 = 90 L. Closed, it cannot vent: it bursts or runs away."],
+    ["At 40 m, a diver consumes 25 L/min at the surface. 15 L cylinder: how many bar per minute?", ["≈ 8.3 bar/min", "≈ 6.7 bar/min", "≈ 1.7 bar/min", "≈ 10 bar/min"], "25 × 5 = 125 L/min; ÷ 15 ≈ 8.3 bar/min."],
+    ["Converting 20 °C to kelvins gives…", ["253 K", "293 K", "273 K", "313 K"], "K = °C + 273."],
+    ["Does a 300 bar cylinder contain exactly 1.5 times the air of a 200 bar one?", ["Yes, Boyle-Mariotte applies perfectly", "No, a little less: air is no longer a perfect gas", "No, a little more: air compresses better", "Yes, if the temperature stays stable"], "At very high pressure, the molecules get in each other's way: the gas is less compressible than expected. In the exam, you stay with a perfect gas."],
+    ["EAD: you compare…", ["the Pp O₂ of the nitrox with that of air", "the Pp N₂ of the nitrox with that of air", "the volume of the two cylinders", "the density of the two mixes"], "Depth at which air would give the same Pp N₂: it is used to read an air table."],
+    ["For a multi-step problem, the good practice?", ["Round at each step, to a whole number", "Keep the exact values and round at the end, on the cautious side", "Round to the nearest to simplify the calculations", "Give only the result, without the steps"], "Rounding too early accumulates errors. And the jury wants to see the method."],
+    ["An 80 kg engine being lifted: halfway up, what does the leader do?", ["Speeds up to finish the ascent", "Moves aside and controls the venting of the bag", "Gets underneath to guide the load", "Inflates more to keep the speed"], "The air expands: the lift accelerates. You stay beside it, ready to vent or let go."]
+  ]
+});
+
+AA.content.trans("n4-physio", {
+  title: "Physiology and accidents (leader level)",
+  sub: "Understanding to prevent in others",
+  essentiel: `<p>The leader must <b>recognise problems early</b> in less experienced divers.</p>
+<div class="tbl"><table><tr><th>Accident</th><th>Mechanism</th><th>What the leader sees</th></tr>
+<tr><td>Ear barotrauma</td><td>Poorly equalised pressure</td><td>Diver who stops, holds their ear, descends badly</td></tr>
+<tr><td>Lung overpressure injury</td><td>Blocked exhalation on the ascent</td><td>Panicked ascent, regulator let go</td></tr>
+<tr><td>Breathlessness</td><td>Excess CO₂</td><td>Fast breathing, agitation</td></tr>
+<tr><td>Narcosis</td><td>Nitrogen under pressure</td><td>Unusual behaviour</td></tr>
+<tr><td>DCS</td><td>Nitrogen bubbles</td><td>After the dive: abnormal fatigue, pains, disorders</td></tr>
+<tr><td>Hypothermia</td><td>Cold</td><td>Shivering, clumsy movements</td></tr></table></div>
+<h3>The leader's role after the dive</h3>
+<p>They observe their divers <b>after the exit</b>: DCS can appear within minutes or hours. A diver who "does not feel well" is taken seriously: oxygen and medical advice.</p>{{situ:n4-situ-physio}}`,
+  approfondir: `<h3>Reading the signs in others</h3><p>The leader does not feel what their divers feel: they must see it. A diver who stops often, holds their ear, kicks fast, no longer answers signals, shivers or holds their depth badly is a diver with a problem.</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>After the dive, Karim is pale, silent, and says "I'm just tired". The leader does not settle for that: they ask precise questions (pain? tingling? vertigo?) and inform the DP. At the slightest doubt: oxygen.</div>
+    <div class="callout trap"><span class="eyebrow">Pitfall</span>Believing that the diver will say on their own that they are unwell. Many play down their signs.</div>`,
+  memo: [["Before", "Recognise the signs in others."], ["After", "Observe: DCS can come later."], ["Doubt", "Oxygen and medical advice."]],
+  moniteur: [],
+  quiz: [
+    ["A diver holds their ear and cannot descend. The leader…", ["pushes them down", "ascends a little with them so they can equalise", "continues without them", "tells them to force"], "You ascend a few metres and give time to equalise. Never force."],
+    ["After the dive, a diver says they are very tired and has shoulder pain. The leader…", ["advises a nap", "thinks DCS: oxygen and medical advice", "ignores it", "suggests diving again"], "A suspicion of DCS is acted on: oxygen, alert, medical advice."],
+    ["Shivering and clumsy movements underwater suggest…", ["hypothermia", "narcosis only", "DCS", "nothing"], "Cold makes you clumsy: you shorten the dive."],
+    ["Why does the leader observe their divers after the exit?", ["DCS can appear later", "To pack up the equipment", "Out of habit", "For the photo"], "Signs of DCS often appear after the dive."],
+    ["A supervised diver lets go of their regulator and shoots to the surface. Main risk?", ["Lung overpressure injury", "Narcosis", "Cold", "None"], "Panicked ascent, often with blocked lungs: major risk of lung overpressure injury."],
+    ["Unusual behaviour at 38 m in a supervised diver suggests first…", ["narcosis", "DCS", "seasickness", "hunger"], "At this depth, narcosis is the first hypothesis: you ascend a few metres."],
+    ["A diver pale and nauseous on the boat before the dive. The leader…", ["has them dive so they feel better", "prevents them from diving and tells the DP", "gives them a coffee", "puts them at the head of the dive group"], "Seasickness, fatigue: risk of vomiting underwater, panicking, desaturating badly."],
+    ["A diver vomits into their regulator. They must…", ["remove the regulator and vomit into the water, then put it back", "keep the regulator in the mouth and vomit into it, then purge", "switch to the leader's octopus before vomiting", "ascend immediately, exhaling gently"], "The regulator avoids inhaling water. Then you purge and ascend calmly."],
+    ["Signs of hypothermia in a supervised diver?", ["Unusual euphoria and laughter", "Shivering, slow and clumsy movements", "Pain in the elbow and shoulder", "Cough and frothy sputum"], "You ascend, warm up, monitor."],
+    ["After the dive, a diver complains of itching and mottling. You think…", ["sunburn", "skin DCS", "neoprene allergy", "jellyfish sting"], "Oxygen, medical advice: skin DCS can precede other signs."],
+    ["Why does the leader have their divers drink after the dive?", ["To eliminate nitrogen through urine", "Dehydration favours DCS", "To warm the body after the cold", "To avoid narcosis on the next dive"], "Still water, no alcohol: thinner blood desaturates better."],
+    ["A diver very breathless at the surface after the dive. The leader…", ["has them kick fast to the boat to get them out", "inflates their BCD, reassures them, tows them if needed", "has them put their regulator back in to breathe", "asks them to hold their breath a moment"], "Buoyancy, calm, minimal effort."],
+    ["A calf cramp underwater. The action?", ["Kick harder to chase the cramp", "Stretch the muscle: pull the fin towards you", "Ascend fast to massage at the surface", "Remove the fin and keep kicking"], "You stretch, rest, the leader helps if needed."],
+    ["The leader observes their divers after the exit because…", ["hypothermia often declares itself on exit", "signs of DCS can appear later", "narcosis can last another hour", "they must note everyone's consumption"], "Most DCS cases appear within the hour that follows."],
+    ["A diver takes a seasickness medicine that makes them drowsy. Risk?", ["None, it even protects against narcosis", "Drowsiness that adds to narcosis", "It mostly favours barotrauma", "It speeds up desaturation"], "Some medicines reduce alertness: medical advice before diving with them."],
+    ["A beginner freezes and no longer reacts at 15 m. The leader…", ["waits for them to recover, without touching them", "takes them, stabilises them, reassures them, then decides what next", "signals them to ascend and accompanies them with their eyes", "continues slowly, they will follow once they recover"], "Freezing often comes before panic: contact, calm, stabilisation."]
+  ]
+});
+
+AA.content.trans("n4-deco", {
+  title: "The leader's decompression",
+  sub: "Managing the stops of a whole dive group",
+  essentiel: `<p>The leader manages the decompression <b>of all their divers</b>. Each has their own computer, with settings and profiles that sometimes differ.</p>
+<h3>The leader's rules</h3>
+<ul><li>Choose a dive profile that <b>stays within the safety curve</b> if beginners are supervised.</li><li>Bring the dive group up <b>together</b>, at a slow speed, the leader controlling the speed.</li><li>At the stops, follow <b>the most restrictive computer</b> of the dive group.</li><li>Watch the divers during the stop: buoyancy, cold, air.</li></ul>
+<h3>"Yo-yo" diving</h3>
+<p>Repeated ascents and descents favour bubbles. The leader conducts a profile <b>from the deepest to the shallowest</b>, without going up then down again.</p>
+<div class="callout ex"><span class="eyebrow">Example</span>Two divers have a 3-minute stop at 3 m, a third has 6 minutes. The whole dive group does <b>6 minutes</b>: nobody is left alone at the stop.</div>{{situ:n4-situ-deco}}`,
+  approfondir: `<h3>Why an "inverted" profile is dangerous</h3>
+<p>Going deep at the end of a dive, when the body is already loaded with nitrogen, increases the risk: the small bubbles formed at the start can be compressed and then grow on the ascent. You always finish <b>with the shallowest part</b>.</p><div class="callout ex"><span class="eyebrow">Example</span>End of the dive at 30 m: the leader brings the dive group up to 15 m on the drop-off, then 10 m, then 5 m, watching everyone's computers. Clara's asks for 4 minutes at 3 m, the others 1 minute: everyone does 4 minutes together.</div>`,
+  memo: [["Computer", "You follow the most restrictive."], ["Profile", "From deepest to shallowest, no yo-yo."], ["Stop", "The whole dive group together."]],
+  moniteur: ["Which ascent speed and which precautionary stops do we apply with beginners?"],
+  quiz: [
+    ["At the stop, the dive group follows…", ["the least restrictive computer", "the most restrictive computer", "the average", "the leader alone"], "Nobody does less than their computer asks."],
+    ["A \"yo-yo\" profile…", ["favours bubble formation", "is recommended", "saves air", "has no effect"], "Repeated ascents and descents are to be avoided."],
+    ["One diver has a 6 min stop, the others 3 min. The dive group…", ["does 6 min together", "leaves the diver alone", "does 3 min", "ascends without a stop"], "The dive group stays together: you follow the one with the longest stop, otherwise you would leave a diver alone."],
+    ["The recommended profile is…", ["from the deepest to the shallowest", "from the shallowest to the deepest", "random", "always at the same depth"], "You start deep and finish higher: the body desaturates gradually, without recompressing bubbles already formed."],
+    ["Why avoid going back down deep at the end of the dive?", ["Bubbles already formed can grow on the next ascent", "You consume less", "The current changes", "It is not a problem"], "The inverted profile increases the risk of decompression sickness."],
+    ["Who controls the ascent speed of the dive group?", ["The leader", "The fastest", "Everyone for themselves", "The boat"], "The leader sets and controls a slow speed, dive group together."],
+    ["The safety stop, the leader has it done…", ["only if the computer requires it", "systematically, by the whole dive group", "by beginners only", "never at sea"], "A few minutes around 3-5 m: a simple and effective margin."],
+    ["A diver ascends too fast and escapes. The leader…", ["follows at the same speed to catch them", "keeps their dive group under control, then deals with it at the surface", "leaves their dive group at the bottom to fetch them", "signals the others to ascend as fast as them"], "You do not endanger the rest of the dive group; at the surface: monitoring, O₂ if needed, DP."],
+    ["During the stop, the dive group stays…", ["each at the depth their computer gives", "together, at the most restrictive depth", "together, at the average depth of the dive group", "at 3 m, more comfortable for everyone"], "You follow the most demanding computer and stay together."],
+    ["Holding a stop in open water, without a line, requires…", ["a well-inflated BCD and light weighting", "a buoy and good stabilisation", "heavier weights so as not to drift", "kicking gently upwards"], "The buoy provides a reference and signals the dive group."],
+    ["Two dives in the day: the leader advises…", ["the deepest second", "the deepest first", "two identical dives", "no rule"], "You avoid inverted profiles over the day as well."],
+    ["Why avoid effort during the stop?", ["It chills the diver at the stop", "It favours bubble formation", "It makes you consume and shortens the stop", "It makes the stop depth vary"], "You stabilise, you breathe calmly."],
+    ["The leader steers the ascent…", ["towards the boat or the mooring, going up the relief", "straight to the surface, vertically above the deepest point", "against the current, to finish the stop near the boat", "towards the brightest area, to see the surface better"], "Going up the relief gives a gradual ascent and a reference for the stops."],
+    ["A diver wants to exit before the end of the stop, they are cold. The leader…", ["lets them exit, cold is an emergency", "keeps them at the stop while reassuring them, then monitors them", "has them finish the stop a little higher, at 1 m", "has them exit with another diver of the dive group"], "You do not skip a mandatory stop; you report the cold to the DP on exit."],
+    ["The leader controls the ascent speed by watching…", ["the divers' small bubbles", "their computer and their divers", "the mooring line and the light", "the depth gauge of the lightest diver"], "They set the pace and make sure everyone follows it."],
+    ["A dive series of 3 days in a row: the DCS risk…", ["decreases, you get used to it", "increases with accumulated nitrogen", "does not change", "disappears with a computer"], "Repeated dives over several days accumulate nitrogen: a rest day is often advised."]
+  ]
+});
+
+AA.content.trans("n4-accidents", {
+  title: "Accidents: mechanisms",
+  sub: "Understanding to prevent and react",
+  essentiel: `<p>The leader must <b>explain</b> accidents, not just name them: the jury expects the mechanism, the signs, the action to take and the prevention.</p>
+<h3>Barotrauma (mechanical)</h3>
+<p>Air cavity + pressure variation + insufficient communication = injury. Middle ear on the descent, lung overpressure injury on the ascent, inner ear with a forced Valsalva. <b>Prevention</b>: equalise early, never force, exhale on the ascent, controlled ascent.</p>
+<h3>Gas toxicity (biochemical)</h3>
+<ul><li><b>Narcosis</b>: nitrogen at high Pp, anaesthetic effect. Variable, worsened by cold, CO₂, fatigue. You ascend a few metres.</li>
+<li><b>Hyperoxia</b>: Pp O₂ too high. Neurological (convulsions); pulmonary over a long duration.</li>
+<li><b>Breathlessness</b>: hypercapnia (excess CO₂) from effort, dense air, hard regulator, stress. Vicious circle: fast, shallow breathing that eliminates CO₂ poorly.</li>
+<li><b>Carbon monoxide</b>: air polluted at filling. It binds to haemoglobin in place of O₂.</li></ul>
+<h3>DCS (biophysical)</h3>
+<p>The tissues load up with nitrogen at the bottom (Henry). On the ascent, if the supersaturation exceeds what is tolerated, <b>bubbles</b> form: they compress, block vessels and trigger an inflammatory reaction. Forms: musculoskeletal, skin, neurological (spinal, cerebral), vestibular, pulmonary. Factors: profile, effort, cold, dehydration, fatigue, age, overweight, patent foramen ovale, yo-yo, fast ascent.</p>
+<h3>Environment-related accidents</h3>
+<p>Hypothermia, drowning (water inhalation, often after loss of consciousness or panic), marine life (stings, bites), current, medical issue.</p>
+<h3>The leader's action</h3>
+<p>Underwater: <b>stop, reassure, check, ascend</b> if needed, while managing the whole dive group. At the surface: buoyancy, distress signal, exit, then RIFAP actions (oxygen, alert, monitoring) and report to the DP.</p><h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · sorting the signs</span><p>Three divers, three complaints after the same dive. Paul has ear pain and vertigo from the descent: <b>barotrauma</b> (mechanical). Inès felt euphoric at 38 m, it disappeared on ascending: <b>narcosis</b> (toxicity). Marc has tingling in his leg 30 minutes after exiting: <b>DCS</b> (biophysical). The leader does not make the diagnosis: they spot, they protect, they alert.</p></div>{{situ:n4-situ-acc}}`,
+  approfondir: `<h3>Why is neurological DCS often spinal?</h3>
+<p>The spinal cord is surrounded by a slow network of veins (plexus) where bubbles accumulate and hinder the drainage of blood: hence signs in the legs, the sphincters, weakness. It is an absolute emergency.</p>
+<h3>"Silent" bubbles</h3>
+<p>After a normal dive, small bubbles are often detected in the venous blood, without any sign: the lungs filter them. The danger comes when they are numerous or when they pass to the arterial side (foramen ovale, overpressure).</p>
+<h3>Drowning</h3>
+<p>Inhaled water prevents gas exchange: lack of oxygen. A "saved" victim can worsen several hours later: every drowning, even mild, is seen by a doctor.</p>`,
+  memo: [["4 families", "Mechanical, biochemical, biophysical, environment."], ["Breathlessness", "Hypercapnia: effort, dense air, stress → vicious circle."], ["DCS", "Excessive supersaturation → bubbles → compression, obstruction, inflammation."], ["Spinal", "Legs, sphincters, weakness: absolute emergency."], ["Drowning", "Always medical advice, even if all is well."], ["Leader", "Stop, reassure, check, ascend, then RIFAP and DP."]],
+  moniteur: ["Which structure does the jury expect for an accident question (mechanism, signs, action, prevention)?", "Which accident cases have we experienced at the club and what did we learn from them?"],
+  quiz: [
+    ["Breathlessness is first of all an excess of…", ["nitrogen", "CO₂ (hypercapnia)", "oxygen", "carbon monoxide"], "CO₂ builds up: breathing speeds up and becomes shallow, which eliminates it even less well."],
+    ["Why does breathlessness sustain itself?", ["Dissolved nitrogen increases with effort", "Fast breathing mostly ventilates the dead space", "The regulator delivers less when you force", "Oxygen becomes toxic with effort"], "The air stays in the airways and the hose: CO₂ is poorly eliminated, the urge to breathe increases. You break the cycle by stopping effort and exhaling for a long time."],
+    ["Carbon monoxide is dangerous because it…", ["causes narcosis like nitrogen", "takes the place of O₂ on haemoglobin", "forms bubbles in the venous blood", "blocks nitrogen elimination"], "It binds much more strongly than oxygen: the blood no longer carries enough O₂, and pressure makes it worse."],
+    ["Signs in the legs and urinary disorders after a dive. Form of DCS?", ["Skin", "Spinal (neurological)", "Musculoskeletal", "Vestibular"], "The spinal cord is affected: absolute emergency, oxygen and evacuation to a chamber."],
+    ["\"Silent bubbles\" are…", ["harmless arterial bubbles, eliminated on their own", "frequent venous bubbles, with no sign, filtered by the lungs", "bubbles that appear only after the stops", "bubbles that form in the regulator in cold water"], "They exist after many normal dives. The risk comes from their number or their passage to the arterial side."],
+    ["Which is NOT a factor favouring DCS?", ["Dehydration", "Effort after the dive", "A slow ascent with a stop", "Cold"], "A slow ascent and a stop are precisely what protects."],
+    ["A drowning victim is fine on leaving the water. What does the leader do?", ["Nothing more, they recovered well", "Asks for medical advice: they may worsen later", "Puts them to rest and lets them go home", "Gives them a drink and warms them up, that is all"], "Water in the lungs can cause delayed respiratory distress."],
+    ["\"Biochemical\" accidents group together…", ["barotrauma", "gas toxicities", "DCS", "stings"], "Narcosis, hyperoxia, hypercapnia, CO: it is the chemistry of gases under pressure that is the problem."],
+    ["At 38 m, a supervised diver no longer answers and stares at the bottom. The leader…", ["waits for them to recover, staying next to them", "takes them, ascends the dive group a few metres and observes", "ascends them alone to the surface without delay, leaving the dive group", "gives them their octopus and continues the dive"], "Probable narcosis: you ascend a little, the whole dive group, and assess. If it does not pass: end of the dive."],
+    ["To answer an accident question in the exam, the expected structure?", ["Signs, then action to take", "Mechanism, signs, action to take, prevention", "Contributing factors and an example from experience", "Definition, causes and list of factors"], "Understanding the mechanism lets you deduce signs, action and prevention: that is what the jury checks."],
+    ["Pulmonary hyperoxia appears rather…", ["with a very high, brief Pp O₂", "with a moderate Pp O₂ but for a long time", "at shallow depth on air", "with narcosis"], "Lorrain Smith effect: long oxygen therapy, technical dives. The neurological effect, by contrast, is rapid and at high Pp."],
+    ["A patent foramen ovale increases the risk of DCS that is…", ["musculoskeletal", "neurological", "skin", "vestibular only"], "Venous bubbles can pass into the arteries to the brain or the spinal cord."],
+    ["At the surface with a victim, the leader's priority?", ["Removing their mask", "Ensuring buoyancy and signalling distress", "Bringing the other divers back at once", "Giving them two rescue breaths"], "Victim and rescuer float, the boat is alerted; then towing, exit, RIFAP."],
+    ["Preventing breathlessness in the dive group is mostly…", ["descending fast to enjoy the bottom", "avoiding effort, heading into the current, and stress", "inflating the BCDs a bit to kick less", "taking bigger cylinders for the margin"], "The leader adapts the pace, shelters from the current and watches everyone's breathing."],
+    ["Inner-ear barotrauma is distinguished by…", ["a simple pain on the descent", "vertigo, tinnitus, hearing loss", "skin mottling", "bloody sputum"], "Signs close to vestibular DCS: when in doubt, oxygen and medical advice."],
+    ["After an incident, the leader reports to the DP…", ["only if someone was injured", "always, even if all is well", "the next day", "only if the diver asks"], "The DP must know in order to monitor, adapt what follows and organise rescue if signs appear."]
+  ]
+});
+
+},function(){
+/* content/en/n4-2.js */
+/* Abysse Academy · EN content · N4 world (2/3). */
+AA.content.trans("n4-modeles", {
+  title: "Decompression models",
+  sub: "Haldane, compartments, computers, bubbles",
+  essentiel: `<p>Tables and computers are based on <b>models</b> of the human body. The leader must know what they calculate and where their limits lie.</p>
+<h3>The Haldane model</h3>
+<ul><li>The body is divided into <b>compartments</b> (theoretical tissues), each defined by its <b>period</b>: the time needed to go half the way to saturation.</li>
+<li>Each compartment has a nitrogen <b>tension</b>. On the descent, it rises towards the ambient Pp N₂; on the ascent, it drops back.</li>
+<li>You can ascend as long as, for each compartment, the tension / ambient pressure ratio stays below a <b>critical supersaturation coefficient</b>. Otherwise: a stop.</li>
+<li>Short compartments (brief periods): load and empty quickly, drive short, deep dives. Long compartments: impose the long stops and the residual nitrogen.</li></ul>
+<p>The MN90 tables use this principle with 12 compartments.</p>
+<h3>Computers</h3>
+<p>They apply a model (often a modified Haldane, sometimes a bubble model) in real time from the measured depth. Many let you set the conservatism (levels, "gradient factors"). They know neither your state of fatigue, nor your dehydration, nor the cold you feel.</p>
+<h3>Bubble models</h3>
+<p>They start from the idea that micro-bubbles always exist and try to limit their growth: they often add <b>deeper, shorter stops</b>. Haldane, for its part, reasons on dissolved nitrogen.</p>
+<h3>For the dive group</h3>
+<p>You follow the most restrictive, you avoid yo-yo and inverted profiles, you ascend slowly and you keep the safety stop. A respected computer does not prevent every case of DCS.</p><h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · two computers, two answers</span><p>Same dive, same dive group: one computer shows a 3-minute stop, the other none. One uses a more cautious model, or a higher conservatism factor. Neither is "wrong". The leader has the whole dive group follow <b>the most restrictive</b>.</p></div>{{situ:n4-situ-modele}}`,
+  approfondir: `<h3>Gradient factors</h3>
+<p>They reduce the allowed supersaturation: the first figure (low GF) sets the depth of the first stop, the second (high GF) the supersaturation tolerated at the surface. Lower values = more cautious. Example: 30/85 is more cautious than 50/95.</p>
+<h3>Why the table is more restrictive than a computer</h3>
+<p>It assumes you stayed at the maximum the whole duration (square profile). The computer integrates every real metre: a stepped profile gives it more margin.</p>
+<div class="callout trap"><span class="eyebrow">To validate</span>The conservatism settings used at the club and the way of following several computers are decided with your instructor and the DP.</div>`,
+  memo: [["Compartment", "Theoretical tissue defined by its period."], ["Period", "Time to go half the way to saturation."], ["Critical coefficient", "Maximum tolerated supersaturation: beyond it, a stop."], ["Short / long", "Short: deep, short dives. Long: long stops, residual nitrogen."], ["Bubble models", "Limit the growth of micro-bubbles: deeper stops."], ["GF", "Lower = more cautious (30/85 < 50/95)."]],
+  moniteur: ["Which conservatism setting do you advise for my computer?", "How does the jury ask questions about models?"],
+  quiz: [
+    ["In the Haldane model, a compartment is defined by…", ["its maximum depth", "its period", "its temperature", "its real vascularisation"], "The period sets the loading and unloading speed of the theoretical tissue."],
+    ["How many compartments do the MN90 tables use?", ["5", "9", "12", "16"], "12 compartments. Computer models often have 16 (Bühlmann)."],
+    ["The nitrogen \"tension\" of a compartment is…", ["the water pressure on the tissue", "the pressure of the nitrogen dissolved in that tissue", "the amount of nitrogen the tissue can contain", "the speed at which the tissue loads"], "It tends towards the ambient Pp N₂: it rises on the descent, drops on the ascent."],
+    ["The critical supersaturation coefficient sets…", ["the ascent speed between stops", "how far you can ascend without a stop", "the maximum depth according to the mix", "the minimum duration of the interval"], "As long as tension / ambient pressure stays below this coefficient, you can ascend; otherwise you stop at the stop."],
+    ["It is mostly the long compartments that…", ["impose the first stops of a short, deep dive", "impose the long stops and weigh on the residual nitrogen", "are never used", "empty in a few minutes"], "They load slowly but also empty slowly."],
+    ["Bubble models often add…", ["deeper, shorter stops", "longer stops at 3 m only", "a faster ascent speed", "no difference"], "They try to prevent micro-bubbles from growing from the start of the ascent."],
+    ["Gradient factors: which is the most cautious?", ["50/95", "30/85", "100/100", "70/90"], "The lower the values, the less supersaturation is tolerated."],
+    ["Why does a respected computer not prevent every case of DCS?", ["It is set for average divers", "It ignores fatigue, cold, hydration, PFO", "It measures depth badly in cold water", "It does not count the previous day's dives"], "The model is a statistical average: every body and every day is different."],
+    ["Why is the table more restrictive than a computer?", ["It is older", "It assumes a square profile at the maximum", "It does not count the descent", "It uses fewer compartments"], "The computer integrates the real profile: a stepped profile leaves it more margin."],
+    ["A compartment with a 10 min period: after 20 min at the bottom, it is loaded to…", ["25%", "50%", "75%", "100%"], "1 period: 50%, 2 periods: 75%."],
+    ["In the dive group, the computers disagree. The leader…", ["follows their own, they are responsible", "follows the most restrictive for everyone", "averages the computers", "follows the most recent one in the dive group"], "The dive group stays together at the longest stop."],
+    ["The inverted profile (the deepest at the end of the dive) is not recommended because…", ["it increases air consumption at the end of the dive", "bubbles already formed can grow on the final ascent", "it forces deeper stops than planned", "it prevents the computer from calculating desaturation"], "Models handle these profiles badly: you go from the deepest to the shallowest."],
+    ["The low GF of a computer mostly influences…", ["the depth of the first stop", "the descent speed", "the duration of the interval", "the maximum Pp O₂"], "A lower low GF makes you stop deeper; the high GF sets the supersaturation tolerated at the surface."],
+    ["Haldane's principle rests on…", ["the formation and growth of bubbles", "the loading and unloading of dissolved nitrogen", "the toxicity of oxygen under pressure", "the partial pressure of each gas"], "Haldane reasons on dissolved gas (Henry's law); bubble models, on micro-bubbles."],
+    ["For a short, deep dive, which compartments drive the ascent?", ["The longest", "The shortest", "All equally", "None, there is no stop"], "They loaded quickly at the bottom: they are the ones that reach their limit first."],
+    ["Lending your computer to a friend for the afternoon…", ["is possible if they reset it first", "is to be avoided: it keeps your nitrogen, not theirs", "is possible if they dive shallower", "is no problem in depth gauge mode"], "Each computer tracks the history of one diver only."]
+  ]
+});
+
+AA.content.trans("n4-materiel", {
+  title: "Equipment at depth",
+  sub: "Regulator, compressor, computer, BCD",
+  essentiel: `<p>The leader can explain how the equipment works, recognise a failure and deduce the right reflex for the whole dive group.</p>
+<h3>The regulator</h3>
+<ul><li><b>1st stage</b>: a valve, controlled by a diaphragm or a piston, lets the air through from the cylinder until an <b>intermediate pressure</b> (IP) of about 8 to 10 bar above the ambient pressure is reached. The water pressure acts on the diaphragm or the piston: the IP follows the depth.</li>
+<li><b>Balanced</b>: the IP does not drop when the cylinder empties. Unbalanced: it varies with the cylinder pressure.</li>
+<li><b>2nd stage</b>: when you inhale, the diaphragm sinks, a lever opens the <b>downstream valve</b>. If the IP rises too much (faulty 1st stage), the downstream valve opens: <b>free flow</b>. It empties the cylinder, but it lets you breathe.</li>
+<li><b>Freezing</b>: the expansion cools the air; in cold water, ice holds a valve open. Prevention: suitable regulator, do not breathe from it out of the water in the cold, two 1st stages.</li></ul>
+<h3>The compressor</h3>
+<p>It compresses the air in <b>several stages</b> with cooling between each, drains the condensed water and filters (activated carbon, molecular sieve) humidity, oil and odours. Air intake upwind, away from engines (carbon monoxide). Maintenance and filter changes are logged.</p>
+<h3>The BCD and the computer</h3>
+<p>The BCD has <b>dump valves</b> (high, low) and an overpressure valve. A direct-feed stuck open inflates without stopping: you disconnect the hose and vent. The computer measures pressure (depth) and time; if it is air-integrated, it also reads the cylinder pressure and calculates the endurance.</p><h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · freezing</span><p>Water at 11 °C, 40 m. A buddy inflates their BCD at length: their first stage cools suddenly and goes into <b>free flow</b>. They close the valve of that first stage and switch to their second, independent regulator. Long inflations and abrupt venting in cold water are to be avoided.</p></div>{{situ:n4-situ-mat}}`,
+  approfondir: `<h3>Diagnosing a failure in the dive group</h3>
+<ul><li><b>Free flow</b>: you breathe "beside" the flow, you close the outlet concerned if two 1st stages, otherwise end of the dive and accompanied ascent.</li>
+<li><b>Hard-breathing regulator</b>: low IP, valve not fully open, blocked filter, almost empty cylinder.</li>
+<li><b>Stuck inflator</b>: disconnect the hose, vent, control the speed.</li>
+<li><b>Computer failure</b>: backup table or the buddy's most restrictive computer, a cautious end of dive.</li></ul>
+<h3>Maintenance</h3>
+<p>Rinsing in fresh water, cap in place, regular servicing by a technician, storage away from heat and UV.</p>`,
+  memo: [["1st stage", "Diaphragm or piston; IP ≈ 8-10 bar above ambient."], ["Balanced", "Stable IP even with an almost empty cylinder."], ["Downstream valve", "If the IP rises too much: free flow, not blocking."], ["Freezing", "Valve held open: close the outlet, switch to the other."], ["Compressor", "Several stages, drains, filters, clean air intake."], ["Stuck inflator", "Disconnect the hose, vent."]],
+  moniteur: ["Can we take a regulator apart together to see the parts?", "Who manages the compressor filters at the club?"],
+  quiz: [
+    ["Why does the intermediate pressure follow the depth?", ["The cylinder empties and the pressure drops", "Water acts on the diaphragm or piston of the 1st stage", "The 2nd stage sets the IP according to depth", "The computer corrects it using its sensor"], "The IP thus stays ≈ 8-10 bar above the ambient pressure, whatever the depth."],
+    ["The 2nd stage uses a downstream valve. Consequence of an IP that is too high?", ["It jams shut", "It goes into free flow", "It changes nothing", "It reduces the IP"], "The downstream valve opens under the excess pressure: the diver can still breathe, but the cylinder empties."],
+    ["An unbalanced 1st stage…", ["delivers an IP that varies with the cylinder pressure", "gives a fixed IP, whatever the depth", "does not work properly below 50 bar", "is forbidden for diving deeper than 20 m"], "Harder breathing with an almost empty cylinder. The balanced one fixes this flaw."],
+    ["Your diver is breathing from a regulator in free flow. You…", ["have them ascend fast before the cylinder is empty", "show them how to breathe beside the flow, then you ascend", "give them your octopus and you continue the dive", "tap on the 2nd stage to unjam the diaphragm"], "You breathe letting the excess escape; closing the faulty outlet if there are two, otherwise an accompanied end of dive."],
+    ["The regulator becomes hard to breathe from at 35 m, cylinder at 120 bar. Possible cause?", ["Cylinder too full, the pressure holds it back", "Valve not fully open or a clogged filter", "Narcosis giving that impression", "Water too warm for the regulator"], "A half-open valve or a clogged filter limits the flow, especially at depth where you consume more."],
+    ["Why does a compressor have several stages?", ["To fill several cylinders at the same time", "To compress gradually, cooling between each", "To filter humidity at each compression step", "To enrich the air with oxygen at the last stage"], "Compressing all at once would heat enormously; between each stage, you cool and drain the water."],
+    ["The compressor's filters mainly retain…", ["nitrogen and carbon dioxide", "water, oil and odours", "excess carbon monoxide", "salt and sand drawn in"], "Activated carbon and molecular sieve: dry, clean air. They do not remove all the CO, hence the clean air intake."],
+    ["A diver's direct-feed inflates without stopping. The leader…", ["deflates by pulling the upper dump valve only", "disconnects the hose and vents", "has them drop their weights", "lets them ascend"], "Disconnecting cuts the air supply; you vent and control the speed together."],
+    ["An \"air-integrated\" computer also measures…", ["the temperature", "the cylinder pressure", "the Pp N₂ of the blood", "the heart rate"], "Through a sensor on the 1st stage; it then calculates the remaining endurance."],
+    ["Freezing is more likely…", ["in warm, shallow water", "in cold water, with a high flow", "with an almost empty cylinder", "with a balanced regulator"], "High flow = strong expansion = intense cold. You also avoid breathing from it out of the water in extreme cold."],
+    ["The BCD's overpressure valve is used…", ["to inflate faster at the surface, by mouth", "to prevent the bladder from bursting if over-inflated", "to vent quickly throughout the descent", "to keep a stable pressure during the stop"], "It opens on its own if the internal pressure becomes too high."],
+    ["Why two 1st stages on a cylinder in cold water?", ["To have twice the air available", "To isolate a frozen stage and breathe on the other", "To inflate the BCD and the buoy separately", "So that the leader and the diver each have their own"], "Redundancy lets you close the faulty outlet and finish the dive normally."],
+    ["A piston or a diaphragm, in a 1st stage, is used to…", ["measure the remaining cylinder pressure", "control the opening of the valve according to pressure", "limit the flow when you inhale hard", "prevent freezing in cold water"], "It balances the IP, the water pressure and a spring: the valve opens or closes accordingly."],
+    ["After every sea dive, the basic care of the regulator?", ["Rinse in fresh water, cap in place", "Rinse in fresh water, cap removed", "Light greasing of the 2nd stage with oil", "Soaking the 1st stage in soapy water"], "The cap stops water entering the 1st stage. The full service is the technician's job."],
+    ["Computer failure at the bottom for a supervised diver. The leader…", ["continues the planned dive staying close to them", "finishes cautiously following the most restrictive computer", "has them ascend with another diver of the dive group", "has them follow the tables for the rest of the dive"], "You secure things: end of dive, slow ascent, stop on the most restrictive computer of the dive group."],
+    ["A smell of oil in the cylinder air probably comes from…", ["an over-greased regulator", "a poorly maintained compressor", "a cylinder badly rinsed inside", "a recently changed valve"], "Saturated filters or overheated oil: you do not use the cylinder and you warn the person in charge."]
+  ]
+});
+
+AA.content.trans("n4-resp", {
+  title: "The leader's responsibilities",
+  sub: "Civil, criminal, framework and insurance",
+  essentiel: `<p>Supervising means being <b>responsible</b> for the safety of other people. The leader acts within a <b>framework</b>: Sports Code, federal rules, the dive director's instructions.</p>
+<h3>Two kinds of responsibility</h3>
+<ul><li><b>Civil</b>: repairing damage caused to someone else (fault, recklessness, negligence). It is covered by <b>third-party liability insurance</b> (licence, organisation).</li>
+<li><b>Criminal</b>: punishing an offence (unintentional injury or manslaughter, deliberate endangerment of others' lives, failure to assist a person in danger). It is <b>personal</b>: no insurance covers it.</li></ul>
+<h3>What is expected of a leader</h3>
+<ul><li>Respect their <b>privileges</b> and the parameters set by the DP.</li>
+<li>Prepare the dive (briefing, checks) and adapt it to the level of their divers and the conditions.</li>
+<li>Watch, prevent, assist, report.</li>
+<li>Refuse what is not reasonable: a diver not fit to dive, dangerous conditions.</li></ul>
+<p>This is called an <b>obligation of means</b>: it is not required that no accident ever happens, but that everything was done with prudence and competence.</p>
+<h3>Insurance</h3>
+<p>Third-party liability covers damage caused to others. <b>Individual accident insurance</b> covers your own damage. The leader checks that their divers are licensed or insured according to the organisation's rules.</p>
+<div class="callout trap"><span class="eyebrow">To validate</span>The exact privileges of the dive group leader (zones, number of divers supervised, special conditions) are set by the Sports Code and the federation: check them in the texts in force with your instructor.</div><h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · the incident with no injury</span><p>One of your divers ascended alone too fast, with no sign of an accident. You report it to the DP, who records it on the safety sheet and has them monitored. If signs appear later, everything is traceable: profile, time, decisions. Reporting protects the diver… and you.</p></div>{{situ:n4-situ-resp}}`,
+  approfondir: `<h3>Fault, concretely</h3>
+<p>A judge asks what a "normally prudent and competent" leader would have done in your place: briefing done? Parameters respected? Divers watched? Rescue organised? The logbook, the safety sheet and witness statements serve as evidence.</p>
+<h3>Failure to assist</h3>
+<p>Not helping when you could have done so without danger is an offence. Helping clumsily, but in good faith, is not.</p>`,
+  memo: [["Civil", "Repairing damage: covered by liability insurance."], ["Criminal", "Punishing an offence: personal, not insurable."], ["Obligation of means", "Having acted with prudence and competence."], ["Framework", "Sports Code, federation, DP's instructions."], ["Refuse", "A diver not fit, dangerous conditions."], ["Evidence", "Briefing, safety sheet, report."]],
+  moniteur: ["What exactly are the privileges of the dive group leader today?", "What does the organisation's insurance cover for a volunteer leader?"],
+  quiz: [
+    ["The leader's criminal liability…", ["is covered by the licence insurance", "is personal and cannot be insured", "is borne by the club", "does not exist for a volunteer"], "A fine or a sentence cannot be paid by insurance: it is personal."],
+    ["Civil liability is used to…", ["punish a fault", "repair damage caused to someone else", "check privileges", "issue certifications"], "It translates into compensation, covered by liability insurance."],
+    ["The leader has an obligation…", ["of result: no accident possible", "of means: acting with prudence and competence", "of individual insurance for each diver", "of running the site"], "They are not blamed for an unforeseeable accident, but for recklessness or negligence."],
+    ["A diver turns up tired and ill. The leader…", ["takes them anyway, staying shallow", "may refuse to take them and talks to the DP", "lets them decide alone", "has them dive with another leader"], "Refusing an unreasonable dive is part of the prudence expected."],
+    ["Not helping when you could have done so without danger is…", ["a simple clumsiness", "a criminal offence", "a civil fault only", "allowed if you are not a leader"], "Failure to assist a person in danger is punished, leader or not."],
+    ["A judge assesses the leader's fault by asking…", ["whether the accident had serious consequences", "what a prudent and competent leader would have done", "how many dives the leader had supervised", "whether the leader followed the club's habits"], "It is the comparison with a \"normally prudent\" professional in the same situation."],
+    ["Who sets the parameters the leader must respect on the site?", ["The leader themselves", "The dive director", "The oldest in the dive group", "The insurer"], "The DP, within the Sports Code and everyone's privileges."],
+    ["Individual accident insurance covers…", ["damage caused to others", "your own bodily damage", "criminal liability", "the club's boat"], "Repatriation, care, chamber: what liability insurance does not cover."],
+    ["Which documents can prove that a leader was prudent?", ["Their logbook and certification", "Safety sheet, report to the DP, witness statements", "The data from their own computer only", "The organisation's insurance certificate"], "They show that the framework was respected and that the incident was handled."],
+    ["Deliberate endangerment of others' lives: for example…", ["a briefing that is too short before the dive", "knowingly taking N1s to 35 m despite the rules", "forgetting to check a diver's compass", "doing a shorter stop than planned"], "Deliberately breaking a safety rule while exposing others to a serious risk."],
+    ["A clumsy but good-faith rescue…", ["is always punished", "is not a failure to assist", "engages the criminal liability of the victim", "is forbidden without a qualification"], "The law punishes abstention, not sincere help. Better to act than to stay passive."],
+    ["Before the dive, the leader checks…", ["the weather, the site and the rescue equipment on board", "their divers' level, condition, equipment and insurance", "their own equipment and the pressure of their cylinder", "the certification cards, the DP does the rest"], "The DP organises, but the leader checks their dive group before taking it."],
+    ["The leader's privileges are set by…", ["their personal experience", "the Sports Code and the federation", "the boat skipper", "their divers"], "To be checked in the texts in force: zones, number of divers, conditions."],
+    ["A diver refuses to follow a safety instruction underwater. The leader…", ["lets them be, everyone is responsible for themselves", "ends the dive for them if need be and reports to the DP", "continues the dive and tells the DP on exit", "entrusts them to another diver and continues with the others"], "The dive group's safety comes first; the DP must be informed."],
+    ["The leader's liability insurance is often…", ["to be taken out alone, personally, each year", "included in the licence or the organisation's insurance", "to be taken in addition for each supervised outing", "reserved for instructors, not dive group leaders"], "Check the cover of your licence and your organisation."],
+    ["After an accident, the leader…", ["goes home and waits to be contacted by the DP", "takes part in the rescue then reports precisely to the DP", "notes their parameters and writes their own report alone", "leaves the DP to manage and looks after the other divers"], "Rescue, then pass on precise facts: time, parameters, actions taken."]
+  ]
+});
+
+AA.content.trans("n4-milieu", {
+  title: "Environment: weather, tides, currents",
+  sub: "Choosing the right time and the right site",
+  essentiel: `<p>The leader chooses their course according to the <b>environment</b>: wind, swell, tide, current, visibility. Good reading avoids most difficulties.</p>
+<h3>Wind, sea and swell</h3>
+<ul><li>The <b>Beaufort</b> scale measures wind force (0 to 12). Beyond force 4 to 5, entering the water and recovery become delicate.</li>
+<li><b>Wind sea</b> is created by the local wind; <b>swell</b> comes from a distant wind and can be strong in fine weather.</li>
+<li>An offshore wind pushes divers at the surface away from the coast: danger for shore diving.</li></ul>
+<h3>Tides</h3>
+<ul><li><b>Tidal range</b>: the difference in height between high tide and low tide.</li>
+<li><b>Coefficient</b>: from 20 (neap tides) to 120 (spring tides). The higher it is, the stronger the range and the currents.</li>
+<li><b>Rule of twelfths</b>: the sea rises by 1/12, 2/12, 3/12, 3/12, 2/12, 1/12 of the range over the six hours. The current is strongest in the 3rd and 4th hours.</li>
+<li><b>Slack water</b>: around high or low tide, the current is weak. It is often the right window.</li></ul>
+<h3>Currents</h3>
+<p>Tidal currents, general currents, wind currents. The leader anticipates them: start against the current, shelter behind the relief, mooring spotted, buoy for the drift. In the Mediterranean, the tide is weak, but the wind creates currents.</p>
+<h3>Visibility and marine life</h3>
+<p>After a gale or heavy rain, visibility drops: a tighter dive group. The leader knows the site's hazardous marine life (scorpionfish, weevers, jellyfish, moray eels) and briefs on it.</p>{{situ:n4-situ-milieu}}`,
+  approfondir: `<h3>Calculating with the rule of twelfths</h3>
+<div class="callout ex"><span class="eyebrow">Example</span>A 6 m tidal range: 1/12 = 0.5 m. After 3 hours, the sea has risen by 1 + 2 + 3 = 6 twelfths, i.e. <b>3 m</b>. During the 3rd hour alone: 3/12 = 1.5 m, which is when the current is strongest.</div>
+<h3>Reading a forecast</h3>
+<p>Wind direction and force, sea state, swell (height, period), trend. You read it the day before and in the morning, and the DP decides.</p>
+<div class="callout trap"><span class="eyebrow">To validate</span>The wind and swell limits used for diving depend on the site, the boat and the DP.</div>`,
+  memo: [["Beaufort", "Wind force 0 to 12; beyond 4-5, caution."], ["Swell", "Comes from a distant wind, can be strong in fine weather."], ["Coefficient", "20 to 120: higher = more range and current."], ["Twelfths", "1, 2, 3, 3, 2, 1: maximum current in the 3rd and 4th hours."], ["Slack water", "Around high or low tide: weak current."], ["Offshore wind", "Pushes out to sea: danger at the surface."]],
+  moniteur: ["Which wind and swell limits do we use for our sites?", "At what tide time do we usually dive at our current sites?"],
+  quiz: [
+    ["A 6 m tidal range. By how much does the sea rise during the first 3 hours?", ["1.5 m", "3 m", "4.5 m", "6 m"], "1 + 2 + 3 = 6 twelfths = half the range: 3 m."],
+    ["The tidal current is strongest…", ["at slack water", "in the 3rd and 4th hours", "in the 1st hour", "in the 6th hour"], "That is when the sea rises or falls fastest (3/12 per hour)."],
+    ["The best window at a site with a strong tidal current?", ["At mid-tide, when the water is clear", "Slack water at high or low tide", "At spring tides, the water renews itself", "One hour after high tide"], "Weak current: entering the water, diving and recovery are easier."],
+    ["A coefficient of 110 is…", ["neap tides, with little current", "spring tides, strong range and strong currents", "an average tide, with moderate currents", "a rough sea, with a 1.10 m swell"], "The coefficient goes from 20 to 120: 110 means big tides."],
+    ["Swell differs from wind sea because…", ["it comes from a distant wind", "it only exists in the Mediterranean", "it is always weak", "it follows the tide"], "It can arrive in fine local weather, with long periods."],
+    ["Why is an offshore wind treacherous for shore diving?", ["It strongly cools the surface water", "It pushes divers at the surface out to sea", "It creates a strong swell breaking on the coast", "It clouds the water near the shore by stirring up sand"], "The sea looks flat near the shore, but a tired diver at the surface drifts out to sea."],
+    ["The Beaufort scale measures…", ["the height of the swell", "the wind force", "the tide", "the visibility"], "From 0 (calm) to 12 (hurricane)."],
+    ["In the Mediterranean, currents mostly come from…", ["the tide, as in the Atlantic", "the wind and general currents", "rivers and coastal streams", "temperature differences"], "The tide is weak there; wind can create clear currents, especially around capes and shoals."],
+    ["A 4 m tidal range. During the 3rd hour alone, the sea rises by…", ["0.33 m", "0.67 m", "1 m", "2 m"], "1/12 = 0.33 m; 3/12 = 1 m."],
+    ["After a strong gale, visibility is poor. The leader…", ["plans the same course", "tightens the dive group, shortens distances and adapts the course", "dives deeper to find clear water", "always cancels"], "With little visibility, a dive group gets lost quickly. The DP may also cancel."],
+    ["Who has the final say on whether to dive or not according to the weather?", ["The dive group leader", "The dive director", "The boat skipper alone", "The club president"], "The DP decides, in liaison with the skipper for anything concerning the boat."],
+    ["The scorpionfish is dangerous because of…", ["its bite", "its venomous spines", "its electricity", "its poison when eaten raw"], "You do not touch it; a sting is treated with very hot water (without burning) then a medical consultation."],
+    ["Starting against the current allows…", ["going further on the way out, without tiring", "coming back with the current behind you, when the air is lower", "consuming less on the way out thanks to the current", "doing the stop sheltered from the current"], "You make the effort when you are fresh and full of air."],
+    ["Tidal range is…", ["the speed of the current at tide time", "the difference in height between high and low tide", "the time between two successive high tides", "the tidal coefficient converted into metres"], "It varies with the coefficient and the place."],
+    ["You read the weather forecast…", ["only the day before", "the day before and the same morning", "only on the boat", "never, you look at the sea"], "Forecasts change; you also compare with what you see on site."],
+    ["A long 2 m swell in fine weather. Main risk?", ["The surface current that always goes with it", "Difficult entry and recovery, surge on the rocks", "Colder water brought up from the bottom by the swell", "Poor visibility at the bottom because of sand"], "Swell can be dangerous near rocks and at the boat's ladder, even without wind."]
+  ]
+});
+
+},function(){
+/* content/en/n4-3.js */
+/* Abysse Academy · EN content · N4 world (3/3). */
+AA.content.trans("n4-guide", {
+  title: "The leader's role",
+  sub: "Responsible for the dive group underwater",
+  essentiel: `<p>The <b>dive group leader</b> (N4) leads <b>supervised</b> divers underwater. They are responsible for the <b>running of the dive</b> and the <b>safety of their dive group</b>, within the framework set by the dive director. <i>Exact privileges and depths: to be checked according to the federation and the Sports Code.</i></p>
+<h3>Before</h3><ul><li>Know the level, experience and fitness of each diver.</li><li>Check everyone's equipment and air.</li><li>Give a clear <b>briefing</b>: site, depth, duration, signals, safety instructions.</li></ul>
+<h3>During</h3><ul><li>Keep the dive group <b>together</b>, adapt the pace to the weakest.</li><li>Watch <b>continuously</b>: behaviour, breathing, air (ask for pressures).</li><li>Respect the parameters and <b>anticipate</b> the return.</li></ul>
+<h3>After</h3><ul><li><b>Debriefing</b>, report to the DP (parameters, incidents).</li></ul>
+<div class="callout trap"><span class="eyebrow">The leader's spirit</span>The leader does not dive for themselves. They <b>watch their divers more than the scenery</b>, and they decide to turn around <b>before</b> it becomes necessary.</div>
+<h3>The 6-point briefing (method)</h3>
+<ol><li><b>The site</b>: bottom, relief, current, landmarks, exit point.</li><li><b>The parameters</b>: maximum depth, duration, pressure at which to start the ascent.</li><li><b>The order of the dive group</b>: who is next to whom.</li><li><b>The signals</b>: a reminder of the main ones, in particular "how much air?", "something is wrong", "we ascend".</li><li><b>The incidents</b>: lost dive group, air failure, ascent procedure.</li><li><b>The questions</b>: you check that everyone has understood.</li></ol>
+<div class="callout ex"><span class="eyebrow">Example briefing</span>"We descend along the mooring to 25 m, we follow the drop-off to the left, turnaround at 120 bar or at 25 minutes. I will ask for pressures every 5 minutes. If you lose me: one minute of searching, then a slow ascent and we meet under the boat. Any questions?"</div>
+<h3>Positioning your divers</h3>
+<p>The leader positions themselves to <b>see everyone</b>: generally slightly ahead and above, turning around often. The most fragile diver stays <b>close to the leader</b>. In a current, you progress sheltering behind the relief.</p>{{situ:n4-situ-guide}}`,
+  approfondir: `<h3>Anticipating rather than reacting</h3>
+<p>A good leader sees the problem <b>before</b> it arrives: breathing that speeds up, a diver who kicks a lot, who holds themselves badly (weighting), who looks at the surface too often. They slow down, move closer, ask "OK?", and adapt the dive without waiting for the incident.</p>
+<h3>The stress of the supervised diver</h3>
+<p>Stress increases consumption, breathlessness and the risk of a fast ascent. A calm tone at the briefing, slow gestures and a dive within everyone's reach are part of safety.</p><div class="callout ex"><span class="eyebrow">Example briefing</span>"We descend along the drop-off to 25 m, 35 minutes maximum. I am in front, Julie and Marc behind me, within arm's reach. You give me your pressure at 100 bar. Turnaround at 120 bar for the first one. A 3-minute stop at 5 m. If we get lost: one minute of searching, then we ascend."</div>
+    <div class="callout trap"><span class="eyebrow">Pitfall</span>Positioning yourself too far ahead. The leader turns around often and adapts their speed to the slowest.</div>`,
+  memo: [["Role", "Lead and secure supervised divers."], ["Before", "Know, check, brief."], ["During", "Together, watch, anticipate."], ["After", "Debrief, report to the DP."], ["Briefing", "Site, parameters, order, signals, incidents, questions."], ["Position", "See everyone, the most fragile close to the leader."], ["Anticipate", "Breathing, kicking, looking towards the surface."]],
+  moniteur: ["What exactly are the privileges of the dive group leader in our federation?"],
+  quiz: [
+    ["The dive group leader is responsible for…", ["the organisation of the whole club", "the running of the dive and the safety of their dive group", "the boat", "nothing underwater"], "They lead their dive group within the framework set by the dive director."],
+    ["The pace of the dive group adapts to…", ["the fastest diver", "the weakest diver", "the leader only", "the current only"], "You always adapt the dive to whoever has the most difficulty."],
+    ["During the dive, the leader mostly watches…", ["the scenery", "their divers: behaviour, breathing, air", "their camera", "the boat"], "Continuous watching lets you detect a problem before it becomes serious."],
+    ["What does a good briefing contain?", ["Site, depth, duration, signals, safety instructions", "Only the mealtime", "Nothing, you improvise", "The week's weather"], "Everyone must know what will happen and what to do in case of a problem."],
+    ["After the dive, the leader…", ["goes home", "does the debriefing and a report to the DP", "goes diving alone again", "only packs up the equipment"], "The DP must know the real parameters and the incidents."],
+    ["When to decide on the turnaround?", ["When the first diver is on reserve", "According to a planned schedule, before running short of air", "Never", "When the leader is cold"], "You anticipate: the return is planned before the air runs short."],
+    ["The most fragile diver of the dive group positions themselves…", ["far behind", "close to the leader", "in front, alone", "anywhere"], "The leader keeps in sight the one most at risk of having a problem."],
+    ["A supervised diver kicks a lot and breathes fast. The leader…", ["speeds up to finish quickly", "slows down, moves closer and checks that all is well", "ignores it", "signals them to ascend alone"], "Signs of effort and possible breathlessness: you slow down and anticipate."],
+    ["Why ask \"any questions?\" at the end of the briefing?", ["To check that everyone has understood", "Out of politeness only", "To save time", "It is not useful"], "A badly understood briefing is a useless briefing."],
+    ["In a current, the dive group progresses…", ["in open water against the current", "sheltering behind the relief", "as fast as possible", "at the surface"], "The relief protects from the current and saves effort and air."],
+    ["The stress of a supervised diver increases…", ["their consumption and the risk of a fast ascent", "their buoyancy", "their endurance", "nothing"], "Stress makes you breathe faster and pushes you to ascend: the leader reassures and adapts."],
+    ["Before entering the water, the leader checks on each diver…", ["the cylinder pressure and the computer setting", "air open, BCD, weights, signals understood", "the mask, the fins and the suit zipped", "the cylinder test date and the logbook"], "A quick cross-check avoids most incidents at the start of the dive."],
+    ["During the descent, the leader positions themselves…", ["in front, to open the way to the bottom", "so as to see all their divers, controlling the speed", "behind the dive group, to push the stragglers", "above, to be able to ascend quickly if needed"], "The descent is a risky moment (ears, buoyancy): permanent visual contact."],
+    ["A diver points to their ear at 6 m. The leader…", ["signals them to continue, they will equalise lower down", "stops the dive group, ascends a little with them", "entrusts them to the most experienced and continues the descent", "asks them to blow hard, nose pinched, without stopping"], "The whole dive group adapts: you never leave a diver alone."],
+    ["The leader asks for pressures…", ["once at the bottom, then at the turnaround", "regularly, more often at depth", "only when a diver shows a sign", "at the start of the stop, to note on the sheet"], "The deeper you are, the faster the air drops."],
+    ["The dive group must stay…", ["spread out to see better", "together, within sight of the leader", "in a tight single file behind the leader", "each at their own pace"], "The leader must be able to intervene at any time."]
+  ]
+});
+
+AA.content.trans("n4-air", {
+  title: "Managing a dive group's air",
+  sub: "The biggest consumer decides",
+  essentiel: `<p>In a dive group, the dive duration is set by <b>whoever consumes the most</b> (or has the least air).</p>
+<ol><li>Ask for pressures <b>regularly</b>, especially at the start (spot the big consumer).</li>
+<li>Plan <b>the air for the ascent and the stops</b> for the biggest consumer.</li>
+<li>Keep a <b>margin</b> for air sharing: two divers on a single cylinder consume double.</li></ol>
+<div class="callout ex"><span class="eyebrow">Worked example</span>At 30 m (4 bar), a diver consumes 25 L/min at the surface, i.e. 100 L/min. With a 12 L, that is about <b>8.3 bar per minute</b>. Another consumes 15 L/min (60 L/min, 5 bar/min in a 12 L). <b>The first one sets the turnaround.</b></div>
+<div class="callout trap"><span class="eyebrow">Air sharing</span>If a diver runs out of air at the bottom, the donor supplies air for two. The ascent must be possible <b>with the air of a single cylinder</b>.</div>
+<h3>Method: when to turn around?</h3>
+<ol><li>Spot the <b>biggest consumer</b> (pressures asked early).</li><li>Calculate the air they need to <b>return, ascend and do the stops</b>, plus a margin.</li><li>Add this need to the planned end-of-dive pressure: that is their <b>turnaround pressure</b>.</li></ol>
+<div class="callout ex"><span class="eyebrow">Example</span>15 L cylinder, return planned in 8 minutes at 25 m (3.5 bar), consumption 22 L/min at the surface. Air for the return: 22 × 3.5 × 8 = 616 L, i.e. about 41 bar. If the ascent must start at 80 bar, the turnaround is made around <b>120 bar</b> (80 + 41, rounded).</div>{{situ:n4-situ-air}}`,
+  approfondir: `<h3>The leader's calculation</h3><p>The leader spots the biggest consumer from the first minutes and reasons on <b>them</b>. They plan the air for the ascent and the stop, plus a margin for air sharing (two divers on one cylinder).</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>At 25 m (3.5 bar), Léo consumes 25 L/min at the surface: 87.5 L/min, i.e. about 7.3 bar per minute in a 12 L. For a 5-minute return, they need ≈ 36 bar, plus the ascent, the stop and the margin: the leader sets the turnaround well before Léo reaches 100 bar.</div>
+    <div class="callout trap"><span class="eyebrow">Pitfall</span>Reasoning on your own consumption. A calm leader often consumes less than their divers.</div>`,
+  memo: [["Rule", "The biggest consumer sets the duration."], ["Pressures", "Ask often, especially at the start."], ["Sharing", "One cylinder must be able to bring two divers up."], ["Margin", "Always."]],
+  moniteur: ["Which ascent-start pressure do we apply at the club for supervised dive groups?"],
+  quiz: [
+    ["Who sets the dive duration of a dive group?", ["The leader alone", "The diver who consumes the most", "The most experienced", "The one with the biggest cylinder"], "You set it by whoever will need to ascend first."],
+    ["During air sharing, the consumption on the donor's cylinder…", ["is halved", "roughly doubles", "does not change", "becomes zero"], "Two divers breathe on the same cylinder: consumption is roughly doubled, even more with stress."],
+    ["At 30 m, a diver consumes 20 L/min at the surface with a 12 L. About how many bar per minute?", ["≈ 1.7", "≈ 5", "≈ 6.7", "≈ 10"], "20 L/min at the surface × 4 bar at 30 m = 80 L/min. In a 12 L cylinder, 80 ÷ 12 ≈ 6.7 bar per minute."],
+    ["Why ask for pressures early in the dive?", ["To spot the big consumer and anticipate", "To make conversation", "It is not useful", "To fill in the logbook"], "The earlier you know the consumptions, the better you plan the return."],
+    ["A dive group's air plan must provide for…", ["only the descent", "the ascent, the stops and a margin for an incident", "only the stop", "nothing"], "An incident at the bottom (air sharing) must remain manageable."],
+    ["A diver announces 100 bar while the others have 150 bar. The leader…", ["continues as planned", "adapts the rest of the dive to that diver", "tells them to breathe less", "ignores it"], "You must revise the plan according to the lowest air."],
+    ["The turnaround pressure is calculated for…", ["the diver who consumes the least", "the diver who consumes the most", "the leader only", "the biggest cylinder"], "The biggest consumer is the first to reach their limit."],
+    ["A 10-minute return at 20 m, consumption 20 L/min, 12 L cylinder. Air for the return about?", ["≈ 25 bar", "≈ 50 bar", "≈ 100 bar", "≈ 17 bar"], "20 L/min × 3 bar (20 m) × 10 min = 600 L. In a 12 L: 600 ÷ 12 = 50 bar, to keep on top of the ascent and the stop."],
+    ["Ascent air: 6 min of ascent and stops at an average pressure of 2 bar, consumption 20 L/min. Litres?", ["120 L", "240 L", "360 L", "60 L"], "6 × 20 × 2 = 240 L, to which you add a margin."],
+    ["Why does the leader keep more margin themselves than their divers?", ["They consume more as they swim around them", "They must be able to give air to a diver", "They must hand back a full cylinder for filling", "They do longer stops than their divers"], "In case of an air failure, it is often their octopus that is used."],
+    ["Air sharing at 30 m: on the donor's cylinder, the consumption is…", ["unchanged", "roughly doubled", "halved", "zero"], "Two divers on one cylinder: you must ascend right away and calmly."],
+    ["A diver announces 70 bar while the turnaround was at 100. The leader…", ["finishes the planned course while watching their gauge", "starts the ascent, adapting the course", "gives them their octopus and continues the tour", "waits for 50 bar to announce the return"], "You go back towards the mooring or ascend in open water with a buoy depending on the situation."],
+    ["12 L cylinder at 200 bar, consumption 20 L/min, bottom at 30 m. Time before 100 bar about?", ["≈ 10 min", "≈ 15 min", "≈ 20 min", "≈ 30 min"], "100 bar × 12 = 1,200 L; consumption 80 L/min; 1,200 ÷ 80 = 15 min."],
+    ["Stress mostly increases…", ["buoyancy", "consumption", "narcosis alone", "endurance"], "Fast breathing: a stressed diver empties their cylinder much faster."],
+    ["The turnaround pressure is announced…", ["underwater, by feel", "at the briefing, for everyone", "mid-dive", "only to the youngest"], "Everyone knows in advance when they must signal."],
+    ["A diver cannot read their gauge (beginner). The leader…", ["teaches them to read it at the surface after the dive", "reads the gauge themselves regularly", "asks them to show the signal at half a cylinder", "relies on their own consumption for both"], "With beginners, the leader directly checks their air."]
+  ]
+});
+
+AA.content.trans("n4-assistance", {
+  title: "Assisting a diver",
+  sub: "Assisted ascent, taking charge",
+  essentiel: `<p>The leader must know how to <b>bring a diver in difficulty to the surface</b>, then <b>take charge</b> of them.</p>
+<h3>Underwater</h3><ul><li><b>Control</b> the diver (a good grip, face to face or from the side).</li><li>Ensure their <b>breathing</b> (regulator in the mouth, air sharing if needed).</li><li><b>Ascend at a controlled speed</b> managing both BCDs, and staying aware of the dive group.</li></ul>
+<h3>At the surface</h3><ul><li><b>Positive buoyancy</b> for the victim and for yourself (inflate the BCDs, drop the weights if necessary).</li><li><b>Signal</b> to the boat (distress signal).</li><li>Tow to the boat, help with the exit, then the RIFAP actions.</li></ul>
+<div class="callout trap"><span class="eyebrow">Do not forget</span>The rest of the dive group! The intervention must not endanger the other divers.</div>
+<h3>Situations to recognise</h3>
+<div class="tbl"><table><tr><th>Situation</th><th>Signs</th><th>The leader's response</th></tr>
+<tr><td>Breathlessness</td><td>Fast breathing, worried look, continuous bubbles</td><td>Stop the effort, contact, ascend a few metres, long exhalations</td></tr>
+<tr><td>Air failure</td><td>"Out of air" signal, possible panic</td><td>Give your backup source, control, ascent</td></tr>
+<tr><td>Narcosis</td><td>Abnormal behaviour, slow answers</td><td>Ascend a few metres with the diver</td></tr>
+<tr><td>Loss of consciousness</td><td>Inert diver, regulator sometimes out of the mouth</td><td>Immediate assisted ascent, then rescue (RIFAP)</td></tr></table></div>
+<p>In all cases: <b>physical contact</b>, <b>control of breathing</b>, then the decision to ascend or not.</p>{{situ:n4-situ-assist}}`,
+  approfondir: `<h3>Why control comes first</h3><p>A diver in difficulty can make sudden movements, let go of their regulator or ascend alone. The first thing is therefore to <b>hold them</b> (BCD or shoulder) and keep their regulator in their mouth. Only then do you ascend, at a slow speed, managing both BCDs.</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>At 20 m, Anne no longer answers signals and stares into space (narcosis or breathlessness). You grab her by the BCD facing you, check that she is breathing on her regulator, signal the others to follow, then you ascend a few metres: often, everything returns to normal.</div>
+    <div class="callout trap"><span class="eyebrow">Pitfall</span>Forgetting the rest of the dive group during the assistance.</div>`,
+  memo: [["Control", "A good grip on the victim."], ["Breathe", "Regulator in the mouth, sharing if needed."], ["Ascend", "Controlled speed, BCDs managed."], ["Surface", "Buoyancy, signal, tow, rescue."]],
+  moniteur: ["Which assisted-ascent technique do we practise at the club?"],
+  quiz: [
+    ["First thing at the surface with a victim?", ["Remove their fins", "Ensure the buoyancy of the victim and your own", "Do a stop", "Go back for the dive group"], "You inflate the BCDs (and drop the weights if needed) to keep the airways out of the water."],
+    ["During an assisted ascent, the speed is…", ["as fast as possible", "controlled by managing both BCDs", "zero", "set by the victim"], "You avoid an uncontrolled ascent, dangerous for both."],
+    ["How do you signal to the boat at the surface?", ["Arm waving (distress)", "A big circle above the head", "Thumbs up", "Whistling only"], "A waving arm signals distress. The circle means \"OK\"."],
+    ["During the assistance, the rest of the dive group…", ["must be taken into account and kept safe", "does not matter", "must ascend alone and fast", "continues the dive"], "The leader remains responsible for all their divers."],
+    ["After exiting the water, you follow with…", ["the RIFAP rescue actions and the alert", "a new dive", "packing up the equipment", "nothing"], "Assessment, alert, oxygen, monitoring: the rescue chain continues."],
+    ["The victim no longer has their regulator in the mouth on the ascent. You…", ["ascend fast anyway", "put the regulator back or give them air if possible", "leave them", "wait at the bottom"], "Ensuring breathing is part of controlling the victim."],
+    ["A diver is inert at the bottom, regulator out of the mouth. The leader…", ["waits for them to wake up", "ascends them immediately, assisting them", "does a stop with them", "ascends alone to fetch help"], "Loss of consciousness underwater: assisted ascent without waiting, then rescue."],
+    ["Faced with breathlessness, the first action is…", ["to stop the effort and reassure", "to ascend as fast as possible", "to give your mask", "to continue"], "You remove the cause (effort), reassure and ascend a few metres."],
+    ["During an assisted ascent, the leader controls the speed with…", ["their fins only", "the BCDs, above all by venting", "the victim's BCD inflated fully", "the buoy"], "You manage both air volumes, venting early so as not to accelerate."],
+    ["Towing a victim at the surface is done…", ["on their stomach, head in the water", "keeping their airways out of the water", "pushing them under the water", "letting them drift towards the boat"], "Victim on their back, face out of the water, BCD inflated."],
+    ["During the assistance, the victim must…", ["hold their breath to keep the air", "exhale (or at least not hold their breath)", "kick hard to help the ascent", "inflate their BCD to help the leader"], "You watch the exhalation during the ascent: overpressure risk."],
+    ["The rest of the dive group during an assistance?", ["It finishes the dive with the most senior", "It follows, safely, if possible with a sweeper", "It ascends directly, each at their own pace", "It waits at the bottom for the leader's return"], "The leader keeps their other divers safe, ideally with the help of an experienced diver."],
+    ["Arrived at the surface with a victim, the first action?", ["Give the OK sign to the boat to reassure it", "Inflate the BCDs and make the distress signal", "Remove your weights and the victim's", "Remove their mask and regulator"], "Float and alert: the boat comes, the rescue is prepared."],
+    ["An unconscious victim is brought on board. You start with…", ["fully removing their equipment in the water", "getting them out of the water then checking their breathing", "making them drink water", "sitting them up"], "Exit, lying down, assessment: recovery position on O₂ if they breathe, CPR if not."],
+    ["To assist a diver, the most common grip?", ["By the fins", "Face to face or from the side, by the BCD", "By the cylinder, from behind only", "By the regulator"], "A firm grip lets you control the position, the exhalation and the BCDs."],
+    ["During the assistance, the leader also watches…", ["the direction of the boat and the mooring", "their own air and their stops", "the total dive time planned at the start", "the neighbouring dive group to ask for help"], "They must not become a second victim."]
+  ]
+});
+
+AA.content.trans("n4-orga", {
+  title: "Organisation and regulations",
+  sub: "DP, dive groups, safety equipment",
+  essentiel: `<p>A club dive takes place under the authority of a <b>dive director (DP)</b>. They organise, form the dive groups and set the parameters. The rules come from the <b>Sports Code</b> and the federations. <i>The exact values (size of dive groups, depths, mandatory equipment) are to be checked in the texts in force.</i></p>
+<div class="tbl"><table><tr><th>Who</th><th>Role</th></tr>
+<tr><td>Dive director</td><td>Organises, forms the dive groups, sets the parameters, triggers the rescue.</td></tr>
+<tr><td>Dive group leader</td><td>Leads a supervised dive group underwater.</td></tr>
+<tr><td>Autonomous divers</td><td>Dive without a guide, within the framework set by the DP.</td></tr></table></div>
+<h3>Rescue equipment on the site</h3>
+<p>Means of alert, oxygen (with a suitable mask), first-aid kit, water, evacuation form, tablet or parameter sheet. <i>Exact list: to be checked.</i></p>
+<h3>The safety sheet</h3>
+<p>The DP notes the dive groups, the names, the levels, the planned and achieved parameters. It is used to <b>check that everyone has come back</b>.</p>
+<h3>The supervised dive group, in practice</h3>
+<p>The number of divers supervised by a leader is <b>limited</b> by the Sports Code, depending on the zone and the level of the divers (often 4 supervised divers, sometimes with a sweeper). Beginners are supervised in smaller zones. <i>Exact figures: to be validated by your instructor.</i></p>
+<h3>The leader and the DP</h3>
+<p>The leader receives from the DP: the composition of the dive group, the maximum depth and duration. They report on return: <b>exit time, depth reached, duration, stops</b> and any incidents.</p>{{situ:n4-situ-orga}}`,
+  approfondir: `<h3>Rescue equipment, in practice</h3><p>On the site, the DP makes sure there is a means of alerting, oxygen in sufficient quantity with a suitable mask, a first-aid kit, water, a blanket and what is needed to fill in the evacuation form. They know the numbers and the nearest chamber.</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>Before the boat leaves, the DP checks the pressure of the oxygen cylinder: 5 L at 180 bar, i.e. 900 L. At 15 L/min, that gives an hour of oxygen: enough to wait for the rescue services on this site close to the port.</div>
+    <div class="callout trap"><span class="eyebrow">Pitfall</span>Regulatory values (size of dive groups, depths, equipment) sometimes change: you refer to the texts in force and to your instructor.</div>`,
+  memo: [["DP", "Organises, forms, sets parameters, triggers rescue."], ["Leader", "Leads a supervised dive group."], ["Safety sheet", "Who dives, with whom, planned and real parameters."], ["Texts", "Sports Code + federation: to be checked."]],
+  moniteur: ["Which rescue equipment is mandatory at our dive sites?", "How many divers at most in a supervised dive group?"],
+  quiz: [
+    ["Who forms the dive groups?", ["The dive director", "The oldest in the club", "The divers themselves, freely", "The boat skipper"], "The DP forms the dive groups and sets their parameters."],
+    ["What is the safety sheet for?", ["Noting the dive groups and checking that everyone has come back", "Noting the fish seen", "The club's accounting", "Nothing"], "It records who dives, with whom, where, and the parameters."],
+    ["Where do the rules for organising diving in France come from?", ["The Sports Code and the federations", "Only from habits", "The computer manufacturer", "No rule"], "The Sports Code sets the framework; the federations refine it."],
+    ["Which is part of the usual rescue equipment on the site?", ["Oxygen with a suitable mask", "A barbecue", "A second pair of fins", "A camera"], "Oxygen is a central element of rescue in diving."],
+    ["Who triggers the rescue in case of an accident?", ["The dive director (or by delegation)", "Nobody", "The injured diver", "The victim on their return"], "The DP organises the alert and the care."],
+    ["The dive group leader must respect…", ["the parameters set by the DP", "only their own wishes", "the parameters of the neighbouring dive group", "no parameters"], "The leader leads the dive group within the framework set by the DP (depth, duration): they cannot exceed it on their own."],
+    ["On return, the leader reports to the DP…", ["the depth, duration, stops and incidents", "the colour of the water", "only the fish seen", "nothing"], "The safety sheet must be complete: it is also information for the rescue services if needed."],
+    ["The safety sheet is filled in…", ["after the dive only", "before entering the water and on exit", "by each diver for themselves", "at the end of the week"], "It is used to know who is in the water and to check that everyone has come back."],
+    ["The rescue equipment on the site notably includes…", ["a compressor", "oxygen, first-aid kit, means of alert", "a chamber", "a defibrillator mandatory everywhere"], "List set by the regulations: to be checked with your DP."],
+    ["Who assigns a leader to a dive group?", ["The leader chooses", "The dive director", "The divers vote", "The skipper"], "They form the dive groups according to levels and aptitudes."],
+    ["The leader reports to the DP…", ["only in case of an accident or incident", "on each return: parameters and incidents", "in the evening, by filling in the club logbook", "when the DP asks them at the mooring"], "The DP validates the returns on the sheet and monitors what follows."],
+    ["The leader may change the DP's parameters…", ["freely", "only to reduce them out of prudence", "to increase them if all goes well", "never, even to reduce them"], "Reducing (shallower, shorter) stays within the framework; exceeding does not."],
+    ["A diver is missing on return. The DP…", ["waits until the end of the day", "triggers the search and the alert", "thinks they walked home", "goes diving again"], "That is what the safety sheet is for: reacting immediately."],
+    ["The DP must be…", ["in the water with each dive group", "present on the site", "reachable by phone only", "the most senior leader"], "They organise and supervise from the site."],
+    ["Before leaving, the leader knows…", ["the maximum depth and time planned by the divers", "the parameters, the site, the rescue instructions", "the level and experience of each diver only", "the course and the species to show on the way"], "They must be able to react in case of a problem without improvising."],
+    ["Can a leader refuse a dive group they judge dangerous?", ["No, the DP decides everything", "Yes, they talk to the DP", "Yes, without saying anything", "Only if they are an instructor"], "Safety comes first; so does dialogue with the DP."]
+  ]
+});
+
+},function(){
+/* content/en/e1-1.js */
+/* Abysse Academy · EN content · E1 (Initiator) world (1/2). */
+AA.content.trans("e1-cursus", {
+  title: "Teaching the N1",
+  sub: "The first-level skills, in order",
+  essentiel: `<p>The initiator (the first teaching level of the FFESSM) mainly prepares divers for <b>level 1</b>. To teach it well, you need to know what the student must be able to do at the end, and in what order to lead them there.</p>
+<h3>What the N1 aims at</h3>
+<ul><li>Diving <b>supervised</b> by a guide, down to 20 m, in the natural environment.</li>
+<li>Being <b>autonomous with their equipment</b>: assembling it, checking it, kitting up.</li>
+<li>Mastering the <b>basic skills</b>: breathing, equalising, mask clearing, regulator recovery, stabilisation, kicking.</li>
+<li>Knowing how to <b>react</b>: ask for air, follow their guide, ascend correctly.</li>
+<li>Having <b>simple knowledge</b>: why you exhale when ascending, why you equalise, what a stop is, the cold.</li></ul>
+<h3>The logical order</h3>
+<p>You go <b>from comfort to autonomy</b>: first breathing calmly, then equalising, then reacting to a simple incident (water in the mask, lost mouthpiece), finally moving and stabilising. A student who does not breathe calmly will learn nothing else.</p>
+<h3>Skills, not exercises</h3>
+<p>The scheme is validated by <b>skills</b>: what the student can do in a real dive, not just passing an exercise once in the pool. Mask clearing is acquired when they do it calmly, without ascending, in varied conditions.</p>
+<div class="callout trap"><span class="eyebrow">To validate</span>The exact content of the N1 (list and wording of the skills, validation conditions) is set by the FFESSM technical training manual in force. Ask your trainer to show you the current version.</div>
+<h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · skill, not exercise</span><p>The exercise "clear your mask" is not an end in itself. The skill is: <b>"regain vision underwater without ascending"</b>. It is acquired when the student does it alone, calmly, at any moment of the dive, not only when you ask them to at the bottom of the pool.</p></div>{{situ:e1-situ-cursus}}`,
+  approfondir: `<h3>The training logbook</h3>
+<p>Each validated skill is noted in the student's <b>logbook</b>, with the date and the signatory. It lets another instructor pick up the training where it stands.</p>
+<h3>What the initiator validates</h3>
+<p>Depending on the federal framework, the initiator takes part in the training and in the validation of certain skills, under the responsibility of an instructor. Issuing the certification is the instructor's responsibility.</p>
+<h3>N1 theory</h3>
+<p>It stays <b>practical</b>: you explain the physical laws through their consequences (ears, mask, BCD, lungs), without complicated calculations. The dive table is not a priority at N1.</p>`,
+  memo: [["Aim of the N1", "Dive supervised, autonomous with equipment, basic skills mastered."], ["Order", "Breathe, equalise, react, move, stabilise."], ["Validation", "A skill means succeeding calmly and several times."]],
+  moniteur: ["What is the current version of the N1 framework?", "Which skills can an initiator validate in our club?"],
+  quiz: [
+    ["The N1 mainly allows you to dive…", ["supervised by a dive group leader", "autonomously with another N1", "alone down to 12 m at sea", "supervised, but only in a pit"], "The N1 dives supervised; autonomy comes at N2."],
+    ["What does underwater learning logically start with?", ["Clearing the mask right away", "Breathing calmly on the regulator", "Learning to stabilise with the BCD", "A first regulator release"], "Without calm breathing, no other skill can be learned."],
+    ["An N1 skill is acquired when the student…", ["succeeded once in front of the instructor", "saw it done and understood it well", "succeeds calmly, several times, in context", "can explain it to another student"], "An isolated success can be luck."],
+    ["Where are a student's validated skills noted?", ["On the day's safety sheet", "In their training logbook", "On their medical certificate", "In the filler's logbook"], "The logbook follows the student from one instructor to another."],
+    ["Who issues the N1 certification?", ["The initiator who trained them", "The club president", "The guide of their first dive", "An instructor, within the federal framework"], "The initiator trains and takes part; issuing is the instructor's responsibility."],
+    ["In N1 theory, Boyle-Mariotte's law is mostly explained through…", ["its consequences: ears, mask, BCD, lungs", "air consumption calculations at different depths", "the full formula, with units and numerical exercises", "the buoyancy and weighting calculations seen at N2"], "At N1, theory serves to understand your own gestures."],
+    ["A student clears their mask perfectly in the pool but ascends 1 m each time. The skill…", ["is acquired: the gesture itself is correct", "is not yet acquired: they must stay at their depth", "is acquired in the pool, to be reviewed only at sea", "will be validated automatically at the next session"], "Ascending during an incident is precisely what we want to avoid."],
+    ["Why learn equalising before going deeper?", ["Because it is noted first in the logbook", "Because it tires less than kicking", "Because discomfort appears from the first metres", "Because it is needed only in the pool"], "It is near the surface that volume varies the most."],
+    ["The N1 must know how to assemble their equipment…", ["with the constant help of the instructor", "alone, and check it before diving", "only if they have their own equipment", "after their third sea dive"], "Autonomy with equipment is part of the N1."],
+    ["What reaction must the N1 know to have faced with an air failure?", ["Ascend alone exhaling hard all the way", "Make the signal and take the air of their guide", "Wait calmly for the guide to notice", "Switch to their own octopus and continue"], "The N1 asks their guide for air, who manages the ascent."],
+    ["A very anxious student breathing fast. The rest of the session…", ["follows the planned programme, they will relax", "moves quickly to mask clearing to keep them busy", "goes back to calm breathing before anything else", "stops for good for the season"], "Breathing calmly is the foundation of everything else."],
+    ["The dive table, at N1…", ["is not a priority of the training", "must be mastered for the certification", "is calculated at each sea dive", "replaces the guide's computer"], "The N1 dives supervised; decompression is managed by the guide."],
+    ["Regulator recovery is used to prepare the student…", ["to breathe without a regulator in free diving", "to find their regulator if they lose it", "to lend their mouthpiece to the guide", "to clear their mask faster"], "A lost mouthpiece is no longer a serious incident for someone who has practised it."],
+    ["Why talk about cold from N1?", ["Because it tires, makes you consume and favours accidents", "Because it is noted as a separate skill", "Because the N1 mostly dives in winter", "Because it protects against narcosis at the bottom"], "Cold is a common factor of fatigue, breathlessness and DCS."],
+    ["Another initiator takes over your student the following week. They know where they stand thanks to…", ["the student's own memory", "their up-to-date training logbook", "the dive's safety sheet", "the number of dives on their computer"], "Hence the importance of filling in the logbook after each session."],
+    ["The safety stop, for an N1…", ["is calculated alone with their table", "is done on order and beside their guide", "does not concern them, they dive shallow", "is done alone if the guide is busy"], "The N1 stays with their guide up to the surface."]
+  ]
+});
+
+AA.content.trans("e1-apprendre", {
+  title: "How people learn",
+  sub: "Learning phases, attention, motivation",
+  essentiel: `<p>Teaching starts with understanding <b>how the student learns</b>. A diving skill always follows the same path.</p>
+<h3>Three phases</h3>
+<ul><li><b>Discovery</b>: the student discovers what to do. They think about everything, make mistakes, tire quickly. They need a <b>simple instruction</b> and a clear demonstration.</li>
+<li><b>Stabilisation</b>: the skill settles. They often succeed, but they must think about it. You need to <b>repeat</b> it and vary the conditions a little.</li>
+<li><b>Automation</b>: the skill happens on its own. Attention is free for something else (dive group, scenery). Only then can you <b>make it harder</b>: deeper, moving, with a bit of stress.</li></ul>
+<h3>Attention is limited</h3>
+<p>A beginner retains only <b>two or three instructions</b> at a time. Underwater, with the cold and emotion, even fewer. You give <b>one instruction</b>, you correct <b>one point</b>.</p>
+<h3>Feedback</h3>
+<p>The student feels some things themselves (water in the nose, air running short): that is <b>internal</b> feedback. The instructor adds <b>external</b> feedback: a signal, then a comment at the surface. Good feedback is <b>quick, precise and positive</b>.</p>
+<h3>Motivation</h3>
+<ul><li>It comes mostly from the <b>feeling of progressing</b> and succeeding.</li>
+<li>An <b>achievable</b> goal motivates; repeated failure demotivates.</li>
+<li>The pleasure of diving remains the driving force: you keep time to discover.</li></ul>
+<h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · good feedback</span><p>Instead of "no, that's not it", you say: "Good, you stayed calm. This time, <b>lift your head</b> while blowing through your nose." One positive point, a single precise instruction, a new attempt. The student knows what to change.</p></div>{{situ:e1-situ-apprendre}}`,
+  approfondir: `<h3>Transfer</h3>
+<p>A skill learned in the pool is not always found again at sea: cold water, visibility, depth change everything. So you go back to an <b>easy step</b> in the natural environment before making it harder.</p>
+<h3>Error and fear</h3>
+<p>Error is part of learning. What blocks is the <b>fear of error</b>. A calm instructor who plays things down makes more progress than a rushed one.</p>
+<h3>Different students</h3>
+<p>Some learn by watching, others by listening, others by doing. You mix the three: explain, show, have them do it.</p>`,
+  memo: [["Phases", "Discovery, stabilisation, automation."], ["Attention", "One instruction, one point corrected at a time."], ["Motivation", "Succeeding, progressing, enjoying."]],
+  moniteur: ["How do you tell that a skill has become automatic in a student?"],
+  quiz: [
+    ["In the discovery phase, the student mostly needs…", ["a simple instruction and a clear demonstration", "varied exercises in difficult conditions", "detailed corrections on several points", "attempts alone, with no instructor beside them"], "They are discovering: you simplify as much as possible."],
+    ["A skill is automatic when the student…", ["succeeds if they think hard about it", "does it without thinking, attention free", "succeeded three times in a row in the pool", "can describe each step of the skill"], "Automation frees attention for safety and the dive group."],
+    ["When can you make an exercise harder (deeper, moving)?", ["As soon as the student's first success", "When the student asks for it themselves", "When the skill is automatic", "At the second session, whatever happens"], "Making it harder too early causes regression."],
+    ["How many instructions does a beginner retain at once?", ["As many as given at the briefing", "Two or three, even fewer underwater", "Five or six if they are attentive", "About ten if they write them down"], "Cold and emotion reduce attention even further."],
+    ["Internal feedback is…", ["what the student feels themselves", "the instructor's comment at the surface", "the OK sign made by the instructor", "the note in the training logbook"], "Water in the nose, air running short: the student feels it alone."],
+    ["Good feedback from the instructor is…", ["long and complete, to say everything at once", "given the next day, in cold blood", "quick, precise and positive", "reserved for safety errors"], "You start with what was successful, then one point to improve."],
+    ["What motivates a beginner the most?", ["A quick certification", "The feeling of progressing and succeeding", "Comparison with other students", "Ever harder exercises"], "Succeeding makes you want to continue."],
+    ["A student fails four times in a row. Their motivation…", ["increases, they want to succeed", "does not change, they understand", "drops: you need an easier step", "does not matter for what follows"], "You break it down again so they regain a success."],
+    ["In the stabilisation phase, you…", ["stop repeating, it is acquired", "repeat while varying the conditions a little", "go straight to the sea at 20 m", "correct three points at each attempt"], "Repetition fixes the skill."],
+    ["A skill succeeded in the pool fails at sea. This is a problem of…", ["motivation", "transfer", "equipment", "memory"], "The conditions change: you go back to an easy step."],
+    ["Faced with a student's error, the instructor…", ["plays it down and suggests trying again", "repeats the explanation louder", "shows irritation to motivate", "moves on to a more gifted student"], "The fear of error blocks more than the error itself."],
+    ["Why explain, show AND have them do it?", ["To fill the whole planned duration of the session", "Because students do not all learn the same way", "Because it is imposed by the federal training rules", "So the student rests a little between two attempts at the bottom"], "Some retain by seeing, others by doing."],
+    ["Why keep discovery time in a session?", ["To recover the air used during the exercises", "Because pleasure sustains motivation", "To be able to fill in the session sheet on return", "To let the instructor rest a moment"], "People come to dive for pleasure: you must not forget it."],
+    ["A student succeeds only when you are beside them. They are in the phase of…", ["discovery", "stabilisation", "automation", "final assessment"], "They succeed while thinking about it: you keep repeating."],
+    ["The instructor corrects during the exercise underwater…", ["with a long series of signals", "with a simple signal, then clarifies at the surface", "by removing their regulator to speak", "by redoing the whole exercise in their place"], "Underwater, communication is limited: you keep it short."],
+    ["A goal that motivates is…", ["very ambitious, to stimulate", "achievable within the session", "set for the whole season", "identical for all students"], "Reaching their goal makes them want to come back."]
+  ]
+});
+
+AA.content.trans("e1-exercices", {
+  title: "Typical exercises and safety",
+  sub: "Clearing, mouthpiece, air sharing, stabilisation",
+  essentiel: `<p>Each N1 exercise has <b>its sequence</b> and <b>its risks</b>. The initiator knows them before having students do them.</p>
+<h3>The classic exercises</h3>
+<ul><li><b>Mask clearing</b>: blow through the nose, top of the mask held, head tilting back. Risk: water in the nose, panic, urge to ascend.</li>
+<li><b>Regulator recovery</b>: you let go, blow small bubbles, take it back (by the arm or by following the hose), purge. Risk: <b>holding the breath</b>.</li>
+<li><b>Asking for and receiving air</b>: signal, taking the instructor's octopus, holding each other. Risk: rushing, taking the wrong regulator.</li>
+<li><b>Stabilisation</b>: with the BCD, then with lung ballast. Risk: involuntary ascent.</li>
+<li><b>Kicking</b>: straight legs, ample movement, no pedalling. Risk: breathlessness.</li></ul>
+<h3>Common safety rules</h3>
+<ul><li><b>Explain on land</b>, signal understood, before each exercise.</li>
+<li>Stay <b>facing the student, within reach</b>, one hand ready to hold them.</li>
+<li>Watch the <b>exhalation</b>: a student who holds their breath and ascends risks lung overpressure injury, even at shallow depth.</li>
+<li><b>Never</b> do prolonged breath-holding or hyperventilation: risk of blackout.</li>
+<li>Limit <b>repeated ascents</b> (yo-yo): ears and decompression.</li>
+<li>Stop if the student is <b>cold</b> or getting tired.</li></ul>
+<h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · safety in an exercise</span><p>Regulator recovery at 2 m. Before: an agreed stop signal, your octopus ready. During: you are facing the student, within reach, and you look them in the eyes. If something is wrong, you give them air first, you ascend together afterwards.</p></div>{{situ:e1-situ-exos}}`,
+  approfondir: `<h3>Where to do the exercise?</h3>
+<p>Near a reference (bottom, edge, hanging line) so that the student sees they stay at their depth. On a sandy bottom, at sea, so that they can settle down if needed, without damaging marine life.</p>
+<h3>Order in a dive</h3>
+<p>You do the exercises <b>at the start</b>, when the student has air and is not cold, then finish with discovery. Never a difficult exercise just before the ascent.</p>
+<h3>When the student fails</h3>
+<p>If the student ascends, you <b>hold them back</b> and bring them down gently. You never let a student finish a failed exercise alone near the surface.</p>`,
+  memo: [["Before", "Explain on land, signal understood."], ["During", "Facing them, within reach, exhalation watched."], ["Forbidden", "No prolonged breath-holding, no hyperventilation, no yo-yo."]],
+  moniteur: ["Which exercises can an initiator do in the natural environment in our club?"],
+  quiz: [
+    ["During mask clearing, the student…", ["blows through the mouth, leaning the head forward", "blows through the nose, top of the mask held, head tilting back", "removes the mask, rinses it and puts it back", "ascends one metre to blow more easily"], "The air drives the water out through the bottom of the mask."],
+    ["The main risk of regulator recovery?", ["That the student holds their breath", "That the regulator goes into free flow", "That the student loses their mask", "That the cylinder empties faster"], "You ask them to blow small bubbles as long as they do not have the mouthpiece."],
+    ["To find their mouthpiece, the student can…", ["wait for the instructor to give it to them", "sweep the arm backwards or follow the hose", "ascend to the surface to look for it", "take the instructor's octopus every time"], "Two simple methods, both to be taught."],
+    ["Where does the initiator position themselves during an exercise?", ["behind the student so as not to disturb them", "above them to see the whole picture", "facing them, within reach", "two metres away to let them be autonomous"], "They see their face and can intervene right away."],
+    ["Why is hyperventilation forbidden before a breath-hold?", ["It makes you use too much cylinder air", "It chills the student very quickly", "It can cause a blackout", "It hinders ear equalisation"], "It delays the need to breathe beyond the reasonable."],
+    ["Repeated ascents during a session favour…", ["narcosis and quick fatigue", "ear problems and decompression issues", "freezing of the regulator in cold water", "breathlessness and high consumption"], "You limit yo-yo, even in shallow water."],
+    ["A student ascends during their mask clearing. You…", ["let them finish at the surface", "hold them back and bring them down gently", "signal them to go back down alone", "redo the exercise yourself"], "You never let a failed exercise end near the surface."],
+    ["At what point of the dive should exercises be placed?", ["just before the ascent, to finish", "at the start, when the student has air and is warm", "during the safety stop", "mid-dive, after the sightseeing"], "You finish with discovery, not with difficulty."],
+    ["For asking for air, the student generally takes…", ["the instructor's main regulator", "the instructor's octopus", "their own octopus", "another student's regulator"], "Depending on the club's organisation, to be specified at the briefing."],
+    ["Efficient kicking is done…", ["legs bent, like on a bicycle", "legs straight, ample movement", "with the arms to help", "very fast, in small kicks"], "Pedalling tires you and makes you consume more."],
+    ["A student is cold in the middle of the exercises. You…", ["speed up to finish the exercise", "suggest they kick to warm up", "stop and move on to the ascent", "ask them to do a breath-hold"], "Cold tires and increases risks."],
+    ["Why do the exercise near a reference (bottom, edge, hanging line)?", ["So the student rests on it", "So they see that they stay at their depth", "To attach the instructor's equipment", "Because the current is stronger there"], "A visual reference helps control your depth."],
+    ["Even at 3 m, a student who ascends with blocked lungs risks…", ["nothing, it is too shallow", "only an earache", "a lung overpressure injury", "mild narcosis"], "Volume variations are strong near the surface."],
+    ["Before each exercise, the student must know…", ["the exercise signal and what is expected of them", "the total duration of the session and the exit time", "the exact pressure of their cylinder at the shore", "the name and level of the other students in the group"], "Underwater, you can hardly explain."],
+    ["Stabilisation is first learned…", ["with lung ballast alone, without touching the BCD", "with the BCD, then refined with lung ballast", "by kicking gently on the spot, vertically", "with heavier weights to stay down at the bottom"], "The BCD does the rough work, the lungs refine."],
+    ["During an exercise, the instructor mostly watches…", ["the scenery and the marine life around the group", "gaze, breathing, buoyancy, exhalation", "their own computer and dive time", "the bubbles of the other dive groups on the site"], "These are the first signs of a problem."]
+  ]
+});
+
+AA.content.trans("e1-cours", {
+  title: "Giving a theory lesson",
+  sub: "Prepare, captivate, check",
+  essentiel: `<p>The initiator also gives <b>classroom lessons</b>: why we equalise, equipment, signals, simple accidents. A good lesson is <b>short, concrete and checked</b>.</p>
+<h3>Preparing</h3>
+<ul><li><b>One objective</b>: "At the end, they will be able to explain why we exhale when ascending."</li>
+<li><b>Two or three ideas</b> at most. The rest will go in another lesson.</li>
+<li>A <b>simple aid</b>: a diagram on the board, an object (mask, regulator, balloon).</li>
+<li>A <b>short duration</b>: attention drops quickly, especially after a dive.</li></ul>
+<h3>The sequence</h3>
+<ol><li><b>Hook</b>: a question, a situation they have lived.</li>
+<li><b>Objective</b> announced.</li>
+<li><b>Development</b>: one idea, a diagram, a diving example.</li>
+<li><b>Checking</b>: questions, mini-quiz, having them rephrase.</li>
+<li><b>Conclusion</b>: three points to remember, link with the next dive.</li></ol>
+<h3>Speaking to beginners</h3>
+<ul><li><b>Simple words</b>: you explain each technical word the first time.</li>
+<li>You start from <b>what they know</b>: ears on a plane, a water bottle being crushed.</li>
+<li>You <b>get them involved</b>: asking questions, having them handle things.</li></ul>
+<h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · a 15-minute lesson</span><p>Subject: why we equalise our ears. <b>Hook</b> (1 min): an empty water bottle being crushed at the bottom. <b>Explanation</b> (8 min): pressure increases, the air in the ear is compressed, the eardrum is pushed inwards. <b>Practice</b> (4 min): everyone shows the manoeuvre. <b>Wrap-up</b> (2 min): three questions to check.</p></div>{{situ:e1-situ-cours}}`,
+  approfondir: `<h3>Questions</h3>
+<p>An open question ("why?") makes people think; a closed question ("yes or no?") checks quickly. You avoid "Did you understand?": everyone says yes.</p>
+<h3>The diagram</h3>
+<p>A good diagram shows <b>a single idea</b>, with few words. You build it in front of them, step by step, rather than showing it all at once.</p>
+<h3>After the lesson</h3>
+<p>You link it to practice: "Tomorrow, when you go down, think about…". It is this link that fixes the theory.</p>`,
+  memo: [["Plan", "Hook, objective, development, checking, conclusion."], ["Content", "Two or three ideas, a diagram, an example."], ["Checking", "Have them rephrase, not \"did you understand?\"."]],
+  moniteur: ["Which theory lessons does an initiator give in our club?"],
+  quiz: [
+    ["How many main ideas in a lesson for beginners?", ["All those of the programme", "Two or three", "About ten, well organised", "As many as time allows"], "The rest will go in another lesson."],
+    ["A good start to a lesson is…", ["a hook: a question or a situation they have lived", "the full list of the programme", "the formulas to learn by heart", "a reminder of the house rules"], "The hook shows why it is useful."],
+    ["To check that they understood, you avoid asking…", ["\"Why do we exhale when ascending?\"", "\"Did you understand?\"", "\"What would you do in this case?\"", "\"Can you say it again in your own words?\""], "Everyone answers yes, even without having understood."],
+    ["To explain ear pressure, you preferably start from…", ["Boyle-Mariotte's formula", "the plane or the mountains", "dive tables", "Dalton's law"], "You start from what the students already know."],
+    ["A good diagram on the board…", ["shows a single idea, with few words", "sums up the whole lesson on one page", "is displayed ready-made from the start", "contains all the numerical values"], "You build it in front of them, step by step."],
+    ["Why a short lesson after a dive?", ["Because the room is booked", "Because attention drops quickly with fatigue", "Because the instructor requires it", "Because theory is less important"], "Better 20 efficient minutes than an hour wasted."],
+    ["The first time a technical word is used…", ["you explain it simply", "you have it written down without comment", "you avoid it forever", "you give it in English too"], "A word not understood blocks everything that follows."],
+    ["An open question is mainly used to…", ["check very quickly with a yes or no", "make the student think", "end the lesson", "fill the remaining time"], "\"Why?\" forces them to build the answer."],
+    ["At the end of the lesson, you…", ["add a new notion to go further", "sum up in three points and link to practice", "hand out the programme for the whole year ahead", "ask a difficult question to finish in style"], "The link with the next dive fixes the theory."],
+    ["An object to handle (regulator, mask) in a lesson is used to…", ["decorate the lesson table", "make the lesson concrete and get them involved", "completely replace the explanation", "show the club's equipment for sale"], "Touching helps understanding and remembering."],
+    ["A well-worded lesson objective?", ["\"Talk about diving accidents for 30 minutes\"", "\"They will be able to explain why we exhale when ascending\"", "\"Do all of chapter 3 of the training manual\"", "\"See the physics useful to a level 1 diver\""], "An objective says what the student will be able to do."],
+    ["A student asks an interesting off-topic question. You…", ["ignore it to keep to the planned outline to the end", "answer it briefly or keep it for the end", "change your whole lesson to answer it in detail", "ask them to keep it for their next level"], "You respect the question without losing the thread."],
+    ["The best example to illustrate a lesson?", ["a diving situation they will experience", "a national accident statistic", "a rare and spectacular case", "a quote from a great diver"], "What concerns them directly is remembered."],
+    ["During the lesson, getting the students involved serves…", ["to gain speaking time", "to keep their attention and check", "to assess the best student", "to fill in the attendance sheet"], "An active student remembers better."],
+    ["You are preparing a lesson on equipment. First step?", ["Choosing the room and the time", "Setting the objective of the lesson", "Making a complete slideshow", "Listing all the brands"], "Everything else follows from the objective."],
+    ["After an explanation, a student rephrases it wrongly. You…", ["repeat the same sentence louder", "re-explain differently, with an example", "move on to the next point", "ask another to correct them, laughing"], "Changing angle often helps understanding."]
+  ]
+});
+
+},function(){
+/* content/en/e1-2.js */
+/* Abysse Academy · EN content · E1 (Initiator) world (2/2). */
+AA.content.trans("e1-public", {
+  title: "Special audiences",
+  sub: "Children, anxious people, seniors, disability",
+  essentiel: `<p>Not all students are alike. You <b>adapt the pace, the equipment and the communication</b>, never the level of safety.</p>
+<h3>Children</h3>
+<ul><li><b>Short attention</b>: brief sessions, very simple instructions, lots of games.</li>
+<li><b>Cold</b>: they cool down faster; you shorten the session at the first signs.</li>
+<li><b>Adapted equipment</b>: small cylinder, BCD and suit in their size, a well-fitting mask.</li>
+<li>They do not always say that they are in pain or afraid: you <b>observe</b>.</li>
+<li><b>Specific certifications and limits</b> exist for children.</li></ul>
+<h3>Anxious adults</h3>
+<ul><li>You <b>take your time</b>: discovery at the surface, face in the water, then a very gradual immersion.</li>
+<li>You <b>explain what will happen</b> and give a way to stop (an agreed signal).</li>
+<li>You never force: a bad memory can put someone off diving.</li></ul>
+<h3>Seniors</h3>
+<p>You take into account <b>physical fitness</b>, cold and fatigue; heavy equipment is carried with help. The medical certificate takes on its full importance.</p>
+<h3>Disability</h3>
+<p>Diving is accessible to many people with a disability, with <b>specific instructor training</b> (handisub). The initiator directs them to a trained instructor.</p>
+<div class="callout trap"><span class="eyebrow">To validate</span>Minimum ages, depths and children's certifications, as well as handisub qualifications, are set by the FFESSM. Check the current values with your trainer.</div>
+<h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · the anxious adult</span><p>Sophie, 45, is afraid of "no longer being able to breathe". You start with her head in the water at the surface, standing, where she can touch the bottom. You give her time, you encourage her at each successful step, and she is the one who gives the signal to go down. Progress is measured in confidence, not in metres.</p></div>{{situ:e1-situ-public}}`,
+  memo: [["Rule", "Adapt pace, equipment, communication; never safety."], ["Child", "Short, play, cold watched, equipment in their size."], ["Anxious", "Gradual, explain, stop signal, never force."]],
+  moniteur: ["Which children's certifications does the club offer, and with which limits?", "Who is handisub-trained at the club?"],
+  quiz: [
+    ["With a special audience, you adapt…", ["the level of safety, downwards", "the pace, the equipment and the communication", "only the duration of the dive", "nothing: everyone is treated the same"], "Safety is never adapted downwards."],
+    ["Why watch a child's cold closely?", ["They cool down faster than an adult", "They consume more air than an adult", "They wear a thicker suit", "They always dive in winter"], "Larger surface/volume ratio: they lose heat quickly."],
+    ["A session with children should be…", ["long, to make the pool worthwhile", "short, simple, with lots of games", "identical to the adults'", "centred on theory"], "A child's attention is short."],
+    ["A child says nothing but grimaces while descending. You…", ["continue, they would say if it hurt", "stop and check their ears", "ask them to go faster", "entrust them to another student"], "Children do not always express pain: you observe."],
+    ["A child's equipment must be…", ["the adults', tightened well", "adapted to their size and weight", "as light as possible, without a BCD", "chosen by the child themselves"], "A leaking mask or an oversized BCD spoils the session."],
+    ["An adult anxious about their first try. You start with…", ["a direct descent to 3 m, holding them firmly", "the surface, face in the water, then very gradually", "a mask clearing, to see how they react", "a long lecture on accidents, to reassure them"], "You build confidence step by step."],
+    ["Why agree on a stop signal with an anxious student?", ["So they keep control and dare to try", "So it can be noted in their logbook", "Because they do not know the OK signal", "To speed up the session"], "Knowing you can stop is reassuring."],
+    ["An anxious student refuses to go down. You…", ["insist gently, they will be happy afterwards", "respect their refusal and suggest something else", "gently pull them towards the bottom, holding them", "tell them that all the other students manage it"], "Forcing can create a lasting aversion to diving."],
+    ["With a senior, you pay particular attention to…", ["physical fitness, cold and fatigue", "the speed of their kicking", "the choice of the colour of their suit", "their ability to do breath-holds"], "And you help them carry the heavy equipment."],
+    ["A person in a wheelchair wants to discover diving. The initiator…", ["refuses: diving is not accessible to them", "directs them to a handisub-trained instructor", "takes them alone to the pit for a discovery", "suggests only a mask-fins-snorkel outing"], "Specific training exists to welcome them properly."],
+    ["The instructions given to a child must be…", ["the same as for adults", "very simple and few", "written on a slate", "given by their parents"], "One or two ideas at a time."],
+    ["For a child, play is used to…", ["pass the time between exercises", "learn without stress and keep the desire", "completely replace the exercises", "reward only the best"], "A well-chosen game works on a real skill."],
+    ["The maximum depths for children…", ["are the same as for adults", "are set by specific rules", "depend only on their height", "are free if a parent dives"], "Children's certifications and limits exist: to be checked."],
+    ["A 60-year-old student is breathless at the edge after kitting up. You…", ["have them go down right away", "let them recover before immersion", "give them a bigger cylinder", "cancel their season"], "You never dive breathless."],
+    ["What changes with an anxious audience is mostly…", ["the speed of progression", "the depth of the pool", "the safety equipment at the edge", "the lifespan of the cylinder"], "Same path, more slowly."],
+    ["Before welcoming a special audience, the initiator checks…", ["the medical certificate and the federal rules", "only the size of the loaned suit", "the weather forecast for the following week", "the seniority of their licence at the club"], "The medical and regulatory framework comes first."]
+  ]
+});
+
+AA.content.trans("e1-cadre", {
+  title: "Framework and responsibilities",
+  sub: "Privileges, authority, insurance, reporting",
+  essentiel: `<p>The initiator teaches within a <b>precise framework</b>. Knowing it protects you and your students.</p>
+<h3>Privileges</h3>
+<ul><li>They teach in an <b>artificial environment</b> (pool, pit) and in the <b>natural environment in the near zone</b>, under the authority of an instructor or the dive director.</li>
+<li>They <b>do not exceed</b> their privileges, even if the student is at ease and asks them to.</li></ul>
+<h3>Under whose authority?</h3>
+<p>In the pool, a <b>session manager</b> organises; at sea, the <b>dive director</b> forms the dive groups and sets the parameters. The initiator applies and <b>reports</b>.</p>
+<h3>Responsibilities</h3>
+<ul><li><b>Civil</b>: repairing damage caused to a student. It is covered by insurance (licence and organisation).</li>
+<li><b>Criminal</b>: personal sanction in case of fault (recklessness, negligence, failure to respect the rules). No insurance covers it.</li>
+<li>The instructor has an <b>obligation of means</b>: doing what a prudent and competent instructor would have done.</li></ul>
+<h3>Before each session</h3>
+<ul><li>Students <b>licensed</b>, <b>medical certificate</b> valid according to the rules in force.</li>
+<li><b>Rescue equipment</b> present and known: oxygen, kit, means of alert.</li>
+<li><b>Session sheet</b> or safety sheet filled in.</li></ul>
+<div class="callout trap"><span class="eyebrow">To validate</span>The exact privileges of the initiator (diving zone, numbers, conditions for an instructor's presence), validity of the medical certificate: set by the Sports Code and the FFESSM. To be checked with your trainer.</div>
+<h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · who decides?</span><p>Tuesday evening, pool: the instructor in charge assigns you three beginners and the shallow end. A student asks you to go into the pit. It is not planned: you stay within the set framework and you talk to the manager after the session. The initiator acts under the authority of an instructor, within their privileges.</p></div><div class="callout trap"><span class="eyebrow">To validate</span><p>Exact privileges of the initiator (place, depth, student levels) according to the Sports Code and the FFESSM.</p></div>{{situ:e1-situ-cadre}}`,
+  approfondir: `<h3>What protects the initiator</h3>
+<p>A session sheet filled in, a briefing done, a report to the manager, students within the rules: in case of an accident, it is the proof of prudent conduct.</p>
+<h3>Refusing</h3>
+<p>An initiator can and must <b>refuse</b> a situation that goes beyond their privileges or seems dangerous to them (sick student, bad conditions). They talk to the manager.</p>`,
+  memo: [["Authority", "Instructor or DP: the initiator applies and reports."], ["Civil / criminal", "Civil insured, criminal personal."], ["Before", "Licence, certificate, rescue, sheet."]],
+  moniteur: ["What exactly is my diving zone in the natural environment?", "How many students can I supervise at once?", "What is the current validity rule for the medical certificate?"],
+  quiz: [
+    ["At sea, the initiator teaches under the authority of…", ["the dive director", "the boat skipper", "the most experienced student", "nobody if they are qualified"], "The DP forms the dive groups and sets the parameters."],
+    ["Your very comfortable student asks you to go deeper than your privileges. You…", ["accept, they are capable", "refuse and talk to the manager", "accept for a few minutes", "entrust them to another student"], "Privileges are not negotiable."],
+    ["Civil liability is used to…", ["sanction a fault", "repair damage caused", "validate a certification", "set privileges"], "It is covered by insurance."],
+    ["Criminal liability…", ["is covered by the licence insurance", "is personal: no insurance covers it", "only concerns the president and the club", "does not apply to volunteer instructors"], "It sanctions a personal fault."],
+    ["The obligation of means is…", ["guaranteeing that no accident will happen", "acting like a prudent and competent instructor", "having the best equipment on the market", "having enough financial means"], "The conduct is judged, not only the result."],
+    ["Before a session, the initiator makes sure their students have…", ["their own complete, checked equipment", "a valid licence and medical certificate", "already done a discovery dive in the natural environment", "a swimming level certified in writing"], "It is the basis of the federal framework."],
+    ["The rescue equipment must be…", ["in the club room", "present and known to the instructor", "brought by the students", "in the president's car"], "Oxygen, kit, means of alert: within reach and checked."],
+    ["After the session, the initiator…", ["packs up and leaves", "reports to the manager", "waits to be asked questions", "sends a message to the students"], "The report is part of the organisation."],
+    ["A student arrives with a cold and a fever. You…", ["have them dive shallow", "refuse to let them dive today", "give them a decongestant", "let them decide"], "Cold: barotrauma risk. You refuse and talk about it."],
+    ["In case of an accident, what proves prudent conduct?", ["The enthusiastic testimony of the day's students", "Sheet filled in, briefing, report, students within the rules", "The initiator's number of dives and certifications", "The club president's verbal agreement before the session"], "These are objective records."],
+    ["In the pool, who organises the initiator's session?", ["The pool lifeguard", "A qualified session manager", "The initiator alone", "The oldest in the club"], "The initiator operates within an organisation."],
+    ["An initiator can refuse a situation…", ["never: they apply the manager's instructions", "if it exceeds their privileges or seems dangerous", "only if a student clearly asks them to", "only in the pool, never in the natural environment"], "Refusing is sometimes the best safety decision."],
+    ["A fault of recklessness is, for example…", ["a briefing that is a bit long", "leaving a student alone in immersion", "forgetting a student's name", "starting the session late"], "A lack of prudence that creates a risk."],
+    ["The initiator's privileges are set by…", ["the club, according to its habits", "the Sports Code and the FFESSM", "the initiator themselves", "the instructor of each session"], "They are national rules."],
+    ["The DP changes the planned exercise because of the current. You…", ["do what was planned anyway", "apply their decision", "ask the students' opinion", "cancel the whole session alone"], "The DP has the overall view."],
+    ["The insurance covering civil liability is often…", ["linked to the licence or the organisation", "to be taken for each session", "reserved for instructors", "non-existent for initiators"], "To be checked according to your licence and your club."]
+  ]
+});
+
+AA.content.trans("e1-piscine", {
+  title: "Teaching in the pool",
+  sub: "The first skills, in order",
+  essentiel: `<p>The pool is the ideal place to learn: clear, warm, shallow water. Here is a classic progression (to be adapted).</p>
+<ol><li><b>Breathe</b> on the regulator, standing then kneeling.</li><li><b>Clear the mask</b> partially then fully.</li><li><b>Release and recover</b> the regulator.</li><li><b>Kick</b> efficiently, at the surface then immersed.</li><li><b>Equalise</b> the ears while going down to the bottom of the pool.</li><li><b>Stabilise</b> with the BCD.</li><li><b>Signals</b> and reactions: "something is wrong", "out of air".</li></ol>
+<div class="callout ex"><span class="eyebrow">Game example</span>The "weight relay": students pass a small weight to each other at the bottom, staying stabilised. They work on buoyancy without realising it.</div>
+<h3>Pool safety</h3>
+<p>Even at 4 m, you <b>watch</b> continuously: no ascent with full lungs, no prolonged breath-holding at the end of the session, equipment checked.</p>
+<h3>The typical pool progression</h3>
+<ol><li>Breathing on the regulator at the surface, face in the water.</li>
+<li>Gentle immersion, equalising the ears.</li>
+<li>Breathing calmly at the bottom, kneeling or lying.</li>
+<li>Releasing and recovering the mouthpiece.</li>
+<li>Clearing the mask, first partially, then fully.</li>
+<li>Asking for air and breathing on the octopus.</li>
+<li>Kicking, stabilising with the BCD, then with lung ballast.</li></ol>
+<p>You move to the next step only when the previous one is <b>calm and repeated</b>.</p>
+<h3>Organising the pool</h3>
+<ul><li>A <b>defined space</b> for your group, away from other activities.</li>
+<li>A <b>limited</b> number of students, all of whom you can see at every moment.</li>
+<li>Equipment <b>checked</b> before entering the water.</li></ul>
+{{situ:e1-situ-masque}}`,
+  approfondir: `<h3>Why this order?</h3><p>You build on what is acquired: first breathing calmly (otherwise nothing else works), then managing what can be frightening (mask, regulator), then moving, then descending. Stabilisation comes when the student is relaxed.</p>
+    <div class="callout ex"><span class="eyebrow">Example session</span>20 min: breathing kneeling, partial then full clearing, the "weight relay" game. Debrief: "What was the easiest? The hardest?" Note it on the progress sheet.</div>
+    <div class="callout trap"><span class="eyebrow">Pitfall</span>Repeated breath-holds at the end of the session, when the student is tired: you avoid them.</div>`,
+  memo: [["Progression", "Breathe, mask, regulator, fins, ears, BCD, signals."], ["Game", "Learning without realising it."], ["Safety", "Continuous watching, even at 4 m."]],
+  moniteur: [],
+  quiz: [
+    ["First classic exercise in the pool?", ["Breathing on the regulator", "Descending to 6 m", "Clearing the mask while ascending", "Ascending without a regulator"], "You start with the basic skill: breathing calmly underwater."],
+    ["Why use games?", ["To learn without stress", "To waste time", "To replace safety", "For no reason"], "Play makes you forget the difficulty: the student repeats the skills without stress, and wants to come back."],
+    ["Even at 4 m deep, the risk of lung overpressure injury…", ["exists if the student ascends with blocked lungs", "does not exist", "only exists at sea", "depends on the chlorinated water"], "The greatest volume variations are near the surface."],
+    ["The BCD is learned…", ["after the basic skills", "before breathing on the regulator", "never in the pool", "only at sea"], "You build on solid foundations: breathing, mask, regulator."],
+    ["At the end of the session, you avoid…", ["prolonged breath-holds", "the debrief", "packing up the equipment", "smiling"], "When tired, you control your breathing less well: prolonged breath-holds become dangerous (blackout)."],
+    ["Who organises the initiator's session in the pool?", ["A responsible instructor", "The student", "The lifeguard alone", "Nobody"], "The initiator acts within a framework set by an instructor."],
+    ["Before the first immersion, the student breathes on the regulator…", ["at the surface, face in the water", "directly at the bottom of the pool", "out of the water, sitting at the edge", "in free diving first"], "You discover the sensation without pressure or depth."],
+    ["Mask clearing is first learned…", ["with a partially filled mask", "with the mask completely removed, then put back", "in open water, kicking gently", "in free diving, without a regulator in the mouth"], "You increase the difficulty step by step."],
+    ["Why a defined space for your group?", ["To see all your students and avoid other activities", "To have the best spot in the pool during the slot", "So that students from different groups do not mix", "To be able to limit the session duration precisely"], "Watching and safety."],
+    ["Lung ballast is learned…", ["after stabilisation with the BCD", "before breathing on the regulator", "at the same time as mask clearing", "only at sea"], "You refine a stabilisation already roughed out."],
+    ["A student cannot equalise at 2 m. You…", ["ascend a little, they try again gently", "help them go down faster to get through", "tell them to blow harder, nose pinched", "continue with the others, they will catch up"], "You never force the ears."],
+    ["In the pool, games must always…", ["work on a real diving skill", "replace exercises that are too difficult", "be done in free diving to vary the session", "be competitive to motivate the students"], "A useful game is worth more than a game to fill time."],
+    ["How many students does the initiator follow in the water?", ["A limited number they see at every moment", "All those registered for the day's slot", "As many as the lane can hold", "Only one, in all cases"], "Numbers set by the rules: to be checked."],
+    ["Why avoid prolonged breath-holds at the end of the session?", ["Risk of blackout with fatigue", "They make you use air", "They damage the equipment", "They are forbidden for adults"], "Fatigue and cold increase the risk."],
+    ["Before entering the water, you check…", ["each student's equipment", "only the cylinders", "only the masks", "nothing, the club's equipment is safe"], "Air open, BCD, regulator, mask."],
+    ["The student makes the \"something is wrong\" signal at the bottom. You…", ["approach, look for the cause, ascend if needed", "signal them to continue, it will surely pass", "first finish the exercise of the other students", "ascend alone to warn the session manager"], "A student's signal comes before everything else."]
+  ]
+});
+
+},function(){
+/* content/en/e2-1.js */
+/* Abysse Academy · EN content · E2 world (1/2). */
+AA.content.trans("e2-role", {
+  title: "The initiator's role",
+  sub: "Privileges, responsibilities, attitude",
+  essentiel: `<p>The initiator is the <b>first teaching level</b> of the FFESSM. They learn to pass on what they know how to do.</p>
+<ul><li>They teach in a protected environment (pool, pit) and in the natural environment in the <b>0 to 6 m</b> zone, under the authority of an instructor or a dive director.</li>
+<li>Holding the N4 (dive group leader), they become <b>E2</b> and can teach deeper (down to 20 m, according to the regulations in force).</li>
+<li>They prepare students for the first certifications and take part in club life: discovery dives, pool, outings.</li></ul>
+<h3>The attitude</h3>
+<ul><li><b>Exemplary</b>: a student copies what they see, equipment and behaviour included.</li>
+<li><b>Caring and demanding</b>: you encourage, but you do not let a poorly done safety gesture pass.</li>
+<li><b>Responsible</b>: the student's safety comes before the exercise.</li></ul><div class="callout check"><span class="eyebrow">Assumption to validate</span>This world prepares the initiator mindset. The privileges and the exact content of the training are set by the FFESSM and your technical commission: have your instructor or trainer validate them.</div>
+
+<h3>The initiator day to day</h3>
+<p>In the pool, they introduce the first skills (mask clearing, regulator release, kicking). In the protected environment (0-6 m), they give beginners their first dives and discovery dives, <b>under the authority of an instructor</b> who organises.</p>
+<div class="callout ex"><span class="eyebrow">A typical morning</span>Prepare the students' equipment, briefing on land, two students at most in the water with them, simple exercises, return, debrief, logbook filled in.</div>{{situ:e1-situ-role}}`,
+  approfondir: `<h3>What is expected of an initiator</h3><ul><li>Introduce and bring on beginner divers, safely.</li><li>Set the example: equipment, punctuality, respect for the environment.</li><li>Report to the instructor in charge.</li></ul><h3>The path</h3><p>Initiator training combines theory (teaching methods, safety, organisation), practice in the pool and in the natural environment, and an internship. The entry conditions and the exact content are set by the federation.</p><div class="callout check"><span class="eyebrow">Assumption to validate</span>Entry conditions (age, level), duration and content of the initiator training in your technical commission.</div>
+<div class="callout ex"><span class="eyebrow">Example</span>On a Saturday in the pool, the initiator welcomes two children for a discovery dive, checks with the instructor in charge that they have the right cylinders, gives a three-point briefing, then reports at the end of the session: "Both at ease, Inès had a bit of ear pain, we ascended and it sorted itself out."</div>
+    <div class="callout trap"><span class="eyebrow">Pitfall</span>Acting alone outside your privileges (depth, audience) to "do a favour". The initiator always acts within the framework set by the instructor.</div>`,
+  memo: [["Role", "Teach in the 0 to 6 m zone, under an instructor or DP."], ["Attitude", "Exemplary, caring, demanding on safety."]],
+  moniteur: ["What are the conditions for entering initiator training at the club?"],
+  quiz: [
+    ["The initiator is above all…", ["a dive group leader", "a first teaching level", "a dive director", "a first-aider"], "It is the first teaching rung of the FFESSM."],
+    ["In the natural environment, the initiator (E1) teaches in the zone…", ["0 to 6 m", "0 to 20 m", "0 to 40 m", "no limit"], "Zone 0 to 6 m, under the authority of an instructor or DP (to be confirmed according to the regulations in force)."],
+    ["To become E2, the initiator must also be…", ["N3", "Dive group leader (N4)", "a federal instructor", "N2 for 1 year"], "Common assumption: initiator + N4 = E2. To be confirmed."],
+    ["Your student sees that you never check your pressure gauge. The risk?", ["None", "They will copy that behaviour", "They will report you", "They will dive better"], "Setting the example is part of teaching: you also pass on what you show without saying it."],
+    ["Your student almost succeeds at the exercise but forgets to vent their BCD while ascending. You…", ["validate anyway", "congratulate them for the rest and have them redo it, insisting on the venting", "humiliate them in front of the group", "stop the lessons"], "Caring and demanding: you value progress, but a safety skill must be acquired."],
+    ["If the student's safety and the end of the exercise conflict…", ["you finish the exercise", "safety comes first", "you ask the student", "you improvise"], "Always. You interrupt, make safe, resume later."],
+    ["The initiator teaches under the authority of…", ["an instructor", "nobody", "the boat skipper", "their students"], "They are part of a teaching team led by an instructor."],
+    ["Your student asks why you vent your BCD before descending. It is a chance to…", ["tell them not to worry about it", "explain simply, showing", "give them a full lecture on Boyle-Mariotte", "put the explanation off until their N2"], "Setting the example also means explaining."],
+    ["Your initiator attitude is being…", ["caring and demanding on safety", "very strict to be respected by all", "friends with all the students in the group", "discreet so as never to disturb the students"], "Encourage without letting a dangerous gesture pass."],
+    ["A student sees you dive without checking your cylinder. The message they retain?", ["That it is useless for an instructor", "That you have a lot of experience", "That checking is optional", "That you must always check beforehand"], "You also teach by example, good or bad."],
+    ["To become an initiator, you generally go through…", ["a training course and an assessment", "a simple day of observation", "a written exam only", "nothing more than the N2"], "Training and prerequisites: to be checked with your trainer."],
+    ["In club life, the initiator often takes part in…", ["discovery dives, the pool and outings", "only level 3 exams", "only managing the compressor", "deep night dives"], "It is a field role, in contact with beginners."],
+    ["A student makes a wrong signal during the exercise. You react…", ["showing your irritation", "calmly, by making the right signal again", "by stopping the whole session", "by noting it as a failure in the logbook"], "Calm and clarity reassure the student."],
+    ["What distinguishes the initiator from a simple experienced diver?", ["They have many more dives in their logbook", "They know how to pass on and secure learning", "They own more complete and recent equipment", "They dive deeper than the other members"], "Knowing how to do is not enough: you must know how to make others learn."],
+    ["Your student progresses more slowly than the others. You…", ["compare them to the others to motivate them", "adapt the pace without sidelining them", "entrust them to someone else", "advise them to stop"], "Everyone progresses at their own pace."],
+    ["The initiator's first objective, at each session?", ["finishing the whole planned programme", "that the student progresses safely", "validating as many skills as possible", "making a longer session"], "Safety and progress, in that order."]
+  ]
+});
+
+AA.content.trans("e2-peda", {
+  title: "Teaching methods",
+  sub: "Objectives, demonstration, feedback",
+  essentiel: `<p>Teaching means taking the student from "I don't know" to "I can do it alone". A simple method works very well:</p>
+<div class="formula">Explain → Show → Have them do it → Correct → Repeat</div>
+<h3>A good objective</h3><p>It says <b>what the student will be able to do</b>, in an <b>observable</b> way: "clear their mask at 3 m without ascending", not "understand the mask".</p>
+<h3>The demonstration</h3><ul><li>Slow, broken down, facing the student, in good visibility conditions.</li><li>One thing at a time. You show the right gesture, not the mistakes.</li></ul>
+<h3>Feedback</h3><ul><li>Immediate, precise, positive first: "Your exhalation was perfect. This time, keep your head straight."</li><li>One correction point at a time.</li></ul>
+<h3>Progression</h3><p>From simple to complex, from known to unknown, from static to dynamic, from the pool to the natural environment.</p>
+<div class="callout ex"><span class="eyebrow">Example</span>Regulator release and recovery: first kneeling in the pool, then stabilised in open water, then kicking, then in the natural environment.</div><div class="callout check"><span class="eyebrow">Assumption to validate</span>This world prepares the initiator mindset. The privileges and the exact content of the training are set by the FFESSM and your technical commission: have your instructor or trainer validate them.</div>
+
+<h3>A successful demonstration</h3>
+<ol><li>Position yourself <b>facing the student</b>, at their height.</li><li>Do the gesture <b>slowly</b>, in full, a first time.</li><li>Do it again, <b>breaking down</b> the key steps.</li><li>Let the student try, then correct <b>one thing</b>.</li></ol>
+<div class="callout ex"><span class="eyebrow">Example</span>Mask clearing: exhale through the nose, hand at the top of the mask, eyes looking up. The initiator first shows the whole gesture, then insists on "blow through the nose".</div>{{situ:e1-situ-peda}}`,
+  approfondir: `<h3>A well-written objective</h3><p>It says <b>what the student will be able to do</b>, under what conditions, and how it is checked. "Clear their mask at 3 m, without ascending, three times in a row" is better than "know how to clear their mask".</p><h3>Show, have them do it, correct</h3><ol><li>Slow, exaggerated demonstration, in the right place.</li><li>The student tries, you observe one thing at a time.</li><li>Feedback: what works, one point to correct, and you start again.</li></ol><div class="callout check"><span class="eyebrow">Assumption to validate</span>The teaching vocabulary expected in your training.</div>
+<div class="callout ex"><span class="eyebrow">Feedback example</span>"Your mask clearing was calm, well done. This time, look up while blowing." One positive point, one single correction, a short instruction with an action verb.</div>
+    <div class="callout trap"><span class="eyebrow">Pitfall</span>Showing what not to do. The student retains the image: you always show the right gesture.</div>`,
+  memo: [["Objective", "Observable, with conditions and a success criterion."], ["Feedback", "Positive, precise, one point at a time."]],
+  moniteur: ["Can you observe me during a session and give me feedback?"],
+  quiz: [
+    ["Which is a well-worded objective?", ["Understand mask clearing", "Clear their mask at 3 m without ascending", "Be at ease underwater", "Love diving"], "It is observable and precise: you can check whether it is reached."],
+    ["A good demonstration is…", ["fast to save time", "slow, broken down, clearly visible", "done behind the student's back", "accompanied by all possible mistakes"], "The student must see and understand each step."],
+    ["How many points to correct at a time?", ["All", "Just one", "Three", "None, the student will find out"], "Too many corrections drown the student. You correct the most important first."],
+    ["Which progression is the most logical?", ["Natural environment then pool", "From complex to simple", "From simple to complex, from static to dynamic", "Random"], "You build on what is acquired: first a simple, motionless gesture, then in movement, then chained with others."],
+    ["The right order to teach a gesture?", ["Have them do it, then explain", "Explain, show, have them do it, correct", "Show only", "Correct before explaining"], "Explain → Show → Have them do it → Correct → Repeat."],
+    ["Good feedback preferably starts with…", ["what is wrong", "what was successful", "a mark", "silence"], "Positive feedback first keeps motivation up and makes the correction better accepted."],
+    ["To demonstrate a gesture, you do it…", ["fast, to save time", "slowly, in full, then broken down", "only once", "with your back to the student"], "Slowly then broken down: the student sees and retains."],
+    ["A \"verifiable\" objective is…", ["an objective whose success can be observed", "an objective written in the logbook", "an objective set by the president", "an objective the student chooses alone"], "You must be able to say: achieved or not yet."],
+    ["During your demonstration, the student must be positioned…", ["behind you, to copy your gestures exactly", "facing you, at a good distance to see well", "beside you, looking at the bottom of the pool", "at the surface, to see the whole gesture from above"], "They must see the whole gesture."],
+    ["A broken-down demonstration is used to…", ["show each step of a complex gesture", "save time in the session", "show that you master the gesture", "keep the student busy during the break"], "You show the gesture in full, then in steps."],
+    ["Your student succeeded at the exercise but very tensely. Your feedback…", ["\"Perfect, let's move straight on\"", "\"Well done; next time, breathe more calmly\"", "\"That was not good at all, we redo it\"", "No feedback: they succeeded, that is what matters"], "What is successful, then a point to improve."],
+    ["From static to dynamic means…", ["first motionless, then moving", "first moving, then motionless", "first in the pool, then at sea", "first alone, then in a group"], "Example: clearing the mask while resting, then while kicking."],
+    ["Why only one correction point at a time?", ["To avoid overloading the student's attention", "So the session lasts longer", "Because the other points are useless", "To keep things to say next time"], "Several corrections at once, none gets through."],
+    ["After your demonstration, the student…", ["tries in turn, you observe", "watches a second demonstration", "moves on to the next exercise", "writes down what they saw"], "Explain, show, have them do it, correct."],
+    ["To correct a gesture, it is often more effective…", ["to show the right gesture again", "to give a long explanation at the surface", "to list all the mistakes", "to let the student find out alone"], "A picture is worth a lot of words underwater."],
+    ["A season's progression goes…", ["from simple to complex", "from complex to simple", "according to the student's wishes", "in the order of the manual only"], "Each step builds on the previous one."]
+  ]
+});
+
+AA.content.trans("e2-seance", {
+  title: "Organising a session",
+  sub: "Before, during, after",
+  essentiel: `<h3>Before</h3><ul><li>Set <b>an objective</b> suited to the student's level.</li><li>Prepare the equipment, the place, the available time.</li><li><b>Briefing</b>: objective, sequence, signals used, safety instructions, what to do in case of a problem.</li></ul>
+<h3>During</h3><ul><li>Always <b>keep eye contact</b> and stay within reach.</li><li>Observe, correct, adapt (cold, stress, fatigue). Know how to cut short.</li></ul>
+<h3>After</h3><ul><li><b>Debrief</b>: get the student to talk first ("What did you feel?"), then add to it.</li><li>Note the achievements and next steps in the logbook or the progress sheet.</li></ul>
+<div class="callout ex"><span class="eyebrow">Example of a 6-point briefing</span><pre>1. Objective: mask clearing at 3 m
+2. Sequence: descent along the line, stabilisation, demo, your turn
+3. Signals: OK, problem, ascend, descend
+4. Safety: I hold you, we stay together
+5. If problem: signal, we ascend together gently
+6. Questions?</pre></div><div class="callout check"><span class="eyebrow">Assumption to validate</span>This world prepares the initiator mindset. The privileges and the exact content of the training are set by the FFESSM and your technical commission: have your instructor or trainer validate them.</div>
+
+<h3>Session sheet (template)</h3>
+<div class="tbl"><table><tr><th>Item</th><th>Example</th></tr>
+<tr><td>Audience</td><td>2 adult beginners, 3rd pool session</td></tr>
+<tr><td>Objective</td><td>Regulator release and recovery at 3 m, calm, 3 times</td></tr>
+<tr><td>Equipment</td><td>Cylinders, BCDs, weights checked</td></tr>
+<tr><td>Sequence</td><td>Reminder (5 min), demonstration, attempts, closing game</td></tr>
+<tr><td>Safety</td><td>Students within reach, signals reminded</td></tr>
+<tr><td>Assessment</td><td>Achieved / to review, next step</td></tr></table></div>{{situ:e1-situ-seance}}`,
+  approfondir: `<h3>The thread of a session</h3><p>Briefing on land, entering the water, warm-up, exercises from the simplest to the hardest, cool-down, debrief. You plan an easier exercise in case of difficulty and a harder one if all goes well.</p>
+<h3>Preparing plan B</h3><p>A good session always plans a <b>simpler exercise</b> (if the student gets stuck) and a <b>harder exercise</b> (if all goes fast). You keep time for the cool-down and the debrief.</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>Objective: release and recover the regulator at 3 m. Plan B: do it first kneeling at 1 m. Plan C: chain with switching to the backup regulator. End: a 5-minute stroll, then a debrief on land.</div>
+    <div class="callout trap"><span class="eyebrow">Pitfall</span>Chaining exercises without a debrief. Without feedback, the student does not know what they achieved.</div>`,
+  memo: [["Before", "Objective, equipment, briefing."], ["After", "Debrief, logbook, report."]],
+  moniteur: [],
+  quiz: [
+    ["What does a good briefing contain?", ["Only the depth", "Objective, sequence, signals, safety, what to do in case of a problem", "A joke", "The exam results"], "The student must know what they will do and how to react."],
+    ["During the exercise, the initiator must…", ["move away to leave the student alone", "keep eye contact and stay within reach", "look at the marine life", "swim ahead without turning around"], "Permanent watching is the first safety rule."],
+    ["At the debrief, you start by…", ["giving the list of mistakes", "getting the student to talk about how they felt", "moving on to something else", "marking the student"], "The student becomes aware of what they did, then you add to it."],
+    ["The student is cold and failing everything. You…", ["insist until they succeed", "cut short and resume another time", "scold them", "increase the difficulty"], "Cold and fatigue prevent learning and increase the risks."],
+    ["After the session, it is useful to…", ["note nothing", "note achievements and the next steps of the progression", "erase the logbook", "change student"], "Follow-up lets any instructor of the club resume the progression."],
+    ["The objective of a session must be…", ["identical for all", "adapted to the student's level", "as hard as possible", "secret"], "Too easy, they get bored. Too hard, they fail and get discouraged."],
+    ["A session sheet first states…", ["the audience and the objective", "the colour of the cylinders", "the price", "the name of the pool"], "You adapt the whole session to the audience and a clear objective."],
+    ["The plan B of a session is used…", ["if conditions or the student prevent the planned plan", "to organise a second session the same day", "to replace the briefing when short of time", "to keep students who arrived early busy at the edge"], "Cold, tired student, crowded pool: you adapt."],
+    ["In the session sheet, the objective must be…", ["a single, precise, verifiable one", "the list of the whole programme", "the same for all the year's students", "optional if the session is short"], "A clear objective guides the whole session."],
+    ["At the briefing, you specify the signals…", ["useful for the day's exercise", "of the whole federal manual", "only if the student asks for them", "after immersion"], "The day's signals, reviewed just before."],
+    ["During the session, the duration of each exercise…", ["adapts to the student's cold and fatigue", "is set in advance without exception", "depends on the remaining pool time", "is the same for all"], "The session serves the student, not the clock."],
+    ["At the debrief, after the student's feelings, you…", ["give your opinion: successes, then a point to work on", "move straight on to preparing the next session", "have them sign the session sheet to validate it", "give them a mark out of 20 and the list of their mistakes"], "You finish with the next step of the progression."],
+    ["Before leaving for a session, the initiator checks the equipment…", ["of their students and their own", "only their own", "only the students'", "never, it is the filler's role"], "Air open, BCD, weights, mask: for everyone."],
+    ["You have two students of different levels. You…", ["adapt the exercise to each", "do everything at the pace of the fastest", "do everything at the pace of the slowest", "leave the more advanced one alone"], "Same session, individualised objectives."],
+    ["The end of a session should leave the student…", ["on a success", "on a failure to rework", "tired in order to progress", "without feedback to reflect on"], "You finish on what they succeed at."],
+    ["An overloaded session mostly causes…", ["fatigue, cold and confusion", "better memorisation", "more motivation", "time saved over the season"], "Better one objective reached than three skimmed."]
+  ]
+});
+
+AA.content.trans("e2-secu", {
+  title: "Safety and discovery dives",
+  sub: "0 to 6 m zone, stress, incidents",
+  essentiel: `<h3>The discovery dive</h3><ul><li>Welcome, reassure, ask simple health questions (an obvious contraindication = no discovery dive).</li><li>Explain only 3 things: breathe normally through the mouth, equalise the ears, the signals OK / problem / ascend.</li><li>Underwater: <b>hold the person</b>, manage their BCD and depth, watch their face and breathing.</li></ul>
+<h3>Recognising stress</h3><p>Wide eyes, fast breathing, jerky movements, urge to ascend quickly. Response: contact, calm, eye contact, stabilise, have them exhale for a long time, ascend <b>gently</b> if needed.</p>
+<h3>Frequent incidents</h3><div class="tbl"><table><tr><th>Incident</th><th>Reaction</th></tr>
+<tr><td>Ear pain</td><td>Ascend a little, equalise, do not force.</td></tr>
+<tr><td>Water in the mask</td><td>Stop, reassure, help clear it or ascend.</td></tr>
+<tr><td>Mouthpiece released</td><td>Put the mouthpiece back, have them exhale.</td></tr>
+<tr><td>Panic</td><td>Hold firmly, control the ascent, never let go.</td></tr></table></div>
+<div class="callout trap"><span class="eyebrow">Even at 3 m</span>An ascent while holding the breath can cause a lung overpressure injury. It is at shallow depth that volume variations are the greatest.</div><div class="callout check"><span class="eyebrow">Assumption to validate</span>This world prepares the initiator mindset. The privileges and the exact content of the training are set by the FFESSM and your technical commission: have your instructor or trainer validate them.</div>
+
+<h3>Frequent incidents in a discovery dive</h3>
+<ul><li><b>Ears</b>: the child or adult cannot equalise → you ascend a little, start again gently, do not insist.</li><li><b>Panic</b>: frightened look, wants to ascend → contact, calm, you ascend slowly controlling the exhalation.</li><li><b>Cold</b>: you cut it short.</li></ul>{{situ:e1-situ-secu}}`,
+  approfondir: `<h3>Anticipating</h3><p>A beginner can panic without warning. You keep eye contact (and often physical contact), control their buoyancy, and stay ready to bring them up calmly.</p>
+<h3>The discovery dive, safely</h3><p>During a discovery dive, the initiator does everything for the other: they hold the person, manage their BCD, depth, air, and watch their face. The beginner only has to breathe and look.</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>At 3 m, the beginner breathes fast and their eyes widen. You stop, hold them facing you, make the "let's blow" signal while exhaling slowly yourself. Their breathing calms: you continue, closer to the surface.</div>
+    <div class="callout trap"><span class="eyebrow">Pitfall</span>Going deeper "because it is going well". The discovery dive stays in the planned zone, generally down to 6 m.</div>`,
+  memo: [["Discovery dive", "Breathe, equalise, 3 signals."], ["Stress", "Wide eyes, fast breathing, jerky movements."]],
+  moniteur: [],
+  quiz: [
+    ["How many instructions to give before a discovery dive?", ["As few as possible: the essentials", "The whole N1 manual", "None", "The MN90 tables"], "Breathing, ears, signals. Too much information increases stress."],
+    ["During a discovery dive, who manages the BCD and the depth?", ["The beginner", "The instructor", "Nobody", "The boat skipper"], "The beginner does not yet know how: the instructor holds them and manages everything."],
+    ["Signs of stress in a student?", ["Slow, calm breathing", "Wide eyes, fast breathing, jerky movements", "They make OK", "They look at the fish"], "These are signs of rising stress. By reacting early (contact, calm, exhalation), you stop it becoming panic."],
+    ["Your student panics at 4 m and wants to ascend. You…", ["let them go", "hold them and control a slow ascent while making them exhale", "force them to stay at the bottom", "ascend alone to fetch help"], "Never let go. Controlled ascent, exhalation: overpressure risk even at shallow depth."],
+    ["Why does the 0 to 6 m zone require particular vigilance?", ["There are more fish", "Volume variations are the greatest there", "The water is colder there", "You cannot see anything"], "From 0 to 10 m the pressure doubles: barotrauma and overpressure risks."],
+    ["Ear pain during a discovery dive?", ["Descend to force", "Ascend a little and equalise gently", "Do a very hard Valsalva", "Ignore it"], "Ascending one metre decreases the pressure on the eardrum; you try again gently. Forcing can injure the ear."],
+    ["A beginner panics and wants to ascend. You…", ["let them ascend alone", "keep contact and ascend slowly with them, controlling their exhalation", "hold them at the bottom", "remove their regulator"], "Control, calm and a slow ascent: you avoid lung overpressure injury."],
+    ["In a discovery dive, the instructor generally holds the beginner…", ["by the arm or BCD, in permanent contact", "at a distance to leave them autonomy", "only in case of a problem", "by the fin"], "Contact lets you act immediately."],
+    ["Before a discovery dive, you mainly check that the beginner…", ["has no contraindication and feels well", "knows all the diving signals", "can clear their mask", "has already dived in a pool"], "Health questionnaire and condition on the day."],
+    ["The first signal to teach the beginner?", ["OK and \"something is wrong\"", "The reserve and half-cylinder", "Cold and ascent", "Descend and ascend"], "Being able to say \"OK\" and \"something is wrong\" is enough at first."],
+    ["A beginner breathes very fast at the surface before immersion. You…", ["wait for them to calm down before descending", "descend quickly to distract them from their stress", "have them do a small breath-hold to calm them", "cancel the discovery dive without giving a reason"], "You never descend with a breathless or stressed diver."],
+    ["During a discovery dive, the depth…", ["stays shallow and controlled by the instructor", "depends on the beginner's wishes", "is as great as possible to impress", "is not monitored"], "The instructor manages depth and buoyancy."],
+    ["The beginner releases their mouthpiece. You…", ["put it back in their mouth and have them purge", "wait for them to find it alone", "ascend quickly to the surface", "give them your main regulator"], "They do not know the gesture: it is up to you to act."],
+    ["A beginner has water in the mask and is agitated. You…", ["stabilise them and clear their mask with them", "let them manage alone to learn", "ascend quickly to the surface", "remove their mask"], "You reassure first, you fix afterwards."],
+    ["The end of the discovery dive is done…", ["by a slow ascent, in contact", "by a free ascent by the beginner", "at the surface, with the student alone", "by a fast ascent to finish"], "Control up to the surface."],
+    ["After the discovery dive, you…", ["ask how they felt and help them take off their equipment", "let them leave the water alone", "pack up your equipment first", "offer them a second deep dive"], "A good memory makes them want to come back."]
+  ]
+});
+
+AA.content.trans("e2-com", {
+  title: "Communicating and motivating",
+  sub: "Signals, instructions, student in difficulty",
+  essentiel: `<h3>Underwater</h3><ul><li><b>Simple signals, reviewed at the briefing</b>. A signal must call for a response (OK → OK).</li><li>Position yourself <b>facing the student</b>, at their height, in the light.</li></ul>
+<h3>At the surface</h3><ul><li>Short instructions, action verbs: "Exhale while ascending" rather than "You must not hold your breath".</li><li>Check understanding: have them rephrase.</li></ul>
+<h3>Student in difficulty</h3><ul><li>Look for the cause: fear, equipment, technique, fatigue?</li><li>Go back to the previous successful step, then move forward in smaller steps.</li><li>Value each bit of progress.</li></ul>
+<div class="callout check"><span class="eyebrow">Tip</span>Explain one of the app's cards to someone in two minutes. If you get stuck, you can still understand it better.</div><div class="callout check"><span class="eyebrow">Assumption to validate</span>This world prepares the initiator mindset. The privileges and the exact content of the training are set by the FFESSM and your technical commission: have your instructor or trainer validate them.</div>
+
+<h3>Motivating without pressure</h3>
+<p>Set <b>achievable</b> steps, value each bit of progress, adapt the pace. A student who fails needs a smaller step, not a speech.</p>{{situ:e1-situ-com}}`,
+  approfondir: `<h3>Checking understanding</h3><p>Have them rephrase, have them show the signal, ask an open question. A "yes" does not prove the instruction is understood.</p>
+<h3>Motivating</h3><p>A student comes back if they <b>succeeded at something</b> and knew it. You set short steps, you point out each precise bit of progress, and you finish on a success.</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>Instead of "That was good", say: "Today you cleared your mask three times without ascending: last week, you could not do it." The student knows exactly what they gained.</div>
+    <div class="callout trap"><span class="eyebrow">Pitfall</span>Believing that a "yes" means "I understood". Have them rephrase or show.</div>`,
+  memo: [["Instruction", "Short, positive, shown."], ["Checking", "Rephrasing or demonstration by the student."]],
+  moniteur: [],
+  quiz: [
+    ["You make the OK signal to your student. They must…", ["do nothing", "answer OK (or a problem signal)", "ascend", "hold your hand"], "A signal calls for a response: otherwise you do not know if they are fine."],
+    ["Which instruction is best worded?", ["Do not hold your breath", "Exhale while ascending", "Avoid not exhaling", "Watch out for the lungs"], "A positive, active instruction is easier to apply under stress."],
+    ["To check that an instruction is understood…", ["ask \"Is that clear?\"", "have the student rephrase", "repeat louder", "do nothing"], "\"Yes\" proves nothing. Rephrasing does."],
+    ["A student gets stuck on an exercise. First thing?", ["Look for the cause", "Move on to the next exercise", "Mark them absent", "Do the exercise for them"], "Fear, equipment, technique, fatigue: the solution depends on the cause."],
+    ["Underwater, to show a gesture, you position yourself…", ["behind the student", "facing them, at their height", "above them", "far away so they see everything"], "They must see your face and hands clearly."],
+    ["The student fails again. You…", ["go back to the last successful step and move forward in small steps", "increase the difficulty", "give up", "get angry"], "Succeeding restores confidence and lets you move forward."],
+    ["A student fails the same exercise three times. You…", ["have them start again once more", "suggest a smaller step", "give up", "scold them"], "You break down the difficulty to regain success."],
+    ["An effective instruction is…", ["short, positive and precise", "long and detailed", "given underwater", "repeated by shouting"], "\"Exhale while ascending\" rather than \"do not hold your breath\"."],
+    ["Your signal underwater must be…", ["broad, slow and clearly visible", "fast and discreet", "made against your body", "accompanied by noises"], "Reduced visibility, reduced attention: you exaggerate."],
+    ["The student does not answer your OK. You…", ["approach and make the signal again facing them", "continue the exercise, they surely saw it badly", "ascend immediately alone to warn", "wait until the end of the session to talk to them about it"], "No answer = you check right away."],
+    ["At the surface, to be heard despite the wind…", ["you move closer and speak facing the student", "you shout louder from the boat's ladder", "you use diving signals at the surface", "you wait until you are at the edge to explain"], "Communication at the surface requires proximity."],
+    ["A student says they are afraid. Your first answer?", ["Listen and take their fear seriously", "Tell them there is no reason", "Compare them to a courageous student", "Change the subject"], "You listen before reassuring."],
+    ["To motivate a student, it is better to…", ["point out their concrete progress", "compare them to the others", "set them a very hard objective", "say nothing to them"], "Visible progress motivates."],
+    ["A student is blocked because of the cold. The cause is…", ["physical: you act on the cold", "teaching: you re-explain", "psychological: you reassure them", "unknown: you continue"], "Look for the real cause before acting."],
+    ["At the briefing, to check the signals, you…", ["have the student redo them", "show them once quickly", "write them on a slate", "assume they know them"], "Having them do it checks better than explaining."],
+    ["Your voice and attitude, with a stressed student…", ["calm and composed", "energetic and fast", "firm and strict", "indifferent"], "The instructor's calm is transmitted."]
+  ]
+});
+
 }]};
 
 /* js/core/ns.js */
@@ -23500,7 +24524,7 @@ AA.i18n.add("en", {
   "fau.credits": "Photos: contributors to {site}, under Creative Commons licences (author and licence shown under each enlarged photo).", "fau.photoBy": "Photo:"
 });
 AA.i18n.add("en", {
-  "lang.notYet": "Not translated yet: lesson shown in French", "lang.partial": "Interface in English · lessons being translated", "lang.name.fr": "Français", "lang.name.en": "English"
+  "lang.notYet": "Not translated yet", "lang.partial": "Interface in English · lessons being translated", "lang.name.fr": "Français", "lang.name.en": "English"
 });
 AA.i18n.add("en", {
   "pc.title": "Learning path", "pc.view": "Path view", "pc.list": "List", "pc.map": "Map", "pc.more": "More from your tutor"
@@ -23525,10 +24549,10 @@ AA.i18n.add("en", {
   "common.validate": "Assumption",
   "exm.hyp": "Format close to the clubs’ written test (multiple choice and calculations). It is an assumption: the exact format may vary between dive centres.",
   "tu.st.toread": "To read",
-  "tu.st.quiz": "Read · quiz to do",
+  "tu.st.quiz": "Read · quiz",
   "tu.st.gap": "Gap to fill",
   "tu.st.review": "To review",
-  "tu.st.learning": "Read · in progress",
+  "tu.st.learning": "Reading",
   "tu.st.ok": "On track",
   "tu.st.master": "Mastered",
   "tu.st.cert": "Level earned",
