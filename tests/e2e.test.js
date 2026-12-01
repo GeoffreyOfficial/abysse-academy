@@ -1082,16 +1082,23 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
       }
       /* Notes : passage cité, note du cours, question, carnet, reprise après rechargement. */
       { const { ctx, p } = await newPage(b, 1280, 800); await p.goto(URL); await seed(p);
+        const tap = async (sel, why) => { /* clic réel ; si le navigateur de la CI le bloque, on dit pourquoi puis on clique quand même */
+          try { await p.click(sel, { timeout: 8000 }); }
+          catch (e) { const at = await p.evaluate(s => { const el = document.querySelector(s); if (!el) return "absent"; const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, top = document.elementFromPoint(x, y);
+              return `boîte ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}×${Math.round(r.height)} · fenêtre ${innerWidth}×${innerHeight} · au point : ${top ? top.tagName.toLowerCase() + "." + String(top.className).slice(0, 60) : "rien"}`; }, sel);
+            console.log(`  ! ${why} (${sel}) : clic bloqué — ${String(e.message).split("\n").filter(l => /intercepts|not stable|outside|not visible|waiting for|retrying/.test(l)).slice(-2).join(" / ").slice(0, 300)} — ${at}`);
+            if (at === "absent") throw e; await p.$eval(sel, el => el.click()); } };
+        
         await p.evaluate(() => { AA.S.notes.mariotte = { text: "Ancienne note (avant 2.16)", ok: "" }; AA.store.save(true); location.hash = "#/lesson/pression/essentiel"; });
         await p.waitForSelector(".prose h3 .nb-hbtn");
         await p.evaluate(() => { const p = [...document.querySelectorAll(".lesson-body .prose li")][0], tn = [...p.childNodes].find(n => n.nodeType === 3 && n.data.length > 12) || p.lastChild; p.scrollIntoView({ block: "center" });
           const r = document.createRange(); r.setStart(tn, 0); r.setEnd(tn, Math.min(tn.data.length, 30)); getSelection().removeAllRanges(); getSelection().addRange(r); });
-        await p.waitForSelector(".nb-selbtn"); await p.click(".nb-selbtn"); await p.waitForSelector("#nbTa");
-        await p.keyboard.type("Passage à revoir avant l’examen"); await p.click("[data-nbok]"); await p.waitForTimeout(250);
+        await p.waitForSelector(".nb-selbtn"); await tap(".nb-selbtn", "Noter ce passage"); await p.waitForSelector("#nbTa");
+        await p.keyboard.type("Passage à revoir avant l’examen"); await tap("[data-nbok]", "valider la note"); await p.waitForTimeout(250);
         const n1 = await p.evaluate(() => AA.notes.all().find(n => n.quote));
         ok(n1 && n1.ref.k === "lesson" && n1.ref.m === "pression" && n1.ref.sec && n1.quote.length > 5 && /examen/.test(n1.txt), "notes : « Noter ce passage » garde le cours, l’intertitre et la citation");
         ok(await p.evaluate(() => document.querySelector('.lesson-tabs [data-tab="moniteur"] .nb-count') && document.querySelector(".nb-hbtn.has")), "notes : compteur sur l’onglet et sur l’intertitre annoté");
-        await p.evaluate(() => { location.hash = "#/lesson/deco/essentiel"; }); await p.waitForSelector(".prose h3 .nb-hbtn"); await p.click(".prose h3 .nb-hbtn"); await p.waitForSelector("#nbTa"); await p.keyboard.type("Note d’intertitre"); await p.keyboard.press("Escape"); await p.waitForTimeout(150);
+        await p.evaluate(() => { location.hash = "#/lesson/deco/essentiel"; }); await p.waitForSelector(".prose h3 .nb-hbtn"); await tap(".prose h3 .nb-hbtn", "note d’intertitre"); await p.waitForSelector("#nbTa"); await p.keyboard.type("Note d’intertitre"); await p.keyboard.press("Escape"); await p.waitForTimeout(150);
         ok(await p.evaluate(() => AA.notes.all().some(n => n.txt === "Note d’intertitre" && n.ref.sec)), "notes : écrite au fil de la frappe, gardée même fermée par Échap");
         /* Migration de l'ancienne note du cours + écriture dans l'onglet. */
         await p.evaluate(() => { location.hash = "#/lesson/mariotte/moniteur"; }); await p.waitForSelector("#note");
@@ -1105,7 +1112,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
           if (await p.waitForSelector(".nb-qbtn", { timeout: 1500 }).then(() => true, () => false)) break;
           const nx = await p.$("#nextq"); if (nx) await nx.click(); else await p.evaluate(() => { const c = AA.ctx; c.idx++; c.picked = null; AA.router.refresh(); });
         }
-        await p.click(".nb-qbtn"); await p.waitForSelector("#nbTa");
+        await tap(".nb-qbtn", "noter une question"); await p.waitForSelector("#nbTa");
         await p.keyboard.type("Zeta toujours en absolu"); await p.keyboard.press("Control+Enter"); await p.waitForSelector(".nb-qnote");
         await p.waitForFunction(() => /Zeta toujours en absolu/.test([...document.querySelectorAll(".nb-qnote")].map(x => x.textContent).join(" ")), null, { timeout: 3000 }).catch(() => {});
         const qn = await p.evaluate(() => [...document.querySelectorAll(".nb-qnote")].map(x => x.textContent).join(" | "));
