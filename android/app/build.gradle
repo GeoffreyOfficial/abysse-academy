@@ -11,10 +11,10 @@ def appVersionCode = Integer.parseInt((project.findProperty("versionCode") ?: "1
 def appVersionName = (project.findProperty("versionName") ?: "1.0").toString()
 
 android {
-    namespace = "com.geoffreyofficial.abysse"
+    namespace = "com.geoffreyofficial.abysseacademy"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.geoffreyofficial.abysse"
+        applicationId "com.geoffreyofficial.abysseacademy"
         minSdkVersion rootProject.ext.minSdkVersion
         // Fournis par le workflow GitHub (-PversionCode=… -PversionName=…) ; valeurs de secours en local.
         versionCode appVersionCode

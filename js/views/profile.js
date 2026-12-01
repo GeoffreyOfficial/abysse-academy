@@ -142,6 +142,7 @@
         <section class="card" style="margin-top:var(--sp-4)"><h3>${t("set.comfort")}</h3>
           ${sw("snd", p.sound, t("set.sound"), t("set.soundS"))}${sw("hap", p.haptics, t("set.haptics"), t("set.hapticsS"))}${sw("unl", S.unlockAll, t("set.unlock"), t("set.unlockS"))}</section>
         <a class="card linkcard" href="#/backup" style="margin-top:var(--sp-4)"><span class="medal">${AA.icon("save")}</span><span class="grow"><b>${t("bk.title")}</b><span class="small muted">${t("set.backupS")}</span></span>${AA.icon("next")}</a>
+        <a class="card linkcard" href="#/about" id="aboutlink" style="margin-top:var(--sp-4)"><span class="medal">${AA.icon("info")}</span><span class="grow"><b>À propos et crédits</b><span class="small muted">Version, contact, mentions légales, crédits des photos</span></span>${AA.icon("next")}</a>
         <section class="card" style="margin-top:var(--sp-4)" id="install"><h3>${t("set.install")}</h3><p class="small muted">${t("set.installS")}</p>
           <div class="stack"><button class="btn block" id="dlapp">${AA.icon("install")} ${t("set.installBtn")}</button></div>
           <p class="small" id="dlmsg" role="status"></p>

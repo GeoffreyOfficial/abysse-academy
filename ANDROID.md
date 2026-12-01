@@ -2,7 +2,7 @@
 
 L'appli Android est la **même appli que la version web**, emballée avec [Capacitor](https://capacitorjs.com) : les fichiers sont embarqués dans l'appli (fonctionne sans Internet, sans domaine). Le site GitHub Pages continue de marcher comme avant.
 
-- Identifiant de l'appli (définitif) : `com.geoffreyofficial.abysse`
+- Identifiant de l’appli (définitif) : `com.geoffreyofficial.abysseacademy`
 - Version Android ciblée : API 37 (Android 17), minimum Android 8 (API 26). Google exige un niveau récent pour les nouvelles applis : Capacitor le gère, il suffit de rester à jour (`npm install @capacitor/android@latest` de temps en temps).
 - Tout se construit sur GitHub, **tu n'as pas besoin d'installer Android Studio**.
 
@@ -46,7 +46,7 @@ Dépôt GitHub > **Settings > Secrets and variables > Actions > New repository s
 
 ## Étape 3 · Construire un premier fichier de test
 1. GitHub > onglet **Actions** > **Android** > **Run workflow** (branche `main`).
-2. Après ~8 minutes, ouvre l'exécution : en bas, dans **Artifacts**, télécharge `abysse-2.29.0-aab` (un zip contenant `app-release.aab`). C'est le fichier à envoyer à Google.
+2. Après ~8 minutes, ouvre l'exécution : en bas, dans **Artifacts**, télécharge `abysse-2.30.0-aab` (un zip contenant `app-release.aab`). C'est le fichier à envoyer à Google.
 
 Sans les secrets, le fichier est quand même construit mais non signé (utile pour vérifier que tout compile).
 
@@ -59,7 +59,7 @@ Pendant la vérification de ton compte, tu peux déjà tout préparer : [play.go
 ## Étape 5 · Première version : test interne (à la main)
 1. Menu **Tests > Test interne > Créer une release**.
 2. Accepte **Play App Signing** (recommandé), envoie `app-release.aab`.
-3. Nom de la release : `2.29.0`, notes : « Première version ».
+3. Nom de la release : `2.30.0`, notes : « Première version ».
 4. Onglet **Testeurs** : crée une liste avec ton adresse Gmail, enregistre, copie le lien d'invitation, ouvre-le sur ton téléphone, installe et teste (l'appli doit marcher en mode avion).
 
 ## Étape 6 · Test fermé obligatoire (comptes personnels)
@@ -98,5 +98,5 @@ npx cap open android     # ouvre Android Studio
 ## Dépannage
 - **Le workflow échoue à « Envoyer sur Google Play » avec « Package not found »** : l'appli n'existe pas encore dans la console, ou la première release n'a pas été créée à la main (étape 5). Mets `PLAY_STATUS` à `draft`.
 - **« APK specifies a version code that has already been used »** : relance simplement le workflow (le numéro augmente).
-- **« You need to use a different package name »** : l'identifiant `com.geoffreyofficial.abysse` est pris dans ton compte ; il ne se change pas après la première release.
+- **« You need to use a different package name »** : l'identifiant `com.geoffreyofficial.abysseacademy` est pris dans ton compte ; il ne se change pas après la première release.
 - **Sauvegarde/partage de fichiers** : dans l'appli Android, le bouton ouvre la feuille de partage d'Android (Drive, mail…).

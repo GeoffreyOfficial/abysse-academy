@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">Abysse Academy</string>
     <string name="title_activity_main">Abysse Academy</string>
-    <string name="package_name">com.geoffreyofficial.abysse</string>
-    <string name="custom_url_scheme">com.geoffreyofficial.abysse</string>
+    <string name="package_name">com.geoffreyofficial.abysseacademy</string>
+    <string name="custom_url_scheme">com.geoffreyofficial.abysseacademy</string>
 </resources>

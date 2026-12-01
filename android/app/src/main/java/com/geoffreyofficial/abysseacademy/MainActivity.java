@@ -1,4 +1,4 @@
-package com.geoffreyofficial.abysse;
+package com.geoffreyofficial.abysseacademy;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
