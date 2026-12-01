@@ -24,6 +24,21 @@ Règle de nommage : **un fichier porte le nom de ce qu'il fait** (jamais un num�
 
 Le moteur ne connaît aucun contenu en dur : tout passe par `AA.content`. Un écran (`js/views/x.js`) et ses contenus (`content/fr/x.js`) et ses styles (`css/x.css`) portent le même nom quand ils vont ensemble.
 
+### Lire le code : abréviations et écrans redéfinis
+
+Abréviations utilisées partout dans les fichiers (toujours déclarées en haut du fichier) : `AA` l'espace de noms de l'appli, `u` les petits outils (`js/core/ns.js`), `t` la traduction d'un texte, `C` le contenu (`AA.content`), `S` la sauvegarde du joueur (`AA.S`), `G` les règles du jeu (`AA.game`), `Q` le quiz, `fx` les effets (sons, confettis), `ui` les éléments d'interface.
+
+Un écran peut être **redéfini par un fichier chargé plus tard** : c'est le dernier qui compte. Pour modifier l'écran, modifie la dernière version :
+
+| Écran | Versions successives | Version utilisée |
+|---|---|---|
+| `home`, `train`, `lab` | `home.js` / `train.js` / `lab.js` | `tuteur.js` |
+| `club` | `profile.js` → `briefing-defis-duels.js` | `serie-club.js` |
+| `boss` | `aquarium.js` | `carte-gardiens-boss.js` |
+| `search` | `recherche-base.js` | `recherche.js` |
+| `diagnostic` | `themes-cours-premium.js` | `maitrise.js` |
+| `palier` | `mises-en-situation.js` | `simulateur-plongee.js` |
+
 ### Anciens noms de fichiers (avant 2.30.2)
 
 Les fichiers portaient le numéro de la version qui les avait créés. Si tu retrouves un ancien nom dans un message ou un vieux commentaire :

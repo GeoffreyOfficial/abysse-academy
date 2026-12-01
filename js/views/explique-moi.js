@@ -21,7 +21,6 @@
   const overlap = (a, b) => { let n = 0; a.forEach(w => { if (b.has(w)) n++; }); return n; };
   const reOk = re => { try { return new RegExp(re, "i"); } catch (e) { return null; } };
   const txt = h => { const d = document.createElement("div"); d.innerHTML = h || ""; return d.textContent.replace(/\s+/g, " ").trim(); };
-  const short = (s, n) => (s.length > n ? s.slice(0, s.lastIndexOf(" ", n - 1)) + "…" : s);
 
   /* Découpe un cours en passages (un passage = un intertitre et ce qui suit). */
   function sections(m) {

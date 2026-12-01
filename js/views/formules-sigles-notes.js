@@ -32,7 +32,6 @@
   const UNIT = /^(?:L|bar|min|kg|m|s|h|K|°C|%|m\/min|L\/min|kg\/L|bar\/min|g\/L|L\/bar|bar\s?abs|bars?)$/;
   const UNITW = /^(?:L|bar|bars|min|kg|m|s|h|K|km)$/;
   const OPS = { "=": "eq", "≈": "eq", "×": "mul", "÷": "div", "+": "add", "−": "sub", "→": "arw", "⇒": "arw", "≤": "cmp", "≥": "cmp", "<": "cmp", ">": "cmp", "/": "div" };
-  const NUM = /\d{1,3}(?:[   ]\d{3})+(?:,\d+)?|\d+(?:[,.]\d+)?/g;
   const nums = s => esc(s).replace(/\d{1,3}(?:(?: | | )\d{3})+(?:,\d+)?|\d+(?:[,.]\d+)?/g, m => `<span class="fx-n">${m}</span>`).replace(/\bP ?(abs|atm|hydro|amb|rel)\b/g, "P<sub>$1</sub>");
   /* Opérateurs (espacés et colorés) puis nombres. inline : la barre « / » reste un opérateur. */
   const ops = (s, inline, mid) => {

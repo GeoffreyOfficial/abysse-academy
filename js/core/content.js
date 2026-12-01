@@ -55,7 +55,6 @@
   C.addBadges = list => C.badges.push(...list);
   C.addChapters = list => C.chapters.push(...list);
   C.addDailyQuests = list => C.dailyQuests.push(...list);
-  C.setRoadmap = list => (C.roadmap = list);
   C.setValidate = list => (C.validate = list);
   /* 1.1 : aquarium, glossaire, mode histoire, pièges fréquents, décors. */
   C.creatures = []; C.glossary = []; C.glossById = {}; C.stories = []; C.storyById = {}; C.pitfalls = []; C.decor = [];

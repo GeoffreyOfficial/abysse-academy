@@ -4503,11 +4503,14 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
    Abysse Academy · espace de noms et outils
    Tout le code vit sous window.AA. Pas de build : chaque fichier est un
    simple script chargé dans l'ordre (voir js/manifest.js).
+   Abréviations des autres fichiers : u = outils (ci-dessous), t = traduction,
+   C = AA.content, S = AA.S (sauvegarde du joueur), G = AA.game, Q = AA.quiz,
+   fx = effets, ui = éléments d'interface (voir CONTRIBUTING.md).
    ===================================================================== */
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.30.2";
+  AA.VERSION = "2.30.3";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -4892,7 +4895,6 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   C.addBadges = list => C.badges.push(...list);
   C.addChapters = list => C.chapters.push(...list);
   C.addDailyQuests = list => C.dailyQuests.push(...list);
-  C.setRoadmap = list => (C.roadmap = list);
   C.setValidate = list => (C.validate = list);
   /* 1.1 : aquarium, glossaire, mode histoire, pièges fréquents, décors. */
   C.creatures = []; C.glossary = []; C.glossById = {}; C.stories = []; C.storyById = {}; C.pitfalls = []; C.decor = [];
@@ -5423,7 +5425,6 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   A.stop = () => { speaking = false; queue = []; onEnd = null; if (A.canSpeak) synth.cancel(); };
   A.pause = () => A.canSpeak && synth.pause();
   A.resume = () => A.canSpeak && synth.resume();
-  A.isSpeaking = () => speaking;
 
   /* Bouton « écouter » réutilisable : data-speak="sélecteur" lit cet élément. */
   A.button = (target, label) => A.canSpeak ? `<button class="iconbtn speak" data-speak="${target}" aria-label="${label || AA.t("a11y.listen")}" aria-pressed="false">${AA.icon("sound")}</button>` : "";
@@ -5762,7 +5763,6 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   };
   G.starsFor = p => (p >= 100 ? 3 : p >= 80 ? 2 : p >= 50 ? 1 : 0);
   G.stars = id => { const r = S().themes[id]; return r ? G.starsFor(r.best) : 0; };
-  G.worldModules = wid => C.inWorld(wid);
   G.worldStars = (wid, min = 1) => C.inWorld(wid).filter(m => G.stars(m.id) >= min).length;
 
   /* ---------- Déverrouillage ---------- */
@@ -11764,7 +11764,6 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   const GM = (AA.games = {});
   const reduced = () => AA.a11y && AA.a11y.reduced && AA.a11y.reduced();
   const store = () => { const s = S(); s.minis = s.minis || {}; s.boss = s.boss || {}; s.games = s.games || {}; return s; };
-  const hash = str => { let h = 7; for (const ch of String(str)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
 
   /* ---------- Onglet Carte et allers-retours ---------- */
   ui.TABS = [["home", "home"], ["cours", "book"], ["map", "map"], ["train", "train"], ["progres", "chart"], ["profile", "user"]];
@@ -13387,7 +13386,6 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   const overlap = (a, b) => { let n = 0; a.forEach(w => { if (b.has(w)) n++; }); return n; };
   const reOk = re => { try { return new RegExp(re, "i"); } catch (e) { return null; } };
   const txt = h => { const d = document.createElement("div"); d.innerHTML = h || ""; return d.textContent.replace(/\s+/g, " ").trim(); };
-  const short = (s, n) => (s.length > n ? s.slice(0, s.lastIndexOf(" ", n - 1)) + "…" : s);
 
   /* Découpe un cours en passages (un passage = un intertitre et ce qui suit). */
   function sections(m) {
@@ -16962,7 +16960,6 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   const UNIT = /^(?:L|bar|min|kg|m|s|h|K|°C|%|m\/min|L\/min|kg\/L|bar\/min|g\/L|L\/bar|bar\s?abs|bars?)$/;
   const UNITW = /^(?:L|bar|bars|min|kg|m|s|h|K|km)$/;
   const OPS = { "=": "eq", "≈": "eq", "×": "mul", "÷": "div", "+": "add", "−": "sub", "→": "arw", "⇒": "arw", "≤": "cmp", "≥": "cmp", "<": "cmp", ">": "cmp", "/": "div" };
-  const NUM = /\d{1,3}(?:[   ]\d{3})+(?:,\d+)?|\d+(?:[,.]\d+)?/g;
   const nums = s => esc(s).replace(/\d{1,3}(?:(?: | | )\d{3})+(?:,\d+)?|\d+(?:[,.]\d+)?/g, m => `<span class="fx-n">${m}</span>`).replace(/\bP ?(abs|atm|hydro|amb|rel)\b/g, "P<sub>$1</sub>");
   /* Opérateurs (espacés et colorés) puis nombres. inline : la barre « / » reste un opérateur. */
   const ops = (s, inline, mid) => {
@@ -18255,9 +18252,6 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   }
   function underBoat(cx, y, L) {
     return `<g class="dir-hull"><path d="M${f1(cx - L / 2)} ${y}L${f1(cx + L / 2)} ${y}L${f1(cx + L / 2 - 14)} ${y + 22}Q${f1(cx)} ${y + 28} ${f1(cx - L / 2 + 8)} ${y + 20}Z" fill="#0A2235" opacity=".85"/><path d="M${f1(cx - L / 2 + 20)} ${y + 24}v-6M${f1(cx - L / 2 + 30)} ${y + 24}v-6" stroke="#0A2235" stroke-width="2"/></g>`;
-  }
-  function paraSvg(x, y, top) {
-    return `<g class="dir-para"><path d="M${f1(x)} ${f1(y)}L${f1(x + 6)} ${f1(top + 30)}" stroke="#F8FAFC" stroke-width=".8" stroke-dasharray="2 2"/><path d="M${f1(x - 2)} ${f1(top + 30)}q8 -34 16 0z" fill="#FF6B1A"/><path d="M${f1(x)} ${f1(top + 30)}q6 -24 12 0" fill="none" stroke="#FFD0A8" stroke-width=".8"/></g>`;
   }
   function decor(sp, W, r, R) {
     const { z, site, d, bot } = sp, cx = W / 2, sc = seaColors(site, isLand(z) || z === "surf" ? 2 : d), out = { back: "", mid: "", front: "", sky: "" };

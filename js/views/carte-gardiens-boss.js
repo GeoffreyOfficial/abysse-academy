@@ -16,7 +16,6 @@
   const GM = (AA.games = {});
   const reduced = () => AA.a11y && AA.a11y.reduced && AA.a11y.reduced();
   const store = () => { const s = S(); s.minis = s.minis || {}; s.boss = s.boss || {}; s.games = s.games || {}; return s; };
-  const hash = str => { let h = 7; for (const ch of String(str)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
 
   /* ---------- Onglet Carte et allers-retours ---------- */
   ui.TABS = [["home", "home"], ["cours", "book"], ["map", "map"], ["train", "train"], ["progres", "chart"], ["profile", "user"]];

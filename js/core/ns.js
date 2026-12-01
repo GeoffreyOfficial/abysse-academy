@@ -2,11 +2,14 @@
    Abysse Academy · espace de noms et outils
    Tout le code vit sous window.AA. Pas de build : chaque fichier est un
    simple script chargé dans l'ordre (voir js/manifest.js).
+   Abréviations des autres fichiers : u = outils (ci-dessous), t = traduction,
+   C = AA.content, S = AA.S (sauvegarde du joueur), G = AA.game, Q = AA.quiz,
+   fx = effets, ui = éléments d'interface (voir CONTRIBUTING.md).
    ===================================================================== */
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.30.2";
+  AA.VERSION = "2.30.3";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";

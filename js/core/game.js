@@ -30,7 +30,6 @@
   };
   G.starsFor = p => (p >= 100 ? 3 : p >= 80 ? 2 : p >= 50 ? 1 : 0);
   G.stars = id => { const r = S().themes[id]; return r ? G.starsFor(r.best) : 0; };
-  G.worldModules = wid => C.inWorld(wid);
   G.worldStars = (wid, min = 1) => C.inWorld(wid).filter(m => G.stars(m.id) >= min).length;
 
   /* ---------- Déverrouillage ---------- */

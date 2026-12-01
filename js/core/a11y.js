@@ -60,7 +60,6 @@
   A.stop = () => { speaking = false; queue = []; onEnd = null; if (A.canSpeak) synth.cancel(); };
   A.pause = () => A.canSpeak && synth.pause();
   A.resume = () => A.canSpeak && synth.resume();
-  A.isSpeaking = () => speaking;
 
   /* Bouton « écouter » réutilisable : data-speak="sélecteur" lit cet élément. */
   A.button = (target, label) => A.canSpeak ? `<button class="iconbtn speak" data-speak="${target}" aria-label="${label || AA.t("a11y.listen")}" aria-pressed="false">${AA.icon("sound")}</button>` : "";

@@ -343,9 +343,6 @@
   function underBoat(cx, y, L) {
     return `<g class="dir-hull"><path d="M${f1(cx - L / 2)} ${y}L${f1(cx + L / 2)} ${y}L${f1(cx + L / 2 - 14)} ${y + 22}Q${f1(cx)} ${y + 28} ${f1(cx - L / 2 + 8)} ${y + 20}Z" fill="#0A2235" opacity=".85"/><path d="M${f1(cx - L / 2 + 20)} ${y + 24}v-6M${f1(cx - L / 2 + 30)} ${y + 24}v-6" stroke="#0A2235" stroke-width="2"/></g>`;
   }
-  function paraSvg(x, y, top) {
-    return `<g class="dir-para"><path d="M${f1(x)} ${f1(y)}L${f1(x + 6)} ${f1(top + 30)}" stroke="#F8FAFC" stroke-width=".8" stroke-dasharray="2 2"/><path d="M${f1(x - 2)} ${f1(top + 30)}q8 -34 16 0z" fill="#FF6B1A"/><path d="M${f1(x)} ${f1(top + 30)}q6 -24 12 0" fill="none" stroke="#FFD0A8" stroke-width=".8"/></g>`;
-  }
   function decor(sp, W, r, R) {
     const { z, site, d, bot } = sp, cx = W / 2, sc = seaColors(site, isLand(z) || z === "surf" ? 2 : d), out = { back: "", mid: "", front: "", sky: "" };
     const ray = (x, w, op) => `<path class="dir-ray" style="animation-delay:-${f1(r() * 6)}s" d="M${f1(x)} 0h${f1(w)}l${f1(-w * 1.6)} ${H}h${f1(-w * 1.3)}z" fill="url(#dRay)" opacity="${f1(op)}"/>`;
