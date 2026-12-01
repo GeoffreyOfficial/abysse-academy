@@ -44,6 +44,8 @@ section("Mises en situation (2.18)");
 {
   ok(C.situs.length >= 25, "au moins 25 mises en situation (" + C.situs.length + ")");
   C.inWorld("n2").forEach(m => ok(C.situs.some(s => s.m === m.id), m.id + " : une mise en situation N2"));
+  C.worlds.forEach(w => C.inWorld(w.id).forEach(m => ok(C.situs.some(s => s.m === m.id), w.id + "/" + m.id + " : une mise en situation (2.21)")));
+  ok(new Set(C.situs.map(s => s.id)).size === C.situs.length, "identifiants de mises en situation uniques");
   C.situs.forEach(s => {
     const w = "situation " + s.id;
     ok(!!C.byId[s.m], w + " : module " + s.m + " inconnu");
