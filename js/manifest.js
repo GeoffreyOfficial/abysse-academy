@@ -67,7 +67,7 @@ var AA_FILES = {
    (un champ non traduit reste en français). Fichiers à part pour le site, fonctions embarquées dans la
    version un seul fichier. Une langue n'est proposée que si locales/<code>.js existe. */
 var AA_LANG_FILES = {
-  "en": ["content/en/titres.js", "content/en/decouverte.js", "content/en/n1.js", "content/en/n2-1.js", "content/en/n2-2.js", "content/en/n2-3.js", "content/en/n2-4.js", "content/en/n2-5.js"]
+  "en": ["content/en/titres.js", "content/en/decouverte.js", "content/en/n1.js", "content/en/n2-1.js", "content/en/n2-2.js", "content/en/n2-3.js", "content/en/n2-4.js", "content/en/n2-5.js", "content/en/rifap-1.js", "content/en/rifap-2.js", "content/en/rifap-3.js"]
 };
 AA_FILES.lang = AA_LANG_FILES;
 if (typeof module !== "undefined") module.exports = AA_FILES;

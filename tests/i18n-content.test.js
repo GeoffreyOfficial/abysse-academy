@@ -31,7 +31,7 @@ for (const m of C.modules) if (m.tr && !before.has(m.id)) {
     if (q.a !== o.a) bad(m.id, `Q${i} : bonne réponse modifiée`);
     if (q.c.length !== o.c.length) bad(m.id, `Q${i} : nombre de choix différent`);
     if (q.q === o.q && !/^[\d\W]+$/.test(q.q)) bad(m.id, `Q${i} : énoncé non traduit`);
-    if (nums(q.q + " " + q.c.join(" ")) !== nums(o.q + " " + o.c.join(" "))) bad(m.id, `Q${i} : nombres différents dans l'énoncé ou les choix`);
+    if (nums(q.q + " ¦ " + q.c.join(" ¦ ")) !== nums(o.q + " ¦ " + o.c.join(" ¦ "))) bad(m.id, `Q${i} : nombres différents dans l'énoncé ou les choix`);
   });
 }
 const left = C.modules.filter(m => !m.tr).length;
