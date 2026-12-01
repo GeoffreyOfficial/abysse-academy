@@ -869,7 +869,7 @@ AA.i18n.add("en", {
   "fau.credits": "Photos: contributors to {site}, under Creative Commons licences (author and licence shown under each enlarged photo).", "fau.photoBy": "Photo:"
 });
 AA.i18n.add("en", {
-  "lang.notYet": "Not translated yet: lesson shown in French", "lang.partial": "Interface in English · lessons being translated", "lang.name.fr": "Français", "lang.name.en": "English"
+  "lang.notYet": "Not translated yet", "lang.partial": "Interface in English · lessons being translated", "lang.name.fr": "Français", "lang.name.en": "English"
 });
 AA.i18n.add("en", {
   "pc.title": "Learning path", "pc.view": "Path view", "pc.list": "List", "pc.map": "Map", "pc.more": "More from your tutor"
