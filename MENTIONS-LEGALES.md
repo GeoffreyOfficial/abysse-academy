@@ -7,13 +7,13 @@
 
 Abysse Academy © 2026 Geoffrey. Tous droits réservés.
 Outil de révision : il ne remplace ni un moniteur, ni une formation encadrée,
-ni tes tables ou ton ordinateur de plongée. Non affilié à une fédération.
+ni tes tables ou ton ordinateur de plongée. Non affilié ni approuvé par la FFESSM, l'ANMP ou toute autre fédération.
 Photos de faune et flore : contributeurs iNaturalist (CC BY / CC0), auteur
 indiqué sous chaque photo. Polices Figtree, Unbounded, JetBrains Mono (SIL OFL 1.1).
 
 ## Version complète
 
-**Éditeur** : Geoffrey (GeoffreyOfficial). Contact : [adresse e-mail de contact à renseigner].
+**Éditeur** : Geoffrey (GeoffreyOfficial). Contact : hibou.du.95@gmail.com.
 
 **Droits d'auteur** : le code, les textes, les questions, les aventures,
 les illustrations, le logo et les icônes d'Abysse Academy sont protégés ;

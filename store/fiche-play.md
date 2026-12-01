@@ -4,7 +4,7 @@
 - **Nom de l'appli** (30 caractères max) : `Abysse Academy`
 - **Catégorie** : Éducation (type : Appli)
 - **Gratuite** : oui (ne peut plus être changée en payante ensuite)
-- **E-mail de contact** (public) : ton adresse e-mail
+- **E-mail de contact** (public) : hibou.du.95@gmail.com
 - **Site web** (facultatif) : `https://geoffreyofficial.github.io/abysse-academy/`
 - **Politique de confidentialité** : `https://geoffreyofficial.github.io/abysse-academy/confidentialite.html`
 
@@ -18,7 +18,7 @@ Apprends la plongée en jouant : cours, quiz et aventures du N1 à l’E2.
 ```
 Abysse Academy t'aide à apprendre la plongée comme on joue à un jeu : des cours courts et illustrés, des quiz malins, des aventures à choix et des combats de boss pour réviser sans t'ennuyer. Pensée d'abord pour réussir l'écrit du niveau 2 (N2 / PA20) puis viser l'initiateur (E1) et l'E2.
 
-TOUT LE PARCOURS FFESSM
+UN PARCOURS INSPIRÉ DES PROGRAMMES DE FORMATION FRANÇAIS
 • Découverte, N1, N2, RIFAP, Nitrox, N3, N4, E1 et E2
 • Des cours en couches : l'essentiel pour l'examen, « Approfondir » pour comprendre, « À retenir » pour mémoriser
 • Chaque cours se termine par une mise en situation animée : une plongée racontée étape par étape, avec la mer en coupe, l'air, l'ordinateur et les pressions partielles
@@ -43,7 +43,7 @@ CONÇUE POUR TOI
 • Plusieurs thèmes visuels, taille du texte réglable, mode daltonien, lecture vocale
 • Sauvegarde et partage de ta progression quand tu le décides
 
-Abysse Academy est un outil de révision. Elle ne remplace ni un moniteur, ni une formation dans une structure agréée, ni tes tables ou ton ordinateur de plongée. Elle n'est affiliée à aucune fédération.
+Abysse Academy est un outil de révision. Elle ne remplace ni un moniteur, ni une formation dans une structure agréée, ni tes tables ou ton ordinateur de plongée. Abysse Academy est un projet indépendant : elle n'est ni affiliée, ni approuvée, ni sponsorisée par la FFESSM, l'ANMP ou toute autre fédération. Les noms de fédérations et de brevets ne servent qu'à décrire les programmes de formation.
 ```
 
 ## Visuels à envoyer
