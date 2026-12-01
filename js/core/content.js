@@ -68,6 +68,21 @@
   /* Piège : {id, title, why, fix, m [modules], gen [générateurs], re (expression sur la question)} */
   C.addPitfalls = list => C.pitfalls.push(...list);
 
+  /* 2.18 : mises en situation animées dans les cours.
+     {id, m (module), title, ctx, team, shore, marks, noP, noT, patm, steps:[{t, d, h, p, why, hud, mood}], retenir, defi, before}
+     Le cours reçoit un intertitre « En plongée » et le schéma interactif (js/views/situ.js).
+     before : texte d'un passage du cours avant lequel insérer (sinon à la fin de l'essentiel). */
+  C.situs = []; C.situById = {};
+  C.situ = def => {
+    if (C.situById[def.id]) return;
+    C.situs.push(def); C.situById[def.id] = def;
+    C.diagrams["situ-" + def.id] = () => (AA.situHtml ? AA.situHtml(def) : "");
+    const m = C.byId[def.m]; if (!m) return;
+    const block = `<h3>En plongée · ${def.title}</h3><figure data-diagram="situ-${def.id}"></figure>`;
+    const k = def.tab === "approfondir" ? "approfondir" : "essentiel", at = def.before ? (m[k] || "").indexOf(def.before) : -1;
+    m[k] = at >= 0 ? m[k].slice(0, at) + block + m[k].slice(at) : (m[k] || "") + block;
+  };
+
   C.inWorld = wid => C.modules.filter(m => m.world === wid);
 
   /* Construit l'index des questions. Identifiant stable : q.id si fourni,

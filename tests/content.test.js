@@ -40,6 +40,21 @@ C.questions.forEach(q => {
 C.modules.forEach(m => ok(m.quiz.length >= 6, m.id + " : au moins 6 questions"));
 ok(new Set(C.questions.map(q => q.id)).size === C.questions.length, "identifiants de questions uniques");
 
+section("Mises en situation (2.18)");
+{
+  ok(C.situs.length >= 25, "au moins 25 mises en situation (" + C.situs.length + ")");
+  C.inWorld("n2").forEach(m => ok(C.situs.some(s => s.m === m.id), m.id + " : une mise en situation N2"));
+  C.situs.forEach(s => {
+    const w = "situation " + s.id;
+    ok(!!C.byId[s.m], w + " : module " + s.m + " inconnu");
+    ok(C.byId[s.m] && C.byId[s.m][s.tab === "approfondir" ? "approfondir" : "essentiel"].includes('data-diagram="situ-' + s.id + '"'), w + " : absente du cours");
+    ok(Array.isArray(s.steps) && s.steps.length >= 3 && s.steps.length <= 8, w + " : 3 à 8 étapes");
+    (s.steps || []).forEach((st, i) => { ok(typeof st.d === "number" && st.d >= 0 && st.d <= 70, w + " étape " + i + " : profondeur"); ok(st.h && st.p && st.p.length > 30, w + " étape " + i + " : titre et texte"); ok(!st.mood || ["ok", "warn", "bad"].includes(st.mood), w + " étape " + i + " : humeur"); });
+    const ts = (s.steps || []).map(st => st.t); if (ts.every(t => typeof t === "number")) ok(ts.every((t, i) => !i || t >= ts[i - 1]), w + " : temps croissants");
+    ok(Array.isArray(s.retenir) && s.retenir.length >= 2, w + " : au moins 2 points à retenir");
+  });
+}
+
 section("QCM sans indice (2.2.4)");
 {
   /* Une question ne doit pas se deviner sans rien connaître : la bonne
