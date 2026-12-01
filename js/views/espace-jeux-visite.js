@@ -74,9 +74,8 @@
   const STEPS = [
     { k: "hello" },
     { k: "home", route: "home", sel: "#view .card" },
-    { k: "cours", route: () => "cours/" + goal(), sel: '.tabbar [data-tab="cours"]' },
+    { k: "cours", route: () => "cours/" + goal(), sel: "#view .pc-seg" },
     { k: "lesson", route: () => "lesson/" + ((C.inWorld(goal())[0] || C.modules[0]).id), sel: "#view .lesson-tabs" },
-    { k: "map", route: () => "map/" + goal(), sel: "#view .pc-seg" },
     { k: "train", route: "train", sel: "#view .tiles" },
     { k: "jeux", route: () => "jeux/" + goal(), sel: '.tabbar [data-tab="train"]' },
     { k: "story", route: "story", sel: "#view .story-card" },

@@ -1979,7 +1979,7 @@ html.reduce-motion .bt-arena *,html.reduce-motion .bt-intro *,html.reduce-motion
 .k-boss .bt-cr{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--glow) 80%,transparent)) drop-shadow(0 12px 18px rgba(0,0,0,.6))}
 .bt-arena.k-boss::after,.bt-intro.k-boss .bt-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(transparent 55%,rgba(0,0,0,.55));z-index:0}
 /* Six onglets : la barre du bas garde une seule ligne */
-.tabbar nav{grid-template-columns:repeat(var(--ntabs,6),minmax(0,1fr));width:min(640px,100%)}
+.tabbar nav{grid-template-columns:repeat(var(--ntabs,5),minmax(0,1fr));width:min(640px,100%)}
 @media (max-width:420px){.tab span{font-size:.58rem;letter-spacing:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tab svg{width:20px;height:20px}}
 @media (max-width:330px){.tab span{display:none}}
 @media (min-width:1024px),(min-width:700px) and (max-height:520px){.tabbar nav{grid-template-columns:1fr;width:calc(var(--rail) - 16px)}}
@@ -8058,7 +8058,7 @@ AA.content.trans("e2-com", {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.33.0";
+  AA.VERSION = "2.33.1";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -16795,9 +16795,8 @@ AA.content.trans("e2-com", {
   const STEPS = [
     { k: "hello" },
     { k: "home", route: "home", sel: "#view .card" },
-    { k: "cours", route: () => "cours/" + goal(), sel: '.tabbar [data-tab="cours"]' },
+    { k: "cours", route: () => "cours/" + goal(), sel: "#view .pc-seg" },
     { k: "lesson", route: () => "lesson/" + ((C.inWorld(goal())[0] || C.modules[0]).id), sel: "#view .lesson-tabs" },
-    { k: "map", route: () => "map/" + goal(), sel: "#view .pc-seg" },
     { k: "train", route: "train", sel: "#view .tiles" },
     { k: "jeux", route: () => "jeux/" + goal(), sel: '.tabbar [data-tab="train"]' },
     { k: "story", route: "story", sel: "#view .story-card" },
@@ -24916,14 +24915,11 @@ AA.i18n.add("en", {
   "tour.hello.s": "Here you prepare the theory for your diving levels, from try-dive to instructor: you read a lesson, you practise on it, and the app spots what you have mastered and what to review. In 2 minutes, we go into each tab to see what it contains.",
   "tour.hello.w": "You can skip a step with the dots, or skip the whole tour and resume it later from Profile.",
   "tour.home.t": "Home: your tutor",
-  "tour.home.s": "The big card at the top is your next step: read a lesson, revise, fill a gap or take the mock exam. Below: where you stand in your level, your gaps and a “to resume” series if you stopped partway.",
+  "tour.home.s": "Home is deliberately light: the big card at the top is your next step (read a lesson, revise, fill a gap or take the mock exam). Around it: where you stand in your level, your gaps and a “to resume” series if you stopped partway. The boss quest only appears once you can actually do it.",
   "tour.home.w": "So you never ask yourself “what do I do now?”. One button, and off you go.",
-  "tour.cours.t": "Lessons: the theory in order",
-  "tour.cours.s": "All the lessons of your level, in the suggested order, with the mock exam at the end. The tabs at the top switch level (Discovery, N1, N2… up to E2).",
+  "tour.cours.t": "Path: list or map",
+  "tour.cours.s": "All the lessons of your level, in the suggested order, with the mock exam at the end. The “List | Map” button at the top switches the view: the list to read, the map to see the dive with its guardians and the boss at the bottom. The level chips (Discovery, N1, N2… E2) keep your choice from one view to the other. The “More from your tutor” block holds today’s revision and reinforcement.",
   "tour.cours.w": "You only practise on what you have read: that avoids questions on notions you have never seen.",
-  "tour.map.t": "Map: the same path, as a dive",
-  "tour.map.s": "The lessons drawn as a descent, with their guardians and the final boss at the bottom. You switch between the Map and the Lessons (and back) whenever you like.",
-  "tour.map.w": "To see at a glance the ground covered and what is left.",
   "tour.train.t": "Train: all the exercises",
   "tour.train.s": "Spaced revision, flashcards, calculations, mistakes to rework, mock exams… What isn’t possible yet is greyed out, with the reason written underneath.",
   "tour.train.w": "Answer, get it wrong, review at the right time: that’s what makes you remember.",
@@ -30354,12 +30350,10 @@ Object.assign(AA.content.help, {
     "tour.tile": "Visite guidée", "tour.tileS": "Revoir à quoi sert chaque menu", "tour.tileResume": "Reprendre là où tu t’étais arrêté",
     "tour.hello.t": "Bienvenue dans Abysse Academy 🤿", "tour.hello.s": "Ici, tu prépares la théorie de tes niveaux de plongée, du baptême jusqu’à moniteur : tu lis un cours, tu t’entraînes dessus, l’appli repère ce que tu maîtrises et ce qu’il faut revoir. En 2 minutes, on entre dans chaque onglet pour voir ce qu’il contient.",
     "tour.hello.w": "Tu peux sauter une étape avec les points, ou passer toute la visite et la reprendre plus tard depuis Profil.",
-    "tour.home.t": "Accueil : ton tuteur", "tour.home.s": "La grande carte du haut, c’est ta prochaine étape : lire un cours, réviser, combler une lacune ou passer l’examen blanc. En dessous : où tu en es dans ton niveau, tes lacunes et une série « à reprendre » si tu t’es arrêté en cours de route.",
+    "tour.home.t": "Accueil : ton tuteur", "tour.home.s": "L’accueil est volontairement léger : la grande carte du haut, c’est ta prochaine étape (lire un cours, réviser, combler une lacune ou passer l’examen blanc). Autour : où tu en es dans ton niveau, tes lacunes et une série « à reprendre » si tu t’es arrêté en cours de route. La quête du boss n’apparaît que lorsqu’elle est faisable.",
     "tour.home.w": "Pour ne jamais te demander « je fais quoi maintenant ? ». Un bouton, et c’est parti.",
-    "tour.cours.t": "Cours : la théorie dans l’ordre", "tour.cours.s": "Tous les cours de ton niveau, dans l’ordre conseillé, avec l’examen blanc à la fin. Les onglets en haut changent de niveau (Découverte, N1, N2… jusqu’à E2).",
+    "tour.cours.t": "Parcours : liste ou carte", "tour.cours.s": "Tous les cours de ton niveau, dans l’ordre conseillé, avec l’examen blanc à la fin. Le bouton « Liste | Carte » en haut change d’affichage : la liste pour lire, la carte pour voir la plongée avec les gardiens et le boss au fond. Les pastilles de niveau (Découverte, N1, N2… E2) gardent ton choix d’un affichage à l’autre. Le bloc « Autres suggestions du tuteur » range les révisions du jour et le renforcement.",
     "tour.cours.w": "On ne s’entraîne que sur ce qu’on a lu : ça évite les questions sur des notions jamais vues.",
-    "tour.map.t": "Carte : le même parcours, en plongée", "tour.map.s": "Les cours dessinés comme une descente, avec leurs gardiens et le boss final au fond. Tu passes de la Carte aux Cours (et inversement) quand tu veux.",
-    "tour.map.w": "Pour voir d’un coup d’œil le chemin parcouru et ce qui reste.",
     "tour.train.t": "Entraîner : tous les exercices", "tour.train.s": "Révisions espacées, cartes mémoire, calculs, erreurs à retravailler, examens blancs… Ce qui n’est pas encore faisable est grisé, avec la raison écrite dessous.",
     "tour.train.w": "Répondre, se tromper, revoir au bon moment : c’est ce qui fait retenir.",
     "tour.jeux.t": "Jeux : apprendre en s’amusant", "tour.jeux.s": "L’espace Jeux de ton niveau : quêtes du jour (petits objectifs), défis de la semaine, un gardien par cours, le boss final, des mini-jeux (paires, vrai ou faux), les aventures et ton aquarium.",

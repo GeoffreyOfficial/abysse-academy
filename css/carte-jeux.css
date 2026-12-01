@@ -208,7 +208,7 @@ html.reduce-motion .bt-arena *,html.reduce-motion .bt-intro *,html.reduce-motion
 .k-boss .bt-cr{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--glow) 80%,transparent)) drop-shadow(0 12px 18px rgba(0,0,0,.6))}
 .bt-arena.k-boss::after,.bt-intro.k-boss .bt-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(transparent 55%,rgba(0,0,0,.55));z-index:0}
 /* Six onglets : la barre du bas garde une seule ligne */
-.tabbar nav{grid-template-columns:repeat(var(--ntabs,6),minmax(0,1fr));width:min(640px,100%)}
+.tabbar nav{grid-template-columns:repeat(var(--ntabs,5),minmax(0,1fr));width:min(640px,100%)}
 @media (max-width:420px){.tab span{font-size:.58rem;letter-spacing:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tab svg{width:20px;height:20px}}
 @media (max-width:330px){.tab span{display:none}}
 @media (min-width:1024px),(min-width:700px) and (max-height:520px){.tabbar nav{grid-template-columns:1fr;width:calc(var(--rail) - 16px)}}

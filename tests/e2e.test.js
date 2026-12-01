@@ -871,6 +871,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok((await p.$$(".prose .gl")).length > 0, "mots du glossaire cliquables dans un cours");
         /* 2.2 : onglet Carte, boss, gardiens, mini-jeux */
         ok(!(await p.$('.tabbar [data-tab="map"]')) && (await p.$$(".tabbar .tab")).length === 5, "Cours et Carte réunis dans un seul onglet Parcours (5 onglets)");
+        ok(await p.evaluate(() => { const nav = document.querySelector("#tabbar nav").getBoundingClientRect(), r = [...document.querySelectorAll("#tabbar .tab")].map(x => x.getBoundingClientRect()), vert = r[0].left === r[1].left; return vert ? true : Math.abs(r[0].left - nav.left) < 14 && Math.abs(nav.right - r[4].right) < 14 && Math.max(...r.map(x => x.width)) - Math.min(...r.map(x => x.width)) < 2; }), "barre d’onglets : 5 onglets répartis sur toute la largeur, sans place vide");
         /* 2.33 : bouton bascule Liste | Carte, affichage et niveau gardés */
         await p.goto(URL + "#/cours/n3"); await p.waitForSelector(".pc-seg");
         ok(await p.evaluate(() => document.querySelector('.pc-seg [data-pcv="list"]').getAttribute("aria-pressed") === "true" && document.querySelector('.tabbar [data-tab="cours"]').getAttribute("aria-current") === "page"), "parcours : liste active, onglet Parcours actif");
