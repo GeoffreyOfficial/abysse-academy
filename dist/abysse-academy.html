@@ -4507,7 +4507,9 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.28.0";
+  AA.VERSION = "2.29.0";
+  /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
+  AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
 
   /* Réglages de déploiement. googleClientId : identifiant client OAuth « Application Web »
@@ -6360,8 +6362,19 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
     if (inArtifact()) {
       try { const d = await window.claude.use("downloads"); if (d) { await d.save({ filename: name, data: text }); msg && msg(t("set.fileOffered")); return; } } catch (e) { msg && msg(e && e.code === "viewer_declined" ? t("set.fileCancel") : t("set.fileFail")); return; }
     }
+    if (AA.native) {
+      /* Appli Android : un téléchargement par lien ne marche pas dans la WebView.
+         On écrit le fichier dans le cache de l'appli puis on ouvre la feuille de partage
+         (enregistrer dans Drive, envoyer par mail, etc.). */
+      try {
+        const P = window.Capacitor.Plugins, w = await P.Filesystem.writeFile({ path: name, data: text, directory: "CACHE", encoding: "utf8" });
+        await P.Share.share({ title: name, url: w.uri, dialogTitle: name });
+        msg && msg(t("set.fileOffered"));
+      } catch (e) { msg && msg(e && /cancel/i.test(String(e.message || e)) ? t("set.fileCancel") : t("set.fileFail")); }
+      return;
+    }
     try {
-      const b = new Blob([text], { type: name.endsWith(".html") ? "text/html" : "application/json" }), url = URL.createObjectURL(b);
+      const b = new Blob([text], { type: name.endsWith(".html") ? "text/html" : name.endsWith(".json") ? "application/json" : "text/plain" }), url = URL.createObjectURL(b);
       const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 2000); msg && msg(t("set.fileDone"));
     } catch (e) { msg && msg(t("set.fileFail")); }
@@ -6384,7 +6397,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   };
 
   pwa.init = () => {
-    if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol) || inArtifact()) return;
+    if (AA.native || !("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol) || inArtifact()) return;
     navigator.serviceWorker.register("sw.js").then(reg => {
       const ask = w => AA.fx.toast(t("pwa.updateT"), t("pwa.updateS"), "sparkle", () => w.postMessage("skipWaiting"));
       if (reg.waiting && navigator.serviceWorker.controller) ask(reg.waiting);
@@ -6425,7 +6438,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   sy.clientId = () => (st.clientId || (AA.CONFIG && AA.CONFIG.googleClientId) || "").trim();
   sy.setClientId = id => { st.clientId = String(id || "").trim(); ls.set(st); client = null; emit(); };
   /* Pas de synchro dans l'artefact claude.ai ni en fichier local : l'adresse n'est pas autorisée chez Google. */
-  sy.possible = () => /^https?:$/.test(location.protocol) && !(window.claude && window.claude.use) && !AA.BUNDLED;
+  sy.possible = () => !AA.native && /^https?:$/.test(location.protocol) && !(window.claude && window.claude.use) && !AA.BUNDLED;
   sy.linked = () => !!st.linked;
   sy.tokenOk = () => !!(st.token && st.exp > Date.now() + 60e3);
   sy.status = () => ({ possible: sy.possible(), hasId: !!sy.clientId(), linked: sy.linked(), tokenOk: sy.tokenOk(), last: st.last || 0, err: st.err || "", busy: !!busy, email: st.email || "" });
@@ -9348,7 +9361,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   "use strict";
   const AA = window.AA, u = AA.u, t = AA.t, fx = AA.fx, ui = AA.ui, st = AA.store;
   const ago = ms => { if (!ms) return t("bk.never"); const s = Math.round((Date.now() - ms) / 1000); return s < 60 ? t("bk.now") : s < 3600 ? t("bk.min", { n: Math.round(s / 60) }) : s < 86400 ? t("bk.hour", { n: Math.round(s / 3600) }) : new Date(ms).toLocaleDateString(AA.i18n.locale); };
-  const appUrl = () => /^https?:/.test(location.href) && !(window.claude && window.claude.use) ? location.href.split("#")[0] : "https://geoffreyofficial.github.io/abysse-academy/";
+  const appUrl = () => !AA.native && /^https?:/.test(location.href) && !(window.claude && window.claude.use) ? location.href.split("#")[0] : "https://geoffreyofficial.github.io/abysse-academy/";
 
   /* Fenêtre de choix avant d'importer : comparaison des deux sauvegardes. */
   function askImport(o, msg) {
@@ -10070,7 +10083,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
         <div class="callout"><span class="eyebrow">${t("common.validate")}</span>${t("instr.note2")}</div>`;
       const txt = AA.instrText();
       u.$("#ishare", el).onclick = async () => { try { if (navigator.share) await navigator.share({ title: t("instr.view"), text: txt }); else { await navigator.clipboard.writeText(txt); fx.toast(t("instr.copied"), "", "check"); } } catch (e) {} };
-      u.$("#idl", el).onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain" })); a.download = "abysse-carnet-validation.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+      u.$("#idl", el).onclick = () => AA.pwa.saveFile("abysse-carnet-validation.txt", txt, m => AA.fx.toast(AA.t("rs.dlT"), m, "save"));
     }
   });
 })();
@@ -10180,7 +10193,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
         u.$$("[data-fw]", el).forEach(b => b.onclick = () => { wid = b.dataset.fw; one = ""; draw(); });
         u.$("#fdiag", el).onchange = e => { diag = e.target.checked; draw(); };
         const doc = () => ficheDoc(mods, title, diag), fname = "abysse-fiches-" + (one || wid) + ".html";
-        const dl = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([doc()], { type: "text/html" })); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); fx.toast(t("fic.dlT"), t("fic.dlS"), "save"); };
+        const dl = () => AA.pwa.saveFile(fname, doc(), () => fx.toast(t("fic.dlT"), t("fic.dlS"), "save"));
         u.$("#fdl", el).onclick = dl;
         u.$("#fprint", el).onclick = () => {
           try { const f = document.createElement("iframe"); f.className = "print-frame"; f.setAttribute("aria-hidden", "true"); document.body.appendChild(f);

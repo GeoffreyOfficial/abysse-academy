@@ -1,0 +1,87 @@
+# Appli Android (Google Play) : construit le bundle .aab signé et, si la clé de service
+# Google est configurée, l'envoie sur la piste choisie de la Play Console.
+# Voir ANDROID.md (guide pas à pas).
+name: Android
+on:
+  # À chaque nouvelle version de l'appli (ligne AA.VERSION de js/core/ns.js modifiée sur main)
+  push:
+    branches: [main]
+    paths: ["js/core/ns.js"]
+  # Ou à la main : onglet Actions > Android > Run workflow
+  workflow_dispatch:
+    inputs:
+      track:
+        description: "Piste Play (internal = test interne, alpha = test fermé, beta = test ouvert, production)"
+        default: ""
+        type: choice
+        options: ["", internal, alpha, beta, production]
+      status:
+        description: "completed = publier, draft = brouillon (obligatoire pour le tout premier envoi)"
+        default: ""
+        type: choice
+        options: ["", draft, completed]
+
+concurrency:
+  group: android
+  cancel-in-progress: false
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      HAS_PLAY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - name: Dépendances
+        run: npm ci
+
+      - name: Version
+        id: v
+        run: |
+          VERSION=$(sed -n 's/.*AA.VERSION = "\([^"]*\)".*/\1/p' js/core/ns.js)
+          echo "name=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Version de l'appli : $VERSION (code Android $GITHUB_RUN_NUMBER)"
+
+      - name: Préparer la clé d'envoi
+        if: env.HAS_KEYSTORE == 'true'
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+          echo "ANDROID_KEYSTORE_PASSWORD=${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_ALIAS=${{ secrets.ANDROID_KEY_ALIAS }}" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_PASSWORD=${{ secrets.ANDROID_KEY_PASSWORD }}" >> "$GITHUB_ENV"
+
+      - name: Construire le bundle (.aab)
+        run: |
+          npm run android:sync
+          cd android
+          ./gradlew bundleRelease -PversionCode=${{ github.run_number }} -PversionName=${{ steps.v.outputs.name }}
+
+      - name: Garder le bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: abysse-${{ steps.v.outputs.name }}-aab
+          path: android/app/build/outputs/bundle/release/app-release*.aab
+          retention-days: 30
+
+      - name: Envoyer sur Google Play
+        if: env.HAS_KEYSTORE == 'true' && env.HAS_PLAY == 'true'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.geoffreyofficial.abysse
+          releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
+          track: ${{ inputs.track || vars.PLAY_TRACK || 'internal' }}
+          status: ${{ inputs.status || vars.PLAY_STATUS || 'draft' }}
+          releaseName: ${{ steps.v.outputs.name }}

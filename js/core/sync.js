@@ -24,7 +24,7 @@
   sy.clientId = () => (st.clientId || (AA.CONFIG && AA.CONFIG.googleClientId) || "").trim();
   sy.setClientId = id => { st.clientId = String(id || "").trim(); ls.set(st); client = null; emit(); };
   /* Pas de synchro dans l'artefact claude.ai ni en fichier local : l'adresse n'est pas autorisée chez Google. */
-  sy.possible = () => /^https?:$/.test(location.protocol) && !(window.claude && window.claude.use) && !AA.BUNDLED;
+  sy.possible = () => !AA.native && /^https?:$/.test(location.protocol) && !(window.claude && window.claude.use) && !AA.BUNDLED;
   sy.linked = () => !!st.linked;
   sy.tokenOk = () => !!(st.token && st.exp > Date.now() + 60e3);
   sy.status = () => ({ possible: sy.possible(), hasId: !!sy.clientId(), linked: sy.linked(), tokenOk: sy.tokenOk(), last: st.last || 0, err: st.err || "", busy: !!busy, email: st.email || "" });

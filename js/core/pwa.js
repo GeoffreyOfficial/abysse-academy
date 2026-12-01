@@ -20,8 +20,19 @@
     if (inArtifact()) {
       try { const d = await window.claude.use("downloads"); if (d) { await d.save({ filename: name, data: text }); msg && msg(t("set.fileOffered")); return; } } catch (e) { msg && msg(e && e.code === "viewer_declined" ? t("set.fileCancel") : t("set.fileFail")); return; }
     }
+    if (AA.native) {
+      /* Appli Android : un téléchargement par lien ne marche pas dans la WebView.
+         On écrit le fichier dans le cache de l'appli puis on ouvre la feuille de partage
+         (enregistrer dans Drive, envoyer par mail, etc.). */
+      try {
+        const P = window.Capacitor.Plugins, w = await P.Filesystem.writeFile({ path: name, data: text, directory: "CACHE", encoding: "utf8" });
+        await P.Share.share({ title: name, url: w.uri, dialogTitle: name });
+        msg && msg(t("set.fileOffered"));
+      } catch (e) { msg && msg(e && /cancel/i.test(String(e.message || e)) ? t("set.fileCancel") : t("set.fileFail")); }
+      return;
+    }
     try {
-      const b = new Blob([text], { type: name.endsWith(".html") ? "text/html" : "application/json" }), url = URL.createObjectURL(b);
+      const b = new Blob([text], { type: name.endsWith(".html") ? "text/html" : name.endsWith(".json") ? "application/json" : "text/plain" }), url = URL.createObjectURL(b);
       const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 2000); msg && msg(t("set.fileDone"));
     } catch (e) { msg && msg(t("set.fileFail")); }
@@ -44,7 +55,7 @@
   };
 
   pwa.init = () => {
-    if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol) || inArtifact()) return;
+    if (AA.native || !("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol) || inArtifact()) return;
     navigator.serviceWorker.register("sw.js").then(reg => {
       const ask = w => AA.fx.toast(t("pwa.updateT"), t("pwa.updateS"), "sparkle", () => w.postMessage("skipWaiting"));
       if (reg.waiting && navigator.serviceWorker.controller) ask(reg.waiting);

@@ -1,0 +1,7 @@
+{
+  "appId": "com.geoffreyofficial.abysse",
+  "appName": "Abysse Academy",
+  "webDir": "www",
+  "backgroundColor": "#050E1A",
+  "android": { "allowMixedContent": false }
+}

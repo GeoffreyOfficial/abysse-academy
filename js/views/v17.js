@@ -151,7 +151,7 @@
         <div class="callout"><span class="eyebrow">${t("common.validate")}</span>${t("instr.note2")}</div>`;
       const txt = AA.instrText();
       u.$("#ishare", el).onclick = async () => { try { if (navigator.share) await navigator.share({ title: t("instr.view"), text: txt }); else { await navigator.clipboard.writeText(txt); fx.toast(t("instr.copied"), "", "check"); } } catch (e) {} };
-      u.$("#idl", el).onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain" })); a.download = "abysse-carnet-validation.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+      u.$("#idl", el).onclick = () => AA.pwa.saveFile("abysse-carnet-validation.txt", txt, m => AA.fx.toast(AA.t("rs.dlT"), m, "save"));
     }
   });
 })();

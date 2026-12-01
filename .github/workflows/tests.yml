@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
       - name: Construction
         run: python3 build.py && git diff --exit-code -- index.html sw.js || (echo "Lance python3 build.py avant d'envoyer" && exit 1)
       - name: Tests du contenu

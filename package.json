@@ -1,6 +1,6 @@
 {
   "name": "abysse-academy",
-  "version": "1.1.0",
+  "version": "2.29.0",
   "private": true,
   "description": "Apprendre la plongée en jouant : N2, PA20, RIFAP, initiateur.",
   "scripts": {
@@ -14,9 +14,19 @@
     "test:stress": "node tests/stress.test.js",
     "test:perf": "node tests/perf.test.js",
     "test:visual": "node tests/visual.test.js",
-    "test:all": "npm run test:content && npm run test:e2e && npm run test:scenarios && npm run test:sweep && node tests/overlap.test.js && npm run test:stress && npm run test:stage && npm run test:visual"
+    "test:all": "npm run test:content && npm run test:e2e && npm run test:scenarios && npm run test:sweep && node tests/overlap.test.js && npm run test:stress && npm run test:stage && npm run test:visual",
+    "android:sync": "node scripts/prepare-www.js && cap sync android",
+    "android:bundle": "npm run android:sync && cd android && ./gradlew bundleRelease",
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^9.0.0",
     "playwright": "^1.47.0"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2"
   }
 }

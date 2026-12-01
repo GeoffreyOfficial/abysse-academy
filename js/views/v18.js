@@ -102,7 +102,7 @@
         u.$$("[data-fw]", el).forEach(b => b.onclick = () => { wid = b.dataset.fw; one = ""; draw(); });
         u.$("#fdiag", el).onchange = e => { diag = e.target.checked; draw(); };
         const doc = () => ficheDoc(mods, title, diag), fname = "abysse-fiches-" + (one || wid) + ".html";
-        const dl = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([doc()], { type: "text/html" })); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); fx.toast(t("fic.dlT"), t("fic.dlS"), "save"); };
+        const dl = () => AA.pwa.saveFile(fname, doc(), () => fx.toast(t("fic.dlT"), t("fic.dlS"), "save"));
         u.$("#fdl", el).onclick = dl;
         u.$("#fprint", el).onclick = () => {
           try { const f = document.createElement("iframe"); f.className = "print-frame"; f.setAttribute("aria-hidden", "true"); document.body.appendChild(f);

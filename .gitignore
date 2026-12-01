@@ -2,3 +2,13 @@ dist/artifact.html
 .DS_Store
 # sans barre finale : ignore aussi un lien symbolique node_modules (il cassait GitHub Pages)
 node_modules
+
+# Android / Capacitor : dossier généré par `npm run android:sync`, jamais de clé
+www
+*.jks
+*.keystore
+*.p12
+play-service-account*.json
+android/app/src/main/assets/public
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
