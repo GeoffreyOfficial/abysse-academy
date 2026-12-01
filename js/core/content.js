@@ -40,6 +40,25 @@
     for (const id in worlds) { const w = C.worldById[id], t = worlds[id]; if (!w) continue; const { boss, ...r } = t; Object.assign(w, r); if (boss && w.boss) Object.assign(w.boss, boss); }
     for (const id in modules) { const m = C.byId[id]; if (m) { m.title = modules[id][0]; if (modules[id][1] != null) m.sub = modules[id][1]; } }
   };
+  /* Traduction du texte d'un cours par-dessus le français, sans toucher à la structure (ids, bonnes réponses, ordre) :
+     trans(id, { title, sub, essentiel, approfondir, memo, moniteur, quiz: [ {q, c, e}, … ] }) ; quiz est aligné sur les questions françaises
+     (une case vide = question non traduite). essentiel doit contenir le texte COMPLET du cours (base + extensions). */
+  const situBlock = id => `<h3>${AA.L("En plongée", "Underwater")} · ${(C.situById[id] || {}).title}</h3><figure data-diagram="situ-${id}"></figure>`;
+  C.trans = (id, x) => {
+    const m = C.byId[id]; if (!m) return;
+    for (const k of ["title", "sub", "essentiel", "approfondir", "memo", "moniteur"]) if (x[k] != null) m[k] = x[k];
+    if (x.essentiel != null) m.tr = true;
+    /* {{situ:ID}} : emplacement de la mise en situation animée (intertitre et schéma), comme dans le cours français */
+    for (const k of ["essentiel", "approfondir"]) if (m[k] && m[k].includes("{{situ:")) m[k] = m[k].replace(/\{\{situ:([\w-]+)\}\}/g, (_, sid) => situBlock(sid));
+    (x.quiz || []).forEach((t, i) => { if (t && m.quiz[i]) Object.assign(m.quiz[i], Array.isArray(t) ? { q: t[0], c: t[1], e: t[2] } : t); });
+  };
+  /* Traduction d'une mise en situation : fusionne les champs et met à jour l'intertitre dans le cours. */
+  C.transSitu = (id, x) => {
+    const d = C.situById[id]; if (!d) return;
+    Object.assign(d, x);
+    const m = C.byId[d.m], re = new RegExp(`<h3>[^<]*</h3><figure data-diagram="situ-${id}">`);
+    if (m) for (const k of ["essentiel", "approfondir"]) if (m[k]) m[k] = m[k].replace(re, situBlock(id).replace("</figure>", "") );
+  };
   /* Ajoute des questions à un module existant (pratique pour un pack d'extension). */
   C.addQuestions = (id, qs) => { const m = C.byId[id]; if (m) m.quiz.push(...qs); };
   /* 1.5 : approfondit un cours existant sans le réécrire (fichiers content/fr/deep-*.js).
