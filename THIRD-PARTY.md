@@ -1,0 +1,97 @@
+# Éléments de tiers et crédits
+
+Abysse Academy est une œuvre originale de Geoffrey (tous droits réservés, voir
+`LICENSE`). Ce fichier liste ce qui vient d'ailleurs et sous quelle licence.
+Dernière vérification : 1er décembre 2026.
+
+## 1. Photos de faune et de flore (dossier `assets/faune/`)
+
+Photos issues d'observations de [iNaturalist](https://www.inaturalist.org),
+publiées par leurs auteurs sous licence Creative Commons. Elles ont été
+redimensionnées (760 px de large) et converties en WebP ; aucune autre
+modification. Les licences sont celles des photos, pas du reste de l'appli.
+
+Licences : [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (attribution),
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (domaine public, crédit par courtoisie).
+
+| Espèce | Auteur | Licence | Source |
+|---|---|---|---|
+| Posidonie (*Posidonia oceanica*) | Sarah Faulwetter | CC BY | https://www.inaturalist.org/photos/392945329 |
+| Gorgone pourpre (*Paramuricea clavata*) | Daniel Benák | CC BY | https://www.inaturalist.org/photos/297168248 |
+| Gorgone jaune (*Eunicella cavolini*) | Donald Davesne | CC BY | https://www.inaturalist.org/photos/267143846 |
+| Mérou brun (*Epinephelus marginatus*) | Sarah Faulwetter | CC BY | https://www.inaturalist.org/photos/222485532 |
+| Grande nacre (*Pinna nobilis*) | Xavier Mas | CC BY | https://www.inaturalist.org/photos/733211082 |
+| Rascasse brune (*Scorpaena porcus*) | Xavier Mas | CC BY | https://www.inaturalist.org/photos/647715724 |
+| Chapon (rascasse rouge) (*Scorpaena scrofa*) | Biray Pinar | CC BY | https://www.inaturalist.org/photos/569519634 |
+| Grande vive (*Trachinus draco*) | Daniel Benák | CC BY | https://www.inaturalist.org/photos/529123958 |
+| Pélagie (méduse) (*Pelagia noctiluca*) | Mourad Harzallah | CC BY | https://www.inaturalist.org/photos/254542255 |
+| Oursin violet (*Paracentrotus lividus*) | Dan Wrench | CC BY | https://www.inaturalist.org/photos/548461259 |
+| Oursin noir (*Arbacia lixula*) | Niklas Wahlberg | CC0 | https://www.inaturalist.org/photos/716509768 |
+| Murène (*Muraena helena*) | Luca Borghesio | CC BY | https://www.inaturalist.org/photos/520760829 |
+| Poulpe (*Octopus vulgaris*) | luluchouette | CC BY | https://www.inaturalist.org/photos/580921865 |
+| Datte de mer (*Lithophaga lithophaga*) | Marino Linić | CC0 | https://www.inaturalist.org/photos/265983993 |
+| Corail rouge (*Corallium rubrum*) | Julien Renoult | CC BY | https://www.inaturalist.org/photos/387118698 |
+| Anémone verte (*Anemonia viridis*) | Juraj Ahel | CC BY | https://www.inaturalist.org/photos/212693611 |
+| Anémone encroûtante jaune (*Parazoanthus axinellae*) | Vsevolod Rudyi | CC BY | https://www.inaturalist.org/photos/701122855 |
+| Congre (*Conger conger*) | Julien Renoult | CC BY | https://www.inaturalist.org/photos/463421369 |
+| Seiche (*Sepia officinalis*) | Daniel Benák | CC BY | https://www.inaturalist.org/photos/296289541 |
+| Hippocampe moucheté (*Hippocampus guttulatus*) | Sarah Faulwetter | CC BY | https://www.inaturalist.org/photos/179513523 |
+| Girelle (*Coris julis*) | luluchouette | CC BY | https://www.inaturalist.org/photos/762450244 |
+| Castagnole (*Chromis chromis*) | Juraj Ahel | CC BY | https://www.inaturalist.org/photos/160717184 |
+| Sar commun (*Diplodus sargus*) | Yves Bas | CC BY | https://www.inaturalist.org/photos/637773739 |
+| Saupe (*Sarpa salpa*) | Andra Waagmeester | CC0 | https://www.inaturalist.org/photos/150066586 |
+| Corb (*Sciaena umbra*) | shahar chaikin | CC BY | https://www.inaturalist.org/photos/712264226 |
+| Denti (*Dentex dentex*) | Julien Renoult | CC BY | https://www.inaturalist.org/photos/3017376 |
+| Barracuda (*Sphyraena viridensis*) | hecklemore | CC BY | https://www.inaturalist.org/photos/356639788 |
+| Pastenague (raie) (*Dasyatis pastinaca*) | shahar chaikin | CC BY | https://www.inaturalist.org/photos/685804699 |
+| Torpille marbrée (*Torpedo marmorata*) | Daniel Benák | CC BY | https://www.inaturalist.org/photos/264520174 |
+| Tortue caouanne (*Caretta caretta*) | Katerina Kalogerini | CC BY | https://www.inaturalist.org/photos/91128567 |
+| Grand dauphin (*Tursiops truncatus*) | Mourad Harzallah | CC BY | https://www.inaturalist.org/photos/611961374 |
+| Étoile de mer rouge (*Echinaster sepositus*) | Daniel Benák | CC BY | https://www.inaturalist.org/photos/224307391 |
+| Flabelline (*Flabellina affinis*) | Juraj Ahel | CC BY | https://www.inaturalist.org/photos/309405482 |
+| Langouste (*Palinurus elephas*) | Xavier Mas | CC BY | https://www.inaturalist.org/photos/713764983 |
+| Araignée de mer (*Maja squinado*) | Daniel Benák | CC BY | https://www.inaturalist.org/photos/224282015 |
+| Laminaire (*Laminaria hyperborea*) | Hugo Brisset | CC BY-NC | https://www.inaturalist.org/photos/657256767 |
+
+**À traiter avant la publication sur Google Play** : la photo de la laminaire
+est en CC BY-NC (usage non commercial). Cette licence n'est pas adaptée à une
+appli publiée sur un store, même gratuite, car l'usage commercial futur
+(publicité, achat, abonnement) serait exclu. Elle doit être remplacée par une
+photo CC0 / CC BY ou retirée.
+Les licences exactes sont celles indiquées par iNaturalist pour chaque photo ;
+la colonne « Source » permet de les revérifier.
+
+## 2. Polices de caractères (dossier `assets/fonts/`)
+
+Polices auto-hébergées, sous licence [SIL Open Font License 1.1](LICENSES/OFL-1.1.txt)
+(usage commercial et embarquement dans une appli autorisés ; interdiction de
+vendre la police seule).
+
+- **Figtree** : Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+- **Unbounded** : Copyright 2022 The Unbounded Project Authors (https://github.com/w3nl/Unbounded)
+- **JetBrains Mono** : Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+## 3. Bibliothèques
+
+| Composant | Rôle | Licence |
+|---|---|---|
+| Capacitor (`@capacitor/core`, `android`, `filesystem`, `share`) | Appli Android | MIT |
+| AndroidX (appcompat, coordinatorlayout, core-splashscreen) | Android | Apache 2.0 |
+| Playwright | Tests uniquement, non livré | Apache 2.0 |
+
+Textes complets : MIT https://opensource.org/license/mit ; Apache 2.0
+https://www.apache.org/licenses/LICENSE-2.0. Le reste du code de l'appli
+(HTML, CSS, JavaScript) est écrit pour le projet, sans bibliothèque
+d'interface ni de graphiques externe.
+
+## 4. Éléments sans tiers
+
+- **Sons** : générés par le code (Web Audio), aucun fichier audio tiers.
+- **Icônes, logo, plongeur, créatures, scènes** : dessinés pour le projet (SVG et code).
+- **Cours, questions, aventures** : rédigés pour le projet.
+
+## 5. Marques
+
+FFESSM, ANMP, CMAS, PADI et autres noms de fédérations ou de brevets ne sont
+cités que pour décrire les programmes de formation. L'appli n'est affiliée à
+aucune fédération ni organisme (voir `MENTIONS-LEGALES.md`).
