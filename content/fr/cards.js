@@ -1,6 +1,6 @@
 /* Abysse Academy · contenu FR · Flashcards
    Format : voir CONTRIBUTING.md. Le HTML des cours utilise les classes
-   callout ex / trap / check, formula, tbl (voir css/app.css). */
+   callout ex / trap / check, formula, tbl (voir css/base.css). */
 /* id stable : ne pas renuméroter. m = module lié (la carte apparaît quand il est ouvert). */
 AA.content.addCards([
   {"id":"c0","m":"pression","f":"Pression absolue à une profondeur d en mer ?","b":"P abs = 1 + d/10 (bar)"},

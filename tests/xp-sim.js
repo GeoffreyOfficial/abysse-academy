@@ -1,4 +1,4 @@
-/* Simulation du barème XP 2.0 (node tests/xp-sim.js table). Doit rester alignée sur G.needFor et les gains de game.js / v20.js. */
+/* Simulation du barème XP 2.0 (node tests/xp-sim.js table). Doit rester alignée sur G.needFor et les gains de game.js / tuteur.js. */
 /* Simulation d'un élève « sans brevet → E2 » avec le barème XP 2.0.
    Usage : node xpsim.js [minutes par jour] [jours actifs par semaine] */
 const WORLDS = [["decouverte", 3, 23], ["n1", 5, 40], ["n2", 11, 174], ["rifap", 5, 40], ["nitrox", 3, 31], ["n3", 7, 70], ["e1", 6, 41], ["n4", 6, 46], ["e2", 3, 31]];

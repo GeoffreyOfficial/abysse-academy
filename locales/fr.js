@@ -818,7 +818,7 @@ AA.i18n.add("fr", {
   "nb.theQ": "La question", "nb.why": "Pourquoi", "nb.toLesson": "Revoir le cours",
   "nb.seeAll": "Voir les {n} notes", "nb.sideEmpty": "Sélectionne un passage pour le noter, ou touche + (raccourci N).",
   "nb.tileS": "{n} note(s), recherche et export", "nb.tileS0": "Notes de cours et de questions",
-  /* 2.24 · corrections lisibles (js/views/v224.js) */
+  /* 2.24 · corrections lisibles (js/views/corrections-lisibles.js) */
     "cx.you": "Ta réponse", "cx.right": "Bonne réponse", "cx.n": "N°",
     "cx.okRow": "Bien placé", "cx.free": "ordre libre",
     "cx.swap": "inversé avec n°{n}", "cx.move": "à mettre en n°{n}", "cx.trap": "geste à ne pas faire",

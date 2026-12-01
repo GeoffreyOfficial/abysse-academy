@@ -1,6 +1,6 @@
 /* Abysse Academy · contenu FR · Monde N2 et PA20
    Format : voir CONTRIBUTING.md. Le HTML des cours utilise les classes
-   callout ex / trap / check, formula, tbl (voir css/app.css). */
+   callout ex / trap / check, formula, tbl (voir css/base.css). */
 AA.content.module({
   id: "pression", world: "n2", depth: "−3 m", icon: "gauge", diagram: "pression",
   title: "Pression",

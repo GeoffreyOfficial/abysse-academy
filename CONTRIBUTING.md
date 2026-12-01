@@ -7,7 +7,7 @@ Pas de framework, pas d’installation : du HTML, du CSS et du JavaScript simple
 | Dossier | Contenu |
 |---|---|
 | `css/tokens.css` | couleurs, polices, tailles : les **thèmes visuels** |
-| `css/app.css` | les composants et les écrans |
+| `css/base.css` | les composants et les écrans |
 | `js/core/` | le moteur : sauvegarde, règles du jeu, navigation, effets |
 | `js/views/` | les écrans (accueil, carte, cours, quiz, entraînement, labo, profil) |
 | `locales/fr.js` | **tous les textes de l’interface** |
@@ -48,7 +48,7 @@ Blocs utiles dans le HTML :
 <figure data-diagram="periode"></figure>   <!-- insère un schéma de content/fr/diagrams.js -->
 ```
 
-Depuis 2.16, la mise en forme est automatique (`js/views/v216.js`) : dans `.formula`, une ligne par `<br>`, le membre de gauche avant `=` en couleur, `a/b` en fraction, `(L)`, `(bar)`, `(min)` en pastille d’unité, `(une condition en mots)` en petit ; dans `<pre>` d’un exemple, une étape par ligne, le dernier résultat mis en avant, une ligne qui commence par `→` = conclusion. Un sigle employé dans un texte doit être dans `content/fr/sigles.js` pour devenir cliquable.
+Depuis 2.16, la mise en forme est automatique (`js/views/formules-sigles-notes.js`) : dans `.formula`, une ligne par `<br>`, le membre de gauche avant `=` en couleur, `a/b` en fraction, `(L)`, `(bar)`, `(min)` en pastille d’unité, `(une condition en mots)` en petit ; dans `<pre>` d’un exemple, une étape par ligne, le dernier résultat mis en avant, une ligne qui commence par `→` = conclusion. Un sigle employé dans un texte doit être dans `content/fr/sigles.js` pour devenir cliquable.
 
 ## Ajouter une espèce en photo
 
@@ -111,7 +111,7 @@ Lance un petit serveur dans le dossier (`python3 -m http.server`) puis ouvre `ht
 
 ## Mise en scène des aventures (2.20)
 
-Chaque scène d’aventure est dessinée par `js/views/scene-dir.js` à partir de son texte : décor, personnages du `cast`, situation et victime, réplique en bulle. Quand le dessin automatique se trompe, ajoute un champ `st` à la scène (ou `stage: { z }` à l’aventure pour le décor par défaut des scènes en surface), de préférence dans `content/fr/stage-dir.js` :
+Chaque scène d’aventure est dessinée par `js/views/mise-en-scene.js` à partir de son texte : décor, personnages du `cast`, situation et victime, réplique en bulle. Quand le dessin automatique se trompe, ajoute un champ `st` à la scène (ou `stage: { z }` à l’aventure pour le décor par défaut des scènes en surface), de préférence dans `content/fr/mise-en-scene.js` :
 
 - `z` : `deck`, `quay`, `beach`, `poolside`, `shore`, `club`, `surf`, `shallow`, `palier`, `deep`, `pool` ;
 - `who` : clés des personnages présents (`me` = toi) ; `add` : figurants `{ clé: { name, place } }` ;

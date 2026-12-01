@@ -4,14 +4,14 @@
    dialogues, un secours en direct ou un calcul, une erreur qui revient
    plus tard, et le gardien qui se rapproche scène après scène jusqu'au
    face-à-face. Chaque scène porte sa mise en scène (champ « st », voir
-   js/views/scene-dir.js) : lieu, personnages, situation, résolution.
+   js/views/mise-en-scene.js) : lieu, personnages, situation, résolution.
    Personnages et lieux inventés. Règles : Code du sport et cursus FFESSM.
    Les identifiants de départ (q1) et de fin (end) sont gardés.
    ===================================================================== */
 (function () {
   "use strict";
   const C = AA.content;
-  /* Textes de la mise en scène (js/views/scene-dir.js) */
+  /* Textes de la mise en scène (js/views/mise-en-scene.js) */
   AA.i18n.add("fr", {
     "dir.me": "Toi", "dir.boat": "hors champ", "dir.skip": "Réplique suivante",
     "dir.ev.air": "Panne d’air", "dir.ev.flow": "Débit continu", "dir.ev.panic": "Panique", "dir.ev.breath": "Essoufflement", "dir.ev.narco": "Narcose",

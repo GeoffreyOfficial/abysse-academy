@@ -13,7 +13,7 @@
      5     legend  Légendaire           sans faute + un exploit propre au jeu
 
    Exploits (rang 5) et calcul de p : voir TIER_RULES plus bas, repris
-   mot pour mot dans la légende de l'appli (content/fr/tier213.js).
+   mot pour mot dans la légende de l'appli (content/fr/rangs-situations.js).
    Stockage : AA.S.games[jeu].tq = { p, lg, n, run, by: { [sous-id]: {…} } }.
    Les parties jouées avant 2.13 (aucun tq) sont relues depuis les records.
    La couleur n'est jamais seule : icône + libellé écrits sur le bouton.

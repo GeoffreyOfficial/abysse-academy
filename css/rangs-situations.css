@@ -1,6 +1,6 @@
 /* =====================================================================
    Abysse Academy 2.13 · couleur des mises en situation selon le résultat
-   6 rangs (voir js/views/v213.js) : none, fail, meh, ok, top, legend.
+   6 rangs (voir js/views/rangs-situations.js) : none, fail, meh, ok, top, legend.
    Tout part des jetons du thème (--bad, --gold, --primary, --ok…), donc
    Abysse, Lagon, Corail, Contraste, Nacre et Minuit suivent d'eux-mêmes.
    ===================================================================== */

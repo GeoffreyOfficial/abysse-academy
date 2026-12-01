@@ -4,7 +4,7 @@
    cours, pas un seul fait. Juste seulement si rien ne manque et rien
    n'est en trop. Les mauvaises propositions sont des erreurs plausibles.
    Une par série de thème (hors AA_PLAIN), 1 à 2 au brevet blanc.
-   Registre : content/fr/quiz-mix.js. Identifiants « mu-<thème>-<n> »,
+   Registre : content/fr/quiz-varies.js. Identifiants « mu-<thème>-<n> »,
    jamais réutilisés. Contenus « À faire valider » auprès de ton moniteur.
    ===================================================================== */
 (function () {

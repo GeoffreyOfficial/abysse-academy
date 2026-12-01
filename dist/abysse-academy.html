@@ -99,7 +99,7 @@ try{var s=JSON.parse(localStorage.getItem("abysse-academy")||"null"),r=document.
   --shadow:none; --glow:none; --bubble:rgba(255,255,255,.35);
 }
 
-/* css/app.css */
+/* css/base.css */
 /* =====================================================================
    Abysse Academy · styles (base, composants, vues)
    Toutes les couleurs viennent de tokens.css.
@@ -508,7 +508,7 @@ html:not(.ready) .shell{opacity:0}
 .diagram .d-text{font-size:14px} .diagram .d-strong{font-size:15px}
 .diagram [class^="t-"],.diagram [class*=" t-"]{font-size:14px}
 
-/* css/app-11.css */
+/* css/mise-en-page-adaptative.css */
 /* =====================================================================
    Abysse Academy 1.1 · nouveaux composants et mise en page adaptative
    Paliers : très petit (< 360 px, Fold fermé) · téléphone · grand
@@ -1546,7 +1546,7 @@ h1,h2,h3,.pagetitle{overflow-wrap:break-word}
 @container (max-width:15rem){.tile .badge{position:static;justify-self:start;max-width:100%;order:3}}
 @media (max-width:519px){.pagehead .lvchip{order:9;flex:1 1 100%;white-space:normal;justify-content:flex-start} .hide-xs{display:none}}
 
-/* css/app-20.css */
+/* css/tuteur.css */
 /* =====================================================================
    Abysse Academy 2.0 · tuteur, cours lus, parcours, progrès
    ===================================================================== */
@@ -1768,7 +1768,7 @@ a.sr-row{grid-template-columns:2.5rem minmax(0,1fr)}
 html.reduce-motion .lesson-body .sr-flash{animation:none;background:color-mix(in srgb,var(--gold) 25%,transparent)}
 .sr-box input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 
-/* css/app-22.css */
+/* css/carte-jeux.css */
 /* =====================================================================
    Abysse Academy 2.2 · carte, gardiens, boss final, mini-jeux
    ===================================================================== */
@@ -2173,7 +2173,7 @@ html.reduce-motion .bt-arena *,html.reduce-motion .bt-intro *,html.reduce-motion
 .exp2 .exp-flow li.ok p{font-weight:700}
 .reduce-motion .exp2 .exp-flow li{animation:none}
 
-/* css/app-24.css */
+/* css/themes-cours.css */
 /* =====================================================================
    Abysse Academy 2.4 · thèmes premium, cours, diagnostic, finitions
    ===================================================================== */
@@ -2809,7 +2809,7 @@ html.dc-on #view{margin-bottom:var(--dc-h,0px)}
 @media (max-width:340px){.g29-intro{grid-template-columns:minmax(0,1fr)}}
 .gl-card b,.gl-card span{overflow-wrap:anywhere;hyphens:auto}
 
-/* css/app-212.css */
+/* css/simulateur.css */
 /* =====================================================================
    Abysse Academy 2.12 · simulateur de plongée, compteurs « x / y »
    ===================================================================== */
@@ -2935,10 +2935,10 @@ html.in-session .sx-stage{height:clamp(220px,calc(100dvh - 210px),700px)}
 .gx-claim{justify-self:start;align-self:start;margin-top:4px;gap:4px;max-width:100%;text-align:left}
 .gx-claim svg{width:14px;height:14px;flex:0 0 auto}
 
-/* css/app-213.css */
+/* css/rangs-situations.css */
 /* =====================================================================
    Abysse Academy 2.13 · couleur des mises en situation selon le résultat
-   6 rangs (voir js/views/v213.js) : none, fail, meh, ok, top, legend.
+   6 rangs (voir js/views/rangs-situations.js) : none, fail, meh, ok, top, legend.
    Tout part des jetons du thème (--bad, --gold, --primary, --ok…), donc
    Abysse, Lagon, Corail, Contraste, Nacre et Minuit suivent d'eux-mêmes.
    ===================================================================== */
@@ -3027,13 +3027,13 @@ html.in-session .sx-stage{height:clamp(220px,calc(100dvh - 210px),700px)}
 .reduce-motion .tq-fx{display:none}
 @media (prefers-reduced-motion:reduce){.tq::before,.tq::after,.tq-fx i{animation:none!important}.tq-fx{display:none}}
 
-/* css/app-214.css */
+/* css/aventures.css */
 /* =====================================================================
    Abysse Academy 2.14 · aventures « wahou »
    Mer en coupe animée, ordinateur + manomètre + sécurité, phases de la
    plongée, briefing (ordre de plongée), mode Expert (chrono, vies),
    débrief (profil prévu / réel, erreurs expliquées), cartes colorées
-   selon le meilleur résultat. Logique : js/views/story.js.
+   selon le meilleur résultat. Logique : js/views/aventures.js.
    ===================================================================== */
 
 /* ---------- Scène ---------- */
@@ -3202,7 +3202,7 @@ html.in-session .sx-stage{height:clamp(220px,calc(100dvh - 210px),700px)}
 .reduce-motion .aw-stage *,.reduce-motion .aw-stage,.reduce-motion .aw-inc,.reduce-motion .aw-medal,.reduce-motion .aw-clock i{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){.aw-stage *,.aw-stage,.aw-inc,.aw-medal,.aw-clock i{animation:none!important;transition:none!important}}
 
-/* css/app-215.css */
+/* css/rendu-jeu-video.css */
 /* =====================================================================
    Abysse Academy 2.15 · rendu « jeu vidéo »
    Profondeur (plans en parallaxe, neige marine, caustiques, absorption
@@ -3769,7 +3769,7 @@ html.reduce-motion .bx-fx,html.reduce-motion .bx-crack,html.reduce-motion .bx-sh
 .bx-tele{top:44%}
 @media (max-width:520px){.bx-depth{top:100px}}
 
-/* css/app-216.css */
+/* css/formules.css */
 /* =====================================================================
    Abysse Academy 2.16 · formules lisibles, sigles cliquables, carnet de
    notes, « À retenir » aéré sur ordinateur. Couleurs : jetons du thème
@@ -4012,7 +4012,7 @@ button.nb-refbtn:hover>span{text-decoration:underline}
 .memo .fx-memo>.fx-leg[hidden]{display:none}
 .memo .fx-memo>.fx-leg small{display:inline;font-size:.76rem}
 
-/* css/app-mix.css */
+/* css/quiz-varies.css */
 /* Abysse Academy · questions à plusieurs réponses et questions croisées */
 .mx-help{margin:0 0 .5rem}
 .mx-ch .choice.mx-o.sel{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 14%,transparent);box-shadow:0 3px 0 color-mix(in srgb,var(--primary) 45%,transparent)}
@@ -4025,7 +4025,7 @@ button.nb-refbtn:hover>span{text-decoration:underline}
 .mx-ok li{margin:.15rem 0}
 .chip.mx-cross{font-weight:700}
 
-/* css/app-situ.css */
+/* css/mises-en-situation.css */
 /* =====================================================================
    Abysse Academy 2.18 · mises en situation animées (js/views/situ.js)
    ===================================================================== */
@@ -4150,9 +4150,9 @@ button.nb-refbtn:hover>span{text-decoration:underline}
 /* Onglets du cours sur petit écran : « Approfondir » tient sans déborder, même avec une police plus large */
 @media (max-width:380px){.lesson-tabs{gap:2px}.lesson-tabs button{padding-left:1px;padding-right:1px;letter-spacing:-.015em;overflow-wrap:anywhere;hyphens:auto}}
 
-/* css/app-dir.css */
+/* css/mise-en-scene.css */
 /* =====================================================================
-   Abysse Academy 2.17 · mise en scène des aventures (js/views/scene-dir.js)
+   Abysse Academy 2.17 · mise en scène des aventures (js/views/mise-en-scene.js)
    ===================================================================== */
 .dir{position:relative;display:block;height:clamp(210px,min(64vw,54vh),440px);margin:0 calc(-1*var(--sp-5)) var(--sp-1);overflow:hidden;background:#06233C;isolation:isolate;border-radius:var(--r-xl) var(--r-xl) 0 0;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .dir.end{border-radius:var(--r-lg);margin:0 0 var(--sp-3)}
@@ -4304,9 +4304,9 @@ button.nb-refbtn:hover>span{text-decoration:underline}
 .dir .aw-inc{z-index:5;top:8px;left:8px}
 .dir .aw-rec{z-index:5;top:8px;right:8px;left:auto;bottom:auto}
 
-/* css/app-224.css */
+/* css/corrections.css */
 /* =====================================================================
-   Abysse Academy 2.24 · corrections lisibles (js/views/v224.js)
+   Abysse Academy 2.24 · corrections lisibles (js/views/corrections-lisibles.js)
    « Ta réponse / Bonne réponse » côte à côte, erreurs nommées.
    ===================================================================== */
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -4421,7 +4421,7 @@ button.nb-refbtn:hover>span{text-decoration:underline}
 .rv b.cx-n{display:grid;margin-bottom:0}.rv .cx-c .cx-t,.rv .cx-l .cx-t{font-weight:400}
 ol.cx-live,ol.cx-rows{padding-left:0!important;margin-left:0!important}
 
-/* css/app-faune.css */
+/* css/faune.css */
 /* =====================================================================
    Abysse Academy 2.25 · faune et flore en photo (js/views/faune.js)
    ===================================================================== */
@@ -5465,7 +5465,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
       });
     } catch (e) {}
   }
-  /* Accès au synthé pour les sons d'ambiance (js/views/v26.js). */
+  /* Accès au synthé pour les sons d'ambiance (js/views/ambiance-sons.js). */
   fx.audio = () => { if (!AA.S.profile.sound) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); return ac; } catch (e) { return null; } };
   fx.sfx = {
     ok: () => tone([[660, .12, 0], [990, .18, .09]]),
@@ -8326,7 +8326,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   });
 })();
 
-/* js/views/story.js */
+/* js/views/aventures.js */
 /* =====================================================================
    Abysse Academy · mode aventure (moteur 2.14 « wahou »)
    Liste des aventures (#/story), groupées par niveau, et lecture d'une
@@ -9096,7 +9096,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   AA.story = { mainPath, phases, phaseOf, stage, siteOf, PAL, diverBody, fit };
 })();
 
-/* js/views/search.js */
+/* js/views/recherche-base.js */
 /* =====================================================================
    Abysse Academy · recherche globale et glossaire illustré
    - AA.search.run(texte) cherche dans les cours, le glossaire, les cartes
@@ -9930,7 +9930,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   };
 })();
 
-/* js/views/v17.js */
+/* js/views/revisions-carnet.js */
 /* =====================================================================
    Abysse Academy 1.7
    - Révisions espacées sur toutes les questions (S.qsrs)
@@ -10089,7 +10089,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   });
 })();
 
-/* js/views/v18.js */
+/* js/views/examens-fiches-oral.js */
 /* =====================================================================
    Abysse Academy 1.8
    - Examens blancs par niveau : choix du niveau et du format, barème,
@@ -10242,7 +10242,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   };
 })();
 
-/* js/views/v19.js */
+/* js/views/briefing-defis-duels.js */
 /* =====================================================================
    Abysse Academy 1.9
    - Briefing de palanquée simulé (choisir, ordonner, répondre, modèle).
@@ -10803,7 +10803,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   setTimeout(() => { try { if (AA.S) V.resetTotals(); } catch (e) {} }, 0);
 })();
 
-/* js/views/v20.js */
+/* js/views/tuteur.js */
 /* =====================================================================
    Abysse Academy 2.0 · le tuteur
    - « Cours lu » obligatoire : un quiz ne porte que sur des cours lus.
@@ -11434,13 +11434,13 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   });
 })();
 
-/* js/views/search2.js */
+/* js/views/recherche.js */
 /* =====================================================================
    Abysse Academy 2.1 · recherche repensée
    - Index : cours, passages (chaque intertitre), notions du tuteur,
      « À retenir », glossaire, flashcards, questions, outils et écrans.
    - Tolérante : accents, majuscules, pluriels, fautes de frappe (distance
-     d'édition), synonymes de plongée (content/fr/search2.js).
+     d'édition), synonymes de plongée (content/fr/recherche-synonymes.js).
    - Résultats groupés par type avec un meilleur résultat en aperçu,
      filtres par type et par niveau, statut lu / à lire, lien direct vers
      le passage (le cours défile jusqu'à l'intertitre et surligne le mot).
@@ -11745,7 +11745,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   S.reset = () => { index = null; };
 })();
 
-/* js/views/v22.js */
+/* js/views/carte-gardiens-boss.js */
 /* =====================================================================
    Abysse Academy 2.2 · onglet Carte, jeux, gardiens et boss final
    - Onglet « Carte » à part ; aller-retour Carte ↔ Cours (le bouton retour
@@ -12235,7 +12235,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
    - équipement limité : lampe (élimine une mauvaise réponse, perce l'eau
      trouble) et octopus du binôme (+50 bar, une fois) ;
    - rang S / A / B / C selon la précision et l'air restant.
-   Gardiens (mini-boss) : moteur 2.2 inchangé (js/views/v22.js).
+   Gardiens (mini-boss) : moteur 2.2 inchangé (js/views/carte-gardiens-boss.js).
    Données : content/fr/boss-fights.js. Mêmes enregistrements que
    avant (S.boss[wid] : best, tries, won, day ; + rank, air).
    Les sons ne jouent qu'avec l'ambiance « Complète » ; les effets
@@ -12823,7 +12823,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   AA.bossFx = { ATK, DIFF, PAT, SND };
 })();
 
-/* js/views/v22b.js */
+/* js/views/serie-club.js */
 /* =====================================================================
    Abysse Academy 2.2 · la flamme (série) et le Club
    - Série : calendrier lu de gauche à droite (semaines du lundi au
@@ -13067,7 +13067,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   const confirmRm = b => { if (b.dataset.sure) return true; b.dataset.sure = 1; b.classList.add("sure"); b.innerHTML = t("cl2.sure"); setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.classList.remove("sure"); b.innerHTML = AA.icon("x"); } }, 2500); return false; };
 })();
 
-/* js/views/v22c.js */
+/* js/views/espace-jeux-visite.js */
 /* =====================================================================
    Abysse Academy 2.2 · espace Jeux et visite guidée
    - Aquarium, aventures, quêtes du jour, défis de la semaine et événements
@@ -13242,7 +13242,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   AA.view("tour", { tab: "profile", render(el) { el.innerHTML = ""; AA.router.go("home", undefined, true); setTimeout(() => TO.start(0), 350); } });
 })();
 
-/* js/views/v22d.js */
+/* js/views/reprise-session.js */
 /* =====================================================================
    Abysse Academy 2.2.2 (2.2.5) · reprendre là où on s'était arrêté
    Une série en cours (positionnement, examen blanc, quiz d'un cours,
@@ -13363,7 +13363,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   AA.store.reset = async function () { ls.del(); return rs0.apply(this, arguments); };
 })();
 
-/* js/views/v23.js */
+/* js/views/explique-moi.js */
 /* =====================================================================
    Abysse Academy 2.3 · « Explique-moi » refait
    - Plus aucun défilement automatique : l'élève avance avec Suite / Retour
@@ -13512,7 +13512,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   AA.explainMe._parts = { sections, bestSection, words };
 })();
 
-/* js/views/v24.js */
+/* js/views/themes-cours-premium.js */
 /* =====================================================================
    Abysse Academy 2.4
    - Thèmes : Nacre (clair premium), Minuit (sombre premium), Automatique
@@ -13672,7 +13672,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   };
 })();
 
-/* js/views/v25.js */
+/* js/views/examen-blanc-complet.js */
 /* =====================================================================
    Abysse Academy 2.5 · examen blanc complet
    - Chaque thème du niveau est interrogé, lu ou pas (comme le jour J).
@@ -13816,7 +13816,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   });
 })();
 
-/* js/views/v26.js */
+/* js/views/ambiance-sons.js */
 /* =====================================================================
    Abysse Academy 2.6 · ambiance plongée
    - Verdict visuel toujours affiché en même temps que le son (fx.verdict).
@@ -14164,7 +14164,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   }
 })();
 
-/* js/views/v27.js */
+/* js/views/maitrise.js */
 /* =====================================================================
    2.7.0 · Maîtrise exigeante et expliquée.
    Une notion n'est « solide » qu'avec des preuves : cours lu, au moins
@@ -14384,7 +14384,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   };
 })();
 
-/* js/views/aquarium2.js */
+/* js/views/aquarium-vivant.js */
 /* =====================================================================
    2.7.1 · Aquarium vivant.
    Les habitants nagent en JavaScript (plus de trajets CSS en boucle) :
@@ -14605,7 +14605,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   addEventListener("hashchange", () => { if (!/^#\/aquarium/.test(location.hash)) stop(); });
 })();
 
-/* js/views/v28.js */
+/* js/views/hors-ligne-parcours.js */
 /* =====================================================================
    2.8.0 · Retours après un vol (hors ligne) et parcours guidé.
    - Hors ligne : bandeau clair tant qu'il n'y a pas de réseau (progression
@@ -14868,7 +14868,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-calc]"); if (!b) return; e.preventDefault(); AA.calc.open({ q: b.dataset.calcQ || "", from: b }); });
 })();
 
-/* js/views/v29.js */
+/* js/views/confort-brevet-blanc.js */
 /* =====================================================================
    Abysse Academy 2.9 · confort et ambiance
    - Sauvegarde : copie locale aussi en quittant l'appli, rappel d'export
@@ -15065,7 +15065,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   }
 })();
 
-/* js/views/games29.js */
+/* js/views/mises-en-situation.js */
 /* =====================================================================
    Abysse Academy 2.9 · cinq mises en situation dans l'espace Jeux
    - Palier en direct : remonter au bon rythme, respecter le plafond et
@@ -15458,7 +15458,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   }
 })();
 
-/* js/views/v291.js */
+/* js/views/questions-variees.js */
 /* =====================================================================
    Abysse Academy 2.9.1 · questions moins répétitives, formats variés
    - Mémoire des questions servies (AA.S.recentQ, 150 dernières) : les
@@ -15513,7 +15513,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   }
 })();
 
-/* js/views/epic.js */
+/* js/views/combats-epiques.js */
 /* =====================================================================
    Abysse Academy 2.10 · combats et aventures épiques
    Combats (boss et gardiens) :
@@ -15748,7 +15748,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   }
 })();
 
-/* js/views/v211.js */
+/* js/views/maitrise-lisible-boss.js */
 /* =====================================================================
    2.11.0 · Maîtrise lisible, niveau bouclé avant le boss.
    - Les 3 étapes d'un thème (lire, s'entraîner, gardien) ouvrent la
@@ -15918,7 +15918,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   AA.router.start = function () { try { tagQuests(); fixHelp(); } catch (e) { console.error(e); } return st0.apply(this, arguments); };
 })();
 
-/* js/views/v212.js */
+/* js/views/simulateur-plongee.js */
 /* =====================================================================
    Abysse Academy 2.12
    1. Simulateur de plongée (remplace « Palier en direct », route #/palier)
@@ -16583,7 +16583,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   });
 })();
 
-/* js/views/v213.js */
+/* js/views/rangs-situations.js */
 /* =====================================================================
    Abysse Academy 2.13 · couleur des mises en situation selon le résultat
    Chaque bouton de mise en situation (tuiles « Mises en situation » de
@@ -16599,7 +16599,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
      5     legend  Légendaire           sans faute + un exploit propre au jeu
 
    Exploits (rang 5) et calcul de p : voir TIER_RULES plus bas, repris
-   mot pour mot dans la légende de l'appli (content/fr/tier213.js).
+   mot pour mot dans la légende de l'appli (content/fr/rangs-situations.js).
    Stockage : AA.S.games[jeu].tq = { p, lg, n, run, by: { [sous-id]: {…} } }.
    Les parties jouées avant 2.13 (aucun tq) sont relues depuis les records.
    La couleur n'est jamais seule : icône + libellé écrits sur le bouton.
@@ -16741,7 +16741,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   }
 })();
 
-/* js/views/v215.js */
+/* js/views/rendu-jeu-video.js */
 /* =====================================================================
    Abysse Academy 2.15 · rendu « jeu vidéo »
    - AA.x3 : parallaxe (souris, gyroscope), cartes qui s'inclinent,
@@ -16927,7 +16927,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   if (V.story) { const r0 = V.story.render; V.story.render = function (el, args) { const out = r0.call(this, el, args); ask(); return out; }; }
 })();
 
-/* js/views/v216.js */
+/* js/views/formules-sigles-notes.js */
 /* =====================================================================
    Abysse Academy 2.16
    - Formules lisibles : blocs .formula (ligne par ligne, membre de gauche
@@ -17675,7 +17675,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   F.flushNow = () => { if (raf) { cancelAnimationFrame(raf); flush(); } };
 })();
 
-/* js/views/quizmix.js */
+/* js/views/quiz-varies.js */
 /* =====================================================================
    Abysse Academy · quiz plus variés et plus complets
    - Questions à plusieurs bonnes réponses (type "multi") : on coche tout
@@ -17691,7 +17691,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
    - brevet blanc : 2 à 4 croisées et 1 à 2 à plusieurs réponses ;
    - gardiens et boss : questions croisées dans le tirage (QCM).
    Sous window.AA_PLAIN (anciens tests en QCM), rien n'est injecté.
-   Contenu : content/fr/quiz-mix.js (C.mix).
+   Contenu : content/fr/quiz-varies.js (C.mix).
    ===================================================================== */
 (function () {
   "use strict";
@@ -17910,7 +17910,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   });
 })();
 
-/* js/views/scene-dir.js */
+/* js/views/mise-en-scene.js */
 /* =====================================================================
    Abysse Academy 2.17 · mise en scène des aventures (AA.dir)
    La scène animée raconte ce que dit le texte : chaque scène montre les
@@ -18698,7 +18698,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   }
 })();
 
-/* js/views/v224.js */
+/* js/views/corrections-lisibles.js */
 /* =====================================================================
    Abysse Academy 2.24 · corrections lisibles
    AA.fix fabrique les corrections visuelles communes, pour ne plus
@@ -19886,7 +19886,7 @@ AA.i18n.add("fr", {
   "nb.theQ": "La question", "nb.why": "Pourquoi", "nb.toLesson": "Revoir le cours",
   "nb.seeAll": "Voir les {n} notes", "nb.sideEmpty": "Sélectionne un passage pour le noter, ou touche + (raccourci N).",
   "nb.tileS": "{n} note(s), recherche et export", "nb.tileS0": "Notes de cours et de questions",
-  /* 2.24 · corrections lisibles (js/views/v224.js) */
+  /* 2.24 · corrections lisibles (js/views/corrections-lisibles.js) */
     "cx.you": "Ta réponse", "cx.right": "Bonne réponse", "cx.n": "N°",
     "cx.okRow": "Bien placé", "cx.free": "ordre libre",
     "cx.swap": "inversé avec n°{n}", "cx.move": "à mettre en n°{n}", "cx.trap": "geste à ne pas faire",
@@ -20201,7 +20201,7 @@ AA.content.module({
 /* content/fr/n2.js */
 /* Abysse Academy · contenu FR · Monde N2 et PA20
    Format : voir CONTRIBUTING.md. Le HTML des cours utilise les classes
-   callout ex / trap / check, formula, tbl (voir css/app.css). */
+   callout ex / trap / check, formula, tbl (voir css/base.css). */
 AA.content.module({
   id: "pression", world: "n2", depth: "−3 m", icon: "gauge", diagram: "pression",
   title: "Pression",
@@ -21026,7 +21026,7 @@ AA.content.module({
 /* content/fr/rifap.js */
 /* Abysse Academy · contenu FR · Monde RIFAP
    Format : voir CONTRIBUTING.md. Le HTML des cours utilise les classes
-   callout ex / trap / check, formula, tbl (voir css/app.css). */
+   callout ex / trap / check, formula, tbl (voir css/base.css). */
 AA.content.module({
   id: "r-role", world: "rifap", depth: "Récif 1", icon: "buoy",
   title: "Le RIFAP",
@@ -21171,7 +21171,7 @@ AA.content.module({
 /* content/fr/e1.js */
 /* Abysse Academy · contenu FR · Monde Initiateur (E1)
    Format : voir CONTRIBUTING.md. Le HTML des cours utilise les classes
-   callout ex / trap / check, formula, tbl (voir css/app.css). */
+   callout ex / trap / check, formula, tbl (voir css/base.css). */
 AA.content.module({
   id: "e2-role", world: "e1", depth: "Île 1", icon: "teach",
   title: "Le rôle de l’initiateur",
@@ -21689,7 +21689,7 @@ AA.content.module({
 /* content/fr/cards.js */
 /* Abysse Academy · contenu FR · Flashcards
    Format : voir CONTRIBUTING.md. Le HTML des cours utilise les classes
-   callout ex / trap / check, formula, tbl (voir css/app.css). */
+   callout ex / trap / check, formula, tbl (voir css/base.css). */
 /* id stable : ne pas renuméroter. m = module lié (la carte apparaît quand il est ouvert). */
 AA.content.addCards([
   {"id":"c0","m":"pression","f":"Pression absolue à une profondeur d en mer ?","b":"P abs = 1 + d/10 (bar)"},
@@ -21755,7 +21755,7 @@ AA.content.addCards([
 /* content/fr/computer.js */
 /* Abysse Academy · contenu FR · Mode ordinateur
    Format : voir CONTRIBUTING.md. Le HTML des cours utilise les classes
-   callout ex / trap / check, formula, tbl (voir css/app.css). */
+   callout ex / trap / check, formula, tbl (voir css/base.css). */
 /* scr : ce qu'affiche l'écran (d profondeur, max, t durée, ndl, stop, deco, bar flèches de vitesse 0-5, tank, alarm, dual). */
 AA.content.addComputer([
   {"scr":{"d":"25.3","max":"25.8","t":"31","ndl":"2","bar":3,"tank":120},"q":"Ton ordinateur affiche ce temps restant sans palier (NDL). Que fais-tu ?","c":["Tu continues 10 min","Tu préviens la palanquée et entames la remontée","Tu descends un peu","Tu l’éteins"],"a":1,"e":"À 2 min de la limite sans palier, on remonte : sinon un palier obligatoire va apparaître."},
@@ -21772,7 +21772,7 @@ AA.content.addComputer([
 /* content/fr/scenarios.js */
 /* Abysse Academy · contenu FR · Scénarios d’accident
    Format : voir CONTRIBUTING.md. Le HTML des cours utilise les classes
-   callout ex / trap / check, formula, tbl (voir css/app.css). */
+   callout ex / trap / check, formula, tbl (voir css/base.css). */
 /* Chaque étape : q, c = [[texte, bon (1/0), explication]]. */
 AA.content.addScenarios([
  {
@@ -22124,7 +22124,7 @@ AA.content.addScenarios([
   });
 })();
 
-/* content/fr/generators-plus.js */
+/* content/fr/generators-niveaux.js */
 /* Abysse Academy · contenu FR · Calculs dynamiques des nouveaux niveaux
    Chaque générateur fabrique une question différente à chaque fois. */
 (function () {
@@ -22568,7 +22568,7 @@ AA.content.addGlossary([
   { id: "lacher", t: "Lâcher d’embout", alt: ["vidage de masque"], d: "Exercices de base : retirer et reprendre son embout, vider son masque. Ils préparent à gérer les incidents calmement.", m: "e2-seance", art: "o2" }
 ]);
 
-/* content/fr/story.js */
+/* content/fr/aventures.js */
 /* Abysse Academy · contenu FR · Mode histoire
    Une aventure = des scènes (nodes). Chaque scène a une profondeur (le fond
    marin s'adapte), un texte et des choix. Un choix : t (texte), ok (1 bon,
@@ -22883,7 +22883,7 @@ Object.assign(AA.content.help, {
     html: `<p>Toutes les notions « À retenir » d’un niveau sur quelques pages : formules, points clés, pièges et, si tu veux, les schémas.</p><p><b>Imprimer</b> ouvre l’impression : choisis « Enregistrer en PDF » pour garder un PDF. <b>Télécharger</b> garde un fichier que tu peux ouvrir et imprimer plus tard, même sans l’appli.</p>` }
 });
 
-/* content/fr/lessons-plus.js */
+/* content/fr/complements-cours.js */
 /* =====================================================================
    Abysse Academy · compléments des cours (1.4)
    - Schémas animés réutilisés par les nouveaux mondes (même physique).
@@ -23797,7 +23797,7 @@ Object.assign(AA.content.help, {
   Object.keys(DIAG).forEach(id => { const m = C.byId[id]; if (m && !m.diagram) m.diagram = DIAG[id]; });
 })();
 
-/* content/fr/deep-audit.js */
+/* content/fr/audit-cours.js */
 /* =====================================================================
    Abysse Academy · contenu FR · Audit des cours (1.6)
    Après l'audit de tous les thèmes : chaque cours reçoit une partie
@@ -24016,7 +24016,7 @@ Object.assign(AA.content.help, {
     "nx-pratique": ["nxmod", "nxbest"], "r-cas": ["ro2"], "r-alerte": ["ro2"], regles: ["prof"] });
 })();
 
-/* content/fr/v19.js */
+/* content/fr/briefing-defis-saison.js */
 /* Abysse Academy · contenu FR · 1.9
    Briefing de palanquée simulé, atelier plongées successives, nouveaux cas
    du mode ordinateur, défis de la semaine, événements de saison.
@@ -24143,7 +24143,7 @@ Object.assign(AA.content.help, {
   });
 })();
 
-/* content/fr/v20.js */
+/* content/fr/structure-pedagogique.js */
 /* =====================================================================
    Abysse Academy 2.0 · structure pédagogique
    - Prérequis entre cours (ordre logique vers l'examen blanc).
@@ -24491,7 +24491,7 @@ Object.assign(AA.content.help, {
   });
 })();
 
-/* content/fr/v20-art.js */
+/* content/fr/illustrations-animees.js */
 /* =====================================================================
    Abysse Academy 2.0 · illustrations animées
    - Signes de plongée animés (cours N1 « Signes et communication »).
@@ -24626,7 +24626,7 @@ Object.assign(AA.content.help, {
   add("environnement", "Faune et flore en images", "faune-med");
 })();
 
-/* content/fr/search2.js */
+/* content/fr/recherche-synonymes.js */
 /* =====================================================================
    Abysse Academy 2.1 · recherche : synonymes de plongée et textes
    Chaque groupe réunit des mots équivalents : chercher l'un trouve les autres.
@@ -24697,7 +24697,7 @@ Object.assign(AA.content.help, {
   });
 })();
 
-/* content/fr/v22.js */
+/* content/fr/textes-carte-jeux-boss.js */
 /* =====================================================================
    Abysse Academy 2.2 · textes : onglet Carte, jeux, gardiens et boss
    ===================================================================== */
@@ -24758,7 +24758,7 @@ Object.assign(AA.content.help, {
   );
 })();
 
-/* content/fr/v22b.js */
+/* content/fr/textes-serie-club.js */
 /* =====================================================================
    Abysse Academy 2.2 · textes : la flamme (série) et le Club
    ===================================================================== */
@@ -26956,7 +26956,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   });
 })();
 
-/* content/fr/enrich-24.js */
+/* content/fr/cours-enrichis.js */
 /* =====================================================================
    Abysse Academy 2.4 · Cours enrichis
    Un exemple concret (situation réelle, chiffres, décision) pour chaque
@@ -27051,7 +27051,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
     `<li style="--i:${i}"><span class="hf-n">${i + 1}</span><span class="hf-b"><b>${esc(title)}</b>${det ? `<span>${esc(det)}</span>` : ""}</span></li>`).join("")}</ol><figcaption>${cap}</figcaption></figure>`;
 })();
 
-/* content/fr/q25.js */
+/* content/fr/questions-complementaires.js */
 /* =====================================================================
    Abysse Academy 2.5 · questions complémentaires
    Découverte et N1 passent à 12 questions par thème, les thèmes N2 les
@@ -27131,7 +27131,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   ]);
 })();
 
-/* content/fr/qcm-audit.js */
+/* content/fr/audit-qcm.js */
 /* =====================================================================
    Abysse Academy 2.2.4 · audit des QCM
    Les mauvaises réponses deviennent de vraies erreurs d'élève : valeurs
@@ -29521,7 +29521,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   };
 })();
 
-/* content/fr/story-audit.js */
+/* content/fr/aventures-audit.js */
 /* =====================================================================
    Abysse Academy 2.2.5 · aventures plus exigeantes
    Avant : la bonne réaction était toujours la première et la plus longue,
@@ -29742,7 +29742,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   }
 })();
 
-/* content/fr/stories-24.js */
+/* content/fr/aventures-par-role.js */
 /* Abysse Academy · contenu FR · Aventures 2.4
    Une aventure complète par niveau et par rôle : baptisé, encadré, autonome,
    plongeur profond, guide, initiateur, moniteur, secouriste, nitrox.
@@ -30786,7 +30786,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   C.siglesOk = ["OK", "PAS", "ET", "NE", "NON", "OUI", "SAUF", "FAUX", "VRAI", "JAMAIS", "TOUJOURS", "NO", "FLY", "SAFETY", "STOP", "PA", "PE"];
 })();
 
-/* content/fr/games29.js */
+/* content/fr/mises-en-situation.js */
 /* =====================================================================
    Abysse Academy 2.9 · contenus des mises en situation (mini-jeux)
    Chasse aux erreurs, signes sous l'eau, incidents en direct.
@@ -30915,7 +30915,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   ];
 })();
 
-/* content/fr/games211.js */
+/* content/fr/chasse-erreurs.js */
 /* =====================================================================
    Abysse Academy 2.11 · Chasse aux erreurs, version exigeante.
    Chaque scène a une réserve d'erreurs (bad) et de leurres plausibles
@@ -31080,7 +31080,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   G.scenes.forEach(s => { s.items = s.bad.map(x => [x[0], 1, x[1], x[2]]).concat(s.ok.map(x => [x[0], 0, x[1], x[2]])); });
 })();
 
-/* content/fr/stories-29.js */
+/* content/fr/aventure-plongee-guidee.js */
 /* Abysse Academy · contenu FR · Aventure 2.9 : la plongée guidée
    Une plongée complète, du briefing à la sortie, encadrée par une guide
    de palanquée jusqu'à 30 m (prérogative PE40 du N2). La profondeur de
@@ -31155,7 +31155,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   });
 })();
 
-/* content/fr/qcm-audit29.js */
+/* content/fr/audit-qcm-indices.js */
 /* =====================================================================
    Abysse Academy 2.9.1 · audit des questions, tous modes
    1. Indice « seulement / jamais » : quand seules les mauvaises réponses
@@ -31258,7 +31258,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   C.audit291 = { CH: Object.keys(CH), RW: Object.keys(RW) };
 })();
 
-/* content/fr/sim212.js */
+/* content/fr/simulateur-missions.js */
 /* =====================================================================
    Abysse Academy 2.12 · Simulateur de plongée (remplace « Palier en
    direct ») et textes associés.
@@ -31361,10 +31361,10 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   });
 })();
 
-/* content/fr/tier213.js */
+/* content/fr/rangs-situations.js */
 /* =====================================================================
    Abysse Academy 2.13 · couleur des mises en situation selon le résultat
-   Libellés des 6 états, seuils et exploits (logique : js/views/v213.js).
+   Libellés des 6 états, seuils et exploits (logique : js/views/rangs-situations.js).
    ===================================================================== */
 (function () {
   "use strict";
@@ -31391,7 +31391,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   });
 })();
 
-/* content/fr/stories-214.js */
+/* content/fr/aventures-n2-wahou.js */
 /* =====================================================================
    Abysse Academy 2.14 · aventures « wahou »
    - Textes de l'interface (briefing, ordinateur, mode Expert, débrief).
@@ -31601,7 +31601,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   }
 })();
 
-/* content/fr/stories-215.js */
+/* content/fr/aventures-sites-roles.js */
 /* =====================================================================
    Abysse Academy 2.15 · aventures « jeu vidéo »
    - Sites de plongée (mer, tombant, épave, grotte, dérive, lac, fosse) :
@@ -32046,14 +32046,14 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
    dialogues, un secours en direct ou un calcul, une erreur qui revient
    plus tard, et le gardien qui se rapproche scène après scène jusqu'au
    face-à-face. Chaque scène porte sa mise en scène (champ « st », voir
-   js/views/scene-dir.js) : lieu, personnages, situation, résolution.
+   js/views/mise-en-scene.js) : lieu, personnages, situation, résolution.
    Personnages et lieux inventés. Règles : Code du sport et cursus FFESSM.
    Les identifiants de départ (q1) et de fin (end) sont gardés.
    ===================================================================== */
 (function () {
   "use strict";
   const C = AA.content;
-  /* Textes de la mise en scène (js/views/scene-dir.js) */
+  /* Textes de la mise en scène (js/views/mise-en-scene.js) */
   AA.i18n.add("fr", {
     "dir.me": "Toi", "dir.boat": "hors champ", "dir.skip": "Réplique suivante",
     "dir.ev.air": "Panne d’air", "dir.ev.flow": "Débit continu", "dir.ev.panic": "Panique", "dir.ev.breath": "Essoufflement", "dir.ev.narco": "Narcose",
@@ -32586,7 +32586,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   });
 })();
 
-/* content/fr/stage-dir.js */
+/* content/fr/mise-en-scene.js */
 /* Abysse Academy 2.17 : mise en scène des aventures (réglages scène par scène).
    s.stage.z : décor par défaut des scènes en surface ; n.st : champs lus par AA.dir.spec
    (z, who, add, a, ev, ok, fx, props, cr, boss, cap, say, far, lie). */
@@ -32726,7 +32726,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   };
 })();
 
-/* content/fr/quiz-mix.js */
+/* content/fr/quiz-varies.js */
 /* =====================================================================
    Abysse Academy · questions croisées (plusieurs cours à la fois)
    Une question croisée relie des cours différents d'un même niveau :
@@ -32866,7 +32866,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
    cours, pas un seul fait. Juste seulement si rien ne manque et rien
    n'est en trop. Les mauvaises propositions sont des erreurs plausibles.
    Une par série de thème (hors AA_PLAIN), 1 à 2 au brevet blanc.
-   Registre : content/fr/quiz-mix.js. Identifiants « mu-<thème>-<n> »,
+   Registre : content/fr/quiz-varies.js. Identifiants « mu-<thème>-<n> »,
    jamais réutilisés. Contenus « À faire valider » auprès de ton moniteur.
    ===================================================================== */
 (function () {
@@ -32965,7 +32965,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   ]);
 })();
 
-/* content/fr/qcm-audit-mix.js */
+/* content/fr/audit-quiz-varies.js */
 /* =====================================================================
    Abysse Academy · audit des quiz : réponses moins devinables, moins de
    répétitions, aventures plus exigeantes
@@ -33111,7 +33111,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   ((C.games29 || {}).incidents || []).forEach(inc => (GP[inc.id] || []).forEach(([old, t, e]) => inc.steps.forEach(st => { const ch = st.c.find(c => !c.ok && String(c.t).startsWith(old)); if (ch) { ch.t = t; ch.e = e; } })));
 })();
 
-/* content/fr/cours-218.js */
+/* content/fr/complements-cours-n2.js */
 /* =====================================================================
    Abysse Academy 2.18 · contenu FR · compléments de cours
    Ce que l'audit des cours a trouvé manquant ou trop rapide :

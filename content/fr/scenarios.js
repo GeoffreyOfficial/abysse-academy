@@ -1,6 +1,6 @@
 /* Abysse Academy · contenu FR · Scénarios d’accident
    Format : voir CONTRIBUTING.md. Le HTML des cours utilise les classes
-   callout ex / trap / check, formula, tbl (voir css/app.css). */
+   callout ex / trap / check, formula, tbl (voir css/base.css). */
 /* Chaque étape : q, c = [[texte, bon (1/0), explication]]. */
 AA.content.addScenarios([
  {

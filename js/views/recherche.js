@@ -3,7 +3,7 @@
    - Index : cours, passages (chaque intertitre), notions du tuteur,
      « À retenir », glossaire, flashcards, questions, outils et écrans.
    - Tolérante : accents, majuscules, pluriels, fautes de frappe (distance
-     d'édition), synonymes de plongée (content/fr/search2.js).
+     d'édition), synonymes de plongée (content/fr/recherche-synonymes.js).
    - Résultats groupés par type avec un meilleur résultat en aperçu,
      filtres par type et par niveau, statut lu / à lire, lien direct vers
      le passage (le cours défile jusqu'à l'intertitre et surligne le mot).

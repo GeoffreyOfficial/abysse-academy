@@ -1,6 +1,6 @@
 /* Abysse Academy · contenu FR · Monde Initiateur (E1)
    Format : voir CONTRIBUTING.md. Le HTML des cours utilise les classes
-   callout ex / trap / check, formula, tbl (voir css/app.css). */
+   callout ex / trap / check, formula, tbl (voir css/base.css). */
 AA.content.module({
   id: "e2-role", world: "e1", depth: "Île 1", icon: "teach",
   title: "Le rôle de l’initiateur",

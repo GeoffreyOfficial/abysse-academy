@@ -1,6 +1,6 @@
 /* =====================================================================
    Abysse Academy 2.13 · couleur des mises en situation selon le résultat
-   Libellés des 6 états, seuils et exploits (logique : js/views/v213.js).
+   Libellés des 6 états, seuils et exploits (logique : js/views/rangs-situations.js).
    ===================================================================== */
 (function () {
   "use strict";

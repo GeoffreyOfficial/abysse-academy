@@ -1,6 +1,6 @@
 /* Abysse Academy · contenu FR · Mode ordinateur
    Format : voir CONTRIBUTING.md. Le HTML des cours utilise les classes
-   callout ex / trap / check, formula, tbl (voir css/app.css). */
+   callout ex / trap / check, formula, tbl (voir css/base.css). */
 /* scr : ce qu'affiche l'écran (d profondeur, max, t durée, ndl, stop, deco, bar flèches de vitesse 0-5, tank, alarm, dual). */
 AA.content.addComputer([
   {"scr":{"d":"25.3","max":"25.8","t":"31","ndl":"2","bar":3,"tank":120},"q":"Ton ordinateur affiche ce temps restant sans palier (NDL). Que fais-tu ?","c":["Tu continues 10 min","Tu préviens la palanquée et entames la remontée","Tu descends un peu","Tu l’éteins"],"a":1,"e":"À 2 min de la limite sans palier, on remonte : sinon un palier obligatoire va apparaître."},

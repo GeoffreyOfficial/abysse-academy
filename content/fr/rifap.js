@@ -1,6 +1,6 @@
 /* Abysse Academy · contenu FR · Monde RIFAP
    Format : voir CONTRIBUTING.md. Le HTML des cours utilise les classes
-   callout ex / trap / check, formula, tbl (voir css/app.css). */
+   callout ex / trap / check, formula, tbl (voir css/base.css). */
 AA.content.module({
   id: "r-role", world: "rifap", depth: "Récif 1", icon: "buoy",
   title: "Le RIFAP",

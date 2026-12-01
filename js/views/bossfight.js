@@ -17,7 +17,7 @@
    - équipement limité : lampe (élimine une mauvaise réponse, perce l'eau
      trouble) et octopus du binôme (+50 bar, une fois) ;
    - rang S / A / B / C selon la précision et l'air restant.
-   Gardiens (mini-boss) : moteur 2.2 inchangé (js/views/v22.js).
+   Gardiens (mini-boss) : moteur 2.2 inchangé (js/views/carte-gardiens-boss.js).
    Données : content/fr/boss-fights.js. Mêmes enregistrements que
    avant (S.boss[wid] : best, tries, won, day ; + rank, air).
    Les sons ne jouent qu'avec l'ambiance « Complète » ; les effets

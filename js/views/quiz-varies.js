@@ -13,7 +13,7 @@
    - brevet blanc : 2 à 4 croisées et 1 à 2 à plusieurs réponses ;
    - gardiens et boss : questions croisées dans le tirage (QCM).
    Sous window.AA_PLAIN (anciens tests en QCM), rien n'est injecté.
-   Contenu : content/fr/quiz-mix.js (C.mix).
+   Contenu : content/fr/quiz-varies.js (C.mix).
    ===================================================================== */
 (function () {
   "use strict";
