@@ -76,7 +76,7 @@
     { k: "home", route: "home", sel: "#view .card" },
     { k: "cours", route: () => "cours/" + goal(), sel: '.tabbar [data-tab="cours"]' },
     { k: "lesson", route: () => "lesson/" + ((C.inWorld(goal())[0] || C.modules[0]).id), sel: "#view .lesson-tabs" },
-    { k: "map", route: () => "map/" + goal(), sel: '.tabbar [data-tab="map"]' },
+    { k: "map", route: () => "map/" + goal(), sel: "#view .pc-seg" },
     { k: "train", route: "train", sel: "#view .tiles" },
     { k: "jeux", route: () => "jeux/" + goal(), sel: '.tabbar [data-tab="train"]' },
     { k: "story", route: "story", sel: "#view .story-card" },

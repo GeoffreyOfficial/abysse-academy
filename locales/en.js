@@ -871,3 +871,6 @@ AA.i18n.add("en", {
 AA.i18n.add("en", {
   "lang.notYet": "Not translated yet: lesson shown in French", "lang.partial": "Interface in English · lessons being translated", "lang.name.fr": "Français", "lang.name.en": "English"
 });
+AA.i18n.add("en", {
+  "pc.title": "Learning path", "pc.view": "Path view", "pc.list": "List", "pc.map": "Map", "pc.more": "More from your tutor"
+});

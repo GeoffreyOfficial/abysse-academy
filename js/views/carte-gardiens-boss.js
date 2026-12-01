@@ -18,8 +18,8 @@
   const store = () => { const s = S(); s.minis = s.minis || {}; s.boss = s.boss || {}; s.games = s.games || {}; return s; };
 
   /* ---------- Onglet Carte et allers-retours ---------- */
-  ui.TABS = [["home", "home"], ["cours", "book"], ["map", "map"], ["train", "train"], ["progres", "chart"], ["profile", "user"]];
-  ["map", "boss", "gardien"].forEach(n => { if (V[n]) V[n].tab = "map"; });
+  ui.TABS = [["home", "home"], ["cours", "map"], ["train", "train"], ["progres", "chart"], ["profile", "user"]];
+  ["map", "boss", "gardien"].forEach(n => { if (V[n]) V[n].tab = "cours"; });
   ["jeux", "paires", "vraifaux"].forEach(n => { if (V[n]) V[n].tab = "train"; });
   GM.from = "cours";
   const wrap = (name, fn) => { const v = V[name]; if (!v) return; const r = v.render; v.render = (el, args) => { r(el, args); try { fn(el, args || []); } catch (e) { console.error(e); } }; };

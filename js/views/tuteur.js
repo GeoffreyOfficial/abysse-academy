@@ -419,7 +419,7 @@
       const s = S(), P = s.profile, wid = G.goalWorld(), W = C.worldById[wid], WI = T.worldInfo(wid);
       const hr = new Date().getHours(), hello = t(hr < 5 ? "home.night" : hr < 18 ? "home.hello" : "home.evening", { name: esc(P.name || t("home.diver")) });
       const dx = G.daysToExam(), st = G.streak(), line = dx != null && dx >= 0 ? t("home.examIn", { n: dx }) : st ? t("home.streak", { n: st }) : t("home.first");
-      const acts = (T._acts = T.actions()), a0 = acts[0], rest = acts.slice(1, 4), gaps = T.gaps().slice(0, 3), anyRead = C.modules.some(m => activeMod(m.id));
+      const acts = (T._acts = T.actions()), a0 = acts[0], gaps = T.gaps().slice(0, 3), anyRead = C.modules.some(m => activeMod(m.id));
       el.innerHTML = `
         <header class="hello has-ava"><a class="ava-link" href="#/profile" aria-label="${t("tab.profile")}">${AA.avatar.mine("md")}</a><div><h1>${hello}</h1><p>${line}</p></div></header>
         ${AA.pathView && AA.pathView.homeCard ? AA.pathView.homeCard() : ""}
@@ -428,7 +428,6 @@
         ${a0 ? `<section class="card tu-next" style="--wc:var(${W.color})"><div class="row between"><p class="eyebrow">${t("tu.next")}</p>${AA.helpBtn("tuteur")}</div>
           <div class="tu-next-main"><span class="orb">${AA.icon(a0.ic)}</span><div class="grow"><h2 class="tu-next-t">${esc(a0.t)}</h2><p class="small muted">${esc(a0.s)}</p></div></div>
           <button class="btn block" data-tuact="0">${AA.icon("play")} ${t("tu.a.go")}</button></section>` : ""}
-        ${rest.length ? `<div class="section-title"><h3>${t("tu.then")}</h3></div><div class="stack tu-then">${rest.map((a, i) => `<button class="card tu-act" data-tuact="${i + 1}"><span class="medal">${AA.icon(a.ic)}</span><span class="grow"><b>${esc(a.t)}</b><span class="small muted">${esc(a.s)}</span></span>${AA.icon("next")}</button>`).join("")}</div>` : ""}
         ${anyRead ? `<section class="card tu-today"><div><b>${t("tu.todayT")}</b><p class="small muted">${t("tu.todayS")}</p></div><button class="btn ghost block" data-tusession>${AA.icon("compass")} ${t("tu.todayBtn")}</button></section>` : ""}
         </div><aside class="col-side">
         <section class="card tu-where" style="--wc:var(${W.color})"><div class="row between"><p class="eyebrow">${t("tu.where")}</p>${AA.helpBtn("maitrise")}</div>

@@ -8,7 +8,7 @@
 AA.i18n.add("en", {
   "hud.nextRank": "new rank at level {l}",
   "tu.examPassXp": "Mock exam passed: +{n} XP and a trophy for this level!",
-  "tab.cours": "Lessons",
+  "tab.cours": "Path",
   "tab.progres": "Progress",
   "tu.ok": "Got it",
   "lesson.tab.moniteur": "My notes",

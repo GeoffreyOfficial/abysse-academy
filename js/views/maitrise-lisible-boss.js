@@ -144,9 +144,7 @@
   wrap("home", () => {
     const c = document.getElementById("epadv"); if (!c || !c.classList.contains("boss")) return;
     const a = u.$("a.btn", c), sid = a && (a.getAttribute("href") || "").split("/")[2], q = sid && C.storyById[sid]; if (!q || !prepLock(q.world)) return;
-    const n = G.prepLeft(q.world).length, p = u.$("p.small", c);
-    if (p) p.textContent = t("pq.homeS", { n, b: bossName(q.world) });
-    a.innerHTML = `${AA.icon("lock")} ${t("pq.see", { n })}`; a.classList.remove("gold"); a.classList.add("ghost");
+    c.remove(); /* 2.33 : une quête qu'on ne peut pas encore faire n'encombre pas l'accueil */
   });
   /* Jeux : tuile de la quête verrouillée. */
   wrap("jeux", () => {

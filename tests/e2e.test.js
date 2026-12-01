@@ -706,7 +706,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         await p.goto(URL + "#/boss/n2"); await p.waitForTimeout(400);
         ok(await p.evaluate(() => !!document.querySelector(".pq-bosslock") && !document.querySelector("#btGo") && !document.querySelector(".bt-quest")), "boss : verrou « niveau pas bouclé » avant même l’aventure");
         await p.goto(URL + "#/home"); await p.waitForTimeout(400);
-        ok(await p.evaluate(() => { const a = document.querySelector("#epadv a[href='#/story/boss-n2']"); return !!a && a.classList.contains("ghost"); }), "accueil : la quête du boss affiche ce qu’il reste");
+        ok(await p.evaluate(() => !document.querySelector("#epadv.boss") && !document.querySelector(".tu-then")), "accueil : pas de quête du boss verrouillée ni de rubrique « Ensuite »");
         await p.goto(URL + "#/story"); await p.waitForTimeout(400); await p.evaluate(() => document.querySelector("[data-s='boss-n2']").click()); await p.waitForTimeout(400);
         ok(await p.evaluate(() => location.hash === "#/story/boss-n2" && !!document.querySelector(".pq-lock")), "liste des aventures : la quête verrouillée mène à ce qu’il reste");
         /* Tout sauf un gardien : toujours fermé. Puis tout. */
@@ -870,7 +870,18 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         await p.goto(URL + "#/lesson/dalton"); await p.waitForTimeout(250);
         ok((await p.$$(".prose .gl")).length > 0, "mots du glossaire cliquables dans un cours");
         /* 2.2 : onglet Carte, boss, gardiens, mini-jeux */
-        ok(await p.$('.tabbar [data-tab="map"]') && (await p.$$(".tabbar .tab")).length === 6, "onglet Carte à part (6 onglets)");
+        ok(!(await p.$('.tabbar [data-tab="map"]')) && (await p.$$(".tabbar .tab")).length === 5, "Cours et Carte réunis dans un seul onglet Parcours (5 onglets)");
+        /* 2.33 : bouton bascule Liste | Carte, affichage et niveau gardés */
+        await p.goto(URL + "#/cours/n3"); await p.waitForSelector(".pc-seg");
+        ok(await p.evaluate(() => document.querySelector('.pc-seg [data-pcv="list"]').getAttribute("aria-pressed") === "true" && document.querySelector('.tabbar [data-tab="cours"]').getAttribute("aria-current") === "page"), "parcours : liste active, onglet Parcours actif");
+        await p.click('.pc-seg [data-pcv="map"]'); await p.waitForSelector(".map[data-world='n3']");
+        ok(await p.evaluate(() => location.hash === "#/map/n3" && document.querySelector('.pc-seg [data-pcv="map"]').getAttribute("aria-pressed") === "true" && document.querySelector('.tabbar [data-tab="cours"]').getAttribute("aria-current") === "page"), "parcours : bascule vers la carte, même niveau");
+        await p.goto(URL + "#/home"); await p.waitForTimeout(300); await p.click('.tabbar [data-tab="cours"]'); await p.waitForSelector(".map[data-world='n3']");
+        ok(await p.evaluate(() => location.hash === "#/map/n3"), "parcours : l’onglet rouvre la carte et le niveau gardés");
+        await p.click('.pc-seg [data-pcv="list"]'); await p.waitForSelector(".tu-path");
+        ok(await p.evaluate(() => location.hash === "#/cours/n3"), "parcours : retour à la liste");
+        await p.goto(URL + "#/home"); await p.waitForTimeout(300); await p.click('.tabbar [data-tab="cours"]'); await p.waitForSelector(".tu-path");
+        ok(await p.evaluate(() => location.hash === "#/cours/n3"), "parcours : la liste est aussi mémorisée");
         const bossIds = await p.evaluate(() => AA.content.worlds.filter(w => w.boss && !w.soon).map(w => w.id));
         const bossBad = [];
         for (const wid of bossIds) { await p.goto(URL + "#/boss/" + wid); await p.waitForTimeout(250); if (!(await p.evaluate(() => AA.router.name === "boss" && !!document.querySelector(".bt-intro")))) bossBad.push(wid); }

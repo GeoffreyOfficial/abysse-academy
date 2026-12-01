@@ -868,3 +868,6 @@ AA.i18n.add("fr", {
 AA.i18n.add("fr", {
   "lang.notYet": "Pas encore traduit : cours en français", "lang.partial": "Interface en anglais · cours en cours de traduction", "lang.name.fr": "Français", "lang.name.en": "English"
 });
+AA.i18n.add("fr", {
+  "pc.title": "Parcours", "pc.view": "Affichage du parcours", "pc.list": "Liste", "pc.map": "Carte", "pc.more": "Autres suggestions du tuteur"
+});

@@ -218,7 +218,7 @@
 
   AA.i18n.add("fr", {
     /* Navigation */
-    "tab.cours": "Cours", "tab.progres": "Progrès", "tu.ok": "Compris",
+    "tab.cours": "Parcours", "tab.progres": "Progrès", "tu.ok": "Compris",
     /* Textes revus (moniteur plus discret) */
     "lesson.tab.moniteur": "Mes notes",
     "lesson.coachIntro": "Tes notes personnelles sur ce cours : questions, astuces, ce que tu veux retenir.",

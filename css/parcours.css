@@ -1,0 +1,12 @@
+/* Parcours : bouton bascule « Liste | Carte » et suggestions repliées */
+.pc-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap}
+.pc-head .pagetitle{margin:0;min-width:0}
+.pc-seg{flex:0 0 auto;overflow:visible;max-width:100%}
+.pc-seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 18px;font-size:var(--fs-md,1rem)}
+.pc-seg svg{width:18px;height:18px}
+.pc-more{margin:var(--sp-3) 0 var(--sp-4);border:1px solid var(--line-soft);border-radius:var(--r-lg,16px);background:var(--surface-2)}
+.pc-more summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;min-height:44px;display:flex;align-items:center;gap:8px}
+.pc-more summary::-webkit-details-marker{display:none}
+.pc-more summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.pc-more[open] summary::after{transform:rotate(-135deg)}
+.pc-more .tu-then{padding:0 12px 12px}

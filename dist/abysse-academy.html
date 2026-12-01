@@ -4483,6 +4483,20 @@ html.fau-open{overflow:hidden}
 .fau-more{margin-left:auto;font-weight:600;letter-spacing:0;text-transform:none;color:var(--primary);white-space:nowrap}
 .fau-eb{flex-wrap:wrap}
 
+/* css/parcours.css */
+/* Parcours : bouton bascule « Liste | Carte » et suggestions repliées */
+.pc-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap}
+.pc-head .pagetitle{margin:0;min-width:0}
+.pc-seg{flex:0 0 auto;overflow:visible;max-width:100%}
+.pc-seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 18px;font-size:var(--fs-md,1rem)}
+.pc-seg svg{width:18px;height:18px}
+.pc-more{margin:var(--sp-3) 0 var(--sp-4);border:1px solid var(--line-soft);border-radius:var(--r-lg,16px);background:var(--surface-2)}
+.pc-more summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;min-height:44px;display:flex;align-items:center;gap:8px}
+.pc-more summary::-webkit-details-marker{display:none}
+.pc-more summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.pc-more[open] summary::after{transform:rotate(-135deg)}
+.pc-more .tu-then{padding:0 12px 12px}
+
 </style>
 </head>
 <body>
@@ -6265,7 +6279,7 @@ AA.content.trans("nx-pratique", {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.32.0";
+  AA.VERSION = "2.33.0";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -13085,7 +13099,7 @@ AA.content.trans("nx-pratique", {
       const s = S(), P = s.profile, wid = G.goalWorld(), W = C.worldById[wid], WI = T.worldInfo(wid);
       const hr = new Date().getHours(), hello = t(hr < 5 ? "home.night" : hr < 18 ? "home.hello" : "home.evening", { name: esc(P.name || t("home.diver")) });
       const dx = G.daysToExam(), st = G.streak(), line = dx != null && dx >= 0 ? t("home.examIn", { n: dx }) : st ? t("home.streak", { n: st }) : t("home.first");
-      const acts = (T._acts = T.actions()), a0 = acts[0], rest = acts.slice(1, 4), gaps = T.gaps().slice(0, 3), anyRead = C.modules.some(m => activeMod(m.id));
+      const acts = (T._acts = T.actions()), a0 = acts[0], gaps = T.gaps().slice(0, 3), anyRead = C.modules.some(m => activeMod(m.id));
       el.innerHTML = `
         <header class="hello has-ava"><a class="ava-link" href="#/profile" aria-label="${t("tab.profile")}">${AA.avatar.mine("md")}</a><div><h1>${hello}</h1><p>${line}</p></div></header>
         ${AA.pathView && AA.pathView.homeCard ? AA.pathView.homeCard() : ""}
@@ -13094,7 +13108,6 @@ AA.content.trans("nx-pratique", {
         ${a0 ? `<section class="card tu-next" style="--wc:var(${W.color})"><div class="row between"><p class="eyebrow">${t("tu.next")}</p>${AA.helpBtn("tuteur")}</div>
           <div class="tu-next-main"><span class="orb">${AA.icon(a0.ic)}</span><div class="grow"><h2 class="tu-next-t">${esc(a0.t)}</h2><p class="small muted">${esc(a0.s)}</p></div></div>
           <button class="btn block" data-tuact="0">${AA.icon("play")} ${t("tu.a.go")}</button></section>` : ""}
-        ${rest.length ? `<div class="section-title"><h3>${t("tu.then")}</h3></div><div class="stack tu-then">${rest.map((a, i) => `<button class="card tu-act" data-tuact="${i + 1}"><span class="medal">${AA.icon(a.ic)}</span><span class="grow"><b>${esc(a.t)}</b><span class="small muted">${esc(a.s)}</span></span>${AA.icon("next")}</button>`).join("")}</div>` : ""}
         ${anyRead ? `<section class="card tu-today"><div><b>${t("tu.todayT")}</b><p class="small muted">${t("tu.todayS")}</p></div><button class="btn ghost block" data-tusession>${AA.icon("compass")} ${t("tu.todayBtn")}</button></section>` : ""}
         </div><aside class="col-side">
         <section class="card tu-where" style="--wc:var(${W.color})"><div class="row between"><p class="eyebrow">${t("tu.where")}</p>${AA.helpBtn("maitrise")}</div>
@@ -13626,8 +13639,8 @@ AA.content.trans("nx-pratique", {
   const store = () => { const s = S(); s.minis = s.minis || {}; s.boss = s.boss || {}; s.games = s.games || {}; return s; };
 
   /* ---------- Onglet Carte et allers-retours ---------- */
-  ui.TABS = [["home", "home"], ["cours", "book"], ["map", "map"], ["train", "train"], ["progres", "chart"], ["profile", "user"]];
-  ["map", "boss", "gardien"].forEach(n => { if (V[n]) V[n].tab = "map"; });
+  ui.TABS = [["home", "home"], ["cours", "map"], ["train", "train"], ["progres", "chart"], ["profile", "user"]];
+  ["map", "boss", "gardien"].forEach(n => { if (V[n]) V[n].tab = "cours"; });
   ["jeux", "paires", "vraifaux"].forEach(n => { if (V[n]) V[n].tab = "train"; });
   GM.from = "cours";
   const wrap = (name, fn) => { const v = V[name]; if (!v) return; const r = v.render; v.render = (el, args) => { r(el, args); try { fn(el, args || []); } catch (e) { console.error(e); } }; };
@@ -15005,7 +15018,7 @@ AA.content.trans("nx-pratique", {
     { k: "home", route: "home", sel: "#view .card" },
     { k: "cours", route: () => "cours/" + goal(), sel: '.tabbar [data-tab="cours"]' },
     { k: "lesson", route: () => "lesson/" + ((C.inWorld(goal())[0] || C.modules[0]).id), sel: "#view .lesson-tabs" },
-    { k: "map", route: () => "map/" + goal(), sel: '.tabbar [data-tab="map"]' },
+    { k: "map", route: () => "map/" + goal(), sel: "#view .pc-seg" },
     { k: "train", route: "train", sel: "#view .tiles" },
     { k: "jeux", route: () => "jeux/" + goal(), sel: '.tabbar [data-tab="train"]' },
     { k: "story", route: "story", sel: "#view .story-card" },
@@ -17757,9 +17770,7 @@ AA.content.trans("nx-pratique", {
   wrap("home", () => {
     const c = document.getElementById("epadv"); if (!c || !c.classList.contains("boss")) return;
     const a = u.$("a.btn", c), sid = a && (a.getAttribute("href") || "").split("/")[2], q = sid && C.storyById[sid]; if (!q || !prepLock(q.world)) return;
-    const n = G.prepLeft(q.world).length, p = u.$("p.small", c);
-    if (p) p.textContent = t("pq.homeS", { n, b: bossName(q.world) });
-    a.innerHTML = `${AA.icon("lock")} ${t("pq.see", { n })}`; a.classList.remove("gold"); a.classList.add("ghost");
+    c.remove(); /* 2.33 : une quête qu'on ne peut pas encore faire n'encombre pas l'accueil */
   });
   /* Jeux : tuile de la quête verrouillée. */
   wrap("jeux", () => {
@@ -20924,6 +20935,69 @@ AA.content.trans("nx-pratique", {
   });
 })();
 
+/* js/views/parcours.js */
+/* =====================================================================
+   Abysse Academy · Parcours : la liste des cours et la carte réunies
+   Un seul onglet « Parcours », deux affichages du même chemin :
+   « Liste » (écran #/cours/<niveau>) et « Carte » (écran #/map/<niveau>).
+   Un bouton « Liste | Carte » en haut permet de passer de l'un à l'autre.
+   L'affichage choisi et le niveau regardé sont gardés sur cet appareil
+   (clé à part « abysse-parcours-vue » : ni sauvegarde, ni progression).
+   Les adresses #/cours/… et #/map/… restent valables (anciens liens).
+   Les suggestions du tuteur qui n'ont plus leur place sur l'accueil
+   (révisions du jour, prochain cours, renforcement) sont ici, repliées.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, u = AA.u, t = AA.t, V = AA.views, G = AA.game, C = AA.content, fx = AA.fx, T = AA.tutor;
+  const KEY = "abysse-parcours-vue";
+
+  const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mode: v.mode === "map" ? "map" : "list", wid: typeof v.wid === "string" ? v.wid : "" }; } catch (e) { return { mode: "list", wid: "" }; } };
+  const save = (mode, wid) => { try { localStorage.setItem(KEY, JSON.stringify({ mode, wid })); } catch (e) { /* stockage indisponible : l'affichage se rouvre en liste */ } };
+  const usable = wid => { const w = C.worldById[wid]; return !!w && !w.soon && C.inWorld(wid).length > 0; };
+  const worldOf = arg => (usable(arg) ? arg : usable(read().wid) ? read().wid : G.goalWorld());
+  const route = (mode, wid) => (mode === "map" ? "map/" : "cours/") + wid;
+  AA.parcours = { read, save, route };
+
+  /* L'onglet « Parcours » rouvre l'affichage et le niveau gardés. */
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest('#tabbar [data-tab="cours"]'); if (!b) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    fx.sfx.tap(); AA.router.go(route(read().mode, worldOf("")));
+  }, true);
+
+  const head = (mode, wid) => `<div class="pagehead pc-head"><h1 class="pagetitle">${t("pc.title")}</h1>
+    <div class="seg pc-seg" role="group" aria-label="${t("pc.view")}">
+      <button type="button" data-pcv="list" aria-pressed="${mode === "list"}">${AA.icon("book")} ${t("pc.list")}</button>
+      <button type="button" data-pcv="map" aria-pressed="${mode === "map"}">${AA.icon("map")} ${t("pc.map")}</button></div></div>`;
+
+  const more = () => {
+    if (!T || !T.actions) return "";
+    let acts = []; try { acts = T._acts = T.actions(); } catch (e) { return ""; }
+    const rest = acts.slice(1, 4); if (!rest.length) return "";
+    return `<details class="pc-more"><summary>${t("pc.more")} <span class="muted">${rest.length}</span></summary><div class="stack tu-then">${rest.map((a, i) => `<button class="card tu-act" data-tuact="${i + 1}"><span class="medal">${AA.icon(a.ic)}</span><span class="grow"><b>${u.esc(a.t)}</b><span class="small muted">${u.esc(a.s)}</span></span>${AA.icon("next")}</button>`).join("")}</div></details>`;
+  };
+
+  const wrap = (name, mode) => {
+    const v = V[name]; if (!v) return; const r = v.render;
+    v.render = function (el, args) {
+      r.call(this, el, args);
+      try {
+        const wid = worldOf((args || [])[0]); save(mode, wid);
+        /* L'ancien titre (et l'ancien bouton « Vue carte » / « Liste des cours ») laisse la place au bouton bascule. */
+        u.$$(".gm-maphead, h1.sr", el).forEach(x => x.remove());
+        const old = u.$(".pagehead", el); if (old && !old.classList.contains("pc-head") && u.$(".pagetitle", old)) old.remove();
+        el.insertAdjacentHTML("afterbegin", head(mode, wid) + more());
+        u.$$("[data-pcv]", el).forEach(b => b.onclick = () => { const m = b.dataset.pcv; if (m === mode) return; fx.sfx.tap(); save(m, wid); AA.router.go(route(m, wid)); });
+      } catch (e) { console.error(e); }
+    };
+    v.tab = "cours";
+  };
+  wrap("cours", "list");
+  wrap("map", "map");
+  ["boss", "gardien"].forEach(n => { if (V[n]) V[n].tab = "cours"; });
+})();
+
 /* locales/fr.js */
 /* =====================================================================
    Abysse Academy · textes de l'interface en français
@@ -21794,6 +21868,9 @@ AA.i18n.add("fr", {
 });
 AA.i18n.add("fr", {
   "lang.notYet": "Pas encore traduit : cours en français", "lang.partial": "Interface en anglais · cours en cours de traduction", "lang.name.fr": "Français", "lang.name.en": "English"
+});
+AA.i18n.add("fr", {
+  "pc.title": "Parcours", "pc.view": "Affichage du parcours", "pc.list": "Liste", "pc.map": "Carte", "pc.more": "Autres suggestions du tuteur"
 });
 
 /* locales/en.js */
@@ -22670,6 +22747,9 @@ AA.i18n.add("en", {
 AA.i18n.add("en", {
   "lang.notYet": "Not translated yet: lesson shown in French", "lang.partial": "Interface in English · lessons being translated", "lang.name.fr": "Français", "lang.name.en": "English"
 });
+AA.i18n.add("en", {
+  "pc.title": "Learning path", "pc.view": "Path view", "pc.list": "List", "pc.map": "Map", "pc.more": "More from your tutor"
+});
 
 /* locales/en-jeux.js */
 /* =====================================================================
@@ -22682,7 +22762,7 @@ AA.i18n.add("en", {
 AA.i18n.add("en", {
   "hud.nextRank": "new rank at level {l}",
   "tu.examPassXp": "Mock exam passed: +{n} XP and a trophy for this level!",
-  "tab.cours": "Lessons",
+  "tab.cours": "Path",
   "tab.progres": "Progress",
   "tu.ok": "Got it",
   "lesson.tab.moniteur": "My notes",
@@ -28027,7 +28107,7 @@ Object.assign(AA.content.help, {
 
   AA.i18n.add("fr", {
     /* Navigation */
-    "tab.cours": "Cours", "tab.progres": "Progrès", "tu.ok": "Compris",
+    "tab.cours": "Parcours", "tab.progres": "Progrès", "tu.ok": "Compris",
     /* Textes revus (moniteur plus discret) */
     "lesson.tab.moniteur": "Mes notes",
     "lesson.coachIntro": "Tes notes personnelles sur ce cours : questions, astuces, ce que tu veux retenir.",
