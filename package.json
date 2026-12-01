@@ -5,7 +5,7 @@
   "description": "Apprendre la plongée en jouant : N2, PA20, RIFAP, initiateur.",
   "scripts": {
     "build": "python3 build.py",
-    "test": "npm run test:content && npm run test:e2e && node tests/sweep.test.js rapide && node tests/overlap.test.js rapide && node tests/stage.test.js rapide",
+    "test": "node tests/build-fresh.test.js && npm run test:content && npm run test:e2e && node tests/sweep.test.js rapide && node tests/overlap.test.js rapide && node tests/stage.test.js rapide",
     "test:stage": "node tests/stage.test.js",
     "test:content": "node tests/content.test.js",
     "test:e2e": "node tests/e2e.test.js",
@@ -14,7 +14,7 @@
     "test:stress": "node tests/stress.test.js",
     "test:perf": "node tests/perf.test.js",
     "test:visual": "node tests/visual.test.js",
-    "test:all": "npm run test:content && npm run test:e2e && npm run test:scenarios && npm run test:sweep && node tests/overlap.test.js && npm run test:stress && npm run test:stage && npm run test:visual",
+    "test:all": "node tests/build-fresh.test.js && npm run test:content && npm run test:e2e && npm run test:scenarios && npm run test:sweep && node tests/overlap.test.js && npm run test:stress && npm run test:stage && npm run test:visual",
     "android:sync": "node scripts/prepare-www.js && cap sync android",
     "android:bundle": "npm run android:sync && cd android && ./gradlew bundleRelease",
     "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"

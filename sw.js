@@ -187,6 +187,7 @@ const ASSETS = [
  "content/en/e1-1.js?v=2.33.1",
  "content/en/e1-2.js?v=2.33.1",
  "content/en/e2-1.js?v=2.33.1",
+ "content/en/e2-2.js?v=2.33.1",
  "assets/faune/anemone.webp",
  "assets/faune/araignee.webp",
  "assets/faune/barracuda.webp",
