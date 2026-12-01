@@ -81,13 +81,13 @@
         if (crit) fly(A, "ep-crit", `<b>${t("ep.crit")}</b>`, 1300);
       } else if (n.classList.contains("bt-wave")) {
         SND.attack();
-        fly(A, "ep-atk", `<span class="xs">${esc(def.name || "")}</span><b>${esc(u.pick(ATTACKS))} !</b>`, 1500);
+        fly(A, "ep-atk", `<span class="xs">${esc(def.name || "")}</span><b>${esc(n.dataset.atk || u.pick(ATTACKS))} !</b>`, 1500);
       }
     }))).observe(A, { childList: true });
     let ph = 1;
     new MutationObserver(() => {
       const p = A.classList.contains("ph3") ? 3 : A.classList.contains("ph2") ? 2 : 1;
-      if (p > ph) { ph = p; setTimeout(() => fly(A, "ep-taunt", `<b>${esc(def.name || "")}</b><span>« ${esc(u.pick(p === 3 ? TAUNTS3 : TAUNTS2))} »</span>`, 2600), 700); }
+      if (p > ph) { ph = p; if (A.classList.contains("bx-arena")) return; /* 2.19 : le boss a sa propre cinématique de phase */ setTimeout(() => fly(A, "ep-taunt", `<b>${esc(def.name || "")}</b><span>« ${esc(u.pick(p === 3 ? TAUNTS3 : TAUNTS2))} »</span>`, 2600), 700); }
     }).observe(A, { attributes: true, attributeFilter: ["class"] });
     const lv = u.$("#btLives", A);
     const danger = () => { const n = u.$$("#btLives span:not(.off)", A).length; A.classList.toggle("ep-danger", n === 1); };

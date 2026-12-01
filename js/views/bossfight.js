@@ -1,0 +1,583 @@
+/* =====================================================================
+   Abysse Academy 2.19 · combats de boss « jeu vidéo »
+   Le boss final de chaque niveau devient un vrai combat :
+   - ressource réaliste : ton AIR (manomètre 200 bar). Il baisse pendant
+     que tu réfléchis (plus vite au fond, comme en vraie plongée), et à
+     chaque attaque que tu encaisses. Manomètre à zéro = défaite ;
+   - 3 phases calquées sur une plongée (descente, fond, remontée) ou une
+     séance (RIFAP, initiateur, E2), avec cinématique et réplique ;
+   - attaques annoncées (on voit venir l'attaque, comme un vrai boss) :
+     piège « fausse bonne réponse », narcose (réponses floues qui changent
+     de place), courant (chrono très court), essoufflement (air qui file),
+     procédure d'urgence à remettre dans l'ordre, calcul sous pression,
+     charge ultime, régénération quand il lui reste peu de PV ;
+   - carapace en phase 2 (il faut la briser, elle se reforme si tu te
+     trompes), combos et coups critiques ;
+   - équipement limité : lampe (élimine une mauvaise réponse, dissipe le
+     mirage) et octopus du binôme (+50 bar, une fois) ;
+   - rang S / A / B / C selon la précision et l'air restant.
+   Gardiens (mini-boss) : moteur 2.2 inchangé (js/views/v22.js).
+   Données : content/fr/boss-fights.js. Mêmes enregistrements que
+   avant (S.boss[wid] : best, tries, won, day ; + rank, air).
+   Les sons ne jouent qu'avec l'ambiance « Complète » ; les effets
+   suivent « Réduire les animations » ; tous les calques ignorent les
+   clics.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, u = AA.u, t = AA.t, C = AA.content, G = AA.game, ui = AA.ui, fx = AA.fx, T = AA.tutor, V = AA.views, GM = AA.games;
+  if (!GM || !V.boss) return;
+  const esc = u.esc, S = () => AA.S;
+  const reduced = () => !!(AA.a11y && AA.a11y.reduced && AA.a11y.reduced());
+  const full = () => ((S().profile || {}).amb || "full") === "full";
+  const plain = () => !!window.AA_PLAIN;
+  const store = () => { const s = S(); s.boss = s.boss || {}; return s; };
+
+  /* ---------- Réglages ---------- */
+  const DIFF = {
+    1: { air: 200, drain: [.2, .28, .24], time: 32, hurt: .7, shield: 0, narc: false, charge: false, heal: 1, extra: 2 },
+    2: { air: 200, drain: [.26, .4, .32], time: 28, hurt: .85, shield: 1, narc: false, charge: true, heal: 1, extra: 2 },
+    3: { air: 200, drain: [.3, .5, .38], time: 25, hurt: 1, shield: 2, narc: true, charge: true, heal: 2, extra: 3 },
+    4: { air: 200, drain: [.34, .58, .44], time: 22, hurt: 1.15, shield: 2, narc: true, charge: true, heal: 2, extra: 3 }
+  };
+  const ATK = {
+    bite: { ic: "swords", hurt: 25, tm: 1, col: "#FF4D6D", n: "Attaque", d: "Réponds juste avant la fin du chrono." },
+    mirage: { ic: "eye", hurt: 30, tm: 1, col: "#FFC94D", n: "Mirage", d: "Il fait briller une réponse. Piège ou vérité ? Tomber dans le panneau double les dégâts." },
+    narcose: { ic: "brain", hurt: 35, tm: 1, col: "#B57BFF", n: "Narcose", d: "Les réponses se brouillent puis changent de place. Garde la tête froide." },
+    courant: { ic: "wave", hurt: 30, tm: .55, col: "#4DD2FF", n: "Courant", d: "Chrono presque divisé par deux : décide vite." },
+    souffle: { ic: "lungs", hurt: 25, tm: 1, drain: 2.5, col: "#7CF0B0", n: "Essoufflement", d: "Ton air file 2,5 fois plus vite. Stop, souffle, réfléchis." },
+    proc: { ic: "cross", hurt: 40, tm: 0, col: "#FF7A3D", n: "Urgence", d: "Vraie situation d'urgence : les bons gestes, dans l'ordre. Les gestes pièges coûtent de l'air." },
+    calc: { ic: "calc", hurt: 30, tm: 1.7, col: "#5CE1E6", n: "Calcul", d: "Un calcul sous pression. La calculatrice est permise." },
+    charge: { ic: "bolt", hurt: 55, tm: .75, col: "#FF1F4B", n: "Charge ultime", d: "Échec : dégâts doublés. Réussite : contre-attaque de 2 PV." },
+    last: { ic: "heart", hurt: 30, tm: .8, col: "#4DFF9A", n: "Dernier souffle", d: "Il lui reste peu de PV : si tu te trompes, il se soigne." }
+  };
+  const PAT = [
+    ["bite", "mirage", "bite", "courant", "souffle", "bite"],
+    ["narcose", "bite", "proc", "mirage", "narcose", "calc", "souffle"],
+    ["charge", "courant", "narcose", "proc", "mirage", "calc", "bite"]
+  ];
+  const fightOf = wid => (C.bossFight || {})[wid] || {};
+  const cfgOf = wid => DIFF[fightOf(wid).diff || 3];
+  const atkName = (X, k) => ((X.fight.names || {})[k]) || ATK[k].n;
+  const phaseOf = (X, p) => ((X.fight.phases || [])[p - 1]) || { n: "Phase " + p, d: "", say: "" };
+  const SCEN = /\b(tu|ton|ta|tes|votre|binôme|élève|élèves|palanquée|moniteur|guide|victime)\b|à\s?\d+\s?m\b/i;
+
+  /* ---------- Sons (ambiance « Complète » seulement) ---------- */
+  const play = seq => {
+    if (!full()) return; const ac = fx.audio && fx.audio(); if (!ac) return;
+    try { const t0 = ac.currentTime + .01;
+      seq.forEach(([f0, f1, d, st, type, vol]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type || "sine";
+        o.frequency.setValueAtTime(f0, t0 + st); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t0 + st + d);
+        g.gain.setValueAtTime(.0001, t0 + st); g.gain.exponentialRampToValueAtTime(vol || .1, t0 + st + .03); g.gain.exponentialRampToValueAtTime(.0001, t0 + st + d);
+        o.connect(g).connect(ac.destination); o.start(t0 + st); o.stop(t0 + st + d + .05); }); } catch (e) {}
+  };
+  const SND = {
+    warn: () => play([[520, 520, .12, 0, "square", .06], [390, 390, .16, .15, "square", .06], [70, 40, .6, 0, "sawtooth", .08]]),
+    shield: () => play([[2400, 900, .12, 0, "triangle", .08], [1600, 300, .3, .04, "square", .05]]),
+    shatter: () => play([[3000, 400, .4, 0, "triangle", .1], [1200, 90, .6, .05, "sawtooth", .07], [60, 30, .7, .08, "sine", .2]]),
+    heal: () => play([[300, 900, .5, 0, "sine", .09], [450, 1300, .5, .12, "sine", .06]]),
+    heart: () => play([[70, 45, .14, 0, "sine", .22], [70, 45, .16, .22, "sine", .16]]),
+    phase: () => play([[60, 30, 1.6, 0, "sawtooth", .14], [120, 50, 1.2, .1, "square", .06], [880, 220, .9, .3, "triangle", .05]]),
+    octo: () => play([[200, 600, .35, 0, "sine", .08], [300, 800, .3, .2, "sine", .06]]),
+    lamp: () => play([[1200, 2400, .2, 0, "triangle", .07]]),
+    final: () => play([[90, 25, 1.8, 0, "sawtooth", .16], [2200, 200, 1, .05, "triangle", .08], [45, 25, 2, .1, "sine", .25]]),
+    empty: () => play([[300, 80, 1.4, 0, "sawtooth", .1], [150, 50, 1.6, .2, "square", .05]])
+  };
+
+  /* ---------- Questions ---------- */
+  const qsOf = mods => mods.flatMap(m => m.quiz.filter(q => q.lvl !== 2 && q.c && q.c.length > 1));
+  const sortPool = pool => {
+    const s = S(), gapN = new Set(T.gaps().map(g => g.id));
+    const pr = q => (gapN.has(T.notionOf(q)) ? 0 : s.errors[q.id] ? 1 : s.seen[q.id] === undefined ? 2 : 3) + Math.random() * 1.5 + (AA.quiz.recentPen ? AA.quiz.recentPen(q) * 3 : 0);
+    const seen = new Set(), out = [];
+    pool.slice().sort((a, b) => pr(a) - pr(b)).forEach(q => { const k = AA.quiz.key(q); if (!seen.has(k)) { seen.add(k); out.push(q); } });
+    return out;
+  };
+  const nextQ = (X, atk) => {
+    if (!X.pool.length) X.pool = sortPool(X.all);
+    let k = 0;
+    if (/narcose|charge|courant|last|mirage/.test(atk)) { const j = X.pool.slice(0, 14).findIndex(q => SCEN.test(q.q)); if (j > 0) k = j; }
+    return X.pool.splice(k, 1)[0];
+  };
+  const genCalc = X => { if (!X.gens.length || !G.gen) return null; try { const q = G.gen(u.pick(X.gens)); return q && q.c && q.c.length > 1 ? q : null; } catch (e) { return null; } };
+  const chooseAtk = X => {
+    if (!X.turns.length) return "bite";
+    const last = X.turns[X.turns.length - 1].atk;
+    if (X.phase === 3 && X.hp <= 2 && X.heals < X.cfg.heal && last !== "last") return "last";
+    const pat = PAT[X.phase - 1];
+    for (let n = 0; n < pat.length; n++) {
+      let a = pat[X.pat[X.phase - 1]++ % pat.length];
+      if (a === "narcose" && !X.cfg.narc) a = X.phase === 2 ? "souffle" : "bite";
+      if (a === "charge" && (!X.cfg.charge || X.charged)) continue;
+      if (a === "proc" && (plain() || !X.procs.length)) continue;
+      if (a === "calc" && (plain() || !X.gens.length)) continue;
+      if (a === last && a !== "bite") continue;
+      if (a === "charge") X.charged = true;
+      return a;
+    }
+    return "bite";
+  };
+  const makeTurn = X => {
+    let atk = chooseAtk(X), item = null;
+    if (atk === "proc") item = X.procs.shift();
+    else if (atk === "calc") item = genCalc(X);
+    if (!item) { if (atk === "proc" || atk === "calc") atk = "bite"; item = nextQ(X, atk); }
+    const turn = { atk };
+    if (item.proc) {
+      const steps = item.steps.map(g => (Array.isArray(g) ? g : [g])), flat = [];
+      steps.forEach((g, gi) => g.forEach(s => flat.push({ s, g: gi })));
+      const ex = u.shuffle((item.extra || []).slice()).slice(0, X.cfg.extra).map(s => ({ s, x: 1 }));
+      turn.cards = u.shuffle(flat.map((f, k) => ({ s: f.s, g: f.g, k })).concat(ex.map((e, k) => ({ s: e.s, x: 1, k: "x" + k }))));
+      turn.ng = steps.length; turn.gs = steps.map(g => g.length); turn.done = []; turn.gi = 0; turn.got = 0; turn.bad = 0;
+      turn.time = Math.round((flat.length * 5.5 + 12) * (X.cfg.time / 25)) * 1000;
+    } else {
+      turn.ord = u.shuffle(item.c.map((_, k) => k));
+      if (atk === "mirage") { const wr = item.c.map((_, k) => k).filter(k => k !== item.a); turn.lure = Math.random() < .7 && wr.length ? u.pick(wr) : item.a; }
+      turn.time = Math.round(X.cfg.time * (ATK[atk].tm || 1) * (item.calc ? 1.7 : 1) * (String(item.q).length > 150 ? 1.2 : 1)) * 1000;
+    }
+    X.qs.push(item); X.turns.push(turn);
+  };
+
+  /* ---------- État du combat ---------- */
+  let X = null, clock = null;
+  const timers = [];
+  const clearT = () => { timers.splice(0).forEach(clearTimeout); };
+  const later = (fn, ms) => { const id = setTimeout(fn, reduced() ? Math.min(ms, 220) : ms); timers.push(id); return id; };
+  const stopClock = () => { if (clock) clearInterval(clock); clock = null; };
+  const cur = () => X.qs[X.i], turn = () => X.turns[X.i];
+
+  const begin = def => {
+    const mods = C.inWorld(def.wid).filter(m => T.isRead(m.id));
+    let all = qsOf(mods); if (!all.length) return T.needAny(def.wid);
+    /* 2.17 : questions croisées (plusieurs thèmes) en QCM, comme les autres combats. */
+    try { if (AA.quiz.mixPool) all = all.concat(AA.quiz.mixPool(mods.map(m => m.id), false).filter(q => q.c && q.c.length > 1 && q.a != null)); } catch (e) {}
+    clearT(); stopClock();
+    const cfg = cfgOf(def.wid), gens = G.genKeys ? G.genKeys().filter(k => { const m = C.byId[C.generators[k].m]; return m && m.world === def.wid && T.isRead(m.id); }) : [];
+    X = { def, cfg, fight: fightOf(def.wid), all, pool: sortPool(all), qs: [], turns: [], i: 0, hp: def.hp, air: cfg.air, shield: 0, shieldOn: false,
+      combo: 0, maxCombo: 0, phase: 1, answers: [], picked: null, done: false, won: false, xp: 0, fresh: true, pat: [0, 0, 0], heals: 0, charged: false,
+      items: { lamp: 2, octo: 1 }, st: { traps: 0, dodged: 0, procs: 0, procOk: 0, crits: 0, slow: 0, heals: 0, shields: 0 },
+      procs: plain() ? [] : u.shuffle((C.procs || []).filter(p => p.world === def.wid && p.steps && p.steps.flat().length >= 4)), gens: plain() ? [] : gens,
+      left: 0, grace: 2600 };
+    makeTurn(X); X.left = turn().time;
+    AA.router.refresh();
+  };
+
+  /* ---------- Rendu ---------- */
+  const center = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const spawn = (A, cls, html, x, y, extra, ms) => { const ar = A.getBoundingClientRect(), d = document.createElement("div"); d.className = cls; d.setAttribute("aria-hidden", "true"); d.innerHTML = html || ""; d.style.left = (x - ar.left) + "px"; d.style.top = (y - ar.top) + "px"; Object.entries(extra || {}).forEach(([k, v]) => { if (k.startsWith("data-")) d.setAttribute(k, v); else d.style.setProperty(k, v); }); A.appendChild(d); setTimeout(() => d.remove(), ms || 1600); return d; };
+  const fly = (A, cls, html, ms, style) => { const d = document.createElement("div"); d.className = cls; d.setAttribute("aria-hidden", "true"); if (style) d.setAttribute("style", style); d.innerHTML = html || ""; A.appendChild(d); setTimeout(() => d.remove(), reduced() ? Math.min(ms, 1200) : ms); return d; };
+  const shake = (el, cls = "shake") => { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 650); };
+  const DEPTH = [.25, .85, .5];
+  const mano = () => {
+    const a = -120 + 240 * Math.max(0, Math.min(1, X.air / X.cfg.air));
+    return `<div class="bx-mano" id="bxMano" role="img" aria-label="Air : ${Math.round(X.air)} bar"><svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" class="bx-m-bg"/><path d="M14.7 70.4A40 40 0 0 1 21.7 21.7" class="bx-m-red"/><path d="M21.7 21.7A40 40 0 0 1 85.3 70.4" class="bx-m-ok"/>
+      ${Array.from({ length: 9 }, (_, k) => { const r = (-120 + k * 30) * Math.PI / 180; return `<line x1="${50 + 34 * Math.sin(r)}" y1="${50 - 34 * Math.cos(r)}" x2="${50 + 40 * Math.sin(r)}" y2="${50 - 40 * Math.cos(r)}" class="bx-m-tk"/>`; }).join("")}
+      <g class="bx-m-needle" style="transform:rotate(${a}deg)"><path d="M50 14 L53 52 L47 52 Z"/></g><circle cx="50" cy="50" r="6" class="bx-m-hub"/></svg>
+      <b class="mono" id="bxAirN">${Math.round(X.air)}</b><span class="xs">bar</span></div>`;
+  };
+  const arena = def => {
+    const cr = AA.creature(def.shape, def.colors, "bt-cr");
+    const bub = Array.from({ length: 16 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${4 + (i * 7) % 6}s;--s:${4 + (i * 5) % 9}px;--l:${(i * 13) % 5}s"></i>`).join("");
+    const ph = phaseOf(X, X.phase);
+    return `<div class="bt-arena k-boss bx-arena ph${X.phase}" id="btA" style="--glow:${def.glow || "#FF4D6D"};--bx-depth:${DEPTH[X.phase - 1]}">
+      <div class="bt-bg" aria-hidden="true"><div class="bt-rays"></div><div class="bt-bub">${bub}</div><div class="bt-floor"></div><i class="bx-murk"></i></div>
+      <div class="bt-hud"><div class="grow"><div class="row between"><b class="bt-name">${esc(def.name)}</b><span class="bt-pv mono" id="btPv"></span></div><div class="bt-hp" id="btHp">${Array.from({ length: def.hp }, () => "<i></i>").join("")}</div></div><span class="chip xs bt-ph" id="btPh">Phase ${X.phase}</span></div>
+      <div class="bx-depth" id="bxDepth" aria-hidden="true"><i class="bx-d-line"></i><span class="bx-d-mark" id="bxDMark" style="--y:${DEPTH[X.phase - 1]}"><b>${esc(ph.d)}</b><small>${esc(ph.n)}</small></span></div>
+      <div class="bt-boss" id="btBoss"><div class="bt-aura"></div><div class="bx-shield" id="bxShield" hidden><i></i><i></i><i></i></div><div class="bt-flip">${cr}</div><div class="bt-embers">${"<i></i>".repeat(8)}</div></div>
+      <div class="bt-me bx-me" id="btMe">${AA.avatar.mine("bt-ava")}${mano()}</div>
+      <div class="bt-combo" id="btCombo" hidden></div>
+      <div class="bx-vig" aria-hidden="true"></div>
+      <div class="bt-flash" id="btFlash"></div></div>`;
+  };
+  const tools = (proc) => `<div class="bx-tools">
+      ${proc ? "" : `<button class="btn ghost sm bx-tool" id="bxLamp" ${X.items.lamp ? "" : "disabled"} title="Élimine une mauvaise réponse">${AA.icon("bulb")} Lampe <b class="mono">×${X.items.lamp}</b></button>`}
+      <button class="btn ghost sm bx-tool" id="bxOcto" ${X.items.octo ? "" : "disabled"} title="Ton binôme te donne de l'air : +50 bar">${AA.icon("users")} Octopus <b class="mono">×${X.items.octo}</b></button>
+      <button class="btn ghost sm bt-dk" id="btDk">${AA.icon("doubt")} ${proc ? "Abandonner" : t("quiz.dk")}</button></div>`;
+  const head = (tr) => {
+    const a = ATK[tr.atk];
+    return `<div class="bx-qhead" style="--ac:${a.col}"><span class="bx-atk">${AA.icon(a.ic)} <b>${esc(atkName(X, tr.atk))}</b></span><span class="bx-tm mono" id="bxTm">${Math.ceil(X.left / 1000)} s</span></div>
+      <div class="bx-timer" id="bxTimer" style="--ac:${a.col}"><i style="width:${Math.max(0, X.left / tr.time) * 100}%"></i></div>
+      <p class="xs bx-sit">${esc(a.d)}</p>`;
+  };
+  const choicesHtml = () => {
+    const q = cur(), tr = turn();
+    return tr.ord.map((ci, k) => `<button class="choice bt-c ${tr.atk === "mirage" && ci === tr.lure && !tr.lit ? "bx-lure" : ""} ${tr.off === ci ? "bx-off" : ""}" data-ci="${ci}" ${tr.off === ci ? "disabled" : ""}><span class="kbd">${k + 1}</span><span class="grow">${esc(q.c[ci])}</span></button>`).join("");
+  };
+  const qPanel = () => {
+    const q = cur(), tr = turn();
+    if (q.proc) {
+      return `<div class="bt-q bx-q bx-proc bx-a-proc" id="btQ">${head(tr)}
+        <p class="eyebrow bx-urg">${AA.icon("cross")} Urgence · ${esc(q.title)}</p><h2 class="bt-qt">${esc(q.q)}</h2>
+        <ol class="bx-seq" id="bxSeq">${tr.done.map(k => `<li>${esc(tr.cards.find(c => c.k === k).s)}</li>`).join("")}</ol>
+        <div class="bx-cards" id="bxCards">${tr.cards.map(c => `<button class="choice bx-st ${tr.done.includes(c.k) ? "bx-ok" : ""} ${(tr.trap || []).includes(c.k) ? "bx-trap" : ""}" data-k="${c.k}" ${tr.done.includes(c.k) || (tr.trap || []).includes(c.k) ? "disabled" : ""}><span class="grow">${esc(c.s)}</span></button>`).join("")}</div>
+        ${tools(true)}<div id="btFb" aria-live="polite"></div></div>`;
+    }
+    return `<div class="bt-q bx-q bx-a-${tr.atk}" id="btQ">${head(tr)}<p class="xs muted bt-qn">${C.byId[q.m] ? esc(C.byId[q.m].title) : ""} · ${X.i + 1}</p><h2 class="bt-qt">${esc(q.q)}</h2>
+      <div class="bt-ch ${tr.atk === "narcose" ? "bx-narc" : tr.atk === "courant" ? "bx-cur" : ""}" id="bxCh">${choicesHtml()}</div>
+      ${tools(false)}<div id="btFb" aria-live="polite"></div></div>`;
+  };
+  const hud = () => {
+    const A = u.$("#btA"); if (!A || !X) return;
+    u.$$("#btHp i", A).forEach((x, k) => x.classList.toggle("off", k >= X.hp));
+    u.$("#btPv", A).textContent = `${X.hp} / ${X.def.hp} ${t("gm.pv")}`;
+    const cb = u.$("#btCombo", A); cb.hidden = X.combo < 2; cb.textContent = t("gm.combo", { n: X.combo });
+    A.classList.toggle("ph2", X.phase === 2); A.classList.toggle("ph3", X.phase === 3); A.style.setProperty("--bx-depth", DEPTH[X.phase - 1]);
+    const ph = u.$("#btPh", A); if (ph) ph.textContent = "Phase " + X.phase;
+    const sh = u.$("#bxShield", A); if (sh) { sh.hidden = !X.shieldOn || X.shield <= 0; sh.dataset.n = X.shield; }
+    air();
+  };
+  let beat = 0;
+  const air = () => {
+    const A = u.$("#btA"); if (!A || !X) return;
+    const n = u.$("#bxAirN", A), nd = u.$(".bx-m-needle", A), m = u.$("#bxMano", A), k = Math.max(0, Math.min(1, X.air / X.cfg.air));
+    if (n) n.textContent = Math.round(Math.max(0, X.air)); if (nd) nd.style.transform = `rotate(${-120 + 240 * k}deg)`;
+    if (m) m.setAttribute("aria-label", `Air : ${Math.round(Math.max(0, X.air))} bar`);
+    const low = X.air <= 50; A.classList.toggle("bx-low", low); A.classList.toggle("ep-danger", low);
+  };
+  const markDepth = () => {
+    const ph = phaseOf(X, X.phase), mk = u.$("#bxDMark"); if (!mk) return;
+    mk.innerHTML = `<b>${esc(ph.d)}</b><small>${esc(ph.n)}</small>`; mk.style.setProperty("--y", DEPTH[X.phase - 1]);
+  };
+
+  /* Annonce de l'attaque (on la voit venir). */
+  const telegraph = () => {
+    const A = u.$("#btA"), tr = turn(); if (!A || !tr) return;
+    const a = ATK[tr.atk], boss = u.$("#btBoss", A);
+    u.$$(".ep-atk,.bx-tele,.bx-say", A).forEach(x => x.remove());
+    fly(A, "bx-tele", `<span class="xs">${esc(X.def.name)} prépare</span><b>${AA.icon(a.ic)} ${esc(atkName(X, tr.atk))}</b>`, 1900, `--ac:${a.col}`);
+    if (boss) { boss.style.setProperty("--ac", a.col); boss.classList.remove("bx-charge"); void boss.offsetWidth; boss.classList.add("bx-charge"); setTimeout(() => boss.classList.remove("bx-charge"), 1500); }
+    A.dataset.atk = tr.atk;
+    if (tr.atk === "charge") { A.classList.add("bx-dark"); setTimeout(() => A.classList.remove("bx-dark"), 1600); }
+    if (tr.atk === "last") { fly(A, "bx-say", `<b>${esc(X.def.name)}</b><span>${esc(X.fight.last || "Il puise dans ses dernières forces !")}</span>`, 2600); }
+    SND.warn(); fx.buzz && fx.buzz([30, 40, 30]);
+  };
+
+  /* ---------- Chrono et air ---------- */
+  const ticking = () => {
+    if (clock) return;
+    let lastS = -1;
+    clock = setInterval(() => {
+      if (!X || X.done || X.paused || document.hidden || !u.$("#btA") || X.picked != null) return;
+      if (X.grace > 0) { X.grace -= 100; return; }
+      const tr = turn(), a = ATK[tr.atk];
+      X.left -= 100; X.air -= X.cfg.drain[X.phase - 1] * (a.drain || 1) * .1;
+      const bar = u.$("#bxTimer i"), tm = u.$("#bxTm"), s = Math.ceil(Math.max(0, X.left) / 1000);
+      if (bar) bar.style.width = Math.max(0, X.left / tr.time) * 100 + "%";
+      if (tm && s !== lastS) { tm.textContent = s + " s"; lastS = s; const hot = s <= 5; tm.classList.toggle("hot", hot); const q = u.$("#btQ"); if (q) q.classList.toggle("bx-hot", hot); if (hot && s > 0) fx.sfx.tick && full() && fx.sfx.tick(); }
+      air();
+      if (X.air <= 50 && ++beat % 11 === 0) SND.heart();
+      if (tr.atk === "narcose" && !tr.swapped && X.left < tr.time * .6) swap();
+      if (X.air <= 0) { X.air = 0; air(); return resolve(-3); }
+      if (X.left <= 0) resolve(-2);
+    }, 100);
+  };
+  /* Narcose : les réponses changent de place. */
+  const swap = () => {
+    const tr = turn(); tr.swapped = true; const ch = u.$("#bxCh"); if (!ch) return;
+    let o = tr.ord.slice(); for (let n = 0; n < 6 && o.join() === tr.ord.join(); n++) o = u.shuffle(tr.ord.slice()); tr.ord = o;
+    ch.classList.add("bx-swap"); setTimeout(() => ch.classList.remove("bx-swap"), 600);
+    ch.innerHTML = choicesHtml(); bindQ();
+    const A = u.$("#btA"); if (A) fly(A, "bx-fx narcose", "<i></i>", 1200);
+  };
+  const resolve = code => { const tr = turn(); if (cur().proc) return procEnd(false, code); answer(code, null); };
+
+  /* ---------- Réponses ---------- */
+  const fbAtk = (tr, loss, extra) => `<b>${esc(atkName(X, tr.atk))} : −${loss} bar</b>${extra ? ` <span>${extra}</span>` : ""}`;
+  function answer(ci, btn) {
+    if (!X || X.picked != null || X.done) return;
+    const q = cur(), tr = turn(), ok = ci === q.a; X.picked = ci;
+    const fast = ok && tr.time && X.left > tr.time * .66;
+    const prev = G.qPrev(q); G.record(q, ok, false, ci < 0 ? null : ci);
+    if (!String(q.id).startsWith("tab-")) { if (ok) delete S().errors[q.id]; else S().errors[q.id] = (S().errors[q.id] || 0) + 1; }
+    X.answers.push({ q, ok, picked: ci, atk: tr.atk });
+    u.$$(".bx-tools").forEach(x => x.remove());
+    u.$$(".bt-c").forEach(b => { b.disabled = true; const c = +b.dataset.ci; if (c === q.a) b.classList.add("good"); else if (c === ci) b.classList.add("bad"); });
+    const fb = u.$("#btFb"); let msg = "";
+    if (tr.atk === "mirage") { if (tr.lure !== q.a) { if (ci === tr.lure) X.st.traps++; else if (ok) X.st.dodged++; } }
+    if (ok) {
+      const r = hitBoss(tr, btn, fast);
+      const xp = G.answerXp(q, prev, { mode: "boss", combo: X.combo }); X.xp += xp; G.addXp(xp, btn);
+      msg = `<p class="callout ok bt-fb"><b>${r.label}</b>${q.e ? `<span class="small">${esc(q.e)}</span>` : ""}</p>`;
+    } else {
+      const bait = tr.atk === "mirage" && ci === tr.lure && tr.lure !== q.a;
+      const loss = hurtMe(tr, bait ? 2 : 1, ci);
+      const why = ci === -3 ? "Panne d'air !" : ci === -2 ? "Trop lent !" : bait ? "Piège ! Le boss t'a soufflé une fausse bonne réponse : dégâts doublés." : ci === -1 ? t("gm.dk") : "";
+      msg = `<p class="callout warn bt-fb">${fbAtk(tr, loss, esc(why))}${tr.atk === "last" && X.healed ? `<span class="small"><b>Il se soigne : +${X.healed} PV.</b></span>` : ""}<span>${t("gm.answerWas", { a: esc(q.c[q.a]) })}</span>${q.e ? `<span class="small">${esc(q.e)}</span>` : ""}</p>`;
+    }
+    fb.innerHTML = msg; after(ok);
+  }
+  function hitBoss(tr, btn, fast) {
+    X.combo++; X.maxCombo = Math.max(X.maxCombo, X.combo);
+    let crit = X.combo >= 3 && X.combo % 3 === 0, dmg = crit ? 2 : 1, label = crit ? t("gm.crit") : t("gm.hit");
+    if (tr.atk === "charge") { dmg = 2; crit = true; label = "Contre-attaque ! Tu as brisé sa charge."; }
+    else if (tr.atk === "mirage" && tr.lure !== cur().a) label = "Piège déjoué ! " + label;
+    else if (fast && X.phase === 3 && !crit) { dmg = 2; crit = true; label = "Réflexe éclair : coup critique !"; }
+    if (crit) X.st.crits++;
+    let shieldHit = false, broke = false;
+    if (X.shieldOn && X.shield > 0) {
+      shieldHit = true;
+      if (crit) { X.shield = 0; dmg -= 1; broke = true; } else { X.shield--; dmg = 0; broke = X.shield === 0; }
+      label = broke ? "Carapace brisée !" + (dmg ? " Le coup passe." : "") : "La carapace se fissure.";
+      if (broke) X.st.shields++;
+    }
+    dmg = Math.min(X.hp, dmg); X.hp -= dmg;
+    fx.sfx.ok(); fx.buzz && fx.buzz(crit ? [20, 30, 60] : 15);
+    const A = u.$("#btA"), boss = u.$("#btBoss"), me = u.$("#btMe");
+    if (A && boss && me) {
+      const [x0, y0] = center(me), [x1, y1] = center(boss);
+      spawn(A, "bt-shot" + (crit ? " crit" : ""), "<i></i><i></i><i></i>", x0, y0, { "--dx": (x1 - x0) + "px", "--dy": (y1 - y0) + "px" });
+      later(() => {
+        shake(boss, "hit"); if (crit) { shake(A); A.classList.remove("bx-zoom"); void A.offsetWidth; A.classList.add("bx-zoom"); }
+        spawn(A, "bt-dmg" + (crit ? " crit" : ""), shieldHit && !dmg ? (broke ? "Carapace !" : "Bloqué") : crit ? `−${dmg} · ${t("gm.crit")}` : `−${dmg}`, x1, y1 - 30);
+        fx.burst(x1, y1, crit ? 40 : 16, crit ? "rgba(255,210,90,.95)" : "rgba(120,240,255,.9)");
+        if (shieldHit) { (broke ? SND.shatter : SND.shield)(); spawn(A, "bx-shards" + (broke ? " big" : ""), Array.from({ length: broke ? 14 : 6 }, (_, i) => `<i style="--a:${i * (broke ? 26 : 60)}deg"></i>`).join(""), x1, y1, null, 1200); }
+        hud(); checkPhase(); if (X.hp <= 0) win();
+      }, 420);
+    } else { checkPhase(); if (X.hp <= 0) win(); }
+    return { label, crit, dmg };
+  }
+  function hurtMe(tr, mult, ci) {
+    X.combo = 0; if (ci === -2) X.st.slow++;
+    const loss = Math.round(ATK[tr.atk].hurt * X.cfg.hurt * mult);
+    X.air = Math.max(0, X.air - loss); X.healed = 0;
+    if (tr.atk === "last" && X.hp > 0) { const h = Math.min(2, X.def.hp - X.hp); X.hp += h; X.healed = h; X.heals++; X.st.heals++; }
+    else if (X.shieldOn && X.phase === 2 && X.shield < X.cfg.shield) X.shield++;
+    fx.sfx.bad(); fx.buzz && fx.buzz([40, 40, 80]);
+    const A = u.$("#btA"), boss = u.$("#btBoss"), me = u.$("#btMe");
+    if (A && boss && me) {
+      boss.classList.add("lunge"); setTimeout(() => boss.classList.remove("lunge"), 700);
+      const [x0, y0] = center(boss), [x1, y1] = center(me);
+      later(() => { spawn(A, "bt-wave", "", x0, y0, { "--dx": (x1 - x0) + "px", "--dy": (y1 - y0) + "px", "data-atk": atkName(X, tr.atk) }); fly(A, "bx-fx " + tr.atk, "<i></i><i></i><i></i>", 1300); }, 180);
+      later(() => {
+        shake(A); shake(me, "hurt"); const fl = u.$("#btFlash"); if (fl) shake(fl, "red");
+        if (tr.atk === "charge" || mult > 1) fly(A, "bx-crack", `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 50 L20 8 M50 50 L88 18 M50 50 L92 70 M50 50 L30 96 M50 50 L4 60 M35 28 L22 30 M70 30 L78 40 M70 62 L82 58 M40 72 L30 76"/></svg>`, 1800);
+        const [mx, my] = center(u.$("#bxMano") || me); spawn(A, "bx-loss", `−${loss} bar`, mx, my - 30);
+        if (X.healed && boss) { const [bx, by] = center(boss); spawn(A, "bx-heal", `+${X.healed} PV`, bx, by - 40); SND.heal(); boss.classList.remove("bx-regen"); void boss.offsetWidth; boss.classList.add("bx-regen"); }
+        hud(); if (X.air <= 0) lose();
+      }, 560);
+    } else if (X.air <= 0) lose();
+    return loss;
+  }
+  function after(ok) {
+    if (!X.done && X.hp > 0 && X.air > 0) {
+      const fb = u.$("#btFb"); if (!fb) return;
+      fb.insertAdjacentHTML("beforeend", `<button class="btn block" id="btNext">${t("gm.next")} ${AA.icon("next")}</button>`);
+      const nb = u.$("#btNext"); nb.onclick = next; nb.focus({ preventScroll: true });
+      if (innerWidth < 1100) later(() => { if (nb.isConnected) nb.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" }); }, 750);
+      if (ok) later(() => { if (X && X.picked != null && !X.done && u.$("#btNext")) next(); }, 2600);
+    }
+    AA.store.save();
+  }
+
+  /* Procédure d'urgence : toucher les gestes dans l'ordre. */
+  function procTap(k, btn) {
+    if (!X || X.picked != null || X.done) return;
+    const tr = turn(), c = tr.cards.find(x => String(x.k) === String(k)); if (!c) return;
+    const A = u.$("#btA");
+    if (c.x) {
+      tr.bad++; tr.trap = (tr.trap || []).concat(c.k); btn.classList.add("bx-trap"); btn.disabled = true;
+      const loss = Math.round(12 * X.cfg.hurt); X.air = Math.max(0, X.air - loss); fx.sfx.bad(); shake(btn, "shake");
+      if (A) { const [mx, my] = center(u.$("#bxMano") || A); spawn(A, "bx-loss", `−${loss} bar · geste piège`, mx, my - 30); shake(A); }
+      air(); if (X.air <= 0) return procEnd(false, -3);
+      return;
+    }
+    if (c.g !== tr.gi) {
+      tr.bad++; const loss = Math.round(6 * X.cfg.hurt); X.air = Math.max(0, X.air - loss); fx.sfx.bad(); shake(btn, "shake");
+      btn.classList.add("bx-early"); setTimeout(() => btn.classList.remove("bx-early"), 700);
+      if (A) { const [mx, my] = center(u.$("#bxMano") || A); spawn(A, "bx-loss", `−${loss} bar · pas encore`, mx, my - 30); }
+      air(); if (X.air <= 0) return procEnd(false, -3);
+      return;
+    }
+    tr.done.push(c.k); tr.got++; btn.classList.add("bx-ok"); btn.disabled = true; fx.sfx.tap && fx.sfx.tap();
+    const seq = u.$("#bxSeq"); if (seq) seq.insertAdjacentHTML("beforeend", `<li>${esc(c.s)}</li>`);
+    const inG = tr.cards.filter(x => !x.x && x.g === tr.gi).every(x => tr.done.includes(x.k)); if (inG) tr.gi++;
+    if (tr.gi >= tr.ng) procEnd(true, 0);
+  }
+  function procEnd(okAll, code) {
+    if (!X || X.picked != null || X.done) return;
+    const p = cur(), tr = turn(); X.picked = okAll ? 0 : code; X.st.procs++;
+    const ok = okAll && tr.bad === 0; if (okAll) X.st.procOk++;
+    const prev = G.qPrev(p); G.record(p, ok, false, null);
+    X.answers.push({ q: p, ok: okAll, picked: X.picked, atk: "proc" });
+    u.$$(".bx-tools").forEach(x => x.remove()); u.$$(".bx-st").forEach(b => { b.disabled = true; });
+    const fb = u.$("#btFb"), order = `<ol class="bx-right">${p.steps.map(g => `<li>${Array.isArray(g) ? g.map(esc).join(" <i>+</i> ") : esc(g)}</li>`).join("")}</ol>`;
+    if (okAll) {
+      const r = hitBoss({ atk: "charge" }, null, false);
+      const xp = G.answerXp(p, prev, { mode: "boss", combo: X.combo }); X.xp += xp; G.addXp(xp);
+      fb.innerHTML = `<p class="callout ok bt-fb"><b>Procédure réussie : contre-attaque !</b>${tr.bad ? `<span class="small">${tr.bad} faux geste${tr.bad > 1 ? "s" : ""} en route : à retravailler.</span>` : ""}<span class="small">${esc(p.e)}</span></p>`;
+      void r;
+    } else {
+      const loss = hurtMe(tr, 1, code);
+      fb.innerHTML = `<p class="callout warn bt-fb">${fbAtk(tr, loss, code === -3 ? "Panne d'air !" : code === -2 ? "Trop lent !" : "Procédure abandonnée.")}<span><b>Les bons gestes :</b></span>${order}<span class="small">${esc(p.e)}</span></p>`;
+    }
+    after(okAll);
+  }
+
+  function next() {
+    if (!X || X.done) return; clearT();
+    hud(); checkPhase();
+    if (X.hp <= 0) return win();
+    if (X.air <= 0) return lose();
+    X.i++; X.picked = null; makeTurn(X); X.left = turn().time; X.grace = (X.grace > 0 ? X.grace : 0) + 1100;
+    const box = u.$("#btQbox"); if (!box) return AA.router.refresh();
+    box.innerHTML = qPanel(); bindQ(); telegraph();
+    if (innerWidth < 1100 && u.$("#btA")) window.scrollTo({ top: Math.max(0, u.$("#btA").offsetTop - 60), behavior: reduced() ? "auto" : "smooth" });
+  }
+  function checkPhase() {
+    const k = X.hp / X.def.hp, ph = k <= 1 / 3 ? 3 : k <= 2 / 3 ? 2 : 1;
+    if (ph <= X.phase || X.hp <= 0) return;
+    X.phase = ph;
+    if (ph === 2 && X.cfg.shield) { X.shieldOn = true; X.shield = X.cfg.shield; }
+    if (ph === 3) { X.shieldOn = false; X.shield = 0; }
+    X.grace = 2400; hud(); markDepth();
+    const A = u.$("#btA"); if (!A) return;
+    const P = phaseOf(X, ph);
+    fly(A, "bx-phase", `<span class="bx-ph-k">Phase ${ph}</span><b>${esc(P.n)}</b><span class="bx-ph-d mono">${esc(P.d)}</span>${P.say ? `<span class="bx-ph-say">« ${esc(P.say)} »</span>` : ""}${ph === 2 && X.shieldOn ? `<span class="bx-ph-sh">${AA.icon("shield")} Carapace : ${X.shield} coup${X.shield > 1 ? "s" : ""} pour la briser</span>` : ""}`, 3200);
+    A.classList.remove("bx-descend"); void A.offsetWidth; A.classList.add("bx-descend"); setTimeout(() => A.classList.remove("bx-descend"), 2400);
+    shake(A); SND.phase(); fx.buzz && fx.buzz([60, 40, 60, 40, 120]);
+  }
+  function win() {
+    if (!X || X.done) return;
+    const A = u.$("#btA"), boss = u.$("#btBoss");
+    if (A && !reduced()) { fly(A, "bx-final", `<b>K.O.</b><span>${esc(X.def.name)}</span>`, 1900); A.classList.add("bx-slowmo"); SND.final(); }
+    if (boss) boss.classList.add("ko");
+    end(true);
+  }
+  function lose() {
+    if (!X || X.done) return;
+    const A = u.$("#btA"), me = u.$("#btMe"), boss = u.$("#btBoss");
+    if (me) me.classList.add("ko"); if (boss) boss.classList.add("laugh");
+    if (A) { fly(A, "bx-empty", `<b>Panne d'air</b><span>Manomètre à 0 bar</span>`, 2000); SND.empty(); }
+    end(false);
+  }
+  const RANKS = ["C", "B", "A", "S"];
+  const rankOf = (won, pct, airK) => (!won ? "" : pct >= 90 && airK >= .45 ? "S" : pct >= 78 && airK >= .25 ? "A" : pct >= 65 ? "B" : "C");
+  function end(won) {
+    if (!X || X.done) return; X.done = true; X.won = won; clearT(); stopClock();
+    const s = store(), d = X.def, good = X.answers.filter(a => a.ok).length, pct = Math.round(good / Math.max(1, X.answers.length) * 100);
+    const rec = s.boss[d.id] || { best: 0, tries: 0, won: "" };
+    rec.tries = (rec.tries || 0) + 1; rec.best = Math.max(rec.best || 0, won ? pct : 0);
+    X.rank = rankOf(won, pct, X.air / X.cfg.air);
+    let bonus = 0;
+    if (won) {
+      const first = !rec.won; if (first) rec.won = u.today(); bonus = first ? 200 : rec.day !== u.today() ? 40 : 0; rec.day = u.today();
+      if (RANKS.indexOf(X.rank) > RANKS.indexOf(rec.rank || "")) rec.rank = X.rank;
+      rec.air = Math.max(rec.air || 0, Math.round(X.air));
+    }
+    s.boss[d.id] = rec; X.bonus = bonus; X.newRec = won && rec.rank === X.rank;
+    if (bonus) { X.xp += bonus; G.addXp(bonus); }
+    AA.store.save(true); G.checkBadges();
+    const A = u.$("#btA");
+    if (won && A && !reduced()) {
+      const boss = u.$("#btBoss"); if (boss) { const [x, y] = center(boss); fx.burst(x, y, 70, "rgba(255,215,120,.95)"); setTimeout(() => fx.burst(x, y, 50, "rgba(120,240,255,.9)"), 300); setTimeout(() => fx.burst(x, y, 40, "rgba(255,120,160,.9)"), 650); }
+      const fl = u.$("#btFlash"); if (fl) shake(fl, "white");
+      fx.sfx.up(); setTimeout(() => fx.sfx.badge(), 600);
+      setTimeout(() => { if (u.$("#btA")) AA.router.refresh(); }, 1900);
+    } else { if (!won) fx.sfx.bad(); setTimeout(() => { if (u.$("#btA")) AA.router.refresh(); }, A && !reduced() ? 1900 : 0); }
+  }
+  function bindQ() {
+    u.$$(".bt-c").forEach(b => b.onclick = () => answer(+b.dataset.ci, b));
+    u.$$(".bx-st").forEach(b => b.onclick = () => procTap(b.dataset.k, b));
+    const dk = u.$("#btDk"); if (dk) dk.onclick = () => (cur().proc ? procEnd(false, -1) : answer(-1, dk));
+    const lamp = u.$("#bxLamp"); if (lamp) lamp.onclick = () => {
+      const tr = turn(), q = cur(); if (!X.items.lamp || X.picked != null || tr.off != null) return;
+      const wr = tr.ord.filter(ci => ci !== q.a); const off = tr.atk === "mirage" && tr.lure !== q.a ? tr.lure : u.pick(wr);
+      tr.off = off; tr.lit = true; X.items.lamp--; SND.lamp();
+      const ch = u.$("#bxCh"); if (ch) { ch.innerHTML = choicesHtml(); }
+      lamp.innerHTML = `${AA.icon("bulb")} Lampe <b class="mono">×${X.items.lamp}</b>`; lamp.disabled = true; bindQ();
+      const A = u.$("#btA"); if (A) fly(A, "bx-fx lamp", "<i></i>", 1000);
+    };
+    const octo = u.$("#bxOcto"); if (octo) octo.onclick = () => {
+      if (!X.items.octo || X.picked != null) return; X.items.octo--; const g = Math.min(50, X.cfg.air - X.air); X.air += g; SND.octo();
+      octo.innerHTML = `${AA.icon("users")} Octopus <b class="mono">×0</b>`; octo.disabled = true; air();
+      const A = u.$("#btA"), m = u.$("#bxMano"); if (A && m) { const [x, y] = center(m); spawn(A, "bx-gain", `+${Math.round(g)} bar`, x, y - 30); fly(A, "bx-fx octo", "<i></i>", 1100); }
+    };
+  }
+  document.addEventListener("keydown", e => {
+    if (!X || X.done || !u.$("#btA.bx-arena") || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || u.$(".sheet-wrap")) return;
+    if (/^[1-4]$/.test(e.key) && X.picked == null && !cur().proc) { const b = u.$$(".bt-c")[+e.key - 1]; if (b && !b.disabled) { e.preventDefault(); answer(+b.dataset.ci, b); } }
+    else if (e.key === "Enter" && X.picked != null && u.$("#btNext") && document.activeElement !== u.$("#btNext")) { e.preventDefault(); next(); }
+  });
+
+  /* ---------- Écrans ---------- */
+  const stars = n => `<span class="bx-stars" aria-label="Difficulté ${n} sur 4">${[1, 2, 3, 4].map(k => `<i class="${k <= n ? "on" : ""}">${AA.icon("star")}</i>`).join("")}</span>`;
+  const briefing = def => {
+    const f = fightOf(def.wid), cfg = cfgOf(def.wid), diff = f.diff || 3;
+    const kinds = ["mirage", cfg.narc ? "narcose" : "", "courant", "souffle", (C.procs || []).some(p => p.world === def.wid) ? "proc" : "", cfg.charge ? "charge" : "", "last"].filter(Boolean);
+    return `<div class="bx-brief"><div class="row between"><p class="eyebrow">Briefing du combat</p>${stars(diff)}</div>
+      <ol class="bx-phases">${[1, 2, 3].map(p => { const P = (f.phases || [])[p - 1] || { n: "Phase " + p, d: "" }; return `<li><span class="mono">${p}</span><b>${esc(P.n)}</b><small>${esc(P.d)}</small></li>`; }).join("")}</ol>
+      <div class="bx-res-row"><span class="chip">${AA.icon("tank")} Air ${cfg.air} bar</span><span class="chip">${AA.icon("timer")} Chrono ${cfg.time} s</span><span class="chip">${AA.icon("bulb")} Lampe ×2</span><span class="chip">${AA.icon("users")} Octopus ×1</span>${cfg.shield ? `<span class="chip">${AA.icon("shield")} Carapace</span>` : ""}</div>
+      <p class="small">Ton air baisse pendant que tu réfléchis (plus vite au fond) et à chaque attaque encaissée. Manomètre à zéro : défaite. Le boss annonce ses attaques : apprends à les lire.</p>
+      <div class="bx-atks">${kinds.map(k => `<span class="bx-atkc" style="--ac:${ATK[k].col}">${AA.icon(ATK[k].ic)}<b>${esc((f.names || {})[k] || ATK[k].n)}</b><small>${esc(ATK[k].d)}</small></span>`).join("")}</div></div>`;
+  };
+  const introHtml = def => {
+    const s = store(), rec = s.boss[def.id], mods = C.inWorld(def.wid);
+    const locked = !G.bossOpen(def.wid), left = GM.toRead(def.wid);
+    return `<div class="bt-intro k-boss bx-intro" style="--glow:${def.glow || "#FF4D6D"}">
+      <div class="bt-stage"><div class="bt-bg" aria-hidden="true"><div class="bt-rays"></div><div class="bt-floor"></div></div>
+        <div class="bt-rise"><div class="bt-aura"></div><div class="bt-flip">${AA.creature(def.shape, def.colors, "bt-cr")}</div><div class="bt-embers">${"<i></i>".repeat(8)}</div></div>
+        <p class="bt-slam">${t("gm.introBoss")}</p></div>
+      <div class="bt-card card"><p class="eyebrow">${esc(def.title)}${def.depth ? " · " + esc(def.depth) : ""}</p><h1 class="bt-h">${esc(def.name)}</h1>
+        <p class="muted">${esc(def.intro)}</p>
+        ${briefing(def)}
+        ${rec && rec.won ? `<p class="chip gold">${AA.icon("trophy")} ${t("gm.guardWon")} · ${t("gm.best", { p: rec.best })}${rec.rank ? ` · Rang ${rec.rank}` : ""}</p>` : ""}
+        ${locked ? `<p class="callout warn">${t("gm.lockFinal", { n: left.length })}</p><a class="btn block" href="#/lesson/${(left[0] || mods[0]).id}">${AA.icon("book")} ${t("tu.needBtn", { t: esc((left[0] || mods[0]).title) })}</a>`
+          : `<button class="btn block bt-go" id="btGo">${AA.icon("swords")} ${rec && rec.won ? t("gm.refight") : t("gm.go")}</button>`}
+        <a class="btn ghost block" href="#/${def.back}">${t("gm.flee")}</a></div></div>`;
+  };
+  const resultHtml = () => {
+    const d = X.def, good = X.answers.filter(a => a.ok).length, pct = Math.round(good / Math.max(1, X.answers.length) * 100);
+    const wrong = X.answers.filter(a => !a.ok), gaps = [...new Set(wrong.map(a => T.notionOf(a.q)).filter(n => n && T.isGap(n)))];
+    const traps = X.st.traps + X.st.dodged;
+    return `<section class="card bt-res bx-result ${X.won ? "won" : "lost"}" style="--glow:${d.glow || "#FF4D6D"}">
+      <div class="bt-res-art ${X.won ? "calm" : ""}">${X.won ? `<div class="bt-crown">${AA.icon("trophy")}</div>` : ""}<div class="bt-flip">${AA.creature(d.shape, d.colors, "bt-cr")}</div>${X.rank ? `<b class="bx-rank r-${X.rank}" title="Rang">${X.rank}</b>` : ""}</div>
+      <p class="eyebrow">${esc(d.name)}</p><h1>${X.won ? t("gm.wonT") : t("gm.lostT")}</h1>
+      <p class="muted">${X.won ? esc(d.win || "") : esc(X.fight.lose || t("gm.lostS"))}</p>
+      <div class="row center bt-stats"><span class="chip">${t("gm.accuracy", { p: pct })}</span><span class="chip gold">+${X.xp} XP</span>${X.bonus ? `<span class="chip ok">${t("gm.xpWon", { n: X.bonus })}</span>` : ""}</div>
+      <div class="bx-stat-grid">
+        <span><b class="mono">${Math.round(X.air)}</b><small>bar restants</small></span>
+        <span><b class="mono">${X.maxCombo}</b><small>combo max</small></span>
+        <span><b class="mono">${X.st.crits}</b><small>coups critiques</small></span>
+        ${traps ? `<span><b class="mono">${X.st.dodged}/${traps}</b><small>pièges déjoués</small></span>` : ""}
+        ${X.st.procs ? `<span><b class="mono">${X.st.procOk}/${X.st.procs}</b><small>urgences gérées</small></span>` : ""}
+        ${X.st.slow ? `<span><b class="mono">${X.st.slow}</b><small>trop lent</small></span>` : ""}
+      </div>
+      ${X.won ? `<p class="small muted">${X.rank === "S" ? "Rang S : précision et gestion de l'air dignes d'un moniteur." : "Rang S : 90 % de bonnes réponses et au moins 45 % d'air à l'arrivée."}</p>` : `<p class="small muted">Conseil : lis l'attaque annoncée, garde la lampe pour les mirages et l'octopus pour la phase 3.</p>`}
+      <div class="stack"><button class="btn block" id="btAgain">${AA.icon("refresh")} ${t("gm.again")}</button>
+      ${gaps[0] ? `<button class="btn ghost block" data-tufix="${gaps[0]}">${AA.icon("buoy")} ${t("gm.fixGap")}</button>` : ""}
+      <a class="btn ghost block" href="#/${d.back}">${AA.icon("map")} ${t("gm.backMap")}</a><a class="btn ghost block" href="#/jeux/${d.wid}">${AA.icon("swords")} ${t("gm.backHub")}</a></div></section>
+      ${wrong.length ? `<div class="section-title"><h3>${t("gm.review")}</h3></div><div class="review gm-rv">${wrong.map(a => a.q.proc
+        ? `<div class="rv"><b>${esc(a.q.title)}</b><span class="small">${AA.icon("check")} ${esc(a.q.steps.map(g => (Array.isArray(g) ? g.join(" + ") : g)).join(" → "))}</span><span class="xs muted">${esc(a.q.e)}</span>${C.byId[a.q.m] ? `<a class="small" href="#/lesson/${a.q.m}">${esc(C.byId[a.q.m].title)}</a>` : ""}</div>`
+        : `<div class="rv"><b>${esc(a.q.q)}</b><span class="small">${AA.icon("check")} ${esc(a.q.c[a.q.a])}</span>${a.q.e ? `<span class="xs muted">${esc(a.q.e)}</span>` : ""}${C.byId[a.q.m] ? `<a class="small" href="#/lesson/${a.q.m}">${esc(C.byId[a.q.m].title)}</a>` : ""}</div>`).join("")}</div>` : ""}`;
+  };
+  function render(el, def) {
+    if (!def) { el.innerHTML = ui.empty("swords", t("search.none"), ""); return; }
+    if (X && X.def.id === def.id) {
+      X.paused = false;
+      if (X.done) { el.innerHTML = `<div class="bt-wrap">${resultHtml()}</div>`; u.$("#btAgain", el).onclick = () => { fx.sfx.tap(); GM.begin(def); }; return; }
+      if (X.hp <= 0 || X.air <= 0) { end(X.hp <= 0); return render(el, def); }
+      if (X.picked != null) { X.i++; X.picked = null; makeTurn(X); X.left = turn().time; X.grace = 900; }
+      el.innerHTML = `<div class="bt-wrap fight bx-wrap">${arena(def)}<div class="bt-qbox" id="btQbox">${qPanel()}</div></div>`;
+      hud(); markDepth(); bindQ(); ticking();
+      if (X.fresh) { X.fresh = false; const A = u.$("#btA", el); if (A && !reduced()) { A.classList.add("enter"); setTimeout(() => A.classList.remove("enter"), 1400); } fx.sfx.alarm(); fx.buzz && fx.buzz([80, 60, 80]); setTimeout(() => { if (X && !X.done && X.i === 0) telegraph(); }, reduced() ? 300 : 2300); }
+      else { X.grace = Math.max(X.grace, 700); telegraph(); }
+      return;
+    }
+    el.innerHTML = `<div class="bt-wrap">${introHtml(def)}</div>`;
+    if (!reduced()) fx.buzz && fx.buzz([40, 30, 40]);
+    const go = u.$("#btGo", el); if (go) { go.onclick = () => { fx.sfx.up(); GM.begin(def); }; if (matchMedia("(pointer:fine)").matches) go.focus({ preventScroll: true }); }
+  }
+
+  /* ---------- Branchement ---------- */
+  V.boss.render = function (el, args) { render(el, GM.final((args && args[0]) || G.goalWorld())); };
+  const O = { begin: GM.begin, battle: GM.battle, qs: GM.qs, pause: GM.pause, drop: GM.drop };
+  GM.begin = def => (def && def.kind === "boss" ? begin(def) : O.begin(def));
+  GM.battle = () => (X && !X.done && (/^#\/boss\//.test(location.hash) || !O.battle()) ? { def: X.def, i: X.i, n: X.qs.length, hp: X.hp, lives: Math.max(0, Math.ceil(X.air / 40)), air: Math.round(X.air), paused: !!X.paused, started: X.answers.length > 0 || !X.fresh } : O.battle());
+  GM.qs = () => (X && /^#\/boss\//.test(location.hash) ? X.qs.slice() : O.qs());
+  GM.pause = () => { if (X && !X.done) X.paused = true; else O.pause(); };
+  GM.drop = () => { if (X) { clearT(); stopClock(); X = null; } else O.drop(); };
+  GM.bossFight = () => X;
+  addEventListener("hashchange", () => { if (X && !/^#\/boss\//.test(location.hash)) { clearT(); if (!X.done && !X.paused) { stopClock(); X = null; } } });
+  AA.bossFx = { ATK, DIFF, PAT, SND };
+})();

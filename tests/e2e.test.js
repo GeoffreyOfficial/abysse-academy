@@ -628,6 +628,49 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(await p.evaluate(() => !!document.querySelector(".mx-cross") && document.querySelectorAll(".qtag .chip").length >= 3), "question croisée : étiquette et titres des cours concernés");
         await ctx.close(); }
     }],
+    ["Boss jeu vidéo (2.19)", async () => {
+      { const { ctx, p } = await newPage(b, 390, 844, true); await p.goto(URL); await seed(p);
+        await p.evaluate(() => { const S = AA.S; S.unlockAll = true; AA.content.inWorld("n2").forEach(m => { S.read[m.id] = { e: AA.u.today(), x: 1 }; }); S.story["boss-n2"] = { done: AA.u.today(), node: "q1" }; AA.store.save(true); });
+        await p.goto(URL + "#/boss/n2"); await p.waitForSelector("#btGo");
+        ok(await p.evaluate(() => document.querySelectorAll(".bx-phases li").length === 3 && document.querySelectorAll(".bx-atkc").length >= 5 && /200 bar/.test(document.querySelector(".bx-brief").textContent)), "boss : briefing (3 phases, attaques, air 200 bar)");
+        await p.click("#btGo"); await p.waitForSelector("#bxMano");
+        const F = () => p.evaluate(() => { const X = AA.games.bossFight(); return X && { atk: X.turns[X.i].atk, phase: X.phase, hp: X.hp, air: X.air, shield: X.shield, proc: !!X.qs[X.i].proc, picked: X.picked, done: X.done, won: X.won }; });
+        const right = () => p.evaluate(() => { const X = AA.games.bossFight(), q = X.qs[X.i], tr = X.turns[X.i];
+          if (q.proc) { tr.cards.filter(c => !c.x).sort((a, b2) => a.g - b2.g).forEach(c => { const e = document.querySelector(`.bx-st[data-k="${c.k}"]`); if (e && !e.disabled) e.click(); }); return; }
+          const e = [...document.querySelectorAll(".bt-c")].find(x => +x.dataset.ci === q.a); e && e.click(); });
+        const nextT = async () => { await p.waitForSelector("#btNext", { timeout: 4000 }).catch(() => {}); if (await p.$("#btNext")) await p.click("#btNext"); };
+        ok((await F()).atk === "bite" && !!(await p.$(".bx-timer")) && !!(await p.$("#bxLamp")) && !!(await p.$("#bxOcto")), "boss : chrono, lampe et octopus");
+        /* Temps écoulé : attaque encaissée, air perdu. */
+        await p.evaluate(() => { const X = AA.games.bossFight(); X.grace = 0; X.left = 150; });
+        await p.waitForFunction(() => AA.games.bossFight().picked === -2, null, { timeout: 4000 });
+        ok((await F()).air < 190 && /Trop lent/.test(await p.textContent("#btFb")), "boss : temps écoulé = attaque encaissée (air perdu)");
+        await nextT();
+        /* Octopus : +air une seule fois. */
+        const a0 = (await F()).air; await p.click("#bxOcto"); const a1 = (await F()).air;
+        ok(a1 > a0 && await p.evaluate(() => document.querySelector("#bxOcto").disabled), "boss : octopus du binôme, une seule fois");
+        /* Jusqu'à la phase 2 : carapace. */
+        for (let i = 0; i < 20 && (await F()).phase < 2; i++) { await right(); await nextT(); }
+        let f = await F(); ok(f.phase === 2 && f.shield === 2 && await p.evaluate(() => !document.querySelector("#bxShield").hidden), "boss : phase 2 avec carapace");
+        const hpS = f.hp; await right(); await p.waitForTimeout(100); f = await F();
+        ok(f.hp === hpS && f.shield <= 1, "boss : la carapace encaisse d’abord les coups");
+        await nextT();
+        /* Mirage : la réponse qui brille. */
+        const mir = await p.evaluate(() => { const X = AA.games.bossFight(); X.turns[X.i].atk = "mirage"; const q = X.qs[X.i], wr = q.c.map((_, k) => k).filter(k => k !== q.a); X.turns[X.i].lure = wr[0]; document.querySelector("#bxCh").innerHTML = ""; return wr[0]; });
+        await p.evaluate(() => AA.router.refresh()); await p.waitForSelector(".bt-c.bx-lure");
+        const air0 = (await F()).air; await p.click(`.bt-c[data-ci="${mir}"]`); await p.waitForTimeout(50);
+        ok(air0 - (await F()).air >= 59 && /Piège/.test(await p.textContent("#btFb")), "boss : mirage, tomber dans le piège double les dégâts");
+        await nextT();
+        /* Jusqu'à la victoire (procédures et calculs compris). */
+        for (let i = 0; i < 40 && !(await p.$(".bt-res")); i++) { if ((await F() || {}).done) break; await right(); await nextT(); }
+        await p.waitForSelector(".bt-res.won", { timeout: 6000 }).catch(() => {});
+        ok(!!(await p.$(".bt-res.won .bx-rank")) && !!(await p.$(".bx-stat-grid")) && await p.evaluate(() => AA.S.boss.n2.won && !!AA.S.boss.n2.rank), "boss : victoire, rang et statistiques enregistrés");
+        /* Défaite : manomètre à zéro. */
+        await p.click("#btAgain"); await p.waitForSelector("#bxMano");
+        await p.evaluate(() => { const X = AA.games.bossFight(); X.air = 0.05; X.grace = 0; });
+        await p.waitForSelector(".bt-res.lost", { timeout: 8000 }).catch(() => {});
+        ok(!!(await p.$(".bt-res.lost")) && /zéro|air/i.test(await p.textContent(".bt-res.lost")), "boss : air épuisé = défaite expliquée");
+        await ctx.close(); }
+    }],
     ["Combats et aventures épiques (2.10)", async () => {
       { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
         await p.evaluate(() => { AA.S.unlockAll = false; delete AA.S.story["boss-n2"]; AA.store.save(true); });
@@ -819,7 +862,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(await p.evaluate(() => document.querySelectorAll("#btHp i:not(.off)").length) === hp0 - 1 && await p.$("#btNext"), "combat : bonne réponse = le boss perd un PV");
         await p.evaluate(() => document.querySelectorAll(".toast").forEach(x => x.remove())); await p.click("#btNext"); await p.waitForTimeout(200);
         await p.evaluate(() => { const q = document.querySelector(".bt-qt").textContent, Q = AA.content.questions.find(x => x.q === q); [...document.querySelectorAll(".bt-c")].find(b => +b.dataset.ci !== Q.a).click(); }); await p.waitForTimeout(800);
-        ok(await p.evaluate(() => document.querySelectorAll("#btLives span.off").length) === 1 && await p.$(".bt-c.good"), "combat : erreur = une vie perdue et la bonne réponse montrée");
+        ok(await p.evaluate(() => AA.games.battle().air < 200 && +document.querySelector("#bxAirN").textContent < 200) && await p.$(".bt-c.good"), "combat : erreur = de l’air perdu au manomètre et la bonne réponse montrée");
         await p.evaluate(() => { AA.S.themes.pression = Object.assign({ tries: 1 }, AA.S.themes.pression, { best: 60 }); AA.store.save(true); });
         await p.goto(URL + "#/gardien/pression"); ok(await p.waitForSelector("#btGo", { state: "attached", timeout: 5000 }).then(() => true, () => false), "gardien d’un cours lu et entraîné prêt au combat");
         await p.goto(URL + "#/jeux/n2"); await p.waitForTimeout(250); ok((await p.$$(".gm-g")).length === 12 && await p.$(".gm-final"), "jeux : gardiens et boss final du niveau");
@@ -1064,6 +1107,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         }
         await p.click(".nb-qbtn"); await p.waitForSelector("#nbTa");
         await p.keyboard.type("Zeta toujours en absolu"); await p.keyboard.press("Control+Enter"); await p.waitForSelector(".nb-qnote");
+        await p.waitForFunction(() => /Zeta toujours en absolu/.test([...document.querySelectorAll(".nb-qnote")].map(x => x.textContent).join(" ")), null, { timeout: 3000 }).catch(() => {});
         const qn = await p.evaluate(() => [...document.querySelectorAll(".nb-qnote")].map(x => x.textContent).join(" | "));
         ok(/Zeta toujours en absolu/.test(qn), "notes : sur une question, visible sous la correction" + (/Zeta toujours en absolu/.test(qn) ? "" : " — vu : " + qn));
         /* Rechargement : tout est là. */
