@@ -417,6 +417,23 @@ html.dc-on #view{margin-bottom:var(--dc-h,0px)}
   body:not(.immersive) #view{scroll-padding-bottom:var(--dc-h,0px)}}}
 @media (max-width:420px){.dcalc:not(.mini) .dc-k{min-height:40px}.dcalc:not(.mini) .dc-keys{gap:6px}.dcalc:not(.mini) .dc-res{font-size:1.6rem}}
 @media (max-height:620px){.dcalc:not(.mini) .dc-sea{display:none}.dcalc:not(.mini) .dc-k{min-height:36px}}
+/* 2.28 · calculette soudée à la page : volet plein large sur téléphone, panneau latéral sur grand écran, énoncé lisible, ligne « mettre ce résultat » toujours réservée */
+.dc-open{border-color:var(--primary);background:var(--primary-soft);color:var(--ink);font-weight:700}
+.dc-open.on{background:var(--primary);color:#04252A}
+.dc-src{outline:2px solid var(--primary);outline-offset:3px;border-radius:var(--r-lg,16px);transition:outline-color .2s}
+.dc-qbox{gap:4px;margin:0 0 10px;padding:10px 12px;border-radius:14px;border-left:4px solid #FFD36E;background:rgba(255,255,255,.08);font-size:.95rem;line-height:1.45;max-height:clamp(5.5em,20vh,9.5em);color:#F4FBFF}
+.dc-ql{color:#FFD36E;opacity:1;font-weight:700}
+.dc-ins{min-height:44px;margin:0}.dc-ins:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.dcalc.nofield .dc-ins{display:none}
+.dc-lcd{margin-bottom:10px}
+@media (max-width:699px){
+  .dcalc{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));width:auto;border-radius:24px 24px 18px 18px;padding:10px 12px 12px}
+  .dcalc:not(.mini)::before{content:"";display:block;width:44px;height:4px;border-radius:2px;background:rgba(230,246,251,.35);margin:-2px auto 8px}
+  .dcalc.mini{left:auto;width:auto}
+}
+@media (min-width:700px){.dcalc{width:min(360px,calc(100vw - 24px))}.dc-k{min-height:48px}}
+@media (min-width:1024px){.dcalc{right:24px;bottom:24px;width:380px;max-height:calc(100vh - 48px)}html.dc-on #view{margin-bottom:0;margin-right:min(404px,30vw)}}
+@media (max-height:760px){.dcalc:not(.mini) .dc-sea{display:none}.dcalc:not(.mini) .dc-k{min-height:40px}.dcalc:not(.mini) .dc-keys{gap:6px;margin-bottom:8px}.dcalc:not(.mini) .dc-res{font-size:1.6rem}.dc-qbox{max-height:clamp(4.5em,16vh,7em);font-size:.9rem}}
 /* 2.9 · poissons premium */
 .tank .aq-fish.aq-live{filter:drop-shadow(0 10px 8px rgba(0,8,20,.35)) drop-shadow(0 0 1px rgba(255,255,255,.15))}
 .tank .aq-fish.aq-live.far{filter:drop-shadow(0 6px 5px rgba(0,8,20,.25)) saturate(.75) brightness(.85);opacity:.88}

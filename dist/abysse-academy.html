@@ -2593,6 +2593,23 @@ html.dc-on #view{margin-bottom:var(--dc-h,0px)}
   body:not(.immersive) #view{scroll-padding-bottom:var(--dc-h,0px)}}}
 @media (max-width:420px){.dcalc:not(.mini) .dc-k{min-height:40px}.dcalc:not(.mini) .dc-keys{gap:6px}.dcalc:not(.mini) .dc-res{font-size:1.6rem}}
 @media (max-height:620px){.dcalc:not(.mini) .dc-sea{display:none}.dcalc:not(.mini) .dc-k{min-height:36px}}
+/* 2.28 · calculette soudée à la page : volet plein large sur téléphone, panneau latéral sur grand écran, énoncé lisible, ligne « mettre ce résultat » toujours réservée */
+.dc-open{border-color:var(--primary);background:var(--primary-soft);color:var(--ink);font-weight:700}
+.dc-open.on{background:var(--primary);color:#04252A}
+.dc-src{outline:2px solid var(--primary);outline-offset:3px;border-radius:var(--r-lg,16px);transition:outline-color .2s}
+.dc-qbox{gap:4px;margin:0 0 10px;padding:10px 12px;border-radius:14px;border-left:4px solid #FFD36E;background:rgba(255,255,255,.08);font-size:.95rem;line-height:1.45;max-height:clamp(5.5em,20vh,9.5em);color:#F4FBFF}
+.dc-ql{color:#FFD36E;opacity:1;font-weight:700}
+.dc-ins{min-height:44px;margin:0}.dc-ins:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.dcalc.nofield .dc-ins{display:none}
+.dc-lcd{margin-bottom:10px}
+@media (max-width:699px){
+  .dcalc{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));width:auto;border-radius:24px 24px 18px 18px;padding:10px 12px 12px}
+  .dcalc:not(.mini)::before{content:"";display:block;width:44px;height:4px;border-radius:2px;background:rgba(230,246,251,.35);margin:-2px auto 8px}
+  .dcalc.mini{left:auto;width:auto}
+}
+@media (min-width:700px){.dcalc{width:min(360px,calc(100vw - 24px))}.dc-k{min-height:48px}}
+@media (min-width:1024px){.dcalc{right:24px;bottom:24px;width:380px;max-height:calc(100vh - 48px)}html.dc-on #view{margin-bottom:0;margin-right:min(404px,30vw)}}
+@media (max-height:760px){.dcalc:not(.mini) .dc-sea{display:none}.dcalc:not(.mini) .dc-k{min-height:40px}.dcalc:not(.mini) .dc-keys{gap:6px;margin-bottom:8px}.dcalc:not(.mini) .dc-res{font-size:1.6rem}.dc-qbox{max-height:clamp(4.5em,16vh,7em);font-size:.9rem}}
 /* 2.9 · poissons premium */
 .tank .aq-fish.aq-live{filter:drop-shadow(0 10px 8px rgba(0,8,20,.35)) drop-shadow(0 0 1px rgba(255,255,255,.15))}
 .tank .aq-fish.aq-live.far{filter:drop-shadow(0 6px 5px rgba(0,8,20,.25)) saturate(.75) brightness(.85);opacity:.88}
@@ -4490,7 +4507,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.27.0";
+  AA.VERSION = "2.28.0";
   AA.NAME = "Abysse Academy";
 
   /* Réglages de déploiement. googleClientId : identifiant client OAuth « Application Web »
@@ -14773,6 +14790,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   AA.calc = {
     open(o) {
       o = o || {};
+      AA.calc._src(o.from);
       const cur = panel(); if (cur) { AA.calc._q(o.q); cur.classList.remove("mini"); AA.calc._fit(); return; }
       const p = document.createElement("section"); p.id = "divecalc"; p.className = "dcalc"; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", t("cx.title"));
       const fish = Array.from({ length: 5 }, (_, i) => `<span class="dc-fish f${i}">${AA.creature(["damsel", "wrasse", "fish", "bream", "damsel"][i], [["#F2C230", "#2B6FD6", "#F07A3A"], ["#E8763A", "#2BA8C8", "#F3C64A"], ["#C9D2D8", "#3A4650", "#9AA6AE"], ["#B8C4CC", "#14202A", "#8C9BA5"], ["#2BA8C8", "#1E3A46", "#F3C64A"]][i])}</span>`).join("");
@@ -14781,12 +14799,12 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
         <div class="dc-qbox" id="dcq" hidden><span class="dc-ql">${t("cx.q")}</span><span id="dcqt"></span></div>
         <div class="dc-lcd" aria-live="polite"><span class="dc-expr" id="dcexpr">&nbsp;</span><span class="dc-res" id="dcres">0</span><span class="dc-unit">${t("cx.lcd")}</span></div>
         <div class="dc-keys">${KEYS.map(k => `<button class="dc-k ${/[0-9,]/.test(k) ? "n" : k === "=" ? "eq" : k === "C" ? "c" : "op"}" data-k="${k}">${k}</button>`).join("")}</div>
-        <button class="btn block sm" id="dcins" hidden>${AA.icon("check")} ${t("cx.insert")}</button>`;
+        <button class="btn block sm dc-ins" id="dcins" type="button" disabled>${AA.icon("check")} <span>${t("cx.insert")}</span></button>`;
       document.body.appendChild(p);
-      const show = () => { const v = Q.calcEval(expr.replace(/Ans/g, ans == null ? "0" : "(" + ans + ")")); u.$("#dcexpr").textContent = expr ? expr : " "; u.$("#dcres").textContent = expr ? fmt(v) : fmt(ans == null ? 0 : ans); u.$("#dcpill").textContent = u.$("#dcres").textContent; AA.calc._v = v; const nin = target(); u.$("#dcins").hidden = !(nin && !nin.disabled && (v != null || ans != null)); };
+      const show = () => { const v = Q.calcEval(expr.replace(/Ans/g, ans == null ? "0" : "(" + ans + ")")); u.$("#dcexpr").textContent = expr ? expr : " "; u.$("#dcres").textContent = expr ? fmt(v) : fmt(ans == null ? 0 : ans); u.$("#dcpill").textContent = u.$("#dcres").textContent; AA.calc._v = v; const nin = target(), ib = u.$("#dcins"), had = p.classList.contains("nofield"); p.classList.toggle("nofield", !nin); ib.disabled = !(nin && (v != null || ans != null)); ib.title = ib.disabled && nin ? t("cx.insertOff") : ""; if (had !== !nin) AA.calc._fit(); };
       p.addEventListener("click", e => {
         const b = e.target.closest("[data-k]"); if (!b) return; const k = b.dataset.k; fx.sfx && fx.sfx.tap && fx.sfx.tap();
-        if (k === "C") expr = "";
+        if (k === "C") { expr = ""; ans = null; }
         else if (k === "⌫") expr = expr.replace(/(Ans|.)$/, "");
         else if (k === "=") { const v = Q.calcEval(expr.replace(/Ans/g, ans == null ? "0" : "(" + ans + ")")); if (v != null) { ans = v; expr = ""; p.classList.remove("bubbleup"); void p.offsetWidth; p.classList.add("bubbleup"); } else { const l = u.$("#dcres"); l.classList.add("shake"); setTimeout(() => l.classList.remove("shake"), 400); } }
         else if (k === "x²") expr += "²";
@@ -14802,12 +14820,14 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
       addEventListener("keydown", AA.calc._key);
       show(); AA.calc._fit();
     },
-    close() { const p = panel(); if (p) p.remove(); removeEventListener("keydown", AA.calc._key); AA.calc._fit(); },
+    close() { const p = panel(); if (p) p.remove(); AA.calc._src(null); removeEventListener("keydown", AA.calc._key); AA.calc._fit(); },
+    /* Le bouton et la carte d'où l'on vient restent marqués tant que la calculatrice est ouverte. */
+    _src(el) { document.querySelectorAll(".dc-src").forEach(x => x.classList.remove("dc-src")); document.querySelectorAll(".dc-open.on").forEach(x => { x.classList.remove("on"); x.removeAttribute("aria-pressed"); }); if (!el) return; el.classList.add("on"); el.setAttribute("aria-pressed", "true"); const c = el.closest(".example-card, .aw-calc, .card"); if (c) c.classList.add("dc-src"); },
     /* Énoncé rappelé en haut de la calculette : on ne perd pas la question de vue. */
     _q(q) { const b = document.getElementById("dcq"); if (!b) return; q = String(q || "").trim(); b.hidden = !q; u.$("#dcqt").textContent = q; if (AA.calc._show) AA.calc._show(); },
     /* Place sous la page pour que la calculette ne cache jamais la fin de l'exemple. */
     _fit() { requestAnimationFrame(() => { const p = panel(); document.documentElement.style.setProperty("--dc-h", p ? p.offsetHeight + 16 + "px" : "0px"); document.documentElement.classList.toggle("dc-on", !!p); }); },
-    _key(e) { const p = panel(); if (!p || p.classList.contains("mini") || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || "") || e.target.isContentEditable || e.ctrlKey || e.metaKey || e.altKey) return; const map = { "/": "÷", "*": "×", "-": "−", "+": "+", Enter: "=", Backspace: "⌫", Escape: "x", ".": ",", ",": ",", "(": "(", ")": ")" }; const k = /^[0-9]$/.test(e.key) ? e.key : map[e.key]; if (!k) return; e.preventDefault(); if (k === "x") return AA.calc.close(); const b = p.querySelector(`[data-k="${k}"]`); if (b) b.click(); }
+    _key(e) { const p = panel(); if (!p || p.classList.contains("mini") || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || "") || e.target.isContentEditable || e.ctrlKey || e.metaKey || e.altKey) return; const map = { "/": "÷", "*": "×", "-": "−", "+": "+", Enter: "=", Backspace: "⌫", Delete: "C", Escape: "x", ".": ",", ",": ",", "(": "(", ")": ")" }; const k = /^[0-9]$/.test(e.key) ? e.key : map[e.key]; if (!k) return; e.preventDefault(); if (k === "x") return AA.calc.close(); const b = p.querySelector(`[data-k="${k}"]`); if (b) b.click(); }
   };
   /* Question qui demande un calcul : propositions chiffrées ou calcul généré. */
   Q.needsCalc = q => !!q && !q.proc && (!!q.calc || !!q.gen || (Q.canType && Q.canType(q) && /\d/.test(q.q || "")));
@@ -14817,7 +14837,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
     V.quiz.render = function (el, args) {
       const out = q0.call(this, el, args);
       try { const c = AA.ctx || {}, it = c.items && c.items[c.idx], h = u.$(".qhead", el);
-        if (it && h && Q.needsCalc(it.q) && c.mode !== "duel" && c.mode !== "rduel" && !u.$("#dcopen", el)) { h.insertAdjacentHTML("afterend", `<div class="qactions cx-row">${btn()}</div>`); u.$("#dcopen", el).onclick = () => AA.calc.open({ q: it.q.q }); AA.calc._q(it.q.q); }
+        if (it && h && Q.needsCalc(it.q) && c.mode !== "duel" && c.mode !== "rduel" && !u.$("#dcopen", el)) { h.insertAdjacentHTML("afterend", `<div class="qactions cx-row">${btn()}</div>`); u.$("#dcopen", el).onclick = ev => AA.calc.open({ q: it.q.q, from: ev.currentTarget }); AA.calc._q(it.q.q); }
         else if (!it || !Q.needsCalc(it.q)) AA.calc.close();
       } catch (e) {}
       return out;
@@ -14827,11 +14847,11 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   new MutationObserver(() => {
     const box = document.getElementById("btQbox"); if (!box || u.$("#dcopen", box)) return;
     const b = GM && GM.battle && GM.battle(), qs = GM && GM.qs ? GM.qs() : [], q = b ? qs[b.i] : null;
-    if (q && Q.needsCalc(q)) { const h = u.$(".bt-q, h2, h3", box); (h || box.firstElementChild || box).insertAdjacentHTML("afterend", `<div class="qactions cx-row">${btn()}</div>`); u.$("#dcopen", box).onclick = () => AA.calc.open({ q: q.q }); AA.calc._q(q.q); }
+    if (q && Q.needsCalc(q)) { const h = u.$(".bt-q, h2, h3", box); (h || box.firstElementChild || box).insertAdjacentHTML("afterend", `<div class="qactions cx-row">${btn()}</div>`); u.$("#dcopen", box).onclick = ev => AA.calc.open({ q: q.q, from: ev.currentTarget }); AA.calc._q(q.q); }
   }).observe(document.documentElement, { childList: true, subtree: true });
   addEventListener("hashchange", () => { if (!/^#\/(quiz|boss|gardien|story|lesson)/.test(location.hash)) AA.calc.close(); else AA.calc._q(""); });
   /* 2.26 : tout bouton [data-calc] ouvre la calculette (exemples pas à pas, calculs d'aventure), avec l'énoncé. */
-  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-calc]"); if (!b) return; e.preventDefault(); AA.calc.open({ q: b.dataset.calcQ || "" }); });
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-calc]"); if (!b) return; e.preventDefault(); AA.calc.open({ q: b.dataset.calcQ || "", from: b }); });
 })();
 
 /* js/views/v29.js */
@@ -19537,7 +19557,7 @@ AA.i18n.add("fr", {
   "rd.you": "Tu es ici", "rd.pre": "Après {lv}", "rd.prog": "{r} cours lus sur {n}", "rd.branch": "En parallèle :",
   "rd.st.got": "Obtenu", "rd.st.next": "Prochaine étape", "rd.st.open": "Accessible", "rd.st.later": "Plus tard",
   "qm.eyebrow": "Aventure avant le boss", "qm.todo": "À vivre pour ouvrir le combat", "qm.resume": "En cours : reprends l’aventure", "qm.done": "Aventure terminée",
-  "cx.title": "Calculatrice", "cx.open": "Calculatrice", "cx.close": "Fermer la calculatrice", "cx.insert": "Mettre ce résultat dans la réponse", "cx.lcd": "ordi de plongée", "cx.min": "Réduire ou agrandir la calculatrice", "cx.q": "Énoncé",
+  "cx.title": "Calculatrice", "cx.open": "Calculatrice", "cx.close": "Fermer la calculatrice", "cx.insert": "Mettre ce résultat dans la réponse", "cx.lcd": "ordi de plongée", "cx.min": "Réduire ou agrandir la calculatrice", "cx.q": "Énoncé", "cx.insertOff": "Calcule d’abord un résultat", "cx.eg": "Pose ton calcul, puis recopie le résultat",
   "dg.none": "Rien d’urgent : continue ton parcours et tes révisions du jour.", "dg.how": "Le tuteur regarde tes dernières réponses notion par notion : les erreurs qui se répètent, les calculs, ce que tu n’as pas revu depuis longtemps. Il propose l’action la plus utile pour chaque cas.",
   "dg.actT": "Voir ton diagnostic", "dg.actS": "Tes points faibles notion par notion, avec la cause probable",
   "dg.s.confusion": "Erreurs répétées", "dg.s.calc": "Calculs à reprendre", "dg.s.fragile": "Encore fragile", "dg.s.forgot": "En train de s’oublier", "dg.s.stale": "Solide, mais à rafraîchir", "dg.s.untested": "Pas encore testé", "dg.s.unread": "Cours pas encore lu", "dg.s.solid": "Solide",

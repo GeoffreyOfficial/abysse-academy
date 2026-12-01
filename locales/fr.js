@@ -545,7 +545,7 @@ AA.i18n.add("fr", {
   "rd.you": "Tu es ici", "rd.pre": "Après {lv}", "rd.prog": "{r} cours lus sur {n}", "rd.branch": "En parallèle :",
   "rd.st.got": "Obtenu", "rd.st.next": "Prochaine étape", "rd.st.open": "Accessible", "rd.st.later": "Plus tard",
   "qm.eyebrow": "Aventure avant le boss", "qm.todo": "À vivre pour ouvrir le combat", "qm.resume": "En cours : reprends l’aventure", "qm.done": "Aventure terminée",
-  "cx.title": "Calculatrice", "cx.open": "Calculatrice", "cx.close": "Fermer la calculatrice", "cx.insert": "Mettre ce résultat dans la réponse", "cx.lcd": "ordi de plongée", "cx.min": "Réduire ou agrandir la calculatrice", "cx.q": "Énoncé",
+  "cx.title": "Calculatrice", "cx.open": "Calculatrice", "cx.close": "Fermer la calculatrice", "cx.insert": "Mettre ce résultat dans la réponse", "cx.lcd": "ordi de plongée", "cx.min": "Réduire ou agrandir la calculatrice", "cx.q": "Énoncé", "cx.insertOff": "Calcule d’abord un résultat", "cx.eg": "Pose ton calcul, puis recopie le résultat",
   "dg.none": "Rien d’urgent : continue ton parcours et tes révisions du jour.", "dg.how": "Le tuteur regarde tes dernières réponses notion par notion : les erreurs qui se répètent, les calculs, ce que tu n’as pas revu depuis longtemps. Il propose l’action la plus utile pour chaque cas.",
   "dg.actT": "Voir ton diagnostic", "dg.actS": "Tes points faibles notion par notion, avec la cause probable",
   "dg.s.confusion": "Erreurs répétées", "dg.s.calc": "Calculs à reprendre", "dg.s.fragile": "Encore fragile", "dg.s.forgot": "En train de s’oublier", "dg.s.stale": "Solide, mais à rafraîchir", "dg.s.untested": "Pas encore testé", "dg.s.unread": "Cours pas encore lu", "dg.s.solid": "Solide",

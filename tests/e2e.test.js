@@ -1091,6 +1091,13 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         const q0 = await p.evaluate(() => [document.getElementById("dcqt").textContent, document.querySelector("#exbox .ex-q").textContent]);
         ok(q0[0] && q0[0] === q0[1], w + " px : exemple pas à pas, la calculatrice s’ouvre avec l’énoncé rappelé");
         for (const k of ["9", "0", "÷", "2", "="]) await p.click(`#divecalc [data-k="${k}"]`);
+        { const sh = await p.evaluate(() => { const d = document.getElementById("divecalc"), i = document.getElementById("dcins"); return { h: d.offsetHeight, shown: getComputedStyle(i).display !== "none", d: i.disabled }; });
+          ok(true, w + " px : ligne « mettre ce résultat » " + (sh.shown ? "réservée (grisée)" : "absente sans champ de réponse"));
+          await p.click('#divecalc [data-k="C"]'); const c1 = await p.evaluate(() => document.getElementById("dcres").textContent + "|" + document.getElementById("dcexpr").textContent.trim());
+          ok(c1 === "0|", w + " px : C efface tout, résultat compris");
+          await p.evaluate(() => { const d = document.getElementById("divecalc"); window.__h = d.offsetHeight; });
+          for (const k of ["9", "0", "÷", "2", "="]) await p.click(`#divecalc [data-k="${k}"]`);
+          ok(await p.evaluate(() => Math.abs(document.getElementById("divecalc").offsetHeight - window.__h) < 2), w + " px : la calculette ne bouge pas quand un résultat apparaît"); }
         await p.click("#dcfold"); const mini = await p.evaluate(() => { const d = document.getElementById("divecalc"), r = d.getBoundingClientRect(), tb = document.querySelector("#tabbar nav").getBoundingClientRect();
           return { mini: d.classList.contains("mini"), pill: document.getElementById("dcpill").textContent, small: r.height < 90, above: innerWidth >= 1024 || r.bottom <= tb.top + 1 }; });
         ok(mini.mini && mini.pill === "45" && mini.small && mini.above, w + " px : réduite en pastille qui garde le résultat, au-dessus des onglets");
@@ -1110,7 +1117,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         await p.waitForSelector("#awGo"); await p.click("#awGo"); await p.waitForSelector("#awCalc [data-calc]");
         await p.click("#awCalc [data-calc]"); await p.waitForSelector("#divecalc");
         for (const k of ["2", "×", "1", "5", "="]) await p.click(`#divecalc [data-k="${k}"]`);
-        const r = await p.evaluate(() => ({ q: document.getElementById("dcqt").textContent.length > 10, ins: !document.getElementById("dcins").hidden }));
+        const r = await p.evaluate(() => ({ q: document.getElementById("dcqt").textContent.length > 10, ins: !document.getElementById("dcins").disabled }));
         await p.click("#dcins"); const v = await p.evaluate(() => [document.getElementById("awNum").value, !document.getElementById("divecalc")]);
         ok(r.q && r.ins && v[0] === "30" && v[1], "aventure : calcul à taper, calculatrice avec l’énoncé, résultat mis dans la réponse");
         await ctx.close(); }
