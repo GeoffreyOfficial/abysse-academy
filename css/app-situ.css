@@ -119,3 +119,5 @@
 .situ-you{fill:none;stroke:var(--accent);stroke-width:2.5;animation:situPulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes situPulse{50%{transform:scale(1.25);opacity:.5}}
 @media (max-width:360px){.situ-dots{display:none}.situ-nav [data-situ-go="1"]{white-space:normal;text-align:center;line-height:1.2}}
+/* Onglets du cours sur petit écran : « Approfondir » tient sans déborder, même avec une police plus large */
+@media (max-width:380px){.lesson-tabs{gap:2px}.lesson-tabs button{padding-left:1px;padding-right:1px;letter-spacing:-.015em;overflow-wrap:anywhere;hyphens:auto}}
