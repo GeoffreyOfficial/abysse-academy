@@ -472,7 +472,7 @@ AA.content.module({
 <li><b>Groupe de plongée successive</b> (GPS) : une lettre qui résume l’azote qu’il te reste en sortant.</li>
 </ul>
 <h3>Vitesses de remontée (MN90)</h3>
-<div class="formula">Du fond au premier palier : 15 à 17 m/min<br>Entre les paliers et du dernier palier à la surface : 6 m/min</div>
+<div class="formula">Fond au 1er palier : 15 à 17 m/min<br>Entre paliers et vers la surface : 6 m/min</div>
 <h3>Deux plongées dans la journée</h3>
 <ul>
 <li><b>Intervalle de moins de 15 min</b> : <b>plongée consécutive</b>. On la traite comme une seule plongée : profondeur = la plus grande des deux, durée = la somme des deux.</li>

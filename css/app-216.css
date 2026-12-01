@@ -226,3 +226,16 @@ button.nb-refbtn:hover>span{text-decoration:underline}
 .formula.fx{min-width:0;max-width:100%}
 .fx-disp .fx-t{white-space:normal}
 @media (max-width:340px){.fx-t{white-space:normal}}
+
+/* ---------- 2.27 : une formule sur une seule ligne ---------- */
+.fx-meas,.fx-meas *{white-space:nowrap!important}
+.fx-meas{width:max-content!important;max-width:none!important}
+.fx-leg{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:10px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--fxc,var(--primary)) 22%,transparent);line-height:1.5;color:var(--muted)}
+.fx-leg[hidden]{display:none!important}
+.fx-li{font-size:.78rem}
+.fx-li em{font-style:normal;font-weight:700;color:var(--fxc,var(--primary));margin-right:.2em}
+.fx-li sub{font-size:.7em;line-height:0}
+.fx-calc>.fx-leg{margin:8px 0 0 12px}
+.memo .fx-memo>.fx-leg{display:flex}
+.memo .fx-memo>.fx-leg[hidden]{display:none}
+.memo .fx-memo>.fx-leg small{display:inline;font-size:.76rem}

@@ -3982,6 +3982,19 @@ button.nb-refbtn:hover>span{text-decoration:underline}
 .fx-disp .fx-t{white-space:normal}
 @media (max-width:340px){.fx-t{white-space:normal}}
 
+/* ---------- 2.27 : une formule sur une seule ligne ---------- */
+.fx-meas,.fx-meas *{white-space:nowrap!important}
+.fx-meas{width:max-content!important;max-width:none!important}
+.fx-leg{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:10px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--fxc,var(--primary)) 22%,transparent);line-height:1.5;color:var(--muted)}
+.fx-leg[hidden]{display:none!important}
+.fx-li{font-size:.78rem}
+.fx-li em{font-style:normal;font-weight:700;color:var(--fxc,var(--primary));margin-right:.2em}
+.fx-li sub{font-size:.7em;line-height:0}
+.fx-calc>.fx-leg{margin:8px 0 0 12px}
+.memo .fx-memo>.fx-leg{display:flex}
+.memo .fx-memo>.fx-leg[hidden]{display:none}
+.memo .fx-memo>.fx-leg small{display:inline;font-size:.76rem}
+
 /* css/app-mix.css */
 /* Abysse Academy · questions à plusieurs réponses et questions croisées */
 .mx-help{margin:0 0 .5rem}
@@ -4477,7 +4490,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.26.0";
+  AA.VERSION = "2.27.0";
   AA.NAME = "Abysse Academy";
 
   /* Réglages de déploiement. googleClientId : identifiant client OAuth « Application Web »
@@ -17011,6 +17024,87 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
       if (lt && lt.nodeType === 3 && /\s$/.test(lt.data)) { lt.data = lt.data.replace(/\s+$/, ""); row.insertBefore(document.createTextNode(" "), sp.nextSibling); }
     });
   };
+  /* =================================================================
+     2.27 : une formule tient sur UNE ligne.
+     Sur grand écran rien ne change. Quand la ligne déborde : 1) la police
+     rétrécit en douceur (jusqu’à 75 %), 2) si ça ne suffit pas, les noms
+     longs deviennent des symboles (P app = P réel − P arch) avec la légende
+     dessous, 3) en dernier recours la ligne se coupe, avant un opérateur.
+     ================================================================= */
+  const SYM = [
+    [/Poids apparent/i, "P|app", "poids apparent"],
+    [/Poids réel/i, "P|réel", "poids réel"],
+    [/Poussée d’Archimède/, "P|arch", "poussée d’Archimède"],
+    [/\b[Pp]oussée\b/, "P|arch", "poussée d’Archimède"],
+    [/volume immergé/i, "V|imm", "volume immergé"],
+    [/masse volumique du liquide/i, "ρ", "masse volumique du liquide"],
+    [/densité de l’eau/i, "d", "densité de l’eau"],
+    [/volume du bloc/i, "V|bloc", "volume du bloc"],
+    [/Air disponible/, "V|air", "air disponible"],
+    [/Pression utilisable/, "P|util", "pression utilisable"],
+    [/[Cc]onso au fond/, "C|fond", "consommation au fond"],
+    [/[Cc]onso en surface/, "C|surf", "consommation en surface"],
+    [/Autonomie/, "T", "autonomie"],
+    [/\b[Vv]olume\b/, "V", "volume"],
+    [/\b[Pp]ression\b(?!s)/, "P", "pression"],
+    [/\b[Dd]ébit\b/, "Q", "débit"]
+  ];
+  const symHtml = s => esc(s).replace(/^(.+?)\|(.+)$/, "$1<sub>$2</sub>");
+  const symbolize = (root, used) => {
+    textNodes(root, "sub,sup,.fx-tag,.fx-op,.fx-u").forEach(nd => {
+      let s = nd.data, hit = false;
+      SYM.forEach((r, i) => { s = s.replace(r[0], () => { hit = true; used.add(i); return "\u0001" + i + "\u0002"; }); });
+      if (hit) nd.replaceWith(frag(esc(s).replace(/\u0001(\d+)\u0002/g, (m, i) => symHtml(SYM[i][1]))));
+    });
+  };
+  const mkItem = el => {
+    const it = { el, words: Array.from(el.childNodes), alt: null, used: null }, used = new Set(), c = el.cloneNode(true);
+    symbolize(c, used); if (used.size) { it.alt = Array.from(c.childNodes); it.used = used; } return it;
+  };
+  const mkLegend = items => {
+    const seen = {}, used = new Set(); items.forEach(it => it.used && it.used.forEach(i => used.add(i)));
+    const li = Array.from(used).sort((a, b) => a - b).filter(i => !seen[SYM[i][1]] && (seen[SYM[i][1]] = 1)).map(i => `<small class="fx-li"><em>${symHtml(SYM[i][1])}</em> ${esc(SYM[i][2])}</small>`);
+    if (!li.length) return null; const d = document.createElement("div"); d.className = "fx-leg"; d.hidden = true; d.innerHTML = li.join(""); return d;
+  };
+  const FIT = new Set(), fitQ = new Set(); let fitRaf = 0;
+  const px = (cs, ks) => ks.reduce((a, k) => a + (parseFloat(cs[k]) || 0), 0);
+  /* Rapport largeur disponible / largeur naturelle d'une ligne (1 = elle tient). */
+  const ratio = (el, A) => {
+    el.classList.add("fx-meas"); const nat = el.getBoundingClientRect().width; el.classList.remove("fx-meas");
+    const pad = px(getComputedStyle(el), ["paddingLeft", "paddingRight", "borderLeftWidth", "borderRightWidth"]);
+    return nat <= A + .5 ? 1 : Math.max(.2, (A - pad) / Math.max(1, nat - pad));
+  };
+  const setMode = (g, sym) => {
+    if (g.sym === sym) return; g.sym = sym;
+    g.items.forEach(it => { if (it.alt) it.el.replaceChildren(...(sym ? it.alt : it.words)); });
+    if (g.leg) g.leg.hidden = !sym;
+  };
+  const fitGroup = g => {
+    const h = g.host;
+    if (!h.isConnected) { FIT.delete(g); if (g.ro) g.ro.unobserve(h); return; }
+    const A = h.clientWidth - px(getComputedStyle(h), ["paddingLeft", "paddingRight"]);
+    g.w = A; if (A < 24) return;
+    g.items.forEach(it => { it.el.style.fontSize = ""; });
+    const bases = () => g.items.map(it => parseFloat(getComputedStyle(it.el).fontSize) || 16);
+    const minR = Math.max(.74, 12.5 / Math.max(...bases()));
+    const measure = () => Math.min(1, ...g.items.map(it => ratio(it.el, A)));
+    setMode(g, false); let r = measure();
+    if (r < minR && g.items.some(it => it.alt)) { setMode(g, true); r = measure(); }
+    h.classList.toggle("fx-sym", !!g.sym);
+    if (r >= 1) return;
+    r = Math.max(r * .985, minR); const b = bases(); g.items.forEach((it, i) => { it.el.style.fontSize = (b[i] * r).toFixed(2) + "px"; });
+  };
+  const RO = typeof ResizeObserver === "function" ? new ResizeObserver(es => es.forEach(e => { const g = e.target._fxg; if (g && Math.abs(e.contentRect.width - g.w) > 1) queueFit(g); })) : null;
+  const queueFit = g => { fitQ.add(g); if (!fitRaf) fitRaf = requestAnimationFrame(() => { fitRaf = 0; const a = Array.from(fitQ); fitQ.clear(); a.forEach(x => { try { fitGroup(x); } catch (er) { console.error(er); } }); }); };
+  const track = (host, els, legAfter, noAlt) => {
+    if (!els.length) return;
+    const items = els.map(e => noAlt ? { el: e, words: [], alt: null, used: null } : mkItem(e)), leg = mkLegend(items);
+    if (leg) { if (legAfter) legAfter.after(leg); else host.appendChild(leg); }
+    const g = { host, items, leg, sym: false, w: -1, ro: RO }; host._fxg = g; FIT.add(g); if (RO) RO.observe(host); queueFit(g); setTimeout(() => queueFit(g), 500);
+  };
+  F.refit = () => FIT.forEach(queueFit);
+  if (document.fonts) { if (document.fonts.ready) document.fonts.ready.then(F.refit); if (document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", F.refit); }
+  new MutationObserver(F.refit).observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });
   F.block = el => {
     if (el.classList.contains("fx")) return; el.classList.add("fx");
     F.variants(el);
@@ -17036,6 +17130,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
     el.insertAdjacentHTML("afterbegin", `<span class="fx-lab">${AA.icon(kind === "formula" ? "calc" : kind === "chain" ? "next" : "bulb")}${t("fx." + kind)}</span>`);
     el.appendChild(body);
     el.setAttribute("role", "group"); el.setAttribute("aria-label", t("fx." + kind));
+    if (kind === "formula") track(el, Array.from(body.children).filter(r => !r.classList.contains("fx-chain")), body);
   };
   F.calc = pre => {
     if (pre.classList.contains("fx-done")) return; pre.classList.add("fx-done");
@@ -17052,6 +17147,8 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
     });
     if (rows.length === 1 && /=|≈/.test(rows[0].map(n => n.textContent).join(""))) box.firstChild.classList.add("fx-last");
     pre.replaceWith(box);
+    /* 2.27 : les lignes de calcul courtes rétrécissent plutôt que de se couper (pas les phrases). */
+    track(box, Array.from(box.children).filter(l => !/fx-then|fx-stepl/.test(l.className) && /[=≈]/.test(l.textContent) && l.textContent.length <= 60), null, true);
   };
   const MATHY = /[=×÷≈]|\d\s?[+−]\s?\d|\d\s?\/\s?\d/;
   F.inline = el => { if (el.classList.contains("fx-in") || !MATHY.test(el.textContent) || el.textContent.length > 90 || el.closest(".fx,.fx-calc,.fx-in,pre,svg,button,h1,h2,h3")) return; el.classList.add("fx-in"); mathify(el, true); };
@@ -17068,7 +17165,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
     const pm = /^\(([^()]*)\)\.?\s*([\s\S]*)$/.exec(rest); if (pm) { note = pm[1]; rest = pm[2]; }
     sp.classList.add("fx-memo");
     sp.innerHTML = `<span class="fx-disp">${F.math(m[1].trim(), false)}</span>${note ? `<span class="fx-note">${esc(note)}</span>` : ""}${rest ? `<span class="fx-rest">${esc(rest)}</span>` : ""}`;
-    const d = sp.firstChild; lhs(d); glue(d);
+    const d = sp.firstChild; lhs(d); glue(d); track(sp, [d], d);
     const r = sp.querySelector(".fx-rest"); if (r) F.prose(r);
   };
   /* 2.22 : calculs glissés dans une phrase (corrections, débriefs, exemples) : « (200 − 50) × 15 = 2 250 L » devient une formule en ligne. */
@@ -20500,7 +20597,7 @@ AA.content.module({
 <li><b>Groupe de plongée successive</b> (GPS) : une lettre qui résume l’azote qu’il te reste en sortant.</li>
 </ul>
 <h3>Vitesses de remontée (MN90)</h3>
-<div class="formula">Du fond au premier palier : 15 à 17 m/min<br>Entre les paliers et du dernier palier à la surface : 6 m/min</div>
+<div class="formula">Fond au 1er palier : 15 à 17 m/min<br>Entre paliers et vers la surface : 6 m/min</div>
 <h3>Deux plongées dans la journée</h3>
 <ul>
 <li><b>Intervalle de moins de 15 min</b> : <b>plongée consécutive</b>. On la traite comme une seule plongée : profondeur = la plus grande des deux, durée = la somme des deux.</li>

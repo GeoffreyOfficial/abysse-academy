@@ -1147,6 +1147,21 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         await p.click(".fau-lb", { position: { x: 5, y: 5 } }); ok(await p.evaluate(() => !document.querySelector(".fau-lb")), "clic à côté : la photo se ferme");
         await ctx.close(); }
     }],
+    ["Formules sur une ligne (2.27)", async () => {
+      /* Téléphone : « Poids apparent = Poids réel − Poussée d’Archimède » tient sur une ligne (police réduite ou symboles + légende) ; PC : mots entiers. */
+      for (const [w, sym] of [[390, null], [320, true], [1280, false]]) {
+        const { ctx, p } = await newPage(b, w, 844); await p.goto(URL); await seed(p);
+        await p.evaluate(() => { location.hash = "#/lesson/archimede/essentiel"; }); await p.waitForSelector(".formula.fx .fx-row");
+        await p.waitForFunction(() => { const g = document.querySelector(".formula.fx")._fxg; return g && g.w > 0; });
+        await p.waitForTimeout(700);
+        const r = await p.evaluate(() => { const fm = document.querySelector(".formula.fx"), row = fm.querySelector(".fx-row"), g = fm._fxg, lh = parseFloat(getComputedStyle(row).lineHeight);
+          return { oneLine: row.getBoundingClientRect().height < lh * 1.6, sym: !!g.sym, leg: !!(fm.querySelector(".fx-leg") && !fm.querySelector(".fx-leg").hidden), txt: row.textContent.replace(/\s+/g, " ").trim() }; });
+        ok(r.oneLine, `${w} px : la formule du poids apparent tient sur une ligne`);
+        if (sym === true) ok(r.sym && r.leg && /app.*réel.*arch/.test(r.txt), `${w} px : noms longs remplacés par des symboles, légende visible`);
+        if (sym === false) ok(!r.sym && !r.leg && /Poids apparent = Poids réel/.test(r.txt), "PC : formule en toutes lettres, sans légende");
+        await ctx.close();
+      }
+    }],
     ["Formules, sigles et notes (2.16)", async () => {
       /* Formules : blocs mis en forme, fractions, calculs des exemples. */
       { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
