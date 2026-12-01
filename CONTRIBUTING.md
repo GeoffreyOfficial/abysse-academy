@@ -204,13 +204,25 @@ Dans `content/fr/progress.js`. Les conditions sont déclaratives, par exemple `{
 
 ## Traduire l’appli
 
-L’anglais est déjà en place (choix au premier lancement et dans Réglages). Le français reste la langue de référence.
+Le français est la langue de référence ; l’anglais est déjà en place. Tout ce qui est traduit vit **dans des fichiers par langue**, jamais mêlé aux écrans.
 
-1. **Interface** : `locales/en.js` (clés de `locales/fr.js`) et `locales/en-jeux.js` (clés des blocs `i18n.add` des fichiers `content/fr/*.js`). Mêmes clés, mêmes `{variables}`.
-2. **Texte dans le code** : `AA.L("français", "English")`, ou une clé `AA.t("…")`. Pour une table construite avant le choix de la langue, utilise un getter.
-3. **Contenu** : les fichiers de `content/en/` sont listés dans `AA_LANG_FILES.en` (`js/manifest.js`). Ils sont chargés seulement en anglais, après le français. Garde **les mêmes `id`** : un module redéclaré remplace la version française. Ce qui n’est pas traduit reste en français, avec la pastille « pas encore traduit » sur les cours.
-4. `node tests/i18n.test.js` vérifie les clés, les variables, l’absence de français dans les textes anglais et, dans Chromium, le texte affiché en anglais sur chaque écran. `tests/i18n-pending.js` liste les écrans dont le contenu n’est pas encore traduit.
-5. Pour une autre langue : ajoute-la dans `AA.LANGS` (`js/core/ns.js`) et crée `locales/<id>.js`.
+| Quoi | Où | Principe |
+|---|---|---|
+| Interface (boutons, titres d’écran, messages) | `locales/<langue>.js` et `locales/<langue>-jeux.js` | mêmes clés que `locales/fr.js` et que les blocs `AA.i18n.add("fr", …)` de `content/fr/*.js`, mêmes `{variables}` |
+| Contenu (cours, quiz, aventures, boss, faune…) | `content/<langue>/<même nom de fichier que content/fr/>.js` | mêmes `id` que le français : un module redéclaré remplace la version française |
+| Titres des mondes et des cours | `content/<langue>/titres.js` | `AA.content.rename({ worlds, modules })` |
+| Langues disponibles | `AA.LANGS` dans `js/core/ns.js` | le sélecteur (premier lancement et Réglages) se construit tout seul à partir de cette liste |
+
+Ce qui n’est pas encore traduit reste en français, avec la pastille « pas encore traduit » sur les cours. Un texte écrit dans le code s’écrit `AA.L("français", "English")` (pour les autres langues, il retombe sur l’anglais) ou, mieux, avec une clé `AA.t("…")`.
+
+### Ajouter une langue (exemple : l’italien, `it`)
+
+1. `js/core/ns.js` : ajoute dans `AA.LANGS` `{ id: "it", name: "Italiano", locale: "it-IT", short: "IT", title: "…", desc: "…" }`.
+2. Copie `locales/en.js` en `locales/it.js` et `locales/en-jeux.js` en `locales/it-jeux.js`, remplace `AA.i18n.add("en"` par `AA.i18n.add("it"` et traduis les valeurs (pas les clés).
+3. `js/manifest.js` : ajoute les deux fichiers à la liste `js` (après `locales/en-jeux.js`) et une entrée `"it": [ … ]` dans `AA_LANG_FILES`.
+4. Crée `content/it/` en copiant les noms de `content/fr/` au fur et à mesure : commence par `titres.js`, puis les cours, quiz, etc. Rien n’est obligatoire : le reste retombe sur le français.
+5. `python3 build.py`, puis `node tests/i18n.test.js` : il lit les langues déclarées dans `AA.LANGS` et échoue si une clé manque ou est en trop, si une `{variable}` diffère ou si un texte contient du français.
+6. Écrans dont le contenu n’est pas encore traduit : `tests/i18n-pending.js`.
 
 ## Faire évoluer la sauvegarde
 

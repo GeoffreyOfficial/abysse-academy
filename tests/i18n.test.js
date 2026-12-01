@@ -26,22 +26,27 @@ loadLocale("locales/fr.js");
 const FR_BLOCKS = require("./i18n-keys.js");
 const manifest = require(path.join(ROOT, "js/manifest.js"));
 for (const f of manifest.js) for (const blk of FR_BLOCKS[f] || []) Object.assign(dicts.fr, blk.dict);
-/* Côté anglais : tous les fichiers locales/en*.js, puis les blocs i18n des contenus traduits (content/en/*.js). */
-for (const f of manifest.js.filter(f => /^locales\/en/.test(f))) loadLocale(f);
-for (const f of (manifest.lang.en || [])) { const src = fs.readFileSync(path.join(ROOT, f), "utf8"); for (const blk of require("./i18n-keys.js").fromSource(src)) Object.assign(dicts.en, blk.dict); }
+const { frLeaks } = require("./i18n-leaks.js");
+/* Langues déclarées dans AA.LANGS (js/core/ns.js), le français étant la référence : ajouter une langue l'ajoute ici. */
+const LANGS = [...fs.readFileSync(path.join(ROOT, "js/core/ns.js"), "utf8").matchAll(/\{ id: "(\w+)", name:/g)].map(m => m[1]).filter(l => l !== "fr");
+ok(LANGS.length > 0, "langues déclarées : fr, " + LANGS.join(", "));
+for (const L of LANGS) {
+for (const f of manifest.js.filter(f => new RegExp("^locales/" + L + "(\\.|-)").test(f))) loadLocale(f);
+dicts[L] = dicts[L] || {};
+for (const f of (manifest.lang[L] || [])) { const src = fs.readFileSync(path.join(ROOT, f), "utf8"); for (const blk of require("./i18n-keys.js").fromSource(src)) Object.assign(dicts[L], blk.dict); }
 const vars = v => { const s = typeof v === "function" ? v.toString() : JSON.stringify(v); return [...new Set((s.match(/\{(\w+)\}/g) || []))].sort().join(" "); };
 const shape = v => typeof v === "function" ? "fn" : Array.isArray(v) ? "list" : v && typeof v === "object" ? "plural" : "text";
-console.log("• Clés de l'interface en anglais");
-const miss = Object.keys(dicts.fr).filter(k => !(k in dicts.en)), extra = Object.keys(dicts.en).filter(k => !(k in dicts.fr));
+console.log("• Clés de l'interface : " + L);
+const miss = Object.keys(dicts.fr).filter(k => !(k in dicts[L])), extra = Object.keys(dicts[L]).filter(k => !(k in dicts.fr));
 ok(!miss.length, `aucune clé manquante (${Object.keys(dicts.fr).length} clés)` + (miss.length ? " : " + miss.slice(0, 12).join(", ") : ""));
 ok(!extra.length, "aucune clé en trop" + (extra.length ? " : " + extra.slice(0, 12).join(", ") : ""));
-const bad = Object.keys(dicts.fr).filter(k => k in dicts.en && (shape(dicts.fr[k]) !== shape(dicts.en[k]) || (shape(dicts.fr[k]) !== "fn" && vars(dicts.fr[k]) !== vars(dicts.en[k]))));
-ok(!bad.length, "mêmes variables {…} et même forme dans les deux langues" + (bad.length ? " : " + bad.slice(0, 12).map(k => `${k} (${vars(dicts.fr[k])} / ${vars(dicts.en[k])})`).join("; ") : ""));
-const same = Object.keys(dicts.fr).filter(k => typeof dicts.fr[k] === "string" && dicts.fr[k] === dicts.en[k] && /[a-zà-ÿ]{4,}/i.test(dicts.fr[k]) && !/^(app\.name|theme\.|cx\.n|nb\.title)/.test(k));
+const bad = Object.keys(dicts.fr).filter(k => k in dicts[L] && (shape(dicts.fr[k]) !== shape(dicts[L][k]) || (shape(dicts.fr[k]) !== "fn" && vars(dicts.fr[k]) !== vars(dicts[L][k]))));
+ok(!bad.length, "mêmes variables {…} et même forme dans les deux langues" + (bad.length ? " : " + bad.slice(0, 12).map(k => `${k} (${vars(dicts.fr[k])} / ${vars(dicts[L][k])})`).join("; ") : ""));
+const same = Object.keys(dicts.fr).filter(k => typeof dicts.fr[k] === "string" && dicts.fr[k] === dicts[L][k] && /[a-zà-ÿ]{4,}/i.test(dicts.fr[k]) && !/^(app\.name|theme\.|cx\.n|nb\.title)/.test(k));
 if (same.length) console.log("  i  textes identiques au français (à vérifier) : " + same.slice(0, 15).join(", "));
-const { frLeaks } = require("./i18n-leaks.js");
-const enText = Object.values(dicts.en).flat(3).map(x => typeof x === "string" ? x : "").join("\n");
-ok(!frLeaks(enText).length, "les textes anglais ne contiennent aucun mot français" + (frLeaks(enText).length ? " : " + frLeaks(enText).slice(0, 5).join(" | ") : ""));
+const langText = Object.values(dicts[L]).flat(3).map(x => typeof x === "string" ? x : "").join("\n");
+ok(!frLeaks(langText).length, "les textes anglais ne contiennent aucun mot français" + (frLeaks(langText).length ? " : " + frLeaks(langText).slice(0, 5).join(" | ") : ""));
+}
 
 /* ---------- 2. Navigateur ---------- */
 /* Écrans dont le contenu (cours, quiz, aventures…) n'est pas encore traduit : repli volontaire sur le français. */
