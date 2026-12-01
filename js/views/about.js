@@ -29,7 +29,7 @@
           <p class="small">Abysse Academy n’est affiliée à aucune fédération et n’est ni approuvée ni soutenue par la FFESSM, l’ANMP, la CMAS, PADI ou tout autre organisme. Ces noms appartiennent à leurs propriétaires et ne servent qu’à décrire les formations.</p>`)}
         ${sec("Données personnelles", `<p class="small">Aucune donnée n’est collectée par l’éditeur : ta progression reste sur ton appareil. Pas de compte, pas de publicité, pas de mesure d’audience.</p>
           <p class="small">${ext(PRIVACY, "Politique de confidentialité complète")} (ouvre ton navigateur)</p>`)}
-        ${sec("Photos de faune et de flore", `<p class="small">Photos tirées d’observations publiées sur ${ext("https://www.inaturalist.org", "iNaturalist")} par leurs auteurs, sous licence Creative Commons (CC0, CC BY ou CC BY-NC selon la photo). Elles ont été redimensionnées. Ces licences ne concernent que les photos.</p>
+        ${sec("Photos de faune et de flore", `<p class="small">Photos tirées d’observations publiées sur ${ext("https://www.inaturalist.org", "iNaturalist")} par leurs auteurs, sous licence Creative Commons (CC0 ou CC BY selon la photo). Elles ont été redimensionnées. Ces licences ne concernent que les photos.</p>
           <details style="margin-top:8px"><summary class="small"><b>Auteurs et licences (${photos.length} photos)</b></summary>
             <ul class="small" style="padding-left:1.1em;margin:8px 0 0">${photos.map(s => `<li><b>${esc(s.n)}</b> : ${esc(s.by || "—")}, ${esc(s.lic || "")} · ${ext(s.url, "source")}</li>`).join("")}</ul></details>`)}
         ${sec("Polices et bibliothèques", `<p class="small">Polices Figtree, Unbounded et JetBrains Mono, sous licence SIL Open Font License 1.1.</p>

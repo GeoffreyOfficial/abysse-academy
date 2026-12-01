@@ -478,15 +478,15 @@
  {
   "id": "laminaire",
   "n": "Laminaire",
-  "sci": "Laminaria hyperborea",
+  "sci": "Laminaria digitata",
   "re": "laminaires?",
   "d": "Grande algue brune des côtes de Manche et d’Atlantique, en forêts où s’abritent poissons et crustacés.",
   "g": "obs",
   "w": 760,
-  "h": 442,
-  "by": "Hugo Brisset",
-  "lic": "CC BY-NC",
-  "url": "https://www.inaturalist.org/photos/657256767"
+  "h": 570,
+  "by": "Ian Manning",
+  "lic": "CC BY",
+  "url": "https://www.inaturalist.org/photos/123864311"
  }
 ];
 })();

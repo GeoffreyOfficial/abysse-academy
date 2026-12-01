@@ -51,13 +51,8 @@ Licences : [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (attributio
 | Flabelline (*Flabellina affinis*) | Juraj Ahel | CC BY | https://www.inaturalist.org/photos/309405482 |
 | Langouste (*Palinurus elephas*) | Xavier Mas | CC BY | https://www.inaturalist.org/photos/713764983 |
 | Araignée de mer (*Maja squinado*) | Daniel Benák | CC BY | https://www.inaturalist.org/photos/224282015 |
-| Laminaire (*Laminaria hyperborea*) | Hugo Brisset | CC BY-NC | https://www.inaturalist.org/photos/657256767 |
+| Laminaire (*Laminaria digitata*) | Ian Manning | CC BY | https://www.inaturalist.org/photos/123864311 |
 
-**À traiter avant la publication sur Google Play** : la photo de la laminaire
-est en CC BY-NC (usage non commercial). Cette licence n'est pas adaptée à une
-appli publiée sur un store, même gratuite, car l'usage commercial futur
-(publicité, achat, abonnement) serait exclu. Elle doit être remplacée par une
-photo CC0 / CC BY ou retirée.
 Les licences exactes sont celles indiquées par iNaturalist pour chaque photo ;
 la colonne « Source » permet de les revérifier.
 

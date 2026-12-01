@@ -7,7 +7,7 @@
    - Sous chaque bloc d'un cours qui cite des espèces, une bande « En
      photo » montre les vignettes (toucher pour agrandir).
    - Écran #/faune : toutes les espèces en photo.
-   Photos : iNaturalist, licences libres (CC0, CC BY, CC BY-NC), auteurs
+   Photos : iNaturalist, licences libres (CC0, CC BY), auteurs
    crédités. Fichiers dans assets/faune/ (mis en cache hors ligne par le
    service worker) ; dans la version un seul fichier, build.py les inclut
    (AA.FAUNE_IMG).
