@@ -4604,6 +4604,1174 @@ AA.content.rename({
   }
 });
 
+},function(){
+/* content/en/decouverte.js */
+/* Abysse Academy · EN content · "Discovery" world (before N1). Same ids as content/fr/decouverte.js.
+   quiz: [question, [choices], explanation] in the same order as the French questions (the right answer index stays in French). */
+AA.content.trans("d-bapteme", {
+  title: "Your first intro dive",
+  sub: "How it goes, what it feels like",
+  essentiel: `
+<p>The <b>intro dive</b> is your very first dive with a cylinder. An instructor is <b>right next to you</b> from start to finish: they manage your depth, your balance and your air. You only have one thing to do: <b>breathe calmly and enjoy it</b>.</p>
+<h3>How it goes</h3>
+<ol>
+<li><b>The briefing</b> on land: the instructor explains the signals and the equipment. Ask all your questions.</li>
+<li><b>Kitting up</b>: wetsuit, mask, fins, cylinder on your back with the regulator.</li>
+<li><b>At the surface</b>: you put the regulator in your mouth and breathe with your face in the water, without moving.</li>
+<li><b>The descent</b>, slowly, equalising your ears. Often down to <b>a few metres</b> (about 6 m at most).</li>
+<li><b>The tour</b>: the instructor guides you, you look around.</li>
+<li><b>The ascent</b>, slow, breathing normally. Never holding your breath.</li>
+</ol>
+<div class="callout ex"><span class="eyebrow">What it feels like</span>The sound of your breathing, the bubbles, a feeling of weightlessness. In the first minutes you may want to breathe too fast: <b>breathe out slowly and fully</b>, it calms you straight away.</div>
+<div class="callout trap"><span class="eyebrow">The two golden rules</span>1. <b>Never hold your breath</b> underwater with a cylinder. 2. If something is wrong, <b>say so with a signal</b>: the instructor is there for that.</div>
+<h3>The 3 reflexes to remember before your intro dive</h3>
+<ol><li><b>Breathe normally</b>: never hold your breath.</li><li><b>Equalise your ears</b> often, before they hurt.</li><li><b>Signal</b> the instructor as soon as something is wrong.</li></ol>{{situ:dec-bapteme}}`,
+  approfondir: `
+<h3>Why do we breathe normally on the way up?</h3>
+<p>The air in your lungs <b>expands when the pressure drops</b> as you ascend. If you hold your breath, it has nowhere to go. By breathing normally, the extra air escapes by itself. This is the basis of all diving: you will see it again in N1 and N2 with Boyle-Mariotte's law.</p>
+<h3>Who can do an intro dive?</h3>
+<p>Generally from age 8, in good health. Depending on the club, a questionnaire or a medical certificate may be required. <i>Check with your club.</i></p><h3>What you are going to feel</h3><p>The first breaths on the regulator are surprising: the air is dry, a little cool, and you have to <b>breathe out</b> as much as you breathe in. After a minute, the rhythm comes naturally. The sound of the bubbles is you breathing: a good sign.</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>Lea feels a slight discomfort in her ear at 2 m. She makes the "not OK" signal and points to her ear. The instructor takes her up one metre, she gently blows with her nose pinched: "pop", the discomfort goes away and the tour continues.</div>
+    <div class="callout trap"><span class="eyebrow">Trap</span>Holding your breath to "save air". It is the opposite: you breathe slowly and fully, never holding it.</div>`,
+  memo: [["The intro dive", "First dive, an instructor right next to you all the time."], ["Breathing", "Calmly, slowly. Never hold your breath."], ["Depth", "A few metres, about 6 m at most."], ["A problem?", "A signal to the instructor, straight away."]],
+  moniteur: ["How deep does an intro dive go at our club?", "Is a medical certificate needed for an intro dive?"],
+  quiz: [
+    ["During an intro dive, who manages your depth and your balance?", ["You alone", "The instructor next to you", "Your computer", "Nobody"], "On an intro dive, the instructor stays in contact with you and takes care of everything. You breathe and enjoy it."],
+    ["Rule number 1 underwater with a cylinder?", ["Hold your breath to save air", "Never hold your breath", "Breathe as fast as possible", "Hold your breath on the way up"], "The air in your lungs expands as you ascend. Holding your breath can damage your lungs. You always breathe normally."],
+    ["You are breathing too fast at the start of the dive. What do you do?", ["Shoot up to the surface", "Breathe out slowly and fully to calm down, and signal it", "Take out your regulator", "Kick very hard"], "A long exhalation slows your breathing. And you tell the instructor with a signal: they will help you."],
+    ["About how deep does an intro dive go?", ["A few metres (about 6 m at most)", "20 m", "40 m", "As deep as you want"], "You stay near the surface, in the simplest zone. The exact limit depends on the rules set by your club."],
+    ["What is the briefing before the intro dive for?", ["Nothing, it is a formality", "Learning the signals and asking your questions", "Choosing your favourite fish", "Filling the cylinder"], "The briefing presents the signals, the equipment and how the dive goes. It is the time to ask everything."],
+    ["On the way up, the air in your lungs…", ["decreases", "expands", "does not change", "turns into water"], "The pressure drops as you ascend, so the air takes up more room. By breathing normally, the excess comes out by itself."],
+    ["Something is wrong underwater. The right reflex?", ["Hide it so as not to bother anyone", "Signal the instructor", "Take off your mask", "Ascend alone, very fast"], "The instructor is there to help you. A \"not OK\" signal and they take care of you."],
+    ["What do you do at the surface just before descending?", ["Breathe through the regulator with your face in the water", "Jump from the boat head first", "Take off your fins", "Hold your breath for 30 seconds"], "You first get used to breathing through the regulator at the surface, calmly. Then you descend."],
+    ["During an intro dive, you must…", ["hold your breath to save air", "breathe normally", "descend fast", "say nothing if you are in pain"], "You never hold your breath underwater."],
+    ["You are at 4 m with your instructor and you want to stop. What do you do?", ["Take out your regulator to explain clearly what is wrong", "Make the \"not OK\" signal then point up", "Ascend alone to the surface, kicking fast, without bothering them", "Wait until the end of the dive without showing anything so as not to worry them"], "You signal: flat hand rocking, then show the problem or point up. The instructor takes you up calmly. Never alone, never without a regulator."],
+    ["Why does the instructor often hold you during an intro dive?", ["To manage your depth and stability while you discover breathing", "Because the rules forbid letting go of a beginner, even at 1 m deep", "To stop you touching the animals and plants on the bottom", "Because the beginner has no BCD and would sink immediately without them"], "You only have one thing to do: breathe and enjoy it. The instructor manages the depth, the BCD and the speed."],
+    ["Which of these statements about the intro dive is false?", ["You can stop it at any time with a signal", "The instructor stays next to you the whole dive", "You must be able to equalise perfectly before coming, otherwise you are refused", "You breathe normally, through the mouth, in the regulator"], "Equalising is learned during the intro dive, with the instructor. The other three statements are true."]
+  ]
+});
+
+AA.content.trans("d-materiel", {
+  title: "Basic gear",
+  sub: "Mask, fins, cylinder, regulator",
+  essentiel: `
+<p>All the gear does three things: it lets you <b>see, breathe and move</b> underwater, and <b>keeps you from getting cold</b>.</p>
+<div class="tbl"><table><tr><th>Equipment</th><th>What it is for</th></tr>
+<tr><td>Mask</td><td>Seeing clearly underwater. It also covers the nose, so you can blow into it.</td></tr>
+<tr><td>Fins</td><td>Moving forward with your legs, without tiring.</td></tr>
+<tr><td>Wetsuit</td><td>Protecting from the cold (water cools you much faster than air).</td></tr>
+<tr><td>Cylinder (tank)</td><td>Holds the compressed air, about 200 bar.</td></tr>
+<tr><td>Regulator</td><td>Gives you air at the right pressure, when you breathe in.</td></tr>
+<tr><td>BCD (buoyancy vest)</td><td>You inflate or empty it to float, descend or stay stable.</td></tr>
+<tr><td>Weights</td><td>Offset the buoyancy of the wetsuit so you can descend.</td></tr></table></div>
+<div class="callout ex"><span class="eyebrow">Mask tip</span>To check it is watertight: place it on your face without the strap and breathe in gently through your nose. If it stays stuck, it fits you.</div>
+<div class="callout trap"><span class="eyebrow">Get it right</span>The cylinder does <b>not</b> contain pure oxygen: it contains <b>air</b>, the same air you breathe outside, just compressed.</div><h3>The regulator and its hoses</h3><div data-diagram="eq-detendeur"></div>{{situ:dec-materiel}}`,
+  approfondir: `<h3>How the equipment works together</h3><p>The cylinder holds air at about 200 bar: far too strong for your lungs. The <b>regulator</b> does the job in two stages: a first stage on the cylinder lowers the pressure, the second stage (in your mouth) gives you air at the pressure of the water around you, only when you breathe in.</p>
+    <p>The <b>BCD</b> and the <b>weights</b> work together: the weights help you descend, the BCD compensates at depth when the wetsuit compresses.</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>A 12 L cylinder filled to 200 bar holds about 12 × 200 = 2,400 litres of expanded air. At the surface you breathe about 20 L per minute: enough to last a long time… but at depth, each breath uses more.</div>
+    <div class="callout check"><span class="eyebrow">To check before diving</span>Watertight mask, cylinder valve open, full pressure gauge, regulator that breathes well, BCD that inflates and empties.</div>`,
+  memo: [["Mask", "See and be able to blow through the nose."], ["Cylinder", "Compressed air, not pure oxygen."], ["Regulator", "Gives air at the right pressure when you breathe in."], ["BCD", "Inflate to float, empty to descend."]],
+  moniteur: ["What wetsuit thickness do you recommend here, depending on the season?"],
+  quiz: [
+    ["What does a recreational diver's cylinder contain?", ["Pure oxygen", "Compressed air", "Helium", "Water"], "It is air, the same as outside (about 21% oxygen and 79% nitrogen), compressed to about 200 bar."],
+    ["Why does the mask also cover the nose?", ["To look good", "To be able to blow into it and equalise its pressure", "To breathe through the nose", "To smell things"], "By blowing through your nose into the mask, you stop it from \"sticking\" to your face when you descend."],
+    ["What is the regulator for?", ["Only to inflate the BCD", "To give air at the right pressure when you breathe in", "To measure depth", "To light things up"], "It \"reduces\" the very compressed air from the cylinder so that you can breathe it easily."],
+    ["Why wear a wetsuit even in summer?", ["Water cools the body much faster than air", "To go faster", "It is compulsory for the photo", "To float less"], "Water takes heat from the body about 25 times faster than air. Without protection, you get cold quickly."],
+    ["To descend, you…", ["inflate the BCD", "empty the BCD", "take off your fins", "hold your breath"], "You empty the air from the BCD to float less, and you breathe out calmly to descend."],
+    ["How do you check that a mask fits you?", ["Tighten it very hard", "Place it without the strap and breathe in gently through the nose: it should stay on", "Put it on upside down", "Fill it with water"], "If it stays stuck by itself when you breathe in through the nose, it seals on your face."],
+    ["What are the weights (ballast) for?", ["To sink as fast as possible", "To offset the buoyancy of the wetsuit", "To add weight for walking", "Nothing"], "The wetsuit floats a lot. The weights let you descend and stay stable, without excess."],
+    ["At about what pressure is a full cylinder filled?", ["2 bar", "20 bar", "200 bar", "2,000 bar"], "Around 200 bar (sometimes 230). The pressure gauge shows it to you."],
+    ["You feel a trickle of water entering your mask. What do you do?", ["Ascend immediately to the surface to empty it in the open air", "Breathe out through your nose while pressing the top of the mask: the water leaves at the bottom", "Tighten the strap very hard underwater to stop the leak", "Remove your mask completely to put it back on properly"], "Breathe out through the nose, head slightly raised, holding the top of the mask: the air pushes the water out at the bottom."],
+    ["Your 12 L cylinder is filled to 200 bar. How many litres of air does it hold at surface pressure?", ["212 L", "1,200 L", "2,400 L", "24,000 L"], "Volume × pressure = 12 × 200 = 2,400 L of expanded air."],
+    ["What is the octopus, the second yellow mouthpiece, for?", ["To breathe when your main regulator is tired after a long dive", "To give air to another diver who is out of air", "To inflate your BCD faster at the surface", "To check how much pressure is left in your cylinder"], "The octopus is the backup air source, above all for a buddy who has run out."],
+    ["Why is the BCD useful even at the surface?", ["Inflated, it makes you float effortlessly while waiting for the boat", "It keeps your cylinder warm and stops the regulator freezing", "It replaces the mask if you have to remove it at the surface", "It lets you breathe without the regulator when you are tired"], "At the surface, you inflate the BCD: you float, rest and wait calmly."]
+  ]
+});
+
+AA.content.trans("d-oreilles", {
+  title: "Breathing and equalising",
+  sub: "Ears, mask, staying calm",
+  essentiel: `
+<p>As you descend, the water presses harder and harder. Your <b>ears</b> feel it first, like on a plane or in the mountains.</p>
+<h3>Equalising your ears</h3>
+<ul>
+<li>Mouth closed on the regulator, <b>pinch your nose</b> through the mask.</li>
+<li><b>Blow gently</b> through the nose, as if blowing it, without forcing. You feel a small "pop".</li>
+<li>Do it <b>early and often</b>: from the surface, then every metre. Never wait until it hurts.</li>
+</ul>
+<div class="callout trap"><span class="eyebrow">If it blocks</span>Never force. <b>Go up a little</b> (one metre), try again gently, and warn the instructor with the "ears" signal.</div>
+<h3>The mask</h3>
+<p>Blow a little air through your nose into the mask as you descend so that it does not squeeze your face. If water gets in, no panic: you learn to clear it in N1.</p>
+<h3>Staying calm</h3>
+<p>Slow, <b>deep</b> breathing, with a <b>long exhalation</b>, is the best weapon against stress and breathlessness.</p>{{situ:dec-oreilles}}`,
+  approfondir: `<figure data-diagram="ear"></figure><h3>Why the ear hurts</h3><p>Behind the eardrum there is a small cavity full of air. As you descend, the water pushes on the eardrum from the outside. If the air behind it does not keep up, the eardrum is pushed inward: that is the pain. By blowing gently with your nose pinched, you send air through the <b>Eustachian tube</b>: the pressure balances on both sides.</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>Between the surface and 3 m, the pressure goes from 1 to 1.3 bar: +30%. It is near the surface that the change is greatest, which is why you should equalise from the very first metre.</div>
+    <div class="callout trap"><span class="eyebrow">Trap</span>Forcing very hard when it blocks. You go up a little, then try again gently. A forced ear can be injured.</div>`,
+  memo: [["Ears", "Early, often, gently. Never force."], ["If it blocks", "Go up a little, try again, warn."], ["Mask", "Blow a little air into it through the nose as you descend."], ["Calm", "Breathe out slowly."]],
+  moniteur: ["Which equalising method do you recommend in addition to Valsalva?"],
+  quiz: [
+    ["When should you equalise your ears?", ["Only when they hurt", "Early and often, from the start of the descent", "Once at the bottom", "Never"], "Waiting for pain is too late. You equalise before it pulls, every metre at the start."],
+    ["Your ears will not clear. What do you do?", ["Force very hard", "Go up a little and try again gently", "Keep descending", "Take off your mask"], "Going up one metre reduces the pressure: equalising becomes easy again. Forcing can injure the ear."],
+    ["How do you equalise with the best-known method?", ["Pinch the nose and blow gently", "Swallow water", "Shout", "Hold your breath"], "Nose pinched, mouth closed, you blow gently: the air reaches the middle ear."],
+    ["Your mask squeezes your face as you descend. Why?", ["It is too big", "The air inside is compressed: you need to blow a little through the nose", "There is a hole", "It is normal, you do nothing"], "The air in the mask shrinks with pressure. A little air through the nose rebalances it."],
+    ["The best way to calm fast breathing?", ["Breathe in very hard", "A long exhalation", "Stop breathing", "Kick faster"], "A long exhalation slows the rhythm and clears the carbon dioxide that gives the feeling of suffocating."],
+    ["Where do you first feel the increase in pressure?", ["In the feet", "In the ears", "In the stomach", "In the hands"], "The ears contain air: they react from the first metre."],
+    ["Why do the ears \"block\" when descending?", ["Because cold water tightens the muscles around the eardrum", "Because the water pressure pushes the eardrum inward", "Because the regulator sends air that is too dry into the ears", "Because the mask presses on the ears when you descend"], "Pressure increases with depth: the eardrum is pushed inward. By equalising, you send air behind it."],
+    ["In what order do you do things if your ear blocks at 3 m?", ["Force by blowing, descend, then warn", "Warn, go up a little, try again gently", "Descend a little more, wait, then go up", "Go up to the surface, remove the mask, redescend fast"], "Signal the instructor, go up one metre to reduce the difference, and try again gently. Never with force."],
+    ["You have had a blocked nose from a cold since yesterday. The intro dive?", ["You do it, equalising harder than usual to compensate", "You do it, descending faster to get through the difficult zone", "You talk to the instructor about it: often, it is better to postpone", "You take a nasal spray just before and say nothing"], "Blocked nose = difficult equalising, risk for the ear and sinuses. You talk about it, and often you postpone."],
+    ["Why should you blow a little through the nose into the mask as you descend?", ["To stop the mask from sticking and squeezing your face", "To get rid of the fog on the lens", "To equalise the ears more easily", "To save the cylinder's air during the descent"], "The air in the mask is compressed as you descend: a small puff through the nose avoids the suction-cup effect."],
+    ["How do you blow gently to equalise?", ["Mouth open, blowing hard into the regulator", "Coughing two or three times without pinching the nose", "Nose pinched, mouth closed, a light puff", "Holding your breath as long as possible"], "Nose pinched, mouth closed, light puff: the air goes behind the eardrum. You repeat often, without forcing."],
+    ["Which of these rules for the ears is false?", ["You equalise before it hurts", "You equalise more often in the first metres", "If it blocks, you go up a little", "If it blocks, you blow harder and harder until it clears"], "Forcing can injure the inner ear. The other three rules are right."]
+  ]
+});
+
+},function(){
+/* content/en/n1.js */
+/* Abysse Academy · EN content · N1 world. Same ids as content/fr/n1.js. quiz: [question, [choices], explanation] */
+AA.content.trans("n1-signes", {
+  title: "Signals and communication",
+  sub: "Understanding each other without speaking",
+  essentiel: `<p>Underwater you do not speak: you <b>signal</b>. A signal is made <b>clearly visible</b>, in front of the other diver's mask, and you wait for their answer.</p>
+<div class="tbl"><table><tr><th>Signal</th><th>Meaning</th><th>Expected answer</th></tr>
+<tr><td>Thumb and index finger in a circle</td><td>"OK" (question or answer)</td><td>Same signal</td></tr>
+<tr><td>Flat hand rocking side to side</td><td>"Not OK"</td><td>Show where (ear, mask…)</td></tr>
+<tr><td>Thumb up</td><td>"Let's ascend"</td><td>Same signal, then ascend together</td></tr>
+<tr><td>Thumb down</td><td>"Let's descend"</td><td>"OK" signal</td></tr>
+<tr><td>Hand cutting across the throat</td><td>"I am out of air"</td><td>Give your backup regulator</td></tr>
+<tr><td>Closed fist opening and closing in front of the chest</td><td>"I am on reserve"</td><td>Ascend</td></tr>
+<tr><td>Flat hand, palm down</td><td>"Stop, stay at this depth"</td><td>"OK"</td></tr>
+<tr><td>Fist tapped on the chest / hands fluttering</td><td>"Out of breath"</td><td>Stop, help</td></tr></table></div>
+<div class="callout trap"><span class="eyebrow">Thumb up</span>It does <b>not</b> mean "OK" underwater: it means <b>"let's ascend"</b>. It is the most common confusion among beginners.</div>
+<p>At the surface, the big "OK" signal is made with the arm in a circle above the head; an arm waving signals <b>distress</b>.</p><h3>The signals, in motion</h3><div data-diagram="signes-anim"></div>{{situ:n1-situ-signes}}`,
+  approfondir: `<h3>Signalling well</h3><p>A signal is made <b>slowly</b>, <b>in front of the other diver's mask</b>, and you wait for the answer. At night or in murky water, you light your hand with the torch. If the other diver does not answer, move closer and start again: a signal with no answer has not been understood.</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>Your guide signals "OK?". You are cold. You do not answer "OK" to please them: you signal "not OK", then cross your arms and shiver. They decide to cut the dive short. That is exactly what you should have done.</div>
+    <div class="callout trap"><span class="eyebrow">Trap</span>Confusing "thumb up" with "OK". Underwater, a raised thumb means "let's ascend".</div>
+    <p class="small muted">Signals can vary slightly from one club to another: we always go over them at the briefing.</p>`,
+  memo: [["OK", "Thumb and index finger in a circle."], ["Thumb up", "Let's ascend (not \"OK\"!)."], ["Hand on throat", "Out of air."], ["Rocking hand", "Not OK: show where."]],
+  moniteur: ["Which signals do we use at the club for \"reserve\" and \"out of breath\"?"],
+  quiz: [
+    ["Underwater, a raised thumb means…", ["OK", "let's ascend", "let's descend", "great"], "Thumb up = \"let's ascend\". To say \"OK\", you make a circle with the thumb and index finger."],
+    ["Your guide gives you the \"OK\" signal (thumb-index circle). You are fine. You answer…", ["Thumb up", "The same \"OK\" signal", "Nothing", "Rocking hand"], "You always answer with the same signal to confirm."],
+    ["You have a pain in one ear. What do you signal?", ["\"OK\"", "\"Not OK\" then you point to the ear", "\"Let's ascend\"", "\"Out of air\""], "Rocking hand (not OK), then you point to the place: the guide knows straight away what to do."],
+    ["A hand cutting across the throat means…", ["I am tired", "I am out of air", "It is cold", "Let's stop"], "It is the \"out of air\" signal. The answer: give your backup regulator straight away."],
+    ["At the surface, a diver waves an arm. That means…", ["Everything is fine", "Distress, someone must come and help", "They are saying hello", "They are cold"], "A waving arm at the surface is a distress signal. The big circle above the head means \"OK\"."],
+    ["How do you make a signal properly underwater?", ["Fast, behind your back", "Clearly visible in front of the other diver's mask, then wait for the answer", "Only by tapping on the cylinder", "By shouting into the regulator"], "A signal must be seen and understood. You always wait for the answer to be sure."],
+    ["The \"reserve\" signal is made…", ["With a closed fist that opens and closes in front of the chest", "Thumb down", "Hand on the head", "Two fingers in a V"], "It warns that the air reserve has been reached: the dive group organises the ascent. (The exact signal can vary: check at your club.)"],
+    ["A flat hand, palm down, held still: it is…", ["\"Stop, stay at this depth\"", "\"Let's descend fast\"", "\"Out of air\"", "\"OK\""], "It is the hold-your-level signal: you stay at this depth."],
+    ["Your guide shows two fingers placed on their palm. What are they asking?", ["Whether you are cold and want to end the dive", "Your pressure or air status, depending on the signal agreed at the briefing", "That you come next to them, as a buddy pair", "To show your computer to check the depth"], "Pressure signals vary from club to club. We go over them at the briefing: that is where the exact meaning is agreed."],
+    ["Why do we repeat the signals at the briefing before each dive?", ["Because the signals change with the sea and the season", "Because the law requires reciting them before entering the water", "To be sure everyone understands each other underwater, even between clubs", "To check that everyone speaks French well before diving"], "There are variants. Going over them together avoids misunderstandings at depth."],
+    ["Your buddy crosses their arms and rubs their shoulders. They mean…", ["\"I am cold\"", "\"I am out of breath\"", "\"Stop, we stay here\"", "\"Look, an animal\""], "Crossed arms, hands rubbing the shoulders: the cold signal. We take it seriously."],
+    ["You are out of breath. Which signal do you make?", ["Thumb up, so that everyone ascends right away", "The open hand beating in front of the chest", "The hand cutting across the throat", "The thumb-index circle, to reassure the guide"], "Hand beating in front of the chest: out of breath. The guide stops the effort. A raised thumb would mean \"let's ascend\"."]
+  ]
+});
+
+AA.content.trans("n1-physique", {
+  title: "Pressure, simply",
+  sub: "Why everything changes as you go down",
+  essentiel: `<p>One single idea to remember at N1: <b>water has weight</b>. Every 10 m it adds <b>1 bar</b>. At the surface, the air already weighs <b>1 bar</b>.</p>
+<div class="tbl"><table><tr><th>Depth</th><th>Total (absolute) pressure</th><th>Volume of a 1 L balloon taken from the surface</th></tr>
+<tr><td>0 m</td><td>1 bar</td><td>1 L</td></tr>
+<tr><td>10 m</td><td>2 bar</td><td>½ L</td></tr>
+<tr><td>20 m</td><td>3 bar</td><td>⅓ L</td></tr></table></div>
+<p>When pressure rises, <b>air is compressed</b> (it takes up less room). When it drops, <b>it expands</b>. This explains almost everything:</p>
+<ul>
+<li>The <b>ears and mask</b> that must be equalised on the way down.</li>
+<li>The <b>BCD</b> that deflates as you descend and re-inflates as you ascend: you must vent it on the way up.</li>
+<li>The <b>lungs</b>: you never hold your breath when ascending.</li>
+<li>The <b>cylinder's air</b> goes faster at depth: at 20 m, each breath uses 3 times more than at the surface.</li>
+</ul>
+<div class="callout ex"><span class="eyebrow">Example</span>At 10 m, the pressure has doubled (1 → 2 bar). Between 10 and 20 m, it only increases by half (2 → 3 bar). <b>It is near the surface that everything changes fastest</b>: that is why we pay great attention on the ascent.</div>
+<h3>Why the ears hurt on the way down</h3>
+<p>The eardrum is a small membrane. Outside, the water pushes harder and harder; inside, the ear's air stays at the starting pressure. The eardrum is pushed inward: it hurts. By <b>equalising</b> (Valsalva, swallowing), you send air behind the eardrum to even things out.</p>
+<div class="callout ex"><span class="eyebrow">Example</span>Between the surface and 10 m, the pressure doubles (1 → 2 bar). Between 30 and 40 m, it goes from 4 to 5 bar (+25%). That is why <b>the first metres</b> need the most equalising.</div><h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · the changing BCD</span><p>At 3 m, you are well balanced. You go down to 15 m without touching your BCD: you get heavier and heavier, because the air in the BCD and the neoprene are compressed. You add a little air. On the way up, it is the opposite: the air expands, and you vent regularly so as not to shoot towards the surface.</p></div>{{situ:n1-oreilles}}`,
+  approfondir: `<h3>Pressure, everywhere in your dive</h3><p>A single rule (+1 bar every 10 m) explains everything you do underwater. Air is compressed as you descend (mask squeezing, ears, BCD deflating) and expands as you ascend (BCD inflating by itself, air in the lungs).</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>Your BCD holds 2 L of air at 20 m (3 bar). Ascending to 10 m (2 bar), this volume becomes 2 × 3 ÷ 2 = 3 L, and 6 L at the surface. Without venting, you speed up towards the surface by yourself: that is why we vent during the ascent.</div>
+    <div class="callout trap"><span class="eyebrow">Trap</span>Thinking that everything changes most at the bottom. It is near the surface that pressure varies most in proportion: from 0 to 10 m, it doubles.</div>`,
+  memo: [["The rule", "1 bar of air + 1 bar every 10 m."], ["Air", "Compresses on the way down, expands on the way up."], ["The BCD", "Vent while ascending."], ["The sensitive zone", "Between 0 and 10 m."]],
+  moniteur: ["In which situations might the BCD carry me towards the surface?"],
+  quiz: [
+    ["What is the total (absolute) pressure at 10 m in the sea?", ["1 bar", "2 bar", "10 bar", "0.5 bar"], "1 bar of air above the surface + 1 bar for 10 m of water = 2 bar. That is why at 10 m any volume of air is already halved."],
+    ["A 3 L balloon at the surface goes down to 20 m. Its volume becomes…", ["1 L", "1.5 L", "3 L", "9 L"], "At 20 m the pressure is 3 bar, 3 times that at the surface: the volume is divided by 3."],
+    ["Why must you vent your BCD while ascending?", ["To descend faster", "The air in it expands and would make you ascend too fast", "To save air", "To be less cold"], "On the way up, the air in the BCD takes up more and more room: you would ascend faster and faster. You vent to keep a slow speed."],
+    ["Where does pressure change the most, in proportion?", ["Between 0 and 10 m", "Between 10 and 20 m", "Beyond 30 m", "The same everywhere"], "Between 0 and 10 m it doubles (1 → 2 bar). It is the zone where you must be most careful."],
+    ["At 20 m, your air consumption compared with the surface is…", ["the same", "2 times higher", "3 times higher", "lower"], "At 20 m the pressure is 3 bar: each breath contains 3 times more air."],
+    ["Why never hold your breath on the way up?", ["It wastes time", "The air in the lungs expands and can damage them", "You get cold", "It makes you descend"], "The expanded air would have no way out: it is lung overpressure injury, a serious accident."],
+    ["1 L of air at 10 m brought up to the surface becomes…", ["0.5 L", "1 L", "2 L", "10 L"], "You go from 2 bar to 1 bar: the pressure is halved, the volume doubles."],
+    ["The air you breathe at 20 m is…", ["more compressed than at the surface", "less compressed", "identical", "pure oxygen"], "The regulator gives you air at ambient pressure, here 3 bar: it is 3 times more compressed."],
+    ["Where does pressure change the most, in proportion?", ["Near the surface", "Around 40 m", "The same everywhere", "Only at the bottom"], "From 0 to 10 m, it doubles: you equalise often right from the start."],
+    ["What is the absolute pressure at 30 m in the sea?", ["3 bar", "4 bar", "30 bar", "31 bar"], "1 bar of air + 3 bar of water (30 m) = 4 bar."],
+    ["Your BCD holds 2 L of air at 20 m. You ascend to 10 m without venting. Its volume becomes…", ["1 L", "2 L", "3 L", "4 L"], "P × V constant: 3 bar × 2 L = 6. At 10 m (2 bar), V = 3 L. That is why you vent while ascending."],
+    ["Why do you get heavier on the way down, without touching the BCD?", ["Because the water becomes saltier and denser at depth", "Because the air in the BCD and the neoprene are compressed by the pressure", "Because your cylinder fills with water as you go", "Because you breathe faster and keep more air in your lungs"], "The volume of air and neoprene decreases with pressure: the buoyancy force falls, you sink a little more."]
+  ]
+});
+
+AA.content.trans("n1-accidents", {
+  title: "Small and big problems",
+  sub: "Ears, mask, breathlessness, cold",
+  essentiel: `<p>At N1 you learn to <b>prevent</b> and <b>recognise</b> the most common problems. Every time: <b>I signal</b>, and we act together.</p>
+<div class="tbl"><table><tr><th>Problem</th><th>Cause</th><th>Prevent</th><th>What to do?</th></tr>
+<tr><td>Ear pain</td><td>Unequalised pressure</td><td>Equalise early and often</td><td>Go up a little, try again, never force</td></tr>
+<tr><td>Sinus pain</td><td>Blocked sinuses (cold)</td><td>Do not dive with a cold</td><td>Go up a little, stop if it persists</td></tr>
+<tr><td>Mask squeeze</td><td>Compressed air in the mask</td><td>Breathe out through the nose</td><td>Blow a little air into the mask</td></tr>
+<tr><td>Breathlessness</td><td>Effort, stress, cold, hard-breathing regulator</td><td>Kick calmly</td><td>Stop, hold on, breathe out slowly, signal</td></tr>
+<tr><td>Cold</td><td>Water cools the body fast</td><td>Good wetsuit, short dive</td><td>Signal, cut the dive short</td></tr>
+<tr><td>Lung overpressure injury</td><td>Holding the breath on the ascent</td><td>Never hold your breath</td><td>Emergency: alert, oxygen</td></tr></table></div>
+<div class="callout trap"><span class="eyebrow">Breathlessness</span>It feeds itself: the more out of breath you get, the more out of breath you get. The key is to <b>stop the effort</b> and <b>empty your lungs slowly</b>. Then you signal it: the guide decides.</div>{{situ:n1-situ-masque}}`,
+  approfondir: `<h3>Prevention is better than cure</h3><p>Almost all the small N1 problems have a simple cause: unequalised pressure (ears, sinuses, mask), effort (breathlessness) or cold. You prevent them before diving: good shape, no cold, good wetsuit, calm rhythm.</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>Tom kicks hard against the current and feels he can no longer "get enough air". He stops, holds on to a rock, breathes out slowly three times, and signals "out of breath". The guide waits with him until everything is calm again.</div>
+    <div class="callout trap"><span class="eyebrow">Trap</span>Keeping a problem to yourself hoping it will go away. A small problem signalled early stays small.</div>`,
+  memo: [["Ears", "Early, often, gently."], ["Out of breath", "Stop, breathe out slowly, signal."], ["Cold", "Signal it, we cut the dive short."], ["Ascent", "Never hold your breath."]],
+  moniteur: ["What should I do if I feel out of breath and the guide cannot see me?"],
+  quiz: [
+    ["You are out of breath underwater. What do you do first?", ["Kick harder to reach the guide", "Stop the effort and breathe out slowly", "Ascend very fast", "Take out your regulator"], "You stop the effort, empty your lungs well, then signal \"out of breath\". The dive group stops with you."],
+    ["You have a cold and a blocked nose. Diving is…", ["a good idea", "not recommended: risk of sinus and ear pain", "compulsory", "unimportant"], "Blocked sinuses and Eustachian tubes cannot be equalised: pain and injury are possible."],
+    ["The mask squeezes your face. Remedy?", ["Blow a little through the nose into the mask", "Tighten it more", "Ascend fast", "Take it off"], "It is mask squeeze: compressed air acts like a suction cup. A little air through the nose rebalances it."],
+    ["Which serious accident is caused by a held breath on the ascent?", ["Narcosis", "Lung overpressure injury", "Breathlessness", "Cold"], "Air expanding in closed lungs can tear them: it is a life-threatening emergency."],
+    ["You are starting to feel cold. What do you do?", ["Nothing, it will pass", "You signal it to the guide", "You kick very fast", "You go deeper"], "Cold tires you and favours other problems. You signal it, and the guide shortens the dive."],
+    ["Why is breathlessness dangerous?", ["It feeds itself and can lead to panic", "It makes you warm", "It makes you descend", "It is not dangerous"], "You breathe fast and badly, carbon dioxide builds up, you breathe even faster… You break the circle by stopping and breathing out."],
+    ["Your ear hurts at 4 m despite equalising. You…", ["carry on, forcing", "go up one metre and try again gently", "descend faster to get it over with", "say nothing"], "Less pressure = easier equalising. Forcing can damage the eardrum."],
+    ["A regulator that \"pulls\" (hard to breathe from) can cause…", ["breathlessness", "sunburn", "narcosis", "nothing at all"], "Breathing becomes an effort: it is a classic cause of breathlessness. You signal it."],
+    ["One hour after the dive, your buddy has pins and needles in their arm. What do you do?", ["You advise them to move the arm to restart the circulation", "You warn the person in charge straight away: it may be a diving accident", "You wait until the evening to see if it passes after a good night", "You suggest diving again to do a longer stop"], "Any abnormal sign after a dive is reported at once: oxygen, alert. Better a false alarm than an untreated accident."],
+    ["In what order do you react to breathlessness?", ["Ascend, stop, breathe", "Stop, breathe out slowly, warn the guide", "Kick harder, warn, stop", "Remove the regulator, breathe, resume"], "You stop the effort, breathe out slowly, and warn with a signal. You do not ascend out of breath."],
+    ["Why is cold a risk in diving?", ["It tires you, makes you use more air and favours accidents", "It inflates the BCD and makes you ascend unintentionally", "It thickens the air in the cylinder, which becomes hard to breathe", "It makes the water denser, so you float far too much"], "Cold tires you, increases consumption and favours decompression sickness. You signal it."],
+    ["Which of these situations should stop you diving today?", ["You slept well but have not dived for three months", "You have a bad cold with a blocked nose since yesterday", "The water is a bit cooler than last time", "You are diving with a buddy you do not know yet"], "Blocked nose = difficult equalising, risk of barotrauma. The other situations are handled with care."]
+  ]
+});
+
+AA.content.trans("n1-secu", {
+  title: "Supervised diving, safely",
+  sub: "Dive group, out of air, ascent",
+  essentiel: `<p>The <b>N1</b> diver (generally a "supervised 20 m diver") <b>always dives with a dive-group guide</b>, down to <b>20 m</b>. <i>Exact privileges: check with your federation.</i></p>
+<h3>The dive group</h3>
+<ul><li>It is the small group that dives together, with its guide. You stay <b>together</b>, within sight and reach.</li>
+<li>You check your <b>pressure gauge regularly</b> and call out your pressure to the guide when asked.</li></ul>
+<h3>Running out of air</h3>
+<p>It is prevented: you check your air before and during the dive. If it happens: <b>"out of air" signal</b>, the guide or a buddy gives you their <b>backup regulator</b>, and you ascend together, slowly.</p>
+<h3>The ascent</h3>
+<ul><li><b>Slow</b>: no faster than the small bubbles (about 10 to 15 m per minute depending on procedures).</li>
+<li>You <b>vent your BCD</b> and <b>breathe normally</b>.</li>
+<li>Often a <b>safety stop</b> of a few minutes at around 3 to 5 m.</li></ul>
+<div class="callout trap"><span class="eyebrow">Never</span>Ascend alone and fast, leave the dive group, hold your breath. If in doubt: <b>signal, and decide together</b>.</div>
+<h3>Out of air: the N1 procedure</h3>
+<ol><li>Make the <b>"out of air"</b> signal to the guide or buddy.</li><li>Take the <b>backup air source</b> you are given.</li><li>Ascend <b>together</b>, slowly, holding each other.</li></ol>
+<p>That is why you watch your pressure gauge and call out your pressure when the guide asks for it.</p><h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · out of air</span><p>At 12 m, Paul gives you the "out of air" signal. You hand him your octopus, you hold each other by the BCD strap, and you show it to the guide. The dive group ascends together, slowly. It is a skill practised in the pool so that it becomes automatic.</p></div>{{situ:n1-panne}}`,
+  approfondir: `<h3>Out of air, step by step</h3><p>It is prevented: you look at your pressure gauge often, and you call out your pressure to the guide. If it happens anyway, you stay calm: you still have a little air in your lungs to make the signal.</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>At 15 m, Sam's air becomes hard to draw. He gives the guide the "out of air" signal. The guide offers him their backup regulator, Sam takes it, purges it, breathes, then they ascend together holding each other, slowly, without leaving the dive group.</div>
+    <div class="callout check"><span class="eyebrow">Reflexes to remember</span>Pressure gauge often · stay together · ascend slowly · never hold your breath while ascending · safety stop if the guide asks for it.</div>`,
+  memo: [["N1", "Supervised, down to 20 m (check with your federation)."], ["Dive group", "Together, within sight and reach."], ["Out of air", "Signal, backup regulator, ascend together."], ["Ascent", "Slow, BCD vented, safety stop."]],
+  moniteur: ["What ascent speed and what safety stop do we apply at the club?", "What is my exact maximum depth according to my certification?"],
+  quiz: [
+    ["An N1 diver dives…", ["alone down to 40 m", "supervised by a guide, down to 20 m", "autonomously down to 20 m", "without limit"], "N1 is a supervised diver, generally down to 20 m. The exact details depend on the federation."],
+    ["You have no air left. What do you do?", ["Ascend alone, very fast", "Signal \"out of air\", take a buddy's backup regulator", "Hold your breath", "Wait at the bottom"], "Sharing air lets you ascend calmly together. Ascending alone and fast is very dangerous."],
+    ["How do you avoid running out of air?", ["Look at your pressure gauge often and call out your pressure", "Breathe as little as possible", "Dive deeper", "Never look at your gauge"], "Running out of air is prevented: you monitor your air and warn the guide at reserve."],
+    ["What is the right ascent speed for an N1?", ["As fast as possible", "Slow, about 10 to 15 m/min", "50 m/min", "It does not matter"], "You ascend slowly, generally no faster than the small bubbles. Your club will give you the value."],
+    ["During the ascent, the air in your BCD…", ["decreases", "expands: you must vent it", "disappears", "only gets colder"], "Without venting, the BCD inflates by itself and the ascent speeds up."],
+    ["What is a dive group?", ["The dive boat", "The group of divers who dive together with their guide", "A type of fin", "The safety stop"], "The dive group stays together from the start to the end of the dive."],
+    ["You lose sight of your dive group. The most common reflex?", ["Carry on alone", "Search briefly, then ascend slowly and wait at the surface", "Descend lower", "Take off your mask"], "Usual instruction: a short look around, then a slow ascent with a stop, and regrouping at the surface. Check your club's rule."],
+    ["The safety stop is often made…", ["at around 3 to 5 m, a few minutes", "at 20 m", "at the surface", "never"], "A stop of a few minutes near the surface lets the body eliminate a little nitrogen. A good habit."],
+    ["You have almost no air left. First action?", ["Ascend alone, very fast", "Give the guide the \"out of air\" signal", "Hold your breath", "Drop your weights"], "You warn: the guide gives you air and you ascend together."],
+    ["Your gauge reads 50 bar and nobody has asked you. What do you do?", ["You wait for the guide to ask your pressure so as not to interrupt", "You give the guide the \"reserve\" signal right away", "You breathe more slowly to make your air last until the end", "You ascend calmly alone, since you still have air"], "Reserve is signalled straight away: the dive group ascends together."],
+    ["Why does an N1 always dive with a guide?", ["Because they are not yet allowed to choose and manage a dive alone", "Because an N1 cannot yet breathe underwater without help", "Because an N1's equipment must be set by someone else", "Because N1 divers have no dive computer"], "N1 is a supervised diver: the guide chooses the route and depth and manages safety (limits: to be checked)."],
+    ["Your buddy gives you the \"out of air\" signal. In what order do you act?", ["Warn the guide, then give them your octopus, then ascend", "Give them your octopus, hold them, warn the guide, ascend together", "Ascend with them to the surface, then give them your octopus", "Check their pressure gauge, then give them your octopus"], "Air first, then contact, then the guide and the ascent at a controlled speed."]
+  ]
+});
+
+AA.content.trans("n1-milieu", {
+  title: "The environment and respecting it",
+  sub: "Wildlife, plants, good habits",
+  essentiel: `<p>You dive among the fish: you enter <b>as a guest</b>.</p>
+<ul>
+<li><b>Touch nothing</b>: many animals are fragile (gorgonians, Posidonia) or defend themselves (sea urchins, scorpionfish, weevers, jellyfish).</li>
+<li><b>Stabilise well</b>: a fin scraping the bottom destroys in an instant what took years to grow.</li>
+<li><b>Take nothing</b> and do not feed the animals.</li>
+<li><b>Do not chase</b> animals: you observe, and they sometimes come by themselves.</li>
+</ul>
+<h3>Some encounters in the Mediterranean</h3>
+<div class="tbl"><table><tr><th>Species</th><th>Good to know</th></tr>
+<tr><td>Posidonia</td><td>A flowering plant (not an alga). Its meadows shelter life: protected.</td></tr>
+<tr><td>Scorpionfish</td><td>Motionless and camouflaged. Venomous spines: do not touch.</td></tr>
+<tr><td>Grouper</td><td>Big and curious, protected.</td></tr>
+<tr><td>Octopus</td><td>Changes colour and texture in an instant.</td></tr>
+<tr><td>Sea urchin</td><td>Spiny: watch your hands and knees.</td></tr></table></div>
+<div class="callout ex"><span class="eyebrow">Sting or burn</span>You get out of the water, warn someone, and follow the club's instructions (often: heat for certain fish venoms, do not rub for jellyfish).</div><h3>Who will you meet?</h3><div data-diagram="faune-med"></div>{{situ:n1-situ-milieu}}`,
+  approfondir: `<h3>Diving without leaving a trace</h3><p>The best protection for the environment is good <b>stabilisation</b>: a well-weighted diver who does not touch the bottom damages nothing. You keep away from walls, watch where your fins go, and do not chase animals.</p>
+    <div class="callout ex"><span class="eyebrow">Example</span>You see an octopus in a hole. You settle one metre above the sand, without moving. After a minute, it puts out an arm, then two: patience shows far more than chasing.</div>
+    <div class="callout trap"><span class="eyebrow">Trap</span>Mistaking Posidonia for an alga: it is a protected flowering plant that shelters a whole world. You do not tear it up and you do not drop the anchor on it.</div>`,
+  memo: [["Rule", "Touch nothing, take nothing."], ["Stabilisation", "No fins in the bottom."], ["Posidonia", "Flowering plant, protected."], ["Scorpionfish", "Venomous, we observe."]],
+  moniteur: ["Which protected species can we see at our sites?"],
+  quiz: [
+    ["Posidonia is…", ["an alga", "a flowering plant", "a coral", "a fish"], "It is a true plant, with roots, leaves and flowers. Its meadows are protected."],
+    ["Can you touch a scorpionfish?", ["Yes, it is soft", "No, its spines are venomous", "Yes if it is asleep", "Only with gloves"], "Its spines inject a painful venom. You observe without touching."],
+    ["Why stabilise well near the bottom?", ["To avoid damaging the wildlife and plants with your fins", "To go faster", "To use more air", "It is not useful"], "One fin stroke can destroy in a second what took years to grow."],
+    ["Feeding fish during the dive is…", ["recommended", "discouraged: it disturbs their behaviour", "compulsory", "without effect"], "It changes their habits and can make them aggressive or dependent."],
+    ["The grouper in the Mediterranean is…", ["protected", "freely hunted", "dangerous", "a mammal"], "The dusky grouper is protected on many coasts: that is why we see it again."],
+    ["The right behaviour towards an animal?", ["Chase it for the photo", "Observe it calmly without disturbing it", "Touch it to see if it moves", "Scare it"], "You observe from a distance. Often, a calm diver sees more things."],
+    ["A sea urchin sits near your hand on the rock. What do you do?", ["You move it gently so you can lean on that spot", "You keep your distance: its spines break off in the skin", "You pick it up to show the guide, then put it back", "You touch it with the tip of your fin to see if it moves"], "You do not touch it: spines, but also respect for the animal. You stabilise away from the bottom."],
+    ["Why should you not hold on to gorgonians?", ["Because they are toxic and cause burns", "Because they grow a few millimetres a year and break easily", "Because they shelter dangerous fish that bite", "Because they are slippery and you could fall"], "A broken gorgonian takes decades to grow back. You look, you do not touch."],
+    ["Your fin stirs up a cloud of sand. What do you correct?", ["Your stabilisation: a bit higher, gentler kicking", "Your mask: it is surely badly set on your face", "Your breathing: you should hold it near the bottom", "Your weighting: you need to add a weight to stay down"], "You stabilise above the bottom and kick gently: stirred-up sand harms attached life and ruins visibility."],
+    ["Which of these actions respects the environment?", ["Taking home an empty shell as a souvenir", "Feeding the fish to attract them", "Observing an octopus without disturbing it", "Turning over a stone to see what is underneath"], "You observe without touching or feeding. Even an empty shell shelters other species."],
+    ["You see a jellyfish ahead of you while ascending. What do you do?", ["You push it aside gently with your hand to get past", "You go around it keeping a good distance", "You ascend faster to pass over it", "You stay still waiting for it to leave"], "You avoid contact: its filaments sting, sometimes far from its bell."],
+    ["Why should you avoid anchoring in a Posidonia meadow?", ["Because anchors get stuck there and are often lost", "Because it is a protected nursery that the anchor tears up", "Because the meadow hides rocks that damage the hull", "Because Posidonia makes the water cloudy around the boat"], "Posidonia, protected, shelters young fish. An anchor tears up years of growth."]
+  ]
+});
+
+},function(){
+/* content/en/n2-1.js */
+/* Abysse Academy · EN content · N2 world (1/3). Same ids as content/fr/n2.js and its extensions. quiz: [question, [choices], explanation] */
+AA.content.trans("pression", {
+  title: "Pressure",
+  sub: "Atmospheric, hydrostatic, absolute",
+  essentiel: `<p>Underwater, everything starts from one idea: <b>the deeper you go, the more the water weighs on you.</b></p>
+<h3>The three pressures</h3>
+<ul>
+<li><b>Atmospheric pressure</b>: the weight of the air above us. At sea level ≈ <b>1 bar</b>. It drops with altitude (≈ 0.8 bar at about 2,000 m).</li>
+<li><b>Hydrostatic pressure</b> (or gauge pressure): the weight of the water. In the sea, <b>+1 bar every 10 m</b>.</li>
+<li><b>Absolute pressure</b>: what the diver really experiences. It is the sum of the two.</li>
+</ul>
+<div class="formula">P<sub>abs</sub> = P<sub>atm</sub> + P<sub>hydro</sub> &nbsp;&nbsp;→ in the sea: P<sub>abs</sub> = 1 + depth/10</div>
+<div class="tbl"><table><tr><th>Depth</th><th>P hydro</th><th>P absolute</th><th>Ratio to the surface</th></tr>
+<tr><td>0 m</td><td>0 bar</td><td>1 bar</td><td>×1</td></tr>
+<tr><td>10 m</td><td>1 bar</td><td>2 bar</td><td>×2</td></tr>
+<tr><td>20 m</td><td>2 bar</td><td>3 bar</td><td>×3</td></tr>
+<tr><td>30 m</td><td>3 bar</td><td>4 bar</td><td>×4</td></tr>
+<tr><td>40 m</td><td>4 bar</td><td>5 bar</td><td>×5</td></tr></table></div>
+<div class="callout ex"><span class="eyebrow">Worked example</span>What is the absolute pressure at 35 m in the sea?
+<pre>P abs = 1 + 35/10 = 1 + 3.5 = 4.5 bar</pre></div>
+<div class="callout ex"><span class="eyebrow">Worked example · altitude</span>A lake at 1,500 m altitude, P atm ≈ 0.85 bar. Absolute pressure at 20 m (fresh water, we keep ≈ 1 bar/10 m)?
+<pre>P abs = 0.85 + 2 = 2.85 bar
+Bottom/surface ratio = 2.85 / 0.85 ≈ 3.35 (against 3 in the sea)
+→ the effects are stronger: "altitude" procedures are used.</pre></div>
+<div class="callout trap"><span class="eyebrow">Exam trap</span>The <b>cylinder pressure gauge</b> shows a <b>gauge (relative)</b> pressure (it reads 0 when the cylinder is empty in the open air). And it is between <b>0 and 10 m</b> that pressure varies most in proportion: it doubles. That is where barotrauma is most frequent.</div>
+{{situ:n2-pression}}`,
+  approfondir: `<h3>Units, once and for all</h3>
+<p>A pressure is a force spread over a surface. In diving we count in <b>bar</b>, but you will meet other units:</p>
+<div class="tbl"><table><tr><th>Unit</th><th>Equivalence</th><th>Where you meet it</th></tr>
+<tr><td>1 bar</td><td>100,000 Pa = 1,000 hPa</td><td>pressure gauge, calculations</td></tr>
+<tr><td>1 atm</td><td>≈ 1.013 bar</td><td>average pressure at sea level</td></tr>
+<tr><td>1,013 hPa</td><td>≈ 1 bar</td><td>weather forecast</td></tr>
+<tr><td>760 mmHg</td><td>≈ 1.013 bar</td><td>medicine</td></tr></table></div>
+<p>In the exam, atmospheric pressure is rounded to <b>1 bar</b>. It is a calculation convention, not the exact reality.</p>
+<h3>Why "1 bar every 10 m"?</h3>
+<p>Water pressure depends on its height and its density. A 10 m column of fresh water weighs about 1 kg per cm², i.e. ≈ 1 bar. Sea water is slightly denser (≈ 1.03): strictly, 1 bar corresponds to ≈ 9.7 m. The 10 m rule remains the convention for N2 calculations.</p>
+<div class="formula">P hydro (bar) ≈ depth (m) × density / 10</div>
+<h3>The pressure ratio, the key to everything</h3>
+<p>What matters for your body and for gases is not the depth but the <b>ratio</b> between two pressures. Boyle-Mariotte, Dalton and decompression all follow from it.</p>
+<div class="tbl"><table><tr><th>Route</th><th>Pressures</th><th>Ratio</th></tr>
+<tr><td>10 m → 0 m</td><td>2 → 1 bar</td><td>÷ 2</td></tr>
+<tr><td>20 m → 10 m</td><td>3 → 2 bar</td><td>÷ 1.5</td></tr>
+<tr><td>40 m → 30 m</td><td>5 → 4 bar</td><td>÷ 1.25</td></tr></table></div>
+<p>The last 10 metres of the ascent are where volumes change the most: that is where you need the most control (BCD, lungs, speed).</p>
+<div class="callout ex"><span class="eyebrow">Worked example · lake dive</span>A lake at 2,000 m altitude, P atm ≈ 0.8 bar. You dive to 15 m.<pre>P abs = 0.8 + 1.5 = 2.3 bar
+Bottom / surface ratio = 2.3 / 0.8 ≈ 2.9
+In the sea, at 15 m: 2.5 / 1 = 2.5
+→ at altitude, the ratio is stronger at the same depth.</pre></div>
+<div class="callout trap"><span class="eyebrow">Exam trap</span>You are asked for the "gauge" or "hydrostatic" pressure: it is only the water (depth/10). The "absolute" pressure adds the atmosphere. Read the word carefully.</div>`,
+  memo: [["The formula", "P abs = P atm + depth / 10 (in the sea, in the exam)."], ["The ratio", "What acts on gases is the ratio of pressures, not the depth."], ["The sensitive zone", "From 0 to 10 m the pressure doubles: that is where everything changes fastest."], ["Pressure gauge", "It shows a gauge (relative) pressure."]],
+  moniteur: ["In the written exam, should we use 1 bar or 1.013 bar for atmospheric pressure?", "Are altitude exercises part of our exam?"],
+  quiz: [
+    ["What is the absolute pressure at 30 m in the sea?", ["3 bar", "4 bar", "3.1 bar", "30 bar"], "P abs = 1 bar (atmosphere) + 30 ÷ 10 = 3 bar of water, i.e. 4 bar. You never forget the 1 bar of the air: the depth gauge, for its part, does not count it."],
+    ["In which band is the relative pressure change the greatest?", ["0 to 10 m", "10 to 20 m", "20 to 30 m", "30 to 40 m"], "From 0 to 10 m you go from 1 to 2 bar: the pressure doubles. From 30 to 40 m you go from 4 to 5 bar: only +25%. Hence the vigilance near the surface."],
+    ["Your cylinder's pressure gauge reads 180 bar. This is a… pressure.", ["gauge (relative)", "absolute", "partial", "hydrostatic"], "The gauge measures the difference from ambient pressure: it is a gauge (relative) pressure."],
+    ["Lake at 1,500 m (P atm ≈ 0.85 bar). Absolute pressure at 20 m?", ["3 bar", "2.85 bar", "2.15 bar", "2.7 bar"], "0.85 + 2 = 2.85 bar. You add the water pressure to the atmospheric pressure of the place."],
+    ["What is the hydrostatic pressure at 25 m in the sea?", ["3.5 bar", "2.5 bar", "25 bar", "1.25 bar"], "Hydrostatic pressure = depth / 10 = 2.5 bar. The absolute pressure would be 3.5 bar."],
+    ["At what depth is the absolute pressure 3.5 bar in the sea?", ["35 m", "30 m", "25 m", "20 m"], "First you remove the atmosphere: 3.5 − 1 = 2.5 bar of water. Each bar of water is worth 10 m: 2.5 × 10 = 25 m."],
+    ["Atmospheric pressure at sea level is about…", ["1 bar", "0.8 bar", "10 bar", "0 bar"], "≈ 1.013 bar, rounded to 1 bar for calculations."],
+    ["When you go up in altitude, atmospheric pressure…", ["increases", "decreases", "does not change", "doubles every 1,000 m"], "There is less air above us: it drops (≈ 0.8 bar at about 2,000 m)."],
+    ["At 10 m, by how much has the absolute pressure been multiplied compared with the surface?", ["1.5", "2", "10", "3"], "You go from 1 to 2 bar: ×2. It is the biggest ratio in all of diving."],
+    ["At equal depth, the pressure is slightly higher…", ["in fresh water", "in the sea", "it is identical", "in a pool"], "Sea water is denser (≈ 1.03), it weighs a bit more. We keep the convention of 1 bar per 10 m."],
+    ["1,013 hPa corresponds to about…", ["101 bar", "1 bar", "10 bar", "0.1 bar"], "1 bar = 1,000 hPa. 1,013 hPa ≈ 1.013 bar, rounded to 1 bar in calculations."],
+    ["Between 40 and 30 m, the absolute pressure is divided by…", ["2", "1.5", "4", "1.25"], "5 bar → 4 bar: 5/4 = 1.25. Much less than between 10 m and the surface (÷ 2)."],
+    ["Lake at 2,000 m (P atm ≈ 0.8 bar). Bottom/surface ratio at 15 m?", ["1.5", "3.5", "≈ 2.9", "2.5"], "(0.8 + 1.5) / 0.8 = 2.3 / 0.8 ≈ 2.9. Stronger than in the sea (2.5): hence procedures adapted to altitude."],
+    ["Between the surface and 10 m, the absolute pressure goes from 1 to 2 bar. What is the pressure ratio?", ["2: it doubles", "1.5", "10", "1: it does not change"], "2 bar / 1 bar = 2: the pressure doubles between 0 and 10 m. It is the biggest ratio in all of diving."],
+    ["Why is the first 10 metres zone said to be the most \"sensitive\"?", ["The pressure ratio is greatest there: air volumes change fastest", "The water is colder there", "The pressure is highest there", "The visibility is poorer there"], "From 0 to 10 m the pressure ratio is 2, from 30 to 40 m only 1.25. Ears, mask, BCD and lungs undergo the biggest changes there: vigilance on the way down as well as on the way up."],
+    ["Between 30 m and 40 m, what is the absolute pressure ratio?", ["5/4 = 1.25", "2", "4/3 ≈ 1.33", "10"], "At 30 m: 4 bar; at 40 m: 5 bar. The ratio is 5 / 4 = 1.25, much less than between 0 and 10 m (× 2)."]
+  ]
+});
+
+AA.content.trans("mariotte", {
+  title: "Boyle-Mariotte's law",
+  sub: "Volumes, consumption, endurance",
+  essentiel: `<p>When pressure increases, a gas is compressed. When it drops, it expands. At constant temperature:</p>
+<div class="formula">P × V = constant &nbsp;&nbsp;→&nbsp;&nbsp; P₁ × V₁ = P₂ × V₂</div>
+<h3>Where it concerns you</h3>
+<ul>
+<li><b>The lungs</b>: if you hold your breath while ascending, the air expands and can tear the alveoli (lung overpressure injury). Golden rule: <b>never hold your breath</b>.</li>
+<li><b>The BCD</b>: the air in it expands on the ascent. You must vent continuously.</li>
+<li><b>Ears, mask, sinuses</b>: air cavities undergo these volume changes.</li>
+<li><b>Consumption</b>: with every breath, the regulator gives you air at ambient pressure. At 3 bar, one breath "costs" three times more air from the cylinder.</li>
+</ul>
+<div class="formula">Available air (L) = Cylinder volume × Usable pressure<br>Consumption at depth = Surface consumption × P abs<br>Endurance (min) = Available air / Consumption at depth</div>
+<div class="callout ex"><span class="eyebrow">Worked example · balloon</span>A 6 L balloon at 20 m (3 bar) rises to the surface (1 bar). Final volume?
+<pre>3 × 6 = 1 × V  →  V = 18 L</pre></div>
+<div class="callout ex"><span class="eyebrow">Worked example · endurance</span>15 L cylinder filled to 200 bar, reserve 50 bar, consumption 20 L/min at the surface. How long at 20 m?
+<pre>Usable pressure = 200 − 50 = 150 bar
+Available air = 15 × 150 = 2,250 L
+Consumption at 20 m = 20 × 3 = 60 L/min
+Endurance = 2,250 / 60 ≈ 37 min
+→ this time must include the ascent and the stops.</pre></div>
+<div class="callout trap"><span class="eyebrow">Exam trap</span>Always use the <b>absolute pressure</b> (1 + depth/10) in Boyle-Mariotte, never the gauge pressure. And remember to subtract the reserve before calculating endurance.</div>
+{{situ:n2-mariotte}}`,
+  approfondir: `<h3>The law, and its condition</h3>
+<div class="formula">P₁ × V₁ = P₂ × V₂ (at constant temperature)</div>
+<p>It applies to any gas-filled, deformable space: lungs, BCD, wetsuit, mask, surface marker buoy, middle ear, sinuses.</p>
+<h3>And when the temperature changes? (Charles)</h3>
+<p>At constant volume (a cylinder), pressure varies with absolute temperature (in kelvins: °C + 273).</p>
+<div class="formula">P₁ / T₁ = P₂ / T₂</div>
+<div class="callout ex"><span class="eyebrow">Worked example · cylinder filled hot</span>A cylinder filled to 200 bar leaves the compressor at 40 °C. In water at 15 °C?<pre>T₁ = 40 + 273 = 313 K ; T₂ = 15 + 273 = 288 K
+P₂ = 200 × 288 / 313 ≈ 184 bar</pre>It is not a leak: the cylinder has cooled. And a cylinder left in the sun rises in pressure.</div>
+<h3>The "available" volume of a cylinder</h3>
+<p>A 12 L cylinder filled to 200 bar holds about 12 × 200 = <b>2,400 L of expanded air</b> (at atmospheric pressure). This is the volume you "spend" by breathing.</p>
+<h3>Breathing denser air</h3>
+<p>At 30 m, each litre you breathe in contains 4 times more molecules than at the surface. The air is denser, "thicker": it takes more effort to flow through the regulator and bronchi. Effort at depth makes CO₂ rise fast: this is where breathlessness comes from.</p>
+<h3>What makes your consumption vary</h3>
+<ul><li><b>Depth</b>: × P abs (Boyle-Mariotte).</li><li><b>Effort, current, cold, stress</b>: the surface consumption itself increases, often by 50% or more.</li><li><b>Poor stabilisation</b>: kicking to compensate costs air.</li></ul>
+<p>Always plan a margin: a calculated endurance is a theoretical maximum.</p>
+<div class="callout trap"><span class="eyebrow">Exam trap</span>In an endurance calculation, you deduct the <b>reserve</b> before dividing. And you round the result <b>down</b>: 23.8 min is 23 min.</div>`,
+  memo: [["Boyle-Mariotte", "P × V = constant: pressure doubles, volume is halved."], ["Consumption at depth", "Surface consumption × P abs."], ["Endurance", "(P start − reserve) × cylinder volume ÷ consumption at depth."], ["Temperature", "A cylinder that cools loses pressure without losing air."]],
+  moniteur: ["What surface consumption should we use by default in the exercises (15, 20 L/min)?", "Is Charles's law (temperature) required in our written exam?"],
+  quiz: [
+    ["A 6 L balloon at 20 m rises to the surface. What is its volume?", ["12 L", "18 L", "24 L", "2 L"], "P × V stays constant. At 20 m, P = 3 bar: 3 × 6 = 18. At the surface (1 bar), V = 18 L. The volume triples: that is why you never ascend holding your breath."],
+    ["A 12 L cylinder filled to 200 bar holds about…", ["200 L of air", "1,200 L of air", "2,400 L of air", "2,600 L of air"], "12 × 200 = 2,400 L of air expanded to atmospheric pressure."],
+    ["You consume 20 L/min at the surface. How much at 30 m?", ["60 L/min", "80 L/min", "600 L/min", "26 L/min"], "You breathe the same volume in your lungs, but the air is 4 times more compressed at 30 m (4 bar): 20 × 4 = 80 L/min drawn from the cylinder."],
+    ["15 L cylinder at 200 bar, reserve 50 bar, consumption 20 L/min at the surface. Endurance at 20 m?", ["About 37 min", "About 56 min", "About 50 min", "About 112 min"], "(200 − 50) × 15 = 2,250 L. Consumption at 20 m = 20 × 3 = 60 L/min. 2,250 / 60 ≈ 37 min, ascent included."],
+    ["Why must you never hold your breath on the ascent?", ["To save air", "Because the air in the lungs expands and can injure the alveoli", "To avoid narcosis", "Because the regulator jams"], "Pressure drops, the volume of air in the lungs increases (Boyle-Mariotte). With the glottis closed, it cannot get out: that is lung overpressure injury."],
+    ["Your BCD holds 1 L of air at 30 m. You ascend to 10 m without venting. Volume?", ["1 L", "2 L", "3 L", "4 L"], "4 bar × 1 L = 2 bar × V → V = 2 L. The volume doubles: you must vent, otherwise the ascent speeds up."],
+    ["Boyle-Mariotte's law concerns…", ["liquids", "gases", "solids", "light"], "Only gases are compressible. Water and body tissues are almost not."],
+    ["You ascend from 10 m to the surface without venting. The air in your BCD…", ["is halved", "doubles", "stays the same", "triples"], "2 bar → 1 bar: the volume doubles. It is the zone where you most easily run away."],
+    ["On which route does a balloon's volume increase the most in proportion?", ["From 40 m to 30 m", "From 30 m to 20 m", "From 20 m to 10 m", "From 10 m to 0 m"], "10 → 0 m: ×2. 40 → 30 m: only ×1.25 (5/4)."],
+    ["12 L cylinder at 200 bar. You have used 1,200 L of air. What is left?", ["100 bar", "150 bar", "50 bar", "80 bar"], "1,200 L / 12 L = 100 bar used. 200 − 100 = 100 bar."],
+    ["A cylinder filled to 200 bar at 40 °C is put in water at 15 °C. Its pressure becomes about…", ["184 bar", "200 bar", "75 bar", "215 bar"], "200 × (15 + 273) / (40 + 273) ≈ 184 bar. You calculate with kelvins."],
+    ["How many litres of expanded air in a 12 L cylinder at 200 bar?", ["12 L", "2,400 L", "200 L", "1,200 L"], "12 × 200 = 2,400 L at atmospheric pressure."],
+    ["Why does effort at depth make you out of breath faster than at the surface?", ["The water is colder", "The regulator gives less oxygen", "You have less nitrogen", "The air is denser, harder to move, and CO₂ builds up"], "Gas density increases with pressure: so does the work of breathing."],
+    ["12 L cylinder filled to 200 bar, reserve at 50 bar. What volume of air is available before the reserve?", ["1,800 L", "2,400 L", "600 L", "150 L"], "(200 − 50) × 12 = 1,800 L of expanded air available before reaching the reserve."],
+    ["With 1,800 L available and a consumption of 60 L/min at depth, about what endurance?", ["30 min", "60 min", "18 min", "45 min"], "1,800 / 60 = 30 minutes at depth, not counting the ascent or the stops: you always keep a margin."],
+    ["A full cylinder is left in the sun and warms up. What does its pressure do?", ["It increases", "It drops", "It does not change", "It becomes zero"], "At constant volume, the pressure of a gas increases with temperature: you do not leave a full cylinder in the sun."]
+  ]
+});
+
+},function(){
+/* content/en/n2-2.js */
+/* Abysse Academy · EN content · N2 world (2/3). */
+AA.content.trans("archimede", {
+  title: "Archimedes",
+  sub: "Buoyancy, weighting, lifting",
+  essentiel: `<p>Any body immersed in a liquid receives an <b>upward vertical thrust</b> equal to the <b>weight of the volume of liquid displaced</b>.</p>
+<div class="formula">Apparent weight = Real weight − Archimedes' thrust<br>Thrust (kg) = Volume (L) × water density (1 for fresh water, ≈ 1.03 for sea water)</div>
+<ul>
+<li><b>Positive</b> apparent weight: the object sinks.</li>
+<li><b>Negative</b> apparent weight: it floats.</li>
+<li><b>Zero</b> apparent weight: it is balanced. That is the goal of stabilisation.</li>
+</ul>
+<h3>What makes your buoyancy vary during the dive</h3>
+<ul>
+<li><b>The wetsuit</b>: neoprene is compressed at depth, its volume decreases, you become heavier. You compensate with the BCD.</li>
+<li><b>The cylinder</b>: it gets lighter as you consume. 1 L of air weighs ≈ 1.2 to 1.3 g.</li>
+<li><b>The water</b>: sea water supports more than fresh water. From lake to sea, you must add weight.</li>
+<li><b>The lungs</b>: full lungs, you rise a little; empty lungs, you sink. This is the "lung ballast".</li>
+</ul>
+<div class="callout ex"><span class="eyebrow">Worked example · weighting</span>Equipped diver: 90 kg, volume 92 L, in the sea. What weight is needed?
+<pre>Thrust = 92 × 1.03 ≈ 94.8 kg
+Apparent weight = 90 − 94.8 = −4.8 kg  → they float
+Weight needed ≈ 5 kg
+In a lake: 92 − 90 = −2 kg → ≈ 2 kg is enough.</pre></div>
+<div class="callout ex"><span class="eyebrow">Worked example · end of dive</span>15 L cylinder, from 200 to 50 bar. How much lighter?
+<pre>Air consumed = 15 × 150 = 2,250 L
+Mass ≈ 2,250 × 1.3 g ≈ 2.9 kg
+→ that is why you check your weighting with an almost empty cylinder:
+  at the stop, at the end of the dive, you are ~3 kg lighter.</pre></div>
+<div class="callout ex"><span class="eyebrow">Worked example · lifting</span>40 kg anchor, volume 10 L, in the sea. How much air in the lift bag to balance it?
+<pre>Apparent weight = 40 − 10 × 1.03 = 29.7 kg
+You need to displace ≈ 29.7 kg of sea water ≈ 29 L of air in the bag, at the bottom.</pre></div>
+{{situ:n2-archimede}}`,
+  approfondir: `<h3>The thrust, precisely</h3>
+<div class="formula">Thrust (kg) = immersed volume (L) × density of the liquid (kg/L)</div>
+<div class="formula">Apparent weight = real weight − thrust</div>
+<p>Positive apparent weight: you sink. Negative: you float. Zero: you are balanced.</p>
+<h3>What changes between the start and the end of the dive</h3>
+<ul><li><b>The cylinder gets lighter</b>: air has mass (≈ 1.3 g per litre). A 15 L cylinder going from 200 to 50 bar loses about 15 × 150 × 1.3 ≈ <b>2.9 kg</b>. Your weighting must let you hold the stop at the end of the dive, with an almost empty cylinder.</li>
+<li><b>The wetsuit is compressed</b>: neoprene contains gas bubbles that are compressed (Boyle-Mariotte). A thick wetsuit can lose several kilos of buoyancy at depth.</li>
+<li><b>The lung</b>: a full breath adds a few litres of volume. It is your fine adjustment.</li></ul>
+<h3>Good weighting</h3>
+<p>A common test at the surface: BCD empty, lungs half full, you should float with your eyes at water level. Do the test with a cylinder close to reserve if possible. Over-weighted, you compensate with the BCD all the time: more air in the BCD, more volume that varies, more risk of an uncontrolled ascent.</p>
+<div class="callout ex"><span class="eyebrow">Worked example · fresh water and sea</span>Equipped diver 85 kg for 88 L.<pre>In the sea: thrust = 88 × 1.03 = 90.6 kg → weight ≈ 5.6 kg
+In a lake: thrust = 88 × 1 = 88 kg → weight ≈ 3 kg</pre>Going from sea to lake, you take weight off.</div>
+<h3>The lift bag</h3>
+<p>A lift bag inflated at the bottom gains thrust as it rises (Boyle-Mariotte): the object accelerates. You inflate it just enough to lift off, you vent as it rises, and you never hold on to the load.</p>
+<div class="callout trap"><span class="eyebrow">Exam trap</span>The density of sea water (≈ 1.03) applies to the diver's <b>volume</b>, not their weight.</div>`,
+  memo: [["Formula", "Thrust = volume × water density."], ["End of dive", "The cylinder gets several kilos lighter: that is where the weights must be enough."], ["Wetsuit", "It is compressed at depth: compensate with the BCD."], ["Lifting", "Inflate just enough, vent while rising, never follow the load."]],
+  moniteur: ["What weighting test do we use at the club, and with which cylinder?", "Are lifting calculations part of the N2 written exam?"],
+  quiz: [
+    ["Archimedes' thrust is equal…", ["to the object's weight", "to the weight of the volume of liquid displaced", "to the pressure at the bottom", "to the object's volume in kg, always"], "That is the definition: the weight of the liquid displaced, directed upward."],
+    ["Object of 30 kg, volume 20 L, in fresh water. Apparent weight?", ["+10 kg (it sinks)", "−10 kg (it floats)", "+50 kg", "0 kg"], "30 − 20 × 1 = +10 kg. Positive apparent weight: it sinks."],
+    ["Equipped diver of 90 kg for 92 L, in the sea (density 1.03). Weight needed?", ["≈ 2 kg", "≈ 5 kg", "≈ 9 kg", "None"], "Thrust ≈ 92 × 1.03 = 94.8 kg. 90 − 94.8 = −4.8 kg. You need ≈ 5 kg."],
+    ["You go from a sea dive to a lake dive. Your weights…", ["must increase", "must decrease", "do not change", "depend only on the cylinder"], "Fresh water is less dense, it supports less. You need less weight."],
+    ["On the way down, your neoprene wetsuit…", ["makes you lighter", "makes you heavier because it is compressed", "changes nothing", "fills with air"], "The neoprene bubbles are compressed, its volume decreases, so the thrust decreases. You compensate with the BCD."],
+    ["At the end of a dive, 15 L cylinder gone from 200 to 50 bar: you are lighter by about…", ["300 g", "1 kg", "3 kg", "10 kg"], "2,250 L of air consumed × ≈1.3 g/L ≈ 2.9 kg. Hence the weighting checked with an almost empty cylinder."],
+    ["40 kg anchor, 10 L, in the sea. Air to put in the lift bag at the bottom to balance it?", ["≈ 10 L", "≈ 30 L", "≈ 40 L", "≈ 50 L"], "Apparent weight = 40 − 10.3 ≈ 29.7 kg. You need ≈ 29 to 30 L of air at the bottom."],
+    ["To start your descent, you…", ["inflate your BCD", "empty your BCD and breathe out", "kick upward", "remove some weight"], "BCD empty and lungs empty: you reduce your volume, hence the thrust."],
+    ["A zero apparent weight means the diver…", ["sinks", "floats at the surface", "is balanced", "has no weights"], "Real weight = thrust: they neither rise nor sink. That is stabilisation."],
+    ["Why does a lift bag tend to run away as it rises?", ["It becomes heavier", "The air expands, the thrust increases", "The water becomes less dense", "The cold inflates it"], "Boyle-Mariotte + Archimedes: the higher it goes, the more the air expands, the more it pushes, the more it accelerates. You vent while it rises."],
+    ["The density of sea water is about…", ["0.97", "1", "1.03", "1.3"], "1 L of sea water weighs ≈ 1.03 kg. 1 is often used for simplicity, unless stated otherwise."],
+    ["A 15 L cylinder goes from 200 to 50 bar. About how much mass of air did it lose?", ["≈ 15 kg", "nothing, air weighs nothing", "≈ 2.9 kg", "≈ 0.3 kg"], "15 × 150 = 2,250 L of air × ≈ 1.3 g/L ≈ 2.9 kg."],
+    ["Why do you need more air in the BCD at depth with a thick wetsuit?", ["The neoprene is compressed and loses volume", "The water is denser at depth", "The cylinder gets heavier", "The weights grow"], "The neoprene bubbles are compressed: smaller volume, weaker thrust."],
+    ["You go from sea to lake with the same equipment. Your weights…", ["depend on depth only", "must decrease", "must increase", "do not change"], "Fresh water supports less (density 1 instead of 1.03): you sink more easily, you need less weight."],
+    ["Stabilised near the bottom, you take a deep breath. What happens?", ["You rise slightly: your volume increases", "You sink", "Nothing changes", "Your BCD empties"], "It is the lung ballast: by breathing in, your volume increases, so does the thrust. You fine-tune your stabilisation with breathing."],
+    ["Why inflate your BCD in small touches?", ["To adjust your buoyancy finely without shooting to the surface", "To save cylinder air", "Because the direct system is fragile", "To warm up"], "Too much air in the BCD makes you rise, and this air expands as you rise: you adjust little by little, wait, then correct."]
+  ]
+});
+
+AA.content.trans("dalton", {
+  title: "Dalton and Henry",
+  sub: "Partial pressures and gas dissolution",
+  essentiel: `<h3>Dalton's law: each gas has its share</h3>
+<p>In a mixture, each gas exerts its own pressure, the <b>partial pressure</b>, proportional to its share of the mixture.</p>
+<div class="formula">Pp gas = P abs × % of the gas &nbsp;&nbsp;(air ≈ 21% O₂, 79% N₂)</div>
+<div class="tbl"><table><tr><th>Threshold</th><th>Why</th><th>On air</th></tr>
+<tr><td>Pp N₂ ≈ 3.2 bar</td><td>Clear narcosis (very variable between people)</td><td>≈ 30 m</td></tr>
+<tr><td>Pp O₂ = 1.6 bar</td><td>Risk of hyperoxia (seizure)</td><td>≈ 66 m</td></tr>
+<tr><td>Pp O₂ &lt; 0.17 bar</td><td>Hypoxia</td><td>not applicable on air</td></tr></table></div>
+<div class="callout ex"><span class="eyebrow">Worked example</span>Partial pressures at 40 m on air?
+<pre>P abs = 5 bar
+Pp O₂ = 5 × 0.21 = 1.05 bar
+Pp N₂ = 5 × 0.79 = 3.95 bar</pre></div>
+<div class="callout ex"><span class="eyebrow">Worked example · depth limit</span>At what depth does the Pp O₂ of air reach 1.6 bar?
+<pre>P abs = 1.6 / 0.21 ≈ 7.6 bar  → (7.6 − 1) × 10 ≈ 66 m</pre></div>
+<div class="callout ex"><span class="eyebrow">Worked example · polluted air</span>A cylinder contains 0.1% CO. At 40 m, what effect?
+<pre>Pp CO = 5 × 0.001 = 0.005 bar → the effect is that of 0.5% at the surface.
+A toxic gas is 5 times more dangerous at 40 m.</pre></div>
+<h3>Henry's law: gases dissolve</h3>
+<p>At a given temperature, the amount of gas dissolved in a liquid is <b>proportional to the partial pressure</b> of that gas in contact with the liquid.</p>
+<ul>
+<li><b>Descent and bottom</b>: the Pp N₂ increases, your body absorbs nitrogen. Your tissues are <b>undersaturated</b> then load up.</li>
+<li><b>Equilibrium</b>: <b>saturation</b>, the tissue no longer absorbs.</li>
+<li><b>Ascent</b>: pressure drops, the tissues hold more nitrogen than at equilibrium: <b>supersaturation</b>. Nitrogen leaves through the blood and the lungs.</li>
+<li>If supersaturation exceeds a critical threshold (ascent too fast), <b>bubbles</b> form: that is the origin of decompression sickness.</li>
+</ul>
+<p>A concrete picture: a soda bottle. Closed, the gas stays dissolved. Opened suddenly, it foams. Opened gently, the gas escapes without overflowing. Decompression stops are opening gently.</p>
+{{situ:n2-dalton}}`,
+  approfondir: `<h3>Thresholds to know (air)</h3>
+<div class="tbl"><table><tr><th>Gas</th><th>Threshold</th><th>What happens</th><th>Depth on air</th></tr>
+<tr><td>O₂</td><td>&lt; 0.17 bar</td><td>hypoxia</td><td>badly filled cylinder, rebreather</td></tr>
+<tr><td>O₂</td><td>&gt; 1.6 bar</td><td>hyperoxia (nervous toxicity, seizures)</td><td>≈ 66 m</td></tr>
+<tr><td>N₂</td><td>≈ 3.2 bar</td><td>clear narcosis in many divers</td><td>≈ 30 m</td></tr></table></div>
+<p>Narcosis varies a lot between people and between days (fatigue, cold, stress, alcohol the day before). It can start before 30 m.</p>
+<h3>Two oxygen toxicities</h3>
+<ul><li><b>Nervous (Paul Bert effect)</b>: high partial pressure, rapid effect, risk of seizure. That is the 1.6 bar limit.</li>
+<li><b>Pulmonary (Lorrain Smith effect)</b>: long exposure to a moderate partial pressure (prolonged oxygen therapy, long dives on mixes). Hardly relevant to recreational diving on air.</li></ul>
+<h3>Henry: saturation and half-time</h3>
+<p>A tissue loads with nitrogen more or less quickly. It is described by its <b>half-time</b>: the time it takes to go half the way to equilibrium.</p>
+<div class="tbl"><table><tr><th>Time elapsed</th><th>1 half-time</th><th>2</th><th>3</th><th>4</th><th>6</th></tr>
+<tr><td>Loading</td><td>50%</td><td>75%</td><td>87.5%</td><td>93.75%</td><td>≈ 98% (considered saturated)</td></tr></table></div>
+<figure data-diagram="periode"></figure>
+<p>Three states: <b>undersaturated</b> (it absorbs, on the descent), <b>saturated</b> (equilibrium), <b>supersaturated</b> (it gives gas back, on the ascent). Too much supersaturation (beyond a critical threshold) forms bubbles: that is decompression sickness.</p>
+<div class="callout ex"><span class="eyebrow">Worked example · tissue with a 20 min half-time</span>You descend to 30 m (Pp N₂ = 3.2 bar). The tissue starts at 0.8 bar.<pre>Gap to fill: 3.2 − 0.8 = 2.4 bar
+After 20 min: + 50% → 0.8 + 1.2 = 2.0 bar
+After 40 min: + 75% → 0.8 + 1.8 = 2.6 bar</pre></div>
+<div class="callout ex"><span class="eyebrow">Worked example · pollution</span>An air contains 0.1% CO₂ at the surface (Pp = 0.001 bar). At 40 m (5 bar): 0.005 bar, like 0.5% at the surface. Depth multiplies the effect of a polluting gas.</div>
+<div class="callout trap"><span class="eyebrow">Exam trap</span>Pp = absolute pressure × percentage. Never the gauge pressure.</div>`,
+  memo: [["Dalton", "Pp = P abs × % of the gas."], ["Air thresholds", "O₂ max 1.6 bar; narcosis around Pp N₂ 3.2 bar (≈ 30 m)."], ["Henry", "The dissolved amount depends on Pp and time."], ["Half-time", "1 half-time = 50%, 2 = 75%, 6 = saturated."]],
+  moniteur: ["Which PpO₂ limits do we use at the club (1.4 or 1.6 bar)?", "Is the notion of half-time asked with calculations in the written exam?"],
+  quiz: [
+    ["Pp O₂ of air at 40 m?", ["0.84 bar", "1.05 bar", "1.6 bar", "3.95 bar"], "Pp = P abs × proportion. At 40 m, P abs = 5 bar; oxygen is 21% of air: 5 × 0.21 = 1.05 bar."],
+    ["At what depth does the Pp O₂ of air reach 1.6 bar?", ["≈ 40 m", "≈ 56 m", "≈ 66 m", "≈ 76 m"], "You look for the pressure where 21% makes 1.6 bar: 1.6 ÷ 0.21 ≈ 7.6 bar absolute, i.e. 6.6 bar of water → ≈ 66 m. Beyond that, the oxygen in air becomes toxic."],
+    ["Pp N₂ at 30 m on air?", ["2.37 bar", "3.16 bar", "3.95 bar", "0.84 bar"], "4 bar × 0.79 = 3.16 bar. You are close to the threshold where narcosis becomes clear."],
+    ["Henry's law says that the amount of dissolved gas is proportional…", ["to the volume of the gas", "to the temperature", "to the partial pressure of the gas", "to the depth squared"], "At a given temperature, dissolved gas ∝ partial pressure."],
+    ["During the ascent, your tissues are generally…", ["undersaturated", "saturated and stable", "supersaturated", "empty of nitrogen"], "Pressure drops faster than the tissues empty: they are supersaturated, nitrogen leaves. Too fast → bubbles."],
+    ["A cylinder contains 0.1% CO. At 40 m, the effect is equivalent at the surface to…", ["0.1%", "0.4%", "0.5%", "1%"], "Pp CO = 5 × 0.001 = 0.005 bar, i.e. the effect of 0.5% at the surface."],
+    ["Why does narcosis increase with depth?", ["Because the Pp N₂ increases", "Because the water is colder", "Because the Pp O₂ decreases", "Because CO₂ disappears"], "Pp N₂ = P abs × 0.79. The deeper you go, the higher it gets. Cold, fatigue and CO₂ worsen the effects."],
+    ["Simplified composition of the air used in diving?", ["50% O₂, 50% N₂", "21% O₂, 79% N₂", "79% O₂, 21% N₂", "32% O₂, 68% N₂"], "It is rounded to 21% / 79% (the other gases are counted with the nitrogen)."],
+    ["The partial pressure of a gas depends…", ["only on its proportion", "on the absolute pressure and its proportion", "only on the depth", "on temperature alone"], "Pp = P abs × proportion: if you descend (P abs ↑) or if the mixture is richer (proportion ↑), the partial pressure increases."],
+    ["Narcosis is mainly caused by…", ["oxygen", "CO₂", "nitrogen under pressure", "cold"], "Nitrogen at high partial pressure has an \"anaesthetic\" effect. Cold and CO₂ worsen it."],
+    ["At the end of a dive, the excess gas to eliminate is mostly…", ["oxygen", "nitrogen", "helium", "CO₂"], "O₂ is consumed by the body. Nitrogen is not used: it accumulates and must come out."],
+    ["After 2 half-times, how far has a tissue gone towards saturation?", ["50%", "100%", "25%", "75%"], "50% after 1 half-time, then half of the rest: 75% after 2."],
+    ["On air, the PpO₂ reaches 1.6 bar at about…", ["30 m", "90 m", "66 m", "40 m"], "1.6 / 0.21 ≈ 7.6 bar, i.e. ≈ 66 m. Well beyond the N2 limits."],
+    ["The nervous toxicity of oxygen is called…", ["the Paul Bert effect", "the Lorrain Smith effect", "the Haldane effect", "the Henry effect"], "Paul Bert: high PpO₂, rapid effect. Lorrain Smith: pulmonary effect, long exposure."],
+    ["Why does an autonomous N2 limited to 20 m stay far from severe narcosis?", ["Because at 20 m the Pp N₂ stays moderate, narcosis is generally mild", "Because narcosis only exists beyond 60 m, whoever you are", "Because the computer cuts the nitrogen supply when you pass 20 m", "Because nitrogen does not dissolve in the blood before 30 m"], "Narcosis increases with the Pp N₂, so with depth. At 20 m it is generally weak, but it varies between people and days."],
+    ["Pp O₂ of air at 20 m?", ["0.42 bar", "0.63 bar", "0.84 bar", "3 bar"], "P abs = 3 bar; Pp O₂ = 3 × 0.21 = 0.63 bar."]
+  ]
+});
+
+AA.content.trans("physio", {
+  title: "Anatomy and physiology",
+  sub: "Breathing, circulation, the ear",
+  essentiel: `<h3>Breathing</h3>
+<ul>
+<li>Air passes through the trachea and bronchi down to the <b>alveoli</b>. That is where <b>gas exchange</b> with the blood happens: O₂ goes in, CO₂ comes out.</li>
+<li>What triggers the urge to breathe is mostly the <b>rise in CO₂</b> in the blood, not the lack of O₂.</li>
+<li>After a forced exhalation, there is always air left in the lungs (residual volume).</li>
+</ul>
+<h3>Circulation</h3>
+<ul>
+<li>Right heart → lungs (the blood loads up with O₂ and gets rid of CO₂ and nitrogen) → left heart → the whole body.</li>
+<li>The lungs filter the small bubbles returning from the body. A <b>patent foramen ovale (PFO)</b>, a small communication between the atria present in part of the population, can let bubbles pass into the arterial circulation: higher risk of decompression sickness.</li>
+</ul>
+<h3>Ear</h3>
+<ul>
+<li>External ear (canal), <b>eardrum</b>, middle ear (air cavity), inner ear (hearing and balance).</li>
+<li>The <b>Eustachian tube</b> connects the middle ear to the back of the throat. Equalising means passing air through it.</li>
+<li>On the descent: equalise <b>early and often, before the pain</b>. Pain = go up a little and try again.</li>
+<li>Manoeuvres: swallowing, jaw movements, <b>Valsalva</b> (pinch the nose, blow gently). Never a forced Valsalva, and <b>never on the ascent</b>.</li>
+</ul>
+<div class="callout check"><span class="eyebrow">For the written exam</span>N2 physiology questions stay simple. Above all you must be able to link an organ to an accident: alveoli and lung overpressure injury, middle ear and barotrauma, circulation and DCS.</div>
+<h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · breathlessness</span><p>You kick against the current at 20 m. Your breathing becomes short and fast, you feel you are running out of air although your cylinder is full. It is not oxygen that is missing: it is <b>CO₂</b> building up, because you are no longer breathing out enough. Remedy: you stop, you hold on, and you <b>breathe out slowly</b>. Within a minute, the rhythm drops.</p></div><div class="callout trap"><span class="eyebrow">The trap</span><p>Breathing in harder to "get more air" makes breathlessness worse. It is the exhalation you must lengthen.</p></div>{{situ:n2-physio}}`,
+  approfondir: `<h3>Lung volumes</h3>
+<div class="tbl"><table><tr><th>Volume</th><th>Adult order of magnitude</th></tr>
+<tr><td>Tidal volume (calm breathing)</td><td>≈ 0.5 L</td></tr>
+<tr><td>Vital capacity (max inhalation after max exhalation)</td><td>≈ 4 to 5 L</td></tr>
+<tr><td>Residual volume (always stays in the lungs)</td><td>≈ 1.2 to 1.5 L</td></tr></table></div>
+<p>Indicative values: they vary with height, age, training.</p>
+<h3>What controls breathing?</h3>
+<p>The need to breathe is triggered mostly by the <b>rise in CO₂</b> in the blood, not by the lack of oxygen. That is why hyperventilating before a breath-hold dive is dangerous: it lowers CO₂, delays the urge to breathe, and you can run short of oxygen without warning (blackout).</p>
+<h3>Circulation</h3>
+<ul><li><b>Pulmonary circulation</b>: right heart → lungs → left heart. The blood loads up with O₂ and gives off CO₂ (and nitrogen on the ascent).</li>
+<li><b>Systemic circulation</b>: left heart → organs → right heart.</li>
+<li>The lungs normally filter the small venous bubbles formed after a dive.</li></ul>
+<p>In part of the population, a small communication between the atria can stay open (<b>patent foramen ovale</b>). Bubbles can then pass to the arterial side without being filtered: it is a risk factor for decompression sickness, mentioned by doctors after certain accidents.</p>
+<h3>The ear, in detail</h3>
+<ul><li><b>External</b>: canal up to the eardrum.</li><li><b>Middle</b>: air cavity behind the eardrum, linked to the throat by the <b>Eustachian tube</b>. This is what you equalise.</li><li><b>Inner</b>: hearing and balance (vestibule), filled with fluid.</li></ul>
+<div class="tbl"><table><tr><th>Method</th><th>Principle</th></tr>
+<tr><td>Valsalva</td><td>blow with the nose pinched, mouth closed. Simple, but not forcefully.</td></tr>
+<tr><td>Frenzel</td><td>the tongue pushes air towards the nose, glottis closed. Gentler.</td></tr>
+<tr><td>Voluntary tubal opening</td><td>open the tubes with the muscles (yawning, swallowing), without pressure.</td></tr>
+<tr><td>Toynbee</td><td>swallow with the nose pinched.</td></tr></table></div>
+<div class="callout trap"><span class="eyebrow">Exam trap</span>You equalise <b>on the descent</b>, often and early, without forcing. On the ascent, air escapes by itself: you <b>never</b> do a Valsalva while ascending.</div>
+<h3>Alternobaric vertigo</h3>
+<p>If one ear equalises less well than the other (often on the ascent), the pressure difference can cause vertigo. You stop, descend a little if needed, and hold on to your buddy or the mooring line.</p>`,
+  memo: [["Control", "It is CO₂ that makes you want to breathe: no hyperventilation before a breath-hold."], ["Middle ear", "Air behind the eardrum, linked to the throat by the Eustachian tube."], ["Equalising", "On the descent, early and often, without forcing. Never Valsalva on the ascent."], ["Foramen ovale", "Bubbles may pass to the arterial side: risk factor for DCS."]],
+  moniteur: ["How far does the anatomy syllabus of the written exam go (diagrams to label?)", "Which equalising method do you recommend for me?"],
+  quiz: [
+    ["Where does gas exchange between air and blood take place?", ["In the trachea", "In the bronchi", "In the alveoli", "In the heart"], "The alveoli are surrounded by capillaries: O₂ passes into the blood there, CO₂ comes out."],
+    ["What mainly triggers the urge to breathe?", ["A drop in O₂", "A rise in CO₂", "Water pressure", "Muscle fatigue"], "The respiratory centre reacts mostly to the CO₂ level. That is why breathlessness is linked to CO₂ build-up."],
+    ["The Eustachian tube connects…", ["the external ear and the middle ear", "the middle ear and the back of the throat", "the inner ear and the brain", "the sinuses and the mask"], "It connects the middle ear to the nasopharynx. That is where the air passes when you equalise."],
+    ["When should you equalise your ears?", ["Only when it hurts", "From the start of the descent, often, before the pain", "Only at the bottom", "On the ascent"], "Early and often. Waiting for the pain is already being injured."],
+    ["Which action should be avoided on the ascent?", ["Breathing out normally", "Doing a Valsalva manoeuvre", "Venting the BCD", "Looking at the computer"], "On the ascent, air leaves the middle ear by itself. A Valsalva can cause an inner-ear accident."],
+    ["Oxygenated blood leaves the lungs and goes to…", ["the right heart", "the left heart then the body", "directly to the muscles", "the liver"], "Lungs → pulmonary veins → left heart → aorta → body."],
+    ["The patent foramen ovale (PFO)…", ["protects against barotrauma", "may let bubbles pass towards the arteries", "prevents narcosis", "increases air consumption"], "Normally the lungs filter bubbles. With a PFO, some can pass directly from the right heart to the left heart."],
+    ["In the blood, oxygen is mainly carried by…", ["plasma alone", "the haemoglobin of red blood cells", "white blood cells", "platelets"], "Haemoglobin binds O₂ in the lungs and releases it in the tissues."],
+    ["Why is carbon monoxide (CO) dangerous?", ["It causes narcosis", "It takes the place of O₂ on haemoglobin", "It inflates the lungs", "It cools the body"], "CO binds to haemoglobin much more strongly than O₂: the tissues lack oxygen."],
+    ["The inner ear is responsible for…", ["hearing and balance", "only equalising", "breathing", "taste"], "Hence the vertigo when the inner ear is affected."],
+    ["The sinuses are…", ["facial muscles", "bony air cavities connected to the nose", "blood vessels", "part of the ear"], "Like the middle ear, they can suffer barotrauma if the air passage is blocked (cold)."],
+    ["What mainly triggers the urge to breathe?", ["water pressure", "the rise of CO₂ in the blood", "the drop of nitrogen", "the drop of O₂ only"], "Hence the danger of hyperventilation: it delays this signal."],
+    ["The Eustachian tube connects…", ["the inner ear to the brain", "the eardrum to the external canal", "the sinuses to the lungs", "the middle ear to the throat"], "It is through it that air reaches the middle ear when you equalise."],
+    ["A patent foramen ovale mainly increases the risk of…", ["breathlessness", "mask squeeze", "decompression sickness", "narcosis"], "Venous bubbles may pass into the arterial circulation without being filtered by the lungs."],
+    ["Why does a long exhalation calm breathlessness?", ["It removes the CO₂ that builds up and triggers the urge to breathe", "It lets more oxygen into the lungs on the next inhalation", "It warms the cylinder's air before it reaches the lungs", "It lowers the water pressure on the rib cage"], "CO₂ drives the urge to breathe. A long exhalation clears it and the rhythm calms."],
+    ["You have pain above the eyes on the descent. Which cavity is involved?", ["The middle ear, behind the eardrum", "The frontal sinuses", "The lungs", "The stomach"], "The frontal sinuses are above the eyes. A blocked sinus hurts: you go up a little, you do not force."]
+  ]
+});
+
+},function(){
+/* content/en/n2-3.js */
+/* Abysse Academy · EN content · N2 world (3/3, part A). */
+AA.content.trans("accidents", {
+  title: "Accidents",
+  sub: "Recognise, prevent, react",
+  essentiel: `<p>For each accident, remember four things: <b>cause, signs, prevention, action to take</b>.</p>
+<div class="tbl"><table>
+<tr><th>Accident</th><th>Cause</th><th>Signs</th><th>Prevention / reaction</th></tr>
+<tr><td><b>Ear barotrauma</b></td><td>Unequalised pressure</td><td>Pain, vertigo, ringing</td><td>Equalise early. Pain: go up a little.</td></tr>
+<tr><td><b>Mask squeeze</b></td><td>Compressed air in the mask</td><td>Red eyes, bruises</td><td>Blow a little air into the mask through the nose.</td></tr>
+<tr><td><b>Lung overpressure injury</b></td><td>Ascent while holding the breath, even from shallow depth</td><td>Chest pain, cough, bloody sputum, neurological problems</td><td>Never hold your breath. Emergency: O₂ and alert.</td></tr>
+<tr><td><b>DCS</b> (decompression sickness)</td><td>Nitrogen bubbles: ascent too fast, stops not done</td><td>Unusual fatigue, itching, joint pain, tingling, paralysis, dizziness</td><td>Respect speed and stops. Emergency: O₂ and alert.</td></tr>
+<tr><td><b>Narcosis</b></td><td>High Pp N₂</td><td>Euphoria or anxiety, slow reflexes, fixation</td><td>Go up a few metres: it goes away.</td></tr>
+<tr><td><b>Breathlessness</b></td><td>CO₂ build-up (effort, cold, stress, hard-breathing regulator)</td><td>Fast, ineffective breathing, feeling of lack of air</td><td>Stop the effort, breathe out slowly, warn the buddy, go up a little.</td></tr>
+<tr><td><b>Hyperoxia</b></td><td>Pp O₂ too high</td><td>Seizure</td><td>Do not exceed the Pp O₂ limit (mostly concerns Nitrox).</td></tr>
+<tr><td><b>Hypothermia</b></td><td>Cold</td><td>Shivering, numbness</td><td>Good wetsuit, shorten the dive.</td></tr>
+</table></div>
+<h3>Factors that favour DCS</h3>
+<p>Effort (especially on the ascent and afterwards), cold, fatigue, dehydration, stress, excess weight, age, "yo-yo" profiles, repetitive dives, freediving or flying after the dive.</p>
+<h3>What to do in a diving accident (suspected DCS or overpressure injury)</h3>
+<ol>
+<li><b>Put the victim on oxygen</b> as early as possible (demand valve, high flow, ≈ 15 L/min).</li>
+<li><b>Alert</b>: at sea, VHF channel 16 or <b>196</b> (CROSS, the French sea rescue coordination centre); on land, 15 or 112.</li>
+<li>Give still water to drink if the victim is conscious and not nauseous.</li>
+<li>Lay them down, cover them, monitor them, note the time and the dive parameters.</li>
+<li>Never send them back into the water to "redo a stop".</li>
+</ol>
+<div class="callout check"><span class="eyebrow">To check with your instructor</span>The exact protocol (aspirin or not, evacuation form, boat equipment) depends on your club and current recommendations.</div>
+<div class="callout trap"><span class="eyebrow">Exam trap</span>The signs of DCS can appear <b>after</b> the dive, often within the hour and sometimes up to 24 h. Unusual tiredness or tingling on the boat is never "just tiredness".</div>
+<h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · after the dive</span><p>One hour after a dive to 35 m, Hugo says his "shoulder is pulling" and he is very tired. He thinks it is a wrong movement while carrying his cylinder. You think <b>DCS</b>: joint pain and abnormal fatigue after a dive. You warn the dive director, he is put on <b>oxygen</b>, the alert is given. At the chamber, the doctor confirms joint DCS, treated in time.</p></div><div class="callout trap"><span class="eyebrow">The trap</span><p>Denial: "it is nothing, it will pass". The slightest sign after a dive is reported. A false alarm costs nothing, untreated DCS can leave lasting damage.</p></div><h3>Barotrauma, cavity by cavity</h3>
+      <figure data-diagram="baro-carte"></figure>
+      <div class="tbl"><table><thead><tr><th>Where</th><th>When</th><th>Signs</th><th>Prevent</th></tr></thead><tbody>
+      <tr><td>Middle ear</td><td>descent</td><td>pain, ringing, vertigo</td><td>equalise early, without forcing; do not dive with a cold</td></tr>
+      <tr><td>Sinuses</td><td>descent and ascent</td><td>pain in the forehead or under the eye, nosebleed</td><td>no diving with a cold or sinusitis</td></tr>
+      <tr><td>Mask</td><td>descent</td><td>red eyes, small bruises</td><td>blow a little through the nose into the mask</td></tr>
+      <tr><td>Teeth</td><td>mostly ascent</td><td>sharp tooth pain</td><td>dental care up to date</td></tr>
+      <tr><td>Stomach, intestines</td><td>ascent</td><td>bloating, abdominal pain</td><td>avoid fizzy drinks and a heavy meal beforehand</td></tr>
+      <tr><td>Lungs</td><td>ascent</td><td>chest pain, cough, bloody sputum, neurological problems</td><td>never hold your breath, ascend slowly</td></tr></tbody></table></div>
+      <h3>Cold</h3>
+      <p>Water removes heat from the body about 20 times faster than air. Cold makes you shiver, numbs your hands, slows your thinking, increases air consumption and <b>favours decompression sickness</b> (blood circulates less well in the tissues at the end of the dive). Shivering is a signal: you cut the dive short. Suitable wetsuit, hood, and you warm up without a scalding shower right afterwards.</p>{{situ:n2-accidents}}`,
+  approfondir: `<h3>Sorting accidents into three families</h3>
+<div class="tbl"><table><tr><th>Family</th><th>Cause</th><th>Examples</th></tr>
+<tr><td>Mechanical (barotrauma)</td><td>volume change of an air space (Boyle-Mariotte)</td><td>ear, sinuses, teeth, mask squeeze, lung overpressure injury</td></tr>
+<tr><td>Toxic</td><td>partial pressure of a gas too high (Dalton)</td><td>narcosis, hyperoxia, breathlessness (CO₂), carbon monoxide</td></tr>
+<tr><td>Biophysical</td><td>nitrogen bubbles (Henry)</td><td>decompression sickness (DCS)</td></tr></table></div>
+<p>Plus cold, exhaustion, drowning and animals. If you know which family an accident belongs to, you find its cause, its prevention and its signs.</p>
+<h3>Lung overpressure injury, the most serious barotrauma</h3>
+<p>Mechanism: you block the exhalation on the ascent (panic, cough, breath-hold, ascent too fast). The air in the lungs expands, the alveoli tear. Air can pass into the blood and reach the brain.</p>
+<p>Possible signs: chest pain, cough, spitting frothy blood, difficulty breathing, neurological problems, loss of consciousness. They appear quickly, often as soon as you surface.</p>
+<p>Prevention: breathe out while ascending, never hold, ascend slowly.</p>
+<h3>DCS, forms and signs</h3>
+<p>A classification often used in training distinguishes:</p>
+<ul><li><b>"Mild" forms</b> (often called type I): itching and skin mottling ("skin bends"), joint pain ("bends").</li>
+<li><b>Serious forms</b> (type II): neurological (tingling, paralysis, vision or speech problems), vestibular (vertigo, nausea), cardio-pulmonary.</li></ul>
+<p>In practice, <b>any sign after a dive is an accident until proven otherwise</b>, and a "skin" form can precede a serious one. You do not sort, you act.</p>
+<p>Delay: most signs appear within the hour after surfacing, but they can occur later (up to 24 h).</p>
+<h3>The factors that really count</h3>
+<ul><li>Profile: depth, duration, fast ascent, shortened stops, "yo-yo" profiles, repetitive dives.</li>
+<li>You: fatigue, dehydration, cold, excess weight, age, effort during or after the dive, alcohol.</li>
+<li>Afterwards: freediving or effort, flying or mountain passes too soon.</li></ul>
+<div class="callout check"><span class="eyebrow">To validate with your instructor</span>Exact protocol of your club: oxygen flow, water to drink, aspirin or not (contraindications, medical advice), alert numbers, evacuation form. These points depend on current recommendations.</div>`,
+  memo: [["3 families", "Mechanical (Boyle-Mariotte), toxic (Dalton), biophysical (Henry)."], ["Overpressure", "Blocking the exhalation on the ascent: the most serious barotrauma."], ["DCS", "Any sign after a dive is an accident until proven otherwise."], ["Action no. 1", "High-flow oxygen and alert, without waiting."], ["Cavities", "Ears, sinuses, mask on the descent; lungs, intestines, teeth on the ascent."], ["Cold", "Shivering = we cut the dive short. Cold increases consumption and favours DCS."]],
+  moniteur: ["What is the club's exact protocol in an accident (O₂, water, aspirin, alert)?", "Where is the emergency equipment on the boat and who knows how to use it?"],
+  quiz: [
+    ["After a fast ascent holding your breath: chest pain and bloody sputum. It is probably…", ["narcosis", "lung overpressure injury", "mask squeeze", "breathlessness"], "The expanded air tore some alveoli. Life-threatening emergency: oxygen and alert."],
+    ["30 min after the dive, your buddy has tingling in an arm and great fatigue. What do you do?", ["They rest, it will pass", "They go back for a stop", "Oxygen and alert the rescue services", "They have a hot coffee"], "Suspected DCS: oxygen as early as possible and alert. Never \"recompression\" in the water."],
+    ["What is the priority action with suspected DCS on the boat?", ["Give them alcohol", "High-flow oxygen", "Make them walk", "Wait for the harbour"], "Oxygen helps eliminate nitrogen and oxygenate the tissues. You alert at the same time."],
+    ["In the face of narcosis, the right reaction is to…", ["go up a few metres", "descend to stabilise", "do a Valsalva", "swim faster"], "Narcosis depends on the Pp N₂: by going up a little, the symptoms quickly disappear."],
+    ["You feel you are getting out of breath. What do you do first?", ["Speed up to finish quickly", "Stop the effort and breathe out slowly", "Hold your breath", "Take out your regulator"], "Breathlessness comes from CO₂. Stopping the effort and lengthening the exhalation clears it. Warn your buddy."],
+    ["Which is NOT a factor favouring DCS?", ["Being well hydrated before the dive", "Cold", "An effort on the ascent", "A yo-yo profile"], "Dehydration favours DCS. Drinking water is, on the contrary, good prevention."],
+    ["Your eyes are red after the dive and you felt the mask sucking on the descent. You should have…", ["tightened the strap", "blown a little through the nose into the mask", "done a stronger Valsalva", "descended faster"], "It is mask squeeze. You compensate by blowing through the nose to rebalance the pressure in the mask."],
+    ["At sea, to alert the rescue services, you use…", ["VHF channel 16 or 196 (CROSS)", "17 only", "VHF channel 72", "nothing, you go back to port"], "CROSS coordinates sea rescue: VHF channel 16 or 196 from a phone. On land: 15 or 112."],
+    ["Can you get DCS after following your table or computer?", ["No, never", "Yes, it is possible", "Only beyond 40 m", "Only in freediving"], "Models reduce the risk without removing it. Favouring factors and aggressive profiles also count."],
+    ["Itching and mottling of the skin after a dive suggest…", ["sunburn", "skin DCS", "an allergy to neoprene, necessarily", "narcosis"], "\"Skin bends\" are signs of skin DCS: oxygen and medical advice."],
+    ["After a dive, flying…", ["is possible straight away", "requires waiting several hours", "is forbidden for 7 days", "has no rule"], "The drop in cabin pressure favours bubbles. The exact delay (often 12 to 24 h) depends on your dives: check with your instructor."],
+    ["Deep freediving right after a cylinder dive…", ["is recommended to relax", "is discouraged", "has no effect", "prevents DCS"], "Effort and pressure changes favour bubble formation."],
+    ["Carbon monoxide poisoning in diving most often comes from…", ["cylinder air polluted at filling", "narcosis", "a fast ascent", "cold water"], "The compressor intake near an engine: CO gets into the cylinder. Headache, nausea, malaise."],
+    ["Decompression sickness is an accident of the… type", ["biophysical (nitrogen bubbles)", "mechanical", "toxic", "thermal"], "It comes from dissolved nitrogen forming bubbles (Henry's law)."],
+    ["Itching of the skin after a dive:", ["is treated by another dive", "is a possible sign of DCS: you act (O₂, alert, monitoring)", "is always harmless, you wait", "always comes from the sun"], "Even a \"skin\" form is taken seriously and can evolve."],
+    ["What causes lung overpressure injury?", ["descending too fast", "breathing too fast at depth", "diving in cold water", "blocking your exhalation on the ascent"], "The air expands in closed lungs: the alveoli tear."],
+    ["Which barotrauma happens mostly on the ascent?", ["Lung overpressure injury", "Mask squeeze", "Middle-ear barotrauma on the descent", "Drysuit squeeze"], "On the ascent, the air in the lungs expands: if you hold your breath, the alveoli tear. Mask squeeze and middle ear mostly concern the descent."],
+    ["Why does cold increase the risk of decompression sickness?", ["It slows down the elimination of nitrogen", "It turns nitrogen into oxygen bubbles", "It makes you ascend faster without noticing", "It increases the Pp N₂ of the air breathed at depth"], "Cold constricts the vessels of the skin and limbs: blood circulates less there, nitrogen leaves less well during the ascent."]
+  ]
+});
+
+AA.content.trans("deco", {
+  title: "Decompression",
+  sub: "MN90 tables and dive computer",
+  essentiel: `<p>Decompression lets nitrogen come out without forming bubbles. You manage it with a <b>table</b> (in France, often the MN90 or its federal version) or a <b>computer</b>.</p>
+<h3>Table vocabulary</h3>
+<ul>
+<li><b>Depth</b>: the maximum depth reached. If it is not in the table, you take the <b>next line up</b> (23 m → 25 m line).</li>
+<li><b>Dive time</b>: from the moment you leave the surface to the moment you <b>start the ascent</b>. If it is not in the table, you take the next duration up.</li>
+<li><b>Stops</b>: stops at 3 m, 6 m, 9 m… with a duration given by the table.</li>
+<li><b>Successive-dive group</b> (GPS): a letter that sums up the nitrogen left when you surface.</li>
+</ul>
+<h3>Ascent speeds (MN90)</h3>
+<div class="formula">Bottom to 1st stop: 15 to 17 m/min<br>Between stops and to the surface: 6 m/min</div>
+<h3>Two dives in a day</h3>
+<ul>
+<li><b>Interval under 15 min</b>: <b>consecutive dive</b>. It is treated as a single dive: depth = the greater of the two, time = the sum of the two.</li>
+<li><b>Interval from 15 min to 12 h</b>: <b>successive dive</b>. With the GPS letter and the interval, the table gives a <b>residual nitrogen</b>, then a <b>penalty</b> in minutes to add to the actual time of the second dive.</li>
+<li><b>More than 12 h</b>: single dive, as if nothing had happened.</li>
+</ul>
+<div class="callout ex"><span class="eyebrow">Method example · successive dive</span>In the morning: 25 m for 30 min. You surface with a group letter. Interval of 3 h. In the afternoon: 20 m for 35 min.
+<pre>1. Morning letter (table 1, 25 m line, 30 min column)
+2. Letter + 3 h interval → residual nitrogen (table 2)
+3. Residual nitrogen + depth 20 m → penalty in min (table 3)
+4. Fictitious time = 35 + penalty
+5. You read the stops at 20 m with this fictitious time.</pre>
+Do the exercise with your club's official table: the values are not reproduced here to avoid any copying error.</div>
+<h3>Dive computer</h3>
+<ul>
+<li>It calculates continuously on your <b>real profile</b> (several levels), with a mathematical model.</li>
+<li>It is <b>personal</b>: you do not lend it between two dives, it keeps the memory of your nitrogen.</li>
+<li>In a dive group, you follow <b>the most restrictive computer</b>.</li>
+<li>Respect its ascent speed and its stops. A <b>safety stop</b> of a few minutes at around 3 to 5 m is recommended even without a mandatory stop.</li>
+<li>Plan a backup (table, buddy's computer) in case of failure.</li>
+</ul>
+<div class="callout check"><span class="eyebrow">To check with your instructor</span>Your club may use the federal version of the MN90 and specific procedures (fast ascent, slow ascent, interrupted stop, flying after a dive). Learn these procedures on the official table.</div>
+<h3>Reading the table, step by step</h3>
+      <p>Three actions, always in the same order: the <b>depth</b> line (the greatest reached, rounded up to the next value), the <b>time</b> (rounded up to the next value in that line), then <b>everything to the right</b>: stops, total ascent time (DTR) and group letter.</p>
+      <figure data-diagram="tbl-lire"></figure>
+      <div class="callout trap"><span class="eyebrow">Exam trap</span>You never interpolate between two lines or two durations: 23 m is read at 25 m, 27 min is read at 30 min. Rounding down means giving yourself fewer stops than necessary.</div>
+      <h3>Fast ascent (MN90 procedure)</h3>
+      <p>An ascent faster than 17 m/min all the way to the surface (runaway BCD, panic, forgotten stop) lets nitrogen escape too fast. If <b>nobody has any sign</b> and everyone can go back down <b>within 3 minutes</b>, the table provides for a re-immersion:</p>
+      <ul><li>go back down to the <b>half of the maximum depth</b> and stay there <b>5 minutes</b>;</li>
+      <li>calculate the stops with the <b>maximum depth</b> and a time counted from the <b>first immersion</b> to the end of those 5 minutes;</li>
+      <li>do at least <b>2 minutes at 3 m</b>.</li></ul>
+      <p>At the slightest sign, or if the 3-minute delay is exceeded: <b>no re-immersion</b>, oxygen and alert.</p>
+      <figure data-diagram="rr-flow"></figure>
+      <div class="callout check"><span class="eyebrow">To have validated with your instructor</span>The exact procedure for fast ascent and the other cases (interrupted stop, slow ascent, altitude) on the federal table used by your club, and the club's policy on re-immersion.</div>{{situ:n2-deco-vitesse}}{{situ:n2-deco-rapide}}`,
+  approfondir: `<h3>Where do tables come from?</h3>
+<p>A model divides the body into fictitious <b>compartments</b>, each with its half-time (speed of nitrogen loading) and its tolerated supersaturation threshold. The MN90 table uses <b>12 compartments</b>, with half-times from 5 to 120 minutes. The stop lets the compartments empty without exceeding their threshold.</p>
+<h3>Reading a table without mistakes</h3>
+<ol><li>Depth = the greatest reached, even for an instant.</li>
+<li>Time = from immersion to the <b>start</b> of the ascent.</li>
+<li>Depth or time missing from the table: you take the <b>next value up</b>.</li>
+<li>You read the stops and the successive-dive group (GPS).</li></ol>
+<h3>Ascent speeds</h3>
+<ul><li>From the bottom to the first stop: 15 to 17 m/min (MN90).</li><li>Between stops and from the last stop to the surface: 6 m/min (30 s for 3 m).</li></ul>
+<p>Computers often ask for 10 m/min or less: follow your computer and the club's rule.</p>
+<h3>Total ascent time (DTR)</h3>
+<div class="formula">DTR = ascent to the 1st stop + durations of the stops + ascents between stops and to the surface</div>
+<div class="callout ex"><span class="eyebrow">Method example</span>Dive to 30 m, a table (fictitious here) gives 2 min at 6 m and 10 min at 3 m.<pre>30 → 6 m at 15 m/min: 24/15 ≈ 1.6 min, rounded to 2 min
+6 m stop: 2 min; 6 → 3 m: 0.5 min; 3 m stop: 10 min; 3 → 0 m: 0.5 min
+DTR ≈ 2 + 2 + 0.5 + 10 + 0.5 = 15 min</pre>Invented values for the method: use your official table.</div>
+<h3>Computer: settings and models</h3>
+<p>Many computers use a Bühlmann-type model with <b>gradient factors</b> (for example 30/85, 40/85): the lower the numbers, the more conservative the computer. Other models exist. The same diver keeps the same computer from one dive to the next in the day: it memorises the residual nitrogen.</p>
+<h3>Altitude and flying</h3>
+<p>Going up in altitude after a dive means ascending even more: the pressure drops. You respect a delay before flying (indicated by the computer or the recommendations) and you avoid mountain passes right afterwards.</p>
+<div class="callout check"><span class="eyebrow">To validate with your instructor</span>The table used at the club, the specific procedures (fast ascent, interrupted stop), the rules for successive and consecutive dives and the delay before flying.</div>`,
+  memo: [["Time", "From immersion to the start of the ascent."], ["Missing value", "You take the next depth or time up."], ["MN90 speeds", "15 to 17 m/min to the stop, 6 m/min after."], ["Dive group", "You follow the most restrictive computer."], ["Fast ascent", "No signs, < 3 min: half depth 5 min, stops for the max depth, 3 m for at least 2 min."]],
+  moniteur: ["Which table do we use at the club, and which specific procedures must we know?", "What caution setting do you advise for my computer?", "What delay before flying does the club use?"],
+  quiz: [
+    ["With the MN90, what ascent speed from the bottom to the first stop?", ["6 m/min", "10 m/min", "15 to 17 m/min", "As fast as possible"], "15 to 17 m/min from the bottom to the first stop, then 6 m/min between stops and to the surface."],
+    ["And between the last stop and the surface?", ["6 m/min", "15 m/min", "20 m/min", "1 m/min"], "6 m/min: the end of the ascent is the slowest, because that is where the relative pressure change is greatest."],
+    ["You dived to 23 m max. Which line do you read in the table?", ["22 m", "23 m (rounded)", "25 m", "20 m"], "You always take the next depth up: 25 m."],
+    ["In the tables, the dive time is counted…", ["until you leave the water", "from leaving the surface until the start of the ascent", "only the time spent at the bottom", "from the first stop to the surface"], "From immersion to the start of the ascent. The time of the ascent and the stops is not part of it."],
+    ["Two dives separated by 10 min. How do you treat them?", ["Two single dives", "Successive dive with penalty", "A single dive: max depth, times added", "You ignore the second"], "Less than 15 min: consecutive dive. Depth = the greater, time = the sum."],
+    ["For a successive dive, the penalty…", ["is added to the actual time of the 2nd dive", "is added to the depth", "is removed from the stops", "replaces the group letter"], "The penalty (in minutes) is added to the time of the 2nd dive to read the stops."],
+    ["In a dive group with several computers, you follow…", ["the most experienced diver's", "the one that gives the fewest stops", "the most restrictive", "the average"], "You follow the most conservative computer, so that nobody surfaces with insufficient desaturation."],
+    ["Can you lend your computer to a friend for their afternoon dive?", ["Yes, if it is up to date", "No, it keeps the memory of your nitrogen", "Yes, if they reset it", "Yes, in depth-gauge mode only"], "The computer calculates your residual nitrogen. It is personal and must not change diver during the day."],
+    ["What are the stops for?", ["To save air", "To let nitrogen be eliminated without forming bubbles", "To warm up", "To equalise the ears"], "You let the tissues desaturate gradually, under a pressure that limits supersaturation."],
+    ["From the 3 m stop to the surface at 6 m/min, the ascent lasts…", ["3 s", "30 s", "1 min", "3 min"], "Time = distance ÷ speed: 3 m ÷ 6 m/min = 0.5 min = 30 s. This last ascent is slow because that is where bubbles grow fastest."],
+    ["You ascend from 20 m to the 3 m stop at 15 m/min. About how long?", ["≈ 20 s", "≈ 1 min", "≈ 3 min", "≈ 5 min"], "17 m / 15 m/min ≈ 1.1 min, i.e. a little over a minute."],
+    ["Your computer announces a stop that the table does not require. You…", ["ignore the computer", "do the computer's stop", "ascend directly", "average them"], "You always apply the most restrictive procedure."],
+    ["Can the MN90 table be used as is in a mountain lake?", ["Yes, without change", "No, you need an altitude procedure or tables", "Yes, if the water is cold", "Only in summer"], "The surface pressure is lower: pressure ratios change, you need an adapted procedure."],
+    ["How many compartments does the MN90 table model use?", ["16", "3", "12", "5"], "12 compartments with half-times of 5 to 120 min. Bühlmann-type models often use 16."],
+    ["Gradient factors 30/85 versus 50/95: which is more conservative?", ["30/85", "50/95", "identical", "it depends on depth only"], "Lower numbers tolerate less supersaturation: more caution, longer stops."],
+    ["You reached 31 m for a brief moment, the rest at 25 m. Which depth for the table?", ["20 m", "31 m, so the next line up", "25 m", "28 m (average)"], "The depth used is always the greatest reached."],
+    ["What is a successive dive?", ["A dive made while nitrogen remains from the previous dive", "Two dives in the same week", "A dive with two cylinders", "A dive with three divers"], "After a dive, residual nitrogen takes hours to be eliminated. A second dive within that delay is a successive dive: it must take it into account."],
+    ["For a successive dive, what does your computer do?", ["It takes into account the nitrogen left from the previous dive", "It resets everything to zero", "It doubles the stop durations", "Nothing: each dive is independent"], "The computer keeps the saturation of your tissues in memory: the second dive starts with a \"remainder\" of nitrogen, hence shorter no-stop times."],
+    ["Two dives separated by a very short interval are treated as…", ["A single dive (consecutive dives)", "Two independent dives", "A no-stop dive", "A deep dive"], "When the interval is very short, you consider a single dive: times added, greatest depth. The exact threshold depends on the method taught."],
+    ["Why avoid flying right after a dive?", ["The cabin pressure drops: the remaining nitrogen can form bubbles", "The plane raises the temperature", "The ears cannot stand it", "It is forbidden by law"], "In flight, the cabin is at a lower pressure than on the ground: it is like one more ascent. You respect a delay after the dive."],
+    ["Diving in a mountain lake requires…", ["A method adapted to altitude: the surface pressure is lower there", "Nothing in particular", "Only less weight", "Making no stops at all"], "At altitude atmospheric pressure is lower: tables and settings designed for the sea do not apply as they are."],
+    ["Fast ascent with no signs at all (MN90 table): where do you go back down, and for how long?", ["To half the maximum depth, for 5 min", "To the first planned stop, for 10 min", "To the maximum depth, for 3 min", "To 3 m, for the time of all the planned stops"], "You go back down to half the maximum depth and stay 5 min, then do the stops for the max depth with the total time."],
+    ["After a fast ascent, within what delay must you re-immerse to apply the procedure?", ["Less than 3 minutes", "Less than 10 minutes", "Less than 30 minutes", "It does not matter if all is well"], "The MN90 procedure requires re-immersion within 3 minutes. Beyond that, you do not go back down: monitoring, O₂ at the slightest sign."],
+    ["Fast ascent: at the surface, your buddy has tingling in the hand. What do you do?", ["No re-immersion: oxygen and alert", "Re-immersion at half depth for 5 min", "Re-immersion at 3 m for the time of the stops", "Wait 30 min to see if it passes"], "A sign of an accident forbids any re-immersion: high-flow oxygen, alert, evacuation."],
+    ["Dive to 23 m for 27 min: which cell of the table do you read?", ["25 m line, 30 min", "22 m line, 25 min", "25 m line, 25 min", "22 m line, 30 min"], "Depth and time absent from the table: you always take the next values up (25 m, 30 min)."]
+  ]
+});
+
+},function(){
+/* content/en/n2-4.js */
+/* Abysse Academy · EN content · N2 world (part B). */
+AA.content.trans("materiel", {
+  title: "Equipment",
+  sub: "Cylinder, regulator, BCD, maintenance",
+  essentiel: `<h3>The cylinder</h3>
+<ul>
+<li>Steel or aluminium. Filled to its <b>working pressure</b> (often 200 or 230 bar).</li>
+<li>Markings on the shoulder: volume, working and test pressure, test date, stamps.</li>
+<li>Valve with a <b>yoke</b> (INT) or <b>DIN</b> (screw-in) connection.</li>
+<li>Checks: regular <b>visual inspection</b> (TIV, generally yearly at a club) and periodic <b>requalification</b>.</li>
+<li>Never empty it completely: keeping a little pressure stops water and humidity getting in (corrosion). Not in the sun, not in a hot car boot, well secured during transport.</li>
+</ul>
+<h3>The regulator</h3>
+<ul>
+<li><b>1st stage</b> (on the cylinder): reduces the cylinder's high pressure to an <b>intermediate pressure</b> of about 8 to 10 bar above ambient pressure.</li>
+<li><b>2nd stage</b> (in the mouth): gives you air <b>at ambient pressure</b>, on demand, when you breathe in.</li>
+<li>Ports: high pressure for the pressure gauge; intermediate pressure for the two 2nd stages and the BCD's direct system.</li>
+<li><b>Octopus</b>: a second 2nd stage to give air to a diver who has run out.</li>
+<li>In cold water, the regulator can <b>freeze</b> and go into <b>free flow</b>: you switch to the other air source and ascend, controlling your speed.</li>
+</ul>
+<h3>The buoyancy control device (BCD)</h3>
+<p>It is used to <b>balance yourself</b> underwater and to <b>float</b> at the surface. Inflation by the direct system (inflator), high and low vents.</p>
+<h3>The rest</h3>
+<p>Computer or depth gauge and watch, surface marker buoy, wetsuit suited to the temperature, knife or line cutter, torch.</p>
+<h3>Maintenance</h3>
+<ul>
+<li>Rinse everything with <b>fresh water</b>, with the <b>dust cap in place</b> on the 1st stage.</li>
+<li>Dry in the shade, service the regulator as recommended.</li>
+</ul>
+<div class="callout check"><span class="eyebrow">To check with your instructor</span>The exact frequencies of TIV and requalification and the compulsory equipment for autonomy are set by regulations and the club. Have them confirmed.</div>
+<h3>The regulator and its hoses</h3><div data-diagram="eq-detendeur"></div><h3>The BCD</h3><div data-diagram="eq-gilet"></div><h3>Reading your pressure gauge</h3><div data-diagram="eq-manometre"></div><h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · the endurance calculation</span><p>12 L cylinder filled to 200 bar: 12 × 200 = <b>2,400 L</b> of expanded air. You keep 50 bar in reserve (600 L): 1,800 L remain usable. At 20 m (3 bar), with 20 L/min at the surface, you consume 60 L/min: about <b>30 minutes</b> at depth, before you must ascend. A simple calculation that explains why you look at the pressure gauge often.</p></div>{{situ:n2-materiel}}`,
+  approfondir: `<h3>The cylinder</h3>
+<ul><li>Markings: volume in litres, working pressure, test pressure, test dates, stamps.</li>
+<li>Regular internal and external <b>visual inspection</b> (TIV), and periodic <b>requalification</b>: the frequencies depend on regulations and use, your club applies them.</li>
+<li>Valve: yoke connection (INT) or screw connection (DIN), sometimes two outlets to fit two first stages.</li>
+<li>Steel or aluminium: aluminium is bulkier and becomes buoyant when empty, which must be taken into account in the weighting.</li></ul>
+<h3>The regulator</h3>
+<ul><li><b>1st stage</b>: lowers the cylinder pressure to an intermediate pressure (≈ 8 to 10 bar above ambient pressure). It is called <b>balanced</b> when its intermediate pressure does not vary with the cylinder pressure.</li>
+<li><b>2nd stage</b>: delivers air at ambient pressure, on demand.</li>
+<li><b>Freezing</b> in cold water: the expansion of the air cools the mechanism strongly; it can lock into free flow. You limit big flows (BCD, venting) and plan two complete regulators on two outlets.</li></ul>
+<h3>Instruments</h3>
+<p>Pressure gauge (cylinder pressure), computer or depth gauge and watch with tables, compass, surface marker buoy, torch. Every autonomous dive group must be able to manage its ascent.</p>
+<h3>Maintenance and checks</h3>
+<ul><li>Fresh-water rinse, drying in the shade, dust cap on the 1st stage.</li>
+<li>Check before each dive: air on, pressure, 2nd stages breathing, BCD inflating and venting, weights, computer on.</li></ul>
+<div class="callout check"><span class="eyebrow">To validate with your instructor</span>Cylinder inspection and requalification frequencies, equipment required for autonomy, cold-water configuration.</div>`,
+  memo: [["1st stage", "Cylinder → intermediate pressure (≈ ambient + 8 to 10 bar)."], ["2nd stage", "Intermediate pressure → ambient pressure, on demand."], ["Freezing", "Cold water + big flow: risk of free flow."], ["Before diving", "Air on, pressure, regulators, BCD, weights, computer."]],
+  moniteur: ["What TIV and requalification frequencies are applied at the club?", "What equipment is compulsory for an autonomous dive group with us?"],
+  quiz: [
+    ["The regulator's 1st stage…", ["gives air at ambient pressure", "reduces the cylinder's high pressure to an intermediate pressure", "acts as a pressure gauge", "inflates the cylinder"], "It turns the cylinder's high pressure (e.g. 200 bar) into an intermediate pressure (≈ 8 to 10 bar above ambient)."],
+    ["The 2nd stage delivers air…", ["at 200 bar", "at intermediate pressure", "at ambient pressure, on demand", "at 1 bar whatever the depth"], "It opens when you breathe in and gives air at ambient pressure, so that your lungs can use it."],
+    ["Your regulator goes into free flow in 10 °C water. What do you do?", ["You carry on with the dive", "You switch to the other air source and ascend", "You tap it against the cylinder", "You go deeper"], "It is probably freezing. Change air source, signal it, and end the dive by ascending normally."],
+    ["Why keep a little pressure in a cylinder after the dive?", ["For the next dive", "To stop humidity getting in and corroding the cylinder", "It is compulsory for air travel", "To weigh it"], "An empty cylinder can let in humid air or water: internal corrosion."],
+    ["How do you rinse your regulator?", ["In sea water", "In fresh water, dust cap in place", "With a high-pressure jet, without the cap", "You never rinse it"], "Fresh water, cap firmly in place so that no water enters the 1st stage."],
+    ["The octopus is used to…", ["measure the cylinder pressure", "give air to another diver or have a backup source", "only inflate the marker buoy", "measure depth"], "It is a second 2nd stage: it lets you assist a diver who is out of air."],
+    ["The pressure gauge is connected to a… port", ["high-pressure port of the 1st stage", "intermediate-pressure", "of the 2nd stage", "of the BCD"], "It must read the cylinder pressure: HP port."],
+    ["The BCD's direct system is supplied with…", ["high pressure", "intermediate pressure", "ambient pressure", "oxygen"], "Like the 2nd stages, it is on an intermediate-pressure port."],
+    ["The DIN connection differs from the yoke because it…", ["screws into the valve", "is reserved for Nitrox", "has no O-ring", "clips on"], "The DIN 1st stage screws directly into the valve."],
+    ["The surface marker buoy is mainly used to…", ["ascend faster", "signal the dive group at the surface during the stops", "replace the BCD", "lift a 100 kg anchor"], "It shows the boat where you are during the stops and helps hold depth."],
+    ["A \"balanced\" 1st stage gives an intermediate pressure…", ["that drops as the cylinder empties", "equal to the cylinder pressure", "equal to ambient pressure", "stable whatever the cylinder pressure"], "Breathing stays just as easy at the start and at the end of the cylinder."],
+    ["Why can a regulator freeze?", ["the cylinder is too full", "the intermediate pressure is too low", "the expansion of the air cools the mechanism", "salt water freezes"], "Rapid expansion makes the temperature drop: in cold water, ice can block the valve."],
+    ["An almost empty aluminium cylinder tends to…", ["become buoyant", "become heavier", "stay neutral", "explode"], "Larger volume than steel, and it loses the mass of the air: it rises. To be allowed for in the weighting."],
+    ["After a sea dive, what do you do with your regulator?", ["I rinse it in fresh water, protective cap in place", "I store it wet in the bag", "I take it apart myself", "I grease it with oil"], "Fresh-water rinse, protective cap firmly in place so that water does not get in, then drying in the shade: it is the basic maintenance."],
+    ["Just before kitting up, which checks do you do?", ["Pressure on the gauge, air flowing well, BCD inflating and venting", "The colour of the cylinder", "Nothing, the club takes care of it", "I let a little air out of the cylinder"], "Checks before diving: enough pressure, normal breathing on both regulators, BCD that inflates and vents. Then a cross-check with your buddy."],
+    ["How do you store a cylinder between outings?", ["Secured, away from the sun and heat", "Lying in the sun", "In a closed car in summer", "Anywhere"], "You store it away from heat (pressure rises with temperature), secured so that it cannot fall, and you rinse it after the sea."]
+  ]
+});
+
+AA.content.trans("regles", {
+  title: "Regulations",
+  sub: "N2 privileges, organisation",
+  essentiel: `<p>In France, recreational diving is governed by the <b>Code du sport</b> (the French sports code). The FFESSM (the French federation of underwater studies and sports) issues the certifications that grant <b>qualifications</b>.</p>
+<h3>What N2 allows</h3>
+<ul>
+<li><b>PE40</b>: diving <b>supervised</b> by a dive-group guide down to <b>40 m</b>.</li>
+<li><b>PA20</b>: diving <b>autonomously</b> down to <b>20 m</b>, with other autonomous divers, in a dive group of <b>3 at most</b>, under the responsibility of a <b>dive director</b> present at the site.</li>
+<li>The limit for air diving in France is <b>60 m</b>. Beyond 40 m, other certifications are needed.</li>
+</ul>
+<h3>The roles</h3>
+<ul>
+<li><b>Dive director (DP)</b>: organises the outing, makes up the dive groups, sets the parameters (depth, time), keeps the safety record.</li>
+<li><b>Dive-group guide</b> (GP, level 4 or instructor): leads the dive group underwater.</li>
+<li><b>You, autonomous</b>: you follow the DP's instructions, you watch over your buddies, you report on exiting.</li>
+</ul>
+<h3>Documents</h3>
+<ul>
+<li><b>Federal licence</b> (with its third-party liability insurance). A complementary personal insurance is advised.</li>
+<li>A valid <b>medical certificate</b> showing no contraindication.</li>
+<li><b>Logbook</b>: it proves your experience.</li>
+</ul>
+<h3>At the surface</h3>
+<p>The <b>Alpha flag</b> (white and blue) signals divers in the water: boats must keep clear and slow down.</p>
+<div class="callout check"><span class="eyebrow">To check with your instructor</span>Minimum ages, maximum size of supervised dive groups, compulsory equipment and the validity period of the medical certificate have changed several times. Have the rules in force this season confirmed.</div>
+<h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · the big day</span><p>You arrive at a club you do not know, with your N2 card. The DP asks for your card, your medical certificate, your licence (insurance) and your logbook. They place you in autonomy with another N2, <b>20 m maximum</b>, or supervised deeper with a guide. They decide, according to your experience and the conditions of the day.</p></div><div class="callout trap"><span class="eyebrow">To have validated</span><p>Exact depths in autonomy and supervised for N2 according to the Code du sport in force.</p></div><h3>Equipment required in autonomy</h3>
+      <p>The Code du sport requires that each autonomous diver (and each dive-group guide) has:</p>
+      <ul><li>an <b>inflatable device</b> allowing them to reach the surface and stay there (the BCD);</li>
+      <li>equipment allowing them to <b>give air to a buddy without sharing their mouthpiece</b> (a 2nd regulator, the octopus, or a complete 2nd regulator);</li>
+      <li><b>means of monitoring</b> their dive and ascent: depth, time, decompression (computer, or watch, depth gauge and tables).</li></ul>
+      <p>Clubs often add a <b>surface marker buoy</b> and a signalling device (whistle, flashing light). In cold water, two complete regulators on two independent outlets are recommended.</p>
+      <h3>The safety record</h3>
+      <p>The dive director keeps a record for each outing: site, date, make-up of the dive groups with their qualifications, planned parameters (depth, time), then actual parameters on return (exit time, max depth, duration, stops). That is why you <b>report</b> to the DP when you leave the water. In an accident, this record goes with the victim.</p>
+      <div class="callout check"><span class="eyebrow">To have validated with your instructor</span>The equipment required in autonomy and the equipment imposed by your club (buoy, torch, whistle), according to the version of the Code du sport in force.</div>{{situ:n2-regles}}`,
+  approfondir: `<h3>The framework</h3>
+<p>In France, air diving in a structure (club, centre) is governed by the <b>Code du sport</b> (articles A.322-71 onwards). It defines the diving areas, the divers' qualifications and the role of the dive director.</p>
+<div class="tbl"><table><tr><th>Area</th><th>Depth</th></tr>
+<tr><td>Near area</td><td>0 to 6 m</td></tr><tr><td></td><td>0 to 12 m</td></tr><tr><td></td><td>0 to 20 m</td></tr><tr><td>Middle area</td><td>0 to 40 m</td></tr><tr><td>Far area</td><td>0 to 60 m</td></tr></table></div>
+<h3>N2 qualifications</h3>
+<ul><li><b>PE40</b>: supervised by a dive-group guide down to 40 m.</li>
+<li><b>PA20</b>: autonomous down to 20 m, in a dive group of autonomous divers, at the decision of the dive director who sets the parameters.</li></ul>
+<h3>The roles</h3>
+<ul><li><b>Dive director (DP)</b>: organises, chooses the site, makes up the dive groups, sets the parameters, triggers rescue. They have the last word.</li>
+<li><b>Dive-group guide</b>: leads the supervised dive group (N4 minimum).</li>
+<li><b>Autonomous divers</b>: jointly responsible for following the instructions.</li></ul>
+<h3>The site's emergency equipment</h3>
+<p>The DP has a means of alerting, oxygen, a first-aid kit, fresh water, a blanket, an evacuation form. On a boat, the Alpha flag signals divers in the water.</p>
+<div class="callout check"><span class="eyebrow">To validate with your instructor</span>Minimum ages, maximum number of autonomous divers, equipment required in autonomy, validity of the medical certificate: these rules change, check the version in force.</div>`,
+  memo: [["Code du sport", "Articles A.322-71 onwards for air diving."], ["Areas", "0-6, 0-12, 0-20, 0-40, 0-60 m."], ["N2", "PE40 supervised, PA20 autonomous at the DP's decision."], ["The DP", "Sets the parameters and has the last word."], ["Autonomy equipment", "BCD, backup regulator without sharing a mouthpiece, computer (or watch, depth gauge, tables)."], ["Safety record", "Kept by the DP: dive groups, planned and actual parameters."]],
+  moniteur: ["How many autonomous divers at most in a PA20 dive group?", "Which documents must I always have (licence, medical certificate, logbook)?"],
+  quiz: [
+    ["Which qualifications does FFESSM level 2 give?", ["PE20 and PA12", "PE40 and PA20", "PE60 and PA40", "PA40 only"], "N2 = supervised down to 40 m (PE40) and autonomous down to 20 m (PA20)."],
+    ["In autonomy, an N2 dive group has at most…", ["2 divers", "3 divers", "4 divers", "5 divers"], "Three autonomous divers at most, under the responsibility of a dive director."],
+    ["Who sets the dive parameters (depth, time)?", ["The boat pilot", "The dive director", "The most senior diver in the group", "Everyone for themselves"], "The DP organises the dive and sets the parameters of each dive group."],
+    ["To go down to 35 m, an N2 must be…", ["autonomous with another N2", "supervised by a dive-group guide", "alone with a computer", "forbidden"], "Beyond 20 m, the N2 dives supervised (PE40)."],
+    ["What is the maximum depth allowed on air in recreational diving in France?", ["40 m", "50 m", "60 m", "66 m"], "60 m. The 66 m corresponds to the physiological limit of Pp O₂ at 1.6 bar, it is not the rule."],
+    ["The Alpha flag means…", ["boat broken down", "divers in the water, keep clear and slow down", "swimming area", "man overboard"], "It signals divers underwater nearby."],
+    ["The dive director must be…", ["in the water with each dive group", "present at the dive site", "reachable by phone", "optional for autonomy"], "They are present at the site and organise safety from the surface."],
+    ["Before entering the water, an autonomous dive group…", ["chooses its parameters alone", "receives its parameters from the DP", "has nothing to do", "must call CROSS"], "The DP sets depth and time. On exiting, the dive group reports to them."],
+    ["To dive autonomously between 20 and 40 m, you need at least…", ["N2", "N3", "N1", "no certification"], "N3 gives autonomy down to 60 m (PA60). N2 is autonomous down to 20 m."],
+    ["The FFESSM licence includes…", ["third-party liability insurance", "travel insurance", "equipment loan", "a medical certificate"], "It covers liability. A personal accident insurance is advised in addition."],
+    ["Which diving area corresponds to 0-40 m?", ["the coastal area", "the middle area", "the near area", "the far area"], "Near 0-6 m, middle 0-40 m, far 0-60 m (and the 0-12 and 0-20 bands)."],
+    ["Who makes up the dive groups and sets their parameters?", ["the most senior diver in the group", "the boat pilot", "each diver", "the dive director"], "The dive director (DP) knows the site, the levels and the conditions: they make up the dive groups and set the maximum depth and time."],
+    ["The text that governs air diving in clubs is…", ["the Civil Code only", "the harbour's internal rules", "the Code du sport", "the Highway Code"], "Articles A.322-71 onwards, completed by the federal rules."],
+    ["At a dive site, what emergency equipment must be available?", ["Oxygen, a first-aid kit and a way of alerting", "Only a kit", "Nothing if the club is serious", "A spare cylinder"], "The site has oxygen, a first-aid kit and a means of calling for help (phone, VHF at sea). Find out where they are as soon as you arrive."],
+    ["You arrive at an unknown club. Which documents do you generally present?", ["Your level card only, the rest is checked online", "Level card, medical certificate, licence and logbook", "Your dive computer, which keeps all your dives", "An ID and your boat licence"], "Level, medical fitness, insurance (licence) and experience (logbook): the DP decides with these. Exact list: to be validated."],
+    ["Can an N2 guide N1 divers at sea?", ["Yes, if they have more than 50 dives in their logbook", "Yes, but only down to 12 m and with the DP's agreement", "No: you need to be N4 dive-group guide or an instructor", "Yes, as soon as they have dived for over a year with their club"], "N2 is an autonomous diver, not a supervisor. Guiding requires N4 or an instructor level (to be validated)."],
+    ["Which equipment is required to dive autonomously?", ["BCD, backup regulator and computer or equivalent", "BCD, torch and knife, the computer only advised", "A single regulator, but a cylinder of at least 15 litres", "A computer only, the BCD optional down to 20 m"], "An inflatable device, the ability to give air without sharing your mouthpiece, and means of monitoring depth, time and decompression."],
+    ["Who keeps the safety record of an outing?", ["The dive director", "Each autonomous diver", "The boat pilot", "The most experienced diver of each dive group"], "The DP makes up the dive groups, notes the planned parameters then the actual parameters that everyone reports back on return."]
+  ]
+});
+
+},function(){
+/* content/en/n2-5.js */
+/* Abysse Academy · EN content · N2 world (part C). */
+AA.content.trans("pa20", {
+  title: "Autonomous diving (PA20)",
+  sub: "Prepare, manage air, find each other again",
+  essentiel: `<p>The heart of N2: diving <b>without a guide</b> down to 20 m, with one or two other autonomous divers. The whole dive group is responsible for its own safety.</p>
+<h3>Before</h3><ul><li>Receive the <b>DP's parameters</b>: max depth, max time, area, return time.</li>
+<li>Agree: who leads, signals, return pressure (half pressure, reserve), procedure if separated.</li>
+<li>Check everyone's equipment, your own and your buddy's: air on, BCD, weights, computer, marker buoy.</li></ul>
+<h3>During</h3><ul><li>Stay close and <b>see each other at all times</b>. Regularly exchange OK and pressure.</li>
+<li>Respect depth and time. Call out <b>half pressure</b> and <b>reserve</b>.</li>
+<li>Plan air for the ascent, the stops and the unexpected. The dive ends on the diver with the least air.</li></ul>
+<h3>Losing the dive group (common principle)</h3><ol><li>Turn on the spot and look for bubbles or light, about 1 minute.</li><li>Then ascend at normal speed doing the stops.</li><li>Meet at the surface, inflate the BCD, signal to the boat.</li></ol>
+<h3>After</h3><p>Report to the DP: actual parameters, incidents. Fill in the logbook.</p>
+<div class="callout check"><span class="eyebrow">To check with your instructor</span>The procedure when separated, the turn-around threshold (half pressure, 100 bar, reserve at 50 bar…) and the equipment required in autonomy can vary from club to club.</div>
+<h3>Watching your air</h3><div data-diagram="eq-manometre"></div><h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · losing your buddy</span><p>At 15 m, in murky water, you can no longer see Leo. You agreed at the briefing: a <b>one-minute look around</b> on the spot, also looking upward (their bubbles), then a slow <b>ascent</b> with a safety stop. At the surface, you find them doing the same, 20 m from you. You signal the boat. The dive is over: you do not go back down.</p></div><h3>Running out of air, action by action</h3>
+      <p>In autonomy, nobody but your buddy can give you air. Running out almost always happens for the same reason: a pressure gauge not looked at enough. It is prevented by calling out <b>half pressure</b> and <b>reserve</b>, and managed in five actions:</p>
+      <figure data-diagram="panne-air"></figure>
+      <div class="callout ex"><span class="eyebrow">Worked example · air for two</span>Ascent from 18 m sharing air, consumption of 20 L/min each at the surface. At 10 m on average (2 bar): 2 × 20 × 2 = 80 L/min from your 12 L cylinder, i.e. ≈ 6.7 bar per minute. A 3 min ascent and a 3 min stop cost ≈ 40 bar: your 50 bar reserve is made for that.</div>{{situ:n2-pa20}}`,
+  approfondir: `<h3>Preparing like a real dive group</h3>
+<ul><li><b>DP's parameters</b>: max depth, max time, area, return time, what to do.</li>
+<li><b>Plan</b>: outbound direction, turn-around landmark, who leads, turn-around pressure, return pressure.</li>
+<li><b>Signals</b>: go over the essential signals together, the club's and those for running out of air.</li>
+<li><b>Mutual check</b>: each checks the other's equipment, out loud.</li></ul>
+<h3>Managing air as two or three</h3>
+<p>The diver who consumes the most sets the pace. Common practice: turn around at <b>half</b> the usable pressure, and reach the stop with the <b>reserve</b> intact. Example: start 200 bar, reserve 50 bar, 150 bar usable: turn around at about 125 bar.</p>
+<h3>Navigating</h3>
+<ul><li>Natural landmarks: relief, sand, meadow, direction of the swell on the bottom, light.</li>
+<li>Compass: you hold it flat, aligned with the axis of your body. A there-and-back is made by turning 180°.</li>
+<li>Current: you rather set off against it, to come back with it when you have less air.</li></ul>
+<h3>The surface marker buoy</h3>
+<p>It signals the dive group at the surface during the stop, especially on a drift or far from the boat. You inflate it while stabilised, reel free, without attaching yourself to it. Practise first at shallow depth with your instructor.</p>
+<div class="callout check"><span class="eyebrow">To validate with your instructor</span>The club's procedure for losing the dive group, the air rules (half pressure, reserve), the equipment required in autonomy.</div>`,
+  memo: [["Before", "DP's parameters, plan, signals, mutual check."], ["Air", "Turn around at half the usable pressure, reserve intact at the stop."], ["Separation", "Search ≈ 1 min, then ascend normally and meet at the surface."], ["End", "The dive ends on the one with the least air."], ["Out of air", "Give the octopus, hold each other, calm down, ascend together at a controlled speed."]],
+  moniteur: ["Which procedure for losing the dive group should we apply at the club?", "Can you have me practise the surface marker buoy?", "What turn-around and return pressures do you recommend?"],
+  quiz: [
+    ["Who sets the parameters of an autonomous dive group?", ["The most experienced in the dive group", "The dive director", "Everyone for themselves", "The computer"], "The DP gives max depth and time. The dive group respects them and reports."],
+    ["An autonomous N2 dive group has at most…", ["2 divers", "3 divers", "4 divers", "6 divers"], "An autonomous dive group has at most 3 divers (to be validated): beyond that, you watch each other badly and get lost more easily."],
+    ["The dive ends according to…", ["the one with the most air", "the one with the least air", "the average", "the time"], "The biggest consumer sets the pace: everyone watches all the gauges."],
+    ["You lose sight of your buddy at 18 m. What do you do first?", ["Ascend immediately at full speed", "Look around for about 1 min (bubbles, light)", "Go deeper", "Wait 15 min at the bottom"], "Common principle: a short search, then a normal ascent with stops and meeting at the surface."],
+    ["After a minute of searching without finding them…", ["You carry on the dive alone", "You ascend normally with your stops and find them at the surface", "You stay at the bottom until reserve", "You ascend without a stop"], "You never dive alone. Normal ascent, then you signal at the surface."],
+    ["Before entering the water in autonomy, you check…", ["only your equipment", "your equipment and your buddies'", "nothing, the club did it", "only the cylinder"], "Cross-check: air on, BCD, weights, computer, buoy."],
+    ["Why call out half pressure?", ["To make conversation", "To decide on turning around with enough air to return", "It is useless", "To inflate the BCD"], "Half of the available air is for the outward leg, the other half for the return and the ascent (according to the chosen rule)."],
+    ["On leaving the water, the autonomous dive group…", ["packs up and leaves", "reports to the DP its parameters and incidents", "waits to be called", "erases its computers"], "The DP must know that everyone is out and how the dive went."],
+    ["Your buddy looks distracted and slows down at 20 m. What do you suspect?", ["Narcosis or the start of breathlessness", "That they are bored", "Nothing at all", "A weighting problem"], "In autonomy, it is up to you to spot the signs in the other: OK? Go up a few metres."],
+    ["The DP set 20 m / 40 min. Your computer still offers 15 min no-stop at 40 min.", ["You stay 15 min longer", "You respect the DP's 40 min", "You stay 5 min longer", "You change area"], "The DP's instructions take priority over what the computer allows."],
+    ["Start 200 bar, reserve 50 bar. Turn-around pressure at half the usable air?", ["125 bar", "100 bar", "150 bar", "75 bar"], "150 bar usable, half = 75 bar: turn around at 200 − 75 = 125 bar."],
+    ["With a current, you rather set off…", ["it does not matter", "against the current", "with the current", "across, always"], "The return, with less air and more fatigue, is then done with the current."],
+    ["To read a compass, you hold it…", ["vertical in front of the mask", "any way, it orients itself", "against the cylinder", "flat, aligned with the axis of your body"], "Tilted, the needle rubs and gives a wrong heading."],
+    ["Underwater, you can no longer see your buddy. What do you do (common principle)?", ["Look around and search briefly, about a minute, then I ascend", "I carry on the dive alone", "I go down deeper to look for them", "I wait at the bottom until reserve"], "Common principle when the dive group is lost: look around, brief search, then ascent. Each applies it on their side to meet at the surface."],
+    ["How do you keep your heading to return to the boat?", ["By following a compass heading and landmarks on the bottom", "At random", "By following other divers' bubbles", "By going up to look"], "The compass and natural landmarks (rocks, drop-off, sand) let you orient yourself and return to the starting point."],
+    ["Start 200 bar, planned return 50 bar. At 120 bar, what share of your usable air have you already used?", ["40%", "50%", "53%", "60%"], "Usable: 200 − 50 = 150 bar. Used: 200 − 120 = 80 bar. 80 ÷ 150 ≈ 53%."],
+    ["Your buddy gives the \"out of air\" signal at 18 m. What is your first action?", ["Offer them your backup regulator", "Take them straight up to the surface", "Show them your gauge to compare", "Inflate their BCD so they ascend"], "First give them air (octopus), hold each other and calm down; only then do you ascend together at a controlled speed."]
+  ]
+});
+
+AA.content.trans("environnement", {
+  title: "Environment",
+  sub: "Surroundings, wildlife, plants, good habits",
+  essentiel: `<h3>The environment</h3>
+<ul>
+<li><b>Light</b>: water absorbs colours. <b>Red disappears first</b> (within a few metres), then orange, yellow. Blue remains. A torch brings the colours back.</li>
+<li><b>Vision</b>: with a mask, objects look about <b>a third bigger</b> and <b>closer</b> (≈ 3/4 of the real distance).</li>
+<li><b>Sound</b>: it travels about 4 to 5 times faster in water. You hear it well but cannot tell where it comes from.</li>
+<li><b>Heat</b>: water cools much faster than air. The <b>thermocline</b> is a layer where the temperature drops sharply.</li>
+<li><b>Weather</b>: wind, swell, current and tide decide the dive as much as depth does.</li>
+</ul>
+<h3>Wildlife and plants to know (Mediterranean)</h3>
+<ul>
+<li><b>Posidonia</b>: a flowering plant, not an alga. Protected, it shelters fry and stabilises the seabed. You do not anchor in it.</li>
+<li><b>Gorgonians</b>: fragile animals, a fin stroke breaks them.</li>
+<li><b>Dusky grouper</b> and <b>noble pen shell</b>: protected species.</li>
+<li><b>Scorpionfish, weever</b>: venomous spines. The venom fears heat: you soak the area in very hot water without burning yourself, and you see a doctor.</li>
+<li><b>Jellyfish, sea urchins, morays</b>: you look, you do not touch.</li>
+</ul>
+<h3>Good habits</h3>
+<ul>
+<li>Control your stabilisation and your kicking so as not to touch the bottom or stir up sand.</li>
+<li>Touch nothing, take nothing, feed nothing.</li>
+<li>Moor to a buoy rather than anchoring.</li>
+</ul>
+<div class="callout check"><span class="eyebrow">For you</span>Protected species depend on the region. If you dive in the Atlantic, the Channel or the tropics, ask your club for the local list.</div>
+<h3>Wildlife and plants in pictures</h3><div data-diagram="faune-med"></div><h3>Reading the weather before diving</h3>
+      <p>Wind makes the sea: the harder and longer it blows, the bigger the waves. You look at the wind force (<b>Beaufort</b> scale), the <b>swell</b> (waves from far away, in metres and period), the orientation of the site relative to the wind, and the forecast change during the outing. The DP decides.</p>
+      <figure data-diagram="beaufort"></figure>
+      <p class="small muted">General guide: a site sheltered from the wind is often divable at force 4 or 5, an exposed one is not.</p>{{situ:n2-environnement}}`,
+  approfondir: `<h3>Tides and the rule of twelfths</h3>
+<p>In the Atlantic and the Channel, the sea rises and falls roughly every 6 h. It does not rise evenly: you estimate it with the <b>rule of twelfths</b>.</p>
+<div class="tbl"><table><tr><th>Tide hour</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr>
+<tr><td>Share of the tidal range</td><td>1/12</td><td>2/12</td><td>3/12</td><td>3/12</td><td>2/12</td><td>1/12</td></tr></table></div>
+<figure data-diagram="douziemes"></figure>
+<p>Currents are strongest in the 3rd and 4th hours, and weakest around <b>slack water</b> (high or low tide): it is the right time to dive sites with current. The <b>coefficient</b> (from 20 to 120) indicates the size of the tide.</p>
+<div class="callout ex"><span class="eyebrow">Worked example</span>Tidal range of 6 m. How much water rises during the first 3 hours?<pre>1/12 + 2/12 + 3/12 = 6/12 = half → 3 m</pre></div>
+<h3>Water and your senses</h3>
+<ul><li><b>Sight</b>: through the mask, objects look bigger (≈ 4/3) and closer.</li>
+<li><b>Colours</b>: red disappears within the first metres, then orange and yellow.</li>
+<li><b>Sound</b>: it travels about 4 to 5 times faster in water, you cannot tell where it comes from.</li>
+<li><b>Cold</b>: water takes heat away much faster than air (about twenty times). You get cold even in "good" water.</li></ul>
+<h3>Species to protect (examples in the Mediterranean)</h3>
+<ul><li><b>Posidonia</b>: flowering plant, not an alga. Its meadows shelter life and produce oxygen.</li>
+<li><b>Noble pen shell</b>: protected, badly hit by a disease since 2016. You do not touch it.</li>
+<li><b>Dusky grouper</b>, <b>date mussel</b>, red coral: protected or regulated.</li></ul>
+<h3>What stings, bites or burns</h3>
+<p>Scorpionfish and weever (venomous spines), jellyfish (mauve stinger), anemones, sea urchins, moray (bites if disturbed). Simple rule: you look, you do not touch.</p>
+<div class="callout check"><span class="eyebrow">To validate with your instructor</span>The protected species of your diving region and the local rules (reserves, moorings).</div>`,
+  memo: [["Twelfths", "1, 2, 3, 3, 2, 1: maximum current in the 3rd and 4th hours."], ["Slack water", "The calmest time to dive a site with current."], ["Senses", "Bigger objects, red absorbed, sound with no direction, fast cooling."], ["Respect", "You look, you do not touch, you take nothing."], ["Beaufort", "Force 4: caution; 5: sheltered sites; 6 and above: often cancelled."]],
+  moniteur: ["Which protected species must we know for the written exam?", "Is the rule of twelfths part of our syllabus?"],
+  quiz: [
+    ["Posidonia is…", ["an alga", "a protected flowering plant", "a coral", "a sponge"], "It is a marine flowering plant. Its meadows are protected: nursery, oxygen, seabed stability."],
+    ["Sting from a weever or scorpionfish: first action?", ["Ice", "Very hot water without burning, then see a doctor", "Vinegar", "Nothing, it passes"], "The venom is destroyed by heat. Take care not to burn the skin."],
+    ["Which colour disappears first with depth?", ["Blue", "Green", "Red", "Yellow"], "Water absorbs red first. That is why blood looks green or black at depth."],
+    ["Underwater, with a mask, an object looks…", ["smaller and farther", "bigger and closer", "identical", "bigger and farther"], "Refraction: about a third bigger and at three quarters of the real distance."],
+    ["Underwater, you hear a boat engine. You can easily know…", ["where it comes from", "that it is there, but not its direction", "its exact speed", "nothing at all"], "Sound travels very fast in water and reaches both ears almost at the same time: direction is hard to locate. Caution on the ascent."],
+    ["A thermocline is…", ["a bottom current", "a layer where the temperature drops sharply", "a fish", "a toxic alga"], "A clear boundary between warm water at the surface and colder water below."],
+    ["The best action to protect the seabed?", ["Hold on to rocks to stabilise", "Control your buoyancy and kicking", "Swim close to the bottom", "Pick up a souvenir"], "Good stabilisation avoids touching and stirring up the sediment that smothers attached organisms."],
+    ["Why not feed the fish?", ["It is expensive", "It changes their behaviour and diet", "They are not hungry", "It is good for them"], "They become dependent or aggressive, and the balance of the environment is disturbed."],
+    ["In the Mediterranean, the tide is…", ["very strong", "weak", "non-existent everywhere", "stronger than in Brittany"], "A few tens of centimetres. In the Atlantic and the Channel, it creates strong currents to take into account."],
+    ["To moor the boat over a Posidonia meadow, you…", ["drop the anchor in the meadow", "use a mooring buoy", "always anchor on the sand next to it", "moor to a gorgonian"], "Anchors tear up the meadows. Buoys are made for that."],
+    ["At 20 m without a torch, blood looks…", ["bright red", "greenish or dark", "white", "yellow"], "Red is absorbed within the first metres."],
+    ["Tidal range of 6 m: how much water rises during the first 3 hours?", ["4.5 m", "6 m", "3 m", "1 m"], "1/12 + 2/12 + 3/12 = 6/12, i.e. half of the tidal range."],
+    ["Posidonia is…", ["a flowering plant", "an alga", "a coral", "a sponge"], "It flowers, bears fruit and forms protected meadows."],
+    ["Underwater, through the mask, an object looks…", ["only farther", "bigger and closer", "smaller and farther", "identical"], "Light changes direction passing from water to glass then to the air of the mask: everything looks about 4/3 bigger and closer than in reality."],
+    ["Why stay stable above the bottom?", ["To avoid damaging attached life with your fins", "To consume more", "To see fewer fish", "It is not important"], "A fin stroke or a knee put down destroys fragile organisms in an instant. You stabilise before approaching."],
+    ["Can you feed the fish during the dive?", ["No: it changes their behaviour", "Yes, with bread", "Yes, if the guide does", "Only groupers"], "Feeding wildlife makes it dependent and sometimes aggressive. You observe without touching or feeding."],
+    ["The forecast announces force 6 in the area. What do you understand?", ["Strong wind and rough sea: outing often cancelled", "Light breeze and calm sea: ideal conditions", "Moderate wind and short swell, no consequence", "Storm: diving possible only in a lake"], "Force 6 (strong breeze, 22 to 27 knots) gives a rough sea: most outings are cancelled, the DP decides."]
+  ]
+});
+
+AA.content.trans("n2-ordi", {
+  title: "The dive computer",
+  sub: "Read the screen, set it, dive with it, and afterwards",
+  essentiel: `<p>Your computer does continuously what the table does once: it measures your <b>depth</b> and <b>time</b>, it estimates the <b>nitrogen</b> your body has absorbed, and it tells you how long you can stay without a stop, at what speed to ascend and where to stop.</p>
+<h3>Reading the screen</h3>
+<div data-diagram="n2-ordi-ecran"></div>
+<div class="tbl"><table><tr><th>Display</th><th>What it means</th><th>What you do</th></tr>
+<tr><td>Depth / max</td><td>Where you are, and the deepest reached</td><td>You compare with the briefing limit</td></tr>
+<tr><td>NDL (no-stop time)</td><td>Minutes left before a stop becomes mandatory</td><td>You ascend well before it reaches zero</td></tr>
+<tr><td>Ascent speed</td><td>Arrows, bar or percentage</td><td>Alarm = you slow down, vent, stabilise</td></tr>
+<tr><td>STOP / SAFETY</td><td>Recommended safety stop</td><td>You do it, it reduces the risk</td></tr>
+<tr><td>DECO / mandatory STOP</td><td>Depth and duration of a required stop</td><td>You do it, at that depth, for at least that time</td></tr></table></div>
+<div class="callout ex"><span class="eyebrow">Example</span><p>At 18 m, your screen shows <b>NDL 6</b>. That does not mean "6 more minutes of touring": within 6 minutes, a stop will become mandatory. You show it to your buddy and you start going up to shallower depths, where the NDL goes back up.</p></div>
+<h3>Setting it before diving</h3>
+<p>A badly set computer calculates correctly… on false data. Before the dive, check:</p>
+<ul><li>the <b>mix</b>: air (21%) or the analysed Nitrox percentage;</li><li>the <b>conservatism factor</b>: more cautious if you are tired, if the water is cold, if you are getting back into it;</li><li>the <b>altitude</b> for a mountain lake;</li><li>the <b>battery</b> and the time.</li></ul>
+<h3>Diving as a group with computers</h3>
+<p>Each diver has <b>their own</b> computer, worn since the first dive of the day. Computers do not all use the same model: the dive group always follows <b>the most restrictive</b>, that is the one that asks to ascend earliest or make the most stops.</p>
+<div class="callout ex"><span class="eyebrow">Example</span><p>Jade: NDL 12 min. You: mandatory stop of 2 min. The dive group ascends and does your stop, all together. It is not "your" problem, it is the rule of the dive group.</p></div>
+<h3>After the dive</h3>
+<p>The computer keeps calculating at the surface: <b>desaturation time</b>, interval before a successive dive, <b>no-fly time</b>. Do not turn it off, do not lend it, do not swap it during the day: it would lose the history of your nitrogen.</p>
+<div class="callout"><span class="eyebrow">Key takeaway</span><p>The computer is a calculation tool, not a bodyguard: it does not know you are cold, that you pushed hard, or that you slept badly. It is you who add the caution.</p></div>{{situ:n2-ordi}}`,
+  approfondir: `<h3>How it calculates</h3>
+<p>The computer uses a <b>model</b>: compartments ("tissues") that load and unload nitrogen at different speeds, according to the partial pressure of nitrogen breathed (Henry's law). When a compartment approaches its supersaturation limit, the NDL reaches zero and a stop becomes necessary.</p>
+<p>Unlike the table, it follows your <b>real profile</b>: if you spend time shallower, it "gives back" time. That is why a computer often gives more time than a table on a stepped dive. It is not a gift: it is a calculation, with the limits of a model.</p>
+<div class="callout ex"><span class="eyebrow">Example</span><p>Stepped profile: 10 min at 25 m, then 20 min at 12 m. The table counts the whole dive as if you had stayed at 25 m. The computer knows you went up and calculates less nitrogen. Both are "right", the computer is simply more precise about your profile.</p></div>
+<h3>Risky profiles</h3>
+<ul><li><b>Yo-yo</b>: going up and down several times, favours bubbles.</li><li><b>Reverse profile</b>: finishing deeper than at the start. You always do the deepest part first.</li><li><b>Deep repetitive dives</b> over several days: plan a rest day.</li><li><b>Effort, cold, dehydration</b>: the model does not see them. Increase the conservatism factor.</li></ul>
+<h3>Failure during the dive</h3>
+<p>Screen off or inconsistent display: you signal it to your dive group, you follow the computer of a buddy who had the same profile (or your backup computer), you ascend slowly and make an extended safety stop.</p>
+<div class="callout trap"><span class="eyebrow">To validate</span><p>The club's procedure in case of failure, and the delay before diving again with a new computer (often 24 h, depending on manufacturers and clubs).</p></div>
+<h3>Missed stop</h3>
+<p>If you surface without making a mandatory stop, the computer may lock in "error" mode for several hours. You warn the DP, watch for signs, oxygen at the slightest doubt, and no further dive.</p>
+<h3>Flying and altitude</h3>
+<p>On a plane, the cabin pressure is lower than at sea level: micro-bubbles grow. Respect the delay shown by the computer, and at least your federation's recommendations.</p>
+<div class="callout trap"><span class="eyebrow">To validate</span><p>Delays before flying recommended by the FFESSM and by your computer's manufacturer.</p></div>`,
+  memo: [["NDL", "Time left without a mandatory stop: you ascend well before zero."], ["Dive group", "You follow the most restrictive computer."], ["One computer per diver", "Worn all day, never lent or swapped."], ["Settings", "Analysed mix, conservatism factor, altitude, battery."], ["Speed", "Ascent alarm: slow down, vent, stabilise."], ["Failure", "Signal, follow a buddy with the same profile, extended safety stop."], ["Afterwards", "Desaturation, successive, flying: you do not turn it off."]],
+  moniteur: ["Which conservatism factor do you advise for my level?", "Which procedure does the club apply if my computer fails?"],
+  quiz: [
+    ["At 18 m, your computer shows \"NDL 4\". What does this number mean?", ["You have 4 minutes of air left at this depth according to your consumption", "In 4 minutes, a stop will become mandatory if you stay at this depth", "You will have to do a 4 minute stop at 3 m at the end of the dive", "You can still go down 4 metres before the limit of your level"], "NDL = No Decompression Limit: the time left without a mandatory stop. You ascend well before it reaches zero."],
+    ["Your buddy has an NDL of 12 min, your computer asks for a 2 min stop. What does the dive group do?", ["It averages the two and does a one-minute stop", "Your buddy exits and you do your stop alone at the mooring", "The whole dive group does the stop your computer asks for", "It follows the more recent of the two computers, more reliable"], "The dive group follows the most restrictive computer and stays together."],
+    ["The ascent speed alarm goes off. What do you do?", ["You slow down, vent your BCD and stabilise if needed", "You ascend a bit faster to finish the ascent sooner", "You go back down 10 metres to reset the alarm", "You carry on: the alarm is set very wide by the manufacturer"], "Ascending too fast favours bubbles and lung overpressure injury. You slow down immediately."],
+    ["You dive on Nitrox 32% analysed at 32%. What do you set your computer to?", ["Air (21%), to keep a decompression margin", "32%, the analysed value", "40%, to be more cautious on oxygen", "The setting does not matter for a 20 m dive"], "You set the analysed value: it is used to calculate nitrogen and above all oxygen (maximum depth)."],
+    ["Why not lend your computer to a friend for their second dive of the day?", ["Because the language and unit settings would be different for them", "Because your computer keeps your nitrogen in memory, not theirs", "Because the battery would not last two dives in the same day", "Because the law forbids diving with another person's computer"], "The computer calculates the nitrogen of the person who wore it. For your friend, the calculation would be wrong, and you would lose your history."],
+    ["Your computer shows \"SAFETY STOP 3 min\" at 5 m. It is:", ["A mandatory stop, otherwise the computer locks for 24 hours", "A recommended safety stop, which you always do", "A low battery alarm that asks you to ascend", "A depth limit not to exceed for 3 minutes"], "Optional in theory, but strongly recommended: it reduces the risk of decompression sickness."],
+    ["Why does a computer often give more time than a table on a stepped dive?", ["Because it is set less cautiously than tables by manufacturers", "Because it follows your real profile instead of counting the whole dive at the maximum depth", "Because it does not take into account the maximum depth reached", "Because tables also count the time spent at the surface before the dive"], "The table takes the max depth for the whole time. The computer calculates on what you really did."],
+    ["You are tired, the water is 14 °C and you are getting back into it after a year. Which setting do you change?", ["The mix, by moving to a higher oxygen percentage", "The altitude, to simulate a harder dive", "The conservatism factor, towards more caution", "None: the computer already measures the temperature and your fatigue"], "The model sees neither your fatigue nor the cold. The conservatism factor shortens the no-stop times."],
+    ["Your computer switches off at 15 m. What do you do?", ["You carry on the dive simply following the dive group, as if nothing had happened", "You signal it and follow a buddy with the same profile, with an extended stop", "You ascend alone to the surface as fast as possible to restart it", "You shake it to restart it and stay at the bottom waiting"], "Signal, rely on a buddy with an identical profile (or a backup computer), slow ascent, extended safety stop. Club procedure: to be validated."],
+    ["Which profile is the riskiest for decompression?", ["Going down to the deepest part at the start, then ascending gradually", "Going up and down several times during the dive (yo-yo)", "Staying at constant depth all dive while watching the NDL", "Making a safety stop longer than the one proposed"], "Repeated ups and downs favour bubbles. You do the deepest part first, then ascend progressively."],
+    ["After the dive, the screen shows \"NO FLY 20 h\". That means:", ["You can dive again in 20 hours only, not before", "You must wait at least this delay before taking a plane", "You have 20 hours of battery left before recharging", "It is the total dive time recorded since purchase"], "On a plane, the cabin pressure drops: micro-bubbles grow. You respect this delay, and the federal recommendations."],
+    ["You ascend to 6 m with an NDL that increases. Why?", ["Because the battery recharges a little when the computer gets closer to the surface", "Because at shallower depth, your body absorbs less nitrogen and gives some back", "Because the computer goes into surface mode from 6 m", "Because your cylinder pressure drops and it recalculates your endurance"], "Less pressure = less nitrogen absorbed, and the fast tissues begin to unload: the no-stop time increases."],
+    ["Your screen shows \"23.5 m\", the DP's limit is 20 m for your autonomous dive group. What do you do?", ["Nothing special, 3 m more stays within the computer's margin", "You go up above 20 m and mention it at the debrief", "You carry on to 25 m since the NDL is still long", "You report it to the DP only if the computer sounds an alarm"], "The NDL does not set the depth: the limit comes from your level and the briefing. You ascend. (N2 limits: to be validated.)"],
+    ["At the surface, your computer shows a missed stop and locks. What do you do?", ["You reset it so you can dive normally in the afternoon", "You go back down to do the stop an hour later without telling anyone", "You warn the DP, watch for signs and do not dive again", "You borrow another computer to be able to do the next dive of the day"], "Missed stop = risk of DCS. Warn, monitor, oxygen at the slightest sign, no other dive."],
+    ["Why keep your computer on (or in standby) between two dives?", ["So that it counts desaturation and calculates the successive dive correctly", "So that it stays warm and gives an exact water temperature", "So that the pressure sensor does not take on humidity", "So that it keeps the exact time, otherwise your whole logbook would be wrong afterwards"], "It tracks nitrogen elimination at the surface. Off or reset, it starts from zero and your successive dive would be miscalculated."],
+    ["Your computer still shows 15 min of NDL, but your gauge reads 60 bar. Who decides?", ["The computer, since it calculates decompression very precisely at depth", "The gauge: the air needed for the ascent comes before the NDL", "The buddy with the most air, they can share with you", "You average the time left and the air left"], "The NDL says what the nitrogen allows, not what your air allows. The reserve decides the ascent."]
+  ]
+});
+
 }]};
 
 /* js/core/ns.js */
@@ -5025,6 +6193,25 @@ AA.content.rename({
   C.rename = ({ worlds = {}, modules = {} }) => {
     for (const id in worlds) { const w = C.worldById[id], t = worlds[id]; if (!w) continue; const { boss, ...r } = t; Object.assign(w, r); if (boss && w.boss) Object.assign(w.boss, boss); }
     for (const id in modules) { const m = C.byId[id]; if (m) { m.title = modules[id][0]; if (modules[id][1] != null) m.sub = modules[id][1]; } }
+  };
+  /* Traduction du texte d'un cours par-dessus le français, sans toucher à la structure (ids, bonnes réponses, ordre) :
+     trans(id, { title, sub, essentiel, approfondir, memo, moniteur, quiz: [ {q, c, e}, … ] }) ; quiz est aligné sur les questions françaises
+     (une case vide = question non traduite). essentiel doit contenir le texte COMPLET du cours (base + extensions). */
+  const situBlock = id => `<h3>${AA.L("En plongée", "Underwater")} · ${(C.situById[id] || {}).title}</h3><figure data-diagram="situ-${id}"></figure>`;
+  C.trans = (id, x) => {
+    const m = C.byId[id]; if (!m) return;
+    for (const k of ["title", "sub", "essentiel", "approfondir", "memo", "moniteur"]) if (x[k] != null) m[k] = x[k];
+    if (x.essentiel != null) m.tr = true;
+    /* {{situ:ID}} : emplacement de la mise en situation animée (intertitre et schéma), comme dans le cours français */
+    for (const k of ["essentiel", "approfondir"]) if (m[k] && m[k].includes("{{situ:")) m[k] = m[k].replace(/\{\{situ:([\w-]+)\}\}/g, (_, sid) => situBlock(sid));
+    (x.quiz || []).forEach((t, i) => { if (t && m.quiz[i]) Object.assign(m.quiz[i], Array.isArray(t) ? { q: t[0], c: t[1], e: t[2] } : t); });
+  };
+  /* Traduction d'une mise en situation : fusionne les champs et met à jour l'intertitre dans le cours. */
+  C.transSitu = (id, x) => {
+    const d = C.situById[id]; if (!d) return;
+    Object.assign(d, x);
+    const m = C.byId[d.m], re = new RegExp(`<h3>[^<]*</h3><figure data-diagram="situ-${id}">`);
+    if (m) for (const k of ["essentiel", "approfondir"]) if (m[k]) m[k] = m[k].replace(re, situBlock(id).replace("</figure>", "") );
   };
   /* Ajoute des questions à un module existant (pratique pour un pack d'extension). */
   C.addQuestions = (id, qs) => { const m = C.byId[id]; if (m) m.quiz.push(...qs); };
