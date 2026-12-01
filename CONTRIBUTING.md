@@ -4,17 +4,110 @@ Pas de framework, pas d’installation : du HTML, du CSS et du JavaScript simple
 
 ## Où est quoi
 
-| Dossier | Contenu |
-|---|---|
-| `css/tokens.css` | couleurs, polices, tailles : les **thèmes visuels** |
-| `css/base.css` | les composants et les écrans |
-| `js/core/` | le moteur : sauvegarde, règles du jeu, navigation, effets |
-| `js/views/` | les écrans (accueil, carte, cours, quiz, entraînement, labo, profil) |
-| `locales/fr.js` | **tous les textes de l’interface** |
-| `content/fr/` | **tous les contenus** : mondes, cours, quiz, cartes, scénarios, calculs, schémas, trophées, quêtes |
-| `js/manifest.js` | la liste des fichiers chargés, dans l’ordre |
+Règle de nommage : **un fichier porte le nom de ce qu'il fait** (jamais un numéro de version). L'en-tête de chaque fichier dit en quelques lignes son rôle. Les noms de fichiers sont en minuscules, mots séparés par des tirets.
 
-Le moteur ne connaît aucun contenu en dur : tout passe par `AA.content`.
+| Dossier ou fichier | Contenu |
+|---|---|
+| `index.html`, `sw.js` | **générés** par `python3 build.py` : ne pas les modifier à la main (`sw.js` vient de `sw.template.js`) |
+| `js/manifest.js` | la liste des fichiers chargés, **dans l'ordre** (source unique : build, Android, tests) |
+| `js/core/` | le moteur : espace de noms (`ns.js`, version), sauvegarde (`store.js`), règles du jeu (`game.js`), navigation (`router.js`), hors ligne (`pwa.js`), synchro (`sync.js`) |
+| `js/ui/` | les petits éléments d'interface : icônes, créatures, avatar, scène animée, gestes |
+| `js/views/` | les écrans, un fichier par écran ou par fonction (`quiz.js`, `tuteur.js`, `simulateur-plongee.js`, `aventures.js`, `combats-epiques.js`…). Les fichiers chargés plus tard **complètent ou remplacent** les premiers : lis l'en-tête avant de modifier |
+| `js/app.js` | le démarrage |
+| `locales/fr.js` | **tous les textes de l'interface** |
+| `content/fr/` | **tous les contenus** : mondes, cours (`n1.js`, `n2.js`…, compléments `*-plus.js`, `deep-*.js`), quiz, cartes, scénarios, calculs, schémas, aventures, trophées, quêtes |
+| `css/tokens.css` | couleurs, polices, tailles : les **thèmes visuels** |
+| `css/base.css` | les composants et les écrans de base ; les autres fichiers CSS portent le nom de leur fonction (`tuteur.css`, `aventures.css`, `corrections.css`…) |
+| `tests/` | `content.test.js` (sans navigateur), `e2e.test.js` et les autres tests dans Chromium |
+| `scripts/` | outils : préparation du dossier Android, visuels de la fiche Play |
+| `android/`, `capacitor.config.json` | l'appli Android (Capacitor), voir `ANDROID.md` |
+
+Le moteur ne connaît aucun contenu en dur : tout passe par `AA.content`. Un écran (`js/views/x.js`) et ses contenus (`content/fr/x.js`) et ses styles (`css/x.css`) portent le même nom quand ils vont ensemble.
+
+### Anciens noms de fichiers (avant 2.30.2)
+
+Les fichiers portaient le numéro de la version qui les avait créés. Si tu retrouves un ancien nom dans un message ou un vieux commentaire :
+
+| Ancien nom | Nouveau nom |
+|---|---|
+| `content/fr/deep-audit.js` | `content/fr/audit-cours.js` |
+| `content/fr/qcm-audit29.js` | `content/fr/audit-qcm-indices.js` |
+| `content/fr/qcm-audit.js` | `content/fr/audit-qcm.js` |
+| `content/fr/qcm-audit-mix.js` | `content/fr/audit-quiz-varies.js` |
+| `content/fr/stories-29.js` | `content/fr/aventure-plongee-guidee.js` |
+| `content/fr/story-audit.js` | `content/fr/aventures-audit.js` |
+| `content/fr/stories-214.js` | `content/fr/aventures-n2-wahou.js` |
+| `content/fr/stories-24.js` | `content/fr/aventures-par-role.js` |
+| `content/fr/stories-215.js` | `content/fr/aventures-sites-roles.js` |
+| `content/fr/story.js` | `content/fr/aventures.js` |
+| `content/fr/v19.js` | `content/fr/briefing-defis-saison.js` |
+| `content/fr/games211.js` | `content/fr/chasse-erreurs.js` |
+| `content/fr/cours-218.js` | `content/fr/complements-cours-n2.js` |
+| `content/fr/lessons-plus.js` | `content/fr/complements-cours.js` |
+| `content/fr/enrich-24.js` | `content/fr/cours-enrichis.js` |
+| `content/fr/generators-plus.js` | `content/fr/generators-niveaux.js` |
+| `content/fr/v20-art.js` | `content/fr/illustrations-animees.js` |
+| `content/fr/stage-dir.js` | `content/fr/mise-en-scene.js` |
+| `content/fr/games29.js` | `content/fr/mises-en-situation.js` |
+| `content/fr/situ-n2.js` | `content/fr/plongee-cours-n2.js` |
+| `content/fr/situ-niveaux.js` | `content/fr/plongee-cours-niveaux.js` |
+| `content/fr/situ-plus-a.js` | `content/fr/plongee-cours-plus-a.js` |
+| `content/fr/situ-plus-b.js` | `content/fr/plongee-cours-plus-b.js` |
+| `content/fr/situ-plus-c.js` | `content/fr/plongee-cours-plus-c.js` |
+| `content/fr/q25.js` | `content/fr/questions-complementaires.js` |
+| `content/fr/quiz-mix.js` | `content/fr/quiz-varies.js` |
+| `content/fr/tier213.js` | `content/fr/rangs-situations.js` |
+| `content/fr/search2.js` | `content/fr/recherche-synonymes.js` |
+| `content/fr/sim212.js` | `content/fr/simulateur-missions.js` |
+| `content/fr/v20.js` | `content/fr/structure-pedagogique.js` |
+| `content/fr/v22.js` | `content/fr/textes-carte-jeux-boss.js` |
+| `content/fr/v22b.js` | `content/fr/textes-serie-club.js` |
+| `css/app-214.css` | `css/aventures.css` |
+| `css/base.css` | `css/base.css` |
+| `css/app-22.css` | `css/carte-jeux.css` |
+| `css/app-224.css` | `css/corrections.css` |
+| `css/app-faune.css` | `css/faune.css` |
+| `css/app-216.css` | `css/formules.css` |
+| `css/app-11.css` | `css/mise-en-page-adaptative.css` |
+| `css/app-dir.css` | `css/mise-en-scene.css` |
+| `css/app-situ.css` | `css/plongee-par-cours.css` |
+| `css/app-mix.css` | `css/quiz-varies.css` |
+| `css/app-213.css` | `css/rangs-situations.css` |
+| `css/app-215.css` | `css/rendu-jeu-video.css` |
+| `css/app-212.css` | `css/simulateur.css` |
+| `css/app-24.css` | `css/themes-cours.css` |
+| `css/app-20.css` | `css/tuteur.css` |
+| `js/views/v26.js` | `js/views/ambiance-sons.js` |
+| `js/views/aquarium2.js` | `js/views/aquarium-vivant.js` |
+| `js/views/story.js` | `js/views/aventures.js` |
+| `js/views/v19.js` | `js/views/briefing-defis-duels.js` |
+| `js/views/v22.js` | `js/views/carte-gardiens-boss.js` |
+| `js/views/epic.js` | `js/views/combats-epiques.js` |
+| `js/views/v29.js` | `js/views/confort-brevet-blanc.js` |
+| `js/views/v224.js` | `js/views/corrections-lisibles.js` |
+| `js/views/v22c.js` | `js/views/espace-jeux-visite.js` |
+| `js/views/v25.js` | `js/views/examen-blanc-complet.js` |
+| `js/views/v18.js` | `js/views/examens-fiches-oral.js` |
+| `js/views/v23.js` | `js/views/explique-moi.js` |
+| `js/views/v216.js` | `js/views/formules-sigles-notes.js` |
+| `js/views/v28.js` | `js/views/hors-ligne-parcours.js` |
+| `js/views/v211.js` | `js/views/maitrise-lisible-boss.js` |
+| `js/views/v27.js` | `js/views/maitrise.js` |
+| `js/views/scene-dir.js` | `js/views/mise-en-scene.js` |
+| `js/views/games29.js` | `js/views/mises-en-situation.js` |
+| `js/views/situ.js` | `js/views/plongee-par-cours.js` |
+| `js/views/v291.js` | `js/views/questions-variees.js` |
+| `js/views/quizmix.js` | `js/views/quiz-varies.js` |
+| `js/views/v213.js` | `js/views/rangs-situations.js` |
+| `js/views/search.js` | `js/views/recherche-base.js` |
+| `js/views/search2.js` | `js/views/recherche.js` |
+| `js/views/v215.js` | `js/views/rendu-jeu-video.js` |
+| `js/views/v22d.js` | `js/views/reprise-session.js` |
+| `js/views/v17.js` | `js/views/revisions-carnet.js` |
+| `js/views/v22b.js` | `js/views/serie-club.js` |
+| `js/views/v212.js` | `js/views/simulateur-plongee.js` |
+| `js/views/v24.js` | `js/views/themes-cours-premium.js` |
+| `js/views/v20.js` | `js/views/tuteur.js` |
 
 ## Ajouter une question
 

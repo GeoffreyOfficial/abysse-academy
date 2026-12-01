@@ -1,6 +1,6 @@
 /* =====================================================================
    Abysse Academy 2.18 · contenu FR · Mises en situation N2
-   Une plongée réaliste par cours, racontée étape par étape (js/views/situ.js).
+   Une plongée réaliste par cours, racontée étape par étape (js/views/plongee-par-cours.js).
    Les valeurs d'ordinateur sont réalistes mais fictives : on ne les utilise
    jamais comme table. Les profondeurs, pressions et calculs sont exacts.
    ===================================================================== */

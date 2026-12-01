@@ -14,7 +14,9 @@ import base64, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent
 man = (ROOT / "js/manifest.js").read_text(encoding="utf-8")
-FILES = json.loads(re.search(r"var AA_FILES = (\{.*?\});", man, re.S).group(1)
+# Le manifeste est du JavaScript : on retire les lignes de commentaire « // » puis on lit la liste.
+man_sans_commentaires = "\n".join(l for l in man.splitlines() if not l.strip().startswith("//"))
+FILES = json.loads(re.search(r"var AA_FILES = (\{.*?\});", man_sans_commentaires, re.S).group(1)
                    .replace("css:", '"css":').replace("js:", '"js":'))
 VERSION = re.search(r'AA\.VERSION = "([^"]+)"', (ROOT / "js/core/ns.js").read_text(encoding="utf-8")).group(1)
 

@@ -1,19 +1,65 @@
 /* =====================================================================
    Abysse Academy · liste des fichiers, dans l'ordre de chargement.
-   Utilisée par build.py (version un seul fichier) et sw.js (cache).
-   index.html charge les mêmes fichiers avec des balises <script>.
+   Source unique : lue par build.py (index.html, sw.js, version un seul
+   fichier), par prepare-www.js (Android) et par les tests.
+   L'ORDRE COMPTE : un fichier peut compléter ou remplacer ce que les
+   précédents ont défini (ex. AA.content.extend, AA.view redéfini).
+   Pour ajouter un fichier : l'écrire ici, puis lancer python3 build.py.
+   Les lignes « // » sont ignorées par build.py.
    ===================================================================== */
 var AA_FILES = {
-  css: ["assets/fonts/fonts.css", "css/tokens.css", "css/base.css", "css/mise-en-page-adaptative.css", "css/tuteur.css", "css/carte-jeux.css", "css/themes-cours.css", "css/simulateur.css", "css/rangs-situations.css", "css/aventures.css", "css/rendu-jeu-video.css", "css/bossfight.css", "css/formules.css", "css/quiz-varies.css", "css/mises-en-situation.css", "css/mise-en-scene.css", "css/corrections.css", "css/faune.css"],
+  css: [
+    // Styles : du plus général au plus particulier (l'ordre compte)
+    "assets/fonts/fonts.css", "css/tokens.css", "css/base.css", "css/mise-en-page-adaptative.css", "css/tuteur.css",
+    "css/carte-jeux.css", "css/themes-cours.css", "css/simulateur.css", "css/rangs-situations.css",
+    "css/aventures.css", "css/rendu-jeu-video.css", "css/bossfight.css", "css/formules.css", "css/quiz-varies.css",
+    "css/plongee-par-cours.css", "css/mise-en-scene.css", "css/corrections.css", "css/faune.css"
+  ],
   js: [
-    "js/core/ns.js", "js/core/i18n.js", "js/core/store.js", "js/core/content.js", "js/ui/icons.js", "js/ui/creatures.js", "js/ui/avatar.js", "js/ui/reset.js", "js/core/a11y.js",
-    "js/core/fx.js", "js/ui/scene.js", "js/ui/gestures.js", "js/core/game.js", "js/core/path.js", "js/core/router.js", "js/ui/ui.js", "js/core/pwa.js", "js/core/sync.js",
-    "js/views/home.js", "js/views/learn.js", "js/views/quiz.js", "js/views/train.js", "js/views/lab.js", "js/views/profile.js",
-    "js/views/aquarium.js", "js/views/aventures.js", "js/views/recherche-base.js", "js/views/mistakes.js", "js/views/backup.js", "js/views/path.js", "js/views/help.js", "js/views/cursus.js", "js/views/revisions-carnet.js", "js/views/examens-fiches-oral.js", "js/views/briefing-defis-duels.js", "js/views/tuteur.js", "js/views/recherche.js", "js/views/carte-gardiens-boss.js", "js/views/bossfight.js", "js/views/serie-club.js", "js/views/espace-jeux-visite.js", "js/views/reprise-session.js", "js/views/explique-moi.js", "js/views/themes-cours-premium.js", "js/views/examen-blanc-complet.js", "js/views/ambiance-sons.js", "js/views/maitrise.js", "js/views/aquarium-vivant.js", "js/views/hors-ligne-parcours.js", "js/views/confort-brevet-blanc.js", "js/views/mises-en-situation.js", "js/views/questions-variees.js", "js/views/combats-epiques.js", "js/views/maitrise-lisible-boss.js", "js/views/simulateur-plongee.js", "js/views/rangs-situations.js", "js/views/rendu-jeu-video.js", "js/views/formules-sigles-notes.js", "js/views/quiz-varies.js", "js/views/situ.js", "js/views/mise-en-scene.js", "js/views/corrections-lisibles.js", "js/views/faune.js", "js/views/about.js",
+    // Noyau : espace de noms, textes, sauvegarde, utilitaires, effets, règles du jeu, navigation
+    "js/core/ns.js", "js/core/i18n.js", "js/core/store.js", "js/core/content.js", "js/ui/icons.js",
+    "js/ui/creatures.js", "js/ui/avatar.js", "js/ui/reset.js", "js/core/a11y.js", "js/core/fx.js", "js/ui/scene.js",
+    "js/ui/gestures.js", "js/core/game.js", "js/core/path.js", "js/core/router.js", "js/ui/ui.js", "js/core/pwa.js",
+    "js/core/sync.js",
+    // Écrans (un fichier par écran ou par fonction ; les derniers complètent ou remplacent les premiers)
+    "js/views/home.js", "js/views/learn.js", "js/views/quiz.js", "js/views/train.js", "js/views/lab.js",
+    "js/views/profile.js", "js/views/aquarium.js", "js/views/aventures.js", "js/views/recherche-base.js",
+    "js/views/mistakes.js", "js/views/backup.js", "js/views/path.js", "js/views/help.js", "js/views/cursus.js",
+    "js/views/revisions-carnet.js", "js/views/examens-fiches-oral.js", "js/views/briefing-defis-duels.js",
+    "js/views/tuteur.js", "js/views/recherche.js", "js/views/carte-gardiens-boss.js", "js/views/bossfight.js",
+    "js/views/serie-club.js", "js/views/espace-jeux-visite.js", "js/views/reprise-session.js",
+    "js/views/explique-moi.js", "js/views/themes-cours-premium.js", "js/views/examen-blanc-complet.js",
+    "js/views/ambiance-sons.js", "js/views/maitrise.js", "js/views/aquarium-vivant.js",
+    "js/views/hors-ligne-parcours.js", "js/views/confort-brevet-blanc.js", "js/views/mises-en-situation.js",
+    "js/views/questions-variees.js", "js/views/combats-epiques.js", "js/views/maitrise-lisible-boss.js",
+    "js/views/simulateur-plongee.js", "js/views/rangs-situations.js", "js/views/rendu-jeu-video.js",
+    "js/views/formules-sigles-notes.js", "js/views/quiz-varies.js", "js/views/plongee-par-cours.js", "js/views/mise-en-scene.js",
+    "js/views/corrections-lisibles.js", "js/views/faune.js", "js/views/about.js",
+    // Textes de l'interface
     "locales/fr.js",
-    "content/fr/worlds.js", "content/fr/decouverte.js", "content/fr/n1.js", "content/fr/n2.js", "content/fr/rifap.js", "content/fr/e1.js", "content/fr/n3.js", "content/fr/n4.js", "content/fr/cards.js", "content/fr/computer.js",
-    "content/fr/scenarios.js", "content/fr/generators.js", "content/fr/generators-niveaux.js", "content/fr/diagrams.js", "content/fr/progress.js",
-    "content/fr/aquarium.js", "content/fr/companions.js", "content/fr/methods.js", "content/fr/glossary.js", "content/fr/aventures.js", "content/fr/pitfalls.js", "content/fr/help.js", "content/fr/complements-cours.js", "content/fr/cursus.js", "content/fr/deep-n3.js", "content/fr/deep-n4.js", "content/fr/deep-rifap-e1.js", "content/fr/diagrams-plus.js", "content/fr/audit-cours.js", "content/fr/briefing-defis-saison.js", "content/fr/structure-pedagogique.js", "content/fr/illustrations-animees.js", "content/fr/recherche-synonymes.js", "content/fr/textes-carte-jeux-boss.js", "content/fr/textes-serie-club.js", "content/fr/n3-plus.js", "content/fr/n4-plus.js", "content/fr/e1-plus.js", "content/fr/e2-plus.js", "content/fr/rifap-nx-plus.js", "content/fr/n2-ordi.js", "content/fr/cours-enrichis.js", "content/fr/questions-complementaires.js", "content/fr/audit-qcm.js", "content/fr/aventures-audit.js", "content/fr/aventures-par-role.js", "content/fr/boss-quests.js", "content/fr/procs.js", "content/fr/sigles.js", "content/fr/mises-en-situation.js", "content/fr/chasse-erreurs.js", "content/fr/aventure-plongee-guidee.js", "content/fr/audit-qcm-indices.js", "content/fr/simulateur-missions.js", "content/fr/rangs-situations.js", "content/fr/aventures-n2-wahou.js", "content/fr/aventures-sites-roles.js", "content/fr/boss-epic.js", "content/fr/mise-en-scene.js", "content/fr/boss-fights.js", "content/fr/quiz-varies.js", "content/fr/quiz-multi.js", "content/fr/audit-quiz-varies.js", "content/fr/complements-cours-n2.js", "content/fr/situ-n2.js", "content/fr/situ-niveaux.js", "content/fr/situ-plus-a.js", "content/fr/situ-plus-b.js", "content/fr/situ-plus-c.js", "content/fr/faune.js",
+    // Contenus (mondes, cours, questions, aventures, jeux) : toujours chargés avant app.js
+    "content/fr/worlds.js", "content/fr/decouverte.js", "content/fr/n1.js", "content/fr/n2.js",
+    "content/fr/rifap.js", "content/fr/e1.js", "content/fr/n3.js", "content/fr/n4.js", "content/fr/cards.js",
+    "content/fr/computer.js", "content/fr/scenarios.js", "content/fr/generators.js",
+    "content/fr/generators-niveaux.js", "content/fr/diagrams.js", "content/fr/progress.js", "content/fr/aquarium.js",
+    "content/fr/companions.js", "content/fr/methods.js", "content/fr/glossary.js", "content/fr/aventures.js",
+    "content/fr/pitfalls.js", "content/fr/help.js", "content/fr/complements-cours.js", "content/fr/cursus.js",
+    "content/fr/deep-n3.js", "content/fr/deep-n4.js", "content/fr/deep-rifap-e1.js", "content/fr/diagrams-plus.js",
+    "content/fr/audit-cours.js", "content/fr/briefing-defis-saison.js", "content/fr/structure-pedagogique.js",
+    "content/fr/illustrations-animees.js", "content/fr/recherche-synonymes.js",
+    "content/fr/textes-carte-jeux-boss.js", "content/fr/textes-serie-club.js", "content/fr/n3-plus.js",
+    "content/fr/n4-plus.js", "content/fr/e1-plus.js", "content/fr/e2-plus.js", "content/fr/rifap-nx-plus.js",
+    "content/fr/n2-ordi.js", "content/fr/cours-enrichis.js", "content/fr/questions-complementaires.js",
+    "content/fr/audit-qcm.js", "content/fr/aventures-audit.js", "content/fr/aventures-par-role.js",
+    "content/fr/boss-quests.js", "content/fr/procs.js", "content/fr/sigles.js", "content/fr/mises-en-situation.js",
+    "content/fr/chasse-erreurs.js", "content/fr/aventure-plongee-guidee.js", "content/fr/audit-qcm-indices.js",
+    "content/fr/simulateur-missions.js", "content/fr/rangs-situations.js", "content/fr/aventures-n2-wahou.js",
+    "content/fr/aventures-sites-roles.js", "content/fr/boss-epic.js", "content/fr/mise-en-scene.js",
+    "content/fr/boss-fights.js", "content/fr/quiz-varies.js", "content/fr/quiz-multi.js",
+    "content/fr/audit-quiz-varies.js", "content/fr/complements-cours-n2.js", "content/fr/plongee-cours-n2.js",
+    "content/fr/plongee-cours-niveaux.js", "content/fr/plongee-cours-plus-a.js", "content/fr/plongee-cours-plus-b.js",
+    "content/fr/plongee-cours-plus-c.js", "content/fr/faune.js",
+    // Démarrage
     "js/app.js"
   ]
 };

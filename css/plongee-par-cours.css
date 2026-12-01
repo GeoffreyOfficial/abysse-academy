@@ -1,5 +1,5 @@
 /* =====================================================================
-   Abysse Academy 2.18 · mises en situation animées (js/views/situ.js)
+   Abysse Academy 2.18 · mises en situation animées (js/views/plongee-par-cours.js)
    ===================================================================== */
 .situ{margin:var(--sp-4) 0 var(--sp-5);border:1px solid var(--line-soft);border-radius:var(--r-lg);background:var(--surface-2);overflow:hidden;position:relative}
 .situ-head{display:flex;flex-direction:column;gap:2px;padding:14px 16px 10px;border-bottom:1px solid var(--line-soft)}

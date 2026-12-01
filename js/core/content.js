@@ -70,7 +70,7 @@
 
   /* 2.18 : mises en situation animées dans les cours.
      {id, m (module), title, ctx, team, shore, marks, noP, noT, patm, steps:[{t, d, h, p, why, hud, mood}], retenir, defi, before}
-     Le cours reçoit un intertitre « En plongée » et le schéma interactif (js/views/situ.js).
+     Le cours reçoit un intertitre « En plongée » et le schéma interactif (js/views/plongee-par-cours.js).
      before : texte d'un passage du cours avant lequel insérer (sinon à la fin de l'essentiel). */
   C.situs = []; C.situById = {};
   C.situ = def => {

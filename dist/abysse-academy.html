@@ -2885,7 +2885,7 @@ html.in-session .sx-stage{height:clamp(220px,calc(100dvh - 210px),700px)}
 @media (min-width:700px){.sx-stage,html.in-session .sx-stage{height:clamp(220px,calc(100dvh - 260px),680px)}}
 
 /* 2.15.2 : écran de plongée toujours entier (la hauteur exacte de la mer est posée
-   en JS, voir fit() dans v212.js). Titre sur une ligne, pause toujours à droite. */
+   en JS, voir fit() dans simulateur-plongee.js). Titre sur une ligne, pause toujours à droite. */
 .pagehead.sx-head{flex-wrap:nowrap;margin-bottom:var(--sp-2)}
 .sx-head .sx-ttl{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal;text-wrap:nowrap}
 .sx-head .sx-pbtn{flex:none}
@@ -4025,9 +4025,9 @@ button.nb-refbtn:hover>span{text-decoration:underline}
 .mx-ok li{margin:.15rem 0}
 .chip.mx-cross{font-weight:700}
 
-/* css/mises-en-situation.css */
+/* css/plongee-par-cours.css */
 /* =====================================================================
-   Abysse Academy 2.18 · mises en situation animées (js/views/situ.js)
+   Abysse Academy 2.18 · mises en situation animées (js/views/plongee-par-cours.js)
    ===================================================================== */
 .situ{margin:var(--sp-4) 0 var(--sp-5);border:1px solid var(--line-soft);border-radius:var(--r-lg);background:var(--surface-2);overflow:hidden;position:relative}
 .situ-head{display:flex;flex-direction:column;gap:2px;padding:14px 16px 10px;border-bottom:1px solid var(--line-soft)}
@@ -4507,7 +4507,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.30.1";
+  AA.VERSION = "2.30.2";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -4907,7 +4907,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
 
   /* 2.18 : mises en situation animées dans les cours.
      {id, m (module), title, ctx, team, shore, marks, noP, noT, patm, steps:[{t, d, h, p, why, hud, mood}], retenir, defi, before}
-     Le cours reçoit un intertitre « En plongée » et le schéma interactif (js/views/situ.js).
+     Le cours reçoit un intertitre « En plongée » et le schéma interactif (js/views/plongee-par-cours.js).
      before : texte d'un passage du cours avant lequel insérer (sinon à la fin de l'essentiel). */
   C.situs = []; C.situById = {};
   C.situ = def => {
@@ -17767,7 +17767,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   if (Q.examHard) { const eh0 = Q.examHard; Q.examHard = q => eh0(q) + (q && (cross(q) || q.type === "multi") ? 2 : 0); }
 })();
 
-/* js/views/situ.js */
+/* js/views/plongee-par-cours.js */
 /* =====================================================================
    Abysse Academy 2.18 · mises en situation animées dans les cours
    Une plongée réaliste racontée étape par étape : la mer en coupe, la
@@ -33278,10 +33278,10 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   });
 })();
 
-/* content/fr/situ-n2.js */
+/* content/fr/plongee-cours-n2.js */
 /* =====================================================================
    Abysse Academy 2.18 · contenu FR · Mises en situation N2
-   Une plongée réaliste par cours, racontée étape par étape (js/views/situ.js).
+   Une plongée réaliste par cours, racontée étape par étape (js/views/plongee-par-cours.js).
    Les valeurs d'ordinateur sont réalistes mais fictives : on ne les utilise
    jamais comme table. Les profondeurs, pressions et calculs sont exacts.
    ===================================================================== */
@@ -33508,7 +33508,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   });
 })();
 
-/* content/fr/situ-niveaux.js */
+/* content/fr/plongee-cours-niveaux.js */
 /* =====================================================================
    Abysse Academy 2.18 · contenu FR · Mises en situation des autres niveaux
    Découverte, N1, RIFAP, Nitrox, N3, N4, initiateur (E1) et E2.
@@ -33679,7 +33679,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   });
 })();
 
-/* content/fr/situ-plus-a.js */
+/* content/fr/plongee-cours-plus-a.js */
 /* =====================================================================
    Abysse Academy 2.21 · contenu FR · Mises en situation (suite)
    Découverte, N1, RIFAP, Nitrox : une plongée animée pour chaque cours.
@@ -33897,7 +33897,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   });
 })();
 
-/* content/fr/situ-plus-b.js */
+/* content/fr/plongee-cours-plus-b.js */
 /* =====================================================================
    Abysse Academy 2.21 · contenu FR · Mises en situation (suite)
    N3 et N4 : une plongée animée pour chaque cours.
@@ -34150,7 +34150,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
   });
 })();
 
-/* content/fr/situ-plus-c.js */
+/* content/fr/plongee-cours-plus-c.js */
 /* =====================================================================
    Abysse Academy 2.21 · contenu FR · Mises en situation (fin)
    E1 (initiateur) et E2 : une séance animée pour chaque cours.
