@@ -1084,6 +1084,37 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
       }
       ok(!cut.length, "simulateur : mer, pause et boutons du bas visibles sans défiler sur toutes les hauteurs" + (cut.length ? " — coupés : " + cut.join(", ") : ""));
     }],
+    ["Calculatrice dans les exemples et les aventures (2.26)", async () => {
+      for (const [w, h] of [[390, 844], [1440, 900]]) { const { ctx, p } = await newPage(b, w, h); await p.goto(URL); await seed(p);
+        await p.evaluate(() => { location.hash = "#/lesson/archimede/essentiel"; }); await p.waitForSelector("#exbox #excalc");
+        await p.click("#excalc"); await p.waitForSelector("#divecalc");
+        const q0 = await p.evaluate(() => [document.getElementById("dcqt").textContent, document.querySelector("#exbox .ex-q").textContent]);
+        ok(q0[0] && q0[0] === q0[1], w + " px : exemple pas à pas, la calculatrice s’ouvre avec l’énoncé rappelé");
+        for (const k of ["9", "0", "÷", "2", "="]) await p.click(`#divecalc [data-k="${k}"]`);
+        await p.click("#dcfold"); const mini = await p.evaluate(() => { const d = document.getElementById("divecalc"), r = d.getBoundingClientRect(), tb = document.querySelector("#tabbar nav").getBoundingClientRect();
+          return { mini: d.classList.contains("mini"), pill: document.getElementById("dcpill").textContent, small: r.height < 90, above: innerWidth >= 1024 || r.bottom <= tb.top + 1 }; });
+        ok(mini.mini && mini.pill === "45" && mini.small && mini.above, w + " px : réduite en pastille qui garde le résultat, au-dessus des onglets");
+        await p.click("#exnew"); await p.click("#dcmini");
+        const r2 = await p.evaluate(() => ({ res: document.getElementById("dcres").textContent, q: document.getElementById("dcqt").textContent === document.querySelector("#exbox .ex-q").textContent, ex: !!document.querySelector("#exbox .ex-q") }));
+        ok(r2.res === "45" && r2.q && r2.ex, w + " px : « Un autre exemple » met l’énoncé à jour sans perdre le calcul");
+        const fit = await p.waitForFunction(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dc-h")) > 200, null, { timeout: 3000 }).then(() => true, () => false);
+        ok(fit, w + " px : place réservée sous la page tant que la calculatrice est ouverte");
+        await p.click("#dcx"); await p.click("#excalc"); ok(await p.evaluate(() => document.getElementById("dcres").textContent === "45"), w + " px : fermer puis rouvrir garde la saisie");
+        const typed = await p.evaluate(() => { const i = document.createElement("input"); i.id = "awNum"; document.body.appendChild(i); i.focus(); return true; });
+        await p.keyboard.type("7"); ok(await p.evaluate(() => document.getElementById("dcres").textContent === "45" && document.getElementById("awNum").value === "7"), w + " px : taper dans un champ n’écrit pas dans la calculatrice");
+        await p.evaluate(() => { document.getElementById("awNum").value = ""; AA.calc._show(); document.getElementById("dcins").click(); });
+        ok(await p.evaluate(() => document.getElementById("awNum").value === "45"), w + " px : « Mettre ce résultat dans la réponse » remplit aussi la réponse d’une aventure");
+        await ctx.close(); }
+      { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
+        await p.evaluate(() => { AA.S.unlockAll = true; AA.S.profile.awMode = "explo"; AA.store.save(true); location.hash = "#/story/n2-moines"; });
+        await p.waitForSelector("#awGo"); await p.click("#awGo"); await p.waitForSelector("#awCalc [data-calc]");
+        await p.click("#awCalc [data-calc]"); await p.waitForSelector("#divecalc");
+        for (const k of ["2", "×", "1", "5", "="]) await p.click(`#divecalc [data-k="${k}"]`);
+        const r = await p.evaluate(() => ({ q: document.getElementById("dcqt").textContent.length > 10, ins: !document.getElementById("dcins").hidden }));
+        await p.click("#dcins"); const v = await p.evaluate(() => [document.getElementById("awNum").value, !document.getElementById("divecalc")]);
+        ok(r.q && r.ins && v[0] === "30" && v[1], "aventure : calcul à taper, calculatrice avec l’énoncé, résultat mis dans la réponse");
+        await ctx.close(); }
+    }],
     ["Faune et flore en photo (2.25)", async () => {
       { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
         await p.evaluate(() => { location.hash = "#/lesson/environnement/essentiel"; }); await p.waitForSelector(".lesson-body .fau-strip .fau-card img");

@@ -82,6 +82,8 @@ Les modules s’affichent dans l’ordre où ils sont déclarés. Un module s’
 - `computer.js` : l’écran (`scr`) puis une question.
 - `generators.js` : une fonction `make` qui fabrique un calcul avec `M(question, réponse, [leurres], unité, explication, décimales)`.
 
+Calculatrice (2.26) : n’importe quel bouton `data-calc data-calc-q="énoncé"` ouvre `AA.calc` avec l’énoncé rappelé ; « Mettre ce résultat dans la réponse » remplit `#numv` (quiz) ou `#awNum` (aventure).
+
 ## Trophées et quêtes
 
 Dans `content/fr/progress.js`. Les conditions sont déclaratives, par exemple `{ k: "stars", m: "pa20", n: 2 }` ou `{ k: "worldStars", w: "n2", n: "all" }`. La liste complète est dans `js/core/game.js`, fonction `G.cond`.

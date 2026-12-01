@@ -2559,7 +2559,7 @@ details.dg-row>summary .grow{min-width:0}
 .dc-b{position:absolute;bottom:-12px;width:8px;height:8px;border-radius:50%;border:1.5px solid rgba(230,246,251,.6);animation:dcbub 6s ease-in infinite}
 .dc-b.b1{left:12%}.dc-b.b2{left:38%;animation-delay:-2s;width:6px;height:6px}.dc-b.b3{left:66%;animation-delay:-4s}.dc-b.b4{left:88%;animation-delay:-1s;width:5px;height:5px}
 @keyframes dcbub{to{transform:translateY(-480px);opacity:0}}
-.dc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.dc-top b{display:flex;gap:6px;align-items:center;font:700 var(--fs-sm) var(--font-display,inherit)}
+.dc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.dc-top b{display:flex;align-items:center;gap:6px;align-items:center;font:700 var(--fs-sm) var(--font-display,inherit)}
 .dc-top svg{width:18px;height:18px}.dc-top .iconbtn{color:#E6F6FB}
 .dc-lcd{display:grid;gap:2px;padding:10px 12px;border-radius:14px;background:#0B1E14;border:2px solid #2E4A3A;box-shadow:inset 0 0 18px rgba(120,255,170,.12);font-family:var(--font-mono,ui-monospace,monospace);color:#8CF5B4;text-align:right;margin-bottom:10px;min-width:0}
 .dc-expr{font-size:.8rem;opacity:.8;overflow-wrap:anywhere;min-height:1.1em}.dc-res{font-size:1.9rem;font-weight:700;line-height:1.1;overflow-wrap:anywhere}
@@ -2572,6 +2572,27 @@ details.dg-row>summary .grow{min-width:0}
 .dcalc.bubbleup .dc-res{animation:dcpop .35s ease-out}@keyframes dcpop{50%{transform:scale(1.08)}}
 .reduce-motion .dc-fish,.reduce-motion .dc-b{animation:none}
 @media (min-width:900px){.dcalc{right:24px;bottom:24px}}
+/* 2.26 · calculette partout : exemples pas à pas, aventures ; énoncé rappelé, panneau réductible */
+.ex-tryrow,.aw-calcrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:0}
+.aw-calcrow label{flex:1 1 10rem;min-width:0}
+.dc-mini{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;border-radius:12px;padding:2px 4px}
+.dc-mini:focus-visible{outline:2px solid var(--primary)}
+.dc-pill{display:none;font:700 1rem var(--font-mono,ui-monospace,monospace);color:#8CF5B4;background:#0B1E14;border:1px solid #2E4A3A;border-radius:999px;padding:2px 10px;max-width:9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dc-fold svg{transform:rotate(90deg);transition:transform .2s}
+.dc-qbox{display:grid;gap:2px;margin:0 0 8px;padding:6px 10px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid rgba(190,240,250,.18);font-size:.8rem;line-height:1.35;max-height:6.4em;overflow:auto}
+.dc-ql{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.dcalc.mini{width:auto;max-width:calc(100vw - 24px);padding:8px 10px;overflow:hidden}
+.dcalc.mini .dc-sea,.dcalc.mini .dc-qbox,.dcalc.mini .dc-lcd,.dcalc.mini .dc-keys,.dcalc.mini #dcins{display:none}
+.dcalc.mini .dc-top{margin:0;gap:6px}.dcalc.mini .dc-pill{display:inline-block}.dcalc.mini .dc-fold svg{transform:rotate(-90deg)}
+html.dc-on #view{margin-bottom:var(--dc-h,0px)}
+.dcalc.mini .dc-tt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.dcalc.mini .dc-pill{max-width:min(12rem,52vw)}
+/* Téléphone : au-dessus de la barre d'onglets (cachée en quiz, combat, aventure). */
+@media not all and (min-width:1024px){@media not all and (min-width:700px) and (max-height:520px){
+  body:not(.immersive) .dcalc{bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + 10px);max-height:calc(100vh - var(--tabbar-h) - env(safe-area-inset-bottom,0px) - 20px)}
+  body:not(.immersive) #view{scroll-padding-bottom:var(--dc-h,0px)}}}
+@media (max-width:420px){.dcalc:not(.mini) .dc-k{min-height:40px}.dcalc:not(.mini) .dc-keys{gap:6px}.dcalc:not(.mini) .dc-res{font-size:1.6rem}}
+@media (max-height:620px){.dcalc:not(.mini) .dc-sea{display:none}.dcalc:not(.mini) .dc-k{min-height:36px}}
 /* 2.9 · poissons premium */
 .tank .aq-fish.aq-live{filter:drop-shadow(0 10px 8px rgba(0,8,20,.35)) drop-shadow(0 0 1px rgba(255,255,255,.15))}
 .tank .aq-fish.aq-live.far{filter:drop-shadow(0 6px 5px rgba(0,8,20,.25)) saturate(.75) brightness(.85);opacity:.88}
@@ -4456,7 +4477,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.25.0";
+  AA.VERSION = "2.26.0";
   AA.NAME = "Abysse Academy";
 
   /* Réglages de déploiement. googleClientId : identifiant client OAuth « Application Web »
@@ -6749,10 +6770,11 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
     const keys = exKeys(m), q = G.gen(u.pick(keys)); if (!q) { box.remove(); return; }
     const me = AA.quiz.methodFor(q);
     box.innerHTML = `<div class="row between"><span class="eyebrow">${AA.icon("bulb")} ${t("ex2.title")}</span>${AA.helpBtn("example")}</div>
-      <p class="ex-q">${u.esc(q.q)}</p><p class="xs muted" style="margin:0">${t("ex2.try")}</p>
+      <p class="ex-q">${u.esc(q.q)}</p><div class="ex-tryrow"><p class="xs muted" style="margin:0">${t("ex2.try")}</p><button class="chip dc-open" id="excalc" type="button" data-calc data-calc-q="${u.esc(q.q)}">${AA.icon("calc")} ${t("cx.open")}</button></div>
       <div class="ex-sol" hidden>${me ? `<ol class="ex-steps">${me.steps.map((s, i) => `<li style="--i:${i}">${s}</li>`).join("")}</ol>` : ""}
         <div class="callout ok"><span class="eyebrow">${t("ex2.result")}</span><b>${u.esc(q.c[q.a])}</b><p class="small" style="margin:6px 0 0">${u.esc(q.e)}</p></div>${me && me.tip ? `<p class="small"><b>${t("ex.fix")}</b> ${me.tip}</p>` : ""}</div>
       <div class="row"><button class="btn sm" id="exshow">${AA.icon("eye")} ${t("ex2.show")}</button><button class="btn ghost sm" id="exnew">${AA.icon("refresh")} ${t("ex2.other")}</button></div>`;
+    if (AA.calc && AA.calc._q) AA.calc._q(q.q);
     u.$("#exshow").onclick = () => { u.$(".ex-sol", box).hidden = false; u.$("#exshow").remove(); AA.fx.sfx.flip(); };
     u.$("#exnew").onclick = () => { AA.fx.sfx.tap(); box.classList.remove("swap"); void box.offsetWidth; box.classList.add("swap"); drawExample(m); };
   }
@@ -8959,7 +8981,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
 
   function calcHtml(n, c, fb) {
     const k = n.calc; fb = fb && !fb.to ? fb : null;
-    return `<form class="numin aw-calc" id="awCalc" autocomplete="off"><label for="awNum" class="small">${t("aw.calcL")}</label>
+    return `<form class="numin aw-calc" id="awCalc" autocomplete="off"><div class="aw-calcrow"><label for="awNum" class="small">${t("aw.calcL")}</label>${fb ? "" : `<button class="chip dc-open" type="button" data-calc data-calc-q="${esc([n.q, n.text].filter(Boolean).join(" — "))}">${AA.icon("calc")} ${t("cx.open")}</button>`}</div>
       <div class="numrow"><input id="awNum" type="text" inputmode="decimal" enterkeyhint="done" spellcheck="false" placeholder="${t("num.ph")}" ${fb ? `disabled value="${esc(fb.typed || "")}"` : ""}>${k.unit ? `<span class="unit">${esc(k.unit)}</span>` : ""}</div>
       ${fb ? `<div class="numres ${fb.ok ? "good" : "wrong"}">${AA.icon(fb.ok ? "check" : "x")}<span>${t("num.yours")} <b>${esc(fb.typed || "")} ${esc(k.unit || "")}</b></span></div>` : `<button class="btn block" type="submit" id="awCalcGo">${AA.icon("check")} ${t("num.go")}</button>`}
       ${k.hint && !fb && c.mode !== "expert" ? `<details class="aw-hint"><summary>${AA.icon("bulb")} ${t("aw.hint")}</summary><p class="small">${esc(k.hint)}</p></details>` : ""}</form>`;
@@ -14733,18 +14755,22 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   const KEYS = ["C", "(", ")", "÷", "7", "8", "9", "×", "4", "5", "6", "−", "1", "2", "3", "+", "0", ",", "⌫", "=", "√", "x²", "%", "Ans"];
   let expr = "", ans = null;
   const panel = () => document.getElementById("divecalc");
+  /* Champ de réponse à taper visible : quiz (#numv) ou aventure (#awNum). */
+  const target = () => ["numv", "awNum"].map(id => document.getElementById(id)).find(n => n && !n.disabled) || null;
   AA.calc = {
-    open() {
-      if (panel()) return;
+    open(o) {
+      o = o || {};
+      const cur = panel(); if (cur) { AA.calc._q(o.q); cur.classList.remove("mini"); AA.calc._fit(); return; }
       const p = document.createElement("section"); p.id = "divecalc"; p.className = "dcalc"; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", t("cx.title"));
       const fish = Array.from({ length: 5 }, (_, i) => `<span class="dc-fish f${i}">${AA.creature(["damsel", "wrasse", "fish", "bream", "damsel"][i], [["#F2C230", "#2B6FD6", "#F07A3A"], ["#E8763A", "#2BA8C8", "#F3C64A"], ["#C9D2D8", "#3A4650", "#9AA6AE"], ["#B8C4CC", "#14202A", "#8C9BA5"], ["#2BA8C8", "#1E3A46", "#F3C64A"]][i])}</span>`).join("");
       p.innerHTML = `<div class="dc-sea" aria-hidden="true">${fish}<i class="dc-b b1"></i><i class="dc-b b2"></i><i class="dc-b b3"></i><i class="dc-b b4"></i></div>
-        <div class="dc-top"><b>${AA.icon("calc")} ${t("cx.title")}</b><button class="iconbtn" id="dcx" aria-label="${t("cx.close")}">${AA.icon("close")}</button></div>
+        <div class="dc-top"><button class="dc-mini" id="dcmini" type="button" aria-label="${t("cx.min")}" aria-expanded="true"><b>${AA.icon("calc")} <span class="dc-tt">${t("cx.title")}</span></b><span class="dc-pill" id="dcpill"></span></button><span class="row" style="gap:4px;flex-wrap:nowrap"><button class="iconbtn dc-fold" id="dcfold" aria-label="${t("cx.min")}">${AA.icon("next")}</button><button class="iconbtn" id="dcx" aria-label="${t("cx.close")}">${AA.icon("close")}</button></span></div>
+        <div class="dc-qbox" id="dcq" hidden><span class="dc-ql">${t("cx.q")}</span><span id="dcqt"></span></div>
         <div class="dc-lcd" aria-live="polite"><span class="dc-expr" id="dcexpr">&nbsp;</span><span class="dc-res" id="dcres">0</span><span class="dc-unit">${t("cx.lcd")}</span></div>
         <div class="dc-keys">${KEYS.map(k => `<button class="dc-k ${/[0-9,]/.test(k) ? "n" : k === "=" ? "eq" : k === "C" ? "c" : "op"}" data-k="${k}">${k}</button>`).join("")}</div>
         <button class="btn block sm" id="dcins" hidden>${AA.icon("check")} ${t("cx.insert")}</button>`;
       document.body.appendChild(p);
-      const show = () => { const v = Q.calcEval(expr.replace(/Ans/g, ans == null ? "0" : "(" + ans + ")")); u.$("#dcexpr").textContent = expr ? expr : " "; u.$("#dcres").textContent = expr ? fmt(v) : fmt(ans == null ? 0 : ans); AA.calc._v = v; const nin = document.getElementById("numv"); u.$("#dcins").hidden = !(nin && !nin.disabled && (v != null || ans != null)); };
+      const show = () => { const v = Q.calcEval(expr.replace(/Ans/g, ans == null ? "0" : "(" + ans + ")")); u.$("#dcexpr").textContent = expr ? expr : " "; u.$("#dcres").textContent = expr ? fmt(v) : fmt(ans == null ? 0 : ans); u.$("#dcpill").textContent = u.$("#dcres").textContent; AA.calc._v = v; const nin = target(); u.$("#dcins").hidden = !(nin && !nin.disabled && (v != null || ans != null)); };
       p.addEventListener("click", e => {
         const b = e.target.closest("[data-k]"); if (!b) return; const k = b.dataset.k; fx.sfx && fx.sfx.tap && fx.sfx.tap();
         if (k === "C") expr = "";
@@ -14756,12 +14782,19 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
         show();
       });
       u.$("#dcx").onclick = () => AA.calc.close();
-      u.$("#dcins").onclick = () => { const v = expr ? AA.calc._v : ans, nin = document.getElementById("numv"); if (nin && v != null) { nin.value = fmt(v); nin.dispatchEvent(new Event("input", { bubbles: true })); try { nin.focus({ preventScroll: true }); } catch (e) {} AA.calc.close(); } };
+      u.$("#dcfold").onclick = () => { p.classList.add("mini"); u.$("#dcmini").setAttribute("aria-expanded", "false"); AA.calc._fit(); };
+      u.$("#dcmini").onclick = () => { const m = p.classList.toggle("mini"); u.$("#dcmini").setAttribute("aria-expanded", String(!m)); AA.calc._fit(); };
+      AA.calc._show = show; AA.calc._q(o.q);
+      u.$("#dcins").onclick = () => { const v = expr ? AA.calc._v : ans, nin = target(); if (nin && v != null) { nin.value = fmt(v); nin.dispatchEvent(new Event("input", { bubbles: true })); try { nin.focus({ preventScroll: true }); } catch (e) {} AA.calc.close(); } };
       addEventListener("keydown", AA.calc._key);
-      show();
+      show(); AA.calc._fit();
     },
-    close() { const p = panel(); if (p) p.remove(); removeEventListener("keydown", AA.calc._key); },
-    _key(e) { const p = panel(); if (!p || e.target.id === "numv") return; const map = { "/": "÷", "*": "×", "-": "−", "+": "+", Enter: "=", Backspace: "⌫", Escape: "x", ".": ",", ",": ",", "(": "(", ")": ")" }; const k = /^[0-9]$/.test(e.key) ? e.key : map[e.key]; if (!k) return; e.preventDefault(); if (k === "x") return AA.calc.close(); const b = p.querySelector(`[data-k="${k}"]`); if (b) b.click(); }
+    close() { const p = panel(); if (p) p.remove(); removeEventListener("keydown", AA.calc._key); AA.calc._fit(); },
+    /* Énoncé rappelé en haut de la calculette : on ne perd pas la question de vue. */
+    _q(q) { const b = document.getElementById("dcq"); if (!b) return; q = String(q || "").trim(); b.hidden = !q; u.$("#dcqt").textContent = q; if (AA.calc._show) AA.calc._show(); },
+    /* Place sous la page pour que la calculette ne cache jamais la fin de l'exemple. */
+    _fit() { requestAnimationFrame(() => { const p = panel(); document.documentElement.style.setProperty("--dc-h", p ? p.offsetHeight + 16 + "px" : "0px"); document.documentElement.classList.toggle("dc-on", !!p); }); },
+    _key(e) { const p = panel(); if (!p || p.classList.contains("mini") || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || "") || e.target.isContentEditable || e.ctrlKey || e.metaKey || e.altKey) return; const map = { "/": "÷", "*": "×", "-": "−", "+": "+", Enter: "=", Backspace: "⌫", Escape: "x", ".": ",", ",": ",", "(": "(", ")": ")" }; const k = /^[0-9]$/.test(e.key) ? e.key : map[e.key]; if (!k) return; e.preventDefault(); if (k === "x") return AA.calc.close(); const b = p.querySelector(`[data-k="${k}"]`); if (b) b.click(); }
   };
   /* Question qui demande un calcul : propositions chiffrées ou calcul généré. */
   Q.needsCalc = q => !!q && !q.proc && (!!q.calc || !!q.gen || (Q.canType && Q.canType(q) && /\d/.test(q.q || "")));
@@ -14771,7 +14804,7 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
     V.quiz.render = function (el, args) {
       const out = q0.call(this, el, args);
       try { const c = AA.ctx || {}, it = c.items && c.items[c.idx], h = u.$(".qhead", el);
-        if (it && h && Q.needsCalc(it.q) && c.mode !== "duel" && c.mode !== "rduel" && !u.$("#dcopen", el)) { h.insertAdjacentHTML("afterend", `<div class="qactions cx-row">${btn()}</div>`); u.$("#dcopen", el).onclick = () => AA.calc.open(); }
+        if (it && h && Q.needsCalc(it.q) && c.mode !== "duel" && c.mode !== "rduel" && !u.$("#dcopen", el)) { h.insertAdjacentHTML("afterend", `<div class="qactions cx-row">${btn()}</div>`); u.$("#dcopen", el).onclick = () => AA.calc.open({ q: it.q.q }); AA.calc._q(it.q.q); }
         else if (!it || !Q.needsCalc(it.q)) AA.calc.close();
       } catch (e) {}
       return out;
@@ -14781,9 +14814,11 @@ window.AA.FAUNE_IMG={"anemone":"data:image/webp;base64,UklGRv68AABXRUJQVlA4IPK8A
   new MutationObserver(() => {
     const box = document.getElementById("btQbox"); if (!box || u.$("#dcopen", box)) return;
     const b = GM && GM.battle && GM.battle(), qs = GM && GM.qs ? GM.qs() : [], q = b ? qs[b.i] : null;
-    if (q && Q.needsCalc(q)) { const h = u.$(".bt-q, h2, h3", box); (h || box.firstElementChild || box).insertAdjacentHTML("afterend", `<div class="qactions cx-row">${btn()}</div>`); u.$("#dcopen", box).onclick = () => AA.calc.open(); }
+    if (q && Q.needsCalc(q)) { const h = u.$(".bt-q, h2, h3", box); (h || box.firstElementChild || box).insertAdjacentHTML("afterend", `<div class="qactions cx-row">${btn()}</div>`); u.$("#dcopen", box).onclick = () => AA.calc.open({ q: q.q }); AA.calc._q(q.q); }
   }).observe(document.documentElement, { childList: true, subtree: true });
-  addEventListener("hashchange", () => { if (!/^#\/(quiz|boss|gardien)/.test(location.hash)) AA.calc.close(); });
+  addEventListener("hashchange", () => { if (!/^#\/(quiz|boss|gardien|story|lesson)/.test(location.hash)) AA.calc.close(); else AA.calc._q(""); });
+  /* 2.26 : tout bouton [data-calc] ouvre la calculette (exemples pas à pas, calculs d'aventure), avec l'énoncé. */
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-calc]"); if (!b) return; e.preventDefault(); AA.calc.open({ q: b.dataset.calcQ || "" }); });
 })();
 
 /* js/views/v29.js */
@@ -19405,7 +19440,7 @@ AA.i18n.add("fr", {
   "rd.you": "Tu es ici", "rd.pre": "Après {lv}", "rd.prog": "{r} cours lus sur {n}", "rd.branch": "En parallèle :",
   "rd.st.got": "Obtenu", "rd.st.next": "Prochaine étape", "rd.st.open": "Accessible", "rd.st.later": "Plus tard",
   "qm.eyebrow": "Aventure avant le boss", "qm.todo": "À vivre pour ouvrir le combat", "qm.resume": "En cours : reprends l’aventure", "qm.done": "Aventure terminée",
-  "cx.title": "Calculatrice", "cx.open": "Calculatrice", "cx.close": "Fermer la calculatrice", "cx.insert": "Mettre ce résultat dans la réponse", "cx.lcd": "ordi de plongée",
+  "cx.title": "Calculatrice", "cx.open": "Calculatrice", "cx.close": "Fermer la calculatrice", "cx.insert": "Mettre ce résultat dans la réponse", "cx.lcd": "ordi de plongée", "cx.min": "Réduire ou agrandir la calculatrice", "cx.q": "Énoncé",
   "dg.none": "Rien d’urgent : continue ton parcours et tes révisions du jour.", "dg.how": "Le tuteur regarde tes dernières réponses notion par notion : les erreurs qui se répètent, les calculs, ce que tu n’as pas revu depuis longtemps. Il propose l’action la plus utile pour chaque cas.",
   "dg.actT": "Voir ton diagnostic", "dg.actS": "Tes points faibles notion par notion, avec la cause probable",
   "dg.s.confusion": "Erreurs répétées", "dg.s.calc": "Calculs à reprendre", "dg.s.fragile": "Encore fragile", "dg.s.forgot": "En train de s’oublier", "dg.s.stale": "Solide, mais à rafraîchir", "dg.s.untested": "Pas encore testé", "dg.s.unread": "Cours pas encore lu", "dg.s.solid": "Solide",

@@ -696,7 +696,7 @@
 
   function calcHtml(n, c, fb) {
     const k = n.calc; fb = fb && !fb.to ? fb : null;
-    return `<form class="numin aw-calc" id="awCalc" autocomplete="off"><label for="awNum" class="small">${t("aw.calcL")}</label>
+    return `<form class="numin aw-calc" id="awCalc" autocomplete="off"><div class="aw-calcrow"><label for="awNum" class="small">${t("aw.calcL")}</label>${fb ? "" : `<button class="chip dc-open" type="button" data-calc data-calc-q="${esc([n.q, n.text].filter(Boolean).join(" — "))}">${AA.icon("calc")} ${t("cx.open")}</button>`}</div>
       <div class="numrow"><input id="awNum" type="text" inputmode="decimal" enterkeyhint="done" spellcheck="false" placeholder="${t("num.ph")}" ${fb ? `disabled value="${esc(fb.typed || "")}"` : ""}>${k.unit ? `<span class="unit">${esc(k.unit)}</span>` : ""}</div>
       ${fb ? `<div class="numres ${fb.ok ? "good" : "wrong"}">${AA.icon(fb.ok ? "check" : "x")}<span>${t("num.yours")} <b>${esc(fb.typed || "")} ${esc(k.unit || "")}</b></span></div>` : `<button class="btn block" type="submit" id="awCalcGo">${AA.icon("check")} ${t("num.go")}</button>`}
       ${k.hint && !fb && c.mode !== "expert" ? `<details class="aw-hint"><summary>${AA.icon("bulb")} ${t("aw.hint")}</summary><p class="small">${esc(k.hint)}</p></details>` : ""}</form>`;

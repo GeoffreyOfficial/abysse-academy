@@ -82,10 +82,11 @@
     const keys = exKeys(m), q = G.gen(u.pick(keys)); if (!q) { box.remove(); return; }
     const me = AA.quiz.methodFor(q);
     box.innerHTML = `<div class="row between"><span class="eyebrow">${AA.icon("bulb")} ${t("ex2.title")}</span>${AA.helpBtn("example")}</div>
-      <p class="ex-q">${u.esc(q.q)}</p><p class="xs muted" style="margin:0">${t("ex2.try")}</p>
+      <p class="ex-q">${u.esc(q.q)}</p><div class="ex-tryrow"><p class="xs muted" style="margin:0">${t("ex2.try")}</p><button class="chip dc-open" id="excalc" type="button" data-calc data-calc-q="${u.esc(q.q)}">${AA.icon("calc")} ${t("cx.open")}</button></div>
       <div class="ex-sol" hidden>${me ? `<ol class="ex-steps">${me.steps.map((s, i) => `<li style="--i:${i}">${s}</li>`).join("")}</ol>` : ""}
         <div class="callout ok"><span class="eyebrow">${t("ex2.result")}</span><b>${u.esc(q.c[q.a])}</b><p class="small" style="margin:6px 0 0">${u.esc(q.e)}</p></div>${me && me.tip ? `<p class="small"><b>${t("ex.fix")}</b> ${me.tip}</p>` : ""}</div>
       <div class="row"><button class="btn sm" id="exshow">${AA.icon("eye")} ${t("ex2.show")}</button><button class="btn ghost sm" id="exnew">${AA.icon("refresh")} ${t("ex2.other")}</button></div>`;
+    if (AA.calc && AA.calc._q) AA.calc._q(q.q);
     u.$("#exshow").onclick = () => { u.$(".ex-sol", box).hidden = false; u.$("#exshow").remove(); AA.fx.sfx.flip(); };
     u.$("#exnew").onclick = () => { AA.fx.sfx.tap(); box.classList.remove("swap"); void box.offsetWidth; box.classList.add("swap"); drawExample(m); };
   }

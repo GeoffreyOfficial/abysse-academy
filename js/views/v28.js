@@ -191,18 +191,22 @@
   const KEYS = ["C", "(", ")", "÷", "7", "8", "9", "×", "4", "5", "6", "−", "1", "2", "3", "+", "0", ",", "⌫", "=", "√", "x²", "%", "Ans"];
   let expr = "", ans = null;
   const panel = () => document.getElementById("divecalc");
+  /* Champ de réponse à taper visible : quiz (#numv) ou aventure (#awNum). */
+  const target = () => ["numv", "awNum"].map(id => document.getElementById(id)).find(n => n && !n.disabled) || null;
   AA.calc = {
-    open() {
-      if (panel()) return;
+    open(o) {
+      o = o || {};
+      const cur = panel(); if (cur) { AA.calc._q(o.q); cur.classList.remove("mini"); AA.calc._fit(); return; }
       const p = document.createElement("section"); p.id = "divecalc"; p.className = "dcalc"; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", t("cx.title"));
       const fish = Array.from({ length: 5 }, (_, i) => `<span class="dc-fish f${i}">${AA.creature(["damsel", "wrasse", "fish", "bream", "damsel"][i], [["#F2C230", "#2B6FD6", "#F07A3A"], ["#E8763A", "#2BA8C8", "#F3C64A"], ["#C9D2D8", "#3A4650", "#9AA6AE"], ["#B8C4CC", "#14202A", "#8C9BA5"], ["#2BA8C8", "#1E3A46", "#F3C64A"]][i])}</span>`).join("");
       p.innerHTML = `<div class="dc-sea" aria-hidden="true">${fish}<i class="dc-b b1"></i><i class="dc-b b2"></i><i class="dc-b b3"></i><i class="dc-b b4"></i></div>
-        <div class="dc-top"><b>${AA.icon("calc")} ${t("cx.title")}</b><button class="iconbtn" id="dcx" aria-label="${t("cx.close")}">${AA.icon("close")}</button></div>
+        <div class="dc-top"><button class="dc-mini" id="dcmini" type="button" aria-label="${t("cx.min")}" aria-expanded="true"><b>${AA.icon("calc")} <span class="dc-tt">${t("cx.title")}</span></b><span class="dc-pill" id="dcpill"></span></button><span class="row" style="gap:4px;flex-wrap:nowrap"><button class="iconbtn dc-fold" id="dcfold" aria-label="${t("cx.min")}">${AA.icon("next")}</button><button class="iconbtn" id="dcx" aria-label="${t("cx.close")}">${AA.icon("close")}</button></span></div>
+        <div class="dc-qbox" id="dcq" hidden><span class="dc-ql">${t("cx.q")}</span><span id="dcqt"></span></div>
         <div class="dc-lcd" aria-live="polite"><span class="dc-expr" id="dcexpr">&nbsp;</span><span class="dc-res" id="dcres">0</span><span class="dc-unit">${t("cx.lcd")}</span></div>
         <div class="dc-keys">${KEYS.map(k => `<button class="dc-k ${/[0-9,]/.test(k) ? "n" : k === "=" ? "eq" : k === "C" ? "c" : "op"}" data-k="${k}">${k}</button>`).join("")}</div>
         <button class="btn block sm" id="dcins" hidden>${AA.icon("check")} ${t("cx.insert")}</button>`;
       document.body.appendChild(p);
-      const show = () => { const v = Q.calcEval(expr.replace(/Ans/g, ans == null ? "0" : "(" + ans + ")")); u.$("#dcexpr").textContent = expr ? expr : " "; u.$("#dcres").textContent = expr ? fmt(v) : fmt(ans == null ? 0 : ans); AA.calc._v = v; const nin = document.getElementById("numv"); u.$("#dcins").hidden = !(nin && !nin.disabled && (v != null || ans != null)); };
+      const show = () => { const v = Q.calcEval(expr.replace(/Ans/g, ans == null ? "0" : "(" + ans + ")")); u.$("#dcexpr").textContent = expr ? expr : " "; u.$("#dcres").textContent = expr ? fmt(v) : fmt(ans == null ? 0 : ans); u.$("#dcpill").textContent = u.$("#dcres").textContent; AA.calc._v = v; const nin = target(); u.$("#dcins").hidden = !(nin && !nin.disabled && (v != null || ans != null)); };
       p.addEventListener("click", e => {
         const b = e.target.closest("[data-k]"); if (!b) return; const k = b.dataset.k; fx.sfx && fx.sfx.tap && fx.sfx.tap();
         if (k === "C") expr = "";
@@ -214,12 +218,19 @@
         show();
       });
       u.$("#dcx").onclick = () => AA.calc.close();
-      u.$("#dcins").onclick = () => { const v = expr ? AA.calc._v : ans, nin = document.getElementById("numv"); if (nin && v != null) { nin.value = fmt(v); nin.dispatchEvent(new Event("input", { bubbles: true })); try { nin.focus({ preventScroll: true }); } catch (e) {} AA.calc.close(); } };
+      u.$("#dcfold").onclick = () => { p.classList.add("mini"); u.$("#dcmini").setAttribute("aria-expanded", "false"); AA.calc._fit(); };
+      u.$("#dcmini").onclick = () => { const m = p.classList.toggle("mini"); u.$("#dcmini").setAttribute("aria-expanded", String(!m)); AA.calc._fit(); };
+      AA.calc._show = show; AA.calc._q(o.q);
+      u.$("#dcins").onclick = () => { const v = expr ? AA.calc._v : ans, nin = target(); if (nin && v != null) { nin.value = fmt(v); nin.dispatchEvent(new Event("input", { bubbles: true })); try { nin.focus({ preventScroll: true }); } catch (e) {} AA.calc.close(); } };
       addEventListener("keydown", AA.calc._key);
-      show();
+      show(); AA.calc._fit();
     },
-    close() { const p = panel(); if (p) p.remove(); removeEventListener("keydown", AA.calc._key); },
-    _key(e) { const p = panel(); if (!p || e.target.id === "numv") return; const map = { "/": "÷", "*": "×", "-": "−", "+": "+", Enter: "=", Backspace: "⌫", Escape: "x", ".": ",", ",": ",", "(": "(", ")": ")" }; const k = /^[0-9]$/.test(e.key) ? e.key : map[e.key]; if (!k) return; e.preventDefault(); if (k === "x") return AA.calc.close(); const b = p.querySelector(`[data-k="${k}"]`); if (b) b.click(); }
+    close() { const p = panel(); if (p) p.remove(); removeEventListener("keydown", AA.calc._key); AA.calc._fit(); },
+    /* Énoncé rappelé en haut de la calculette : on ne perd pas la question de vue. */
+    _q(q) { const b = document.getElementById("dcq"); if (!b) return; q = String(q || "").trim(); b.hidden = !q; u.$("#dcqt").textContent = q; if (AA.calc._show) AA.calc._show(); },
+    /* Place sous la page pour que la calculette ne cache jamais la fin de l'exemple. */
+    _fit() { requestAnimationFrame(() => { const p = panel(); document.documentElement.style.setProperty("--dc-h", p ? p.offsetHeight + 16 + "px" : "0px"); document.documentElement.classList.toggle("dc-on", !!p); }); },
+    _key(e) { const p = panel(); if (!p || p.classList.contains("mini") || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || "") || e.target.isContentEditable || e.ctrlKey || e.metaKey || e.altKey) return; const map = { "/": "÷", "*": "×", "-": "−", "+": "+", Enter: "=", Backspace: "⌫", Escape: "x", ".": ",", ",": ",", "(": "(", ")": ")" }; const k = /^[0-9]$/.test(e.key) ? e.key : map[e.key]; if (!k) return; e.preventDefault(); if (k === "x") return AA.calc.close(); const b = p.querySelector(`[data-k="${k}"]`); if (b) b.click(); }
   };
   /* Question qui demande un calcul : propositions chiffrées ou calcul généré. */
   Q.needsCalc = q => !!q && !q.proc && (!!q.calc || !!q.gen || (Q.canType && Q.canType(q) && /\d/.test(q.q || "")));
@@ -229,7 +240,7 @@
     V.quiz.render = function (el, args) {
       const out = q0.call(this, el, args);
       try { const c = AA.ctx || {}, it = c.items && c.items[c.idx], h = u.$(".qhead", el);
-        if (it && h && Q.needsCalc(it.q) && c.mode !== "duel" && c.mode !== "rduel" && !u.$("#dcopen", el)) { h.insertAdjacentHTML("afterend", `<div class="qactions cx-row">${btn()}</div>`); u.$("#dcopen", el).onclick = () => AA.calc.open(); }
+        if (it && h && Q.needsCalc(it.q) && c.mode !== "duel" && c.mode !== "rduel" && !u.$("#dcopen", el)) { h.insertAdjacentHTML("afterend", `<div class="qactions cx-row">${btn()}</div>`); u.$("#dcopen", el).onclick = () => AA.calc.open({ q: it.q.q }); AA.calc._q(it.q.q); }
         else if (!it || !Q.needsCalc(it.q)) AA.calc.close();
       } catch (e) {}
       return out;
@@ -239,7 +250,9 @@
   new MutationObserver(() => {
     const box = document.getElementById("btQbox"); if (!box || u.$("#dcopen", box)) return;
     const b = GM && GM.battle && GM.battle(), qs = GM && GM.qs ? GM.qs() : [], q = b ? qs[b.i] : null;
-    if (q && Q.needsCalc(q)) { const h = u.$(".bt-q, h2, h3", box); (h || box.firstElementChild || box).insertAdjacentHTML("afterend", `<div class="qactions cx-row">${btn()}</div>`); u.$("#dcopen", box).onclick = () => AA.calc.open(); }
+    if (q && Q.needsCalc(q)) { const h = u.$(".bt-q, h2, h3", box); (h || box.firstElementChild || box).insertAdjacentHTML("afterend", `<div class="qactions cx-row">${btn()}</div>`); u.$("#dcopen", box).onclick = () => AA.calc.open({ q: q.q }); AA.calc._q(q.q); }
   }).observe(document.documentElement, { childList: true, subtree: true });
-  addEventListener("hashchange", () => { if (!/^#\/(quiz|boss|gardien)/.test(location.hash)) AA.calc.close(); });
+  addEventListener("hashchange", () => { if (!/^#\/(quiz|boss|gardien|story|lesson)/.test(location.hash)) AA.calc.close(); else AA.calc._q(""); });
+  /* 2.26 : tout bouton [data-calc] ouvre la calculette (exemples pas à pas, calculs d'aventure), avec l'énoncé. */
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-calc]"); if (!b) return; e.preventDefault(); AA.calc.open({ q: b.dataset.calcQ || "" }); });
 })();
