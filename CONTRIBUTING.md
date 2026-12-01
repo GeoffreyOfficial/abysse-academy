@@ -50,6 +50,10 @@ Blocs utiles dans le HTML :
 
 Depuis 2.16, la mise en forme est automatique (`js/views/v216.js`) : dans `.formula`, une ligne par `<br>`, le membre de gauche avant `=` en couleur, `a/b` en fraction, `(L)`, `(bar)`, `(min)` en pastille d’unité, `(une condition en mots)` en petit ; dans `<pre>` d’un exemple, une étape par ligne, le dernier résultat mis en avant, une ligne qui commence par `→` = conclusion. Un sigle employé dans un texte doit être dans `content/fr/sigles.js` pour devenir cliquable.
 
+## Ajouter une espèce en photo
+
+Dans `content/fr/faune.js`, ajoute une entrée `{ id, n, sci, re, d, g, w, h, by, lic, url }` et sa photo `assets/faune/<id>.webp` (760 px de large, WebP qualité 60). La photo doit être sous licence libre (CC0, CC BY, CC BY-NC) avec son auteur et son lien. `re` liste les noms reconnus dans les textes, en minuscules (`"poulpes?|pieuvres?"`). Puis `python3 build.py`.
+
 ## Ajouter un module (un nouveau point sur la carte)
 
 ```js

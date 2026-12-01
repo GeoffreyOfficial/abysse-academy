@@ -65,7 +65,7 @@ write("index.html", HEAD.format(links=links, styles=styles, scripts=scripts))
 
 # 2. sw.js
 assets = ["./", "index.html", "manifest.webmanifest"] + [f"{f}?v={VERSION}" for f in FILES["css"] + FILES["js"]]
-assets += sorted(str(p.relative_to(ROOT)) for p in (ROOT / "assets").rglob("*") if p.is_file() and p.suffix in (".woff2", ".png", ".svg"))
+assets += sorted(str(p.relative_to(ROOT)) for p in (ROOT / "assets").rglob("*") if p.is_file() and p.suffix in (".woff2", ".png", ".svg", ".webp"))
 sw = (ROOT / "sw.template.js").read_text(encoding="utf-8").replace("__VERSION__", VERSION).replace("__ASSETS__", json.dumps(assets, indent=1))
 write("sw.js", sw)
 
@@ -81,6 +81,9 @@ for c in FILES["css"]:
     if c.endswith("fonts.css"): txt = font_inline(txt, (ROOT / c).parent)
     css += f"/* {c} */\n{txt}\n"
 js = "window.AA={BUNDLED:true};\n" + "".join(f"\n/* {j} */\n" + (ROOT / j).read_text(encoding="utf-8").replace("</script", "<\\/script") for j in FILES["js"])
+# Photos de faune et flore (2.25) : incluses dans la version un seul fichier.
+fau = {p.stem: "data:image/webp;base64," + base64.b64encode(p.read_bytes()).decode() for p in sorted((ROOT / "assets/faune").glob("*.webp"))}
+if fau: js = js.replace("window.AA={BUNDLED:true};\n", "window.AA={BUNDLED:true};\n/* assets/faune */\nwindow.AA.FAUNE_IMG=" + json.dumps(fau, separators=(",", ":")) + ";\n", 1)
 single = HEAD.format(links="", styles=f"<style>\n{css}</style>", scripts=f"<script>\n{js}\n</script>")
 p = write("dist/abysse-academy.html", single)
 # 4. dist/artifact.html : même contenu, sans squelette (la page claude.ai fournit doctype, head, body)

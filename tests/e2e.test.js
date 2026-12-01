@@ -16,7 +16,7 @@
 const http = require("http"), fs = require("fs"), path = require("path");
 let chromium; try { ({ chromium } = require("playwright")); } catch (e) { ({ chromium } = require("@playwright/test")); }
 const ROOT = path.resolve(__dirname, ".."), PORT = 8790, URL = `http://localhost:${PORT}/`;
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2" };
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split("?")[0]); if (p.endsWith("/")) p += "index.html";
   const f = path.join(ROOT, p); if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
@@ -1083,6 +1083,38 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         await ctx.close();
       }
       ok(!cut.length, "simulateur : mer, pause et boutons du bas visibles sans défiler sur toutes les hauteurs" + (cut.length ? " — coupés : " + cut.join(", ") : ""));
+    }],
+    ["Faune et flore en photo (2.25)", async () => {
+      { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
+        await p.evaluate(() => { location.hash = "#/lesson/environnement/essentiel"; }); await p.waitForSelector(".lesson-body .fau-strip .fau-card img");
+        const r = await p.evaluate(() => { const L = [...document.querySelectorAll(".lesson-body .fau")].map(x => x.dataset.fau), cards = [...document.querySelectorAll(".lesson-body .fau-card")].map(x => x.dataset.fauc);
+          return { L, cards, n: AA.content.faune.length, over: document.documentElement.scrollWidth > innerWidth + 1 }; });
+        ok(["posidonie", "gorgone", "merou", "nacre", "rascasse", "vive", "pelagie", "oursin", "murene"].every(id => r.cards.includes(id)) && ["gorgone", "merou", "nacre", "rascasse", "vive", "pelagie", "oursin", "murene"].every(id => r.L.includes(id)), "cours Environnement : chaque espèce citée a sa vignette, et son nom devient un lien photo");
+        ok(!r.over, "bandes de photos : pas de défilement horizontal de la page");
+        const imgOk = await p.evaluate(() => Promise.all([...document.querySelectorAll(".lesson-body .fau-card img")].slice(0, 4).map(i => (i.scrollIntoView(), i.decode().then(() => i.naturalWidth > 200, () => false)))));
+        ok(imgOk.every(Boolean), "les photos se chargent");
+        await p.click('.lesson-body .fau-card[data-fauc="posidonie"]'); await p.waitForSelector(".fau-lb .fau-big img");
+        const lb = await p.evaluate(() => { const d = document.querySelector(".fau-lb"), r = d.querySelector(".fau-big img").getBoundingClientRect(); return { t: d.querySelector(".fau-t").textContent, cr: d.querySelector(".fau-cr").textContent, inView: r.top >= 0 && r.bottom <= innerHeight && r.right <= innerWidth + 1 }; });
+        ok(/Posidonie/.test(lb.t) && /Posidonia oceanica/.test(lb.t) && /Photo : .+ · CC/.test(lb.cr), "toucher une vignette : photo en grand, nom, nom latin, auteur et licence");
+        ok(lb.inView, "photo en grand entièrement à l’écran sur téléphone");
+        await p.click(".fau-lb [data-faun]"); await p.waitForTimeout(80);
+        ok(await p.evaluate(() => !/Posidonie/.test(document.querySelector(".fau-lb .fau-t").textContent)), "flèche « suivante » : espèce suivante");
+        await p.keyboard.press("Escape"); ok(await p.evaluate(() => !document.querySelector(".fau-lb")), "Échap ferme la photo");
+        await p.click('.lesson-body .fau[data-fau="gorgone"]'); await p.waitForSelector(".fau-lb .fau-big img");
+        ok(await p.evaluate(() => /Gorgone/.test(document.querySelector(".fau-lb .fau-t").textContent)), "toucher un nom dans le texte (« Gorgones ») : sa photo");
+        await p.keyboard.press("Escape");
+        await p.click('.lesson-body .gl[data-gl="posidonie"]'); ok(await p.waitForSelector('.gl-sheet .fau-card[data-fauc="posidonie"]', { timeout: 5000 }).then(() => true, () => false), "fiche du glossaire « Posidonie » : sa photo sous la définition");
+        await p.keyboard.press("Escape");
+        ok(await p.evaluate(() => { const t = document.createElement("div"); t.className = "feedback"; t.innerHTML = "<p>Une douleur vive, de vive voix, aux vives-eaux. Rascasse, vive : épines. La vive est enfouie.</p>"; document.body.appendChild(t); AA.faune.link(t); const n = t.querySelectorAll('.fau[data-fau="vive"]').length, r = t.querySelector('.fau[data-fau="rascasse"]'); t.remove(); return n === 1 && !!r; }), "« vive » adjectif n’est pas pris pour le poisson");
+        await p.evaluate(() => { location.hash = "#/faune"; }); await p.waitForSelector(".fau-grid .fau-card");
+        ok(await p.evaluate(() => document.querySelectorAll(".fau-grid .fau-card").length === AA.content.faune.length), "écran « Faune et flore en photo » : toutes les espèces");
+        await ctx.close(); }
+      { const { ctx, p } = await newPage(b, 1440, 900); await p.goto(URL); await seed(p);
+        await p.evaluate(() => { location.hash = "#/lesson/n1-milieu/essentiel"; }); await p.waitForSelector(".lesson-body .fau-card");
+        await p.click(".lesson-body .fau-card"); await p.waitForSelector(".fau-lb .fau-big img");
+        ok(await p.evaluate(() => { const r = document.querySelector(".fau-lb .fau-big img").getBoundingClientRect(); return r.width > 400 && r.bottom <= innerHeight; }), "PC : vignette du cours N1 agrandie, grande et entière");
+        await p.click(".fau-lb", { position: { x: 5, y: 5 } }); ok(await p.evaluate(() => !document.querySelector(".fau-lb")), "clic à côté : la photo se ferme");
+        await ctx.close(); }
     }],
     ["Formules, sigles et notes (2.16)", async () => {
       /* Formules : blocs mis en forme, fractions, calculs des exemples. */
