@@ -658,11 +658,27 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         const hpS = f.hp; await right(); await p.waitForTimeout(100); f = await F();
         ok(f.hp === hpS && f.shield <= 1, "boss : la carapace encaisse d’abord les coups");
         await nextT();
-        /* Mirage : la réponse qui brille. */
-        const mir = await p.evaluate(() => { const X = AA.games.bossFight(); X.turns[X.i].atk = "mirage"; const q = X.qs[X.i], wr = q.c.map((_, k) => k).filter(k => k !== q.a); X.turns[X.i].lure = wr[0]; document.querySelector("#bxCh").innerHTML = ""; return wr[0]; });
-        await p.evaluate(() => AA.router.refresh()); await p.waitForSelector(".bt-c.bx-lure");
-        const air0 = (await F()).air; await p.click(`.bt-c[data-ci="${mir}"]`); await p.waitForTimeout(50);
-        ok(air0 - (await F()).air >= 59 && /Piège/.test(await p.textContent("#btFb")), "boss : mirage, tomber dans le piège double les dégâts");
+        /* 2.23 · Eau trouble (remplace le mirage, qui aidait) : réponses cachées, découvertes une à une au hasard. */
+        const mk = () => p.evaluate(() => { const X = AA.games.bossFight(), tr = X.turns[X.i]; tr.atk = "trouble"; tr.mud = AA.u.shuffle(tr.ord.slice()); tr.at = tr.mud.map((_, k) => .14 + k * .36 / Math.max(1, tr.mud.length - 1)); tr.clear = []; tr.off = null; X.grace = 999999; X.left = tr.time; document.querySelector("#bxCh").innerHTML = ""; });
+        for (let i = 0; i < 4 && (await F()).proc; i++) { await right(); await nextT(); }
+        await mk(); await p.evaluate(() => AA.router.refresh()); await p.waitForSelector(".bt-c.bx-mud");
+        ok(await p.evaluate(() => { const X = AA.games.bossFight(), n = document.querySelectorAll(".bt-c").length; return n > 1 && document.querySelectorAll(".bt-c.bx-mud").length === n && !document.querySelector(".bx-lure") && /trouble/i.test(document.querySelector(".bx-atk").textContent + X.turns[X.i].atk); }), "boss : eau trouble, toutes les réponses cachées au départ, aucune mise en avant");
+        await p.evaluate(() => { const X = AA.games.bossFight(), tr = X.turns[X.i]; X.grace = 0; X.left = Math.round(tr.time * .84); });
+        await p.waitForFunction(() => document.querySelectorAll(".bt-c.bx-mud").length === document.querySelectorAll(".bt-c").length - 1, null, { timeout: 3000 });
+        ok(await p.evaluate(() => { const tr = AA.games.bossFight().turns[AA.games.bossFight().i], b = document.querySelector(".bt-c:not(.bx-mud)"); return +b.dataset.ci === tr.mud[0]; }), "boss : eau trouble, les réponses se découvrent dans l’ordre tiré au hasard");
+        const blindCi = await p.evaluate(() => { const X = AA.games.bossFight(), q = X.qs[X.i]; X.grace = 999999; const h = [...document.querySelectorAll(".bt-c.bx-mud")].map(b => +b.dataset.ci), w = h.find(c => c !== q.a); return w == null ? -9 : w; });
+        if (blindCi >= 0) {
+          const air0 = (await F()).air; await p.click(`.bt-c[data-ci="${blindCi}"]`); await p.waitForTimeout(50);
+          ok(air0 - (await F()).air >= 59 && /aveugle/.test(await p.textContent("#btFb")) && !(await p.$(".bt-c.bx-mud")), "boss : eau trouble, répondre faux à l’aveugle double les dégâts, puis tout se découvre");
+          await nextT();
+        }
+        /* Attendre d'y voir clair : bonne réponse = « sang-froid ». */
+        for (let i = 0; i < 4 && (await F()).proc; i++) { await right(); await nextT(); }
+        await mk(); await p.evaluate(() => AA.router.refresh()); await p.waitForSelector(".bt-c.bx-mud");
+        await p.evaluate(() => { const X = AA.games.bossFight(), tr = X.turns[X.i]; X.grace = 0; X.left = Math.round(tr.time * .45); });
+        await p.waitForFunction(() => !document.querySelector(".bt-c.bx-mud"), null, { timeout: 3000 });
+        await right(); await p.waitForSelector("#btFb .callout");
+        ok(/Sang-froid|Carapace|carapace/.test(await p.textContent("#btFb")) && await p.evaluate(() => AA.games.bossFight().st.dodged >= 1), "boss : eau trouble, attendre d’y voir clair puis répondre juste");
         await nextT();
         /* Jusqu'à la victoire (procédures et calculs compris). */
         for (let i = 0; i < 40 && !(await p.$(".bt-res")); i++) { if ((await F() || {}).done) break; await right(); await nextT(); }

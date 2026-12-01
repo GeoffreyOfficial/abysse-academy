@@ -7,14 +7,15 @@
    - 3 phases calquées sur une plongée (descente, fond, remontée) ou une
      séance (RIFAP, initiateur, E2), avec cinématique et réplique ;
    - attaques annoncées (on voit venir l'attaque, comme un vrai boss) :
-     piège « fausse bonne réponse », narcose (réponses floues qui changent
+     eau trouble (réponses cachées qui se découvrent une à une dans un
+     ordre imprévisible : répondre à l'aveugle coûte double), narcose (réponses floues qui changent
      de place), courant (chrono très court), essoufflement (air qui file),
      procédure d'urgence à remettre dans l'ordre, calcul sous pression,
      charge ultime, régénération quand il lui reste peu de PV ;
    - carapace en phase 2 (il faut la briser, elle se reforme si tu te
      trompes), combos et coups critiques ;
-   - équipement limité : lampe (élimine une mauvaise réponse, dissipe le
-     mirage) et octopus du binôme (+50 bar, une fois) ;
+   - équipement limité : lampe (élimine une mauvaise réponse, perce l'eau
+     trouble) et octopus du binôme (+50 bar, une fois) ;
    - rang S / A / B / C selon la précision et l'air restant.
    Gardiens (mini-boss) : moteur 2.2 inchangé (js/views/v22.js).
    Données : content/fr/boss-fights.js. Mêmes enregistrements que
@@ -42,7 +43,9 @@
   };
   const ATK = {
     bite: { ic: "swords", hurt: 25, tm: 1, col: "#FF4D6D", n: "Attaque", d: "Réponds juste avant la fin du chrono." },
-    mirage: { ic: "eye", hurt: 30, tm: 1, col: "#FFC94D", n: "Mirage", d: "Il fait briller une réponse. Piège ou vérité ? Tomber dans le panneau double les dégâts." },
+    /* 2.23 : remplace le « mirage » (une réponse qui brillait, presque toujours fausse : on l'éliminait, c'était une aide).
+       L'eau trouble ne dit rien : l'ordre où les réponses se découvrent est tiré au hasard, la bonne peut arriver la première ou la dernière. */
+    trouble: { ic: "eye", hurt: 30, tm: 1.15, col: "#C9A26B", n: "Eau trouble", d: "Il soulève le fond : les réponses se découvrent une à une, dans le désordre. Répondre à l'aveugle et se tromper double les dégâts." },
     narcose: { ic: "brain", hurt: 35, tm: 1, col: "#B57BFF", n: "Narcose", d: "Les réponses se brouillent puis changent de place. Garde la tête froide." },
     courant: { ic: "wave", hurt: 30, tm: .55, col: "#4DD2FF", n: "Courant", d: "Chrono presque divisé par deux : décide vite." },
     souffle: { ic: "lungs", hurt: 25, tm: 1, drain: 2.5, col: "#7CF0B0", n: "Essoufflement", d: "Ton air file 2,5 fois plus vite. Stop, souffle, réfléchis." },
@@ -52,9 +55,9 @@
     last: { ic: "heart", hurt: 30, tm: .8, col: "#4DFF9A", n: "Dernier souffle", d: "Il lui reste peu de PV : si tu te trompes, il se soigne." }
   };
   const PAT = [
-    ["bite", "mirage", "bite", "courant", "souffle", "bite"],
-    ["narcose", "bite", "proc", "mirage", "narcose", "calc", "souffle"],
-    ["charge", "courant", "narcose", "proc", "mirage", "calc", "bite"]
+    ["bite", "trouble", "bite", "courant", "souffle", "bite"],
+    ["narcose", "bite", "proc", "trouble", "narcose", "calc", "souffle"],
+    ["charge", "courant", "narcose", "proc", "trouble", "calc", "bite"]
   ];
   const fightOf = wid => (C.bossFight || {})[wid] || {};
   const cfgOf = wid => DIFF[fightOf(wid).diff || 3];
@@ -96,7 +99,7 @@
   const nextQ = (X, atk) => {
     if (!X.pool.length) X.pool = sortPool(X.all);
     let k = 0;
-    if (/narcose|charge|courant|last|mirage/.test(atk)) { const j = X.pool.slice(0, 14).findIndex(q => SCEN.test(q.q)); if (j > 0) k = j; }
+    if (/narcose|charge|courant|last|trouble/.test(atk)) { const j = X.pool.slice(0, 14).findIndex(q => SCEN.test(q.q)); if (j > 0) k = j; }
     return X.pool.splice(k, 1)[0];
   };
   const genCalc = X => { if (!X.gens.length || !G.gen) return null; try { const q = G.gen(u.pick(X.gens)); return q && q.c && q.c.length > 1 ? q : null; } catch (e) { return null; } };
@@ -132,7 +135,8 @@
       turn.time = Math.round((flat.length * 5.5 + 12) * (X.cfg.time / 25)) * 1000;
     } else {
       turn.ord = u.shuffle(item.c.map((_, k) => k));
-      if (atk === "mirage") { const wr = item.c.map((_, k) => k).filter(k => k !== item.a); turn.lure = Math.random() < .7 && wr.length ? u.pick(wr) : item.a; }
+      /* Eau trouble : ordre de découverte au hasard, de 14 % à 50 % du chrono. */
+      if (atk === "trouble") { const n = turn.ord.length; turn.mud = u.shuffle(turn.ord.slice()); turn.at = turn.mud.map((_, k) => .14 + (n > 1 ? k * .36 / (n - 1) : 0)); turn.clear = []; }
       turn.time = Math.round(X.cfg.time * (ATK[atk].tm || 1) * (item.calc ? 1.7 : 1) * (String(item.q).length > 150 ? 1.2 : 1)) * 1000;
     }
     X.qs.push(item); X.turns.push(turn);
@@ -155,7 +159,7 @@
     const cfg = cfgOf(def.wid), gens = G.genKeys ? G.genKeys().filter(k => { const m = C.byId[C.generators[k].m]; return m && m.world === def.wid && T.isRead(m.id); }) : [];
     X = { def, cfg, fight: fightOf(def.wid), all, pool: sortPool(all), qs: [], turns: [], i: 0, hp: def.hp, air: cfg.air, shield: 0, shieldOn: false,
       combo: 0, maxCombo: 0, phase: 1, answers: [], picked: null, done: false, won: false, xp: 0, fresh: true, pat: [0, 0, 0], heals: 0, charged: false,
-      items: { lamp: 2, octo: 1 }, st: { traps: 0, dodged: 0, procs: 0, procOk: 0, crits: 0, slow: 0, heals: 0, shields: 0 },
+      items: { lamp: 2, octo: 1 }, st: { traps: 0, murk: 0, dodged: 0, procs: 0, procOk: 0, crits: 0, slow: 0, heals: 0, shields: 0 },
       procs: plain() ? [] : u.shuffle((C.procs || []).filter(p => p.world === def.wid && p.steps && p.steps.flat().length >= 4)), gens: plain() ? [] : gens,
       left: 0, grace: 2600 };
     makeTurn(X); X.left = turn().time;
@@ -200,9 +204,20 @@
       <div class="bx-timer" id="bxTimer" style="--ac:${a.col}"><i style="width:${Math.max(0, X.left / tr.time) * 100}%"></i></div>
       <p class="xs bx-sit">${esc(a.d)}</p>`;
   };
+  const hidden = (tr, ci) => tr.atk === "trouble" && !!tr.clear && !tr.clear.includes(ci);
+  const murky = tr => tr.atk === "trouble" && !!tr.clear && tr.clear.length < tr.ord.length;
+  /* Découvre la réponse ci sans reconstruire la liste (garde le focus et les clics). */
+  const unveil = (tr, ci, quiet) => {
+    if (!hidden(tr, ci)) return; tr.clear.push(ci);
+    const b = u.$(`.bt-c[data-ci="${ci}"]`); if (!b) return;
+    b.classList.remove("bx-mud"); b.removeAttribute("aria-label");
+    if (!quiet) { b.classList.add("bx-clear"); setTimeout(() => b.classList.remove("bx-clear"), 900); fx.sfx.tap && full() && fx.sfx.tap(); }
+    const ch = u.$("#bxCh"); if (ch) ch.classList.toggle("bx-murky", murky(tr));
+  };
   const choicesHtml = () => {
     const q = cur(), tr = turn();
-    return tr.ord.map((ci, k) => `<button class="choice bt-c ${tr.atk === "mirage" && ci === tr.lure && !tr.lit ? "bx-lure" : ""} ${tr.off === ci ? "bx-off" : ""}" data-ci="${ci}" ${tr.off === ci ? "disabled" : ""}><span class="kbd">${k + 1}</span><span class="grow">${esc(q.c[ci])}</span></button>`).join("");
+    return tr.ord.map((ci, k) => { const mud = hidden(tr, ci);
+      return `<button class="choice bt-c ${mud ? "bx-mud" : ""} ${tr.off === ci ? "bx-off" : ""}" data-ci="${ci}" ${tr.off === ci ? "disabled" : ""}${mud ? ` aria-label="Réponse ${k + 1} encore cachée par l'eau trouble"` : ""}><span class="kbd">${k + 1}</span><span class="grow">${esc(q.c[ci])}</span></button>`; }).join("");
   };
   const qPanel = () => {
     const q = cur(), tr = turn();
@@ -214,7 +229,7 @@
         ${tools(true)}<div id="btFb" aria-live="polite"></div></div>`;
     }
     return `<div class="bt-q bx-q bx-a-${tr.atk}" id="btQ">${head(tr)}<p class="xs muted bt-qn">${C.byId[q.m] ? esc(C.byId[q.m].title) : ""} · ${X.i + 1}</p><h2 class="bt-qt">${esc(q.q)}</h2>
-      <div class="bt-ch ${tr.atk === "narcose" ? "bx-narc" : tr.atk === "courant" ? "bx-cur" : ""}" id="bxCh">${choicesHtml()}</div>
+      <div class="bt-ch ${tr.atk === "narcose" ? "bx-narc" : tr.atk === "courant" ? "bx-cur" : tr.atk === "trouble" ? "bx-trb" + (murky(tr) ? " bx-murky" : "") : ""}" id="bxCh">${choicesHtml()}</div>
       ${tools(false)}<div id="btFb" aria-live="polite"></div></div>`;
   };
   const hud = () => {
@@ -248,6 +263,7 @@
     fly(A, "bx-tele", `<span class="xs">${esc(X.def.name)} prépare</span><b>${AA.icon(a.ic)} ${esc(atkName(X, tr.atk))}</b>`, 1900, `--ac:${a.col}`);
     if (boss) { boss.style.setProperty("--ac", a.col); boss.classList.remove("bx-charge"); void boss.offsetWidth; boss.classList.add("bx-charge"); setTimeout(() => boss.classList.remove("bx-charge"), 1500); }
     A.dataset.atk = tr.atk;
+    if (tr.atk === "trouble") fly(A, "bx-fx trouble bx-silt", "<i></i><i></i><i></i>", 2600);
     if (tr.atk === "charge") { A.classList.add("bx-dark"); setTimeout(() => A.classList.remove("bx-dark"), 1600); }
     if (tr.atk === "last") { fly(A, "bx-say", `<b>${esc(X.def.name)}</b><span>${esc(X.fight.last || "Il puise dans ses dernières forces !")}</span>`, 2600); }
     SND.warn(); fx.buzz && fx.buzz([30, 40, 30]);
@@ -268,6 +284,7 @@
       air();
       if (X.air <= 50 && ++beat % 11 === 0) SND.heart();
       if (tr.atk === "narcose" && !tr.swapped && X.left < tr.time * .6) swap();
+      if (tr.atk === "trouble" && murky(tr)) { const el = 1 - X.left / tr.time; tr.mud.forEach((ci, k) => { if (el >= tr.at[k]) unveil(tr, ci); }); }
       if (X.air <= 0) { X.air = 0; air(); return resolve(-3); }
       if (X.left <= 0) resolve(-2);
     }, 100);
@@ -294,15 +311,17 @@
     u.$$(".bx-tools").forEach(x => x.remove());
     u.$$(".bt-c").forEach(b => { b.disabled = true; const c = +b.dataset.ci; if (c === q.a) b.classList.add("good"); else if (c === ci) b.classList.add("bad"); });
     const fb = u.$("#btFb"); let msg = "";
-    if (tr.atk === "mirage") { if (tr.lure !== q.a) { if (ci === tr.lure) X.st.traps++; else if (ok) X.st.dodged++; } }
+    /* À l'aveugle : choisir alors qu'une réponse au moins est encore cachée. */
+    const blind = ci >= 0 && murky(tr);
+    if (tr.atk === "trouble") { X.st.murk++; if (ok) X.st.dodged++; else if (blind) X.st.traps++; tr.mud.forEach(c => unveil(tr, c, true)); }
     if (ok) {
       const r = hitBoss(tr, btn, fast);
       const xp = G.answerXp(q, prev, { mode: "boss", combo: X.combo }); X.xp += xp; G.addXp(xp, btn);
       msg = `<p class="callout ok bt-fb"><b>${r.label}</b>${q.e ? `<span class="small">${esc(q.e)}</span>` : ""}</p>`;
     } else {
-      const bait = tr.atk === "mirage" && ci === tr.lure && tr.lure !== q.a;
+      const bait = blind;
       const loss = hurtMe(tr, bait ? 2 : 1, ci);
-      const why = ci === -3 ? "Panne d'air !" : ci === -2 ? "Trop lent !" : bait ? "Piège ! Le boss t'a soufflé une fausse bonne réponse : dégâts doublés." : ci === -1 ? t("gm.dk") : "";
+      const why = ci === -3 ? "Panne d'air !" : ci === -2 ? "Trop lent !" : bait ? "Réponse à l'aveugle dans l'eau trouble : dégâts doublés. Attends d'y voir clair." : ci === -1 ? t("gm.dk") : "";
       msg = `<p class="callout warn bt-fb">${fbAtk(tr, loss, esc(why))}${tr.atk === "last" && X.healed ? `<span class="small"><b>Il se soigne : +${X.healed} PV.</b></span>` : ""}<span>${t("gm.answerWas", { a: esc(q.c[q.a]) })}</span>${q.e ? `<span class="small">${esc(q.e)}</span>` : ""}</p>`;
     }
     fb.innerHTML = msg; after(ok);
@@ -311,7 +330,7 @@
     X.combo++; X.maxCombo = Math.max(X.maxCombo, X.combo);
     let crit = X.combo >= 3 && X.combo % 3 === 0, dmg = crit ? 2 : 1, label = crit ? t("gm.crit") : t("gm.hit");
     if (tr.atk === "charge") { dmg = 2; crit = true; label = "Contre-attaque ! Tu as brisé sa charge."; }
-    else if (tr.atk === "mirage" && tr.lure !== cur().a) label = "Piège déjoué ! " + label;
+    else if (tr.atk === "trouble") label = "Sang-froid dans l'eau trouble ! " + label;
     else if (fast && X.phase === 3 && !crit) { dmg = 2; crit = true; label = "Réflexe éclair : coup critique !"; }
     if (crit) X.st.crits++;
     let shieldHit = false, broke = false;
@@ -482,8 +501,8 @@
     const dk = u.$("#btDk"); if (dk) dk.onclick = () => (cur().proc ? procEnd(false, -1) : answer(-1, dk));
     const lamp = u.$("#bxLamp"); if (lamp) lamp.onclick = () => {
       const tr = turn(), q = cur(); if (!X.items.lamp || X.picked != null || tr.off != null) return;
-      const wr = tr.ord.filter(ci => ci !== q.a); const off = tr.atk === "mirage" && tr.lure !== q.a ? tr.lure : u.pick(wr);
-      tr.off = off; tr.lit = true; X.items.lamp--; SND.lamp();
+      const wr = tr.ord.filter(ci => ci !== q.a); const off = u.pick(wr);
+      tr.off = off; if (tr.atk === "trouble") tr.clear = tr.ord.slice(); X.items.lamp--; SND.lamp();
       const ch = u.$("#bxCh"); if (ch) { ch.innerHTML = choicesHtml(); }
       lamp.innerHTML = `${AA.icon("bulb")} Lampe <b class="mono">×${X.items.lamp}</b>`; lamp.disabled = true; bindQ();
       const A = u.$("#btA"); if (A) fly(A, "bx-fx lamp", "<i></i>", 1000);
@@ -504,7 +523,7 @@
   const stars = n => `<span class="bx-stars" aria-label="Difficulté ${n} sur 4">${[1, 2, 3, 4].map(k => `<i class="${k <= n ? "on" : ""}">${AA.icon("star")}</i>`).join("")}</span>`;
   const briefing = def => {
     const f = fightOf(def.wid), cfg = cfgOf(def.wid), diff = f.diff || 3;
-    const kinds = ["mirage", cfg.narc ? "narcose" : "", "courant", "souffle", (C.procs || []).some(p => p.world === def.wid) ? "proc" : "", cfg.charge ? "charge" : "", "last"].filter(Boolean);
+    const kinds = ["trouble", cfg.narc ? "narcose" : "", "courant", "souffle", (C.procs || []).some(p => p.world === def.wid) ? "proc" : "", cfg.charge ? "charge" : "", "last"].filter(Boolean);
     return `<div class="bx-brief"><div class="row between"><p class="eyebrow">Briefing du combat</p>${stars(diff)}</div>
       <ol class="bx-phases">${[1, 2, 3].map(p => { const P = (f.phases || [])[p - 1] || { n: "Phase " + p, d: "" }; return `<li><span class="mono">${p}</span><b>${esc(P.n)}</b><small>${esc(P.d)}</small></li>`; }).join("")}</ol>
       <div class="bx-res-row"><span class="chip">${AA.icon("tank")} Air ${cfg.air} bar</span><span class="chip">${AA.icon("timer")} Chrono ${cfg.time} s</span><span class="chip">${AA.icon("bulb")} Lampe ×2</span><span class="chip">${AA.icon("users")} Octopus ×1</span>${cfg.shield ? `<span class="chip">${AA.icon("shield")} Carapace</span>` : ""}</div>
@@ -529,7 +548,7 @@
   const resultHtml = () => {
     const d = X.def, good = X.answers.filter(a => a.ok).length, pct = Math.round(good / Math.max(1, X.answers.length) * 100);
     const wrong = X.answers.filter(a => !a.ok), gaps = [...new Set(wrong.map(a => T.notionOf(a.q)).filter(n => n && T.isGap(n)))];
-    const traps = X.st.traps + X.st.dodged;
+    const murk = X.st.murk;
     return `<section class="card bt-res bx-result ${X.won ? "won" : "lost"}" style="--glow:${d.glow || "#FF4D6D"}">
       <div class="bt-res-art ${X.won ? "calm" : ""}">${X.won ? `<div class="bt-crown">${AA.icon("trophy")}</div>` : ""}<div class="bt-flip">${AA.creature(d.shape, d.colors, "bt-cr")}</div>${X.rank ? `<b class="bx-rank r-${X.rank}" title="Rang">${X.rank}</b>` : ""}</div>
       <p class="eyebrow">${esc(d.name)}</p><h1>${X.won ? t("gm.wonT") : t("gm.lostT")}</h1>
@@ -539,11 +558,11 @@
         <span><b class="mono">${Math.round(X.air)}</b><small>bar restants</small></span>
         <span><b class="mono">${X.maxCombo}</b><small>combo max</small></span>
         <span><b class="mono">${X.st.crits}</b><small>coups critiques</small></span>
-        ${traps ? `<span><b class="mono">${X.st.dodged}/${traps}</b><small>pièges déjoués</small></span>` : ""}
+        ${murk ? `<span><b class="mono">${X.st.dodged}/${murk}</b><small>eaux troubles traversées</small></span>` : ""}
         ${X.st.procs ? `<span><b class="mono">${X.st.procOk}/${X.st.procs}</b><small>urgences gérées</small></span>` : ""}
         ${X.st.slow ? `<span><b class="mono">${X.st.slow}</b><small>trop lent</small></span>` : ""}
       </div>
-      ${X.won ? `<p class="small muted">${X.rank === "S" ? "Rang S : précision et gestion de l'air dignes d'un moniteur." : "Rang S : 90 % de bonnes réponses et au moins 45 % d'air à l'arrivée."}</p>` : `<p class="small muted">Conseil : lis l'attaque annoncée, garde la lampe pour les mirages et l'octopus pour la phase 3.</p>`}
+      ${X.won ? `<p class="small muted">${X.rank === "S" ? "Rang S : précision et gestion de l'air dignes d'un moniteur." : "Rang S : 90 % de bonnes réponses et au moins 45 % d'air à l'arrivée."}</p>` : `<p class="small muted">Conseil : lis l'attaque annoncée, ne réponds pas à l'aveugle dans l'eau trouble, garde la lampe pour les questions qui te bloquent et l'octopus pour la phase 3.</p>`}
       <div class="stack"><button class="btn block" id="btAgain">${AA.icon("refresh")} ${t("gm.again")}</button>
       ${gaps[0] ? `<button class="btn ghost block" data-tufix="${gaps[0]}">${AA.icon("buoy")} ${t("gm.fixGap")}</button>` : ""}
       <a class="btn ghost block" href="#/${d.back}">${AA.icon("map")} ${t("gm.backMap")}</a><a class="btn ghost block" href="#/jeux/${d.wid}">${AA.icon("swords")} ${t("gm.backHub")}</a></div></section>

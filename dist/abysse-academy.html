@@ -3575,7 +3575,12 @@ html.reduce-motion .x3-snow{opacity:.25}
 @keyframes bxSpin{0%{transform:rotate(0) scale(.6);opacity:0}30%{opacity:1}100%{transform:rotate(300deg) scale(1.8);opacity:0}}
 .bx-fx.courant i{background:repeating-linear-gradient(175deg,transparent 0 22px,rgba(120,220,255,.55) 22px 24px,transparent 24px 48px);animation:bxStream 1.1s linear forwards}
 @keyframes bxStream{0%{transform:translateX(-60%);opacity:0}25%{opacity:1}100%{transform:translateX(60%);opacity:0}}
-.bx-fx.mirage i:first-child{background:radial-gradient(circle at 50% 50%,rgba(255,215,90,.6),transparent 60%);animation:bxFlash 1s ease-out forwards}
+/* 2.23 · eau trouble : nuage de sédiments soulevé par le boss */
+.bx-fx.trouble i{background:radial-gradient(60% 45% at 30% 85%,rgba(150,112,62,.75),transparent 70%),radial-gradient(55% 40% at 75% 90%,rgba(120,90,50,.7),transparent 70%);animation:bxSilt 1.4s ease-out forwards}
+.bx-fx.trouble i:nth-child(2){animation-delay:.15s;transform-origin:20% 100%}.bx-fx.trouble i:nth-child(3){animation-delay:.3s;transform-origin:80% 100%}
+.bx-fx.bx-silt i{animation-duration:2.6s}
+@keyframes bxSilt{0%{opacity:0;transform:translateY(30%) scale(.6)}35%{opacity:1}100%{opacity:0;transform:translateY(-25%) scale(1.5)}}
+.bx-arena[data-atk=trouble] .bx-murk{opacity:1;background:radial-gradient(130% 100% at 50% 100%,rgba(110,82,45,.55),rgba(20,14,6,.7))}
 .bx-fx.souffle i{background:radial-gradient(circle at 20% 80%,rgba(255,255,255,.0) 0 30%,rgba(124,240,176,.25) 31%,transparent 60%);animation:bxFlash 1.2s ease-out forwards}
 .bx-fx.bite i:first-child,.bx-fx.calc i:first-child{background:linear-gradient(120deg,transparent 45%,rgba(255,77,109,.9) 48%,transparent 51%),linear-gradient(120deg,transparent 55%,rgba(255,77,109,.7) 57%,transparent 60%);animation:bxClaw .7s ease-out forwards}
 @keyframes bxClaw{0%{clip-path:inset(0 100% 0 0)}50%{clip-path:inset(0 0 0 0);opacity:1}100%{opacity:0}}
@@ -3641,9 +3646,14 @@ html.reduce-motion .x3-snow{opacity:.25}
 .bx-tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:var(--sp-3)}
 .bx-tools .btn{min-width:0}
 .bx-tools b{font-size:11px;opacity:.8}
-.bt-c.bx-lure{position:relative;border-color:#ffc94d;box-shadow:0 0 0 1px #ffc94d,0 0 22px rgba(255,201,77,.45);animation:bxLure 1.6s ease-in-out infinite}
-.bt-c.bx-lure::after{content:"Le boss te souffle…";position:absolute;right:8px;top:3px;font-size:10px;font-weight:700;padding:1px 7px;border-radius:var(--r-pill);background:#ffc94d;color:#2b1a00;pointer-events:none}
-@keyframes bxLure{50%{box-shadow:0 0 0 1px #ffc94d,0 0 34px rgba(255,201,77,.7)}}
+.bt-c.bx-mud{position:relative;overflow:hidden;border-color:rgba(201,162,107,.45)}
+.bt-c.bx-mud .grow{visibility:hidden;max-height:1.45em;overflow:hidden;user-select:none}
+.bt-c.bx-mud::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(3px 3px at 18% 30%,rgba(255,235,200,.55),transparent),radial-gradient(2px 2px at 62% 70%,rgba(255,235,200,.5),transparent),radial-gradient(2px 2px at 84% 25%,rgba(255,235,200,.45),transparent),radial-gradient(120% 140% at 50% 50%,rgba(122,92,52,.9),rgba(70,50,26,.96));background-size:90px 60px,70px 50px,110px 70px,100% 100%;animation:bxMud 6s linear infinite}
+.bt-c.bx-mud::before{content:"Eau trouble…";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;font-size:12px;font-weight:700;letter-spacing:.04em;color:rgba(255,236,205,.8);pointer-events:none;white-space:nowrap}
+@keyframes bxMud{to{background-position:90px -60px,-70px 50px,110px -70px,0 0}}
+.bt-c.bx-clear{animation:bxClear .9s ease-out}
+@keyframes bxClear{0%{box-shadow:0 0 0 2px rgba(201,162,107,.9),0 0 24px rgba(201,162,107,.6)}100%{box-shadow:none}}
+.bt-c.bx-mud .kbd{position:relative;z-index:2}
 .bt-c.bx-off{opacity:.35;text-decoration:line-through}
 .bx-narc .bt-c .grow{animation:bxNarc 2.4s ease-in-out infinite}
 .bx-narc .bt-c:nth-child(2) .grow{animation-delay:-.6s}.bx-narc .bt-c:nth-child(3) .grow{animation-delay:-1.2s}.bx-narc .bt-c:nth-child(4) .grow{animation-delay:-1.8s}
@@ -3712,7 +3722,7 @@ html.reduce-motion .x3-snow{opacity:.25}
 html.reduce-motion .bx-arena *,html.reduce-motion .bx-arena,html.reduce-motion .bx-q *,html.reduce-motion .bx-result *{animation:none!important;transition:none!important}
 html.reduce-motion .bx-tele,html.reduce-motion .bx-phase,html.reduce-motion .bx-final,html.reduce-motion .bx-empty{opacity:1}
 html.reduce-motion .bx-fx,html.reduce-motion .bx-crack,html.reduce-motion .bx-shards{display:none}
-@media (prefers-reduced-motion:reduce){.bx-narc .bt-c .grow,.bx-cur .bt-c,.bx-shield,.bx-arena.ph3 .bt-boss .bt-flip{animation:none}}
+@media (prefers-reduced-motion:reduce){.bt-c.bx-mud::after,.bt-c.bx-clear,.bx-narc .bt-c .grow,.bx-cur .bt-c,.bx-shield,.bx-arena.ph3 .bt-boss .bt-flip{animation:none}}
 
 /* Ajustements de mise en page */
 .bx-st{display:flex;align-items:center;gap:8px}
@@ -4265,7 +4275,7 @@ window.AA={BUNDLED:true};
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.22.0";
+  AA.VERSION = "2.23.0";
   AA.NAME = "Abysse Academy";
 
   /* Réglages de déploiement. googleClientId : identifiant client OAuth « Application Web »
@@ -11962,14 +11972,15 @@ window.AA={BUNDLED:true};
    - 3 phases calquées sur une plongée (descente, fond, remontée) ou une
      séance (RIFAP, initiateur, E2), avec cinématique et réplique ;
    - attaques annoncées (on voit venir l'attaque, comme un vrai boss) :
-     piège « fausse bonne réponse », narcose (réponses floues qui changent
+     eau trouble (réponses cachées qui se découvrent une à une dans un
+     ordre imprévisible : répondre à l'aveugle coûte double), narcose (réponses floues qui changent
      de place), courant (chrono très court), essoufflement (air qui file),
      procédure d'urgence à remettre dans l'ordre, calcul sous pression,
      charge ultime, régénération quand il lui reste peu de PV ;
    - carapace en phase 2 (il faut la briser, elle se reforme si tu te
      trompes), combos et coups critiques ;
-   - équipement limité : lampe (élimine une mauvaise réponse, dissipe le
-     mirage) et octopus du binôme (+50 bar, une fois) ;
+   - équipement limité : lampe (élimine une mauvaise réponse, perce l'eau
+     trouble) et octopus du binôme (+50 bar, une fois) ;
    - rang S / A / B / C selon la précision et l'air restant.
    Gardiens (mini-boss) : moteur 2.2 inchangé (js/views/v22.js).
    Données : content/fr/boss-fights.js. Mêmes enregistrements que
@@ -11997,7 +12008,9 @@ window.AA={BUNDLED:true};
   };
   const ATK = {
     bite: { ic: "swords", hurt: 25, tm: 1, col: "#FF4D6D", n: "Attaque", d: "Réponds juste avant la fin du chrono." },
-    mirage: { ic: "eye", hurt: 30, tm: 1, col: "#FFC94D", n: "Mirage", d: "Il fait briller une réponse. Piège ou vérité ? Tomber dans le panneau double les dégâts." },
+    /* 2.23 : remplace le « mirage » (une réponse qui brillait, presque toujours fausse : on l'éliminait, c'était une aide).
+       L'eau trouble ne dit rien : l'ordre où les réponses se découvrent est tiré au hasard, la bonne peut arriver la première ou la dernière. */
+    trouble: { ic: "eye", hurt: 30, tm: 1.15, col: "#C9A26B", n: "Eau trouble", d: "Il soulève le fond : les réponses se découvrent une à une, dans le désordre. Répondre à l'aveugle et se tromper double les dégâts." },
     narcose: { ic: "brain", hurt: 35, tm: 1, col: "#B57BFF", n: "Narcose", d: "Les réponses se brouillent puis changent de place. Garde la tête froide." },
     courant: { ic: "wave", hurt: 30, tm: .55, col: "#4DD2FF", n: "Courant", d: "Chrono presque divisé par deux : décide vite." },
     souffle: { ic: "lungs", hurt: 25, tm: 1, drain: 2.5, col: "#7CF0B0", n: "Essoufflement", d: "Ton air file 2,5 fois plus vite. Stop, souffle, réfléchis." },
@@ -12007,9 +12020,9 @@ window.AA={BUNDLED:true};
     last: { ic: "heart", hurt: 30, tm: .8, col: "#4DFF9A", n: "Dernier souffle", d: "Il lui reste peu de PV : si tu te trompes, il se soigne." }
   };
   const PAT = [
-    ["bite", "mirage", "bite", "courant", "souffle", "bite"],
-    ["narcose", "bite", "proc", "mirage", "narcose", "calc", "souffle"],
-    ["charge", "courant", "narcose", "proc", "mirage", "calc", "bite"]
+    ["bite", "trouble", "bite", "courant", "souffle", "bite"],
+    ["narcose", "bite", "proc", "trouble", "narcose", "calc", "souffle"],
+    ["charge", "courant", "narcose", "proc", "trouble", "calc", "bite"]
   ];
   const fightOf = wid => (C.bossFight || {})[wid] || {};
   const cfgOf = wid => DIFF[fightOf(wid).diff || 3];
@@ -12051,7 +12064,7 @@ window.AA={BUNDLED:true};
   const nextQ = (X, atk) => {
     if (!X.pool.length) X.pool = sortPool(X.all);
     let k = 0;
-    if (/narcose|charge|courant|last|mirage/.test(atk)) { const j = X.pool.slice(0, 14).findIndex(q => SCEN.test(q.q)); if (j > 0) k = j; }
+    if (/narcose|charge|courant|last|trouble/.test(atk)) { const j = X.pool.slice(0, 14).findIndex(q => SCEN.test(q.q)); if (j > 0) k = j; }
     return X.pool.splice(k, 1)[0];
   };
   const genCalc = X => { if (!X.gens.length || !G.gen) return null; try { const q = G.gen(u.pick(X.gens)); return q && q.c && q.c.length > 1 ? q : null; } catch (e) { return null; } };
@@ -12087,7 +12100,8 @@ window.AA={BUNDLED:true};
       turn.time = Math.round((flat.length * 5.5 + 12) * (X.cfg.time / 25)) * 1000;
     } else {
       turn.ord = u.shuffle(item.c.map((_, k) => k));
-      if (atk === "mirage") { const wr = item.c.map((_, k) => k).filter(k => k !== item.a); turn.lure = Math.random() < .7 && wr.length ? u.pick(wr) : item.a; }
+      /* Eau trouble : ordre de découverte au hasard, de 14 % à 50 % du chrono. */
+      if (atk === "trouble") { const n = turn.ord.length; turn.mud = u.shuffle(turn.ord.slice()); turn.at = turn.mud.map((_, k) => .14 + (n > 1 ? k * .36 / (n - 1) : 0)); turn.clear = []; }
       turn.time = Math.round(X.cfg.time * (ATK[atk].tm || 1) * (item.calc ? 1.7 : 1) * (String(item.q).length > 150 ? 1.2 : 1)) * 1000;
     }
     X.qs.push(item); X.turns.push(turn);
@@ -12110,7 +12124,7 @@ window.AA={BUNDLED:true};
     const cfg = cfgOf(def.wid), gens = G.genKeys ? G.genKeys().filter(k => { const m = C.byId[C.generators[k].m]; return m && m.world === def.wid && T.isRead(m.id); }) : [];
     X = { def, cfg, fight: fightOf(def.wid), all, pool: sortPool(all), qs: [], turns: [], i: 0, hp: def.hp, air: cfg.air, shield: 0, shieldOn: false,
       combo: 0, maxCombo: 0, phase: 1, answers: [], picked: null, done: false, won: false, xp: 0, fresh: true, pat: [0, 0, 0], heals: 0, charged: false,
-      items: { lamp: 2, octo: 1 }, st: { traps: 0, dodged: 0, procs: 0, procOk: 0, crits: 0, slow: 0, heals: 0, shields: 0 },
+      items: { lamp: 2, octo: 1 }, st: { traps: 0, murk: 0, dodged: 0, procs: 0, procOk: 0, crits: 0, slow: 0, heals: 0, shields: 0 },
       procs: plain() ? [] : u.shuffle((C.procs || []).filter(p => p.world === def.wid && p.steps && p.steps.flat().length >= 4)), gens: plain() ? [] : gens,
       left: 0, grace: 2600 };
     makeTurn(X); X.left = turn().time;
@@ -12155,9 +12169,20 @@ window.AA={BUNDLED:true};
       <div class="bx-timer" id="bxTimer" style="--ac:${a.col}"><i style="width:${Math.max(0, X.left / tr.time) * 100}%"></i></div>
       <p class="xs bx-sit">${esc(a.d)}</p>`;
   };
+  const hidden = (tr, ci) => tr.atk === "trouble" && !!tr.clear && !tr.clear.includes(ci);
+  const murky = tr => tr.atk === "trouble" && !!tr.clear && tr.clear.length < tr.ord.length;
+  /* Découvre la réponse ci sans reconstruire la liste (garde le focus et les clics). */
+  const unveil = (tr, ci, quiet) => {
+    if (!hidden(tr, ci)) return; tr.clear.push(ci);
+    const b = u.$(`.bt-c[data-ci="${ci}"]`); if (!b) return;
+    b.classList.remove("bx-mud"); b.removeAttribute("aria-label");
+    if (!quiet) { b.classList.add("bx-clear"); setTimeout(() => b.classList.remove("bx-clear"), 900); fx.sfx.tap && full() && fx.sfx.tap(); }
+    const ch = u.$("#bxCh"); if (ch) ch.classList.toggle("bx-murky", murky(tr));
+  };
   const choicesHtml = () => {
     const q = cur(), tr = turn();
-    return tr.ord.map((ci, k) => `<button class="choice bt-c ${tr.atk === "mirage" && ci === tr.lure && !tr.lit ? "bx-lure" : ""} ${tr.off === ci ? "bx-off" : ""}" data-ci="${ci}" ${tr.off === ci ? "disabled" : ""}><span class="kbd">${k + 1}</span><span class="grow">${esc(q.c[ci])}</span></button>`).join("");
+    return tr.ord.map((ci, k) => { const mud = hidden(tr, ci);
+      return `<button class="choice bt-c ${mud ? "bx-mud" : ""} ${tr.off === ci ? "bx-off" : ""}" data-ci="${ci}" ${tr.off === ci ? "disabled" : ""}${mud ? ` aria-label="Réponse ${k + 1} encore cachée par l'eau trouble"` : ""}><span class="kbd">${k + 1}</span><span class="grow">${esc(q.c[ci])}</span></button>`; }).join("");
   };
   const qPanel = () => {
     const q = cur(), tr = turn();
@@ -12169,7 +12194,7 @@ window.AA={BUNDLED:true};
         ${tools(true)}<div id="btFb" aria-live="polite"></div></div>`;
     }
     return `<div class="bt-q bx-q bx-a-${tr.atk}" id="btQ">${head(tr)}<p class="xs muted bt-qn">${C.byId[q.m] ? esc(C.byId[q.m].title) : ""} · ${X.i + 1}</p><h2 class="bt-qt">${esc(q.q)}</h2>
-      <div class="bt-ch ${tr.atk === "narcose" ? "bx-narc" : tr.atk === "courant" ? "bx-cur" : ""}" id="bxCh">${choicesHtml()}</div>
+      <div class="bt-ch ${tr.atk === "narcose" ? "bx-narc" : tr.atk === "courant" ? "bx-cur" : tr.atk === "trouble" ? "bx-trb" + (murky(tr) ? " bx-murky" : "") : ""}" id="bxCh">${choicesHtml()}</div>
       ${tools(false)}<div id="btFb" aria-live="polite"></div></div>`;
   };
   const hud = () => {
@@ -12203,6 +12228,7 @@ window.AA={BUNDLED:true};
     fly(A, "bx-tele", `<span class="xs">${esc(X.def.name)} prépare</span><b>${AA.icon(a.ic)} ${esc(atkName(X, tr.atk))}</b>`, 1900, `--ac:${a.col}`);
     if (boss) { boss.style.setProperty("--ac", a.col); boss.classList.remove("bx-charge"); void boss.offsetWidth; boss.classList.add("bx-charge"); setTimeout(() => boss.classList.remove("bx-charge"), 1500); }
     A.dataset.atk = tr.atk;
+    if (tr.atk === "trouble") fly(A, "bx-fx trouble bx-silt", "<i></i><i></i><i></i>", 2600);
     if (tr.atk === "charge") { A.classList.add("bx-dark"); setTimeout(() => A.classList.remove("bx-dark"), 1600); }
     if (tr.atk === "last") { fly(A, "bx-say", `<b>${esc(X.def.name)}</b><span>${esc(X.fight.last || "Il puise dans ses dernières forces !")}</span>`, 2600); }
     SND.warn(); fx.buzz && fx.buzz([30, 40, 30]);
@@ -12223,6 +12249,7 @@ window.AA={BUNDLED:true};
       air();
       if (X.air <= 50 && ++beat % 11 === 0) SND.heart();
       if (tr.atk === "narcose" && !tr.swapped && X.left < tr.time * .6) swap();
+      if (tr.atk === "trouble" && murky(tr)) { const el = 1 - X.left / tr.time; tr.mud.forEach((ci, k) => { if (el >= tr.at[k]) unveil(tr, ci); }); }
       if (X.air <= 0) { X.air = 0; air(); return resolve(-3); }
       if (X.left <= 0) resolve(-2);
     }, 100);
@@ -12249,15 +12276,17 @@ window.AA={BUNDLED:true};
     u.$$(".bx-tools").forEach(x => x.remove());
     u.$$(".bt-c").forEach(b => { b.disabled = true; const c = +b.dataset.ci; if (c === q.a) b.classList.add("good"); else if (c === ci) b.classList.add("bad"); });
     const fb = u.$("#btFb"); let msg = "";
-    if (tr.atk === "mirage") { if (tr.lure !== q.a) { if (ci === tr.lure) X.st.traps++; else if (ok) X.st.dodged++; } }
+    /* À l'aveugle : choisir alors qu'une réponse au moins est encore cachée. */
+    const blind = ci >= 0 && murky(tr);
+    if (tr.atk === "trouble") { X.st.murk++; if (ok) X.st.dodged++; else if (blind) X.st.traps++; tr.mud.forEach(c => unveil(tr, c, true)); }
     if (ok) {
       const r = hitBoss(tr, btn, fast);
       const xp = G.answerXp(q, prev, { mode: "boss", combo: X.combo }); X.xp += xp; G.addXp(xp, btn);
       msg = `<p class="callout ok bt-fb"><b>${r.label}</b>${q.e ? `<span class="small">${esc(q.e)}</span>` : ""}</p>`;
     } else {
-      const bait = tr.atk === "mirage" && ci === tr.lure && tr.lure !== q.a;
+      const bait = blind;
       const loss = hurtMe(tr, bait ? 2 : 1, ci);
-      const why = ci === -3 ? "Panne d'air !" : ci === -2 ? "Trop lent !" : bait ? "Piège ! Le boss t'a soufflé une fausse bonne réponse : dégâts doublés." : ci === -1 ? t("gm.dk") : "";
+      const why = ci === -3 ? "Panne d'air !" : ci === -2 ? "Trop lent !" : bait ? "Réponse à l'aveugle dans l'eau trouble : dégâts doublés. Attends d'y voir clair." : ci === -1 ? t("gm.dk") : "";
       msg = `<p class="callout warn bt-fb">${fbAtk(tr, loss, esc(why))}${tr.atk === "last" && X.healed ? `<span class="small"><b>Il se soigne : +${X.healed} PV.</b></span>` : ""}<span>${t("gm.answerWas", { a: esc(q.c[q.a]) })}</span>${q.e ? `<span class="small">${esc(q.e)}</span>` : ""}</p>`;
     }
     fb.innerHTML = msg; after(ok);
@@ -12266,7 +12295,7 @@ window.AA={BUNDLED:true};
     X.combo++; X.maxCombo = Math.max(X.maxCombo, X.combo);
     let crit = X.combo >= 3 && X.combo % 3 === 0, dmg = crit ? 2 : 1, label = crit ? t("gm.crit") : t("gm.hit");
     if (tr.atk === "charge") { dmg = 2; crit = true; label = "Contre-attaque ! Tu as brisé sa charge."; }
-    else if (tr.atk === "mirage" && tr.lure !== cur().a) label = "Piège déjoué ! " + label;
+    else if (tr.atk === "trouble") label = "Sang-froid dans l'eau trouble ! " + label;
     else if (fast && X.phase === 3 && !crit) { dmg = 2; crit = true; label = "Réflexe éclair : coup critique !"; }
     if (crit) X.st.crits++;
     let shieldHit = false, broke = false;
@@ -12437,8 +12466,8 @@ window.AA={BUNDLED:true};
     const dk = u.$("#btDk"); if (dk) dk.onclick = () => (cur().proc ? procEnd(false, -1) : answer(-1, dk));
     const lamp = u.$("#bxLamp"); if (lamp) lamp.onclick = () => {
       const tr = turn(), q = cur(); if (!X.items.lamp || X.picked != null || tr.off != null) return;
-      const wr = tr.ord.filter(ci => ci !== q.a); const off = tr.atk === "mirage" && tr.lure !== q.a ? tr.lure : u.pick(wr);
-      tr.off = off; tr.lit = true; X.items.lamp--; SND.lamp();
+      const wr = tr.ord.filter(ci => ci !== q.a); const off = u.pick(wr);
+      tr.off = off; if (tr.atk === "trouble") tr.clear = tr.ord.slice(); X.items.lamp--; SND.lamp();
       const ch = u.$("#bxCh"); if (ch) { ch.innerHTML = choicesHtml(); }
       lamp.innerHTML = `${AA.icon("bulb")} Lampe <b class="mono">×${X.items.lamp}</b>`; lamp.disabled = true; bindQ();
       const A = u.$("#btA"); if (A) fly(A, "bx-fx lamp", "<i></i>", 1000);
@@ -12459,7 +12488,7 @@ window.AA={BUNDLED:true};
   const stars = n => `<span class="bx-stars" aria-label="Difficulté ${n} sur 4">${[1, 2, 3, 4].map(k => `<i class="${k <= n ? "on" : ""}">${AA.icon("star")}</i>`).join("")}</span>`;
   const briefing = def => {
     const f = fightOf(def.wid), cfg = cfgOf(def.wid), diff = f.diff || 3;
-    const kinds = ["mirage", cfg.narc ? "narcose" : "", "courant", "souffle", (C.procs || []).some(p => p.world === def.wid) ? "proc" : "", cfg.charge ? "charge" : "", "last"].filter(Boolean);
+    const kinds = ["trouble", cfg.narc ? "narcose" : "", "courant", "souffle", (C.procs || []).some(p => p.world === def.wid) ? "proc" : "", cfg.charge ? "charge" : "", "last"].filter(Boolean);
     return `<div class="bx-brief"><div class="row between"><p class="eyebrow">Briefing du combat</p>${stars(diff)}</div>
       <ol class="bx-phases">${[1, 2, 3].map(p => { const P = (f.phases || [])[p - 1] || { n: "Phase " + p, d: "" }; return `<li><span class="mono">${p}</span><b>${esc(P.n)}</b><small>${esc(P.d)}</small></li>`; }).join("")}</ol>
       <div class="bx-res-row"><span class="chip">${AA.icon("tank")} Air ${cfg.air} bar</span><span class="chip">${AA.icon("timer")} Chrono ${cfg.time} s</span><span class="chip">${AA.icon("bulb")} Lampe ×2</span><span class="chip">${AA.icon("users")} Octopus ×1</span>${cfg.shield ? `<span class="chip">${AA.icon("shield")} Carapace</span>` : ""}</div>
@@ -12484,7 +12513,7 @@ window.AA={BUNDLED:true};
   const resultHtml = () => {
     const d = X.def, good = X.answers.filter(a => a.ok).length, pct = Math.round(good / Math.max(1, X.answers.length) * 100);
     const wrong = X.answers.filter(a => !a.ok), gaps = [...new Set(wrong.map(a => T.notionOf(a.q)).filter(n => n && T.isGap(n)))];
-    const traps = X.st.traps + X.st.dodged;
+    const murk = X.st.murk;
     return `<section class="card bt-res bx-result ${X.won ? "won" : "lost"}" style="--glow:${d.glow || "#FF4D6D"}">
       <div class="bt-res-art ${X.won ? "calm" : ""}">${X.won ? `<div class="bt-crown">${AA.icon("trophy")}</div>` : ""}<div class="bt-flip">${AA.creature(d.shape, d.colors, "bt-cr")}</div>${X.rank ? `<b class="bx-rank r-${X.rank}" title="Rang">${X.rank}</b>` : ""}</div>
       <p class="eyebrow">${esc(d.name)}</p><h1>${X.won ? t("gm.wonT") : t("gm.lostT")}</h1>
@@ -12494,11 +12523,11 @@ window.AA={BUNDLED:true};
         <span><b class="mono">${Math.round(X.air)}</b><small>bar restants</small></span>
         <span><b class="mono">${X.maxCombo}</b><small>combo max</small></span>
         <span><b class="mono">${X.st.crits}</b><small>coups critiques</small></span>
-        ${traps ? `<span><b class="mono">${X.st.dodged}/${traps}</b><small>pièges déjoués</small></span>` : ""}
+        ${murk ? `<span><b class="mono">${X.st.dodged}/${murk}</b><small>eaux troubles traversées</small></span>` : ""}
         ${X.st.procs ? `<span><b class="mono">${X.st.procOk}/${X.st.procs}</b><small>urgences gérées</small></span>` : ""}
         ${X.st.slow ? `<span><b class="mono">${X.st.slow}</b><small>trop lent</small></span>` : ""}
       </div>
-      ${X.won ? `<p class="small muted">${X.rank === "S" ? "Rang S : précision et gestion de l'air dignes d'un moniteur." : "Rang S : 90 % de bonnes réponses et au moins 45 % d'air à l'arrivée."}</p>` : `<p class="small muted">Conseil : lis l'attaque annoncée, garde la lampe pour les mirages et l'octopus pour la phase 3.</p>`}
+      ${X.won ? `<p class="small muted">${X.rank === "S" ? "Rang S : précision et gestion de l'air dignes d'un moniteur." : "Rang S : 90 % de bonnes réponses et au moins 45 % d'air à l'arrivée."}</p>` : `<p class="small muted">Conseil : lis l'attaque annoncée, ne réponds pas à l'aveugle dans l'eau trouble, garde la lampe pour les questions qui te bloquent et l'octopus pour la phase 3.</p>`}
       <div class="stack"><button class="btn block" id="btAgain">${AA.icon("refresh")} ${t("gm.again")}</button>
       ${gaps[0] ? `<button class="btn ghost block" data-tufix="${gaps[0]}">${AA.icon("buoy")} ${t("gm.fixGap")}</button>` : ""}
       <a class="btn ghost block" href="#/${d.back}">${AA.icon("map")} ${t("gm.backMap")}</a><a class="btn ghost block" href="#/jeux/${d.wid}">${AA.icon("swords")} ${t("gm.backHub")}</a></div></section>
@@ -31874,8 +31903,9 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
    - last : réplique quand il puise dans ses dernières forces ;
    - lose : ce qui se passe quand ton air est épuisé (fin réaliste).
    Effets des attaques (js/views/bossfight.js) :
-   bite = question classique ; mirage = le boss fait briller une réponse
-   (souvent fausse, piège à dégâts doublés) ; narcose = réponses floues
+   bite = question classique ; trouble = eau trouble, les réponses
+   cachées se découvrent une à une dans un ordre tiré au hasard
+   (répondre à l'aveugle et se tromper : dégâts doublés) ; narcose = réponses floues
    qui changent de place ; courant = chrono très court ; souffle = ton
    air file 2,5 fois plus vite ; proc = procédure d'urgence à remettre
    dans l'ordre ; calc = calcul sous pression ; charge = attaque ultime
@@ -31891,7 +31921,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
         { n: "La mise à l'eau", d: "0 m", say: "Alors, petit plongeur, on a peur de se mouiller ?" },
         { n: "Le baptême", d: "−3 m", say: "Tes oreilles tiennent le coup ? Moi, j'ai huit bras pour te faire douter !" },
         { n: "Le retour", d: "−4 m → surface", say: "Je change de couleur… et toi, tu changes d'avis ?" }],
-      names: { bite: "Coup de tentacule", mirage: "Nuage d'encre trompeur", courant: "Vaguelette surprise", souffle: "Respiration trop rapide", proc: "Petit souci sous l'eau", last: "Camouflage" },
+      names: { bite: "Coup de tentacule", trouble: "Nuage d'encre", courant: "Vaguelette surprise", souffle: "Respiration trop rapide", proc: "Petit souci sous l'eau", last: "Camouflage" },
       last: "Le poulpe se cache dans un nuage d'encre pour reprendre des forces !",
       lose: "Ta réserve est vide : ton moniteur te ramène en surface. Le poulpe s'amuse de toi… pour cette fois." },
     n1: { diff: 2,
@@ -31899,7 +31929,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
         { n: "La descente", d: "0 → −10 m", say: "Tes oreilles, ton masque, ton lest… tout est en ordre, vraiment ?" },
         { n: "La balade", d: "−20 m", say: "À 20 mètres, ton air part deux fois plus vite. Le savais-tu ?" },
         { n: "La remontée", d: "−20 m → palier", say: "Remonte trop vite et c'est moi qui gagne !" }],
-      names: { bite: "Pince des rochers", mirage: "Reflet trompeur", courant: "Courant de la crique", souffle: "Essoufflement", proc: "Incident en palanquée", calc: "Calcul express", charge: "Double pince", last: "Carapace de secours" },
+      names: { bite: "Pince des rochers", trouble: "Sable soulevé", courant: "Courant de la crique", souffle: "Essoufflement", proc: "Incident en palanquée", calc: "Calcul express", charge: "Double pince", last: "Carapace de secours" },
       last: "Le crabe s'enfouit dans le sable pour se refaire une carapace !",
       lose: "Plus d'air : ton encadrant te donne son octopus et vous remontez. Le crabe garde le passage." },
     n2: { diff: 3,
@@ -31907,7 +31937,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
         { n: "La descente", d: "0 → −20 m", say: "Tu entres dans mon domaine. Chaque mètre te coûte de l'air." },
         { n: "Le fond", d: "−40 m", say: "À 40 mètres, l'azote te monte à la tête… Tu vois double ?" },
         { n: "La remontée", d: "−40 m → paliers", say: "Ta déco, tes paliers, ta vitesse : une erreur et tu restes ici !" }],
-      names: { bite: "Coup de mâchoire", mirage: "Mirage du grand bleu", narcose: "Ivresse des profondeurs", courant: "Courant du tombant", souffle: "Essoufflement au fond", proc: "Accident en palanquée", calc: "Calcul sous pression", charge: "Charge du Gardien", last: "Souffle du grand bleu" },
+      names: { bite: "Coup de mâchoire", trouble: "Nuage de sédiments", narcose: "Ivresse des profondeurs", courant: "Courant du tombant", souffle: "Essoufflement au fond", proc: "Accident en palanquée", calc: "Calcul sous pression", charge: "Charge du Gardien", last: "Souffle du grand bleu" },
       last: "Le Gardien aspire l'eau du grand bleu pour se régénérer !",
       lose: "Ton manomètre est à zéro. Ton binôme te passe son octopus et vous remontez à 10 m/min : le Gardien garde son passage." },
     rifap: { diff: 3,
@@ -31915,7 +31945,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
         { n: "L'alerte", d: "Sortie de l'eau", say: "Un plongeur ne va pas bien. Sauras-tu seulement le voir ?" },
         { n: "Les gestes", d: "Sur le bateau", say: "Oxygène, position, bilan : chaque minute compte !" },
         { n: "L'évacuation", d: "Vers les secours", say: "Qui appelles-tu ? Que dis-tu ? Le temps file…" }],
-      names: { bite: "Morsure du récif", mirage: "Fausse bonne idée", narcose: "Panique à bord", courant: "Bateau qui tangue", souffle: "Stress du sauveteur", proc: "Urgence vitale", calc: "Débit d'oxygène", charge: "Morsure fatale", last: "Repli dans le corail" },
+      names: { bite: "Morsure du récif", trouble: "Cohue sur le pont", narcose: "Panique à bord", courant: "Bateau qui tangue", souffle: "Stress du sauveteur", proc: "Urgence vitale", calc: "Débit d'oxygène", charge: "Morsure fatale", last: "Repli dans le corail" },
       last: "La murène se replie dans le corail pour reprendre des forces !",
       lose: "Tu as trop hésité : un autre secouriste prend le relais. La murène retourne dans son trou." },
     n3: { diff: 4,
@@ -31923,7 +31953,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
         { n: "La descente", d: "0 → −40 m", say: "Autonome, vraiment ? Ici personne ne te dira quoi faire." },
         { n: "Le fond", d: "−60 m", say: "À 60 mètres, la narcose est mon alliée. Tes idées se brouillent…" },
         { n: "La décompression", d: "Paliers", say: "Ton ordinateur, tes tables, tes paliers : je guette la moindre erreur." }],
-      names: { bite: "Morsure du congre", mirage: "Leurre de l'épave", narcose: "Narcose des 60 m", courant: "Courant de l'épave", souffle: "Essoufflement profond", proc: "Problème à 60 m", calc: "Calcul de gaz", charge: "Assaut de l'épave", last: "Retraite dans l'épave" },
+      names: { bite: "Morsure du congre", trouble: "Vase de l'épave", narcose: "Narcose des 60 m", courant: "Courant de l'épave", souffle: "Essoufflement profond", proc: "Problème à 60 m", calc: "Calcul de gaz", charge: "Assaut de l'épave", last: "Retraite dans l'épave" },
       last: "Le congre se réfugie dans l'épave pour se régénérer !",
       lose: "Air épuisé : ta palanquée te prend en charge et interrompt la plongée. Le congre reste maître de l'épave." },
     e1: { diff: 3,
@@ -31931,7 +31961,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
         { n: "La préparation", d: "Avant la séance", say: "Objectif, matériel, briefing : es-tu prêt à transmettre ?" },
         { n: "La séance", d: "Dans la fosse ou au bord", say: "Ton élève te regarde. Le moindre faux geste, il le copiera !" },
         { n: "La sécurité", d: "Fin de séance", say: "Un élève panique : que fais-tu, initiateur ?" }],
-      names: { bite: "Coup d'aile", mirage: "Conseil trompeur", narcose: "Panique d'un élève", courant: "Séance qui déraille", souffle: "Stress du moniteur", proc: "Incident pendant la séance", charge: "Piqué de la raie", last: "Envol vers le large" },
+      names: { bite: "Coup d'aile", trouble: "Bassin troublé", narcose: "Panique d'un élève", courant: "Séance qui déraille", souffle: "Stress du moniteur", proc: "Incident pendant la séance", charge: "Piqué de la raie", last: "Envol vers le large" },
       last: "La raie s'envole vers le large pour reprendre des forces !",
       lose: "Ta séance a tourné court : le moniteur reprend la main. La raie continue de tourner autour de l'île." },
     n4: { diff: 4,
@@ -31939,7 +31969,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
         { n: "Le briefing", d: "Sur le bateau", say: "Une palanquée de quatre, un courant, une visibilité médiocre. Ton briefing ?" },
         { n: "La conduite", d: "−40 m", say: "Tu guides, tu surveilles, tu gères l'air de tous. Tiendras-tu ?" },
         { n: "L'assistance", d: "Remontée", say: "Un plongeur en difficulté, trois autres à surveiller : à toi de jouer, guide." }],
-      names: { bite: "Frappe du banc", mirage: "Fausse piste", narcose: "Narcose de la palanquée", courant: "Courant du large", souffle: "Palanquée essoufflée", proc: "Incident de palanquée", calc: "Gestion de l'air", charge: "Attaque du banc entier", last: "Le banc se reforme" },
+      names: { bite: "Frappe du banc", trouble: "Banc qui masque tout", narcose: "Narcose de la palanquée", courant: "Courant du large", souffle: "Palanquée essoufflée", proc: "Incident de palanquée", calc: "Gestion de l'air", charge: "Attaque du banc entier", last: "Le banc se reforme" },
       last: "Le banc de barracudas se reforme autour de toi !",
       lose: "La palanquée n'a plus assez d'air : tu interromps la plongée. Les barracudas ont gagné cette manche." },
     e2: { diff: 3,
@@ -31947,7 +31977,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
         { n: "L'objectif", d: "Préparation", say: "Quel est ton objectif de séance ? Il me faut une réponse précise." },
         { n: "La démonstration", d: "−6 à −20 m", say: "Démontre, explique, corrige… sans jamais quitter tes élèves des yeux." },
         { n: "La sécurité", d: "Remontée", say: "Un élève remonte trop vite. Tu es le moniteur : décide !" }],
-      names: { bite: "Coup de nageoire", mirage: "Fausse évidence", narcose: "Élève dissipé", courant: "Courant de surface", souffle: "Débit de parole", proc: "Urgence en séance", charge: "Plongeon du poisson-lune", last: "Bain de soleil" },
+      names: { bite: "Coup de nageoire", trouble: "Fond remué", narcose: "Élève dissipé", courant: "Courant de surface", souffle: "Débit de parole", proc: "Urgence en séance", charge: "Plongeon du poisson-lune", last: "Bain de soleil" },
       last: "Le poisson-lune remonte prendre un bain de soleil pour se régénérer !",
       lose: "Ta séance est interrompue : la sécurité passe avant tout. Le poisson-lune repart vers le large." }
   };
