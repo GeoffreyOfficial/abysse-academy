@@ -90,13 +90,19 @@ Abysse Academy is a revision tool. It does not replace an instructor, training i
 (Note: all content is now translated into English (79 lessons, quizzes, flashcards, glossary, scenarios, 28 adventures, boss fights, fauna, printable sheets, diagrams). The English listing can be published.)
 
 ## Visuels à envoyer
-| Emplacement console | Fichier |
-|---|---|
-| Icône de l'appli (512×512) | `store/icone-512x512.png` |
-| Image de présentation (1024×500) | `store/image-presentation-1024x500.png` |
-| Captures d'écran du téléphone (2 à 8, 1080×1920) | `store/captures/*.png` |
+Les mêmes 8 écrans dans chaque série, avec l'interface dans la langue de la fiche : 1 accueil, 2 parcours, 3 cours, 4 quiz (bonne réponse), 5 aventure, 6 combat de boss, 7 faune et flore, 8 progression.
 
-(Pour les refaire après une mise à jour : `node scripts/store-screenshots.js` et `node scripts/store-graphic.js`.)
+| Emplacement console | Fiche française | Fiche anglaise |
+|---|---|---|
+| Icône de l'appli (512×512) | `store/icone-512x512.png` | la même |
+| Image de présentation (1024×500) | `store/graphique/presentation-1024x500-fr.png` | `store/graphique/presentation-1024x500-en.png` |
+| Captures d'écran du téléphone (2 à 8, 1080×1920) | `store/captures/fr/telephone/1 à 8` | `store/captures/en/telephone/1 à 8` |
+| Captures d'écran de tablette 7 pouces (1080×1920, portrait) | `store/captures/fr/tablette-7/1 à 8` | `store/captures/en/tablette-7/1 à 8` |
+| Captures d'écran de tablette 10 pouces (2560×1440, paysage) | `store/captures/fr/tablette-10/1 à 8` | `store/captures/en/tablette-10/1 à 8` |
+
+Dans la console : Présence sur le Play Store > Fiche principale, d'abord en français, puis choisir la langue anglaise en haut (« Gérer les traductions ») et déposer la série `en`. Les captures 10 pouces conviennent aussi pour les Chromebook (grand écran) si la console les demande.
+
+Pour les refaire après une mise à jour : `node scripts/store-screenshots.js` (options `--lang fr,en`, `--device telephone,tablette-7,tablette-10`, et un filtre de nom, par ex. `quiz`) et `node scripts/store-graphic.js`.
 
 ## Réponses aux questionnaires de la console
 
