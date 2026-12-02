@@ -8,6 +8,16 @@
 html{background:var(--bg);-webkit-text-size-adjust:100%;height:100%}
 body{margin:0;min-height:100%;background:var(--bg-grad),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--font-body);font-size:var(--fs-md);line-height:1.55;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
 img,svg{max-width:100%}
+/* 2.35.1 · Jamais de défilement horizontal (iPhone compris).
+   html : hidden (Safari < 16) ; body : clip, qui ne crée pas de conteneur de défilement
+   (position:sticky et le défilement de la fenêtre continuent de marcher).
+   Sous test automatisé (data-xraw), seul html est gardé : les tests mesurent les vrais débordements.
+   touch-action:manipulation supprime le zoom au double-tap d'iOS (taper vite deux
+   réponses zoomait la page, qui devenait alors déplaçable de gauche à droite) ;
+   le zoom à deux doigts reste possible. */
+html{overflow-x:hidden;touch-action:manipulation}
+@supports (overflow:clip){html:not([data-xraw]) body{overflow-x:clip}}
+canvas,video{max-width:100%}
 [hidden]{display:none!important}
 h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:0;text-wrap:balance}
 h1{font-size:var(--fs-3xl)} h2{font-size:var(--fs-2xl)} h3{font-size:var(--fs-xl)} h4{font-size:var(--fs-lg)}

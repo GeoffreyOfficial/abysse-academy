@@ -992,7 +992,7 @@ svg[viewBox="0 0 24 24"]{max-width:6rem;max-height:6rem}
 .cl-list li{display:grid;grid-template-columns:2rem minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--surface-2);min-width:0}
 .cl-list li.me{box-shadow:0 0 0 2px var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--surface-2))}
 .cl-pos{font-weight:800;text-align:center} .cl-nm{display:grid;min-width:0} .cl-nm b{overflow-wrap:anywhere} .cl-val{font-weight:700;white-space:nowrap}
-.cl-box{display:grid;gap:8px} .cl-ta{font-size:.75rem;word-break:break-all;resize:vertical;min-height:4.5rem}
+.cl-box{display:grid;gap:8px} .cl-ta{font-size:.75rem;word-break:break-all;resize:vertical;min-height:4.5rem} @media (pointer:coarse){.cl-ta{font-size:16px}} /* 2.35.1 : sous 16 px, Safari iOS zoome au toucher du champ */
 .cl-more summary{cursor:pointer;font-weight:600;margin-top:var(--sp-2)}
 .cl-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;text-align:center}
 .cl-vs>div{display:grid;gap:2px;min-width:0} .cl-vs b{overflow-wrap:anywhere} .cl-vs .big2{font-size:1.8rem;font-weight:800}

@@ -36,7 +36,9 @@ HEAD = """<!doctype html>
 <meta name="apple-mobile-web-app-title" content="Abysse">
 {links}
 <script>/* Thème appliqué avant l'affichage pour éviter un flash de couleurs. */
-try{{var s=JSON.parse(localStorage.getItem("abysse-academy")||"null"),r=document.documentElement;if(s&&s.profile){{if(s.profile.theme)r.dataset.aaTheme=s.profile.theme;if(s.profile.textSize)r.style.setProperty("--ts",s.profile.textSize);if(s.profile.cvd)r.dataset.aaCvd="1";}}}}catch(e){{}}</script>
+try{{var s=JSON.parse(localStorage.getItem("abysse-academy")||"null"),r=document.documentElement;if(s&&s.profile){{if(s.profile.theme)r.dataset.aaTheme=s.profile.theme;if(s.profile.textSize)r.style.setProperty("--ts",s.profile.textSize);if(s.profile.cvd)r.dataset.aaCvd="1";}}}}catch(e){{}}
+/* 2.35.1 : sous test automatisé, le garde-fou anti-défilement horizontal est levé pour que les tests voient encore les vrais débordements. */
+if(navigator.webdriver&&!window.AA_XGUARD)document.documentElement.dataset.xraw="1";</script>
 {styles}
 </head>
 <body>

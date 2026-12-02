@@ -49,6 +49,8 @@
     f.style.left = (r.left + r.width / 2 - 30) + "px"; f.style.top = (r.top - 10) + "px";
     if (cssColor) f.style.color = cssColor;
     document.body.appendChild(f); setTimeout(() => f.remove(), 1000);
+    /* 2.35.1 : jamais hors de l'écran (près du bord droit sur petit téléphone). */
+    const w = f.offsetWidth, W = document.documentElement.clientWidth || innerWidth; if (w) f.style.left = Math.max(4, Math.min(W - w - 4, r.left + r.width / 2 - w / 2)) + "px";
   };
 
   /* ---------- Toasts (file d'attente) ---------- */
