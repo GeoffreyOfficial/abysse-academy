@@ -111,7 +111,11 @@ if(navigator.webdriver&&!window.AA_XGUARD)document.documentElement.dataset.xraw=
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%;height:100%}
 body{margin:0;min-height:100%;background:var(--bg-grad),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--font-body);font-size:var(--fs-md);line-height:1.55;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
-img,svg{max-width:100%}
+img,svg:not(.aa-i){max-width:100%}
+/* 2.37.3 : taille par défaut des icônes (sans elle, Safari iPhone les dessine à 300 px
+   de large et Chrome les écrase à 0 dans une colonne de grille « auto »). Spécificité
+   nulle : toute règle existante (.btn svg, .tab svg…) garde la main. */
+:where(svg.aa-i){width:1.25em;height:1.25em;flex-shrink:0}
 /* 2.35.1 · Jamais de défilement horizontal (iPhone compris).
    html : hidden (Safari < 16) ; body : clip, qui ne crée pas de conteneur de défilement
    (position:sticky et le défilement de la fenêtre continuent de marcher).
@@ -656,6 +660,7 @@ html.offline .brand::after{content:"";width:8px;height:8px;border-radius:50%;bac
 .depthchip{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:50%;z-index:20;display:grid;justify-items:center;gap:2px;padding:10px 8px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--surface) 85%,transparent);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);font:800 .78rem var(--font-mono);color:var(--primary);box-shadow:var(--shadow);pointer-events:none;writing-mode:horizontal-tb}
 .depthchip svg{width:1.2rem;height:1.2rem}
+.depthchip{transition:opacity .25s,visibility .25s} .depthchip.off{opacity:0;visibility:hidden}
 @media (max-width:420px){.depthchip{top:auto;bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + 22px);right:10px}}
 .node.boss{background:radial-gradient(circle at 35% 30%,#FFB4A3,var(--bad) 60%,#7A1028);box-shadow:0 6px 0 #5A0A1C,0 0 0 6px var(--bad-soft);color:#fff;width:6rem;height:6rem}
 .node.boss.lock{background:var(--surface-3);box-shadow:0 6px 0 var(--surface-2);color:var(--muted)}
@@ -1038,7 +1043,7 @@ mark.hl{animation:hl 2.2s var(--ease)} @keyframes hl{0%,30%{background:var(--gol
 .pworld.m-skip{opacity:.72}
 .pworld .pw-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:0}
 .pworld .pw-head .grow{display:grid;min-width:0}
-.pworld .pw-head .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);color:var(--wc);flex:0 0 auto}
+.pworld .pw-head .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);color:var(--wc);flex:0 0 auto} .pworld .pw-head .ic svg{width:22px;height:22px}
 .pworld .row{gap:6px}
 .seg.pmode button{display:inline-flex;align-items:center;gap:6px;justify-content:center}
 .seg.pmode svg{width:16px;height:16px}
@@ -1578,6 +1583,7 @@ h1,h2,h3,.pagetitle{overflow-wrap:break-word}
 .tu-act .medal{width:40px;height:40px;background:var(--surface-2);color:var(--primary);box-shadow:none}
 .tu-act .medal svg{width:20px;height:20px}
 .tu-act b{display:block;overflow-wrap:anywhere}
+.tu-act > svg{width:20px;height:20px;color:var(--muted)}
 .tu-act .small{display:block}
 .tu-act:hover{border-color:var(--primary)}
 .tu-today{margin-top:var(--sp-4);display:grid;gap:var(--sp-3)}
@@ -1924,6 +1930,8 @@ html.reduce-motion .bt-arena *,html.reduce-motion .bt-intro *,html.reduce-motion
 .gm-minis{display:grid;gap:var(--sp-3);margin-top:var(--sp-4)}
 .gm-tile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-3);align-items:center;padding:var(--sp-3) var(--sp-4);border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line-soft);color:inherit;text-decoration:none}
 .gm-tile .grow{display:grid;gap:2px;min-width:0}
+/* 2.37.3 : chevron final (« next ») sur la même ligne, petit et discret. */
+.gm-tile:has(> svg){grid-template-columns:auto minmax(0,1fr) auto} .gm-tile > svg,.gm-entry > svg{width:20px;height:20px;color:var(--muted)}
 .gm-tile:hover,.gm-g:hover,.gm-final:hover{border-color:var(--primary)}
 .gm-ws{margin-top:var(--sp-5)}
 .gm-ws .chip{text-decoration:none}
@@ -13215,7 +13223,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.37.2";
+  AA.VERSION = "2.37.3";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -13778,7 +13786,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = window.AA;
-  const S = (body, fill) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" ${fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'}>${body}</svg>`;
+  const S = (body, fill) => `<svg class="aa-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ${fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'}>${body}</svg>`;
   const I = (AA.ICONS = {
     /* navigation */
     home: S('<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>'),
@@ -15623,7 +15631,7 @@ AA.content.mixEN = (id, q, ch, e) => {
             <div class="info"><small>${t("boss.eyebrow")}</small><b>${u.esc(w.boss.name)}</b><span>${bossRec && bossRec.won ? t("boss.beaten", { n: bossRec.best }) : bossOpen ? `<span style="color:var(--accent)">${t("boss.ready")}</span>` : t("boss.lockedS")}</span></div></div>` : ""}
           <button class="diver" id="diver" aria-label="${t("map.diver")}" hidden>${diverSvg()}</button>
         </div>`}
-        ${w.soon ? "" : `<div class="depthchip" id="depthchip" aria-hidden="true">${AA.icon("gauge")}<b>${u.esc(list[0] ? list[0].depth : "")}</b></div>`}</div></div>`;
+        ${w.soon ? "" : `<div class="depthchip off" id="depthchip" aria-hidden="true">${AA.icon("gauge")}<b>${u.esc(list[0] ? list[0].depth : "")}</b></div>`}</div></div>`;
       u.$$("[data-w]", el).forEach(b => b.onclick = () => { fx.sfx.tap(); AA.router.go("map/" + b.dataset.w, undefined, true); });
       u.$$(".node[data-id]", el).forEach(b => b.onclick = () => {
         const m = C.byId[b.dataset.id];
@@ -15773,6 +15781,9 @@ AA.content.mixEN = (id, q, ch, e) => {
     for (let i = 0; i < cs.length - 1; i++) if (y >= cs[i].c && y < cs[i + 1].c) { const k = (y - cs[i].c) / (cs[i + 1].c - cs[i].c); d = cs[i].d + (cs[i + 1].d - cs[i].d) * k; lab = k < .5 ? cs[i].l : cs[i + 1].l; }
     if (y >= cs[cs.length - 1].c) { d = cs[cs.length - 1].d; lab = cs[cs.length - 1].l; }
     AA.scene.set(d);
+    /* 2.37.3 : le profondimètre n'apparaît qu'une fois la carte arrivée au milieu de l'écran
+       (avant, il restait posé sur les suggestions du tuteur en affichant « −0 m »). */
+    const dc = u.$("#depthchip"); if (dc) dc.classList.toggle("off", mr.top > y || mr.bottom < y);
     const chip = u.$("#depthchip b"); if (chip) chip.textContent = /\d/.test(lab) ? "−" + Math.round(d) + " m" : lab;
   }
   addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });

@@ -44,7 +44,7 @@
             <div class="info"><small>${t("boss.eyebrow")}</small><b>${u.esc(w.boss.name)}</b><span>${bossRec && bossRec.won ? t("boss.beaten", { n: bossRec.best }) : bossOpen ? `<span style="color:var(--accent)">${t("boss.ready")}</span>` : t("boss.lockedS")}</span></div></div>` : ""}
           <button class="diver" id="diver" aria-label="${t("map.diver")}" hidden>${diverSvg()}</button>
         </div>`}
-        ${w.soon ? "" : `<div class="depthchip" id="depthchip" aria-hidden="true">${AA.icon("gauge")}<b>${u.esc(list[0] ? list[0].depth : "")}</b></div>`}</div></div>`;
+        ${w.soon ? "" : `<div class="depthchip off" id="depthchip" aria-hidden="true">${AA.icon("gauge")}<b>${u.esc(list[0] ? list[0].depth : "")}</b></div>`}</div></div>`;
       u.$$("[data-w]", el).forEach(b => b.onclick = () => { fx.sfx.tap(); AA.router.go("map/" + b.dataset.w, undefined, true); });
       u.$$(".node[data-id]", el).forEach(b => b.onclick = () => {
         const m = C.byId[b.dataset.id];
@@ -194,6 +194,9 @@
     for (let i = 0; i < cs.length - 1; i++) if (y >= cs[i].c && y < cs[i + 1].c) { const k = (y - cs[i].c) / (cs[i + 1].c - cs[i].c); d = cs[i].d + (cs[i + 1].d - cs[i].d) * k; lab = k < .5 ? cs[i].l : cs[i + 1].l; }
     if (y >= cs[cs.length - 1].c) { d = cs[cs.length - 1].d; lab = cs[cs.length - 1].l; }
     AA.scene.set(d);
+    /* 2.37.3 : le profondimètre n'apparaît qu'une fois la carte arrivée au milieu de l'écran
+       (avant, il restait posé sur les suggestions du tuteur en affichant « −0 m »). */
+    const dc = u.$("#depthchip"); if (dc) dc.classList.toggle("off", mr.top > y || mr.bottom < y);
     const chip = u.$("#depthchip b"); if (chip) chip.textContent = /\d/.test(lab) ? "−" + Math.round(d) + " m" : lab;
   }
   addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
