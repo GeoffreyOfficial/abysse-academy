@@ -10049,6 +10049,813 @@ AA.content.mixEN = (id, q, ch, e) => {
     "Air first, contact, then you keep the whole group. An instructor never leaves students alone on the bottom.", true);
 })();
 
+},function(){
+/* content/en/help.js */
+/* Abysse Academy · EN content · help sheets */
+(function () {
+  AA.content.over("help", {
+    flash: { t: "Flashcards", goL: "Review my cards", html: `<p>A <b>flashcard</b> is a small two-sided card: a <b>question</b> on the front, the <b>answer</b> on the back.</p>
+        <ol><li>Read the question and answer <b>in your head</b>.</li><li>Tap “Show answer”.</li><li>Say honestly whether you knew it: <b>“I knew it”</b> or <b>“Review”</b>.</li></ol>
+        <p>The app files each card in a <b>box</b>: a card you know well comes back in 1, then 3, 7, 14, 30 days. A missed card comes back right away. This is <b>spaced repetition</b>: you review just before you forget.</p>` },
+    daily: { t: "Today's dive", goL: "Start today's dive", html: `<p>A set of <b>10 questions picked for you</b>: your recent mistakes, your doubts, your weakest theme, some old reminders and 2 calculations.</p><p>Do it once a day: it is the most effective way to progress (+30 XP the first time).</p>` },
+    five: { t: "5-minute mode", goL: "Start 5 minutes", html: `<p>A quick mix of cards, mistakes and new material that stops by itself after 5 minutes. Ideal on the commute or while waiting for the boat.</p>` },
+    quests: { t: "Quests", goL: "See my quests", html: `<p><b>Daily quests</b>: 3 small goals that change every day. <b>Tap a quest to do it</b>: the app takes you to the right place.</p>
+        <p>When the bar is full, go to <b>Profile › Quests</b> and tap <b>+20 XP</b> to collect your reward. All 3 quests done = a 30 XP bonus.</p>
+        <p><b>Chapters</b>: the big stages of your path (N2, RIFAP, Initiator…), to finish over several weeks.</p>` },
+    streak: { t: "The flame: your streak", goL: "Keep my streak", html: `<p>The flame counts the <b>days in a row</b> on which you answered at least one question.</p><p>A single quiz, a single card or the question of the day is enough to keep it alight. If you skip a day, it starts again from zero.</p>` },
+    xp: { t: "The bolt: your experience points (XP)", goL: "See my level", html: `<p>XP rewards what you <b>learn</b>, not the number of clicks: redoing the same quiz ten times on the same day earns almost nothing.</p>
+    <table class="tu-xptab"><tr><th>Action</th><th>XP</th></tr>
+    <tr><td>Lesson read (the 1st time)</td><td>25</td></tr>
+    <tr><td>Correct answer to a question never answered correctly before</td><td>10</td></tr>
+    <tr><td>Correct answer in spaced review (3 days or more later)</td><td>7</td></tr>
+    <tr><td>Review 1 to 2 days later / the same day</td><td>4 / 1</td></tr>
+    <tr><td>Generated calculation (first 15 of the day, then 1)</td><td>6</td></tr>
+    <tr><td>Streak of 5 correct answers</td><td>+2 per answer</td></tr>
+    <tr><td>Flash challenge with no mistakes</td><td>15</td></tr>
+    <tr><td>Concept learned / mastered (once each)</td><td>15 / 25</td></tr>
+    <tr><td>Gap closed (check passed)</td><td>30</td></tr>
+    <tr><td>Tutor session (1 per day)</td><td>20</td></tr>
+    <tr><td>Score milestones of a lesson: 50%, 80%, 100%</td><td>25 each</td></tr>
+    <tr><td>Lesson set passed at 60% (1 per lesson per day)</td><td>15</td></tr>
+    <tr><td>10 answers in a day (day streak: ×2 from 7 days, ×3 from 30)</td><td>10 / 20 / 30</td></tr>
+    <tr><td>Mock exam finished (1 per day) / passed at 15/20 (1st time per level)</td><td>30 / 150</td></tr></table>
+    <p><b>Levels.</b> Each level asks a little more than the previous one. At 20 minutes a day: level 5 in the 1st week, 10 in two weeks, 20 around six weeks, 30 around four months. The top rank, <b>Legend of the Deep</b>, arrives at level 50, after about a year and a half of regular upkeep of the whole path up to E2 (one year at 40 minutes a day). Levels keep going after that.</p>
+    <p><b>Avatar.</b> 10 evolutions (levels 1, 3, 6, 10, 15, 20, 26, 32, 40 and 50) and 12 ranks.</p>` },
+    cursus: { t: "The certification path", goL: "See the path", html: `<p>The road through the FFESSM levels (the French federation): <b>N1 → N2 → N3</b> to dive, <b>RIFAP</b> to rescue, <b>Initiator, N4, E2</b> to teach and lead. For each level: who it is for, entry requirements, what it allows, the exam and the equivalences (ANMP, CMAS, ISO).</p>` },
+    countdown: { t: "The countdown", goL: "Change the date", html: `<p>The number of days until your exam, if you entered its date. You can change it in Settings.</p>` },
+    exam: { t: "The mock exam", goL: "Quick exam", html: `<p>A timed test <b>with no correction during the test</b>, like the real day, on the world you are aiming for. At the end you get a mark out of 20 and a breakdown by theme.</p><p>The exact format of your exam must be confirmed with your instructor.</p>` },
+    doubt: { t: "Doubts", goL: "Practise", html: `<p>During a quiz, tap <b>“I'm not sure”</b> (or long-press an answer) when you are not certain. Even if you answer correctly, the question will come back: a lucky right answer is not knowledge.</p>` },
+    calcs: { t: "The calculation room", goL: "Practise", html: `<p>Calculations <b>drawn at random</b> every time (pressures, volumes, air autonomy, partial pressures…): never the same numbers twice. Each correction explains the method step by step.</p>` },
+    apnee: { t: "The breath-hold challenge", goL: "Take the challenge", html: `<p>60 seconds to answer as many questions correctly as you can. Each mistake costs you 5 seconds of air.</p>` },
+    duel: { t: "The duel", goL: "Start a duel", html: `<p>Two players on the same phone answer the same questions in turn. Perfect between students at the club.</p>` },
+    pc: { t: "Dive computer mode", goL: "Open", html: `<p>Dive computer screens to read: depth, time, stop, alarms. You have to say what to do.</p>` },
+    scen: { t: "Accident scenarios", goL: "Open", html: `<p>A realistic situation (breathlessness, out of air, feeling unwell…): you choose the right actions, in the right order.</p>` },
+    tables: { t: "The tables workshop", goL: "Open", html: `<p>Enter the decompression table of <b>your club</b> to practise reading it. The app does not reproduce the official tables: yours is the one that counts.</p>` },
+    calc: { t: "The dive calculator", goL: "Open", html: `<p>Tools to check a calculation: pressure, volume, air autonomy, partial pressures.</p>` },
+    example: { t: "Step-by-step examples", goL: "Practise calculations", html: `<p>Each example is <b>drawn at random</b>: tap “Another example” to change the numbers. Try first on your own, then tap “Show solution” to follow each step and understand <b>why</b> it is done.</p><p>The quizzes use other numbers: learn the method, not the answer.</p>` },
+    stars: { t: "Stars", goL: "See the map", html: `<p>Each theme ends with a quiz: <b>1 star</b> at 50%, <b>2</b> at 80%, <b>3</b> at 100%. One star opens the next theme (in “Learn” mode).</p><p>When every theme in a world has a star, the world's <b>boss</b> wakes up.</p>` },
+    map: { t: "The map", goL: "Manage my path", html: `<p>Each <b>world</b> is a diving level (Discovery, N1, N2…). You go down theme by theme, like a real dive: the further you go, the deeper it gets.</p>
+        <ul><li><b>Blinking bubble</b>: your next theme.</li><li><b>Gold</b>: theme passed (at least 1 star).</li><li><b>Padlock</b>: finish the previous theme, or set this world to “Review” in “My path”.</li><li><b>Orange “!”</b>: theme to review (not seen for a long time).</li><li><b>Boss</b> at the bottom: the world's final challenge.</li></ul>` },
+    parcours: { t: "My path", goL: "Open My path", html: `<p>For each world, you choose:</p><ul><li><b>Learn</b>: full lessons, the themes open one by one.</li><li><b>Review</b>: everything is open, lessons start with “To remember”.</li><li><b>Skip</b>: the world leaves your reviews, without blocking what follows.</li></ul><p>“I got this level” records a real certification. The <b>placement test</b> validates what you already know.</p>` },
+    stale: { t: "Themes to review", goL: "Review now", html: `<p>A theme you passed but <b>haven't seen for a long time</b> may fade from memory. The app flags it with an orange “!”. A short review is enough to bring it up to date.</p>` },
+    errors: { t: "Rescue mode", goL: "Rescue my mistakes", html: `<p>Takes up the questions you got wrong. Each corrected mistake earns an XP bonus. A question leaves the list when you answer it correctly.</p>` },
+    mistakes: { t: "Common mistakes", goL: "See the pitfalls", html: `<p>The classic exam traps, with <b>your</b> statistics on each. Tap a pitfall to have it explained and to practise on it.</p>` },
+    qod: { t: "Question of the day", html: `<p>One question drawn each day from your open themes. Answer right on the home screen: +15 XP if it is correct. Your answer is kept until the next day.</p>` },
+    validate: { t: "“To be validated with your instructor”", goL: "See the list", html: `<p>There is <b>nothing to do in the app</b>. It is the list of points the app cannot guarantee: the exact format of your exam, the version of the tables, your club's rules…</p><p>Show it to your instructor. When they have confirmed a point, tick it: it turns green. If they tell you something different, tap “Report” so we can fix the app.</p>` },
+    boss: { t: "Bosses", goL: "Practise", html: `<p>At the end of each world, a boss asks you a series of questions on the whole world. Each correct answer takes one life point off it; each mistake costs you air. Beating it often opens the next world.</p>` },
+    aquarium: { t: "The aquarium", goL: "Open the aquarium", html: `<p>Every species you meet in the lessons and adventures joins your aquarium. Your level makes it bigger and unlocks scenery. Feed your fish once a day: +5 XP.</p>` },
+    story: { t: "Adventures", goL: "Play an adventure", html: `<p>Diving stories where <b>you choose</b> what to do. Each choice is explained: a good way to check that you can apply the lesson in a real situation.</p>` },
+    sim: { t: "The simulator", goL: "Open the simulator", html: `<p>Pilot a dive: descent, ascent, stops. The app monitors your speed, your air and your saturation. Tap <b>Pause</b> (or Space) at any time to think.</p><p>A simplified teaching model: it replaces neither your tables nor your computer.</p>` },
+    reports: { t: "Report a problem", goL: "My reports", html: `<p>A mistake, an unclear explanation, a source to check? Tap <b>“Report”</b> on a lesson or a question.</p><p>Your reports are kept in <b>Profile › My reports</b>. Export them as a file and send it: each report says exactly which text to fix.</p>` },
+    sources: { t: "Where do the lessons come from?", goL: "All sources", html: `<p>The lessons rely on the <b>official texts</b> (the French Sports Code), the <b>federations' syllabi</b> (FFESSM, ANMP) and <b>reference books</b> on diving physics and medicine.</p><p>These are general sources: the rules change. When in doubt, the version currently in force and your instructor are always right. Uncertain points are marked “to be validated with your instructor”.</p>` },
+    srs: { t: "Spaced reviews", goL: "Review now", html: `<p>Every question you have already seen now has a <b>return date</b>.</p><ul><li>Correct answer with no doubt: it comes back in 2, then 4, 9, 20 and 45 days.</li><li>Mistake or doubt: it comes back <b>tomorrow</b>.</li></ul><p>You review just before you forget: it is the most effective method for remembering long-term. Today's dive also starts with these questions.</p>` },
+    explain: { t: "Explain it to me", html: `<p>When you get one wrong, tap <b>“Explain it to me”</b>: a mini-lesson built on the question you just missed opens. Your answer and the right one, a diagram of the reasoning, the passage of the lesson that covers this point (with its diagram), the calculation method if needed, and what to remember.</p><p>You set the pace: <b>Next</b> and <b>Back</b>, the keyboard arrows or a swipe. Nothing scrolls by itself.</p>` },
+    carnet: { t: "The sign-off logbook", goL: "Open my logbook", html: `<p>When your instructor has gone through a theme with you (in class, in the pool or at sea), they can <b>sign it off</b>: their name, the date and a comment.</p><p>The theme then carries a tick on the map and in the lesson. You can share or download your logbook to show it at the club.</p><p class="small">The logbook is an aid for following your training: it does not replace the official booklet of your federation.</p>` },
+    net: { t: "Offline and backup", html: `<p>Your progress is saved <b>on the device</b> with every answer, and a backup copy is made every day. With no network, the app keeps working normally.</p>` },
+    fiches: { t: "Printable sheets", goL: "Open the sheets", html: `<p>All the “To remember” points of a level on a few pages: formulas, key points, pitfalls and, if you want, the diagrams.</p><p><b>Print</b> opens printing: choose “Save as PDF” to keep a PDF. <b>Download</b> keeps a file you can open and print later, even without the app.</p>` },
+    brief: { t: "The group briefing", goL: "Give a briefing", html: `<p>Before every dive, the guide (or the buddy, in an autonomous dive) gives a briefing. Here you prepare the one for a randomly drawn dive: site, conditions, group.</p><p>In 3 steps: choose what has to be said, put it in order, then answer the group's questions. At the end you get a model briefing to read again.</p>` },
+    succ: { t: "The repetitive dives workshop", goL: "Open the workshop", html: `<p>Each case takes you through the method, step by step: type of dive, repetitive-dive group, residual nitrogen, penalty, then the time and depth to read for the 2nd dive.</p><p>The penalties are exercise values: the real value is always read in your table.</p>` },
+    week: { t: "Weekly challenges and events", goL: "See the challenges", html: `<p>Every Monday, 3 new challenges. Each one earns 50 XP, and completing all 3 gives a 100 XP bonus.</p><p>Depending on the time of year, a seasonal event offers a longer goal and a reward.</p>` },
+    club: { t: "The club: duels and leaderboard", goL: "Open the club", html: `<p><b>Local duel</b>: two players on the same phone. <b>Remote duel</b>: you play 10 questions, then send the code (or the link) to a friend. They play the same questions and send you back their answer code.</p><p><b>Club leaderboard</b>: everyone shares their score card. Nothing goes through a server: everything stays on the phones.</p>` },
+    maitrise: { t: "Statuses and mastery", goL: "See my progress", html: `<p>Each lesson goes through these <b>statuses</b>:</p>
+        <ul><li><b>To read</b>: not read yet. Its quiz is closed.</li>
+        <li><b>Read · quiz to do</b>: you marked it read, test yourself on it.</li>
+        <li><b>Read · in progress</b>: you have started answering, mastery is rising.</li>
+        <li><b>Learned</b>: mastery of at least 65%.</li>
+        <li><b>Mastered</b>: at least 85% and all its concepts worked.</li>
+        <li><b>Gap to close</b>: at least one concept missed several times.</li>
+        <li><b>To review</b>: not seen for a long time.</li></ul>
+        <p><b>Mastery</b> is calculated <b>concept by concept</b> (the sub-parts of a lesson) from your answers: the most recent count the most, and it drops slowly if you don't review.</p>
+        <p>A <b>concept</b> is <i>fragile</i> under 45%, <i>in progress</i> up to 65%, <i>learned</i> above, <i>mastered</i> from 85% with at least 4 answers. Two mistakes in a row on a concept = a <b>gap</b>.</p>
+        <p>The old stars are replaced by these statuses.</p>` },
+    tuteur: { t: "The tutor", goL: "See my next step", html: `<p>The tutor chooses your <b>next step</b>, in this order:</p>
+        <ol><li>test a lesson you have just read;</li><li>check a gap you worked on 2 days ago;</li><li>close a gap (re-read the passage, then 5 targeted questions);</li><li>do your spaced reviews of the day;</li><li>read the next lesson on your path;</li><li>take the mock exam when everything has been read.</li></ol>
+        <p>All the questions come from the <b>lessons you have read</b>. Nothing depends on an instructor: the app is made for learning on your own.</p>` }
+  });
+})();
+
+},function(){
+/* content/en/sigles.js */
+/* Abysse Academy · EN content · acronyms (replaced entry by entry, same order as the French list) */
+(function () {
+  const C = AA.content; if (!C.sigles) return;
+  C.sigles = C.merge(C.sigles, [
+    ["DCS", "\\bDCS\\b", "Decompression sickness (the French call it ADD)", "Nitrogen bubbles form in the body during or after the ascent. Possible signs: fatigue, pain, tingling, neurological problems. It is an emergency: oxygen and alert."],
+    ["DP", "\\bDP\\b", "Dive director (directeur de plongée)", "The person responsible for organising and running the dive safely: they form the groups, set the parameters and organise the rescue."],
+    ["MOD", "\\bMOD\\b", "Maximum Operating Depth", "The depth not to be exceeded with a mix, so that the oxygen partial pressure stays under the chosen limit."],
+    ["PpO₂", "\\bPp ?O[₂2]", "Oxygen partial pressure", "The share of the total pressure due to oxygen: absolute pressure × oxygen fraction. Too high, it becomes toxic."],
+    ["PpN₂", "\\bPp ?N[₂2]", "Nitrogen partial pressure", "The share of the total pressure due to nitrogen: it sets narcosis and the amount of nitrogen dissolved in the body."],
+    ["FO₂", "\\bFO[₂2]", "Oxygen fraction", "The proportion of oxygen in the mix, written as a decimal (0.21 for air, 0.32 for a nitrox 32)."],
+    ["FN₂", "\\bFN[₂2]", "Nitrogen fraction", "The proportion of nitrogen in the mix, written as a decimal (about 0.79 for air)."],
+    ["CO₂", "\\bCO[₂2]", "Carbon dioxide", "The gas produced by the body, especially during effort. If it builds up (shallow breathing, effort), it triggers breathlessness."],
+    ["CO", "\\bCO\\b(?![₂2])", "Carbon monoxide", "A toxic gas with no smell (for example exhaust fumes drawn in by a compressor): it takes the place of oxygen in the blood."],
+    ["Pp", "\\bPp ?(?:CO|[A-Z])", "Partial pressure", "The share of the total pressure due to a single gas in the mix: absolute pressure × the fraction of that gas (Dalton's law)."],
+    ["PLS", "\\bPLS\\b", "Recovery position (position latérale de sécurité)", "An unconscious victim who is breathing is laid on their side to keep their airway clear."],
+    ["RIFAP", "\\bRIFAP\\b", "Reactions and response to a diving accident (RIFAP)", "The diver's first-aid qualification: raise the alarm, get the victim out of the water, give oxygen, resuscitate if needed."],
+    ["NDL", "\\bNDL\\b", "No Decompression Limit", "The time left at a depth before you have to make compulsory stops."],
+    ["VHF", "\\bVHF\\b", "Marine radio (Very High Frequency)", "The boat's radio: channel 16 is used to call for rescue at sea."],
+    ["CROSS", "\\bCROSS\\b", "Regional operational centre for surveillance and rescue (CROSS)", "It coordinates rescue at sea. You reach it by VHF (channel 16) or on 196."],
+    ["CMAS", "\\bCMAS\\b", "World Underwater Federation (CMAS)", "The international federation: its certifications let you have your level recognised abroad."],
+    ["FFESSM", "\\bFFESSM\\b", "French Federation of Underwater Studies and Sports (FFESSM)", "The federation that issues the levels N1 to N4, the instructor qualifications and the RIFAP."],
+    ["ANMP", "\\bANMP\\b", "National Association of Diving Instructors (ANMP)", "A network of professional instructors that also issues its own levels."],
+    ["IP", "\\b(?:IP|MP)\\b", "Intermediate pressure", "The pressure between the regulator's first stage and the second stage (and the inflator)."],
+    ["HP", "\\bHP\\b", "High pressure", "The cylinder pressure, read on the gauge connected to the HP port of the first stage."],
+    ["PS", "\\bPS\\b", "Service (working) pressure", "The normal filling pressure of the cylinder, stamped on the shoulder."],
+    ["PA / PE", "\\bP[AE](?:\\d{2})?\\b", "Privileges: autonomous diving (PA) or supervised diving (PE)", "The number that follows gives the maximum depth in metres: PE40 = supervised down to 40 m, PA20 = autonomous down to 20 m."],
+    ["MN90", "\\bMN90\\b", "French Navy tables (1990 version)", "The decompression tables used in federal teaching to calculate stops and ascent time."],
+    ["DIN", "\\bDIN\\b", "DIN connection", "The regulator screws into the cylinder valve (as opposed to the yoke connection)."],
+    ["RC", "\\bRC\\b", "Third-party liability (responsabilité civile)", "The insurance that covers the damage you cause to others."],
+    ["EAD", "\\bEAD\\b", "Equivalent Air Depth", "The depth at which air would give the same nitrogen pressure as the nitrox you use: it lets you use air tables."],
+    ["CPR", "\\b(?:CPR|RCP)\\b", "Cardiopulmonary resuscitation", "Chest compressions and rescue breaths for a victim in cardiac arrest, while waiting for the defibrillator and the emergency services."],
+    ["PFO", "\\b(?:PFO|FOP)\\b", "Patent foramen ovale", "A small opening between the two upper chambers of the heart, which can let bubbles through and favour certain cases of DCS."],
+    ["BAVU", "\\b(?:BAVU|BVM)\\b", "Bag-valve mask", "A bag with a mask for blowing air or oxygen into a victim who is not breathing."],
+    ["GF", "\\bGF\\b", "Gradient Factors", "The conservatism setting of some computers: the lower the values, the more conservative the decompression."],
+    ["GPS", "\\bGPS\\b", "Satellite positioning", "It gives the exact position of the boat or the site, useful for raising the alarm."],
+    ["AED", "\\b(?:AED|DAE)\\b", "Automated external defibrillator", "The device that analyses the heart and delivers a shock if needed. It guides the rescuer by voice."],
+    ["TAT", "\\b(?:TAT|DTR)\\b", "Total ascent time (DTR)", "The time it takes to get back to the surface, stops included."],
+    ["TIV", "\\bTIV\\b", "Visual inspection technician (TIV)", "A diver trained to inspect the inside and outside of the club's cylinders every year."],
+    ["SAMU", "\\bSAMU\\b", "Emergency medical service (SAMU)", "The medical emergency service, reached on 15 (or 112)."],
+    ["CNS", "\\b(?:CNS|SNC)\\b", "Central nervous system", "The brain and the spinal cord."],
+    ["CAT", "\\bCAT\\b", "Course of action (conduite à tenir)", "What to do, in order, when faced with an incident or an accident."],
+    ["NO FLY", "\\bNO FLY\\b", "Flying ban", "The time to wait after diving before taking a plane (the cabin pressure is lower)."],
+    ["SAFETY STOP", "\\bSAFETY STOP\\b", "Safety stop", "A pause of a few minutes at about 3 to 5 m before surfacing, even when no stop is compulsory."]
+  ]);
+})();
+
+},function(){
+/* content/en/misc.js */
+/* Abysse Academy · EN content · companions, methods, events, weekly, decor, validate, sources, synonyms */
+(function () {
+  const C = AA.content, O = C.over;
+  /* Companions: names of the five stages */
+  O("companions", {
+    poulpe: { n: ["Little Octo", "Octopus", "Clever Octopus", "Cave Octopus", "Kraken of the Deep"] },
+    hippo: { n: ["Seahorsey", "Seahorse", "Spotted Seahorse", "Rider of the Seagrass", "Celestial Seahorse"] },
+    tortue: { n: ["Turtlet", "Turtle", "Loggerhead Turtle", "Leatherback Turtle", "Ancient Turtle"] },
+    raie: { n: ["Little Ray", "Stingray", "Eagle Ray", "Manta", "Astral Manta"] },
+    meduse: { n: ["Droplet", "Jellyfish", "Mauve Stinger", "Moon Jelly", "Aurora Jelly"] },
+    merou: { n: ["Grouperling", "Grouper", "Brown Grouper", "Ancient Grouper", "Titan Grouper"] },
+    murene: { n: ["Little Moray", "Moray", "Tiger Moray", "Guardian Moray", "Moray of the Deep"] },
+    nudi: { n: ["Nudi", "Flabellina", "Golden Doris", "Royal Nudibranch", "Rainbow Nudi"] },
+    etoile: { n: ["Little Star", "Starfish", "Red Starfish", "Shooting Star", "Pole Star"] },
+    lune: { n: ["Sunny", "Sunfish", "Mola", "Giant Mola", "Moon of the Deep"] },
+    barra: { n: ["Baby Barra", "Young Barracuda", "Barracuda", "Lightning Barracuda", "Silver Barracuda"] },
+    rascasse: { n: ["Scorpy", "Scorpionfish", "Red Scorpionfish", "Large Scorpionfish", "Dragon Scorpionfish"] },
+    congre: { n: ["Little Conger", "Conger", "Giant Conger", "Lord of the Wreck", "Ghost Conger"] },
+    crabe: { n: ["Crabby", "Crab", "Green Crab", "Spider Crab", "Titan Crab"] },
+    girelle: { n: ["Wrassey", "Wrasse", "Peacock Wrasse", "Royal Wrasse", "Rainbow Wrasse"] },
+    demoiselle: { n: ["Bluey", "Damselfish", "Blue Damselfish", "Demoiselle", "Azure Damsel"] },
+    sar: { n: ["Breamlet", "Bream", "Annular Bream", "Imperial Bream", "Golden Bream"] },
+    daurade: { n: ["Little Bream", "Sea Bream", "Royal Sea Bream", "Golden Sea Bream", "Solar Sea Bream"] },
+    eponge: { n: ["Sprout", "Sponge", "Tube Sponge", "Giant Sponge", "Living Reef"] }
+  });
+
+  /* Calculation methods */
+  O("methods", {
+    pabs: { title: "Absolute pressure and depth", re: "absolute pressure|bar.*depth|depth.*bar|absolute", steps: [
+      "At the surface you already have <b>1 bar</b> on you: it is the weight of the air (atmospheric pressure).",
+      "The water adds <b>1 bar every 10 m</b>. Water pressure (relative) = depth ÷ 10.",
+      "Absolute pressure = <b>1 (air) + depth ÷ 10 (water)</b>. Example: at 20 m, 1 + 2 = 3 bar.",
+      "The other way round (you know the absolute pressure): <b>first take off the 1 bar of air</b>, because it corresponds to no metre of water. What is left is the water pressure.",
+      "Then depth = water pressure × 10. Example: 3.5 bar absolute − 1 = 2.5 bar of water, × 10 = 25 m."],
+      tip: "Absolute = air + water. To get back to metres, take off the air (−1), then × 10." },
+    alti: { title: "Diving at altitude", re: "altitude|lake", steps: [
+      "In the mountains there is less air above you: the surface pressure is <b>below 1 bar</b> (about 0.8 bar around 2,000 m).",
+      "The water, for its part, still adds 1 bar every 10 m.",
+      "Absolute pressure = lake surface pressure + depth ÷ 10.",
+      "Since the surface pressure is lower, pressure changes are proportionally larger: that is why decompression procedures change at altitude."],
+      tip: "Replace the sea's “1” with the lake's pressure." },
+    mariotte: { title: "Boyle-Mariotte's law (volume and pressure)", re: "volume|balloon|lift bag|lung|bcd|buoyancy", steps: [
+      "At constant temperature, an enclosed gas is compressed when the pressure rises, and expands when it drops.",
+      "The rule: <b>P1 × V1 = P2 × V2</b> (pressure × volume stays constant).",
+      "Always use the <b>absolute pressure</b> (with the +1 for the air), never the water pressure alone.",
+      "Work out P1 and P2 in absolute terms, then V2 = P1 × V1 ÷ P2.",
+      "Example: 6 L at 20 m (3 bar) brought up to the surface (1 bar): 3 × 6 ÷ 1 = 18 L. The volume triples!"],
+      tip: "Pressures ALWAYS in absolute. The higher you go, the more it swells." },
+    conso: { title: "Consumption and air autonomy", re: "autonomy|consum|cylinder|reserve|litres", steps: [
+      "Air available in the cylinder = cylinder volume (L) × usable pressure (bar). Usable pressure = cylinder pressure − reserve.",
+      "At depth, you breathe air at ambient pressure: your consumption is <b>multiplied by the absolute pressure</b>.",
+      "Consumption at depth (L/min) = surface consumption × absolute pressure.",
+      "Possible time (min) = available air ÷ consumption at depth.",
+      "Example: 15 L cylinder at 200 bar, reserve 50 bar → 15 × 150 = 2,250 L. At 20 m (3 bar), 20 L/min × 3 = 60 L/min. 2,250 ÷ 60 ≈ 37 min."],
+      tip: "Available air = V × (P − reserve). Consumption at depth = surface consumption × absolute P." },
+    archimede: { title: "Buoyancy (Archimedes)", re: "weight|buoyan|upthrust|apparent weight|lift|float", steps: [
+      "An object in water is pushed upwards by a force equal to the <b>weight of the water it displaces</b> (Archimedes' principle).",
+      "Upthrust (kg) = volume of the object (L) × water density (1 in fresh water, about 1.03 in the sea).",
+      "Apparent weight = real weight − upthrust. Positive: it sinks. Negative: it floats. Zero: it is balanced.",
+      "To balance it, you add weight (if it floats) or a volume of air (if it sinks) equal to the apparent weight.",
+      "In the sea the water is denser: the upthrust is stronger, so you need a little more weight than in a lake."],
+      tip: "Apparent weight = real weight − volume × density." },
+    dalton: { title: "Partial pressures (Dalton)", re: "partial|pp ?o|pp ?n|ppo2|ppn2|dalton|monoxide|co\\b", steps: [
+      "Air is a mix: about <b>21% oxygen and 79% nitrogen</b>.",
+      "Each gas “weighs” its share of the total pressure: that is its partial pressure.",
+      "Partial pressure = <b>absolute pressure × percentage of the gas</b> (as a decimal: 21% = 0.21).",
+      "Don't forget the +1: the absolute pressure at 30 m is 4 bar, so PpO₂ = 4 × 0.21 = 0.84 bar.",
+      "A toxic gas (like CO) becomes dangerous faster at depth, because its partial pressure rises with the pressure."],
+      tip: "Pp = absolute P × %. Always the absolute pressure." },
+    maxo2: { title: "Maximum depth of a mix", re: "maximum depth|limit|toxicity|nitrox|mod", steps: [
+      "Start from the PpO₂ limit not to be exceeded (for example 1.6 bar).",
+      "Maximum absolute pressure = PpO₂ limit ÷ oxygen percentage (as a decimal).",
+      "Take off 1 bar of air to keep only the water pressure.",
+      "Maximum depth = water pressure × 10.",
+      "Example with air: 1.6 ÷ 0.21 ≈ 7.6 bar → 7.6 − 1 = 6.6 → about 66 m."],
+      tip: "Max absolute P = limit Pp ÷ %, then −1, then × 10." },
+    deco: { title: "Reading a decompression procedure", re: "stop|table|ascent|GPS|repetitive|consecutive", steps: [
+      "Look for the line with the <b>actual maximum depth</b> reached (if it doesn't exist, take the next one, deeper).",
+      "Then the <b>time</b>: from the start of the descent to the start of the ascent (if it doesn't exist, take the next one, longer).",
+      "On that line you read the stops and the repetitive-dive group.",
+      "The ascent speed is respected up to the first stop, then between stops.",
+      "The exact values depend on your club's table: always check with your instructor."],
+      tip: "Always round to the least favourable value: deeper, longer." },
+    o2: { title: "Oxygen reserve (rescue)", re: "flow|litres|oxygen cylinder|autonomy", steps: [
+      "Available oxygen (L) = cylinder volume (L) × pressure (bar).",
+      "Time (min) = available oxygen ÷ flow (L/min).",
+      "Example: 5 L at 200 bar = 1,000 L. At 15 L/min: 1,000 ÷ 15 ≈ 66 min.",
+      "Keep a margin: you alert the emergency services early, without waiting for the end of the cylinder."],
+      tip: "Litres = V × P. Time = litres ÷ flow." },
+    charles: { title: "Pressure and temperature", re: "temperature|heat|sun|°C|kelvin", steps: [
+      "At constant volume (a closed cylinder), the pressure rises when the gas heats up and drops when it cools.",
+      "The rule: P1 ÷ T1 = P2 ÷ T2, with temperatures in <b>kelvin</b> (°C + 273).",
+      "Example: a cylinder at 200 bar and 40 °C (313 K) put into water at 15 °C (288 K): 200 × 288 ÷ 313 ≈ 184 bar.",
+      "That is why a cylinder filled hot seems to “lose” pressure in cold water."],
+      tip: "Temperatures in kelvin: + 273." }
+  });
+
+  /* Seasonal events */
+  O("events", {
+    fosse: { title: "Pit season", text: "In winter we train in the diving pit and revise theory. Answer 200 questions before the end of the month." },
+    avent: { title: "Advent calendar of the deep", text: "One box a day: come at least 12 days between now and 24 December to open the chest." },
+    hiver: { title: "Winter challenge: calculations", text: "During the winter, get 60 calculations right: Boyle-Mariotte, buoyancy, consumption, tables." },
+    reprise: { title: "Back to the season", text: "Before the first dives at sea, pass 4 group briefings." },
+    printemps: { title: "Computer spring", text: "Do 5 sets of computer mode and 5 repetitive dives to prepare for the outings." },
+    grandbleu: { title: "The big blue", text: "In summer, keep up the rhythm: take 3 mock exams to be ready for the new season." },
+    rentree: { title: "Club's new season", text: "Challenge your club mates: play 3 duels, local or remote." },
+    abysses: { title: "Night of the deep", text: "Review 80 memo cards before the end of the month." }
+  });
+
+  /* Weekly challenges */
+  O("weekly", {
+    "w-ans": { t: "Answer 150 questions" }, "w-ok": { t: "Give 100 correct answers" }, "w-calc": { t: "Get 20 calculations right" },
+    "w-flash": { t: "Review 60 memo cards" }, "w-days": { t: "Come on 5 different days" }, "w-exam": { t: "Take a mock exam" },
+    "w-brief": { t: "Pass 2 group briefings" }, "w-succ": { t: "Solve 3 repetitive dives with no mistakes" },
+    "w-pc": { t: "Do 2 sets of computer mode" }, "w-duel": { t: "Play a duel, local or remote" },
+    "w-xp": { t: "Earn 600 XP" }, "w-srs": { t: "Answer 30 questions to review (spaced reviews)" }
+  });
+
+  /* Aquarium scenery */
+  O("decor", {
+    sable: { name: "Shells", how: "From the start" }, rocher: { name: "Rocks", how: "Level 2" },
+    posidonie: { name: "Posidonia meadow", how: "Level 3" }, gorgone: { name: "Red gorgonian", how: "Level 5" },
+    amphore: { name: "Amphora", how: "10/20 or more in an exam" }, ancre: { name: "Old anchor", how: "Beat a boss" },
+    epave: { name: "Wreck", how: "Level 10" }, coffre: { name: "Chest", how: "3 stars everywhere in N2" },
+    anemone: { name: "Anemone", how: "Level 2" }, bulleur: { name: "Bubble diffuser", how: "Level 3" },
+    oursins: { name: "Sea urchins", how: "3 days in a row" }, corail: { name: "Brain coral", how: "Level 4" },
+    lanterne: { name: "Lantern", how: "3 “5 minutes” sessions" }, colonne: { name: "Ancient column", how: "Finish an adventure" },
+    benitier: { name: "Giant clam", how: "300 answers" }, scaphandre: { name: "Diving helmet", how: "Level 6" },
+    laminaires: { name: "Giant kelp", how: "Level 7" }, arche: { name: "Rock arch", how: "Level 8" },
+    statue: { name: "Sunken statue", how: "Beat 2 bosses" }, phare: { name: "Little lighthouse", how: "Level 9" },
+    eventail: { name: "Fan gorgonian", how: "Read 10 lessons" }, caverne: { name: "Cave (morays love it)", how: "Finish 2 adventures" },
+    huitre: { name: "Pearl oyster", how: "Combo ×10" }, tour: { name: "Sunken tower", how: "7 daily sessions" },
+    sousmarin: { name: "Mini submarine", how: "500 answers" }, figurine: { name: "Diver figurine", how: "Finish 10 themes" },
+    pavillon: { name: "Alpha flag", how: "7 days in a row" }, bloc: { name: "Old diving cylinder", how: "14/20 or more in an exam" }
+  });
+
+  /* To be validated list (entry by entry) */
+  if (C.validate) C.validate = C.merge(C.validate, [
+    ["Format of the N2 written exam", "Number of questions, duration, calculator, marking scheme. The mock exam here is an assumption (MCQ + calculations)."],
+    ["Tables", "Version used, particular procedures, waiting time before flying. Enter your own table in the workshop."],
+    ["Regulations", "Ages, group sizes, equipment required for autonomous diving, medical certificate."],
+    ["Equipment", "Inspection and requalification frequencies for cylinders."],
+    ["Rescue", "Club protocol: oxygen, water, aspirin, alert."],
+    ["Initiator and E2", "Entry requirements, privileges, training content."],
+    ["Level privileges", "Depths and conditions of N1, N3, N4 and E2 quoted here: check them against your federation's texts."],
+    ["Nitrox", "Maximum PpO₂ chosen (1.4 or 1.6 bar), analysis and oxygen-compatible equipment."],
+    ["Simulator", "Simplified teaching model, thresholds chosen for the example."],
+    ["Simplified values", "Air 21% / 79%, 1 bar per 10 m, sea water 1.03."]
+  ]);
+  C.succNote = "The penalties in this workshop are exercise values, made up. For a real dive, always read your official table or follow your computer. MN90 rules: an interval of less than 15 min = consecutive, from 15 min to 12 h = repetitive, more than 12 h = isolated. To be validated with your instructor.";
+
+  /* Sources */
+  if (C.sources) C.merge(C.sources, {
+    reg: { t: "Regulations", list: [
+      ["French Sports Code, regulatory part: establishments organising underwater diving (articles A322-71 onwards, annexes III-14 onwards)", "https://www.legifrance.gouv.fr", "Privileges, diving areas, supervision, compulsory equipment."],
+      ["FFESSM: technical training manual (MFT) and certification path", "https://ffessm.fr", "Content and privileges of the levels, RIFAP, initiator, E2."],
+      ["ANMP: training path and standards", "https://www.anmp-plongee.com", "ANMP N1 equivalences and association courses."]] },
+    phys: { t: "Diving physics", list: [
+      ["Gas laws: Boyle-Mariotte, Dalton, Henry; Archimedes' principle", "", "General physics, the same in every diving textbook."],
+      ["FFESSM: theory content of levels 1 to 4 (national technical commission)", "https://ffessm.fr", "Examples of the calculations expected in the exam."]] },
+    med: { t: "Medicine and accidents", list: [
+      ["FFESSM: national medical and prevention commission", "https://medical.ffessm.fr", "Diving accidents, contraindications, course of action."],
+      ["DAN Europe: prevention resources", "https://www.daneurope.org", "Decompression accidents, oxygen therapy, prevention."],
+      ["RIFAP: FFESSM syllabus", "https://ffessm.fr", "Alert, oxygenation, first-aid actions."]] },
+    deco: { t: "Decompression and tables", list: [
+      ["MN90 tables (French Navy) and federal procedures", "", "The table values are not reproduced here: enter your club's table in the workshop."],
+      ["Your dive computer's manuals", "", "Every model has its own algorithm: always follow its manual."]] },
+    gear: { t: "Equipment", list: [
+      ["Manufacturers' data sheets and cylinder inspection rules (requalification, visual inspection)", "", "Frequencies to be confirmed by your club: they depend on the rules in force."]] },
+    env: { t: "Environment and biology", list: [
+      ["DORIS: observation data for the recognition and identification of underwater fauna and flora (FFESSM)", "https://doris.ffessm.fr", "Species, risks (stings, bites), protection."]] },
+    teach: { t: "Teaching", list: [
+      ["FFESSM: initiator and E2 path, teacher's guide", "https://ffessm.fr", "Organising a session, progression, safety."]] },
+    nx: { t: "Nitrox", list: [
+      ["FFESSM and ANMP: nitrox qualifications", "https://ffessm.fr", "Maximum PpO₂, mix analysis, maximum depth."],
+      ["Dalton's laws (partial pressures)", "", "MOD and equivalent depth calculations."]] }
+  });
+
+  /* Search synonyms (normalised, no accents) */
+  if (C.synonyms) C.synonyms = C.merge(C.synonyms, [
+    ["octopus", "backup regulator", "second regulator", "alternate air source", "spare air source"],
+    ["bcd", "jacket", "buoyancy jacket", "buoyancy compensator", "stab"],
+    ["cylinder", "tank", "bottle"],
+    ["gauge", "pressure gauge", "spg"],
+    ["computer", "dive computer"],
+    ["regulator", "demand valve"],
+    ["wetsuit", "suit", "drysuit"],
+    ["dcs", "decompression sickness", "the bends", "decompression illness"],
+    ["stop", "decompression stop", "deco"],
+    ["narcosis", "rapture of the deep", "nitrogen narcosis"],
+    ["breathlessness", "hypercapnia", "co2 buildup"],
+    ["barotrauma", "ear squeeze", "squeeze"],
+    ["valsalva", "equalisation", "equalization", "equalising", "clearing"],
+    ["lung overpressure", "pulmonary barotrauma", "burst lung"],
+    ["boyle", "mariotte", "boyle mariotte"],
+    ["archimedes", "buoyancy", "upthrust"],
+    ["dalton", "partial pressure"],
+    ["henry", "dissolution", "saturation"],
+    ["mn90", "table", "dive tables"],
+    ["nitrox", "enriched air", "eanx"],
+    ["oxygen", "o2"],
+    ["rifap", "first aid", "rescue"],
+    ["signal", "sign", "hand signal", "communication"],
+    ["ascent", "surfacing"],
+    ["group", "buddy", "buddy pair"],
+    ["pa20", "autonomous diver"],
+    ["hypothermia", "cold"],
+    ["ear", "eardrum"],
+    ["consumption", "sac", "air consumption"],
+    ["dive guide", "gp", "n4"],
+    ["initiator", "e1"],
+    ["instructor", "e2"],
+    ["privileges", "pe", "pa"],
+    ["repetitive", "repetitive dives", "penalty"],
+    ["hyperoxia", "paul bert effect", "oxygen toxicity"]
+  ]);
+})();
+
+},function(){
+/* content/en/cursus.js */
+/* Abysse Academy · EN content · certification path (FFESSM levels explained for English readers) */
+(function () {
+  AA.content.over("cursus", {
+    decouverte: { lv: "Try dive", tag: "Discovery", who: "Anyone, no experience needed. A first contact with diving.", access: "No certification. An instructor holds your hand for the whole dive.", can: "Dive with an instructor, usually down to 6 m.", exam: "No exam: you discover.", eq: [["ANMP", "Try dive"], ["CMAS", "Try dive"], ["ISO", "—"]] },
+    n1: { lv: "Level 1", tag: "PE20", who: "A beginner who wants to dive regularly, accompanied.", access: "From about 14 years old (younger with children's certifications). Medical certificate.", can: "Dive <b>supervised</b> (with a guide) down to <b>20 m</b> (PE20).", exam: "Practical training in the pool then in open water, basic theory (signals, ears, safety).", eq: [["ANMP", "Level 1"], ["CMAS", "1-star Diver"], ["ISO 24801-1", "Supervised diver"]] },
+    n2: { lv: "Level 2", tag: "PA20 · PE40", who: "An N1 diver who wants to become <b>autonomous</b> at shallow depth and to go deeper under supervision.", access: "N1, about 16 years old. Medical certificate.", can: "<b>Autonomous</b> down to <b>20 m</b> (PA20) with other autonomous divers; <b>supervised</b> down to <b>40 m</b> (PE40).", exam: "Practical tests (ascents, assistance, autonomy) and a <b>written exam</b>: physics (pressures, volumes, buoyancy), accidents, decompression, equipment, regulations.", eq: [["ANMP", "Level 2"], ["CMAS", "2-star Diver"], ["ISO 24801-2", "Autonomous diver"]] },
+    rifap: { lv: "RIFAP", tag: "Rescue", who: "Any diver who wants to know how to react to a diving accident.", access: "Usually from N1 or N2. Often required for N3, N4 and initiator.", can: "Give rescue: get the victim out of the water, alert, give oxygen, monitor.", exam: "Practical scenarios: alert, oxygen therapy, waiting position, assessment.", eq: [["First aid", "Complements the PSC1 (general first-aid certificate), does not replace it"]] },
+    nitrox: { lv: "Nitrox", tag: "Qualification", who: "A diver who wants to breathe a mix richer in oxygen (less nitrogen).", access: "Basic nitrox from N1; confirmed nitrox from N2.", can: "Dive on nitrox within the limits of your level, respecting the maximum PpO₂.", exam: "Calculations (maximum depth, equivalent depth), mix analysis, practice.", eq: [["ANMP", "Nitrox"], ["CMAS", "Nitrox"], ["ISO 11107", "Nitrox diver"]] },
+    n3: { lv: "Level 3", tag: "PA60", who: "An experienced N2 diver who wants to be <b>autonomous down to 60 m</b>.", access: "N2, 18 years old, experience of autonomous dives. RIFAP often required.", can: "<b>Autonomous</b> down to <b>60 m</b> (PA60), with a dive director present on the site.", exam: "Practice at depth, organising an autonomous dive, in-depth theory: gases, narcosis, decompression, equipment, regulations.", eq: [["ANMP", "Level 3"], ["CMAS", "3-star Diver"], ["ISO 24801-2", "Autonomous diver (beyond)"]] },
+    e1: { lv: "Initiator (E1)", tag: "Teaches 0-6 m", who: "A diver who wants to <b>teach</b> in the pool and in protected waters.", access: "At least N2, about 16 to 18 years old, RIFAP, teaching placement in a club.", can: "Teach in the pool and in protected open water down to <b>6 m</b>, under the authority of an instructor.", exam: "Placement in real conditions, assessed teaching sessions, knowledge of pedagogy and safety.", eq: [["ANMP", "ANMP entry-level instructor"], ["CMAS", "1-star Instructor (partial)"]] },
+    n4: { lv: "N4 · Dive guide", tag: "Guide down to 40 m", who: "An N3 diver who wants to <b>guide</b> groups.", access: "N3, 18 years old, RIFAP, solid experience.", can: "<b>Guide</b> divers (usually down to 40 m) and dive autonomously down to 60 m.", exam: "Physical tests, leading a group, assistance, theory (physiology, decompression, regulations, equipment).", eq: [["ANMP", "Dive guide"], ["CMAS", "3-star Diver + supervision"], ["ISO 24801-3", "Dive leader"]] },
+    e2: { lv: "E2 (initiator + guide)", tag: "Teaches 0-20 m", who: "A dive guide and initiator who wants to teach deeper.", access: "N4 and initiator, teaching placement.", can: "Teach down to <b>20 m</b>, under the authority of an instructor.", exam: "Validation in the club and on a course according to the federal path.", eq: [["ANMP", "20 m instructor"], ["Next step", "MF1 (E3) then MF2 (E4)"]] },
+    mf: { lv: "MF1 then MF2", tag: "Instructor", who: "To go further: federal instructor.", access: "E2 or N4 + initiator, federal courses and exams.", can: "MF1 (E3): teach down to 40 m and direct dives. MF2 (E4): down to 60 m and train instructors.", exam: "Federal exams (outside this app for now).", eq: [["State", "BPJEPS / DEJEPS diving (professional instructors)"], ["ISO 24802", "Diving instructor"]] }
+  });
+})();
+
+},function(){
+/* content/en/brief-computer.js */
+/* Abysse Academy · EN content · group briefing workshop and dive-computer screens */
+(function () {
+  const C = AA.content;
+  if (C.brief) C.merge(C.brief, {
+    sites: [
+      { n: "Gorgonian Drop-off", hz: "The wall drops quickly: watch the depth all the time, and don't exceed the announced maximum.", see: "red gorgonians, brown meagre, spiny lobsters in the crevices" },
+      { n: "Old Trawler Wreck", hz: "We don't enter the wreck. Beware of sharp metal plates and bits of net.", see: "congers, scorpionfish, schools of bream around the hull" },
+      { n: "Posidonia Plateau", hz: "A flat bottom with no landmarks: you drift away from the group very quickly without noticing. We stay together.", see: "seagrass meadow, cuttlefish, seahorses with a bit of luck" },
+      { n: "Offshore Pinnacle", hz: "Current possible: descend along the line, start the dive facing the current, come back to the anchor.", see: "barracudas, dentex, encrusting anemones" },
+      { n: "Sheltered Cove", hz: "Boat traffic at the surface: ascend close to the wall, and use a marker buoy for the stop if you surface far from the boat.", see: "octopuses, nudibranchs, young groupers" }
+    ],
+    conds: [
+      { n: "Moderate current at the surface", q: "There is a current. How do you descend?", c: ["Along the anchor line, starting the dive facing the current", "Along the anchor line, starting the dive with the current behind", "In open water, as a group, then facing the current at the bottom", "Along the anchor line, then following the current all the way"], e: "Facing the current on the way out, the return is made with the current behind you, when you have less air. The line stops you being swept away during the descent." },
+      { n: "Reduced visibility, 3 to 5 m", q: "Visibility is 3 to 5 m. What do you specify?", c: ["We stay closer, constant visual contact, buddy pairs defined", "We keep the usual distances, everyone follows the guide", "We go up a few metres to get more light", "We hold hands for the whole dive"], e: "With little visibility, a group gets lost in a few seconds. Short distance, visual contact, and a torch helps you find your bearings." },
+      { n: "Water at 14 °C", q: "The water is at 14 °C. What point do you add?", c: ["The “I'm cold” signal, and we cut the dive short if someone gives it", "The “I'm cold” signal, and we kick harder to warm up", "We keep the planned duration, but make a longer stop", "We stay shallower, the planned duration doesn't change"], e: "Cold tires you, increases air consumption and favours DCS. You signal it, and cut the dive short without hesitating." },
+      { n: "Calm sea, good visibility", q: "Calm sea and great visibility. What do you remind them of anyway?", c: ["To stay together: people tend to drift apart", "That we can lengthen the planned duration a little", "That we can go a little deeper than planned", "That each buddy pair can choose their own route"], e: "Good conditions make the group less vigilant: gaps grow. The reminder is still useful." }
+    ],
+    items: [
+      { t: "The site: relief, points of interest, dangers", w: "Everyone knows where they are going and what to avoid." },
+      { t: "The parameters set by the DP: maximum depth and time", w: "These are the group's shared limits." },
+      { t: "Air management: half-way pressure, reserve, who you tell", w: "Air is the first cause of a dive ending: you fix the thresholds beforehand." },
+      { t: "The organisation: who guides, positions, buddy pairs", w: "Everyone knows who to follow and who to watch." },
+      { t: "How the dive runs: descent, route, turnaround, ascent", w: "No surprises underwater, everyone anticipates." },
+      { t: "A reminder of the signals used", w: "Signals vary a little from club to club: you agree on them." },
+      { t: "What to do if the group is separated or there is a problem", w: "If something goes wrong, everyone reacts the same way, with no improvising." },
+      { t: "The ascent: speed, safety stop or compulsory stop", w: "It is the riskiest moment for DCS." },
+      { t: "Entering the water and returning to the boat", w: "Avoids jostling and divers left alone at the surface." }
+    ],
+    wrong: [
+      { t: "Letting everyone choose their own maximum depth", w: "The parameters are shared: set by the DP, and limited by the least qualified diver." },
+      { t: "Saying we'll improvise the route down there", w: "The route and the turnaround are decided beforehand: underwater, communication is poor." },
+      { t: "The detail of the wildlife we will surely see", w: "You can say a word about it, but promising an animal makes some people go off to look for it alone." },
+      { t: "Everyone's reserve pressure according to their cylinder", w: "The reserve is the same for the whole group, not specific to each cylinder." },
+      { t: "Letting everyone's computer manage the ascent", w: "The group ascends together, following the most conservative computer." },
+      { t: "Everyone's computer settings", w: "Useful to check beforehand, but not the heart of the briefing: we talk about how the dive runs and safety." }
+    ],
+    plan: [
+      { t: "Site and conditions" }, { t: "Parameters: depth, time, air" }, { t: "Organisation of the group" },
+      { t: "Entry and how the dive runs" }, { t: "Signals and incidents" }, { t: "Ascent and return to the boat" }
+    ],
+    lost: { q: "“What if we get lost?”", c: ["Search for 1 min, then a normal ascent and meet at the surface", "Search for 3 min at the bottom, then everyone ascends separately", "Go up to the stop and wait for the group there", "Wait at the bottom, on the spot, for the guide to come back"], e: "It is the most widespread procedure. The search time varies from club to club: check your own club's." },
+    who: { q: "A diver asks who decides the depth and the time.", c: ["The dive director, according to the privileges", "The guide, according to each diver's level", "The most qualified person in the group", "The DP for the depth, the guide for the time"], e: "The DP sets the parameters for each group. The guide announces them and has them respected." },
+    note: "FFESSM privileges: N1 supervised down to 20 m, N2 supervised down to 40 m and autonomous down to 20 m. Half-way pressure and reserve: common rules, check your club's. To be validated with your instructor."
+  });
+
+  /* Dive-computer screens (no id: patched by position, null = unchanged) */
+  if (C.computer) C.computer = C.merge(C.computer, [
+    { q: "Your computer shows this remaining no-stop time (NDL). What do you do?", c: ["You carry on for a few more minutes, there is some left", "You warn the group and start the ascent", "You go up 2 m to gain time", "You ascend alone, without warning, to be quick"], e: "At 2 min from the no-stop limit, you ascend: otherwise a compulsory stop will appear." },
+    { q: "The alarm is flashing and the speed arrows are all lit.", c: ["You dump your BCD and carry on at the same pace", "You slow your ascent immediately", "You stop for 1 min then set off at the same speed", "You ascend faster to get out of the alarm"], e: "Ascent speed too fast: slow down, dump your BCD, stabilise if needed." },
+    { q: "Compulsory stop displayed. What do you do?", c: ["You do the stop at 5 m, it is safer", "You go to 3 m and do a 4 min stop", "You do 3 min at 3 m, the computer rounds up", "You do 2 min at 3 m then 2 min at 1 m"], e: "Compulsory stop: at the indicated depth, for the indicated time (or longer)." },
+    { q: "Safety stop suggested, not compulsory. What do you do?", c: ["You do it, it is recommended", "You get out: it isn't compulsory", "You only do it if you are cold", "You only do it after 30 m"], e: "Optional but strongly recommended: it reduces the risk of DCS." },
+    { scr: { alarm: "ERR · MISSED STOP" }, q: "At the surface, the computer reports a missed stop.", c: ["You dive again in the afternoon, staying shallow", "You warn the DP, watch for signs and don't dive again", "You reset the computer to zero for the afternoon", "You go back down to do the stop within the hour"], e: "Warn, watch (O₂ at the slightest sign), no further dive. Also follow the manufacturer's and your club's procedure." },
+    { q: "Only 60 bar left at 18 m.", c: ["You carry on to 50 bar, the reserve", "You signal “half-way/reserve” and start the ascent", "You wait for the guide's signal to ascend", "You go up 5 m and carry on with the visit"], e: "The reserve is for the ascent and the stops. You signal and ascend as a group." },
+    { scr: { dual: { ndl2: "STOP 3 m · 1'" } }, q: "Your computer shows NDL 12 min, your buddy's shows a 1 min stop.", c: ["Each follows their own, then we meet up", "The whole group follows the one that requires the stop", "The whole group follows the newer one", "We follow the NDL and make a safety stop"], e: "You follow the most conservative computer for the whole group." },
+    { q: "Autonomous N2 group, DP's instruction: 20 m. The computer shows 23.5 m.", c: ["You stay there: 3.5 m more is tolerated", "You go back up above 20 m", "You go up to exactly 20 m and carry on", "You note it and tell the DP when you get out"], e: "In autonomy, an N2 is limited to 20 m and must respect the DP's parameters." },
+    { q: "After the dive, the computer shows this indication.", c: ["You can fly as soon as the screen turns off", "You wait at least this time before flying", "It is the time to wait before diving again", "It is the delay before you can go up to altitude by car only"], e: "Flying ban: the drop in cabin pressure favours bubbles." },
+    { q: "At the surface after the dive, the screen shows “DESAT 14h”. What does it mean?", c: ["About 14 h to eliminate the excess nitrogen", "You can't dive again before 14 h", "14 h before you can fly", "Your battery will last another 14 h"], e: "It is the estimated desaturation time: your body still holds nitrogen. A 2nd dive is still possible, but it will be shorter without a stop." },
+    { q: "Your plane takes off in 16 h. The screen shows “NO FLY 22h”.", c: ["You go: the cabin is pressurised", "You postpone the flight, or you should have stopped diving earlier", "You go: 16 h is already more than 12 h", "You breathe oxygen before the flight and go"], e: "In the cabin, the pressure is lower than at sea level: flying too early increases the risk of DCS. Respect the displayed flying ban and your club's instructions." },
+    { q: "2nd dive of the day, at 20 m. This morning, at the same depth, your NDL was much longer. Why?", c: ["The computer recalibrated badly at the surface", "The water is colder, so it is more cautious", "There is nitrogen left from the 1st dive: it takes it into account", "The NDL always drops in the afternoon"], e: "It is residual nitrogen: the computer shortens the no-stop time. It is the equivalent of the penalty when you use the table." },
+    { q: "On the boat, before kitting up: “BATT LOW”.", c: ["You dive: an hour will be fine", "You dive and follow your buddy's computer", "You dive with your table as backup, saying nothing", "You change or recharge beforehand, otherwise you warn the DP"], e: "A computer that switches off during the dive deprives you of depth, time and stops. You solve the problem before getting in the water." },
+    { scr: { dual: { ndl2: "0 dives in memory" } }, q: "Your buddy reset their computer to zero between the two dives.", c: ["Their computer ignores the 1st dive: they don't rely on it, we warn the DP", "It doesn't matter if they stay shallower than this morning", "They follow yours for the 2nd dive, that's enough", "We'll average your two computers"], e: "Reset to zero, the computer thinks you haven't dived: it is too optimistic. The group follows the most conservative one, and the DP decides." },
+    { q: "You are diving autonomously, 20 m max. The depth alarm you set at 20 m sounds.", c: ["You switch it off, your computer handles the rest", "You go up a few metres and tell your buddy", "You carry on: the alarm always sounds a little early", "You go straight up to the surface"], e: "Setting the alarm at your maximum depth is a good habit. When it sounds, you correct calmly, with no sudden ascent." },
+    { q: "You went up from 22 to 8 m to look for the boat. Your buddy wants to go back down to 20 m.", c: ["Yes, the NDL is still wide", "Yes, if we go down slowly", "No: these back-and-forth movements (yo-yo) increase the risk of DCS", "Yes, if the computer doesn't beep"], e: "A yo-yo profile favours bubble formation. You organise the dive so as not to go back down after coming up." },
+    { q: "The screen shows a compulsory stop “6 m · 2'”.", c: ["You do everything at 3 m, adding the times together", "You stop at 6 m for 2 min, then follow the next stop", "You do 2 min between 5 and 7 m, then get out", "You skip it and lengthen the one at 3 m"], e: "The stop is made at the indicated depth, just below if need be, never above. The computer then displays the next stop." },
+    { q: "After an ascent that was too fast and a missed stop, the computer is locked for 24 h.", c: ["You dive in the afternoon with a friend's computer", "You dive again quickly to redo the stop", "No further dive, you watch for signs and warn the DP", "You dive in the afternoon with your table, 12 m max"], e: "The lock signals a dangerous profile. Watch for fatigue, pain or tingling: oxygen and alert at the slightest sign." },
+    { q: "A compulsory 6 min stop at 3 m, and you have 40 bar left.", c: ["You do half the stop to keep your reserve", "You warn your buddy, stay close to them and do the stop, octopus if needed", "You do the stop at 6 m, it is shorter", "You finish the stop alone, you have 40 bar left"], e: "The compulsory stop remains the priority. Your buddy can give you air: that is why you ascend together and fix the reserve at the briefing." },
+    { q: "On the boat, the screen shows “SURF 0:45”.", c: ["The time left before you can dive again", "The time spent at the surface since getting out: your interval", "The time left before you can fly", "Your dive time"], e: "It is the surface interval. With the table, it is what you use to read the residual nitrogen before a repetitive dive." },
+    { q: "A compulsory stop has just appeared although the dive was planned with no stop.", c: ["You stay where you are to see if it disappears", "You ascend gently and get out, it wasn't planned", "You warn the group, you ascend and do this stop", "You go up a few metres to make it disappear"], e: "You have gone past the safety curve. You don't try to “erase” the stop: you ascend calmly and do it." }
+  ]);
+})();
+
+},function(){
+/* content/en/notions.js */
+/* Abysse Academy · EN content · tutor "notions": [id, title, keywords (regex on the normalised question text), highlight word].
+   Same modules and same ids as the French list; only the texts and the keywords are English. */
+(function () {
+  const C = AA.content; if (!C.notions) return;
+  const N = (mid, list) => { if (C.notions[mid] && C.notions[mid].length === list.length) C.notions[mid] = list; };
+  N("pression", [
+    ["unites", "Units and atmospheric pressure", "atmospher|altitude|pascal|hpa|unit|1.013|1013|millibar|sea level|mountain|lake", "atmospheric"],
+    ["hydro", "Hydrostatic pressure", "hydrostat|column|fresh water|sea water|every 10|per 10 m|each 10|weight of (the )?water|densit", "hydrostatic"],
+    ["abs", "Absolute and relative pressure", "absolute|relative|gauge|depth gauge|total|at \\d+ m", "absolute"],
+    ["rapport", "Pressure ratio and sensitive zone", "ratio|double|triple|zone|first metres|first meters|variation|close to the surface|0 and 10", "ratio"]]);
+  N("mariotte", [
+    ["loi", "The law P × V = constant", "mariotte|boyle|p ?[x×*] ?v|volume|compress|expand|balloon|inflat|lung", "Boyle"],
+    ["conso", "Consumption at depth", "consum|l/min|litres? per minute|liters? per minute|breath|breathless|effort|cold", "consumption"],
+    ["autonomie", "Autonomy, reserve and available volume", "autonomy|reserve|cylinder of|bar left|available|duration|how (long|many minutes)|last", "autonomy"],
+    ["temp", "Temperature and filling", "temperat|hot|sun|charles|filling|\\d+ ?°|cooled", "temperature"]]);
+  N("archimede", [
+    ["poussee", "Upthrust and apparent weight", "upthrust|buoyan|apparent weight|float|sink|densit|displaced|positive|negative|neutral", "upthrust"],
+    ["ballast", "Lung ballast and BCD", "lung|bcd|inhal|exhal|breathe in|breathe out|stabilis|stabiliz|balanc", "lung"],
+    ["lestage", "Weighting and end of the dive", "weight belt|weights|lead|end of (the )?dive|cylinder (empties|gets lighter)|fresh water|wetsuit|neoprene|compress", "weighting"],
+    ["relevage", "Lift bag and lifting", "lift bag|lifting|raise|bring up|object|anchor", "lift bag"]]);
+  N("dalton", [
+    ["pp", "Partial pressures (Dalton)", "partial|dalton|pp ?o|ppn|ppo|percentage|%|fraction|composition|79|21", "partial"],
+    ["seuils", "Thresholds and toxicities", "narcosis|rapture|toxic|hyperox|hypox|threshold|1.6|0.17|1.4|5.6|trial|paul bert|lorrain", "toxicity"],
+    ["henry", "Dissolving gases (Henry)", "henry|dissol|saturat|supersaturat|desaturat|tissue|half-time|period|soda|fizzy|bubble|liquid", "Henry"]]);
+  N("physio", [
+    ["resp", "Breathing and its control", "breath|alveol|co2|ventilat|breathless|diaphragm|trachea|bronch|lung|tidal|vital capacity", "Breathing"],
+    ["circ", "Circulation", "heart|blood|circulat|arter|vein|foramen|ventric|atri|capillar|haemoglobin|hemoglobin|red cell", "Circulation"],
+    ["oreille", "The ear and equalising", "ear|eardrum|tympan|eustach|valsalva|equalis|equaliz|vertigo|sinus|cochlea|vestibul", "ear"]]);
+  N("accidents", [
+    ["baro", "Barotrauma (ears, sinuses, mask)", "barotrau|ear|sinus|squeeze|tooth|teeth|eardrum|mask", "barotrauma"],
+    ["surp", "Lung overpressure", "overpressure|hold|exhal|holding (your|one's) breath|fast ascent|rapid ascent|lung", "overpressure"],
+    ["add", "Decompression sickness (DCS)", "\\bdcs\\b|decompression sickness|bubble|factor|fatigue|dehydrat|effort|yo-?yo|tingl|paraly", "DCS"],
+    ["autres", "Narcosis, breathlessness, cold, drowning", "narcosis|breathless|cold|hypotherm|co2|drown|rapture|unwell", "breathlessness"],
+    ["cat", "Course of action and alert", "course of action|oxygen|o2|alert|rescue|aspirin|still water|cross|\\b15\\b|112|196|evacuat|chamber", "oxygen"]]);
+  N("deco", [
+    ["vocab", "Vocabulary and reading the tables", "depth|time|stop|penalty|group|gps|table|reading|missing value|immediately (deeper|longer|greater)|next", "stop"],
+    ["vitesse", "Ascent speeds", "speed|m/min|ascen|between stops|tat|dtr", "speed"],
+    ["succ", "Repetitive and consecutive dives", "repetitive|consecutive|two dives|interval|residual nitrogen|second dive|2nd dive", "repetitive"],
+    ["ordi", "The dive computer", "computer|algorithm|mode|alarm", "computer"],
+    ["avion", "Altitude and flying", "altitude|plane|flight|flying|mountain|pass\\b|fly", "flying"]]);
+  N("materiel", [
+    ["bloc", "The cylinder", "cylinder|valve|requalif|test|tiv|inspection|stamp|steel|alu|bottle|shoulder", "cylinder"],
+    ["detendeur", "The regulator", "regulator|stage|free-?flow|freez|octopus|diaphragm|piston|flow|mouthpiece|balanced|valve seat", "regulator"],
+    ["gilet", "BCD and instruments", "bcd|direct system|inflator|dump|pressure gauge|depth gauge|compass|instrument|computer|torch|light|marker buoy", "BCD"],
+    ["entretien", "Maintenance and checks", "maintenance|rins|check|before diving|o-?ring|seal|grease|storage|dry", "Maintenance"]]);
+  N("regles", [
+    ["cadre", "Sports Code and diving areas", "sports code|area|0.?6|6.?20|20.?40|medical|certificate|licen[cs]e|insurance|decree|federation", "area"],
+    ["n2", "N2 privileges (PA20, PE40)", "pa ?20|pe ?40|pa ?40|pe ?60|privilege|autonomous|supervised|n2 can", "PE40"],
+    ["roles", "Roles: DP, dive guide", "director|\\bdp\\b|guide|\\bgp\\b|rear|group leader|responsible", "director"],
+    ["secours", "Rescue equipment and the surface", "rescue|oxygen|first.aid kit|surface|flag|boat|vhf|sheet|phone|fresh water", "rescue"]]);
+  N("pa20", [
+    ["avant", "Preparing the dive", "prepar|before|briefing|parameter|buddy|plan|choos|weather", "briefing"],
+    ["air", "Managing air with two or three", "air|reserve|gauge|\\bbar\\b|half-?pressure|return|consum|50 bar|third", "reserve"],
+    ["perte", "Losing the group and navigation", "lost|loss|separat|navigat|compass|1 minute|one minute|rejoin|heading", "lost"],
+    ["apres", "End of the dive and marker buoy", "after|marker buoy|buoy|stop|end of (the )?dive|surface|debrief|logbook|ascent", "buoy"]]);
+  N("environnement", [
+    ["milieu", "The environment: tides, currents, senses", "tide|twelfth|slack|current|wind|light|colou?r|sound|visib|thermocline|absorb|red", "tide"],
+    ["faune", "Fauna and flora", "posidonia|grouper|scorpionfish|weever|jellyfish|urchin|gorgonian|coral|species|fish|moray|seagrass|bream|octopus", "posidonia"],
+    ["gestes", "Good practices", "fin|touch|feed|anchor|mooring|respect|protect|waste|stabilis|stabiliz|collect|charter", "practices"]]);
+  N("n3-gaz", [
+    ["pp", "Calculating a partial pressure", "pp|partial pressure|\\d+ ?bar|x ?0\\.|fraction|absolute", "Pp"],
+    ["narcose", "Narcosis: signs and response", "narcosis|rapture|nitrogen|laugh|euphor|anxi|few metres|few meters", "narcosis"],
+    ["o2", "Oxygen toxicity", "oxygen|o2|paul bert|lorrain|convuls|1.6|66 m|hyperox", "oxygen"],
+    ["co2", "CO₂ and effort", "co2|effort|breathless|dense|carbon", "CO₂"]]);
+  N("n3-deco", [
+    ["resid", "Residual nitrogen and repetitive dives", "residual|repetitive|group|penalty|interval", "residual"],
+    ["consec", "Consecutive dives", "consecutive|single dive|too short", "consecutive"],
+    ["ordi", "Computers in a group", "computer|conservative|profile", "computer"],
+    ["modele", "Compartments and half-times", "compartment|half-?time|period|haldane|tissue|saturat", "compartment"]]);
+  N("n3-autonomie", [
+    ["conso", "Consumption at depth", "consum|l/min|x ?\\d|bar per minute|absolute pressure", "consumption"],
+    ["plan", "Air plan and turnaround", "turnaround|turn around|reserve|margin|plan|return|autonomy", "turnaround"],
+    ["perte", "Losing the group", "lost|loss|search|minute|surface", "lost"],
+    ["dp", "Parameters set by the DP", "director|dp|parameters|set", "director"]]);
+  N("n3-accidents", [
+    ["add", "DCS: forms and signs", "dcs|desaturation|pain|tingl|mottl|vertigo|joint|neurolog|skin|vestib", "DCS"],
+    ["secours", "Course of action", "oxygen|alert|chamber|still water|monitor", "oxygen"],
+    ["prev", "Contributing factors", "effort|cold|hydrat|plane|flight|yo-?yo|factor|favour|favor", "factors"],
+    ["autres", "CO, cold, breathlessness", "monoxide|co\\b|hypotherm|shiver|breathless", "hypothermia"]]);
+  N("n3-materiel", [
+    ["det", "Regulator: stages and pressures", "stage|intermediate pressure|balanced|high pressure|ambient|gauge|direct", "stage"],
+    ["redond", "Redundancy", "redundan|two outlets|backup|failure|isolat", "redundancy"],
+    ["acc", "Marker buoy, torch, tool", "marker buoy|buoy|torch|light|tool|cutting|colou?r", "buoy"]]);
+  N("n3-cadre", [
+    ["prerog", "Privileges and areas", "60 m|pa60|privilege|area|0-6|supervised|autonomous", "60 m"],
+    ["orga", "Organisation and the DP", "director|forms|federation|ffessm|cmas|equivalen|certif", "director"],
+    ["assur", "Insurance, certificate, logbook", "insurance|liability|certificate|logbook|licen[cs]e", "insurance"]]);
+  N("n3-physio", [
+    ["froid", "Cold and dehydration", "cold|heat|25 times|urin|dehydrat|shiver|hood", "cold"],
+    ["ventil", "Ventilation and CO₂", "ventilat|dead space|exhal|co2|dense|alveol|breath", "dead space"],
+    ["coeur", "Circulation and the foramen ovale", "foramen|heart|atri|blood|circulation|partial pressure", "foramen"]]);
+  N("n3-physique", [
+    ["relev", "Lifting with a lift bag", "lifting|lift bag|anchor|object|apparent weight", "lifting"],
+    ["flott", "Buoyancy during the dive", "neoprene|compress|light|weight|fresh water|lung|cylinder .*(empt|light)", "buoyancy"],
+    ["henry", "Henry's law and saturation", "henry|dissolved|saturat|tissue", "Henry"],
+    ["vision", "Vision, colours and sound", "vision|mask|appears|colou?r|red|sound|noise|1.500", "Vision"],
+    ["charles", "Temperature and pressure", "charles|kelvin|temperat|°c|sun|hot", "Charles"]]);
+  N("n3-baro", [
+    ["oreille", "Ears and equalising", "ear|eardrum|valsalva|frenzel|equalis|equaliz|eustach|vertigo", "ear"],
+    ["sinus", "Sinuses, mask, teeth, stomach", "sinus|forehead|mask|tooth|teeth|filling|gas|intestin|stomach", "Sinuses"],
+    ["sp", "Lung overpressure", "overpressure|lung|thorac|sputum|bloody|hold|alveol", "Overpressure"],
+    ["zone", "The 0-10 m zone", "0 and 10|surface|double|10 m to the surface|close", "0-10 m"]]);
+  N("n3-tables", [
+    ["param", "Parameters and rounding", "maximum depth|time|rounding|round|line|next (deeper|longer)|leaving the bottom", "Depth"],
+    ["succ", "Repetitive and consecutive", "repetitive|consecutive|group|penalty|interval", "Repetitive"],
+    ["incid", "Fast ascent and interrupted stop", "fast|interrupted|incident|procedure|deeper", "ascent too fast"],
+    ["alti", "Altitude, flying, computer", "altitude|plane|flight|pass|lake|computer|failure", "Altitude"]]);
+  N("n3-orientation", [
+    ["compas", "Using the compass", "compass|lubber|bezel|needle|metal", "compass"],
+    ["caps", "Headings and typical routes", "heading|180|return|square|triangle|°", "route"],
+    ["reperes", "Natural landmarks and distance", "landmark|relief|sand|light|cycle|distance|rising bottom", "landmarks"],
+    ["courant", "Current and anchoring", "current|anchor|mooring|drift|line|marker buoy|boat", "current"]]);
+  N("n3-speciales", [
+    ["nuit", "Night diving", "night|torch|light|flash|circle", "night"],
+    ["derive", "Drift diving", "drift|buoy|current|together|group", "Drift"],
+    ["froid", "Cold water and ice", "cold|freez|ice|free-?flow", "Cold water"],
+    ["voyage", "Abroad and equivalences", "abroad|egypt|cmas|star|logbook|centre|center|local", "abroad"],
+    ["epave", "Wrecks, caves, shore", "wreck|cave|penetrat|shore|wave", "Wrecks"]]);
+  N("n3-bloc", [
+    ["marq", "PS and PE markings", "ps|pe|service|test|stamp|volume|marking", "Service pressure"],
+    ["ctrl", "TIV and requalification", "tiv|inspection|requalif|knock|expired|check", "TIV"],
+    ["gonfl", "Filling and air quality", "fill|compressor|monoxide|smell|heat|sun", "Filling"],
+    ["robi", "Valves and storage", "din|yoke|valve|outlet|storage|empty|alumin", "DIN"]]);
+  N("n4-guide", [
+    ["brief", "Briefing and checks", "briefing|check|questions|air on|bcd|weight", "briefing"],
+    ["place", "Placing and watching your divers", "place|reach|sight|group|pace|weak|descent", "Placing"],
+    ["stress", "Stress and warning signs", "stress|breath(es|ing) fast|kick(s|ing) a lot|ear|anticipat", "stress"]]);
+  N("n4-air", [
+    ["plan", "Air plan and turnaround", "turnaround|turn around|plan|ascent|margin|pressure", "turnaround"],
+    ["conso", "Heavy breather", "consum|stress|100 bar|bar per minute|l/min", "consumption"],
+    ["partage", "Sharing air", "shar|donor|octopus|double", "sharing"]]);
+  N("n4-assistance", [
+    ["remontee", "Assisted ascent", "ascent|speed|bcd|dump|exhal", "ascent"],
+    ["surface", "At the surface and getting out", "surface|tow|distress|buoyancy|boat|exit|shore", "surface"],
+    ["palanquee", "The rest of the group", "rest of the group|sweeper|other divers", "group"]]);
+  N("n4-orga", [
+    ["dp", "The dive director's role", "director|dp|forms|parameters|present", "director"],
+    ["fiche", "Safety sheet and returns", "sheet|return|missing|roll call|count", "sheet"],
+    ["secours", "Rescue equipment", "oxygen|first.aid kit|alert|rescue", "rescue"]]);
+  N("n4-deco", [
+    ["palier", "The group's stop", "stop|conservative|together|buoy|open water|midwater", "stop"],
+    ["profil", "Profiles to avoid", "yo-?yo|reverse|deep.*first|goes back down", "yo-yo"],
+    ["vitesse", "Speed and control", "speed|fast|control|escape", "speed"]]);
+  N("n4-physio", [
+    ["signes", "Spotting a diver in difficulty", "pale|nause|freez|breathless|shiver|cramp|vomit", "signs"],
+    ["apres", "After the dive", "after the dive|drink|dehydrat|mottl|shoulder|fatigue", "after"],
+    ["medic", "Medication and fitness", "medic|seasick|fatigue|fitness|form", "fitness"]]);
+  N("n4-physique", [
+    ["mariotte", "Boyle-Mariotte: BCD, lift bag, consumption", "mariotte|boyle|bcd|lift bag|volume|l/min|bar per minute", "Boyle"],
+    ["archi", "Archimedes: lifting and weighting", "archimedes|lift|apparent weight|weight|kg|buoyan", "Archimedes"],
+    ["charles", "Temperature (kelvin)", "kelvin|°c|charles|temperat", "kelvin"],
+    ["dalton", "MOD and EAD", "mod|ead|nitrox|pp ?o2|fraction", "MOD"],
+    ["optique", "Optics and refraction", "refraction|index|vision|field|mask", "refraction"]]);
+  N("n4-accidents", [
+    ["meca", "Barotrauma", "barotrauma|ear|overpressure|mechanical", "Barotrauma"],
+    ["gaz", "Gas toxicity", "narcosis|hyperox|co2|hypercap|breathless|monoxide|biochem", "Toxicity"],
+    ["add", "DCS: mechanism and forms", "dcs|bubble|spinal|foramen|supersaturat|neurolog", "DCS"],
+    ["milieu", "Drowning, cold, the guide's response", "drown|hypotherm|cold|guide|count|surface", "Drowning"]]);
+  N("n4-modeles", [
+    ["haldane", "Compartments and half-times", "haldane|compartment|half-?time|period|tension|load", "compartments"],
+    ["coef", "Critical supersaturation", "coefficient|supersaturat|critical|stop", "coefficient"],
+    ["ordi", "Computers and conservatism", "computer|gf|gradient|conservat|lend", "computers"],
+    ["bulles", "Bubble models and profiles", "bubble|deep|reverse|square|profile", "bubble"]]);
+  N("n4-materiel", [
+    ["det", "How the regulator works", "stage|diaphragm|piston|valve|intermediate pressure|balanced", "1st stage"],
+    ["pannes", "Failures and reflexes", "free-?flow|freez|hard|inflator|failure|stuck", "Freezing"],
+    ["compr", "Compressor and air quality", "compressor|filter|oil|stage|smell", "compressor"]]);
+  N("n4-resp", [
+    ["civ", "Civil and criminal", "civil|criminal|insur|compensat|personal", "Civil"],
+    ["faute", "Fault and duty of means", "means|prudent|fault|judge|endangering|failure to assist|assist", "duty of means"],
+    ["cadre", "Framework and privileges", "privilege|sports code|dp|director|refuse|instruction", "Respect"]]);
+  N("n4-milieu", [
+    ["maree", "Tides and twelfths", "tide|twelfth|range|coefficient|slack|spring|neap", "tides"],
+    ["vent", "Wind, swell, weather", "wind|beaufort|swell|weather|forecast|land", "Beaufort"],
+    ["courant", "Currents and visibility", "current|visib|mediterranean|facing", "currents"]]);
+  N("e2-role", [
+    ["posture", "Attitude and setting an example", "example|exemplar|copy|attitude|kind|demanding", "attitude"],
+    ["cadre", "Framework and path", "instructor|authority|0 to 6|e2|guide|course|zone", "authority"],
+    ["priorite", "Safety first", "safety|conflict|dump|progress", "safety"]]);
+  N("e2-peda", [
+    ["obj", "Teaching objective", "objective|verifiable", "objective"],
+    ["demo", "Demonstration", "demonstrat|show|break down|facing", "demonstration"],
+    ["retour", "Feedback and correction", "feedback|correct|point|success|progression|static", "feedback"]]);
+  N("e2-seance", [
+    ["avant", "Preparing: sheet and briefing", "sheet|briefing|objective|plan b|signals|checks the equipment", "briefing"],
+    ["pendant", "During the session", "during|contact|duration|cold|levels|load", "During"],
+    ["apres", "Debrief and what follows", "debrief|feeling|note|end of a session|success", "debrief"]]);
+  N("e2-secu", [
+    ["bapteme", "The intro dive", "intro|try dive|instructions|contraindication|holds|depth|end of the", "intro dive"],
+    ["stress", "Stress and panic", "stress|panic|breath(es|ing) very fast|agitat|eyes", "stress"],
+    ["incidents", "Common incidents", "ear|mask|mouthpiece|pain|0 to 6", "Incidents"]]);
+  N("e2-com", [
+    ["consigne", "Instructions and signals", "instruction|signal|ok|large|broad", "instruction"],
+    ["difficulte", "A student in difficulty", "blocks|fails|cause|cold|fear", "difficulty"],
+    ["motiver", "Motivating", "motiv|progress|calm|voice", "Motivating"]]);
+  N("e1-piscine", [
+    ["progression", "Progression in the pool", "first|surface|clearing|lung|bcd|balanc|after the skills", "progression"],
+    ["jeu", "Teaching games", "game|games", "games"],
+    ["secu", "Pool safety", "breath-?hold|overpressure|space|students|checks|not well|responsible", "Safety"]]);
+  N("e2-enseigner20", [
+    ["seance", "A session in open water", "session|briefing|order|objective|sand|landmark|first exercise", "session"],
+    ["progression", "Progression in depth", "6 m|20 m|automatic|deep|panic", "Progress"],
+    ["eval", "Correcting and assessing", "correct|master|review|point", "Correct"]]);
+  N("e2-securite", [
+    ["anticiper", "Anticipating", "checks|fit|weight|air|before|oxygen|octopus", "Anticipate"],
+    ["surveiller", "Watching the group", "reach|group|watch|field|others", "Watch"],
+    ["intervenir", "Stepping in", "stress|ascent|cold|pale|failure|step in|intervene", "Step in"]]);
+  N("e2-evaluer", [
+    ["observer", "Observing", "observ|look|one point", "Observe"],
+    ["corriger", "Correcting", "correct|show|start|reward|praise", "Correct"],
+    ["valider", "Signing off without bias", "sign off|validat|criteri|logbook|halo|compar|first attempt", "Sign off"]]);
+  N("e1-cursus", [
+    ["but", "Aim and content of the N1", "n1|supervised|certif|equipment|table|theory|stop", "N1"],
+    ["ordre", "Order of the progression", "start|order|balanc|breath|anxious|mouthpiece|failure", "order"],
+    ["valid", "Signing off a skill", "acquired|logbook|sign off|redo|skill", "skill"]]);
+  N("e1-apprendre", [
+    ["phases", "The three phases", "discovery|stabilis|stabiliz|automat|complicat|transfer", "phases"],
+    ["attention", "Attention and feedback", "instruction|feedback|correct|attention|explain, show", "feedback"],
+    ["motiv", "Motivation", "motiv|fail|objective|pleasure|mistake", "motivation"]]);
+  N("e1-exercices", [
+    ["gestes", "N1 skills", "clearing|mouthpiece|air|kick|stabilis|stabiliz|octopus", "clearing"],
+    ["secu", "Safety rules", "hyperventilat|breath-?hold|ascents|overpressure|cold|place|watch", "safety"],
+    ["deroule", "How an exercise runs", "moment|landmark|signal|remember|before each", "runs"]]);
+  N("e1-cours", [
+    ["preparer", "Preparing a lesson", "ideas|objective|short|prepare|diagram|object", "Prepare"],
+    ["captiver", "Captivating and involving", "hook|example|particip|technical word|plane|off.topic", "hook"],
+    ["verifier", "Checking and concluding", "understood|open question|conclusion|rephrase", "Check"]]);
+  N("e1-public", [
+    ["enfant", "Children", "child", "child"],
+    ["anxieux", "Anxious adults", "anxious|fear|refuse|stop signal", "anxious"],
+    ["autres", "Seniors and disability", "senior|60 years|wheelchair|handi|certificate|adapt", "Seniors"]]);
+  N("e1-cadre", [
+    ["prerog", "Privileges and authority", "privilege|authority|dp|director|responsible|refuse", "privileges"],
+    ["resp", "Responsibilities", "civil|criminal|obligation|insurance|imprudence|fault|prove", "liability"],
+    ["avant", "Before and after the session", "licen[cs]e|certificate|rescue|count|cold", "licence"]]);
+  N("e2-n1mer", [
+    ["transfert", "Pool to sea", "pool|first dive|cold|visib|panic|go over|weight", "pool"],
+    ["progression", "Going down gradually", "deep|automatic|bottom|sand|discovery", "deep"],
+    ["gestes", "Skills specific to the sea", "entry|roll|descent|ascent|stop|boat|swell", "Entry"]]);
+  N("e2-orga", [
+    ["prep", "Preparing the outing", "day before|weather|site|plan b|logbook|weighting|checks", "weather"],
+    ["dp", "The DP's role", "director|dp|sheet|forms|reports|depth", "director"],
+    ["brief", "The briefing", "briefing|signals|return pressure|how the dive runs|objective", "briefing"]]);
+  N("e2-exmer", [
+    ["quand", "Where and when", "start|end of (the )?cylinder|place|sandy bottom|depth|discovery", "start"],
+    ["comment", "Doing the skills at sea", "clearing|octopus|air request|lung|mouthpiece|kick", "clearing"],
+    ["secu", "Safety of the exercises", "yo-?yo|ascent|air|groups|wait|remember|face", "yo-yo"]]);
+  N("e2-incidents", [
+    ["logique", "Logic of intervention", "logic|stabilis|stabiliz|signal|dp|logbook|briefing|lost", "stabilise"],
+    ["air", "Air and fast ascent", "air|octopus|ascent|slow|dump|surface", "ascent"],
+    ["autres", "Ears, mask, feeling unwell", "equalis|equaliz|mask|breathless|nausea|cold|others", "mask"]]);
+  N("r-role", [
+    ["chaine", "The chain of rescue", "protect|examin|alert|rescu|monitor|order|chain", "chain"],
+    ["role", "The role of the RIFAP diver", "rifap|role|site|medic|recycl|ask", "RIFAP"],
+    ["o2", "Oxygen at the heart", "oxygen|o₂", "oxygen"]]);
+  N("r-alerte", [
+    ["qui", "Who to call", "cross|15|112|196|vhf|16", "CROSS"],
+    ["message", "The alert message", "message|say|position|prepare|precise", "message"],
+    ["apres", "Hanging up and roles", "hang up|sheet|during the alert|parameters", "hang up"]]);
+  N("r-o2", [
+    ["debit", "Delivery and flow", "flow|mask|bag|15 l|bavu|blow", "flow"],
+    ["autonomie", "Autonomy", "autonomy|cylinder|l/min|insufficient", "autonomy"],
+    ["secu", "Safety and monitoring", "grease|flame|monitor|note|time|check|continu", "safety"]]);
+  N("r-vict", [
+    ["pls", "Recovery position", "pls|recovery|vomit|side", "recovery"],
+    ["rcp", "Not breathing", "not breathing|resuscit|cpr|breath", "resuscitation"],
+    ["noyade", "Drowning", "drown|worsen", "drowning"]]);
+  N("r-cas", [
+    ["add", "Signs after the dive", "pain|fatigue|elbow|knee|vomit|head spinning|too fast", "pain"],
+    ["inconscient", "Unconscious victim", "unconscious|not breathing|pls|defibrill", "unconscious"],
+    ["orga", "Organising the rescue", "alone|two victims|refuse|sheet|group leader|time|ill|drink", "Organise"]]);
+  N("r-bilan", [
+    ["vital", "Vital assessment", "conscious|breath|airway|circulation|10 seconds|not respond", "Consciousness"],
+    ["compl", "Further assessment", "further|tingl|mottl|foam|parameters|time|pale", "further"],
+    ["surv", "Monitoring and noting", "repeat|progress|note|regularly|before the further", "Monitor"]]);
+  N("r-rcp", [
+    ["reconnaitre", "Recognising cardiac arrest", "gasp|arrest|unconscious|alert", "arrest"],
+    ["gestes", "Compressions and rescue breaths", "compression|breath|cycle|bavu|chest|relay|hard", "compressions"],
+    ["dae", "The defibrillator", "defibrill|pad|analys|shock", "defibrillator"]]);
+  N("r-sortie", [
+    ["surface", "At the surface", "surface|buoyancy|weight|mask|distress|bcd", "surface"],
+    ["tractage", "Towing", "tow|holds|talk", "Tow"],
+    ["sortir", "Getting out and unkitting", "exit|get out|ladder|flat|cylinder|effort|position|ascent|safety", "get out"]]);
+  N("r-acc", [
+    ["add", "Signs of DCS", "dcs|fatigue|urinat|speech|shoulder|tingl|appear", "DCS"],
+    ["autres", "Overpressure, drowning, cold", "overpressure|chest|drown|foam|shiver|hypotherm", "Overpressure"],
+    ["conduite", "Common course of action", "course of action|oxygen|re-?immers|drink|sheet|diagnos|group", "Oxygen"]]);
+  N("nx-base", [
+    ["melange", "Composition of nitrox", "contains|percentage|nitrogen|32 %|composition", "nitrox"],
+    ["mod", "MOD and EAD", "mod|ead|maximum depth|round", "MOD"],
+    ["interet", "Benefits and limits", "advantage|narcosis|fatigue|worth|qualification|analys", "benefits"]]);
+  N("nx-securite", [
+    ["analyse", "Analysis and label", "analys|label|unlabel", "analysis"],
+    ["ordi", "Computer and alarms", "computer|alarm|set", "computer"],
+    ["mod", "MOD and mixes", "mod|best mix|different|exceed|toxicit|risk", "MOD"]]);
+  N("nx-pratique", [
+    ["analyse", "Analysing", "analys|calibrat|31.6|23 %", "analyser"],
+    ["marquage", "Marking and tracing", "label|mark|filler's log|recogni", "label"],
+    ["ordi", "Setting and following", "computer|mod|after the dive|dcs", "computer"]]);
+  N("nx-calculs", [
+    ["dalton", "Dalton and PpO₂", "dalton|pp o₂|fn₂|law", "Dalton"],
+    ["mod", "MOD", "mod|max pp o₂", "MOD"],
+    ["melange", "Best mix and EAD", "best mix|ead|round", "EAD"]]);
+  N("nx-toxo", [
+    ["neuro", "Neurological toxicity", "neurolog|paul bert|convuls|twitch|visual", "neurological"],
+    ["pulmo", "Pulmonary toxicity", "pulmonary|lorrain|cough|long", "pulmonary"],
+    ["prev", "Factors and prevention", "effort|cold|breathless|mod|computer|66 m|set", "prevent"]]);
+  N("nx-confirme", [
+    ["usage", "Rich mixes and decompression", "confirmed|rich|decompression|accelerat|path", "decompression"],
+    ["changement", "Gas switching", "switch|chang|buddy|identif|set", "gas switch"],
+    ["risques", "Risks and rigour", "hyperox|wrong|error|compatible|rigour|rigor|analys|multi-?gas", "rigour"]]);
+  N("n2-ordi", [
+    ["ndl", "No-stop time (NDL)", "ndl|no.stop|remaining time", "NDL"],
+    ["palan", "Several computers in a group", "buddy|group|lend|friend|most conservative|two computers", "group"],
+    ["regl", "The settings", "setting|nitrox|conservat|altitude|battery|mix", "settings"],
+    ["vitesse", "Ascent speed and stops", "speed|alarm|safety|safety stop|stop", "Ascent speed"],
+    ["panne", "Failure and missed stop", "failure|switches off|missed|locked|backup", "Failure"],
+    ["apres", "After the dive: repetitive and flying", "no fly|plane|flight|desat|repetitive|switched on|day before", "After the dive"],
+    ["profil", "Profiles and calculation", "profile|staircase|yo-?yo|table|model|tissue|ndl (that )?increases|shallower", "calculates"]]);
+  N("d-bapteme", [
+    ["deroul", "How the intro dive runs", "intro|instructor|age|child|certificate|wetsuit", "intro dive"],
+    ["resp", "Breathing with a regulator", "breath|regulator|mouth|blow|bubble", "Breathing"],
+    ["prof", "Depth of the intro dive", "depth|metre|meter|6 m|surface", "Depth"],
+    ["souci", "If something is wrong", "signal|problem|fear|ascend|trouble|panic", "wrong"]]);
+  N("d-materiel", [
+    ["masque", "The mask", "mask|nose|fog|strap|glass", "Mask"],
+    ["bloc", "The cylinder", "cylinder|bar|compressed air|oxygen", "Cylinder"],
+    ["detendeur", "The regulator", "regulator|mouthpiece|octopus|second stage", "Regulator"],
+    ["gilet", "The BCD and weights", "bcd|weight|lead|buoyan|wetsuit", "BCD"]]);
+  N("d-oreilles", [
+    ["equil", "Equalising your ears", "ear|equalis|equaliz|valsalva|pinch|eardrum|swallow", "Ears"],
+    ["bloque", "If it won't clear", "blocked|won't|pain|hurt|force|ascend|go up", "won't clear"],
+    ["masque", "The mask and the nose", "mask|squeeze|blow.*nose", "Mask"],
+    ["calme", "Staying calm", "calm|stress|slow|panic|fear", "calm"]]);
+  N("n1-signes", [
+    ["ok", "“OK” and “not OK”", "ok|circle|thumb.*finger|waggl|not ok", "OK"],
+    ["haut", "Going up, going down", "thumb|up|down|ascend|descend", "Thumb up"],
+    ["air", "Out of air and reserve", "throat|out of air|reserve|half-?pressure|50 bar|gauge", "Hand on the throat"],
+    ["autres", "Cold, breathless, stop", "cold|breathless|stop|together|look|torch", "waggling hand"]]);
+  N("n1-physique", [
+    ["press", "Pressure rises with depth", "pressure|bar|10 m|absolute|depth", "The rule"],
+    ["air", "Air compresses and expands", "volume|compress|expand|balloon|boyle|mariotte|lung", "Air"],
+    ["gilet", "The BCD and buoyancy", "bcd|buoyan|weight|dump|lung ballast|archimedes", "BCD"],
+    ["zone", "The zone of the first metres", "first metres|first meters|0.10|surface|zone|double", "sensitive zone"]]);
+  N("n1-accidents", [
+    ["oreille", "Ears and mask", "ear|eardrum|sinus|mask|squeez", "Ears"],
+    ["essouf", "Breathlessness", "breathless|co2|effort|puff|current", "Breathless"],
+    ["froid", "Cold", "cold|shiver|hypotherm|temperature", "Cold"],
+    ["remontee", "The ascent and its risks", "ascen|breath-?hold|overpressure|hold.*breath|fast|dcs|desat", "Ascent"]]);
+  N("n1-secu", [
+    ["n1", "What the N1 allows", "n1|20 m|supervised|guide|privilege", "N1"],
+    ["palan", "The group", "group|buddy|partner|together", "Group"],
+    ["panne", "Running out of air", "failure|out of air|octopus|shar|reserve", "Out of air"],
+    ["remontee", "Ascending and getting out", "ascen|speed|stop|surface|boat|bubbles", "Ascent"]]);
+  N("n1-milieu", [
+    ["regle", "Look but don't touch", "touch|collect|feed|look|souvenir", "Rule"],
+    ["stab", "Stabilising above the bottom", "stabil|bottom|fin|sand|just above", "Stabilisation"],
+    ["posi", "Posidonia", "posidonia|seagrass|plant|nursery", "Posidonia"],
+    ["dang", "Species to know", "scorpionfish|weever|urchin|jellyfish|moray|sting|venom|burn", "Scorpionfish"]]);
+})();
+
 }]};
 
 /* js/core/ns.js */
