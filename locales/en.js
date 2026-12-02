@@ -882,3 +882,37 @@ AA.i18n.add("en", {
 AA.i18n.add("en", {
   "st3.h.deep": "Read the “Go deeper” part of the lesson: it unlocks the guardian.", "cs.lockT": "Read “Go deeper” first", "cs.lockS": "To face this guardian you need to have read both the essentials and the “Go deeper” part of the lesson, then passed the topic quiz (50% or more)."
 });
+/* 2.36: “Levels explained” for complete beginners (js/views/niveaux-debutant.js). */
+AA.i18n.add("en", {
+  "lg.title": "Diving levels explained", "lg.eyebrow": "Getting started", "lg.what": "What are N1, N2, E1…?",
+  "lg.onbT": "N1, N2, E1… what are they?", "lg.onbS": "In diving you progress through certifications, a bit like a driving licence. Here is the gist in one minute.", "lg.onbSkip": "I already know: skip",
+  "lg.intro": "A <b>level</b> is a diving certification, a bit like a driving licence. Each level lets you go <b>a little deeper</b> with <b>a little more freedom</b>. You take them at a club, with an instructor, one after the other.",
+  "lg.letterN": "as in <b>Niveau</b> (level): your diver certification (N1, N2, N3, N4).", "lg.letterE": "as in <b>Encadrant</b> (instructor): to teach others (E1, E2…).",
+  "lg.pathT": "The diver’s path", "lg.pathS": "You go down step by step: each certification opens the next step.",
+  "lg.r.bapteme.t": "Try-dive", "lg.r.bapteme.s": "Your very first dive. An instructor stays right next to you; you don’t need to know anything beforehand.",
+  "lg.r.n1.t": "Level 1 (N1)", "lg.r.n1.s": "The first certification. You always dive with a guide, who decides the route and when to go up.",
+  "lg.r.n2.t": "Level 2 (N2)", "lg.r.n2.s": "You can dive with friends, without a guide, down to 20 m, and with a guide down to 40 m. There is a written exam: it is the heart of this app.",
+  "lg.r.n3.t": "Level 3 (N3)", "lg.r.n3.s": "For experienced divers: no guide down to 60 m, with someone in charge on the boat.",
+  "lg.r.n4.t": "Level 4 (N4) · Dive guide", "lg.r.n4.s": "You take other divers underwater and look after them.",
+  "lg.who.inst": "held by an instructor", "lg.who.guide": "with a guide", "lg.who.mix": "no guide at 20 m · guide at 40 m", "lg.who.free": "no guide", "lg.who.lead": "you guide others",
+  "lg.sideT": "Beside the path", "lg.sideS": "These are not extra steps: you add them whenever you like, usually from N1 or N2.",
+  "lg.s.rifap.t": "Rescue", "lg.s.rifap.s": "Knowing how to help a diver in trouble: get them out of the water, give oxygen, call for help.",
+  "lg.s.nitrox.t": "A different air", "lg.s.nitrox.s": "Breathing air enriched with oxygen (less nitrogen). It is an option, not a level.",
+  "lg.s.teach.t": "Teaching", "lg.s.teach.s": "E1 (initiator): you teach diving in the pool and down to 6 m. E2: down to 20 m. Then come instructors (MF1, MF2).",
+  "lg.startT": "Where do I start?", "lg.startOnb": "Tap what sounds like you: we set up the app for you.",
+  "lg.st.never.t": "I have never dived", "lg.st.never.s": "Start with “Discovery”: the try-dive, the gear, your ears. No prerequisites.",
+  "lg.st.bapt.t": "I did a try-dive or I’m preparing my N1", "lg.st.bapt.s": "Start with N1: signals, safety, what happens underwater.",
+  "lg.st.n1.t": "I have my N1, I’m preparing N2", "lg.st.n1.s": "N2: becoming autonomous. Lessons, calculations and written-exam practice.",
+  "lg.st.more.t": "I already have N2 or more", "lg.st.more.s": "Pick your exact level: the app moves what you already know into review.",
+  "lg.wordsT": "Words you will hear at the club",
+  "lg.w.n.t": "N1, N2, N3, N4", "lg.w.n.s": "The diver levels, from the first certification to guide.",
+  "lg.w.e.t": "E1, E2 (and E3, E4)", "lg.w.e.s": "The instructor levels, to teach. E3 and E4 are the MF1 and MF2 instructors.",
+  "lg.w.guide.t": "Supervised", "lg.w.guide.s": "You dive with a guide or an instructor who looks after the group.",
+  "lg.w.free.t": "Autonomous", "lg.w.free.s": "You dive without a guide, with other divers of the same level, and you manage the dive together.",
+  "lg.w.pal.t": "Palanquée (dive team)", "lg.w.pal.s": "The small group that dives together (usually 2 to 5 people).",
+  "lg.w.fed.t": "FFESSM, ANMP, CMAS, PADI…", "lg.w.fed.s": "The organisations that issue certifications. Names change from one to another, the idea stays the same. This app follows the FFESSM (France).",
+  "lg.foot": "Don’t worry: you can change your level at any time in Profile › My path.",
+  "lg.more": "Learn more", "lg.toCursus": "The detailed path (entry, exam, equivalences)",
+  "lg.curCardT": "New to diving?", "lg.curCardS": "The levels explained simply, in one minute.", "lg.tileS": "N1, N2, E1… in plain words",
+  "tour.w.niveau.t": "Level (N1, N2… E1, E2)", "tour.w.niveau.s": "A diving certification: N for diver, E for instructor. Profile › Diving levels explained presents them in one minute."
+});

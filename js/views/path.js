@@ -47,7 +47,7 @@
       el.innerHTML = `<div class="pagehead"><a class="closebtn" href="#/profile" aria-label="${t("nav.back")}">${AA.icon("back")}</a><span class="eyebrow grow">${t("tab.profile")}</span></div>
         <h1>${t("path.title")}</h1><p class="muted">${t("path.intro")}</p><a class="btn ghost sm" href="#/cursus">${AA.icon("layers")} ${t("cur.title")}</a>
         <section class="card stack pcfg">
-          <div class="row between"><span><p class="eyebrow" style="margin:0">${t("path.level")}</p><b class="h4">${t("lv." + (lv ? lv.id : "none"))}</b></span><button class="btn ghost sm" id="chlv">${AA.icon("edit")} ${t("path.change")}</button></div>
+          <div class="row between"><span><p class="eyebrow" style="margin:0">${t("path.level")} ${AA.helpBtn("niveaux")}</p><b class="h4">${t("lv." + (lv ? lv.id : "none"))}</b></span><button class="btn ghost sm" id="chlv">${AA.icon("edit")} ${t("path.change")}</button></div>
           <div><p class="eyebrow">${t("path.dives")}</p>${PV.divesSeg(pr.dives)}<p class="xs muted" style="margin:6px 0 0">${t(P().expert() ? "path.expertOn" : "path.expertOff")}</p></div>
           <div><p class="eyebrow">${t("path.goal")}</p><div class="seg" role="group">${ws.map(w => `<button data-goal="${w.id}" aria-pressed="${goal === w.id}">${u.esc(w.short)}</button>`).join("")}</div></div>
         </section>
@@ -80,7 +80,7 @@
   /* Changer de niveau déclaré : les mondes couverts passent en révision (jamais l'inverse). */
   PV.levelSheet = () => {
     const S = AA.S, o = { lv: S.profile.level || "none", rifap: !!(S.certs || {}).rifap, nitrox: !!(S.certs || {}).nitrox };
-    const body = () => `<p class="eyebrow">${t("path.level")}</p><h3>${t("onb.levelQ")}</h3>${PV.levelCards(o.lv)}${PV.extras(o)}
+    const body = () => `<p class="eyebrow">${t("path.level")}</p><h3>${t("onb.levelQ")}</h3>${AA.levelGuide ? AA.levelGuide.button("lv") : ""}${PV.levelCards(o.lv)}${PV.extras(o)}
       <button class="btn block" id="lvok" style="margin-top:var(--sp-4)">${t("path.apply")}</button><p class="xs muted center">${t("path.applyS")}</p>`;
     const close = ui.sheet(`<div id="lvbody" class="stack">${body()}</div>`, t("path.level"));
     const wire = () => {

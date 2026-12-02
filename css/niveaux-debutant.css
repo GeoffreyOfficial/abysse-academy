@@ -1,0 +1,76 @@
+/* =====================================================================
+   Abysse Academy · « Les niveaux expliqués » (js/views/niveaux-debutant.js)
+   Échelle du plongeur, chemins à côté, par où commencer, les mots du club.
+   Couleur d'un niveau = --wc (couleur de son monde) : jamais utilisée seule
+   pour du texte (contraste), seulement pour les bordures et les fonds teintés.
+   ===================================================================== */
+.lg{display:grid;gap:var(--sp-5);text-align:left;min-width:0}
+.lg > *{min-width:0}
+.lg-intro{margin:0;color:var(--ink);font-size:var(--fs-md);line-height:1.5}
+.lg-letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.lg-letters > span{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);color:var(--ink-2);font-size:var(--fs-sm);overflow-wrap:anywhere}
+.lg-letters .lg-L{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-size:1.3rem;background:var(--primary-soft);color:var(--ink);border:2px solid var(--primary)}
+.lg-letters b{color:var(--ink)}
+.lg-block{display:grid;gap:var(--sp-2);min-width:0}
+.lg-block h3{margin:0;font-size:var(--fs-lg)}
+.lg-block > p{margin:0}
+
+/* Échelle : on descend marche par marche */
+.lg-ladder{list-style:none;margin:var(--sp-2) 0 0;padding:0;display:grid;gap:0}
+.lg-rung{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start;padding-bottom:var(--sp-3)}
+.lg-rung:last-child{padding-bottom:0}
+.lg-orb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:.85rem;line-height:1;color:var(--ink);
+  background:color-mix(in srgb,var(--wc) 24%,var(--surface));border:2px solid var(--wc);position:relative;z-index:1;text-align:center}
+.lg-orb.sm{width:40px;height:40px}
+.lg-orb svg{width:22px;height:22px}
+.lg-link{position:absolute;left:23px;top:50px;bottom:0;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--wc),var(--line))}
+.lg-txt{display:grid;gap:4px;min-width:0;padding:10px 12px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);overflow-wrap:anywhere}
+.lg-txt b{color:var(--ink)}
+.lg-txt .small{color:var(--ink-2);line-height:1.45}
+.lg-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.lg-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:var(--r-pill);font-size:var(--fs-xs);background:var(--surface-2);color:var(--ink);border:1px solid var(--line);max-width:100%}
+.lg-tag.depth{font-family:var(--font-mono);border-color:var(--wc);font-weight:600}
+.lg-more{justify-self:start;display:inline-flex;align-items:center;gap:4px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;margin-top:2px}
+.lg-more svg{width:14px;height:14px}
+
+/* À côté du chemin */
+.lg-sides{list-style:none;margin:var(--sp-2) 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.lg-side{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start}
+
+/* Par où commencer */
+.lg-starts{display:grid;gap:8px;margin-top:var(--sp-1)}
+.lg-start{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:var(--r-md);border:2px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;text-decoration:none;font:inherit;cursor:pointer}
+.lg-start:hover,.lg-start:focus-visible{border-color:var(--primary);background:var(--primary-soft)}
+.lg-start .grow{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.lg-start .small{color:var(--ink-2)}
+.lg-start > svg{flex:none;width:20px;height:20px;color:var(--ink-2)}
+
+/* Les mots du club */
+.lg-words{border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);padding:0 14px}
+.lg-words summary{cursor:pointer;font-weight:700;color:var(--ink);padding:12px 0;list-style-position:inside}
+.lg-words dl{margin:0 0 12px;display:grid;gap:10px}
+.lg-words dl div{display:grid;gap:2px}
+.lg-words dt{font-weight:700;color:var(--ink)}
+.lg-words dd{margin:0;color:var(--ink-2);font-size:var(--fs-sm);overflow-wrap:anywhere}
+.lg-foot{margin:0;text-align:center}
+
+/* Boutons d'entrée */
+.lg-what{display:inline-flex;align-items:center;gap:6px;margin-top:var(--sp-2);font-weight:700}
+.lg-what svg{width:18px;height:18px}
+.lvsheet .lg-what,.stack > .lg-what{justify-self:start}
+.lg-curcard{display:flex;align-items:center;gap:12px;margin:var(--sp-3) 0 var(--sp-4);color:var(--ink);text-decoration:none}
+.lg-curcard .medal{width:44px;height:44px;flex:none}
+.lg-curcard .medal svg{width:22px;height:22px}
+.lg-curcard .grow{display:grid;gap:2px;min-width:0}
+.lg-curcard > svg{flex:none;width:20px;height:20px}
+#olgskip{display:inline-flex;align-items:center;gap:4px;margin-top:var(--sp-2)}
+#olgskip svg{width:16px;height:16px}
+
+/* Page complète */
+.lg-page{display:grid;gap:var(--sp-5);margin-top:var(--sp-3)}
+@media (min-width:1024px){
+  .lg-page .lg{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:var(--sp-6);align-items:start}
+  .lg-page .lg > .lg-intro,.lg-page .lg > .lg-letters,.lg-page .lg > .lg-foot,.lg-page .lg > .lg-words{grid-column:1 / -1}
+  .lg-page .lg > .lg-block:nth-of-type(1){grid-row:span 2}
+  .lg-page .lg-sides{grid-template-columns:1fr}
+}

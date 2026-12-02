@@ -879,3 +879,37 @@ AA.i18n.add("fr", {
 AA.i18n.add("fr", {
   "st3.h.deep": "Lis la partie Approfondir du cours : elle débloque le gardien.", "cs.lockT": "Lis d’abord l’Approfondir", "cs.lockS": "Pour affronter ce gardien, il faut avoir lu l’essentiel et la partie Approfondir du cours, puis réussi le quiz du thème (50 % ou plus)."
 });
+/* 2.36 : « Les niveaux expliqués » pour les grands débutants (js/views/niveaux-debutant.js). */
+AA.i18n.add("fr", {
+  "lg.title": "Les niveaux de plongée expliqués", "lg.eyebrow": "Pour bien démarrer", "lg.what": "C’est quoi N1, N2, E1… ?",
+  "lg.onbT": "N1, N2, E1… c’est quoi ?", "lg.onbS": "En plongée, on avance par brevets, un peu comme le permis. Voici l’essentiel en une minute.", "lg.onbSkip": "Je connais déjà : passer",
+  "lg.intro": "Un <b>niveau</b>, c’est un brevet de plongée, un peu comme un permis. Chaque niveau te laisse aller <b>un peu plus profond</b> et avec <b>un peu plus de liberté</b>. On les passe dans un club, avec un moniteur, dans l’ordre.",
+  "lg.letterN": "comme <b>Niveau</b> : ton brevet de plongeur (N1, N2, N3, N4).", "lg.letterE": "comme <b>Encadrant</b> : pour enseigner aux autres (E1, E2…).",
+  "lg.pathT": "Le chemin du plongeur", "lg.pathS": "On descend marche par marche : chaque brevet ouvre la marche suivante.",
+  "lg.r.bapteme.t": "Baptême", "lg.r.bapteme.s": "Ta toute première plongée. Un moniteur reste collé à toi, tu n’as rien à savoir avant.",
+  "lg.r.n1.t": "Niveau 1 (N1)", "lg.r.n1.s": "Le premier brevet. Tu plonges toujours avec un guide, qui décide de la route et de la remontée.",
+  "lg.r.n2.t": "Niveau 2 (N2)", "lg.r.n2.s": "Tu peux plonger entre copains, sans guide, jusqu’à 20 m, et avec un guide jusqu’à 40 m. Il y a un examen écrit : c’est le cœur de cette appli.",
+  "lg.r.n3.t": "Niveau 3 (N3)", "lg.r.n3.s": "Pour plongeurs expérimentés : sans guide jusqu’à 60 m, avec un responsable sur le bateau.",
+  "lg.r.n4.t": "Niveau 4 (N4) · Guide de palanquée", "lg.r.n4.s": "Tu emmènes d’autres plongeurs sous l’eau et tu veilles sur eux.",
+  "lg.who.inst": "tenu par un moniteur", "lg.who.guide": "avec un guide", "lg.who.mix": "sans guide à 20 m · avec guide à 40 m", "lg.who.free": "sans guide", "lg.who.lead": "tu guides les autres",
+  "lg.sideT": "À côté du chemin", "lg.sideS": "Ce ne sont pas des marches de plus : on les ajoute quand on veut, en général à partir du N1 ou du N2.",
+  "lg.s.rifap.t": "Secourir", "lg.s.rifap.s": "Savoir aider un plongeur qui a un problème : le sortir de l’eau, donner l’oxygène, alerter les secours.",
+  "lg.s.nitrox.t": "Un autre air", "lg.s.nitrox.s": "Respirer un air enrichi en oxygène (moins d’azote). C’est une option, pas un niveau.",
+  "lg.s.teach.t": "Enseigner", "lg.s.teach.s": "E1 (initiateur) : tu apprends la plongée aux autres en piscine et jusqu’à 6 m. E2 : jusqu’à 20 m. Ensuite viennent les moniteurs (MF1, MF2).",
+  "lg.startT": "Par où commencer ?", "lg.startOnb": "Touche ce qui te ressemble : on règle l’appli pour toi.",
+  "lg.st.never.t": "Je n’ai jamais plongé", "lg.st.never.s": "Commence par « Découverte » : le baptême, le matériel, les oreilles. Aucun prérequis.",
+  "lg.st.bapt.t": "J’ai fait un baptême ou je prépare mon N1", "lg.st.bapt.s": "Commence par le N1 : les signes, la sécurité, ce qui se passe sous l’eau.",
+  "lg.st.n1.t": "J’ai mon N1, je prépare le N2", "lg.st.n1.s": "Le N2 : devenir autonome. Les cours, les calculs et l’entraînement à l’écrit.",
+  "lg.st.more.t": "J’ai déjà le N2 ou plus", "lg.st.more.s": "Choisis ton niveau exact : l’appli passe ce que tu sais déjà en révision.",
+  "lg.wordsT": "Les mots qu’on entend au club", 
+  "lg.w.n.t": "N1, N2, N3, N4", "lg.w.n.s": "Les niveaux de plongeur, du premier brevet au guide.",
+  "lg.w.e.t": "E1, E2 (et E3, E4)", "lg.w.e.s": "Les niveaux d’encadrant, pour enseigner. E3 et E4 sont les moniteurs MF1 et MF2.",
+  "lg.w.guide.t": "Encadré", "lg.w.guide.s": "Tu plonges avec un guide ou un moniteur qui s’occupe du groupe.",
+  "lg.w.free.t": "Autonome", "lg.w.free.s": "Tu plonges sans guide, avec d’autres plongeurs du même niveau, et vous gérez la plongée ensemble.",
+  "lg.w.pal.t": "Palanquée", "lg.w.pal.s": "Le petit groupe qui plonge ensemble (2 à 5 personnes en général).",
+  "lg.w.fed.t": "FFESSM, ANMP, CMAS, PADI…", "lg.w.fed.s": "Les organismes qui délivrent les brevets. Les noms changent d’un organisme à l’autre, l’idée reste la même. Cette appli suit la FFESSM (France).",
+  "lg.foot": "Pas de panique : tu pourras changer ton niveau à tout moment dans Profil › Mon parcours.",
+  "lg.more": "En savoir plus", "lg.toCursus": "Le cursus détaillé (accès, examen, équivalences)",
+  "lg.curCardT": "Tu débutes ?", "lg.curCardS": "Les niveaux expliqués simplement, en une minute.", "lg.tileS": "N1, N2, E1… en mots simples",
+  "tour.w.niveau.t": "Niveau (N1, N2… E1, E2)", "tour.w.niveau.s": "Un brevet de plongée : N pour plongeur, E pour encadrant. Profil › Les niveaux expliqués les présente en une minute."
+});

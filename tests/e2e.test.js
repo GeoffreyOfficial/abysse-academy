@@ -65,12 +65,17 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
     ["Premier lancement", async () => {
       { const { ctx, p } = await newPage(b, 390, 844);
         await p.goto(URL); await p.waitForSelector("#onext");
-        for (let i = 0; i < 8 && await p.$("#onext"); i++) {
+        for (let i = 0; i < 9 && await p.$("#onext"); i++) {
           if (i === 1) await p.fill("#oname", "Test");
-          if (i === 2) { ok((await p.$$("[data-lv]")).length === 8, "accueil : 8 niveaux proposés (de « pas de niveau » à E2)"); await p.click('[data-lv="n3"]'); await p.waitForTimeout(120); }
-          if (i === 3) await p.click('[data-dives="100"]');
-          if (i === 4) { ok(await p.evaluate(() => document.querySelector('[data-om="review"][data-w="n2"]').getAttribute("aria-pressed") === "true" && document.querySelector('[data-om="learn"][data-w="n4"]').getAttribute("aria-pressed") === "true"), "accueil : parcours pré-réglé selon le niveau (N2 en révision, N4 à apprendre)"); await p.click('[data-om="skip"][data-w="decouverte"]'); await p.waitForTimeout(120); }
-          if (i === 7) ok(!!await p.$("#odrive"), "étape « Protège ta progression » (Google Drive conseillé)");
+          if (i === 2) { ok(await p.evaluate(() => document.querySelectorAll(".lg-rung").length === 5 && document.querySelectorAll(".lg-side").length === 3 && document.querySelectorAll("[data-lgstart]").length === 4), "accueil : les niveaux expliqués aux débutants (chemin, à côté, par où commencer)");
+            await p.click('[data-lgstart="bapteme"]'); await p.waitForTimeout(150);
+            ok(await p.evaluate(() => document.querySelector('[data-lv="bapteme"]').getAttribute("aria-pressed") === "true"), "« J’ai fait un baptême » : niveau pré-choisi à l’étape suivante");
+            await p.click("[data-lgwhat]"); await p.waitForSelector(".sheet .lg"); ok(true, "« C’est quoi N1, N2, E1 ? » rouvre l’explication");
+            await p.click("[data-lgok]"); await p.waitForTimeout(250); await p.click("#oback"); await p.waitForTimeout(120); }
+          if (i === 3) { ok((await p.$$("[data-lv]")).length === 8, "accueil : 8 niveaux proposés (de « pas de niveau » à E2)"); await p.click('[data-lv="n3"]'); await p.waitForTimeout(120); }
+          if (i === 4) await p.click('[data-dives="100"]');
+          if (i === 5) { ok(await p.evaluate(() => document.querySelector('[data-om="review"][data-w="n2"]').getAttribute("aria-pressed") === "true" && document.querySelector('[data-om="learn"][data-w="n4"]').getAttribute("aria-pressed") === "true"), "accueil : parcours pré-réglé selon le niveau (N2 en révision, N4 à apprendre)"); await p.click('[data-om="skip"][data-w="decouverte"]'); await p.waitForTimeout(120); }
+          if (i === 8) ok(!!await p.$("#odrive"), "étape « Protège ta progression » (Google Drive conseillé)");
           await p.click("#onext"); await p.waitForTimeout(150);
         }
         ok(await p.evaluate(() => AA.router.name === "home" && AA.S.profile.onboarded), "accueil atteint après l’accueil");

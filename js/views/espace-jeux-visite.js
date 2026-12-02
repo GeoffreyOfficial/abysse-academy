@@ -89,7 +89,7 @@
     { k: "help" },
     { k: "end", route: "home" }
   ];
-  const WORDS = ["cours", "notion", "tuteur", "lacune", "explique", "aventure", "quete", "gardien", "boss", "examen", "xp", "flamme"];
+  const WORDS = ["niveau", "cours", "notion", "tuteur", "lacune", "explique", "aventure", "quete", "gardien", "boss", "examen", "xp", "flamme"];
   const wordsHtml = () => `<dl class="tour-words">${WORDS.map(w => `<div><dt>${t("tour.w." + w + ".t")}</dt><dd>${t("tour.w." + w + ".s")}</dd></div>`).join("")}</dl>`;
   const TO = (AA.tour = {});
   let cur = -1, box = null;

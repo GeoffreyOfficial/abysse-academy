@@ -83,6 +83,9 @@
       html: `<p>Pilote une plongée : descente, remontée, paliers. L’appli surveille ta vitesse, ton air et ta saturation. Touche <b>Pause</b> (ou Espace) à tout moment pour réfléchir.</p><p>Modèle pédagogique simplifié : il ne remplace ni tes tables ni ton ordinateur.</p>` },
     reports: { t: "Signaler un problème", ic: "flag", go: "reports", goL: "Mes signalements",
       html: `<p>Une erreur, une explication pas claire, une source à vérifier ? Touche <b>« Signaler »</b> sur un cours ou une question.</p><p>Tes signalements sont gardés dans <b>Profil › Mes signalements</b>. Exporte-les en un fichier et envoie-le : chaque signalement indique exactement quel texte corriger.</p>` },
+    niveaux: { t: "Les niveaux (N1, N2, E1…)", ic: "layers", go: "niveaux", goL: "Les niveaux expliqués",
+      html: `<p>Un <b>niveau</b> est un brevet de plongée, un peu comme un permis. <b>N</b> comme Niveau (N1, N2, N3, N4) : ton brevet de plongeur. <b>E</b> comme Encadrant (E1, E2) : pour enseigner.</p>
+        <p>Chaque niveau te laisse aller un peu plus profond et avec un peu plus de liberté : le N1 plonge avec un guide jusqu’à 20 m, le N2 peut plonger sans guide jusqu’à 20 m. RIFAP (secourir) et Nitrox (un autre air) s’ajoutent à côté.</p>` },
     sources: { t: "D’où viennent les cours ?", ic: "book", go: "sources", goL: "Toutes les sources",
       html: `<p>Les cours s’appuient sur les <b>textes officiels</b> (Code du sport), les <b>référentiels des fédérations</b> (FFESSM, ANMP) et des <b>ouvrages de référence</b> en physique et médecine de plongée.</p><p>Ce sont des sources générales : les règles évoluent. En cas de doute, la version en vigueur et ton moniteur ont toujours raison. Les points incertains sont marqués « à faire valider par ton moniteur ».</p>` }
   };

@@ -4524,6 +4524,84 @@ html.fau-open{overflow:hidden}
 .cs-hint{margin:var(--sp-2) 0 0}
 .lesson-tabs .cs-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
 
+/* css/niveaux-debutant.css */
+/* =====================================================================
+   Abysse Academy · « Les niveaux expliqués » (js/views/niveaux-debutant.js)
+   Échelle du plongeur, chemins à côté, par où commencer, les mots du club.
+   Couleur d'un niveau = --wc (couleur de son monde) : jamais utilisée seule
+   pour du texte (contraste), seulement pour les bordures et les fonds teintés.
+   ===================================================================== */
+.lg{display:grid;gap:var(--sp-5);text-align:left;min-width:0}
+.lg > *{min-width:0}
+.lg-intro{margin:0;color:var(--ink);font-size:var(--fs-md);line-height:1.5}
+.lg-letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.lg-letters > span{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);color:var(--ink-2);font-size:var(--fs-sm);overflow-wrap:anywhere}
+.lg-letters .lg-L{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-size:1.3rem;background:var(--primary-soft);color:var(--ink);border:2px solid var(--primary)}
+.lg-letters b{color:var(--ink)}
+.lg-block{display:grid;gap:var(--sp-2);min-width:0}
+.lg-block h3{margin:0;font-size:var(--fs-lg)}
+.lg-block > p{margin:0}
+
+/* Échelle : on descend marche par marche */
+.lg-ladder{list-style:none;margin:var(--sp-2) 0 0;padding:0;display:grid;gap:0}
+.lg-rung{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start;padding-bottom:var(--sp-3)}
+.lg-rung:last-child{padding-bottom:0}
+.lg-orb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:.85rem;line-height:1;color:var(--ink);
+  background:color-mix(in srgb,var(--wc) 24%,var(--surface));border:2px solid var(--wc);position:relative;z-index:1;text-align:center}
+.lg-orb.sm{width:40px;height:40px}
+.lg-orb svg{width:22px;height:22px}
+.lg-link{position:absolute;left:23px;top:50px;bottom:0;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--wc),var(--line))}
+.lg-txt{display:grid;gap:4px;min-width:0;padding:10px 12px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);overflow-wrap:anywhere}
+.lg-txt b{color:var(--ink)}
+.lg-txt .small{color:var(--ink-2);line-height:1.45}
+.lg-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.lg-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:var(--r-pill);font-size:var(--fs-xs);background:var(--surface-2);color:var(--ink);border:1px solid var(--line);max-width:100%}
+.lg-tag.depth{font-family:var(--font-mono);border-color:var(--wc);font-weight:600}
+.lg-more{justify-self:start;display:inline-flex;align-items:center;gap:4px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;margin-top:2px}
+.lg-more svg{width:14px;height:14px}
+
+/* À côté du chemin */
+.lg-sides{list-style:none;margin:var(--sp-2) 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.lg-side{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start}
+
+/* Par où commencer */
+.lg-starts{display:grid;gap:8px;margin-top:var(--sp-1)}
+.lg-start{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:var(--r-md);border:2px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;text-decoration:none;font:inherit;cursor:pointer}
+.lg-start:hover,.lg-start:focus-visible{border-color:var(--primary);background:var(--primary-soft)}
+.lg-start .grow{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.lg-start .small{color:var(--ink-2)}
+.lg-start > svg{flex:none;width:20px;height:20px;color:var(--ink-2)}
+
+/* Les mots du club */
+.lg-words{border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);padding:0 14px}
+.lg-words summary{cursor:pointer;font-weight:700;color:var(--ink);padding:12px 0;list-style-position:inside}
+.lg-words dl{margin:0 0 12px;display:grid;gap:10px}
+.lg-words dl div{display:grid;gap:2px}
+.lg-words dt{font-weight:700;color:var(--ink)}
+.lg-words dd{margin:0;color:var(--ink-2);font-size:var(--fs-sm);overflow-wrap:anywhere}
+.lg-foot{margin:0;text-align:center}
+
+/* Boutons d'entrée */
+.lg-what{display:inline-flex;align-items:center;gap:6px;margin-top:var(--sp-2);font-weight:700}
+.lg-what svg{width:18px;height:18px}
+.lvsheet .lg-what,.stack > .lg-what{justify-self:start}
+.lg-curcard{display:flex;align-items:center;gap:12px;margin:var(--sp-3) 0 var(--sp-4);color:var(--ink);text-decoration:none}
+.lg-curcard .medal{width:44px;height:44px;flex:none}
+.lg-curcard .medal svg{width:22px;height:22px}
+.lg-curcard .grow{display:grid;gap:2px;min-width:0}
+.lg-curcard > svg{flex:none;width:20px;height:20px}
+#olgskip{display:inline-flex;align-items:center;gap:4px;margin-top:var(--sp-2)}
+#olgskip svg{width:16px;height:16px}
+
+/* Page complète */
+.lg-page{display:grid;gap:var(--sp-5);margin-top:var(--sp-3)}
+@media (min-width:1024px){
+  .lg-page .lg{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:var(--sp-6);align-items:start}
+  .lg-page .lg > .lg-intro,.lg-page .lg > .lg-letters,.lg-page .lg > .lg-foot,.lg-page .lg > .lg-words{grid-column:1 / -1}
+  .lg-page .lg > .lg-block:nth-of-type(1){grid-row:span 2}
+  .lg-page .lg-sides{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -10145,6 +10223,8 @@ AA.content.mixEN = (id, q, ch, e) => {
         <p><b>Mastery</b> is calculated <b>concept by concept</b> (the sub-parts of a lesson) from your answers: the most recent count the most, and it drops slowly if you don't review.</p>
         <p>A <b>concept</b> is <i>fragile</i> under 45%, <i>in progress</i> up to 65%, <i>learned</i> above, <i>mastered</i> from 85% with at least 4 answers. Two mistakes in a row on a concept = a <b>gap</b>.</p>
         <p>The old stars are replaced by these statuses.</p>` },
+    niveaux: { t: "Levels (N1, N2, E1…)", goL: "Levels explained", html: `<p>A <b>level</b> is a diving certification, a bit like a driving licence. <b>N</b> as in Niveau (N1, N2, N3, N4): your diver certification. <b>E</b> as in Encadrant (E1, E2): to teach.</p>
+        <p>Each level lets you go a little deeper with a little more freedom: an N1 dives with a guide down to 20 m, an N2 can dive without a guide down to 20 m. RIFAP (rescue) and Nitrox (a different air) are added alongside.</p>` },
     tuteur: { t: "The tutor", goL: "See my next step", html: `<p>The tutor chooses your <b>next step</b>, in this order:</p>
         <ol><li>test a lesson you have just read;</li><li>check a gap you worked on 2 days ago;</li><li>close a gap (re-read the passage, then 5 targeted questions);</li><li>do your spaced reviews of the day;</li><li>read the next lesson on your path;</li><li>take the mock exam when everything has been read.</li></ol>
         <p>All the questions come from the <b>lessons you have read</b>. Nothing depends on an instructor: the app is made for learning on your own.</p>` }
@@ -13049,7 +13129,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.35.0";
+  AA.VERSION = "2.36.0";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -15226,7 +15306,7 @@ AA.content.mixEN = (id, q, ch, e) => {
       const S = AA.S, P = S.profile;
       const o = AA.ctx.onb || (AA.ctx.onb = { step: 0, name: P.name, goal: "", daily: P.dailyGoal, theme: P.theme, exam: P.examDate, lv: P.level || "none", rifap: false, nitrox: false, dives: P.dives || 0, place: true, modes: null, key: "" });
       const drv = AA.sync.possible() && !!AA.sync.clientId() && !AA.sync.linked();
-      const steps = drv ? 8 : 7, last = steps - 1, dots = `<div class="dots" aria-hidden="true">${Array.from({ length: steps }, (_, i) => `<i class="${i === o.step ? "on" : ""}"></i>`).join("")}</div>`;
+      const steps = drv ? 9 : 8, last = steps - 1, dots = `<div class="dots" aria-hidden="true">${Array.from({ length: steps }, (_, i) => `<i class="${i === o.step ? "on" : ""}"></i>`).join("")}</div>`;
       const nav = (label, extra) => `<div class="stack">${dots}<button class="btn block" id="onext">${label} ${AA.icon("next")}</button>${extra || ""}</div>`;
       const PV = AA.pathView, PA = AA.path;
       /* Modes conseillés recalculés seulement si le niveau déclaré change. */
@@ -15244,27 +15324,30 @@ AA.content.mixEN = (id, q, ch, e) => {
         h = `<div><p class="eyebrow">1 / ${last}</p><h1>${t("onb.nameQ")}</h1><p class="muted">${t("onb.nameS")}</p></div>
           <div class="field"><label for="oname" class="sr">${t("onb.nameQ")}</label><input class="input center" id="oname" maxlength="24" autocomplete="given-name" placeholder="${t("onb.namePh")}" value="${u.esc(o.name)}"></div>${nav(t("common.next"))}`;
       } else if (o.step === 2) {
-        h = `<div><p class="eyebrow">2 / ${last}</p><h1>${t("onb.levelQ")}</h1><p class="muted">${t("onb.levelS")}</p></div>
-          ${PV.levelCards(o.lv)}<div class="card soft stack" style="gap:0;text-align:left">${PV.extras(o)}</div>${nav(t("common.next"))}`;
+        h = `<div><p class="eyebrow">2 / ${last}</p><h1>${t("lg.onbT")}</h1><p class="muted">${t("lg.onbS")}</p><button class="linkbtn small" id="olgskip">${t("lg.onbSkip")} ${AA.icon("next")}</button></div>
+          ${AA.levelGuide.html("onb")}${nav(t("common.next"))}`;
       } else if (o.step === 3) {
-        h = `<div><p class="eyebrow">3 / ${last}</p><h1>${t("onb.divesQ")}</h1><p class="muted">${t("onb.divesS")}</p></div>
-          ${PV.divesSeg(o.dives)}<p class="small muted">${t(o.dives >= 100 || ["n3", "n4", "e1", "e2"].includes(o.lv) ? "path.expertOn" : "path.expertOff")}</p>${nav(t("common.next"))}`;
+        h = `<div><p class="eyebrow">3 / ${last}</p><h1>${t("onb.levelQ")}</h1><p class="muted">${t("onb.levelS")}</p>${AA.levelGuide.button()}</div>
+          ${PV.levelCards(o.lv)}<div class="card soft stack" style="gap:0;text-align:left">${PV.extras(o)}</div>${nav(t("common.next"))}`;
       } else if (o.step === 4) {
+        h = `<div><p class="eyebrow">4 / ${last}</p><h1>${t("onb.divesQ")}</h1><p class="muted">${t("onb.divesS")}</p></div>
+          ${PV.divesSeg(o.dives)}<p class="small muted">${t(o.dives >= 100 || ["n3", "n4", "e1", "e2"].includes(o.lv) ? "path.expertOn" : "path.expertOff")}</p>${nav(t("common.next"))}`;
+      } else if (o.step === 5) {
         const ws = C.worlds.filter(w => !w.soon && C.inWorld(w.id).length);
-        h = `<div><p class="eyebrow">4 / ${last}</p><h1>${t("onb.pathQ")}</h1><p class="muted">${t("onb.pathS")}</p></div>
+        h = `<div><p class="eyebrow">5 / ${last}</p><h1>${t("onb.pathQ")}</h1><p class="muted">${t("onb.pathS")}</p></div>
           <div class="field"><label>${t("onb.goalQ")}</label><div class="seg">${ws.map(w => `<button data-goal="${w.id}" aria-pressed="${o.goal === w.id}">${u.esc(w.short)}</button>`).join("")}</div></div>
           <div class="pmlist">${ws.map(w => `<div class="pmrow" style="--wc:var(${w.color})"><span class="ic">${AA.icon(w.icon)}</span><b>${u.esc(w.short)}</b><div class="seg">${["learn", "review", "skip"].map(m => `<button data-om="${m}" data-w="${w.id}" aria-pressed="${o.modes[w.id] === m}" aria-label="${u.esc(w.short)} : ${t("path.m." + m)}">${t("path.m." + m)}</button>`).join("")}</div></div>`).join("")}</div>
           <p class="xs muted" style="margin:0">${t("onb.pathHint")}</p>
           <label class="setting"><span class="grow"><b>${t("onb.placeQ")}</b><span>${t("onb.placeS")}</span></span><span class="switch"><input type="checkbox" id="oplace" ${o.place ? "checked" : ""}><i></i></span></label>
           <div class="field"><label for="oexam">${t("onb.examQ")}</label><input class="input" type="date" id="oexam" value="${u.esc(o.exam)}"></div>${nav(t("common.next"))}`;
-      } else if (o.step === 5) {
-        h = `<div><p class="eyebrow">5 / ${last}</p><h1>${t("onb.dailyQ")}</h1><p class="muted">${t("onb.dailyS")}</p></div>
-          <div class="choicecards">${[[10, "relax", "wave"], [20, "regular", "target"], [40, "intense", "flame"]].map(([n, k, ic]) => `<button data-daily="${n}" aria-pressed="${o.daily === n}"><span class="ic">${AA.icon(ic)}</span><span><b>${t("onb.d." + k)}</b><span>${t("onb.dailyN", { n })}</span></span></button>`).join("")}</div>${nav(t("common.next"))}`;
       } else if (o.step === 6) {
-        h = `<div><p class="eyebrow">6 / ${last}</p><h1>${t("onb.themeQ")}</h1><p class="muted">${t("onb.themeS")}</p></div>
+        h = `<div><p class="eyebrow">6 / ${last}</p><h1>${t("onb.dailyQ")}</h1><p class="muted">${t("onb.dailyS")}</p></div>
+          <div class="choicecards">${[[10, "relax", "wave"], [20, "regular", "target"], [40, "intense", "flame"]].map(([n, k, ic]) => `<button data-daily="${n}" aria-pressed="${o.daily === n}"><span class="ic">${AA.icon(ic)}</span><span><b>${t("onb.d." + k)}</b><span>${t("onb.dailyN", { n })}</span></span></button>`).join("")}</div>${nav(t("common.next"))}`;
+      } else if (o.step === 7) {
+        h = `<div><p class="eyebrow">7 / ${last}</p><h1>${t("onb.themeQ")}</h1><p class="muted">${t("onb.themeS")}</p></div>
           ${swatches(o.theme)}${nav(drv ? t("common.next") : t("onb.go"))}`;
       } else {
-        h = `<div><p class="eyebrow">7 / ${last}</p><div class="drive-hero">${AA.icon("save")}</div><h1>${t("dr.onbT")}</h1><p class="muted">${t("dr.onbS")}</p></div>
+        h = `<div><p class="eyebrow">8 / ${last}</p><div class="drive-hero">${AA.icon("save")}</div><h1>${t("dr.onbT")}</h1><p class="muted">${t("dr.onbS")}</p></div>
           <ul class="onb-points">${["dr.p1", "dr.p2", "dr.p3"].map((k, i) => `<li>${AA.icon(["check", "transfer", "lock"][i])}<span>${t(k)}</span></li>`).join("")}</ul>
           <div class="stack">${dots}<button class="btn block" id="odrive">${AA.icon("transfer")} ${t("dr.link")}</button>
           <button class="btn ghost block" id="onext">${t("dr.later")}</button><p class="xs muted center" style="margin:0">${t("dr.laterS")}</p></div>`;
@@ -15272,6 +15355,8 @@ AA.content.mixEN = (id, q, ch, e) => {
       el.innerHTML = `<section class="onb">${h}${o.step ? `<button class="linkbtn" id="oback">${t("nav.back")}</button>` : ""}</section>`;
       const save = () => { const n = u.$("#oname"); if (n) o.name = n.value.trim(); const e = u.$("#oexam"); if (e) o.exam = e.value; const pl = u.$("#oplace"); if (pl) o.place = pl.checked; };
       u.$$("[data-lang]", el).forEach(b => b.onclick = () => { if (b.dataset.lang !== AA.i18n.lang) { fx.sfx.tap(); AA.i18n.choose(b.dataset.lang); } });
+      u.$$("[data-lgstart]", el).forEach(b => b.onclick = () => { if (b.dataset.lgstart) o.lv = b.dataset.lgstart; fx.sfx.tap(); o.step = 3; AA.router.refresh(); });
+      const lgs = u.$("#olgskip"); if (lgs) lgs.onclick = () => { fx.sfx.tap(); o.step = 3; AA.router.refresh(); };
       u.$$("[data-lv]", el).forEach(b => b.onclick = () => { o.lv = b.dataset.lv; fx.sfx.tap(); AA.router.refresh(); });
       AA.pathView.wireExtras(o, () => AA.router.refresh());
       u.$$("[data-dives]", el).forEach(b => b.onclick = () => { o.dives = +b.dataset.dives; fx.sfx.tap(); AA.router.refresh(); });
@@ -16658,6 +16743,7 @@ AA.content.mixEN = (id, q, ch, e) => {
           <div class="stat"><b>${G.streak()}</b><span>${t("prof.streak")}</span></div>
           <div class="stat"><b>${S.exams.length ? u.num(Math.max(...S.exams.map(e => e.score)), 1) : "—"}</b><span>${t("prof.bestExam")}</span></div></div>
         <div class="tiles" style="margin-top:var(--sp-4)">
+          ${ui.tile("niveaux", "sparkle", "var(--world-dec)", t("lg.title"), t("lg.tileS"))}
           ${ui.tile("cursus", "layers", "var(--world-n3)", t("cur.title"), t("cur.tileS"))}
           ${ui.tile("parcours", "compass", "var(--accent)", t("path.title"), AA.path.summary())}
           ${ui.tile("quests", "flag", "var(--gold)", t("prof.quests"), t("prof.questsS"), claim ? [t("prof.claim", { n: claim }), "gold"] : null)}
@@ -18186,7 +18272,7 @@ AA.content.mixEN = (id, q, ch, e) => {
       el.innerHTML = `<div class="pagehead"><a class="closebtn" href="#/profile" aria-label="${t("nav.back")}">${AA.icon("back")}</a><span class="eyebrow grow">${t("tab.profile")}</span></div>
         <h1>${t("path.title")}</h1><p class="muted">${t("path.intro")}</p><a class="btn ghost sm" href="#/cursus">${AA.icon("layers")} ${t("cur.title")}</a>
         <section class="card stack pcfg">
-          <div class="row between"><span><p class="eyebrow" style="margin:0">${t("path.level")}</p><b class="h4">${t("lv." + (lv ? lv.id : "none"))}</b></span><button class="btn ghost sm" id="chlv">${AA.icon("edit")} ${t("path.change")}</button></div>
+          <div class="row between"><span><p class="eyebrow" style="margin:0">${t("path.level")} ${AA.helpBtn("niveaux")}</p><b class="h4">${t("lv." + (lv ? lv.id : "none"))}</b></span><button class="btn ghost sm" id="chlv">${AA.icon("edit")} ${t("path.change")}</button></div>
           <div><p class="eyebrow">${t("path.dives")}</p>${PV.divesSeg(pr.dives)}<p class="xs muted" style="margin:6px 0 0">${t(P().expert() ? "path.expertOn" : "path.expertOff")}</p></div>
           <div><p class="eyebrow">${t("path.goal")}</p><div class="seg" role="group">${ws.map(w => `<button data-goal="${w.id}" aria-pressed="${goal === w.id}">${u.esc(w.short)}</button>`).join("")}</div></div>
         </section>
@@ -18219,7 +18305,7 @@ AA.content.mixEN = (id, q, ch, e) => {
   /* Changer de niveau déclaré : les mondes couverts passent en révision (jamais l'inverse). */
   PV.levelSheet = () => {
     const S = AA.S, o = { lv: S.profile.level || "none", rifap: !!(S.certs || {}).rifap, nitrox: !!(S.certs || {}).nitrox };
-    const body = () => `<p class="eyebrow">${t("path.level")}</p><h3>${t("onb.levelQ")}</h3>${PV.levelCards(o.lv)}${PV.extras(o)}
+    const body = () => `<p class="eyebrow">${t("path.level")}</p><h3>${t("onb.levelQ")}</h3>${AA.levelGuide ? AA.levelGuide.button("lv") : ""}${PV.levelCards(o.lv)}${PV.extras(o)}
       <button class="btn block" id="lvok" style="margin-top:var(--sp-4)">${t("path.apply")}</button><p class="xs muted center">${t("path.applyS")}</p>`;
     const close = ui.sheet(`<div id="lvbody" class="stack">${body()}</div>`, t("path.level"));
     const wire = () => {
@@ -18574,6 +18660,7 @@ AA.content.mixEN = (id, q, ch, e) => {
       let sel = C.cursusById[focus] ? focus : C.cursusById[goal] ? goal : "n2";
       el.innerHTML = `${ui.head(t("cur.title"), "profile")}
         <p class="muted cur-intro">${t("cur.intro")}</p>
+        <a class="card lg-curcard" href="#/niveaux"><span class="medal">${AA.icon("sparkle")}</span><span class="grow"><b>${t("lg.curCardT")}</b><span class="small muted">${t("lg.curCardS")}</span></span>${AA.icon("next")}</a>
         ${lv ? `<div class="row cur-you"><span class="chip ok">${t("cur.youLv")} : ${u.esc(t("lv." + lv.id))}</span>${(C.worldById[goal] || {}).short ? `<span class="chip gold">${t("cur.goal")} : ${u.esc(C.worldById[goal].short)}</span>` : ""}</div>` : ""}
         <div class="cur-layout">
           <section class="card trk-card"><div class="dc-head"><h3>${t("cur.pathT")}</h3><span class="xs muted">${t("rd.how")}</span></div>${road(sel)}</section>
@@ -21824,7 +21911,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     { k: "help" },
     { k: "end", route: "home" }
   ];
-  const WORDS = ["cours", "notion", "tuteur", "lacune", "explique", "aventure", "quete", "gardien", "boss", "examen", "xp", "flamme"];
+  const WORDS = ["niveau", "cours", "notion", "tuteur", "lacune", "explique", "aventure", "quete", "gardien", "boss", "examen", "xp", "flamme"];
   const wordsHtml = () => `<dl class="tour-words">${WORDS.map(w => `<div><dt>${t("tour.w." + w + ".t")}</dt><dd>${t("tour.w." + w + ".s")}</dd></div>`).join("")}</dl>`;
   const TO = (AA.tour = {});
   let cur = -1, box = null;
@@ -27915,6 +28002,98 @@ AA.content.mixEN = (id, q, ch, e) => {
   });
 })();
 
+/* js/views/niveaux-debutant.js */
+/* =====================================================================
+   Abysse Academy · « Les niveaux expliqués » pour les grands débutants
+   Ce que veulent dire N1, N2, N3, N4, E1, E2, RIFAP, Nitrox, sans jargon :
+   une échelle qui descend (profondeur, avec ou sans guide), les chemins
+   à côté (secourir, autre gaz, enseigner), par où commencer, les mots.
+   - AA.levelGuide.html(mode) : le bloc ("onb" premier lancement, "page", "sheet")
+   - AA.levelGuide.sheet()    : le même bloc dans une feuille (bouton « C'est quoi ? »)
+   - écran #/niveaux          : la page complète (Profil, cursus, aide)
+   Textes : clés « lg.* » de locales/fr.js et locales/en.js.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, u = AA.u, t = AA.t, C = AA.content, ui = AA.ui;
+
+  /* Le chemin du plongeur : de haut (surface) en bas (profond). */
+  const RUNGS = [
+    { id: "bapteme", code: "B", world: "decouverte", ic: "wave", depth: "6 m", who: "inst" },
+    { id: "n1", code: "N1", world: "n1", ic: "hand", depth: "20 m", who: "guide" },
+    { id: "n2", code: "N2", world: "n2", ic: "dive", depth: "20 · 40 m", who: "mix" },
+    { id: "n3", code: "N3", world: "n3", ic: "compass", depth: "60 m", who: "free" },
+    { id: "n4", code: "N4", world: "n4", ic: "users", depth: "40 m", who: "lead" }
+  ];
+  /* À côté du chemin : ce ne sont pas des marches de plus. */
+  const SIDE = [
+    { id: "rifap", code: "RIFAP", world: "rifap", ic: "buoy" },
+    { id: "nitrox", code: "Nx", world: "nitrox", ic: "mol" },
+    { id: "teach", code: "E1 · E2", world: "e1", ic: "teach" }
+  ];
+  /* Par où commencer : situation → niveau déclaré + monde où démarrer. */
+  const START = [
+    { id: "never", lv: "none", world: "decouverte" },
+    { id: "bapt", lv: "bapteme", world: "n1" },
+    { id: "n1", lv: "n1", world: "n2" },
+    { id: "more", lv: "", world: "" }
+  ];
+  const WORDS = ["n", "e", "guide", "free", "pal", "fed"];
+  const col = w => (C.worldById[w] || {}).color || "--primary";
+
+  const rung = (r, i, link) => `<li class="lg-rung" style="--wc:var(${col(r.world)})">
+      <span class="lg-orb" aria-hidden="true">${r.code}</span>
+      <span class="lg-txt"><b>${t("lg.r." + r.id + ".t")}</b><span class="small">${t("lg.r." + r.id + ".s")}</span>
+        <span class="lg-tags"><span class="lg-tag depth"><span aria-hidden="true">↓</span> ${r.depth}</span><span class="lg-tag">${t("lg.who." + r.who)}</span></span>
+        ${link && C.cursusById[r.id === "bapteme" ? "decouverte" : r.id] ? `<a class="xs lg-more" href="#/cursus/${r.id === "bapteme" ? "decouverte" : r.id}">${t("lg.more")} ${AA.icon("next")}</a>` : ""}</span>
+      ${i < RUNGS.length - 1 ? `<i class="lg-link" aria-hidden="true"></i>` : ""}</li>`;
+  const side = (s, link) => `<li class="lg-side" style="--wc:var(${col(s.world)})"><span class="lg-orb sm" aria-hidden="true">${AA.icon(s.ic)}</span>
+      <span class="lg-txt"><b>${s.code} · ${t("lg.s." + s.id + ".t")}</b><span class="small">${t("lg.s." + s.id + ".s")}</span>
+      ${link ? `<a class="xs lg-more" href="#/cursus/${s.id === "teach" ? "e1" : s.id}">${t("lg.more")} ${AA.icon("next")}</a>` : ""}</span></li>`;
+  const start = (s, mode) => {
+    const inner = `<span class="grow"><b>${t("lg.st." + s.id + ".t")}</b><span class="small">${t("lg.st." + s.id + ".s")}</span></span>${AA.icon("next")}`;
+    if (mode === "onb") return `<button class="lg-start" data-lgstart="${s.lv}">${inner}</button>`;
+    if (s.world && C.worldById[s.world]) return `<a class="lg-start" href="#/map/${s.world}">${inner}</a>`;
+    return `<a class="lg-start" href="#/parcours">${inner}</a>`;
+  };
+
+  const LG = (AA.levelGuide = {});
+  LG.html = mode => {
+    const link = mode === "page";
+    return `<div class="lg lg-${mode}">
+      <p class="lg-intro">${t("lg.intro")}</p>
+      <div class="lg-letters"><span><b class="lg-L">N</b><span>${t("lg.letterN")}</span></span><span><b class="lg-L">E</b><span>${t("lg.letterE")}</span></span></div>
+      <section class="lg-block"><h3>${t("lg.pathT")}</h3><p class="xs muted">${t("lg.pathS")}</p>
+        <ol class="lg-ladder">${RUNGS.map((r, i) => rung(r, i, link)).join("")}</ol></section>
+      <section class="lg-block"><h3>${t("lg.sideT")}</h3><p class="xs muted">${t("lg.sideS")}</p>
+        <ul class="lg-sides">${SIDE.map(s => side(s, link)).join("")}</ul></section>
+      <section class="lg-block"><h3>${t("lg.startT")}</h3>${mode === "onb" ? `<p class="xs muted">${t("lg.startOnb")}</p>` : ""}
+        <div class="lg-starts">${START.map(s => start(s, mode)).join("")}</div></section>
+      <details class="lg-words"><summary>${t("lg.wordsT")}</summary>
+        <dl>${WORDS.map(w => `<div><dt>${t("lg.w." + w + ".t")}</dt><dd>${t("lg.w." + w + ".s")}</dd></div>`).join("")}</dl></details>
+      <p class="xs muted lg-foot">${t("lg.foot")}</p>
+    </div>`;
+  };
+  LG.sheet = after => {
+    const close = ui.sheet(`<div class="stack"><p class="eyebrow">${t("lg.eyebrow")}</p><h3>${t("lg.title")}</h3>${LG.html("sheet")}
+      <button class="btn block" data-lgok>${t("help.ok")}</button></div>`, t("lg.title"));
+    const b = u.$("[data-lgok]"); if (b) b.onclick = () => { close(); if (after) setTimeout(after, 250); };
+    return close;
+  };
+  /* Bouton « C'est quoi N1, N2, E1 ? » (premier lancement, choix du niveau).
+     back = "lv" : rouvre le choix du niveau (Mon parcours) après « J'ai compris ». */
+  LG.button = back => `<button class="linkbtn lg-what" type="button" data-lgwhat="${back || ""}">${AA.icon("info")} ${t("lg.what")}</button>`;
+  document.addEventListener("click", e => { const b = e.target.closest("[data-lgwhat]"); if (!b) return; e.preventDefault(); AA.fx && AA.fx.sfx && AA.fx.sfx.tap(); LG.sheet(b.dataset.lgwhat === "lv" && AA.pathView ? () => AA.pathView.levelSheet() : null); });
+
+  AA.view("niveaux", {
+    tab: "profile", depth: 2,
+    render(el) {
+      el.innerHTML = `${ui.head(t("lg.title"), "profile")}<div class="lg-page">${LG.html("page")}
+        <a class="btn ghost block" href="#/cursus">${AA.icon("layers")} ${t("lg.toCursus")}</a></div>`;
+    }
+  });
+})();
+
 /* locales/fr.js */
 /* =====================================================================
    Abysse Academy · textes de l'interface en français
@@ -28796,6 +28975,40 @@ AA.i18n.add("fr", {
 });
 AA.i18n.add("fr", {
   "st3.h.deep": "Lis la partie Approfondir du cours : elle débloque le gardien.", "cs.lockT": "Lis d’abord l’Approfondir", "cs.lockS": "Pour affronter ce gardien, il faut avoir lu l’essentiel et la partie Approfondir du cours, puis réussi le quiz du thème (50 % ou plus)."
+});
+/* 2.36 : « Les niveaux expliqués » pour les grands débutants (js/views/niveaux-debutant.js). */
+AA.i18n.add("fr", {
+  "lg.title": "Les niveaux de plongée expliqués", "lg.eyebrow": "Pour bien démarrer", "lg.what": "C’est quoi N1, N2, E1… ?",
+  "lg.onbT": "N1, N2, E1… c’est quoi ?", "lg.onbS": "En plongée, on avance par brevets, un peu comme le permis. Voici l’essentiel en une minute.", "lg.onbSkip": "Je connais déjà : passer",
+  "lg.intro": "Un <b>niveau</b>, c’est un brevet de plongée, un peu comme un permis. Chaque niveau te laisse aller <b>un peu plus profond</b> et avec <b>un peu plus de liberté</b>. On les passe dans un club, avec un moniteur, dans l’ordre.",
+  "lg.letterN": "comme <b>Niveau</b> : ton brevet de plongeur (N1, N2, N3, N4).", "lg.letterE": "comme <b>Encadrant</b> : pour enseigner aux autres (E1, E2…).",
+  "lg.pathT": "Le chemin du plongeur", "lg.pathS": "On descend marche par marche : chaque brevet ouvre la marche suivante.",
+  "lg.r.bapteme.t": "Baptême", "lg.r.bapteme.s": "Ta toute première plongée. Un moniteur reste collé à toi, tu n’as rien à savoir avant.",
+  "lg.r.n1.t": "Niveau 1 (N1)", "lg.r.n1.s": "Le premier brevet. Tu plonges toujours avec un guide, qui décide de la route et de la remontée.",
+  "lg.r.n2.t": "Niveau 2 (N2)", "lg.r.n2.s": "Tu peux plonger entre copains, sans guide, jusqu’à 20 m, et avec un guide jusqu’à 40 m. Il y a un examen écrit : c’est le cœur de cette appli.",
+  "lg.r.n3.t": "Niveau 3 (N3)", "lg.r.n3.s": "Pour plongeurs expérimentés : sans guide jusqu’à 60 m, avec un responsable sur le bateau.",
+  "lg.r.n4.t": "Niveau 4 (N4) · Guide de palanquée", "lg.r.n4.s": "Tu emmènes d’autres plongeurs sous l’eau et tu veilles sur eux.",
+  "lg.who.inst": "tenu par un moniteur", "lg.who.guide": "avec un guide", "lg.who.mix": "sans guide à 20 m · avec guide à 40 m", "lg.who.free": "sans guide", "lg.who.lead": "tu guides les autres",
+  "lg.sideT": "À côté du chemin", "lg.sideS": "Ce ne sont pas des marches de plus : on les ajoute quand on veut, en général à partir du N1 ou du N2.",
+  "lg.s.rifap.t": "Secourir", "lg.s.rifap.s": "Savoir aider un plongeur qui a un problème : le sortir de l’eau, donner l’oxygène, alerter les secours.",
+  "lg.s.nitrox.t": "Un autre air", "lg.s.nitrox.s": "Respirer un air enrichi en oxygène (moins d’azote). C’est une option, pas un niveau.",
+  "lg.s.teach.t": "Enseigner", "lg.s.teach.s": "E1 (initiateur) : tu apprends la plongée aux autres en piscine et jusqu’à 6 m. E2 : jusqu’à 20 m. Ensuite viennent les moniteurs (MF1, MF2).",
+  "lg.startT": "Par où commencer ?", "lg.startOnb": "Touche ce qui te ressemble : on règle l’appli pour toi.",
+  "lg.st.never.t": "Je n’ai jamais plongé", "lg.st.never.s": "Commence par « Découverte » : le baptême, le matériel, les oreilles. Aucun prérequis.",
+  "lg.st.bapt.t": "J’ai fait un baptême ou je prépare mon N1", "lg.st.bapt.s": "Commence par le N1 : les signes, la sécurité, ce qui se passe sous l’eau.",
+  "lg.st.n1.t": "J’ai mon N1, je prépare le N2", "lg.st.n1.s": "Le N2 : devenir autonome. Les cours, les calculs et l’entraînement à l’écrit.",
+  "lg.st.more.t": "J’ai déjà le N2 ou plus", "lg.st.more.s": "Choisis ton niveau exact : l’appli passe ce que tu sais déjà en révision.",
+  "lg.wordsT": "Les mots qu’on entend au club", 
+  "lg.w.n.t": "N1, N2, N3, N4", "lg.w.n.s": "Les niveaux de plongeur, du premier brevet au guide.",
+  "lg.w.e.t": "E1, E2 (et E3, E4)", "lg.w.e.s": "Les niveaux d’encadrant, pour enseigner. E3 et E4 sont les moniteurs MF1 et MF2.",
+  "lg.w.guide.t": "Encadré", "lg.w.guide.s": "Tu plonges avec un guide ou un moniteur qui s’occupe du groupe.",
+  "lg.w.free.t": "Autonome", "lg.w.free.s": "Tu plonges sans guide, avec d’autres plongeurs du même niveau, et vous gérez la plongée ensemble.",
+  "lg.w.pal.t": "Palanquée", "lg.w.pal.s": "Le petit groupe qui plonge ensemble (2 à 5 personnes en général).",
+  "lg.w.fed.t": "FFESSM, ANMP, CMAS, PADI…", "lg.w.fed.s": "Les organismes qui délivrent les brevets. Les noms changent d’un organisme à l’autre, l’idée reste la même. Cette appli suit la FFESSM (France).",
+  "lg.foot": "Pas de panique : tu pourras changer ton niveau à tout moment dans Profil › Mon parcours.",
+  "lg.more": "En savoir plus", "lg.toCursus": "Le cursus détaillé (accès, examen, équivalences)",
+  "lg.curCardT": "Tu débutes ?", "lg.curCardS": "Les niveaux expliqués simplement, en une minute.", "lg.tileS": "N1, N2, E1… en mots simples",
+  "tour.w.niveau.t": "Niveau (N1, N2… E1, E2)", "tour.w.niveau.s": "Un brevet de plongée : N pour plongeur, E pour encadrant. Profil › Les niveaux expliqués les présente en une minute."
 });
 
 /* locales/en.js */
@@ -29682,6 +29895,40 @@ AA.i18n.add("en", {
 });
 AA.i18n.add("en", {
   "st3.h.deep": "Read the “Go deeper” part of the lesson: it unlocks the guardian.", "cs.lockT": "Read “Go deeper” first", "cs.lockS": "To face this guardian you need to have read both the essentials and the “Go deeper” part of the lesson, then passed the topic quiz (50% or more)."
+});
+/* 2.36: “Levels explained” for complete beginners (js/views/niveaux-debutant.js). */
+AA.i18n.add("en", {
+  "lg.title": "Diving levels explained", "lg.eyebrow": "Getting started", "lg.what": "What are N1, N2, E1…?",
+  "lg.onbT": "N1, N2, E1… what are they?", "lg.onbS": "In diving you progress through certifications, a bit like a driving licence. Here is the gist in one minute.", "lg.onbSkip": "I already know: skip",
+  "lg.intro": "A <b>level</b> is a diving certification, a bit like a driving licence. Each level lets you go <b>a little deeper</b> with <b>a little more freedom</b>. You take them at a club, with an instructor, one after the other.",
+  "lg.letterN": "as in <b>Niveau</b> (level): your diver certification (N1, N2, N3, N4).", "lg.letterE": "as in <b>Encadrant</b> (instructor): to teach others (E1, E2…).",
+  "lg.pathT": "The diver’s path", "lg.pathS": "You go down step by step: each certification opens the next step.",
+  "lg.r.bapteme.t": "Try-dive", "lg.r.bapteme.s": "Your very first dive. An instructor stays right next to you; you don’t need to know anything beforehand.",
+  "lg.r.n1.t": "Level 1 (N1)", "lg.r.n1.s": "The first certification. You always dive with a guide, who decides the route and when to go up.",
+  "lg.r.n2.t": "Level 2 (N2)", "lg.r.n2.s": "You can dive with friends, without a guide, down to 20 m, and with a guide down to 40 m. There is a written exam: it is the heart of this app.",
+  "lg.r.n3.t": "Level 3 (N3)", "lg.r.n3.s": "For experienced divers: no guide down to 60 m, with someone in charge on the boat.",
+  "lg.r.n4.t": "Level 4 (N4) · Dive guide", "lg.r.n4.s": "You take other divers underwater and look after them.",
+  "lg.who.inst": "held by an instructor", "lg.who.guide": "with a guide", "lg.who.mix": "no guide at 20 m · guide at 40 m", "lg.who.free": "no guide", "lg.who.lead": "you guide others",
+  "lg.sideT": "Beside the path", "lg.sideS": "These are not extra steps: you add them whenever you like, usually from N1 or N2.",
+  "lg.s.rifap.t": "Rescue", "lg.s.rifap.s": "Knowing how to help a diver in trouble: get them out of the water, give oxygen, call for help.",
+  "lg.s.nitrox.t": "A different air", "lg.s.nitrox.s": "Breathing air enriched with oxygen (less nitrogen). It is an option, not a level.",
+  "lg.s.teach.t": "Teaching", "lg.s.teach.s": "E1 (initiator): you teach diving in the pool and down to 6 m. E2: down to 20 m. Then come instructors (MF1, MF2).",
+  "lg.startT": "Where do I start?", "lg.startOnb": "Tap what sounds like you: we set up the app for you.",
+  "lg.st.never.t": "I have never dived", "lg.st.never.s": "Start with “Discovery”: the try-dive, the gear, your ears. No prerequisites.",
+  "lg.st.bapt.t": "I did a try-dive or I’m preparing my N1", "lg.st.bapt.s": "Start with N1: signals, safety, what happens underwater.",
+  "lg.st.n1.t": "I have my N1, I’m preparing N2", "lg.st.n1.s": "N2: becoming autonomous. Lessons, calculations and written-exam practice.",
+  "lg.st.more.t": "I already have N2 or more", "lg.st.more.s": "Pick your exact level: the app moves what you already know into review.",
+  "lg.wordsT": "Words you will hear at the club",
+  "lg.w.n.t": "N1, N2, N3, N4", "lg.w.n.s": "The diver levels, from the first certification to guide.",
+  "lg.w.e.t": "E1, E2 (and E3, E4)", "lg.w.e.s": "The instructor levels, to teach. E3 and E4 are the MF1 and MF2 instructors.",
+  "lg.w.guide.t": "Supervised", "lg.w.guide.s": "You dive with a guide or an instructor who looks after the group.",
+  "lg.w.free.t": "Autonomous", "lg.w.free.s": "You dive without a guide, with other divers of the same level, and you manage the dive together.",
+  "lg.w.pal.t": "Palanquée (dive team)", "lg.w.pal.s": "The small group that dives together (usually 2 to 5 people).",
+  "lg.w.fed.t": "FFESSM, ANMP, CMAS, PADI…", "lg.w.fed.s": "The organisations that issue certifications. Names change from one to another, the idea stays the same. This app follows the FFESSM (France).",
+  "lg.foot": "Don’t worry: you can change your level at any time in Profile › My path.",
+  "lg.more": "Learn more", "lg.toCursus": "The detailed path (entry, exam, equivalences)",
+  "lg.curCardT": "New to diving?", "lg.curCardS": "The levels explained simply, in one minute.", "lg.tileS": "N1, N2, E1… in plain words",
+  "tour.w.niveau.t": "Level (N1, N2… E1, E2)", "tour.w.niveau.s": "A diving certification: N for diver, E for instructor. Profile › Diving levels explained presents them in one minute."
 });
 
 /* locales/en-jeux.js */
@@ -33488,6 +33735,9 @@ AA.content.addPitfalls([
       html: `<p>Pilote une plongée : descente, remontée, paliers. L’appli surveille ta vitesse, ton air et ta saturation. Touche <b>Pause</b> (ou Espace) à tout moment pour réfléchir.</p><p>Modèle pédagogique simplifié : il ne remplace ni tes tables ni ton ordinateur.</p>` },
     reports: { t: "Signaler un problème", ic: "flag", go: "reports", goL: "Mes signalements",
       html: `<p>Une erreur, une explication pas claire, une source à vérifier ? Touche <b>« Signaler »</b> sur un cours ou une question.</p><p>Tes signalements sont gardés dans <b>Profil › Mes signalements</b>. Exporte-les en un fichier et envoie-le : chaque signalement indique exactement quel texte corriger.</p>` },
+    niveaux: { t: "Les niveaux (N1, N2, E1…)", ic: "layers", go: "niveaux", goL: "Les niveaux expliqués",
+      html: `<p>Un <b>niveau</b> est un brevet de plongée, un peu comme un permis. <b>N</b> comme Niveau (N1, N2, N3, N4) : ton brevet de plongeur. <b>E</b> comme Encadrant (E1, E2) : pour enseigner.</p>
+        <p>Chaque niveau te laisse aller un peu plus profond et avec un peu plus de liberté : le N1 plonge avec un guide jusqu’à 20 m, le N2 peut plonger sans guide jusqu’à 20 m. RIFAP (secourir) et Nitrox (un autre air) s’ajoutent à côté.</p>` },
     sources: { t: "D’où viennent les cours ?", ic: "book", go: "sources", goL: "Toutes les sources",
       html: `<p>Les cours s’appuient sur les <b>textes officiels</b> (Code du sport), les <b>référentiels des fédérations</b> (FFESSM, ANMP) et des <b>ouvrages de référence</b> en physique et médecine de plongée.</p><p>Ce sont des sources générales : les règles évoluent. En cas de doute, la version en vigueur et ton moniteur ont toujours raison. Les points incertains sont marqués « à faire valider par ton moniteur ».</p>` }
   };

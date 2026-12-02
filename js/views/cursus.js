@@ -85,6 +85,7 @@
       let sel = C.cursusById[focus] ? focus : C.cursusById[goal] ? goal : "n2";
       el.innerHTML = `${ui.head(t("cur.title"), "profile")}
         <p class="muted cur-intro">${t("cur.intro")}</p>
+        <a class="card lg-curcard" href="#/niveaux"><span class="medal">${AA.icon("sparkle")}</span><span class="grow"><b>${t("lg.curCardT")}</b><span class="small muted">${t("lg.curCardS")}</span></span>${AA.icon("next")}</a>
         ${lv ? `<div class="row cur-you"><span class="chip ok">${t("cur.youLv")} : ${u.esc(t("lv." + lv.id))}</span>${(C.worldById[goal] || {}).short ? `<span class="chip gold">${t("cur.goal")} : ${u.esc(C.worldById[goal].short)}</span>` : ""}</div>` : ""}
         <div class="cur-layout">
           <section class="card trk-card"><div class="dc-head"><h3>${t("cur.pathT")}</h3><span class="xs muted">${t("rd.how")}</span></div>${road(sel)}</section>

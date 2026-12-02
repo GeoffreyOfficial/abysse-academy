@@ -75,6 +75,8 @@
         <p><b>Mastery</b> is calculated <b>concept by concept</b> (the sub-parts of a lesson) from your answers: the most recent count the most, and it drops slowly if you don't review.</p>
         <p>A <b>concept</b> is <i>fragile</i> under 45%, <i>in progress</i> up to 65%, <i>learned</i> above, <i>mastered</i> from 85% with at least 4 answers. Two mistakes in a row on a concept = a <b>gap</b>.</p>
         <p>The old stars are replaced by these statuses.</p>` },
+    niveaux: { t: "Levels (N1, N2, E1…)", goL: "Levels explained", html: `<p>A <b>level</b> is a diving certification, a bit like a driving licence. <b>N</b> as in Niveau (N1, N2, N3, N4): your diver certification. <b>E</b> as in Encadrant (E1, E2): to teach.</p>
+        <p>Each level lets you go a little deeper with a little more freedom: an N1 dives with a guide down to 20 m, an N2 can dive without a guide down to 20 m. RIFAP (rescue) and Nitrox (a different air) are added alongside.</p>` },
     tuteur: { t: "The tutor", goL: "See my next step", html: `<p>The tutor chooses your <b>next step</b>, in this order:</p>
         <ol><li>test a lesson you have just read;</li><li>check a gap you worked on 2 days ago;</li><li>close a gap (re-read the passage, then 5 targeted questions);</li><li>do your spaced reviews of the day;</li><li>read the next lesson on your path;</li><li>take the mock exam when everything has been read.</li></ol>
         <p>All the questions come from the <b>lessons you have read</b>. Nothing depends on an instructor: the app is made for learning on your own.</p>` }
