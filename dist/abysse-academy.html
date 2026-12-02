@@ -1545,6 +1545,7 @@ h1,h2,h3,.pagetitle{overflow-wrap:break-word}
 .tile{container-type:inline-size}
 @container (max-width:15rem){.tile .badge{position:static;justify-self:start;max-width:100%;order:3}}
 @media (max-width:519px){.pagehead .lvchip{order:9;flex:1 1 100%;white-space:normal;justify-content:flex-start} .hide-xs{display:none}}
+.g29-intro .row .chip{white-space:normal;max-width:100%;text-align:left}
 
 /* css/tuteur.css */
 /* =====================================================================
@@ -10854,6 +10855,682 @@ AA.content.mixEN = (id, q, ch, e) => {
     ["stab", "Stabilising above the bottom", "stabil|bottom|fin|sand|just above", "Stabilisation"],
     ["posi", "Posidonia", "posidonia|seagrass|plant|nursery", "Posidonia"],
     ["dang", "Species to know", "scorpionfish|weever|urchin|jellyfish|moray|sting|venom|burn", "Scorpionfish"]]);
+})();
+
+},function(){
+/* content/en/boss-aw.js */
+/* Abysse Academy · EN content · boss fights, adventure roles, sites and random events */
+(function () {
+  const O = AA.content.over;
+  O("bossFight", {
+    decouverte: { phases: [
+      { n: "Entering the water", say: "So, little diver, afraid of getting wet?" },
+      { n: "The try dive", say: "Are your ears holding up? Me, I've got eight arms to make you doubt!" },
+      { n: "The return", d: "−4 m → surface", say: "I change colour… and do you change your mind?" }],
+      names: { bite: "Tentacle strike", trouble: "Ink cloud", courant: "Surprise ripple", souffle: "Breathing too fast", proc: "A little problem underwater", last: "Camouflage" },
+      last: "The octopus hides in a cloud of ink to recover its strength!",
+      lose: "Your reserve is empty: your instructor takes you back to the surface. The octopus is amused by you… for now." },
+    n1: { phases: [
+      { n: "The descent", say: "Your ears, your mask, your weights… is everything in order, really?" },
+      { n: "The stroll", say: "At 20 metres, your air goes twice as fast. Did you know that?" },
+      { n: "The ascent", d: "−20 m → stop", say: "Ascend too fast and I win!" }],
+      names: { bite: "Rock pincer", trouble: "Stirred-up sand", courant: "Cove current", souffle: "Breathlessness", proc: "Incident in the group", calc: "Quick calculation", charge: "Double pincer", last: "Spare shell" },
+      last: "The crab burrows into the sand to grow a new shell!",
+      lose: "Out of air: your guide gives you their octopus and you ascend. The crab keeps the passage." },
+    n2: { phases: [
+      { n: "The descent", say: "You are entering my domain. Every metre costs you air." },
+      { n: "The bottom", say: "At 40 metres, nitrogen goes to your head… Seeing double?" },
+      { n: "The ascent", d: "−40 m → stops", say: "Your deco, your stops, your speed: one mistake and you stay here!" }],
+      names: { bite: "Jaw strike", trouble: "Sediment cloud", narcose: "Rapture of the deep", courant: "Drop-off current", souffle: "Breathlessness at depth", proc: "Accident in the group", calc: "Calculation under pressure", charge: "The Guardian's charge", last: "Breath of the big blue" },
+      last: "The Guardian draws in the water of the big blue to regenerate!",
+      lose: "Your gauge is at zero. Your buddy hands you their octopus and you ascend at 10 m/min: the Guardian keeps its passage." },
+    rifap: { phases: [
+      { n: "The alert", d: "Out of the water", say: "A diver is not well. Will you even be able to see it?" },
+      { n: "The actions", d: "On the boat", say: "Oxygen, position, assessment: every minute counts!" },
+      { n: "The evacuation", d: "Towards the emergency services", say: "Who do you call? What do you say? Time is running out…" }],
+      names: { bite: "Reef bite", trouble: "Crowd on the deck", narcose: "Panic on board", courant: "Rocking boat", souffle: "Rescuer's stress", proc: "Life-threatening emergency", calc: "Oxygen flow", charge: "Fatal bite", last: "Retreat into the coral" },
+      last: "The moray retreats into the coral to recover its strength!",
+      lose: "You hesitated too long: another rescuer takes over. The moray goes back to its hole." },
+    n3: { phases: [
+      { n: "The descent", d: "0 → −40 m", say: "Autonomous, really? Here nobody will tell you what to do." },
+      { n: "The bottom", say: "At 60 metres, narcosis is my ally. Your thoughts get muddled…" },
+      { n: "The decompression", d: "Stops", say: "Your computer, your tables, your stops: I'm watching for the slightest mistake." }],
+      names: { bite: "Conger bite", trouble: "Wreck silt", narcose: "Narcosis at 60 m", courant: "Wreck current", souffle: "Deep breathlessness", proc: "Problem at 60 m", calc: "Gas calculation", charge: "Assault from the wreck", last: "Retreat into the wreck" },
+      last: "The conger takes refuge in the wreck to regenerate!",
+      lose: "Air exhausted: your group takes charge of you and cuts the dive short. The conger remains master of the wreck." },
+    e1: { phases: [
+      { n: "The preparation", d: "Before the session", say: "Objective, equipment, briefing: are you ready to pass it on?" },
+      { n: "The session", d: "In the pit or at the poolside", say: "Your student is watching you. The slightest wrong move, they will copy it!" },
+      { n: "The safety", d: "End of the session", say: "A student panics: what do you do, initiator?" }],
+      names: { bite: "Wing strike", trouble: "Cloudy pool", narcose: "A student's panic", courant: "Session going off the rails", souffle: "Instructor's stress", proc: "Incident during the session", charge: "Ray's dive-bomb", last: "Flight to the open sea" },
+      last: "The ray flies off to the open sea to recover its strength!",
+      lose: "Your session was cut short: the instructor takes over. The ray keeps circling the island." },
+    n4: { phases: [
+      { n: "The briefing", d: "On the boat", say: "A group of four, a current, poor visibility. Your briefing?" },
+      { n: "Leading", say: "You guide, you watch, you manage everyone's air. Will you hold up?" },
+      { n: "The assistance", d: "Ascent", say: "One diver in difficulty, three others to watch: over to you, guide." }],
+      names: { bite: "School strike", trouble: "School hiding everything", narcose: "The group's narcosis", courant: "Offshore current", souffle: "A breathless group", proc: "Group incident", calc: "Air management", charge: "Attack of the whole school", last: "The school re-forms" },
+      last: "The school of barracudas re-forms around you!",
+      lose: "The group does not have enough air left: you cut the dive short. The barracudas won this round." },
+    e2: { phases: [
+      { n: "The objective", d: "Preparation", say: "What is your session objective? I need a precise answer." },
+      { n: "The demonstration", d: "−6 to −20 m", say: "Demonstrate, explain, correct… without ever taking your eyes off your students." },
+      { n: "The safety", d: "Ascent", say: "A student is ascending too fast. You are the instructor: decide!" }],
+      names: { bite: "Fin strike", trouble: "Stirred-up bottom", narcose: "Distracted student", courant: "Surface current", souffle: "Talking rate", proc: "Emergency during the session", charge: "Sunfish dive", last: "Sunbathing" },
+      last: "The sunfish rises to sunbathe and regenerate!",
+      lose: "Your session is interrupted: safety comes before everything. The sunfish heads back out to sea." }
+  });
+  O("awRoles", {
+    bapt: { label: "Try-dive participant", short: "Try dive", duty: ["You are discovering diving: your instructor takes care of everything.", "You tell them right away if something isn't right."] },
+    enc1: { label: "Supervised diver (N1)", short: "Supervised N1", duty: ["You dive with a guide, down to 20 m.", "You stay close to them and signal your air."] },
+    auto: { label: "Autonomous diver (N2)", short: "Autonomous N2", duty: ["You dive without a guide with your buddy, down to 20 m.", "You follow the DP's instructions: depth, time, exit time.", "You look after your buddy: air, stops, signs."] },
+    enc: { label: "Supervised diver (N2)", short: "Supervised N2", duty: ["You dive with a dive guide, down to 40 m.", "You stay close to them and tell them your air at the checkpoints they gave.", "You watch your teammates and yourself: narcosis, cold, breathlessness."] },
+    gp: { label: "Dive guide (N4)", short: "Guide", duty: ["You lead the group and you are responsible for it underwater.", "You apply the DP's instructions and you decide on the turnaround.", "You watch the air, the depth and everyone's condition."] },
+    dp: { label: "Dive director", short: "DP", duty: ["You organise the dive: groups, instructions, timings.", "You have the rescue equipment on board: oxygen, first-aid kit, a way to raise the alarm.", "You trigger the rescue and fill in the safety sheet."] },
+    n3: { label: "Autonomous diver (N3)", short: "Autonomous N3", duty: ["You dive autonomously down to 60 m, as decided by the DP.", "You plan your gas and your decompression."] },
+    secu: { label: "Rescuer (RIFAP)", short: "Rescuer", duty: ["You get the victim out of the water and carry out the assessment.", "You give the oxygen and alert the emergency services."] },
+    init: { label: "Initiator (E1)", short: "Initiator", duty: ["You teach in the pool and down to 6 m.", "You secure your students before anything else."] },
+    mon: { label: "Instructor (E2)", short: "Instructor", duty: ["You teach down to 20 m.", "You assess and sign off skills."] },
+    nx: { label: "Nitrox diver", short: "Nitrox", duty: ["You analyse your mix before diving.", "You respect your maximum operating depth."] }
+  });
+  O("awSites", {
+    mer: { label: "Open sea", short: "Sea", risks: ["swell", "current", "boats"] },
+    tombant: { label: "Drop-off", risks: ["depth that races away", "no bottom to get your bearings"] },
+    epave: { label: "Wreck", risks: ["sharp metal plates", "nets", "no penetration"] },
+    grotte: { label: "Cave", risks: ["darkness", "ceiling", "silt that clouds the water"] },
+    derive: { label: "Drift", risks: ["strong current", "scattered group", "boat following"] },
+    lac: { label: "Lake", risks: ["cold water", "freezing", "poor visibility"] },
+    fosse: { label: "Diving pit", risks: ["constant depth", "no scenery to distract you"] }
+  });
+  O("awEvents", {
+    dauphins: { kind: "Encounter", title: "Dolphins!", node: { scene: "A sharp whistle, then three dolphins pass a few metres from you.", q: "What do you do?", choices: [
+      { t: "I kick fast after them to follow them out to sea.", e: "You move away from your group and get out of breath. Animals are not to be chased." },
+      { t: "I stay with my group and watch them pass, without chasing them.", e: "You enjoy the show without disturbing them or leaving your group: it is they who decide to come closer." },
+      { t: "I go up a few metres to see them pass better.", e: "Going up and down for an animal is a yo-yo profile: bad for desaturation. And you leave your group." }] } },
+    orage: { kind: "Weather", title: "Storm at the surface", node: { scene: "A deep rumble runs through the water, the light drops suddenly. Then the recall signal agreed at the briefing.", q: "What do you do?", choices: [
+      { t: "We ascend as fast as possible to get back to the boat.", e: "A fast ascent exposes you to lung overpressure and decompression sickness. You do go up quickly… but at the right speed." },
+      { t: "We stay at the bottom, sheltered, until the storm passes.", e: "The DP's recall means: come back. Staying at the bottom burns your air and worries the whole boat." },
+      { t: "We cut the dive short and ascend at normal speed, stops included.", e: "Recall signal = end of the dive for everyone. You ascend without rushing, respecting speed and stops." }] } },
+    ordi: { kind: "Failure", title: "Your computer switches off", node: { scene: "Your computer flashes, then the screen goes black. No more depth or time.", q: "What do you do?", choices: [
+      { t: "I warn my buddy, and we ascend using their computer, stops included.", e: "Without a computer, the dive ends: you ascend with your buddy following theirs (speed and stops), then you don't dive again that day." },
+      { t: "I carry on with the dive, staying right next to my buddy.", e: "A dive without your instruments isn't continued: you end it, following your buddy's computer." },
+      { t: "I tap the screen and wait at the bottom for it to come back on.", e: "Meanwhile, nitrogen builds up and you no longer know where you stand. You ascend with your buddy." }] } },
+    filet: { kind: "Surprise", title: "Caught in a fishing line", node: { scene: "Moving along the bottom, a fishing line catches on your valve. You are held back.", q: "What do you do?", choices: [
+      { t: "I give a sharp pull to tear myself free of the line.", e: "Pulling tightens the line and can tear off a hose. You stop and get help." },
+      { t: "I take off my BCD to free myself more easily.", e: "Taking your BCD off underwater risks losing your air and your buoyancy. Your buddy can help you." },
+      { t: "I stop, call my buddy who frees me, with a knife if necessary.", e: "Calm first: you keep still, your buddy sees what you can't see behind your back and cuts the line if need be. The knife is made for that." }] } },
+    bateau: { kind: "Surprise", title: "An engine above you", node: { scene: "During the ascent, the sound of an engine grows above you.", q: "What do you do?", choices: [
+      { t: "We surface right away, so the pilot sees us.", e: "That is exactly what not to do: a propeller doesn't see a diver. You wait for the noise to move away." },
+      { t: "We stay below the surface, wait for the noise to move away, then come out looking above.", e: "You never surface under an engine. You wait, and make a sweep of the horizon as you rise, arm stretched above your head." },
+      { t: "We wave our arms towards the boat from the stop.", e: "The pilot can't see you underwater. Stay below the surface until the noise moves away." }] } },
+    meduses: { kind: "Encounter", title: "A swarm of jellyfish", node: { scene: "A cloud of small mauve jellyfish drifts right in front of you.", q: "What do you do?", choices: [
+      { t: "I push them aside with my hands to go through the middle.", e: "Their filaments sting, even through thin gloves. You don't touch them." },
+      { t: "I charge through the swarm, it will be quicker.", e: "Your face and hands are exposed: you risk burns. You go around." },
+      { t: "I signal my buddy and we go around them underneath.", e: "You avoid them without touching them. If you are stung, you rinse with sea water, without rubbing, and tell the DP." }] } },
+    merou: { kind: "Encounter", title: "A giant grouper", node: { scene: "An enormous grouper comes out of its hole and stares at you, motionless.", q: "What do you do?", choices: [
+      { t: "I stay at a distance, calm, without touching or feeding it.", e: "You observe without disturbing: no contact, no food. It is a protected species in the Mediterranean." },
+      { t: "I gently hold out my hand so that it comes closer.", e: "Touching an animal stresses it and can damage its protective mucus. You don't touch." },
+      { t: "I look into its hole to see if there are others.", e: "Putting your head or hand into a hole disturbs the animal and risks a bite. You keep your distance." }] } },
+    courant: { kind: "Weather", title: "The current picks up", node: { scene: "Suddenly the current picks up: you kick without moving forward.", q: "What do you do?", choices: [
+      { t: "We kick hard against the current to stay on the site.", e: "Fighting the current means getting breathless and emptying your cylinder. You shelter and adapt the dive." },
+      { t: "We get closer to the bottom, sheltered by the relief, and turn around with the current.", e: "Near the bottom, the current is weaker. You set off again in its direction and watch your air: the dive will be shorter." },
+      { t: "We let ourselves be carried in open water, the boat will find us.", e: "Far from the site and the anchor, the group risks scattering and the boat losing you. You stay near the bottom." }] } },
+    lampe: { kind: "Failure", title: "Your torch is fading", node: { scene: "The beam of your torch turns yellow and weakens by the second.", q: "What do you do?", choices: [
+      { t: "I carry on with what is left, it will hold a little longer.", e: "A fading torch ends up going out at the worst moment. You switch to the backup torch and warn the others." },
+      { t: "I switch to my backup torch and warn my group.", e: "Two torches are made for that. You warn them, and the group decides to shorten the dive if needed." },
+      { t: "I switch it off and on several times to restart it.", e: "That recharges nothing and you are left in the dark at times. Backup torch, and you warn the group." }] } }
+  });
+})();
+
+},function(){
+/* content/en/stories-lib.js */
+/* Abysse Academy · EN content · adventure helpers.
+   AA.content.storyEN(id, head, nodes) patches an adventure (by id) with English text.
+   n(scene, text, q, [[choice, explanation, say?], …], extra?) builds a node patch (null = leave the French as is). */
+(function () {
+  const C = AA.content;
+  C.storyEN = (id, head, nodes) => C.over("stories", { [id]: Object.assign({}, head, { nodes }) });
+  C.n = (scene, text, q, ch, extra) => {
+    const o = {}; if (scene != null) o.scene = scene; if (text != null) o.text = text; if (q != null) o.q = q;
+    if (ch) o.choices = ch.map(c => { const x = { t: c[0], e: c[1] }; if (c[2] != null) x.say = c[2]; return x; });
+    return Object.assign(o, extra || {});
+  };
+  C.fin = (title, text, learn, extra) => Object.assign({ title, text }, learn ? { learn } : {}, extra || {});
+})();
+
+},function(){
+/* content/en/stories-1.js */
+/* Abysse Academy · EN content · adventures 1/7 */
+(function () {
+  const C = AA.content, S = C.storyEN, n = C.n, fin = C.fin;
+  S("anse", { title: "Grouper Cove", sub: "Your first autonomous outing at 20 m, with Sam.", cast: { lou: "Lou, dive director", sam: "Sam, your buddy" }, role: "Autonomous diver (N2)" }, {
+    s1: n("On the boat, 9 a.m. The sea is calm, the water at 19 °C.", "You are diving autonomously, Sam and you: 20 metres maximum, 40 minutes. Plan your dive and come and tell me about it.", "Before kitting up, what do you prepare together?", [
+      ["Depth, time, reserve, signals and what to do if we get lost.", "In autonomy, the group prepares everything itself and announces it to the DP. If you lose sight of each other, you apply what you agreed."],
+      ["Depth, time and turnaround pressure, the rest we know.", "The signals are missing, and above all what to do if you separate: it is decided BEFORE, underwater communication is poor."],
+      ["We follow the most conservative computer, we just fix the route.", "The computer handles decompression, not the organisation: reserve, signals and separation remain your plan."],
+      ["The route, the time and the signal to return to the boat.", "With no maximum depth, reserve or separation procedure, the plan is incomplete."]]),
+    s2: n("Sam checks his cylinder: 12 litres, 200 bar.", "We're going down to 20 m. Do you remember what pressure we'll have down there?", "The absolute pressure at 20 m in the sea?", [
+      ["2 bar", "That is the water pressure alone (relative). The bar of the atmosphere is missing."],
+      ["3 bar", "1 bar of air above the water + 2 bar of water (20 m) = 3 bar."],
+      ["2.5 bar", "The pressure rises by 1 bar every 10 m: 1 + 2 = 3 bar, no half-bar here."],
+      ["4 bar", "4 bar is at 30 m. At 20 m: 1 bar of atmosphere + 2 bar of water = 3 bar."]]),
+    s3: n("Descending along the anchor line. At 5 m, your left ear blocks.", "A small pain, getting sharper.", "What do you do?", [
+      ["I stop, blow a bit harder with my nose pinched, then carry on.", "Blowing harder against a blocked ear can injure the inner ear. You go up a little first."],
+      ["I swallow several times while continuing to descend slowly.", "Continuing to descend increases the pressure difference: the pain will get worse."],
+      ["I go up a metre, equalise gently, then go back down.", "You never force it: you go up a little to reduce the pressure difference, equalise gently, and go back down slowly."]]),
+    s4: n("12 m. Below you, a large posidonia meadow. You are descending a bit too fast.", "Your fins are about to touch the seagrass.", "How do you stabilise?", [
+      ["I dump a little from my BCD and settle gently on the sand.", "Dumping the BCD makes you sink even more, and settling on the seagrass damages it."],
+      ["I breathe in fully and hold it to rise above.", "You never hold your breath underwater. Lung ballast is adjusted with full breathing cycles, not breath-holding."],
+      ["A short burst into the BCD, then fine adjustment with my breathing.", "The BCD corrects the big part, lung ballast fine-tunes. And you protect the seagrass, the Mediterranean's nursery."],
+      ["I kick upwards to lift off, without touching the BCD.", "Kicking near the bottom stirs up the sand and damages the seagrass, and it tires you (CO₂). The BCD is there for that."]]),
+    s5: n("20 m. A grouper watches you from its crevice.", "Sam laughs into his regulator, shows you the grouper… then a rock… then he stops answering your “OK?” signal.", "Your analysis?", [
+      ["I ask him “OK?” again from closer and wait for his answer.", "He already isn't answering: waiting lets the narcosis set in. You act by going up a few metres."],
+      ["Possible narcosis: I hold him and we go up a few metres.", "Narcosis (nitrogen under pressure) gives euphoria and mistakes. It eases when you go up a few metres."],
+      ["Possible narcosis: I hold him and we go straight up to the surface.", "Going up a few metres is enough to make narcosis pass. A direct ascent adds an unnecessary risk."]]),
+    s6: n("16 m. Sam is better, he gives you the “OK” signal. Your gauge reads 110 bar.", "You wonder why the air is dropping so fast.", "You breathe 20 L/min at the surface. How much at the bottom, at 20 m?", [
+      ["40 L/min", "You multiplied by the relative pressure (2). You need the absolute pressure (3)."],
+      ["20 L/min", "Consumption is multiplied by the absolute pressure (Boyle-Mariotte's law)."],
+      ["80 L/min", "80 L/min is at 30 m (4 bar). At 20 m: 20 × 3 = 60 L/min."],
+      ["60 L/min", "20 L/min × 3 bar = 60 L/min. At 20 m, each breath takes three times more air than at the surface."]]),
+    s7: n("14 m. Sam turns to you, flat hand slicing across his throat: out of air.", "His eyes are wide open behind the mask.", "Reaction?", [
+      ["I give him my octopus, we hold each other and ascend together.", "Give air first, hold each other so as not to separate, then a controlled ascent. It is something you practise in training."],
+      ["I give him my octopus, then we finish the dive calmly.", "An out-of-air is the end of the dive: you ascend together, at a controlled speed, without prolonging it."],
+      ["I show him to ascend while exhaling, I follow right behind him.", "Ascending without air is the last resort: your octopus is there. And a fast ascent exposes you to lung overpressure."],
+      ["I hand him my main regulator and take the octopus.", "That is practised in some schools, but in the French syllabus you give the octopus: fewer manipulations, less risk."]]),
+    s8: n("5 m. You are stable, Sam is breathing on your octopus. Your computer asks for a safety stop.", "The boat is 50 m away, you are in open water.", "What do you do?", [
+      ["We do the stop, watching Sam and the air, marker buoy launched.", "Stop held, buddy monitored, and a marker buoy so the surface knows where you are."],
+      ["We shorten the stop to one minute: we had an incident.", "There is no hurry at this stage: you have air. Shortening the stop adds a risk of accident."],
+      ["We do the stop, then launch the buoy when we reach the surface.", "The buoy is precisely for signalling the group DURING the stop, before the boat looks for you."]]),
+    s9: n("On the boat, 20 minutes later.", "“I have a strange pain in my shoulder, and I'm really tired.”", "What do you do?", [
+      ["It's probably the cylinder: we watch and talk about it again tonight.", "You never play down a sign after a dive. Better a false alarm than an untreated accident."],
+      ["I tell Lou right away: it could be decompression sickness.", "Pain and unusual fatigue after a dive: think DCS. Alert the DP, oxygen according to the protocol, monitoring."],
+      ["I give him water and aspirin, then we watch.", "Drinking is useful, but you don't treat on your own: alert the DP and oxygen first. Aspirin is not a RIFAP action."],
+      ["We dive again for ten minutes at 6 m to “recompress”.", "Never. DCS is treated in a chamber, after oxygen and transport. Diving again makes everything worse."]]),
+    end: fin("Back in port", "Lou gave Sam oxygen and called the emergency services as a precaution. Result: he is fine. At the debrief, she tells you: “You had planned, you stayed together, you raised the alarm. That is exactly what autonomy is.”")
+  });
+
+  S("recif", { title: "Reef alert", sub: "A diver surfaces in difficulty. You are the first to react.", cast: { lou: "Lou, dive director" }, role: "Rescuer (RIFAP)" }, {
+    r1: n("Boat, late afternoon. A diver surfaces 20 m from the boat.", "He waves an arm, then his head tips back.", "Your first action?", [
+      ["I throw him a buoy and jump in to reach him.", "Before acting, you alert: nobody knows you are intervening and you could become a second victim. Alert, then intervene without putting yourself in danger."],
+      ["I alert the boat by shouting and prepare the intervention from safety.", "Alerting right away mobilises the DP and the rescue. You intervene without putting yourself in danger."],
+      ["I call the CROSS first, then go and get him.", "The CROSS will come, but first you alert those who are there (boat, DP) so as to act at once."]]),
+    r2: n("He is hauled on board. He doesn't answer when spoken to, but he is breathing.", "", "What do you do with him?", [
+      ["Recovery position, then oxygen and monitoring of his breathing.", "Unconscious and breathing: recovery position to protect the airway, oxygen according to the protocol, continuous monitoring."],
+      ["On his back, head tilted, oxygen by mask and monitoring.", "On his back, an unconscious person can choke (tongue, vomiting). If he is breathing: recovery position."],
+      ["Chest compressions and defibrillator, then oxygen.", "He is breathing: no compressions. CPR is for when there is no normal breathing."],
+      ["Sitting against the side, oxygen by mask, we talk to him.", "An unconscious person is never sat up: they can collapse and choke. Recovery position."]]),
+    r3: n("Lou takes the radio.", "I need you to prepare the message for the emergency services.", "The message contains…", [
+      ["Diving accident, our GPS position, and “come quickly”.", "The position is essential, but without the victim's condition or the actions taken, the rescue can't get organised."],
+      ["The victim's condition and the actions taken, they will find the boat.", "Without a position, the rescue loses precious time at sea."],
+      ["Who is calling, where, what happened, the victim's condition, the actions.", "A short, complete message saves the rescuers time. The numbers and channels to use must be known before the outing."]]),
+    r4: n("Ten minutes later. He opens his eyes, still very tired.", "“It's fine, I'm OK, take this mask off me.”", "And the oxygen?", [
+      ["We lower the oxygen flow since he is better.", "Improvement does not mean recovery. You keep the high flow until the rescue arrives."],
+      ["We carry on with the oxygen and the monitoring until the rescue arrives.", "Improvement does not mean recovery. You keep the oxygen and hand over to the rescue."],
+      ["We take the mask off for a few minutes, then put it back.", "Interrupting the oxygen loses its benefit. You keep it continuous."]]),
+    r5: n("The rescue arrives.", "", "What do you give them?", [
+      ["His level, his equipment and the name of his club.", "That can be useful, but the doctor first needs the time, the actions, the progress and the dive parameters."],
+      ["The time of the alert, what he said and his current condition.", "The actions taken and the dive parameters (computer) are missing, and they are essential for the treatment."],
+      ["The time, the actions taken, the progress and his dive parameters.", "The dive parameters and the history help the doctor choose the treatment."]]),
+    rend: fin("Chain of rescue", "Thanks to a quick alert and the oxygen, the diver was taken care of in the best conditions. Lou: “Protect, alert, rescue, hand over. You held the whole chain.”")
+  });
+
+  S("bapteme", { title: "Your first try dive", sub: "You supervise Nour, who has never breathed underwater.", cast: { nour: "Nour, doing her try dive" }, role: "Try-dive instructor" }, {
+    b1: n("Beach, morning. Nour is smiling but gripping her BCD straps tightly.", "I'm a bit stressed… What do I need to know?", "Your briefing?", [
+      ["The basic signals, ears, the BCD and the stop, so she's ready.", "Too much information increases stress. The BCD and the depth are for you to handle."],
+      ["Three signals, breathing calmly, and I take care of the rest.", "A try dive means little information, very clear. Pleasure and confidence come before everything."],
+      ["Why the pressure rises and why you have to equalise.", "Explaining physics rarely reassures a stressed beginner. You keep the theory for later."]]),
+    b2: n("At 2 m. Nour is breathing fast, her eyes searching for the surface.", "", "What do you do?", [
+      ["We go down gently, seeing the fish will relax her.", "Going down with unresolved stress risks panic."],
+      ["I hold her, show her to breathe out slowly, we wait.", "You stabilise, reassure, slow the breathing. If it doesn't pass, you ascend without making it a failure."],
+      ["We go up right away and stop the try dive.", "It isn't necessarily over: you stabilise first, reassure, and only ascend if it doesn't pass."]]),
+    b3: n("At 4 m, all is well. Nour has a pain in her ear.", "She shows you her ear, grimacing.", "Your reaction?", [
+      ["We go up a little, I show her the technique, we resume gently.", "The same reflex as for you, but you are the one guiding and controlling the depth."],
+      ["I show her to pinch her nose and blow, without changing depth.", "At this depth the difference is already there: you go up a little so that equalising goes through gently."],
+      ["I carry on gently, signalling her to swallow.", "You never force an ear, even less with a beginner: you go up a little."]]),
+    b4: n("Back on the beach, Nour is beaming.", "It was incredible! I saw an octopus!", "How do you finish?", [
+      ["What she managed, then the two mistakes to correct next time.", "For a try dive, the aim is pleasure and safety, not correction. You keep the mistakes for the training."],
+      ["We fill in her try-dive sheet and set the date for level 1.", "That may come, but first a real debrief: what she felt, achieved, saw."],
+      ["A positive debrief: what she achieved, saw, and the wish to come back.", "The debrief anchors the memory. You praise, you make her want to continue."]]),
+    bend: fin("A new diver", "Nour signs up for Level 1 the following week. Your instructor slips you: “Calm, clear, attentive. You have the eye of an initiator.”")
+  });
+
+  S("bapt-mer", { role: "Try-dive participant", title: "First bubbles at sea", sub: "Your try dive from the boat, with Karim, your instructor.", cast: { karim: "Karim, instructor", ines: "Inès, your sister" } }, {
+    a1: n("On the jetty, 10 a.m. Sun, water at 21 °C.", "Before you kit up, tell me if there is anything I should know about your health.", "You had a bad cold last week and your nose is still a bit blocked. What do you answer?", [
+      ["I'd rather not mention it, otherwise he might cancel my try dive.", "A blocked nose often stops you equalising your ears. The instructor must know to decide, and he would rather postpone than damage an ear."],
+      ["I tell him about my cold and my blocked nose, he will decide with me.", "The instructor needs to know everything for your safety. Here, the nose clears well at the surface: he will have you go down very gently."],
+      ["I tell him all is well, a cold that has cleared doesn't really count.", "The sinuses and the Eustachian tube often stay inflamed for a few days. It is exactly the information he needs."]]),
+    a2: n("Karim hands you a mask.", "Check that it is your size.", "How do you check?", [
+      ["I tighten the strap as far as it goes so that not a drop of water can get in.", "Too tight, it marks the face and leaks even more. A good mask almost holds on its own."],
+      ["I choose the biggest model, it gives a wider field of view.", "A mask that is too big lets water in. The size is chosen on your face, not on the field of view."],
+      ["I put it on without the strap and breathe in through my nose: it should hold on its own.", "It's the classic test: if it stays stuck when you breathe in through your nose, it is watertight. The strap just holds it in place."]]),
+    a3: n("In the water, held by Karim, your head under the surface.", "You hear your breathing, loud. Your heart speeds up a little.", "What do you do?", [
+      ["I take out the regulator to get a real breath of fresh air.", "Without the regulator, head in the water, you swallow water. The regulator gives normal air: it is only the noise that surprises."],
+      ["I breathe out for a long time through my mouth, then breathe in calmly.", "Breathe out first, for a long time: that is what calms the rhythm. The sound of the bubbles quickly becomes reassuring."],
+      ["I breathe fast and hard, to be sure of having enough air.", "Breathing fast tires you and increases the feeling of running short. You do the opposite: long exhalation, calm inhalation."]]),
+    a3b: n("You swallowed water and you are coughing.", "Karim holds you, puts the regulator back in your mouth and looks you in the eyes. “Gently. Breathe out.”", "And now?", [
+      ["I immediately give him the “OK” signal so as not to disappoint him.", "You only signal “OK” when it's true. The instructor needs an honest signal to decide."],
+      ["I breathe out for a long time, then signal “OK” when it's true.", "Well recovered. You have understood that you keep the regulator and that the air arrives normally."],
+      ["I signal him to stop everything, I realise it isn't for me.", "That is possible, but an incident like this often passes in ten seconds. First try to breathe calmly with him."]]),
+    a4: n("Karim takes you down along a rock.", "At 2 m, you feel a slight pressure in your ears.", "What do you do?", [
+      ["I pinch my nose and blow gently, then repeat often.", "You equalise early and often, before it hurts. Always gently."],
+      ["I blow hard, nose pinched, as soon as I feel it pulling.", "Blowing hard can injure the ear; and when it pulls, it's already a bit late. You equalise gently, often, before the discomfort."],
+      ["I already equalised at the surface, that's done for the whole descent.", "The pressure rises with every metre: you have to equalise throughout the descent."]]),
+    a5: n("4 m. The right ear clears, the left stays blocked and starts to hurt.", null, "What do you do?", [
+      ["I blow very hard, nose pinched, so that it goes through in one go.", "A forced Valsalva can damage the ear. You go up a little instead of forcing."],
+      ["I carry on going down behind Karim without showing anything, it will pass.", "The deeper you go, the greater the difference: that's guaranteed barotrauma. You have to warn him."],
+      ["I show my ear to Karim, we go up a metre and I try again.", "By going up a little, the difference decreases and the ear unblocks more easily. Karim adapts the descent."]]),
+    a5bad: fin("Try dive cut short", "A sharp pain, dizziness: Karim takes you back to the surface. The doctor will talk about ear barotrauma. A few weeks without diving.", ["You equalise early, often and gently.", "Blocked ear: you go up a metre, you never force.", "Always warn the instructor with a signal."], { why: "Forcing on a blocked ear creates a sudden overpressure. You should have signalled, gone up a little and tried again gently." }),
+    a6: n("5 m. Karim makes a circle with his thumb and index finger.", "He is waiting for your answer.", "All is well. Which signal do you make?", [
+      ["Thumb up, like you do on land to say it's great.", "Underwater, thumb up means “we ascend”. It is the most common trap of the try dive."],
+      ["The same thumb-index circle, to answer that all is well.", "The circle means “OK”. Thumb up means “we ascend”."],
+      ["A nod of the head, he can see my face very well through the mask.", "Underwater, you understand each other through clear, agreed signals. A head movement is too vague."]]),
+    a7: n("6 m. A posidonia meadow, a purple sea urchin, an octopus hiding.", "You really want to touch.", "What do you do?", [
+      ["I bring back a little starfish as a souvenir to show Inès.", "Animals and plants stay in the water. A starfish taken out of the water dies."],
+      ["I gently stroke the urchin, it doesn't sting if it doesn't move.", "Urchin spines break off in the skin and get infected. You look, you don't touch."],
+      ["I look closely without touching, fins well away from the bottom.", "Looking without touching protects the environment and also protects you: spines, burns, cuts."]]),
+    a8: n("Karim gives a thumbs up: we ascend.", "You still have your lungs full of air after a big breath in.", "How do you ascend?", [
+      ["Gently, with Karim, breathing normally the whole way.", "On the way up, the air in the lungs expands: you breathe normally so that it escapes. Never hold your breath while ascending."],
+      ["Gently with Karim, holding my breath for the last few metres.", "The last metres are where the air in the lungs expands the most: you breathe normally all the way to the surface."],
+      ["I ascend at my own pace, a bit ahead of Karim to guide him.", "You don't go ahead of your instructor: they set the speed, you stay beside them."]]),
+    a8bad: fin("Karim stops you short", "Karim saw your puffed cheeks: he holds you firmly, makes you breathe out and ascends very slowly. Nothing serious this time, but he explains the danger at the surface.", ["Never hold your breath while ascending.", "Breathing normally means letting out the air that expands.", "The instructor sets the speed: you follow."], { why: "The air in your lungs expands when the pressure drops (Boyle-Mariotte's law). By holding your breath, you risk lung overpressure, even at a few metres." }),
+    a9: n("On the boat, an hour later.", "So, how was it? You're pulling a funny face.", "Your left ear is still a little blocked. What do you do?", [
+      ["I say nothing to Karim, it will go away on its own tonight.", "That is often true, but the instructor must know, and a pain that lasts should be seen by a doctor."],
+      ["I do a few more very hard Valsalvas to unblock it.", "Forcing on an irritated ear can make it worse. Gentleness, and medical advice if it lasts."],
+      ["I tell Karim, and a doctor checks if it lasts.", "Discomfort that persists after the dive is reported. The doctor checks the eardrum before the next dive."]]),
+    end: fin("You want to do it again!", "Karim notes your try dive in your logbook. “You breathed well, you warned about your ear, and you touched nothing. You have the right mindset for Level 1.”", ["Tell the instructor everything, even a cold.", "Equalise early and gently; go up a little if it blocks.", "The circle = OK; thumb up = we ascend.", "Never hold your breath while ascending."])
+  });
+
+  S("n1-mer", { role: "Supervised diver (N1)", title: "The Gorgonian Pinnacle", sub: "Your first real dive at sea, supervised by Maëlle, with Paul.", cast: { maelle: "Maëlle, dive guide", paul: "Paul, N1 like you" } }, {
+    b1: n("On the boat. Your cylinder is strapped in, regulator fitted.", "Maëlle asks you to check your equipment before kitting up.", "What do you check?", [
+      ["That the cylinder is tied to the boat; it was filled and checked this morning.", "Filled doesn't mean open or in working order. Everyone checks their own air and regulators."],
+      ["I keep the cylinder closed until I'm in the water so as not to lose air.", "A cylinder closed at the entry means out of air at the very first breath."],
+      ["I open the cylinder, read the pressure and breathe on both regulators.", "Pressure read, two regulators tested, BCD inflating: you know everything works before jumping."]]),
+    b2: n("Briefing.", "18 metres maximum, 40 minutes, we come back with at least 50 bar. You stay close to me.", "What is your role in this group?", [
+      ["Stay close to Maëlle, watch Paul and show him my gauge.", "Supervised doesn't mean passive: you follow the guide, you watch your buddy and you give your air when asked."],
+      ["Enjoy the scenery a little off to the side; she handles the safety.", "The guide is responsible, but she counts on you: stay close, watch your buddy, answer the signals."],
+      ["Manage my route with my computer, I'm certified now.", "The N1 dives supervised down to 20 m (to be validated): the guide chooses the route."]]),
+    b3: n("Sitting on the boat's tube, back to the sea.", "Maëlle counts “three, two, one”.", "Just before the backward roll?", [
+      ["I inflate my BCD fully and jump forwards to see better.", "On a rigid inflatable, you roll backwards. And it is the hand on the mask that counts, not the jump."],
+      ["One hand on the mask and the regulator, I check that behind me is clear.", "The hand protects the mask and regulator from the impact, and you avoid landing on someone."],
+      ["I'll put the regulator in my mouth once in the water, so as not to bang it.", "Regulator in your mouth before rolling: otherwise you arrive in the water with no air, head down."]]),
+    b4: n("Descending along the line. Paul is below you.", "He stops and holds his ear.", "What do you do?", [
+      ["I signal him to carry on, it always ends up passing.", "Continuing to descend makes the pressure difference worse. You have to tell the guide and wait."],
+      ["I go down to join Maëlle so as not to lose the group.", "Leaving your buddy in difficulty is the opposite of a group. You stay together."],
+      ["I stay next to Paul and attract Maëlle's attention.", "Stay with your buddy and warn the guide: she will have him go up a little to equalise."]]),
+    b5: n("15 m. The red gorgonians. Water at 16 °C.", "It has been 20 minutes. You are shivering more and more.", "What do you do?", [
+      ["I give Maëlle the “I'm cold” signal.", "Cold tires you, makes you consume more and favours decompression sickness. The guide shortens the dive."],
+      ["I kick harder to warm up, without bothering anyone.", "Kicking hard increases consumption and breathlessness. You have to warn."],
+      ["I wait for the end: there are only about twenty minutes left.", "Twenty minutes of shivering is a lot. The guide needs to know to decide."]]),
+    b6: n("16 m. You look at your gauge without being asked.", "The needle is on 50 bar.", "What do you do?", [
+      ["I wait for Maëlle to ask me, so as not to interrupt the dive.", "The reserve is signalled right away: it is what allows the ascent."],
+      ["I immediately give Maëlle the “reserve” signal.", "50 bar is the reserve announced at the briefing: you warn without waiting, and the group ascends."],
+      ["I breathe less often to make my air last until the end.", "Holding your breath creates breathlessness. You signal, you don't cheat with the air."]]),
+    b6b: n("Five minutes later.", "Maëlle asks for your pressure. You show her: 30 bar. She immediately signals: we ascend.", "How do you react?", [
+      ["I go up fast ahead of everyone to get out before I run out of air.", "A fast ascent exposes you to lung overpressure. There is air left: you ascend with the guide, calmly."],
+      ["I suggest staying a little longer, I still have 30 bar.", "30 bar is below the reserve. You ascend now."],
+      ["I stay against her, breathe normally and ascend at her pace.", "Well recovered. Next time, signal the reserve as soon as you reach it."]]),
+    b7: n("Ascent. Maëlle holds you by the strap.", "Your BCD starts to pull you upwards.", "What do you do?", [
+      ["I inflate the BCD a bit more to let myself be carried gently to the surface.", "The air in the BCD expands as you ascend: adding more means a “balloon” ascent."],
+      ["I dump a little from the BCD and ascend slowly, at her pace.", "On the way up, the air in the BCD expands: you dump regularly to keep a slow ascent."],
+      ["I kick upwards to stay level with Maëlle.", "The problem comes from the BCD that is expanding: that is what you need to dump."]]),
+    b7bad: fin("Balloon ascent", "You shoot up towards the surface, Maëlle can't hold you back. At the surface, she makes you stay calm and warns the dive director to watch you.", ["On the way up, you dump the BCD.", "The speed is set by the guide.", "A fast ascent is always reported to the DP."], { why: "Air expands when the pressure drops: a BCD that you inflate while ascending carries you away. An ascent that is too fast = risk of lung overpressure and decompression sickness." }),
+    b8: n("A safety stop of a few minutes at 3 m.", "Paul goes up, down, up.", "And you, how do you hold the stop?", [
+      ["I hang on to the anchor line with both hands so as to stop moving.", "Holding the line helps, but the real technique is breathing and a well-adjusted BCD."],
+      ["I go up to the surface to wait, the safety stop is optional.", "Recommended, not compulsory, but you never leave your group to get out alone."],
+      ["I stabilise with my breathing and stay level with Maëlle.", "Lung ballast: breathing in makes you rise a little, breathing out makes you sink. And you stay together."]]),
+    b9: n("Surface. The boat is 30 m away. Paul is out of breath.", null, "What do you do?", [
+      ["BCDs inflated, regulator or snorkel in mouth, we signal the boat.", "At the surface, you float first (BCD), you breathe without swallowing water, then you signal and wait."],
+      ["We take off the BCDs to swim faster to the boat.", "Without a BCD, you no longer float. You inflate and wait for the boat."],
+      ["Paul takes off his mask to breathe better, I do the same.", "Without a mask, the waves get in your nose and you swallow water. You keep the mask on."]]),
+    end: fin("A group that works", "At the debrief, Maëlle smiles: “You thought of Paul, you signalled the cold and the reserve. You are a real teammate.”", ["Check your air and your two regulators before the water.", "Signal cold, ear and reserve right away.", "Dump the BCD while ascending.", "At the surface: BCD inflated, mask kept on."])
+  });
+})();
+
+},function(){
+/* content/en/stories-2.js */
+/* Abysse Academy · EN content · adventures 2/7 */
+(function () {
+  const C = AA.content, S = C.storyEN, n = C.n, fin = C.fin;
+  S("n2-courant", { role: "Autonomous diver (N2)", title: "The Drift off Cap Rouge", sub: "Autonomy at 20 m with Jade, when the current picks up.", cast: { marc: "Marc, dive director", jade: "Jade, your N2 buddy" } }, {
+    c1: n("Boat at anchor. The line is pulling hard to the east.", "There is a current today. You are autonomous: 20 m max, 45 min. Present me your plan.", "Which way do you set off?", [
+      ["With the current, to keep some strength for the return.", "The return would then be against the current, tired and with less air. It is the opposite you need."],
+      ["Facing the current, to come back with it towards the anchor.", "You spend your strength at the start, when you are fresh and have air. The return is carried."],
+      ["Across the current, so it doesn't affect either leg.", "The current will make you drift anyway. You set off facing it to come back carried."]]),
+    c2: n("Marc looks over your equipment.", "Do you have a way to signal yourselves if you come out far from the boat?", "What do you answer?", [
+      ["No need, we'll surely ascend along the anchor line.", "With a current, missing the anchor line happens fast. The marker buoy for the stop is essential."],
+      ["Yes, a marker buoy with its reel, and we both know how to launch it.", "A well-launched buoy at the stop shows the boat your position, even far from the anchor line."],
+      ["Yes, a powerful flash torch, it can be seen from very far even in broad daylight.", "A torch helps at night. In broad daylight, you signal yourselves with a very visible marker buoy."]]),
+    c3: n("Entry. The current is already pulling you away from the boat at the surface.", null, "How do you descend?", [
+      ["Along the line, holding it, and we regroup at the bottom.", "The line guides you and stops you drifting during the descent."],
+      ["In open water, each at our own pace, meeting at 20 m.", "In open water, the current separates you and takes you away from the anchor."],
+      ["We wait at the surface for the current to ease before descending.", "At the surface, you drift even faster. You descend along the line."]]),
+    c4: n("20 m. Your computer shows 21.5 m.", "Jade points out a moray lower down, around 26 m, and starts to descend.", "What do you do?", [
+      ["I follow her a few metres, just long enough to see the moray.", "The limit set is 20 m in autonomy (to be validated): it protects against narcosis and decompression."],
+      ["I stay at 20 m and watch her go down, she knows her limits.", "In autonomy, you are responsible for each other: you don't let your buddy exceed it."],
+      ["I hold her back with a firm signal: 20 m is the announced limit.", "In autonomy, the plan announced to the DP is the contract. The buddy reminds the other of the limits."]]),
+    c4b: n("26 m. The moray is magnificent.", "You feel light, a little euphoric. Jade laughs into her regulator.", "What do you do?", [
+      ["We enjoy it one more minute, it's only mild narcosis.", "Narcosis impairs judgement: you never feel it as strongly as it is. You ascend."],
+      ["We go back above 20 m together and check our parameters.", "Well recovered: going up a few metres makes narcosis pass. You will report it to the DP."],
+      ["We stay at 26 m, but slow down to breathe better.", "Narcosis depends on depth: slowing down changes nothing. You have to go up a few metres."]]),
+    c5: n("18 m. The current picks up. You kick hard without moving forward.", null, "What do you do?", [
+      ["We kick even harder in open water to get past the point.", "Fighting the current leads to breathlessness. You use the relief."],
+      ["We get closer to the bottom, sheltered by the rocks, and turn around.", "Near the bottom, the current is weaker. Turning around earlier means keeping air and strength."],
+      ["We let the current carry us, the boat will pick us up at the surface at the end.", "You risk coming out very far from the boat. Better to turn around while you still can."]]),
+    c6: n("Behind a rock.", "Jade is breathing very fast, in short puffs. She signals that she is out of breath.", "What do you do?", [
+      ["We ascend fast to the surface so she can breathe better.", "Ascending fast while breathless means the risk of lung overpressure."],
+      ["I have her stop, hold on and breathe out for a long time.", "Breathlessness comes from an excess of CO₂. You stop the effort and breathe out for a long time to get rid of it."],
+      ["I give her my octopus, she must be short of air.", "She has air: it is the exhalation that is too short. The remedy is stopping and a long exhalation."]]),
+    c6bad: fin("Emergency exit", "You burst out at the surface far from the boat. Jade coughs, has chest pain. Marc raises the alarm and brings the oxygen.", ["Breathlessness: stop, hold on, long exhalation.", "You only ascend once the breathing has calmed.", "The current is handled with the relief, not with the legs."], { why: "When breathless, you exhale poorly: a fast ascent with full lungs exposes you to lung overpressure. You should first stop the effort and breathe out." }),
+    c7: n("15 m. Jade is breathing calmly. You compare your gauges.", "You: 90 bar. Jade: 60 bar.", "What do you do?", [
+      ["We start the return: the lowest pressure decides for the group.", "The group is set by whoever has the least air. You must keep enough to ascend and do the stop."],
+      ["We carry on a bit: I still have 90 bar, I can give her some.", "Your air is your emergency reserve, not a supplement. You manage with whoever has the least."],
+      ["We carry on until Jade reaches exactly 50 bar, then ascend calmly.", "At 50 bar, you should already be on your way: the ascent, the stop and the unexpected consume air."]]),
+    c8: n("5 m. The anchor line is nowhere to be found. You are drifting.", null, "What do you do?", [
+      ["We go back down to look for the anchor at the bottom while we have air.", "Searching at the bottom uses up air and time. The stop is made where you are."],
+      ["We skip the stop to show ourselves at the surface faster.", "The safety stop is recommended, and there is no hurry: the buoy signals you."],
+      ["We launch the buoy and do the stop while drifting.", "The buoy signals your position, and you do the stop calmly, drifting together."]]),
+    c9: n("Surface. The boat is 300 m away, it has seen you.", null, "While waiting for the boat?", [
+      ["We swim together to the coast, buoy in hand.", "Swimming against the current exhausts you and takes you away from where the boat is waiting: you stay together, visible, and wait."],
+      ["BCDs inflated, together, buoy held high, and we wait.", "At the surface: float, stay together, stay visible. The boat comes to you."],
+      ["We separate a little to be spotted from two places at once.", "Separated, you are harder to pick up. You stay together."]]),
+    end: fin("Picked up offshore", "Marc picks you up: “The current picked up more than expected. You turned around, handled the breathlessness and launched the buoy. That is what being autonomous means.”", ["Set off facing the current, come back with it.", "The lowest pressure decides for the group.", "Breathlessness: stop and long exhalation.", "Marker buoy at the stop if you miss the anchor line."])
+  });
+
+  S("n3-tombant", { role: "Autonomous diver (N3)", title: "The Fifty Drop-off", sub: "Autonomous dive at 50 m with Lina and Rémi. Gas, narcosis, cold.", cast: { lina: "Lina, N3", remi: "Rémi, N3", dp: "Odile, dive director" } }, {
+    d1: n("Preparation. 15 L cylinders at 230 bar, two first stages each.", "You are autonomous down to 50 m. What is your air rule?", "Which rule do you choose?", [
+      ["Turn around at 50 bar as at 20 m: the reserve rule stays the same whatever the depth.", "At 50 m you consume much more: 50 bar at the bottom may not be enough to ascend, do the stops and help."],
+      ["A return pressure that covers the ascent, the stops and a teammate.", "At depth, you calculate the reserve: ascent, stops and sharing air with a teammate who has a failure."],
+      ["We'll ascend at the computer's alarm, it is set for that.", "The alarm is an aid. The return pressure is decided and announced beforehand, for the whole group."]]),
+    d2: n("Rémi does his calculations on his slate.", "I consume 20 litres per minute at the surface. And at 50 m?", "His consumption at the bottom?", [
+      ["100 L/min", "You multiplied by the relative pressure (5 bar). You need the absolute pressure: 6 bar."],
+      ["70 L/min", "Consumption is multiplied by the absolute pressure: 20 × 6."],
+      ["120 L/min", "20 L/min × 6 bar (absolute pressure at 50 m) = 120 L/min. A cylinder empties six times faster than at the surface."]]),
+    d3: n("Fast descent along the drop-off. 40 m.", "Lina stares into the blue, her hand motionless on the wall. She takes a long time to answer the “OK”.", "What do you do?", [
+      ["I take her arm, we go up a few metres and observe.", "Slow answer and a fixed stare: possible narcosis. A few metres higher, it eases."],
+      ["We carry on to 50 m, narcosis eases as you get used to it.", "Narcosis depends on depth: it does not pass by continuing to descend."],
+      ["I let her recover on her own while I watch Rémi.", "A narcosed teammate isn't watched from afar: contact, ascent of a few metres."]]),
+    d4: n("45 m. Lina is better. You compare the computers.", "Rémi's announces more stops than yours.", "Which one do you follow?", [
+      ["Mine, it's newer and I set it better.", "You don't choose the computer that suits you. The group follows the most conservative."],
+      ["Rémi's: the most conservative decides for the whole group.", "Computers calculate differently. The whole group follows the one that requires the most stops."],
+      ["We average the two computers so as not to lengthen the stops needlessly.", "An average makes no sense for decompression. You follow the most conservative."]]),
+    d5: n("Water at 13 °C. Rémi's regulator goes into free-flow.", "A torrent of bubbles. He looks at you.", "What does the group do?", [
+      ["He breathes on it, holding it ajar, until the end of the dive.", "Possible for a few seconds, but at 45 m the cylinder empties very fast. You have to shut off the faulty valve."],
+      ["He closes the valve of that first stage and switches to his second regulator.", "Two independent first stages are for exactly that. You do the rest of the planned dive, with no extra depth."],
+      ["We ascend right away, direct, without doing any stops.", "A free-flow doesn't justify skipping the stops: that is almost guaranteed DCS."]]),
+    d5bad: fin("Stops skipped", "At the surface, an hour later, Rémi can no longer feel his legs. Odile raises the alarm and brings the oxygen. He goes to the chamber.", ["Two first stages: you close the one that has failed.", "An incident never makes you skip the stops.", "Plan cylinders or regulators suited to cold water."], { why: "After 45 m, the dissolved nitrogen has to come out slowly, during the stops. A free-flow is handled by closing the faulty first stage; you keep the ascent and the planned stops." }),
+    d6: n("Ascent towards the stops.", null, "At what speed?", [
+      ["That of the fastest of us, to stay together.", "You set yourself on the computer and on the slowest, not on the fastest."],
+      ["Fast up to the first stop: before it, dissolved nitrogen is not a problem.", "Speed matters over the whole ascent. Too fast, you create bubbles even before the stop."],
+      ["Slow and steady, as the computer indicates, even more so close to the surface.", "The ascent is part of the decompression. Close to the surface, the pressure changes fastest in proportion."]]),
+    d7: n("Stop. There are 9 minutes left to do.", "Lina shows you her gauge: 40 bar. She is shivering.", "What do you do?", [
+      ["I share my air with her at the stop and we launch the buoy.", "She breathes on your octopus, you finish the stops together, and the buoy alerts the surface."],
+      ["She gets out alone, she only has a few minutes of stop left.", "Getting out alone with stops not done is stacking two risks. You share the air."],
+      ["We cut all the stops in half so she can last on her air.", "Stops are not negotiable. It is the air that you share."]]),
+    d8: n("On the boat.", "Shall we do 40 m again this afternoon?", "What do you decide?", [
+      ["We keep 40 m, the computer handles the repetitive dive very well.", "The computer calculates, but it knows neither the cold nor the incidents. You plan something gentler."],
+      ["A gentler, shallower dive, still with the computer.", "After a deep, cold and eventful dive, you choose a shorter, shallower repetitive dive."],
+      ["We dive this afternoon at 50 m to finish the drop-off we didn't see.", "A repetitive dive deeper than the first loads even more nitrogen: you do the opposite."]]),
+    d9: n("Half an hour later.", "I have itching on my stomach, and purple mottling.", "What do you do?", [
+      ["It's surely jellyfish stings, we put vinegar on and watch.", "Itching and mottling after a deep dive: you think first of cutaneous decompression sickness."],
+      ["A hot bath in the harbour to get the circulation going.", "No hot bath: you treat it as DCS, oxygen and alert."],
+      ["I think of cutaneous DCS: oxygen, alert Odile, monitoring.", "Mottling is a form of DCS that can progress. Oxygen, alert, transport according to medical advice."]]),
+    end: fin("N3 decisions", "Lina is treated in time and recovers with no after-effects. Odile concludes: “Gas calculated, narcosis spotted, failure handled, stops held. You were autonomous to the end.”", ["At 50 m, you consume 6 times more than at the surface.", "Narcosis: you go up a few metres.", "Free-flow: close the faulty first stage.", "The most conservative computer decides."])
+  });
+
+  S("n4-guide", { role: "Dive guide (N4)", title: "Guide for a day", sub: "You take three N1s to the wreck. They are counting on you.", cast: { claire: "Claire, dive director", theo: "Théo, N1", anna: "Anna, N1", sofiane: "Sofiane, N1" } }, {
+    g1: n("On the boat.", "You take Anna, Théo and Sofiane, three N1s. 20 m maximum, 40 minutes.", "Before kitting up, what do you do?", [
+      ["I only check my own cylinder and BCD, everyone manages their own equipment.", "The guide checks that their group is ready: level, experience, equipment, condition on the day."],
+      ["I get to know them: experience, last dive, equipment, how they feel today.", "Knowing who you are taking lets you adapt the route and spot the one you will have to watch more closely."],
+      ["I look at their certification cards, the rest is their business.", "The card says what they can do, not how they are today or how long since they last dived."]]),
+    g2: n("Briefing.", "Théo hasn't dived for two years. Anna has a new BCD.", "What must your briefing contain?", [
+      ["The fish we'll see and the plan of the wreck, so they enjoy it.", "It's good for motivation, but the essentials are missing: parameters, signals, what to do if there is a problem."],
+      ["My stops and my consumption, so they know when to follow me.", "It is their parameters that matter: return pressure, depth, signals."],
+      ["Depth, time, return pressure, signals, and what to do if we get lost.", "A guide's briefing sets the limits and prepares for incidents. The N1s must know what to do without you."]]),
+    g3: n("At the surface, next to the boat.", "Théo is breathing fast and gripping your arm.", "What do you do?", [
+      ["I stay with him, reassure him and we descend once he is breathing calmly.", "A diver who is stressed at the surface will be stressed at the bottom. You take two minutes: it is safety."],
+      ["I take him down right away holding him, underwater it will pass on its own.", "Stress often increases underwater. You only descend with a calm diver."],
+      ["We descend gently along the line, I hold him.", "Descending with a still-stressed diver, even held, makes the breathlessness rise: you first wait for him to breathe calmly."]]),
+    g4: n("15 m, on the wreck.", null, "How do you position your group?", [
+      ["Behind me in a line, I turn around from time to time.", "Behind you, you can't see them. An incident can go on for a long time before you notice it."],
+      ["Beside me or just in front, in my field of view.", "The guide always sees their group and checks everyone often, especially Théo."],
+      ["Free around the wreck, I regroup them for the ascent.", "Supervised N1s stay with their guide for the whole dive."]]),
+    g5: n("18 m.", "Anna rises without meaning to: already 4 m above you, fumbling with her new BCD.", "What do you do?", [
+      ["I signal the others to wait and I watch her: she will manage.", "An uncontrolled ascent doesn't sort itself out. The guide steps in quickly."],
+      ["I rush underneath her and push her down by the fins.", "You grab her and dump her BCD. Pushing her by the fins doesn't slow an ascent."],
+      ["I catch up with her, grab her and dump her BCD to slow her.", "Fast, but keeping an eye on the other two: you dump and slow her. Then you regroup."]]),
+    g5bad: fin("Anna ascends alone", "Anna reaches the surface in a few seconds. You have to bring the other two up to join her. Claire puts her on oxygen as a precaution.", ["Uncontrolled ascent: grab and dump.", "New BCD = have it tried before the dive.", "Any ascent incident is reported to the DP."], { why: "A diver in an uncontrolled ascent often can no longer stop: the BCD expands. The guide steps in right away, then regroups the group." }),
+    g6: n("Group regrouped.", "Sofiane gives you the signal: out of air.", "What do you do?", [
+      ["I give him my octopus and let the other two finish the tour.", "You never scatter the group during an incident. Everyone ascends."],
+      ["I give him my octopus, hold him, regroup and we all ascend.", "Air first, contact next, group regrouped, controlled ascent."],
+      ["I pass Théo's octopus to Sofiane, it's closer to him.", "Théo is an N1 and nervous. It is the guide who gives their air and controls the ascent."]]),
+    g7: n("5 m. You are holding Sofiane. Anna and Théo are drifting a little.", null, "During the stop?", [
+      ["I shorten the stop to limit the drift.", "Drift is handled with the buoy and by regrouping, not by cutting the stop."],
+      ["I have Anna and Théo go up first, together, and I stay at the stop with Sofiane.", "You don't send N1s out alone. The group gets out together."],
+      ["Buoy launched, all regrouped around me, I watch air and signals.", "The buoy signals you, the regrouping lets you watch all four."]]),
+    g8: n("On board.", "So, that dive?", "What do you tell her?", [
+      ["The out-of-air and Anna's BCD, with times and depths, and I keep watch.", "The DP must know everything to monitor, complete the safety sheet and decide what happens next."],
+      ["The out-of-air; Anna's BCD came to nothing, no need.", "The DP must know everything: an uncontrolled ascent can show signs later. It is the DP who decides on the monitoring."],
+      ["I'll talk about it at the end-of-week debrief, with everyone.", "The DP needs the information now, to monitor the divers concerned."]]),
+    end: fin("A group brought back", "Claire notes everything on the sheet. “You saw them, you reacted fast, and you tell me everything. That is exactly what I expect of a guide.”", ["Know your group before the water.", "Keep them in your field of view.", "Uncontrolled ascent: grab and dump.", "Any incident is told to the DP, right away."])
+  });
+
+  S("e1-piscine", { role: "Initiator (E1)", title: "Beginners' Tuesday night", sub: "Your first session as an initiator in the pool, under Hélène's responsibility.", cast: { helene: "Hélène, instructor in charge", lea: "Léa, beginner", tom: "Tom, beginner" } }, {
+    p1: n("Poolside, 20 h.", "I'm entrusting three beginners to you. The goal today: clearing a mask.", "How do you prepare your session?", [
+      ["I show all the clearing techniques at once to save time.", "Too much information at once, nothing sticks. One objective, steps, one technique."],
+      ["One objective, simple steps, the equipment ready and my place in the water.", "A session is prepared: objective, progression, equipment, safety. You know where you are going."],
+      ["I'll see on the spot depending on how they are, it's more natural.", "Adapting, yes, but from a plan. Without a plan, you improvise the safety too."]]),
+    p2: n("The three beginners are waiting for you in the shallow end.", null, "How do you present the skill?", [
+      ["I explain it at the side for twenty minutes, with all the details.", "Beginners remember little from a long talk. They remember what they see and what they do."],
+      ["I let them try on their own in the deep end, you learn by making mistakes.", "Trying, yes, but in a safe setting and after a demonstration."],
+      ["I show it slowly, explain why in one sentence, then they try.", "Demonstration, short explanation, attempt: it is the basis of effective learning."]]),
+    p3: n("2 m. Léa lets water into her mask.", "She panics, quick movements, and pushes on her fins upwards.", "What do you do?", [
+      ["I hold her gently, eye contact, I show her to blow out through her nose.", "Contact, calm, a simple instruction. If it doesn't pass, you ascend together, calmly."],
+      ["I let her go up alone to the side and carry on the exercise with the other two at the bottom.", "A student who panics never ascends alone: you go with them, and you don't leave the others unsupervised."],
+      ["I show her to start again right away, a bit faster.", "Starting again without having calmed down reinforces the panic. You hold her, show slowly, and resume calmly."]]),
+    p3b: n("Léa is at the side, in tears. Tom and Lucas are alone at the bottom.", null, "What do you do?", [
+      ["I stay with Léa until the end, the other two carry on alone.", "Beginners alone at the bottom, even in a pool, is not possible."],
+      ["I bring the other two up, reassure Léa, and we resume in the shallow end.", "Well recovered: everyone regrouped, then the exercise resumes where Léa can stand."],
+      ["I call Hélène to take charge of Léa and I go back down quickly to join the others.", "Hélène can help, but your two students are alone at the bottom meanwhile. You regroup first."]]),
+    p4: n("The group resumes the exercise.", null, "Where do you position yourself?", [
+      ["Behind them, so as not to bother them with my gaze.", "Behind, you can see neither their eyes nor their movements, and they can't see your signals."],
+      ["Facing them, within reach, seeing the whole group.", "Facing them, you see everyone, you show the skill and you can step in right away."],
+      ["At the side, standing, to get an overview of the pool.", "From the side, you can't step in quickly. The initiator is in the water with their students."]]),
+    p5: n("Tom clears his mask with his head down. The water stays in.", null, "How do you correct?", [
+      ["I tell him in front of the group that it's wrong and move on to the next.", "Correcting without showing the solution or encouraging discourages. You praise the attempt and you show."],
+      ["I praise the attempt, I show it with the head tilted up, and he tries again.", "A correction: one positive point, a single precise tip, a new attempt."],
+      ["I don't correct, he'll work it out on his own in time.", "Without correction, he picks up a bad habit. A precise tip saves a lot of time."]]),
+    p6: n("Hélène arrives with a 10-year-old boy.", "Hugo wants to try with your group.", "How do you go about it?", [
+      ["The same session as the adults, with the same instructions: the rules are the same for everyone.", "A child doesn't learn like an adult: shorter concentration, gets cold faster, adapted equipment."],
+      ["I let him play at the surface while the adults work.", "He came to dive: you include him with an adapted session, under supervision."],
+      ["Equipment his size, short and playful instructions, shorter session, shallow end.", "Children: adapted equipment, play, short sessions, shallow depth (children's rules: to be validated)."]]),
+    p7: n("End of the exercise.", "Can we go and see the pit at 6 metres?", "What do you answer?", [
+      ["Not tonight: we stay in the area and depth planned by Hélène.", "The initiator works within the framework set by the instructor in charge, within their privileges (to be validated)."],
+      ["Yes, it's the pool, there is no risk.", "Even in a pool, the pressure acts on the ears, and it wasn't planned."],
+      ["Yes, but only with Tom, he is the most comfortable in the group.", "Leaving the group to take a single student deeper is stepping outside the framework and the supervision."]]),
+    p7bad: fin("Session stopped", "In the pit, Léa has ear pain and ascends fast. Hélène stops your session and explains what is wrong.", ["You stay within the framework set by the person in charge.", "A new depth is prepared.", "The initiator always keeps their group together."], { why: "Your students had never gone beyond 2 m. By going down to 6 m with no preparation, you step outside the set framework and expose them to barotrauma." }),
+    p8: n("Poolside.", null, "How do you finish?", [
+      ["I list all their mistakes so they correct them next time.", "A list of mistakes discourages. You praise progress and give a single lead."],
+      ["I ask them how they felt, I point out progress and the next step.", "A good wrap-up: they speak first, you praise, you announce what comes next."],
+      ["No wrap-up, we already finished a bit late.", "The wrap-up is short but essential: it is where the session sticks."]]),
+    p9: n("Changing room.", "Tell me about your session.", "What do you tell her?", [
+      ["That everything went very well, so as not to worry her.", "Hélène is responsible: she must know about Léa's panic to follow the student."],
+      ["Only what went wrong during the session, so she gives me precise advice.", "Also say what worked: it is useful for the group's next steps and for you."],
+      ["What worked, Léa's panic, and what I suggest for next time.", "An honest report and suggestions: that is how you progress as an initiator."]]),
+    end: fin("A real session", "Hélène: “You prepared, showed, corrected kindly, and stayed within the framework. Next Tuesday, we'll work on regulator recovery.”", ["One objective per session.", "Demonstration, short explanation, attempt.", "Facing the students, within reach.", "You stay within the framework set by the person in charge."])
+  });
+})();
+
+},function(){
+/* content/en/stories-3.js */
+/* Abysse Academy · EN content · adventures 3/7 */
+(function () {
+  const C = AA.content, S = C.storyEN, n = C.n, fin = C.fin;
+  S("e2-mer", { role: "Instructor (E2)", title: "Two N1s at the Turtle Rock", sub: "You teach Clara and Yanis at sea, then you have to assess them.", cast: { bastien: "Bastien, dive director", clara: "Clara, N1 student", yanis: "Yanis, N1 student" } }, {
+    m1: n("Preparing the session.", "Objective: letting go of and recovering the regulator, then breathing on a teammate's octopus, at 6 m.", "How do you build the session?", [
+      ["Both exercises at the same time, at 6 m, so they see the link between the two right away.", "Two new things at once is too much. You chain them: one skill mastered, then the next."],
+      ["The whole session in open water at 15 m, to be in real conditions.", "A new skill is learned near a bottom, shallow. Real conditions come afterwards."],
+      ["One exercise at a time, near a bottom, demonstration then attempt, with a stop signal.", "Progression, nearby bottom, demonstration, stop signal: the student learns safely."]]),
+    m2: n("Before setting off.", "Where are you going, with whom?", "What do you announce to him?", [
+      ["Objective, area, depth, time and return time, and the students' level.", "The DP organises the safety of all the groups: they need this information."],
+      ["Only the return time, he already knows my students.", "Area and depth matter too: that is where they will look for you if there is a problem."],
+      ["I ask him to choose the exercises and the area himself, he's the dive director.", "The DP organises, the instructor designs their session. You present your plan to them."]]),
+    m3: n("6 m, kneeling on the sand.", "Clara lets go of the regulator and can't find it. She fumbles behind her shoulder.", "What do you do?", [
+      ["I have her go up, she'll take the regulator back at the surface.", "Ascending without air is exactly the danger we want to avoid. You recover the regulator at the bottom."],
+      ["I show her the arm sweep, my octopus ready to give her.", "You guide the right action and keep the air solution ready: she learns without being in danger."],
+      ["I put the regulator back in her mouth myself, at every attempt, to go faster.", "She won't know how to do it on her own. You guide the skill, you only act for her in case of need."]]),
+    m4: n("You are with Clara.", "Out of the corner of your eye, you see Yanis slowly rising, already at 4 m.", "What do you do?", [
+      ["I finish with Clara, Yanis will manage to come back down.", "A student who rises alone may not be able to stop. The instructor watches the whole group."],
+      ["I bring Yanis back with a gesture, then I resume with Clara.", "The instructor always sees all their students: you deal with the most serious emergency, and resume."],
+      ["I entrust Clara to Yanis and go to see what's happening.", "Two students don't watch each other: it is you who keep the group together."]]),
+    m4bad: fin("Yanis at the surface", "Yanis reaches the surface alone, surprised, regulator out of his mouth. Bastien picks him up and puts an end to your session.", ["The group stays in your field of view.", "You deal with the most serious danger first.", "Any incident is reported to the DP."], { why: "An N1 in training must never leave the bottom without you. The instructor keeps all their students in view and steps in on the most serious danger first." }),
+    m5: n("End of the exercises.", "On the way back, Bastien will ask you whether Clara passes the skill. She succeeded two times out of three.", "What will you tell him?", [
+      ["I sign her off: she is very motivated and she succeeded at least once.", "Motivation isn't enough: you sign off a skill that is reliably reproduced."],
+      ["Not yet: she succeeded two times out of three, to be redone before signing off.", "An assessment says what was observed. A safety skill must be reliable before it is signed off."],
+      ["I sign her off so as not to discourage her, she'll progress afterwards.", "A courtesy sign-off puts her in danger later. You encourage her in another way."]]),
+    m6: n("A little exploration at 12 m. The current is rising.", "Clara is breathing fast and hard.", "What do you do?", [
+      ["I stop the group in shelter, she breathes out for a long time, we set off again with the current.", "Breathlessness: stop, shelter, long exhalation. You set off again in the easiest direction."],
+      ["We speed up to get out of the current zone quickly.", "Speeding up means more effort and more CO₂: the breathlessness gets worse."],
+      ["I give her my octopus right away, she must be out of air with this effort.", "She has air: it is the exhalation that is missing. You stop the effort."]]),
+    m7: n("Safety stop.", "Clara and Yanis have computers. Yanis's shows a 2-minute stop that you hadn't planned.", "What do you do?", [
+      ["We get out, my computer doesn't require anything and I'm the instructor.", "The group follows the most conservative computer, even if it is a student's."],
+      ["Yanis does his stop alone, Clara and I get out.", "You don't split up a group of students. Everyone stays."],
+      ["The whole group does the stop required by Yanis's computer.", "The most conservative computer decides for everyone."]]),
+    m8: n("On board.", "I have a pain in my forehead, above the eyes.", "What do you do?", [
+      ["It's surely the mask being too tight: he'll adjust it better tomorrow.", "Forehead pain after the dive: possible sinus barotrauma. You note it, you warn the DP, no further dive without advice."],
+      ["I warn Bastien, I note the incident, no further dive without advice.", "Possible sinus barotrauma: you report it, note it, and have a doctor see it if it persists."],
+      ["We'll talk about it again next week if it lasts.", "The DP must know now, and Yanis must not dive again today."]]),
+    m9: n("Debrief with the students.", null, "How do you run it?", [
+      ["I go over everything that was wrong in detail so that they progress fast.", "A debrief that only talks about mistakes discourages. Feelings, successes, one lead, what comes next."],
+      ["I congratulate them warmly, everything went well, and we meet again next week.", "They need to know what is left to work on, and why."],
+      ["Their feelings, what they achieved, what is left to work on, the next step.", "Feelings, successes, areas to improve, the rest of the path: everyone leaves knowing where they stand."]]),
+    end: fin("An instructor, not just a diver", "Bastien: “Session built, group watched, honest assessment, incident reported. That's the job.”", ["One skill at a time, near a bottom.", "All the students in your field of view.", "You sign off what is reliable, not what is hoped for.", "Incident = DP warned, noted, no further dive."])
+  });
+
+  S("rifap-port", { role: "Rescuer (RIFAP)", title: "The unwell diver on the jetty", sub: "Forty minutes after the dive, Didier doesn't feel well.", cast: { nadia: "Nadia, dive director", didier: "Didier, 55 years old", eric: "Éric, Didier's buddy" } }, {
+    r1: n("At the port, 40 minutes after a dive to 32 m.", "I have pins and needles in my legs… and I feel weak.", "What do you do?", [
+      ["I advise him to walk a little to get the circulation going.", "Effort makes decompression sickness worse. You put him at rest, lying down."],
+      ["I lay him down, warn Nadia and think of decompression sickness.", "Tingling and weakness after a dive: you think DCS until proven otherwise."],
+      ["I tell him to sit in his car in the cool while he waits.", "Alone in his car, nobody is watching him. You lay him down and warn the DP."]]),
+    r2: n("Nadia brings you the oxygen cylinder.", null, "How do you use it?", [
+      ["With nasal glasses, at a low flow, to save the cylinder.", "You need a high concentration: high-concentration mask and high flow (exact flow: to be validated)."],
+      ["Only if he starts to have trouble breathing.", "In a diving accident, oxygen is given right away, even if he is breathing well."],
+      ["High-concentration mask, high flow, right away.", "Pure oxygen helps eliminate nitrogen and limits the damage. The earlier it is given, the better."]]),
+    r3: n("Didier is on oxygen.", "Will you raise the alarm while I stay with him?", "Who do you call?", [
+      ["15 (or 112): diving accident, signs, time, profile, actions taken.", "On land, 15 or 112 connects you to a medical dispatcher. At sea, it is the CROSS on VHF channel 16."],
+      ["His family first, so they come quickly to fetch him and take him to the emergency room themselves.", "Transport by car wastes time and oxygen. The medical dispatcher decides on the transport."],
+      ["The neighbouring club that has a chamber, so they take him directly.", "The chamber is decided by medical dispatch, which also organises the transport."]]),
+    r4: n("On the phone.", "The medical dispatcher asks you questions.", "What do you give them as a priority?", [
+      ["His name, his address and the name of his family doctor.", "Useful afterwards, but the doctor first needs the dive profile and the signs."],
+      ["Depth, time, stops, computer, signs and the time they started.", "The profile and the time the signs appeared guide the diagnosis and the treatment."],
+      ["The name of the club and the dive director, and his licence number.", "That is administrative information. Dispatch needs the victim's condition and the profile."]]),
+    r5: n("Didier is fully conscious.", "I'm thirsty.", "What do you do?", [
+      ["I definitely don't give him anything to drink, whatever the situation.", "If he is fully conscious and has no nausea, drinking water in small sips is advised (to be validated)."],
+      ["Still water in small sips, if he is fully conscious and has no nausea.", "Hydration helps the circulation. Only if he is conscious and not vomiting."],
+      ["A very cold, fizzy drink, to wake him up a little.", "You give still water, not a fizzy drink."]]),
+    r6: n("Ten minutes later.", "Didier no longer answers when you call him. He is breathing.", "What do you do?", [
+      ["I leave him lying on his back, quiet, and run to find help at the end of the quay.", "An unconscious victim on their back can choke on their tongue or by vomiting."],
+      ["I start chest compressions right away.", "He is breathing: no compressions. The recovery position protects his airway."],
+      ["Recovery position, oxygen maintained, and I call back to report the worsening.", "Unconscious and breathing: recovery position, oxygen, new call. Dispatch adapts the rescue."]]),
+    r6bad: fin("Blocked airway", "When you come back, Didier has vomited and is breathing very badly. Nadia puts him in the recovery position urgently; the rescuers arrive, worried.", ["Unconscious and breathing: recovery position.", "You never leave the victim alone.", "Any worsening is reported to dispatch."], { why: "An unconscious person on their back can choke: the tongue falls backwards, the vomit goes into the lungs. You never leave them alone." }),
+    r7: n("The firefighters arrive.", null, "What do you pass on to them?", [
+      ["That he dived this morning and he is on oxygen, they'll learn the rest at the hospital.", "Without details, the team loses time. Profile, times, actions and progress must follow the victim."],
+      ["The evacuation sheet: profile, time of the signs, how long on oxygen, progress.", "The sheet follows the victim to the chamber: the doctor knows everything that happened."],
+      ["His computer only, everything is in it.", "The computer helps, but not for the signs, the times and the actions taken: the sheet is indispensable."]]),
+    r8: n("Didier leaves for the chamber.", "I did exactly the same dive as him. Shall I dive again this afternoon?", "What do you tell him?", [
+      ["Yes, he has no signs, so everything is fine for him.", "Same profile, same risk: signs can appear several hours later."],
+      ["You can dive again, but no more than 10 m.", "Same profile, same risk: no diving at all today, monitoring and a report to dispatch."],
+      ["No: same profile, same risk. You stay under watch and we report it.", "The buddy of an injured diver is also at risk: no diving, monitoring, report to dispatch."]]),
+    end: fin("The right actions, in order", "The next day, Nadia has news: Didier is recovering well after the chamber. “Oxygen early, a precise alert, the recovery position at the right moment. You made the difference.”", ["A sign after a dive = DCS until proven otherwise.", "Oxygen right away, high flow.", "Alert: 15 or 112 on land, CROSS at sea.", "Unconscious and breathing: recovery position."])
+  });
+
+  S("nx-epave", { role: "Nitrox diver", title: "The Nitrox wreck", sub: "Your first Nitrox on a wreck at 30 m, with Malik who is diving on air.", cast: { malik: "Malik, your air buddy", sarah: "Sarah, the club's filler" } }, {
+    x1: n("Filling room. Your cylinder is labelled “Nitrox 32%”.", "Your cylinder is ready.", "What do you do?", [
+      ["I trust the label: Sarah analysed it this morning.", "Every diver analyses their own cylinder before diving, and records it."],
+      ["I analyse only one cylinder in two, since they all come from the same fill.", "Every cylinder can be different. You analyse your own, every time."],
+      ["I analyse my cylinder myself, I note the result and I sign the register.", "Personal analysis is the rule: you know exactly what you are breathing."]]),
+    x2: n("The analyser shows 33%.", null, "How do you set your computer?", [
+      ["To 33%, the value I measured.", "You set the computer to the analysed value: it is what is used to calculate the oxygen."],
+      ["To 32%, a one-point difference doesn't change much.", "Underestimating the oxygen distorts the maximum depth. You set what you measured."],
+      ["To 21%, like air, to keep more margin.", "Setting “air” with nitrox underestimates the oxygen: the computer won't warn you at the right depth."]]),
+    x3: n("Your slate. Maximum PpO₂ chosen by the club: 1.6 bar (to be validated), 1.4 bar advised.", null, "Your maximum depth with 33%?", [
+      ["40 m, the classic value for a Nitrox 32%.", "With 33%: 1.6 / 0.33 ≈ 4.85 bar, so about 38 m. Your mix is slightly richer."],
+      ["About 38 m at 1.6 bar, and I aim rather for 32 m at 1.4 bar.", "Pabs = PpO₂ / FO₂: 1.6 / 0.33 ≈ 4.85 bar (≈ 38 m); 1.4 / 0.33 ≈ 4.2 bar (≈ 32 m)."],
+      ["48 m, adding the usual margin of air.", "You don't start from air: the limit comes from the oxygen partial pressure."]]),
+    x4: n("On the boat.", "With your Nitrox, you won't get narcosis, you.", "What do you answer?", [
+      ["Yes, less nitrogen: no narcosis at all with a Nitrox 32%.", "Oxygen is probably narcotic too. You treat narcosis as with air at the same depth."],
+      ["Not really: you treat it as with air, the oxygen counts too.", "Nitrox doesn't protect against narcosis. Its advantage is less nitrogen for the decompression."],
+      ["Yes, but only below 30 m, where nitrogen really starts to count.", "No such rule exists. You treat it as with air."]]),
+    x5: n("Dive plan.", "You on Nitrox, Malik on air.", "How do you manage the group?", [
+      ["Everyone follows their own computer, even if it means ascending at slightly different times.", "A group stays together. It follows the strictest limits of the two."],
+      ["His air computer for the deco, my maximum depth for the depth.", "You combine: the most conservative decompression (air) and the most limited depth (your Nitrox)."],
+      ["We follow mine, Nitrox gives more time to both of us.", "Malik breathes air: his nitrogen counts. Your computer doesn't protect him."]]),
+    x6: n("30 m. A corridor of the wreck goes down towards 37 m.", "Your computer beeps: high PpO₂.", "What do you do?", [
+      ["I stay just long enough for a photo, the limit already has a margin.", "The margin is for the unexpected, not for the photo. The PpO₂ alarm means: ascend."],
+      ["I go down a bit more to see if the alarm switches off by itself.", "Deeper = more oxygen. You go back above the limit."],
+      ["I go back above my limit, we stay on the top of the wreck.", "You respect the calculated maximum depth: hyperoxia can cause a seizure without warning."]]),
+    x6b: n("37 m.", "Your vision narrows, your lips tremble.", "What do you do?", [
+      ["I go up a few metres, Malik holds me, we end the dive.", "Signs of hyperoxia: you ascend right away and end the dive. The DP will be warned."],
+      ["I breathe more slowly to consume less oxygen.", "It is not the quantity breathed that counts, it is the PpO₂: you have to ascend."],
+      ["I carry on with the photo, holding the wreck tight so as not to fall.", "These signs can precede a convulsion. You ascend immediately."]]),
+    x7: n("After the dive.", "Your computer displays an oxygen exposure (CNS %) higher than usual.", "And for the next dive?", [
+      ["That figure only matters for technical dives.", "Oxygen exposure adds up between dives: it counts in recreational diving too."],
+      ["I take it into account: a longer interval, or shallower.", "Oxygen exposure accumulates and drops with time at the surface."],
+      ["I dive again at the same place, the counter resets at the boat.", "The counter comes down slowly, not instantly. You have to build it into the plan."]]),
+    x8: n("The afternoon.", "I have one cylinder left at 40% for you.", "What do you check?", [
+      ["Nothing new: same plan as at 32%, only the no-stop time changes.", "The maximum depth drops a lot with 40%: about 25 m at 1.4 bar."],
+      ["That the cylinder is really full and properly closed, the percentage is already written on the label.", "You analyse, you check your qualification and you recalculate the maximum depth."],
+      ["My qualification for this mix, the analysis, and the max depth: about 25 m at 1.4 bar.", "1.4 / 0.40 = 3.5 bar, so 25 m. Also check that your qualification covers this percentage (to be validated)."]]),
+    end: fin("Nitrox mastered", "Malik: “I thought Nitrox was just more time. You analysed everything, recalculated everything.” Sarah hands you the signed register.", ["You analyse your cylinder and set the computer to the measurement.", "Max depth (m) = (max PpO₂ ÷ FO₂ − 1) × 10.", "Nitrox doesn't protect against narcosis.", "Oxygen exposure accumulates."])
+  });
+
+  S("boss-decouverte", { role: "Try dive", title: "The Octopus Challenge", sub: "Your second dive. At the bottom of the cove, a mischievous octopus is waiting for you… and it only lets through those who have remembered the basics.", cast: { karim: "Karim, instructor", zoe: "Zoé, your friend who also dives" },
+    bossIntro: "At the bottom of the cove, between two stones, the octopus has followed you with its eyes the whole dive. It turns red: it wants to see whether you remembered the basics.",
+    epilogue: "The octopus scuttles off to hide in its jar, releasing a little cloud of ink. Karim laughs: “It has adopted you. Level 1 is waiting for you.”" }, {
+    q1: n("The cove, 10 a.m. The sun beats down on the beach.", null, "Which signal do you give Karim?", [
+      ["Thumb up, clearly visible in front of the mask.", "Underwater, thumb up means “we ascend”. For “OK”, it is the thumb-index circle."],
+      ["The circle with thumb and index finger, other fingers stretched out.", "The thumb-index circle is “OK”. You go over it at the briefing to be sure of understanding each other.", ["karim", "Perfect. And if it's not OK, the flat hand that rocks."]],
+      ["The flat hand gently waggling from left to right.", "The waggling hand means “not OK”. For “OK”, it is the circle."]],
+      { talk: [["karim", "Today, we're going to the octopus's jar, 6 metres."], ["zoe", "The octopus? Apparently it challenges every diver!"], ["karim", "Then first show me how you tell me that everything is fine."]] }),
+    q2: n("In the water up to your waist. Karim helps you put on your BCD.", "You put your head under the water for the first time today. Your breathing echoes, loud, and your heart races a little.", "What do you do?", [
+      ["I breathe fast to have enough air in my lungs.", "Breathing fast and shallow is the start of breathlessness. You breathe out for a long time, then breathe in calmly."],
+      ["I hold my breath while I get used to the noise.", "Underwater, you never hold your breath. You breathe calmly, emphasising the exhalation."],
+      ["I breathe out for a long time into the regulator, then breathe in calmly.", "A long exhalation calms the rhythm. The noise of the bubbles is normal: it is your breathing."]]),
+    q3: n("2 m, along a rock covered in algae. It presses on your ears.", null, "What do you do?", [
+      ["I wait until it really hurts to be sure I need to.", "You equalise before it hurts, often, from the first metres."],
+      ["I go down faster to get through this unpleasant zone.", "Faster means a bigger pressure difference at once: the pain increases."],
+      ["I pinch my nose and blow gently, often.", "Nose pinched, light blow: the air passes behind the eardrum. You repeat it every metre."]]),
+    q3x: n("4 m. A sharp pain in the right ear.", "Karim sees your grimace and signals: “not OK?”", "What do you do?", [
+      ["I force it by blowing very hard, nose pinched, so that it goes through.", "Blowing hard can damage the inner ear. You go up a little and blow gently."],
+      ["I show my ear, go up a metre and blow gently.", "By going up a little, the pressure difference decreases: the ear clears more easily. If it doesn't, you stop."],
+      ["I carry on: the pain will surely pass on its own.", "An ear pain is not to be forced. You tell the instructor and go up a little."]]),
+    q4: n("4 m. A trickle of water gets into your mask.", null, "How do you clear it?", [
+      ["I take the mask off to put it back properly.", "Taking the mask off is not necessary: you clear it by blowing through your nose."],
+      ["I blow through my nose, holding the top of the mask.", "The air pushes the water out from below. Head slightly tilted up, and it's done."],
+      ["I signal Karim that I want to go up and clear it at the surface.", "You can clear it underwater without going up: blow through the nose, top of the mask held."]]),
+    q5: n("5 m. In front of you, an old jar. Two golden eyes stare at you.", null, "What do you do?", [
+      ["I gently hold out my hand with Zoé so that it comes and touches it.", "You don't touch: you stress it, damage its skin and you can get bitten. You observe."],
+      ["I hold Zoé back, we stay at a distance, motionless, and we watch it.", "Staying calm and at a distance: it often comes out by itself out of curiosity.", ["zoe", "Look, it's changing colour!"]],
+      ["I turn the jar to see it fully.", "You move nothing: the jar is its home."]],
+      { talk: [["zoe", "It's so beautiful! I'm going to stroke it…"]] }),
+    q6: n("Pfff! The octopus releases a cloud of ink right in front of your mask.", "Startled, you breathe fast and want to shoot for the surface.", "What do you do?", [
+      ["I stop, breathe out for a long time and look for Karim.", "You stop, resume slow breathing, find your instructor. The ink clears in a few seconds."],
+      ["I kick fast towards the surface to get out of the cloud.", "Going up fast out of surprise is dangerous: you stop and breathe out."],
+      ["I close my eyes and hold my breath while I wait.", "You never hold your breath underwater. You stop and breathe calmly."]]),
+    q6x: n("2 m. Karim has caught you by the BCD strap.", "He looks you in the eyes and shows his hand rising slowly.", "What do you do?", [
+      ["I breathe calmly and let him set our speed.", "The instructor sets the speed: slowly, breathing normally."],
+      ["I pull away to finish ascending on my own.", "You never ascend alone and fast: the instructor guides."],
+      ["I hold my breath to the surface to go faster.", "Never hold your breath while ascending: the air expands in the lungs."]]),
+    q7: n("Karim gives a thumbs up: we ascend.", null, "How do you ascend?", [
+      ["Holding my breath so I arrive with air in reserve.", "Never hold your breath while ascending: the air expands in the lungs."],
+      ["Gently, with Karim, breathing normally.", "You breathe normally and follow the instructor's pace."],
+      ["Kicking fast towards the light to get out before Karim.", "The instructor sets the speed: you ascend gently with them."]]),
+    q7bad: fin("Karim stops you short", "Karim saw you puff your cheeks and stopped you. At the surface, he explains: on the way up, the air in the lungs expands.", ["Never hold your breath while ascending.", "The instructor sets the speed."], { why: "Holding your breath while ascending exposes you to lung overpressure. You always breathe normally." }),
+    q8: n("Surface. The school's boat is 20 m away.", "Tell the boat everything is fine!", "Which signal do you give towards the boat?", [
+      ["I wave both arms above my head.", "Waving your arms is a call for help: the boat would come to rescue you."],
+      ["The thumb-index circle, held out in front of my mask.", "From afar, a small circle can't be seen. At the surface, “OK” is made with the arm."],
+      ["The arm in a loop above my head, the hand resting on it.", "At the surface, the arm arched over the head means “all is well”: it can be seen from afar."]]),
+    end: fin("The octopus challenges you", "The next day, you go back to the jar. The octopus unfurls its arms, bright red: it is its challenge. Karim smiles behind his mask. Ready?", ["Thumb-index circle = OK; thumb up = we ascend.", "You equalise early and gently.", "You observe without touching.", "At the surface: the arm in a loop above the head."])
+  });
 })();
 
 }]};

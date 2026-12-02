@@ -1034,3 +1034,4 @@ h1,h2,h3,.pagetitle{overflow-wrap:break-word}
 .tile{container-type:inline-size}
 @container (max-width:15rem){.tile .badge{position:static;justify-self:start;max-width:100%;order:3}}
 @media (max-width:519px){.pagehead .lvchip{order:9;flex:1 1 100%;white-space:normal;justify-content:flex-start} .hide-xs{display:none}}
+.g29-intro .row .chip{white-space:normal;max-width:100%;text-align:left}
