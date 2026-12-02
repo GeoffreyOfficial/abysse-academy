@@ -7,12 +7,12 @@
   color-scheme:light;
   --bg:#F7F3EC; --bg-2:#EFE8DC; --bg-grad:radial-gradient(120% 60% at 50% -10%,#FFFFFF 0%,#F6F0E6 45%,#EFE7DA 85%);
   --surface:#FFFDF9; --surface-2:#F6F1E8; --surface-3:#ECE4D6; --line:#E2D7C4; --line-soft:rgba(40,30,10,.08);
-  --ink:#14212B; --ink-2:#34434F; --muted:#6E7580;
+  --ink:#14212B; --ink-2:#34434F; --muted:#4B5057;
   --primary:#0F5C78; --primary-ink:#FFFFFF; --primary-soft:rgba(15,92,120,.1);
-  --accent:#B4532A; --accent-ink:#FFFFFF; --accent-soft:rgba(180,83,42,.1);
-  --gold:#A87A22; --gold-ink:#FFFFFF; --gold-soft:rgba(200,150,62,.16);
-  --ok:#2F7D4F; --ok-soft:rgba(47,125,79,.11); --bad:#B23A48; --bad-soft:rgba(178,58,72,.1);
-  --world-n2:#0F5C78; --world-rifap:#B4532A; --world-e1:#A87A22; --world-e2:#6A4FB3; --world-dec:#2B7BA8; --world-n1:#2F7D4F; --world-nx:#A8436E; --world-n3:#2F55A4; --world-n4:#8C3B8F;
+  --accent:#994624; --accent-ink:#FFFFFF; --accent-soft:rgba(180,83,42,.1);
+  --gold:#795818; --gold-ink:#FFFFFF; --gold-soft:rgba(200,150,62,.16);
+  --ok:#286942; --ok-soft:rgba(47,125,79,.11); --bad:#A63643; --bad-soft:rgba(178,58,72,.1);
+  --world-n2:#0F5C78; --world-rifap:#994624; --world-e1:#795818; --world-e2:#684DB2; --world-dec:#23658A; --world-n1:#286942; --world-nx:#9B3E66; --world-n3:#2F55A4; --world-n4:#8C3B8F;
   --shadow:0 1px 2px rgba(60,40,10,.05),0 12px 32px rgba(60,40,10,.09); --glow:0 0 0 1px rgba(168,122,34,.18),0 8px 24px rgba(168,122,34,.12);
   --bubble:rgba(15,92,120,.18);
 }
@@ -26,7 +26,7 @@
   color-scheme:dark;
   --bg:#070B16; --bg-2:#0B1222; --bg-grad:radial-gradient(120% 60% at 50% -10%,#18223D 0%,#0C1426 40%,#070B16 80%);
   --surface:#0E1628; --surface-2:#131D33; --surface-3:#1A2641; --line:#25324F; --line-soft:rgba(226,184,103,.1);
-  --ink:#F3F1EA; --ink-2:#CFD3DC; --muted:#8E97AA;
+  --ink:#F3F1EA; --ink-2:#CFD3DC; --muted:#A7AEBD;
   --primary:#7FD1E8; --primary-ink:#06121A; --primary-soft:rgba(127,209,232,.12);
   --accent:#E2B867; --accent-ink:#1E1404; --accent-soft:rgba(226,184,103,.13);
   --gold:#E2B867; --gold-ink:#1E1404; --gold-soft:rgba(226,184,103,.14);

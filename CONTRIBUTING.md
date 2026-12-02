@@ -18,7 +18,7 @@ Règle de nommage : **un fichier porte le nom de ce qu'il fait** (jamais un num�
 | `js/app.js` | le démarrage |
 | `locales/fr.js` | **tous les textes de l'interface** |
 | `content/fr/` | **tous les contenus** : mondes, cours (`n1.js`, `n2.js`…, compléments `*-plus.js`, `deep-*.js`), quiz, cartes, scénarios, calculs, schémas, aventures, trophées, quêtes |
-| `css/tokens.css` | couleurs, polices, tailles : les **thèmes visuels** |
+| `css/tokens.css` | couleurs, polices, tailles : les **thèmes visuels**. Chaque couleur de texte doit tenir 4,5:1 sur les fonds du thème : `node tests/contrast.test.js jetons` le vérifie ; les cas particuliers vont dans `css/contrastes.css` |
 | `css/base.css` | les composants et les écrans de base ; les autres fichiers CSS portent le nom de leur fonction (`tuteur.css`, `aventures.css`, `corrections.css`…) |
 | `tests/` | `content.test.js` (sans navigateur), `e2e.test.js` et les autres tests dans Chromium |
 | `scripts/` | outils : préparation du dossier Android, visuels de la fiche Play |
@@ -183,7 +183,7 @@ Les modules s’affichent dans l’ordre où ils sont déclarés. Un module s’
 1. Dans `content/fr/worlds.js`, retire `soon: true` du monde « abysses » ou déclare un nouveau monde avec `AA.content.world({...})`. `unlock: { world: "e1", count: 3 }` l’ouvre après 3 thèmes étoilés du monde E1. `unlock: { world: "e1", all: true }` l’ouvre quand tout le monde E1 est étoilé.
 2. Crée `content/fr/n3.js` avec ses modules (`world: "n3"`).
 3. Ajoute le fichier dans `js/manifest.js`, puis `python3 build.py`.
-4. Ajoute une couleur `--world-n3` dans chaque thème de `css/tokens.css` si tu veux une couleur à lui.
+4. Ajoute une couleur `--world-n3` dans chaque thème de `css/tokens.css` si tu veux une couleur à lui (elle s’écrit en texte : 4,5:1 sur `--bg`, `--surface` et `--surface-3`, vérifié par `tests/contrast.test.js`).
 
 ## Flashcards, scénarios, ordinateur, calculs
 

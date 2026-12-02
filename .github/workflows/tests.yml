@@ -26,3 +26,5 @@ jobs:
         run: node tests/e2e.test.js
       - name: Débordements et chevauchements (rapide)
         run: node tests/sweep.test.js rapide && node tests/overlap.test.js rapide && node tests/stage.test.js rapide
+      - name: Contrastes des textes, tous les thèmes
+        run: node tests/contrast.test.js

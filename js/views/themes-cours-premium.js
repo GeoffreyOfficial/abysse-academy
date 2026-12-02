@@ -16,7 +16,7 @@
 
   /* ---------- Thèmes ---------- */
   const add = th => { if (!AA.THEMES.some(x => x.id === th.id)) AA.THEMES.push(th); };
-  add({ id: "nacre", preview: ["#F7F3EC", "#0F5C78", "#C8963E"], dark: false, meta: "#F7F3EC", mode: "light" });
+  add({ id: "nacre", preview: ["#F7F3EC", "#0F5C78", "#A87A22"], dark: false, meta: "#F7F3EC", mode: "light" });
   add({ id: "minuit", preview: ["#070B16", "#7FD1E8", "#E2B867"], dark: true, meta: "#070B16", mode: "dark" });
   add({ id: "auto", preview: ["#050E1A", "#EAF5F7", "#3EE6D8"], dark: null, meta: "#050E1A", mode: "auto" });
   AA.THEMES.forEach(th => { if (!th.mode) th.mode = th.dark ? "dark" : "light"; });

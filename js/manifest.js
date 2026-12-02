@@ -13,7 +13,7 @@ var AA_FILES = {
     "assets/fonts/fonts.css", "css/tokens.css", "css/base.css", "css/mise-en-page-adaptative.css", "css/tuteur.css",
     "css/carte-jeux.css", "css/themes-cours.css", "css/simulateur.css", "css/rangs-situations.css",
     "css/aventures.css", "css/rendu-jeu-video.css", "css/bossfight.css", "css/formules.css", "css/quiz-varies.css",
-    "css/plongee-par-cours.css", "css/mise-en-scene.css", "css/corrections.css", "css/faune.css", "css/parcours.css", "css/etat-cours.css", "css/niveaux-debutant.css"
+    "css/plongee-par-cours.css", "css/mise-en-scene.css", "css/corrections.css", "css/faune.css", "css/parcours.css", "css/etat-cours.css", "css/niveaux-debutant.css", "css/contrastes.css"
   ],
   js: [
     // Noyau : espace de noms, textes, sauvegarde, utilitaires, effets, règles du jeu, navigation

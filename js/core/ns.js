@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.36.0";
+  AA.VERSION = "2.37.0";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -23,7 +23,7 @@
      Les couleurs de l'aperçu servent aux pastilles des réglages. */
   AA.THEMES = [
     { id: "abysse", preview: ["#050E1A", "#3EE6D8", "#FF7A59"], dark: true, meta: "#050E1A" },
-    { id: "lagon", preview: ["#EAF5F7", "#0A97A8", "#E85A33"], dark: false, meta: "#EAF5F7" },
+    { id: "lagon", preview: ["#EAF5F7", "#086E7A", "#B53714"], dark: false, meta: "#EAF5F7" },
     { id: "corail", preview: ["#140A14", "#FF8C6B", "#5EE0C8"], dark: true, meta: "#140A14" },
     { id: "contraste", preview: ["#000000", "#00F0FF", "#FFE14D"], dark: true, meta: "#000000" }
   ];
