@@ -4497,6 +4497,31 @@ html.fau-open{overflow:hidden}
 .pc-more[open] summary::after{transform:rotate(-135deg)}
 .pc-more .tu-then{padding:0 12px 12px}
 
+/* css/etat-cours.css */
+/* État de chaque cours : repères sur la carte, la liste et la page du cours */
+.cs-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;max-width:100%;min-width:0}
+.spot.r .cs-row{justify-content:flex-end}
+.cs-chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0;flex:0 1 auto;white-space:normal;overflow-wrap:anywhere;line-height:1.2;text-align:left}
+.cs-chip svg{width:14px;height:14px;flex:none}
+.spot .info .cs-chip{font-size:var(--fs-xs)}
+.node.half{background:radial-gradient(circle at 35% 30%,#BFF3EE,var(--primary) 60%,#0B5A60);box-shadow:0 6px 0 #0A3C42,0 0 0 6px var(--warn-soft,rgba(255,176,32,.28));color:#04252A}
+.cs-badge{position:absolute;right:-6px;bottom:-4px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--muted);border:3px solid var(--bg)}
+.cs-badge svg{width:13px!important;height:13px!important}
+.cs-badge.cs-doing{background:var(--primary);color:var(--primary-ink,#04252A)}
+.cs-badge.cs-quiz,.cs-badge.cs-deep,.cs-badge.cs-cert{background:var(--ok);color:#04251A}
+.cs-badge.cs-master{background:var(--gold);color:var(--gold-ink,#2a1a00)}
+.cs-badge.cs-todo,.cs-badge.cs-essential{background:var(--accent);color:var(--accent-ink,#2a1400)}
+.cs-legend{margin-top:var(--sp-3);padding:0}
+.cs-legend summary{cursor:pointer;padding:12px 16px;min-height:44px;display:flex;align-items:center;list-style:none}
+.cs-legend summary::-webkit-details-marker{display:none}
+.cs-legend ul{list-style:none;margin:0;padding:0 16px 14px;display:grid;gap:10px}
+.cs-legend li{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.cs-deepleft{margin:var(--sp-2) 0 0;display:flex;align-items:center;gap:6px;color:var(--accent)}
+.cs-deepleft svg{width:14px;height:14px}
+.tu3.half .tu3-n{background:var(--accent);color:var(--accent-ink,#2a1400)}
+.cs-hint{margin:var(--sp-2) 0 0}
+.lesson-tabs .cs-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
+
 </style>
 </head>
 <body>
@@ -10038,7 +10063,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.33.1";
+  AA.VERSION = "2.34.0";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -24777,6 +24802,110 @@ AA.content.mixEN = (id, q, ch, e) => {
   ["boss", "gardien"].forEach(n => { if (V[n]) V[n].tab = "cours"; });
 })();
 
+/* js/views/etat-cours.js */
+/* =====================================================================
+   Abysse Academy · État de chaque cours (liste, carte, page du cours)
+   Un cours a un seul état lisible, du moins avancé au plus avancé :
+   non commencé · en cours · essentiel lu · approfondi (ou « cours lu »
+   quand il n'a pas de partie Approfondir) · quiz fait · maîtrisé.
+   Tant que la partie « Approfondir » n'est pas lue, le cours n'est ni
+   « bouclé » ni « maîtrisé » : le repère « À approfondir » reste affiché.
+   Aucune clé de sauvegarde nouvelle : on lit S.read[cours].e (essentiel)
+   et .a (approfondir), déjà enregistrés. Rien ne se verrouille à cause de
+   l'Approfondir : la suite (quiz, gardien, boss) reste ouverte comme avant.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, u = AA.u, t = AA.t, V = AA.views, G = AA.game, C = AA.content, T = AA.tutor, esc = u.esc;
+  if (!T || !C) return;
+  const S = () => AA.S;
+
+  const hasDeep = mid => { const m = C.byId[mid]; return !!(m && m.approfondir && String(m.approfondir).trim()); };
+  /* Essentiel lu mais Approfondir pas encore lu. */
+  const deepTodo = T.deepTodo = mid => hasDeep(mid) && T.explicitRead(mid) && !((S().read[mid] || {}).a);
+  const worldCert = mid => { const m = C.byId[mid]; return !!(m && AA.path && AA.path.certified(m.world)); };
+  const started = mid => G.stars(mid) >= 1 || !!(S().themes || {})[mid] || (T.modInfo(mid).seen > 0);
+
+  T.stage = mid => {
+    if (!C.byId[mid]) return "new";
+    if (!T.explicitRead(mid)) {
+      if ((S().placed || {})[mid]) return "placed";
+      if (worldCert(mid)) return "cert";
+      return started(mid) ? "doing" : "new";
+    }
+    if (deepTodo(mid)) return G.stars(mid) >= 1 ? "quiz" : "essential";
+    if (T.state(mid) === "master") return "master";
+    if (G.stars(mid) >= 1) return "quiz";
+    return "deep";
+  };
+  const IC = { new: "flag", doing: "play", essential: "book", deep: "layers", quiz: "check", master: "trophy", placed: "check", cert: "check", todo: "layers" };
+  const CL = { new: "", doing: "pri", essential: "warn", deep: "ok", quiz: "ok", master: "gold", placed: "", cert: "ok", todo: "warn" };
+  const label = (st, mid) => st === "deep" && !hasDeep(mid) ? t("cs.lu") : st === "placed" ? t("tu.st.placed") : st === "cert" ? t("tu.st.cert") : t("cs." + st);
+  const chip = (st, mid, cls) => `<span class="chip xs cs-chip cs-${st} ${CL[st]}${cls ? " " + cls : ""}">${AA.icon(IC[st])} ${label(st, mid)}</span>`;
+  /* Les repères d'un cours : son état, et « À approfondir » quand le quiz est fait sans l'Approfondir. */
+  T.stageChips = mid => { const st = T.stage(mid); return chip(st, mid) + (deepTodo(mid) && st !== "essential" ? chip("todo", mid) : ""); };
+
+  /* Ces repères sont aussi dans les chiffres du niveau. */
+  const wi0 = T.worldInfo;
+  T.worldInfo = wid => { const I = wi0(wid); I.deepLeft = I.l.filter(m => deepTodo(m.id)).length; return I; };
+  const deepLine = I => I.deepLeft ? `<p class="xs cs-deepleft">${AA.icon("layers")} ${t("cs.deepLeft", { n: I.deepLeft })}</p>` : "";
+
+  /* Liste : la pastille d'état du tuteur reste, « Maîtrisé » attend l'Approfondir, et « À approfondir » s'ajoute. */
+  const chip0 = T.chip;
+  T.chip = mid => {
+    const dt = deepTodo(mid), st = T.state(mid);
+    const out = dt && st === "master" ? `<span class="chip tu-st st-ok ok">${AA.icon("check")} ${t("tu.st.ok")}</span>` : chip0(mid);
+    return out + (dt ? chip("todo", mid) : "");
+  };
+
+  const legend = open => {
+    const row = st => `<li>${chip(st, "", "")}<span class="xs muted">${t("cs.d." + st)}</span></li>`;
+    return `<details class="card cs-legend" ${open ? "open" : ""}><summary><b>${t("cs.legend")}</b></summary><ul>${["new", "doing", "essential", "deep", "quiz", "master"].map(row).join("")}</ul></details>`;
+  };
+  const wrap = (name, fn) => { const v = V[name]; if (!v) return; const r = v.render; v.render = function (el, args) { const out = r.call(this, el, args); try { fn(el, args || []); } catch (e) { console.error(e); } return out; }; };
+
+  /* Carte : chaque nœud dit où on en est ; or = bouclé (Approfondir compris), cyan = à approfondir. */
+  wrap("map", el => {
+    u.$$(".spot", el).forEach(sp => {
+      const b = u.$(".node[data-id]", sp), info = u.$(".info", sp); if (!b || !info) return;
+      const id = b.dataset.id, st = T.stage(id), dt = deepTodo(id), real = T.explicitRead(id) || st === "cert" || !!S().unlockAll;
+      b.classList.toggle("done", real && !dt); b.classList.toggle("half", dt);
+      b.dataset.stage = st; u.$$(".cs-badge", b).forEach(x => x.remove());
+      b.insertAdjacentHTML("beforeend", `<span class="cs-badge cs-${st}${dt ? " cs-todo" : ""}" aria-hidden="true">${AA.icon(dt ? "layers" : IC[st])}</span>`);
+      b.setAttribute("aria-label", (C.byId[id] ? C.byId[id].title : "") + " · " + label(st, id) + (dt && st !== "essential" ? " · " + t("cs.todo") : ""));
+      u.$$(".cs-row, .tu-st, .cs-chip", info).forEach(x => x.remove());
+      info.insertAdjacentHTML("beforeend", `<span class="cs-row">${T.stageChips(id)}</span>`);
+    });
+    /* Liste latérale (PC) : mêmes repères que les nœuds. */
+    u.$$(".ml-row[href^='#/lesson/']", el).forEach(a => { const g = u.$(".grow", a); if (!g) return; u.$$(".tu-st, .cs-chip, .cs-row", g).forEach(x => x.remove()); g.insertAdjacentHTML("beforeend", `<span class="cs-row">${T.stageChips(a.getAttribute("href").split("/")[2])}</span>`); });
+    const wid = ((u.$(".map[data-world]", el) || {}).dataset || {}).world; if (!wid) return;
+    const wh = u.$(".worldhead", el), I = T.worldInfo(wid);
+    if (wh && !u.$(".cs-deepleft", wh)) { const row = u.$(".row.between.small", wh); if (row && I.deepLeft) row.insertAdjacentHTML("afterend", deepLine(I)); }
+    const side = u.$(".map-side", el); if (side && wh && !u.$(".cs-legend", side)) wh.insertAdjacentHTML("afterend", legend(true));
+  });
+
+  /* Liste : « n cours à approfondir » sous la barre des cours lus, et la légende. */
+  wrap("cours", el => {
+    const w = u.$(".tu-where", el), I = T.worldInfo(((u.$(".tu-wstrip [aria-pressed=true]", el) || {}).dataset || {}).cw || "");
+    if (w && !u.$(".cs-deepleft", w)) { const b = u.$(".tu-bars > div", w); if (b && I.deepLeft) b.insertAdjacentHTML("beforeend", deepLine(I)); }
+    if (w && !u.$(".cs-legend", el)) w.insertAdjacentHTML("afterend", legend(false));
+  });
+
+  /* Page du cours : l'étape « Lire » dit qu'il reste l'Approfondir, et l'onglet Approfondir porte un point. */
+  const sh0 = T.stepsHtml;
+  if (sh0) T.stepsHtml = (mid, compact) => {
+    let h = sh0(mid, compact); if (!h || !deepTodo(mid)) return h;
+    h = h.replace("tu3 done", "tu3 done half");
+    if (compact) return h;
+    const hint = `${t("cs.hint")} <a href="#/lesson/${mid}/approfondir">${t("cs.hintGo")}</a>`;
+    return h.indexOf(t("st3.h.done")) >= 0 ? h.replace(t("st3.h.done"), hint) : h.replace("</section>", `<p class="small cs-hint">${hint}</p></section>`);
+  };
+  wrap("lesson", (el, [id]) => {
+    if (!deepTodo(id)) return;
+    const tab = u.$('[data-tab="approfondir"]', el); if (tab && !u.$(".cs-dot", tab)) tab.insertAdjacentHTML("beforeend", `<i class="cs-dot" aria-hidden="true"></i><span class="sr">${t("cs.todo")}</span>`);
+  });
+})();
+
 /* locales/fr.js */
 /* =====================================================================
    Abysse Academy · textes de l'interface en français
@@ -25650,6 +25779,11 @@ AA.i18n.add("fr", {
 });
 AA.i18n.add("fr", {
   "pc.title": "Parcours", "pc.view": "Affichage du parcours", "pc.list": "Liste", "pc.map": "Carte", "pc.more": "Autres suggestions du tuteur"
+});
+AA.i18n.add("fr", {
+  "cs.new": "Non commencé", "cs.doing": "En cours", "cs.essential": "Essentiel lu · à approfondir", "cs.deep": "Approfondi", "cs.lu": "Cours lu", "cs.quiz": "Quiz fait", "cs.master": "Maîtrisé", "cs.todo": "À approfondir",
+  "cs.legend": "Légende des états", "cs.d.new": "Rien n’est lu ni travaillé pour l’instant.", "cs.d.doing": "Tu as commencé à t’entraîner, mais le cours n’est pas encore lu.", "cs.d.essential": "L’essentiel est lu ; la partie Approfondir reste à lire.", "cs.d.deep": "L’essentiel et l’Approfondir sont lus (ou le cours n’a pas d’Approfondir).", "cs.d.quiz": "Le quiz du thème est fait (50 % ou plus).", "cs.d.master": "Cours lu en entier et notions bien ancrées.",
+  "cs.deepLeft": "{n} à approfondir (partie « Approfondir » pas encore lue)", "cs.hint": "Presque bouclé : il reste la partie Approfondir à lire.", "cs.hintGo": "Lire l’Approfondir"
 });
 
 /* locales/en.js */
@@ -26529,6 +26663,11 @@ AA.i18n.add("en", {
 AA.i18n.add("en", {
   "pc.title": "Learning path", "pc.view": "Path view", "pc.list": "List", "pc.map": "Map", "pc.more": "More from your tutor"
 });
+AA.i18n.add("en", {
+  "cs.new": "Not started", "cs.doing": "In progress", "cs.essential": "Essentials read · go deeper", "cs.deep": "Deep-read", "cs.lu": "Lesson read", "cs.quiz": "Quiz done", "cs.master": "Mastered", "cs.todo": "Go deeper",
+  "cs.legend": "What the states mean", "cs.d.new": "Nothing read or practised yet.", "cs.d.doing": "You started practising, but the lesson is not read yet.", "cs.d.essential": "The essentials are read; the “Go deeper” part is still to read.", "cs.d.deep": "Essentials and “Go deeper” are read (or the lesson has no deeper part).", "cs.d.quiz": "The topic quiz is done (50% or more).", "cs.d.master": "Whole lesson read and notions well anchored.",
+  "cs.deepLeft": "{n} to go deeper (“Go deeper” part not read yet)", "cs.hint": "Almost done: the “Go deeper” part is still to read.", "cs.hintGo": "Read “Go deeper”"
+});
 
 /* locales/en-jeux.js */
 /* =====================================================================
@@ -26919,7 +27058,7 @@ AA.i18n.add("en", {
   "tour.home.s": "Home is deliberately light: the big card at the top is your next step (read a lesson, revise, fill a gap or take the mock exam). Around it: where you stand in your level, your gaps and a “to resume” series if you stopped partway. The boss quest only appears once you can actually do it.",
   "tour.home.w": "So you never ask yourself “what do I do now?”. One button, and off you go.",
   "tour.cours.t": "Path: list or map",
-  "tour.cours.s": "All the lessons of your level, in the suggested order, with the mock exam at the end. The “List | Map” button at the top switches the view: the list to read, the map to see the dive with its guardians and the boss at the bottom. The level chips (Discovery, N1, N2… E2) keep your choice from one view to the other. The “More from your tutor” block holds today’s revision and reinforcement.",
+  "tour.cours.s": "All the lessons of your level, in the suggested order, with the mock exam at the end. The “List | Map” button at the top switches the view: the list to read, the map to see the dive with its guardians and the boss at the bottom. Each lesson shows where you stand: not started, in progress, essentials read, deep-read, quiz done, mastered (the legend sits just under the level). Until the “Go deeper” part is read, the lesson stays marked “go deeper”. The level chips (Discovery, N1, N2… E2) keep your choice from one view to the other. The “More from your tutor” block holds today’s revision and reinforcement.",
   "tour.cours.w": "You only practise on what you have read: that avoids questions on notions you have never seen.",
   "tour.train.t": "Train: all the exercises",
   "tour.train.s": "Spaced revision, flashcards, calculations, mistakes to rework, mock exams… What isn’t possible yet is greyed out, with the reason written underneath.",
@@ -32353,7 +32492,7 @@ Object.assign(AA.content.help, {
     "tour.hello.w": "Tu peux sauter une étape avec les points, ou passer toute la visite et la reprendre plus tard depuis Profil.",
     "tour.home.t": "Accueil : ton tuteur", "tour.home.s": "L’accueil est volontairement léger : la grande carte du haut, c’est ta prochaine étape (lire un cours, réviser, combler une lacune ou passer l’examen blanc). Autour : où tu en es dans ton niveau, tes lacunes et une série « à reprendre » si tu t’es arrêté en cours de route. La quête du boss n’apparaît que lorsqu’elle est faisable.",
     "tour.home.w": "Pour ne jamais te demander « je fais quoi maintenant ? ». Un bouton, et c’est parti.",
-    "tour.cours.t": "Parcours : liste ou carte", "tour.cours.s": "Tous les cours de ton niveau, dans l’ordre conseillé, avec l’examen blanc à la fin. Le bouton « Liste | Carte » en haut change d’affichage : la liste pour lire, la carte pour voir la plongée avec les gardiens et le boss au fond. Les pastilles de niveau (Découverte, N1, N2… E2) gardent ton choix d’un affichage à l’autre. Le bloc « Autres suggestions du tuteur » range les révisions du jour et le renforcement.",
+    "tour.cours.t": "Parcours : liste ou carte", "tour.cours.s": "Tous les cours de ton niveau, dans l’ordre conseillé, avec l’examen blanc à la fin. Le bouton « Liste | Carte » en haut change d’affichage : la liste pour lire, la carte pour voir la plongée avec les gardiens et le boss au fond. Chaque cours affiche où tu en es : non commencé, en cours, essentiel lu, approfondi, quiz fait, maîtrisé (la légende est juste sous le niveau). Tant que la partie « Approfondir » n’est pas lue, le cours reste marqué « à approfondir ». Les pastilles de niveau (Découverte, N1, N2… E2) gardent ton choix d’un affichage à l’autre. Le bloc « Autres suggestions du tuteur » range les révisions du jour et le renforcement.",
     "tour.cours.w": "On ne s’entraîne que sur ce qu’on a lu : ça évite les questions sur des notions jamais vues.",
     "tour.train.t": "Entraîner : tous les exercices", "tour.train.s": "Révisions espacées, cartes mémoire, calculs, erreurs à retravailler, examens blancs… Ce qui n’est pas encore faisable est grisé, avec la raison écrite dessous.",
     "tour.train.w": "Répondre, se tromper, revoir au bon moment : c’est ce qui fait retenir.",

@@ -874,3 +874,8 @@ AA.i18n.add("en", {
 AA.i18n.add("en", {
   "pc.title": "Learning path", "pc.view": "Path view", "pc.list": "List", "pc.map": "Map", "pc.more": "More from your tutor"
 });
+AA.i18n.add("en", {
+  "cs.new": "Not started", "cs.doing": "In progress", "cs.essential": "Essentials read · go deeper", "cs.deep": "Deep-read", "cs.lu": "Lesson read", "cs.quiz": "Quiz done", "cs.master": "Mastered", "cs.todo": "Go deeper",
+  "cs.legend": "What the states mean", "cs.d.new": "Nothing read or practised yet.", "cs.d.doing": "You started practising, but the lesson is not read yet.", "cs.d.essential": "The essentials are read; the “Go deeper” part is still to read.", "cs.d.deep": "Essentials and “Go deeper” are read (or the lesson has no deeper part).", "cs.d.quiz": "The topic quiz is done (50% or more).", "cs.d.master": "Whole lesson read and notions well anchored.",
+  "cs.deepLeft": "{n} to go deeper (“Go deeper” part not read yet)", "cs.hint": "Almost done: the “Go deeper” part is still to read.", "cs.hintGo": "Read “Go deeper”"
+});

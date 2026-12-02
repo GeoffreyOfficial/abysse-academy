@@ -871,3 +871,8 @@ AA.i18n.add("fr", {
 AA.i18n.add("fr", {
   "pc.title": "Parcours", "pc.view": "Affichage du parcours", "pc.list": "Liste", "pc.map": "Carte", "pc.more": "Autres suggestions du tuteur"
 });
+AA.i18n.add("fr", {
+  "cs.new": "Non commencé", "cs.doing": "En cours", "cs.essential": "Essentiel lu · à approfondir", "cs.deep": "Approfondi", "cs.lu": "Cours lu", "cs.quiz": "Quiz fait", "cs.master": "Maîtrisé", "cs.todo": "À approfondir",
+  "cs.legend": "Légende des états", "cs.d.new": "Rien n’est lu ni travaillé pour l’instant.", "cs.d.doing": "Tu as commencé à t’entraîner, mais le cours n’est pas encore lu.", "cs.d.essential": "L’essentiel est lu ; la partie Approfondir reste à lire.", "cs.d.deep": "L’essentiel et l’Approfondir sont lus (ou le cours n’a pas d’Approfondir).", "cs.d.quiz": "Le quiz du thème est fait (50 % ou plus).", "cs.d.master": "Cours lu en entier et notions bien ancrées.",
+  "cs.deepLeft": "{n} à approfondir (partie « Approfondir » pas encore lue)", "cs.hint": "Presque bouclé : il reste la partie Approfondir à lire.", "cs.hintGo": "Lire l’Approfondir"
+});
