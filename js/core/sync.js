@@ -36,6 +36,9 @@
   });
   /* Demande un jeton. interactive=false : silencieux si possible (déjà autorisé). */
   const token = interactive => new Promise(async (res, rej) => {
+    /* Garde-fou (2.39.1) : si Google n'ouvre jamais sa fenêtre (appli installée, bloqueur), on abandonne au bout de 90 s au lieu de rester bloqué. */
+    const guard = setTimeout(() => rej(new Error("timeout")), 90e3), done = f => v => { clearTimeout(guard); f(v); };
+    res = done(res); rej = done(rej);
     try { await loadGis(); } catch (e) { return rej(e); }
     if (!client) client = google.accounts.oauth2.initTokenClient({ client_id: sy.clientId(), scope: SCOPE, callback: () => {} });
     client.callback = r => {
@@ -46,7 +49,11 @@
     client.requestAccessToken({ prompt: interactive && !st.linked ? "consent" : "" });
   });
   const api = async (url, opt = {}) => {
-    const r = await fetch(url, Object.assign({}, opt, { headers: Object.assign({ Authorization: "Bearer " + st.token }, opt.headers || {}) }));
+    const ac = typeof AbortController === "function" ? new AbortController() : null, tm = ac ? setTimeout(() => ac.abort(), 30e3) : 0;
+    let r;
+    try { r = await fetch(url, Object.assign({}, opt, ac ? { signal: ac.signal } : {}, { headers: Object.assign({ Authorization: "Bearer " + st.token }, opt.headers || {}) })); }
+    catch (e) { throw new Error(ac && ac.signal.aborted ? "timeout" : "network"); }
+    finally { clearTimeout(tm); }
     if (r.status === 401) { st.token = ""; ls.set(st); throw new Error("auth"); }
     if (!r.ok) throw new Error("http " + r.status);
     return r;
@@ -85,7 +92,7 @@
           if (AA.fx) AA.fx.toast(AA.t("rs.remoteT"), AA.t("rs.remoteS"), "refresh");
         }
         if (remote) { AA.S = AA.store.merge(AA.S, remote); AA.S.profile.onboarded = sy.onbAfter(wasOnb, remote, adopt); AA.store.save(true, true); }
-        await push();
+        try { await push(); } catch (e) { if (!/404/.test(e.message)) throw e; st.fileId = ""; ls.set(st); await push(); }
         st.last = Date.now(); st.err = ""; ls.set(st);
         const changed = remote && before !== JSON.stringify([AA.S.xp, Object.keys(AA.S.stats).length, AA.S.savedAt, AA.S.profile.onboarded]);
         if (changed && AA.router) { AA.ui.applyTheme(); AA.a11y.apply(); AA.router.refresh(); }
@@ -106,15 +113,22 @@
      remplacée par le profil neuf et les doublons supprimés. Renvoie true si tout a réussi. */
   sy.wipe = async reset => {
     if (!sy.possible() || !sy.clientId()) { await reset(); return false; }
+    if (navigator.onLine === false) { await reset(); st.err = "network"; ls.set(st); emit(); return false; }
     try { if (!sy.tokenOk()) await token(true); } catch (e) { await reset(); st.err = e.message || "?"; ls.set(st); emit(); return false; }
     await reset();
     try {
       const r = await api(`${API}?q=${encodeURIComponent(`name='${FILE}' and trashed=false`)}&fields=files(id)`), j = await r.json(), ids = (j.files || []).map(f => f.id);
       st.fileId = ids[0] || ""; ls.set(st);
+      /* Rien sur le Drive (jamais de sauvegarde, ou déjà supprimée) : il n'y a rien à effacer, c'est une réussite. */
+      if (!ids.length) { st.last = Date.now(); st.err = ""; ls.set(st); emit(); return true; }
       for (const id of ids.slice(1)) { try { await api(`${API}/${id}`, { method: "DELETE" }); } catch (e) {} }
-      await push(); st.last = Date.now(); st.err = ""; ls.set(st); emit(); return true;
+      try { await push(); }
+      catch (e) { if (!/404/.test(e.message)) throw e; st.fileId = ""; ls.set(st); await push(); }
+      st.last = Date.now(); st.err = ""; ls.set(st); emit(); return true;
     } catch (e) { st.err = e.message || "?"; ls.set(st); emit(); return false; }
   };
+  /* Raison lisible d'un échec du Drive : "cancel" (fenêtre Google fermée ou refusée), "network" (hors ligne) ou "other". */
+  sy.errKind = () => { const e = st.err || ""; return /popup|access_denied|consent|interaction|timeout/.test(e) ? "cancel" : /network|gis|abort/.test(e) ? "network" : "other"; };
   sy.disconnect = () => {
     try { if (st.token && window.google) google.accounts.oauth2.revoke(st.token, () => {}); } catch (e) {}
     st = { clientId: st.clientId }; ls.set(st); emit();

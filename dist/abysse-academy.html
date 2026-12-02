@@ -13223,7 +13223,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.39.0";
+  AA.VERSION = "2.39.1";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -14202,11 +14202,18 @@ AA.content.mixEN = (id, q, ch, e) => {
           if (go.disabled || inp.value.trim().toUpperCase() !== WORD()) return;
           go.disabled = true; clearInterval(timer);
           let driveOk = null;
-          if (wipe && canDrive) { go.textContent = t("rs.driveBusy"); driveOk = await AA.sync.wipe(() => AA.store.reset(true)); }
-          else { if (AA.sync && AA.sync.linked()) AA.sync.disconnect(); await AA.store.reset(); }
+          let reset = false;
+          const doReset = async mark => { reset = true; await AA.store.reset(mark); };
+          try {
+            if (wipe && canDrive) { go.textContent = t("rs.driveBusy"); driveOk = await AA.sync.wipe(() => doReset(true)); }
+            else { if (AA.sync && AA.sync.linked()) AA.sync.disconnect(); await doReset(); }
+          } catch (e) { driveOk = false; }
+          /* Quoi qu'il arrive côté Drive, la remise à zéro de l'appareil doit avoir lieu. */
+          if (!reset) { try { await AA.store.reset(); } catch (e) {} }
           if (driveOk === false && AA.sync.linked()) AA.sync.disconnect();
+          const why = driveOk === false && AA.sync.errKind ? AA.sync.errKind() : "";
           close(); AA.ctx = {}; AA.ui.applyTheme(); AA.a11y.apply(); AA.ui.hud();
-          fx.toast(t("rs.doneT"), t(driveOk ? "rs.doneDrive" : driveOk === false ? "rs.doneDriveFail" : "rs.doneS"), "refresh");
+          fx.toast(t("rs.doneT"), t(driveOk ? "rs.doneDrive" : driveOk === false ? (why === "cancel" ? "rs.doneDriveCancel" : why === "network" ? "rs.doneDriveOff" : "rs.doneDriveFail") : "rs.doneS"), "refresh");
           AA.router.go("welcome", {}, true);
         };
       }
@@ -15312,6 +15319,9 @@ AA.content.mixEN = (id, q, ch, e) => {
   });
   /* Demande un jeton. interactive=false : silencieux si possible (déjà autorisé). */
   const token = interactive => new Promise(async (res, rej) => {
+    /* Garde-fou (2.39.1) : si Google n'ouvre jamais sa fenêtre (appli installée, bloqueur), on abandonne au bout de 90 s au lieu de rester bloqué. */
+    const guard = setTimeout(() => rej(new Error("timeout")), 90e3), done = f => v => { clearTimeout(guard); f(v); };
+    res = done(res); rej = done(rej);
     try { await loadGis(); } catch (e) { return rej(e); }
     if (!client) client = google.accounts.oauth2.initTokenClient({ client_id: sy.clientId(), scope: SCOPE, callback: () => {} });
     client.callback = r => {
@@ -15322,7 +15332,11 @@ AA.content.mixEN = (id, q, ch, e) => {
     client.requestAccessToken({ prompt: interactive && !st.linked ? "consent" : "" });
   });
   const api = async (url, opt = {}) => {
-    const r = await fetch(url, Object.assign({}, opt, { headers: Object.assign({ Authorization: "Bearer " + st.token }, opt.headers || {}) }));
+    const ac = typeof AbortController === "function" ? new AbortController() : null, tm = ac ? setTimeout(() => ac.abort(), 30e3) : 0;
+    let r;
+    try { r = await fetch(url, Object.assign({}, opt, ac ? { signal: ac.signal } : {}, { headers: Object.assign({ Authorization: "Bearer " + st.token }, opt.headers || {}) })); }
+    catch (e) { throw new Error(ac && ac.signal.aborted ? "timeout" : "network"); }
+    finally { clearTimeout(tm); }
     if (r.status === 401) { st.token = ""; ls.set(st); throw new Error("auth"); }
     if (!r.ok) throw new Error("http " + r.status);
     return r;
@@ -15361,7 +15375,7 @@ AA.content.mixEN = (id, q, ch, e) => {
           if (AA.fx) AA.fx.toast(AA.t("rs.remoteT"), AA.t("rs.remoteS"), "refresh");
         }
         if (remote) { AA.S = AA.store.merge(AA.S, remote); AA.S.profile.onboarded = sy.onbAfter(wasOnb, remote, adopt); AA.store.save(true, true); }
-        await push();
+        try { await push(); } catch (e) { if (!/404/.test(e.message)) throw e; st.fileId = ""; ls.set(st); await push(); }
         st.last = Date.now(); st.err = ""; ls.set(st);
         const changed = remote && before !== JSON.stringify([AA.S.xp, Object.keys(AA.S.stats).length, AA.S.savedAt, AA.S.profile.onboarded]);
         if (changed && AA.router) { AA.ui.applyTheme(); AA.a11y.apply(); AA.router.refresh(); }
@@ -15382,15 +15396,22 @@ AA.content.mixEN = (id, q, ch, e) => {
      remplacée par le profil neuf et les doublons supprimés. Renvoie true si tout a réussi. */
   sy.wipe = async reset => {
     if (!sy.possible() || !sy.clientId()) { await reset(); return false; }
+    if (navigator.onLine === false) { await reset(); st.err = "network"; ls.set(st); emit(); return false; }
     try { if (!sy.tokenOk()) await token(true); } catch (e) { await reset(); st.err = e.message || "?"; ls.set(st); emit(); return false; }
     await reset();
     try {
       const r = await api(`${API}?q=${encodeURIComponent(`name='${FILE}' and trashed=false`)}&fields=files(id)`), j = await r.json(), ids = (j.files || []).map(f => f.id);
       st.fileId = ids[0] || ""; ls.set(st);
+      /* Rien sur le Drive (jamais de sauvegarde, ou déjà supprimée) : il n'y a rien à effacer, c'est une réussite. */
+      if (!ids.length) { st.last = Date.now(); st.err = ""; ls.set(st); emit(); return true; }
       for (const id of ids.slice(1)) { try { await api(`${API}/${id}`, { method: "DELETE" }); } catch (e) {} }
-      await push(); st.last = Date.now(); st.err = ""; ls.set(st); emit(); return true;
+      try { await push(); }
+      catch (e) { if (!/404/.test(e.message)) throw e; st.fileId = ""; ls.set(st); await push(); }
+      st.last = Date.now(); st.err = ""; ls.set(st); emit(); return true;
     } catch (e) { st.err = e.message || "?"; ls.set(st); emit(); return false; }
   };
+  /* Raison lisible d'un échec du Drive : "cancel" (fenêtre Google fermée ou refusée), "network" (hors ligne) ou "other". */
+  sy.errKind = () => { const e = st.err || ""; return /popup|access_denied|consent|interaction|timeout/.test(e) ? "cancel" : /network|gis|abort/.test(e) ? "network" : "other"; };
   sy.disconnect = () => {
     try { if (st.token && window.google) google.accounts.oauth2.revoke(st.token, () => {}); } catch (e) {}
     st = { clientId: st.clientId }; ls.set(st); emit();
@@ -28662,6 +28683,8 @@ AA.i18n.add("fr", {
   "rs.driveNotLinked": "Coche pour effacer aussi la copie du Drive : Google te demandera de te connecter.",
   "rs.driveBusy": "Effacement du Drive…", "rs.doneDrive": "Tout est reparti de zéro, Drive compris. Une copie « avant réinitialisation » reste dans Sauvegarde.",
   "rs.doneDriveFail": "Profil effacé sur cet appareil, mais le Drive n’a pas pu être effacé (connexion ?). L’appli est déconnectée du Drive par sécurité.",
+  "rs.doneDriveCancel": "Profil effacé sur cet appareil. La connexion à Google n’a pas abouti (fenêtre fermée ou refusée) : ta copie Drive n’a pas été touchée. L’appli est déconnectée du Drive.",
+  "rs.doneDriveOff": "Profil effacé sur cet appareil. Tu es hors connexion : ta copie Drive n’a pas été touchée. L’appli est déconnectée du Drive.",
   "rs.remoteT": "Profil réinitialisé ailleurs", "rs.remoteS": "Tu as tout recommencé depuis un autre appareil : celui-ci repart aussi de zéro. Une copie de secours est dans Sauvegarde.",
   "dr.onbT": "Protège ta progression", "dr.onbS": "Ta progression est enregistrée sur cet appareil. Si tu le perds, le changes ou vides le navigateur, elle disparaît. Avec Google Drive, elle est copiée dans ton propre Drive.",
   "dr.p1": "Rien à faire ensuite : la copie se met à jour toute seule.", "dr.p2": "Ta progression te suit du téléphone à l’ordinateur.", "dr.p3": "L’appli ne voit que son propre fichier dans ton Drive, rien d’autre.",
@@ -29583,6 +29606,8 @@ AA.i18n.add("en", {
   "rs.driveNotLinked": "Tick to also erase the Drive copy: Google will ask you to sign in.",
   "rs.driveBusy": "Erasing from Drive…", "rs.doneDrive": "Everything started from zero, Drive included. A “before reset” copy remains in Backup.",
   "rs.doneDriveFail": "Profile erased on this device, but Drive could not be erased (connection?). The app is disconnected from Drive for safety.",
+  "rs.doneDriveCancel": "Profile erased on this device. The Google sign-in did not complete (window closed or refused): your Drive copy was not touched. The app is disconnected from Drive.",
+  "rs.doneDriveOff": "Profile erased on this device. You are offline: your Drive copy was not touched. The app is disconnected from Drive.",
   "rs.remoteT": "Profile reset elsewhere", "rs.remoteS": "You started over from another device: this one starts from zero too. A safety copy is in Backup.",
   "dr.onbT": "Protect your progress", "dr.onbS": "Your progress is saved on this device. If you lose it, change it or clear the browser, it disappears. With Google Drive, it is copied into your own Drive.",
   "dr.p1": "Nothing to do afterwards: the copy updates itself.", "dr.p2": "Your progress follows you from phone to computer.", "dr.p3": "The app only sees its own file in your Drive, nothing else.",

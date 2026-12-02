@@ -355,6 +355,8 @@ AA.i18n.add("fr", {
   "rs.driveNotLinked": "Coche pour effacer aussi la copie du Drive : Google te demandera de te connecter.",
   "rs.driveBusy": "Effacement du Drive…", "rs.doneDrive": "Tout est reparti de zéro, Drive compris. Une copie « avant réinitialisation » reste dans Sauvegarde.",
   "rs.doneDriveFail": "Profil effacé sur cet appareil, mais le Drive n’a pas pu être effacé (connexion ?). L’appli est déconnectée du Drive par sécurité.",
+  "rs.doneDriveCancel": "Profil effacé sur cet appareil. La connexion à Google n’a pas abouti (fenêtre fermée ou refusée) : ta copie Drive n’a pas été touchée. L’appli est déconnectée du Drive.",
+  "rs.doneDriveOff": "Profil effacé sur cet appareil. Tu es hors connexion : ta copie Drive n’a pas été touchée. L’appli est déconnectée du Drive.",
   "rs.remoteT": "Profil réinitialisé ailleurs", "rs.remoteS": "Tu as tout recommencé depuis un autre appareil : celui-ci repart aussi de zéro. Une copie de secours est dans Sauvegarde.",
   "dr.onbT": "Protège ta progression", "dr.onbS": "Ta progression est enregistrée sur cet appareil. Si tu le perds, le changes ou vides le navigateur, elle disparaît. Avec Google Drive, elle est copiée dans ton propre Drive.",
   "dr.p1": "Rien à faire ensuite : la copie se met à jour toute seule.", "dr.p2": "Ta progression te suit du téléphone à l’ordinateur.", "dr.p3": "L’appli ne voit que son propre fichier dans ton Drive, rien d’autre.",

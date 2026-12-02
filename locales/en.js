@@ -358,6 +358,8 @@ AA.i18n.add("en", {
   "rs.driveNotLinked": "Tick to also erase the Drive copy: Google will ask you to sign in.",
   "rs.driveBusy": "Erasing from Drive…", "rs.doneDrive": "Everything started from zero, Drive included. A “before reset” copy remains in Backup.",
   "rs.doneDriveFail": "Profile erased on this device, but Drive could not be erased (connection?). The app is disconnected from Drive for safety.",
+  "rs.doneDriveCancel": "Profile erased on this device. The Google sign-in did not complete (window closed or refused): your Drive copy was not touched. The app is disconnected from Drive.",
+  "rs.doneDriveOff": "Profile erased on this device. You are offline: your Drive copy was not touched. The app is disconnected from Drive.",
   "rs.remoteT": "Profile reset elsewhere", "rs.remoteS": "You started over from another device: this one starts from zero too. A safety copy is in Backup.",
   "dr.onbT": "Protect your progress", "dr.onbS": "Your progress is saved on this device. If you lose it, change it or clear the browser, it disappears. With Google Drive, it is copied into your own Drive.",
   "dr.p1": "Nothing to do afterwards: the copy updates itself.", "dr.p2": "Your progress follows you from phone to computer.", "dr.p3": "The app only sees its own file in your Drive, nothing else.",

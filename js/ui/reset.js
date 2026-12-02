@@ -68,11 +68,18 @@
           if (go.disabled || inp.value.trim().toUpperCase() !== WORD()) return;
           go.disabled = true; clearInterval(timer);
           let driveOk = null;
-          if (wipe && canDrive) { go.textContent = t("rs.driveBusy"); driveOk = await AA.sync.wipe(() => AA.store.reset(true)); }
-          else { if (AA.sync && AA.sync.linked()) AA.sync.disconnect(); await AA.store.reset(); }
+          let reset = false;
+          const doReset = async mark => { reset = true; await AA.store.reset(mark); };
+          try {
+            if (wipe && canDrive) { go.textContent = t("rs.driveBusy"); driveOk = await AA.sync.wipe(() => doReset(true)); }
+            else { if (AA.sync && AA.sync.linked()) AA.sync.disconnect(); await doReset(); }
+          } catch (e) { driveOk = false; }
+          /* Quoi qu'il arrive côté Drive, la remise à zéro de l'appareil doit avoir lieu. */
+          if (!reset) { try { await AA.store.reset(); } catch (e) {} }
           if (driveOk === false && AA.sync.linked()) AA.sync.disconnect();
+          const why = driveOk === false && AA.sync.errKind ? AA.sync.errKind() : "";
           close(); AA.ctx = {}; AA.ui.applyTheme(); AA.a11y.apply(); AA.ui.hud();
-          fx.toast(t("rs.doneT"), t(driveOk ? "rs.doneDrive" : driveOk === false ? "rs.doneDriveFail" : "rs.doneS"), "refresh");
+          fx.toast(t("rs.doneT"), t(driveOk ? "rs.doneDrive" : driveOk === false ? (why === "cancel" ? "rs.doneDriveCancel" : why === "network" ? "rs.doneDriveOff" : "rs.doneDriveFail") : "rs.doneS"), "refresh");
           AA.router.go("welcome", {}, true);
         };
       }
