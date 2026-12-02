@@ -59,6 +59,28 @@
     const m = C.byId[d.m], re = new RegExp(`<h3>[^<]*</h3><figure data-diagram="situ-${id}">`);
     if (m) for (const k of ["essentiel", "approfondir"]) if (m[k]) m[k] = m[k].replace(re, situBlock(id).replace("</figure>", "") );
   };
+  /* Traduction par id des autres contenus : over("cards", { c0: {f, b}, … }). Les champs fournis remplacent ceux du français ;
+     tableaux et objets sont fusionnés position par position (null = garder le français : les drapeaux « bon / faux » restent donc ceux du français). */
+  const merge = (a, b) => {
+    if (b == null) return a;
+    if (Array.isArray(a) && Array.isArray(b) && b.every(e => typeof e === "string")) return b; /* liste de textes (synonymes…) : remplacée */
+    if (Array.isArray(a) && Array.isArray(b)) return a.map((x, i) => (i < b.length ? merge(x, b[i]) : x)).concat(b.slice(a.length));
+    if (a && b && typeof a === "object" && typeof b === "object" && !Array.isArray(a) && !Array.isArray(b)) { for (const k in b) a[k] = merge(a[k], b[k]); return a; }
+    return b;
+  };
+  C.merge = merge;
+  C.over = (kind, map) => {
+    const find = {
+      cards: id => C.cards.find(x => x.id === id), glossary: id => C.glossById[id], scenarios: id => C.scenById[id],
+      pitfalls: id => C.pitfalls.find(x => x.id === id), computer: id => C.computer.find(x => x.id === id),
+      badges: id => C.badges.find(x => x.id === id), chapters: id => C.chapters.find(x => x.id === id),
+      dailyQuests: id => C.dailyQuests.find(x => x.id === id), stories: id => C.storyById[id], creatures: id => C.creatures.find(x => x.id === id),
+      faune: id => (C.faune || []).find(x => x.id === id), help: id => (C.help || {})[id], situs: id => C.situById[id]
+    }[kind];
+    if (!find) return;
+    for (const id in map) { const t = find(id); if (t) merge(t, map[id]); }
+    if (kind === "glossary") C.glossary.sort((a, b) => a.t.localeCompare(b.t, AA.i18n.locale));
+  };
   /* Ajoute des questions à un module existant (pratique pour un pack d'extension). */
   C.addQuestions = (id, qs) => { const m = C.byId[id]; if (m) m.quiz.push(...qs); };
   /* 1.5 : approfondit un cours existant sans le réécrire (fichiers content/fr/deep-*.js).

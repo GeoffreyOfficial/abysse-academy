@@ -13,6 +13,10 @@ const tags = h => (norm(h).match(/<\/?[a-z0-9]+[^>]*>/gi) || []).map(t => t.repl
 const nums = h => (norm(h).replace(/<[^>]*>/g, " ").replace(/(\d)[\s  ,.](?=\d{3}\b)/g, "$1").replace(/(\d),(\d)/g, "$1.$2").match(/\d+(?:\.\d+)?/g) || []).sort().join(" ");
 const situs = h => ((String(h || "").match(/situ-[\w-]+|\{\{situ:[\w-]+\}\}/g) || []).map(s => s.replace(/\{\{situ:|\}\}/g, "situ-"))).sort().join();
 const fr = {}; for (const m of C.modules) fr[m.id] = JSON.parse(JSON.stringify({ essentiel: m.essentiel, approfondir: m.approfondir, memo: m.memo, moniteur: m.moniteur, quiz: m.quiz }));
+const KINDS = { cards: C.cards, glossary: C.glossary, scenarios: C.scenarios, pitfalls: C.pitfalls, badges: C.badges, chapters: C.chapters, dailyQuests: C.dailyQuests, stories: C.stories, creatures: C.creatures, faune: C.faune || [], situs: C.situs };
+const strs = (o, out = []) => { if (typeof o === "string") out.push(o); else if (Array.isArray(o)) o.forEach(x => strs(x, out)); else if (o && typeof o === "object") for (const k in o) strs(o[k], out); return out; };
+const shape = o => JSON.stringify(o, (k, v) => (typeof v === "string" ? 0 : Array.isArray(v) && v.every(e => typeof e === "string") ? undefined : v));
+const frK = {}; for (const k in KINDS) frK[k] = KINDS[k].map(x => ({ id: x.id, shape: shape(x), s: strs(x).join(" ¦ ") }));
 const before = new Set(C.modules.filter(m => m.tr).map(m => m.id));
 AA.i18n.lang = LANG; C.translating = true;
 for (const f of (sb.F.lang[LANG] || [])) run(f);
@@ -34,6 +38,10 @@ for (const m of C.modules) if (m.tr && !before.has(m.id)) {
     if (nums(q.q + " ¦ " + q.c.join(" ¦ ")) !== nums(o.q + " ¦ " + o.c.join(" ¦ "))) bad(m.id, `Q${i} : nombres différents dans l'énoncé ou les choix`);
   });
 }
+for (const k in KINDS) { let t = 0; KINDS[k].forEach(x => { const o = frK[k].find(y => y.id === x.id); if (!o) return; const s = strs(x).join(" ¦ "); if (s === o.s) return; t++;
+  if (shape(x) !== o.shape) bad(k + ":" + o.id, "structure modifiée (nombre d'éléments, drapeaux, nombres)");
+  if (nums(s) !== nums(o.s)) bad(k + ":" + o.id, `nombres différents (${nums(o.s).split(" ").filter(y => !nums(s).split(" ").includes(y)).join(",")} / ${nums(s).split(" ").filter(y => !nums(o.s).split(" ").includes(y)).join(",")})`); });
+  console.log(`  ${k} : ${t}/${KINDS[k].length} traduits`); }
 const left = C.modules.filter(m => !m.tr).length;
 console.log(`${n} cours traduits (${LANG}), ${left} restent en français, ${fails} écart(s)`);
 process.exit(fails ? 1 : 0);

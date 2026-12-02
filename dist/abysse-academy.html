@@ -8336,6 +8336,453 @@ AA.content.trans("e2-incidents", {
   ]
 });
 
+},function(){
+/* content/en/cards.js */
+/* Abysse Academy · EN content · Flashcards (overlay by id: [front, back]) */
+(function () {
+  const T = {
+    c0: ["Absolute pressure at depth d in the sea?", "P abs = 1 + d/10 (bar)"],
+    c1: ["Where does pressure change the most in proportion?", "Between 0 and 10 m: it doubles."],
+    c2: ["Which pressure does the pressure gauge show?", "A gauge (relative) pressure."],
+    c3: ["Boyle's law?", "P × V = constant (at constant temperature)."],
+    c4: ["Consumption at depth?", "Surface consumption × P abs"],
+    c5: ["Air endurance?", "Cylinder volume × (P − reserve) ÷ (consumption × P abs)"],
+    c6: ["Why never hold your breath while ascending?", "The air expands: lung overpressure."],
+    c7: ["Archimedes' principle?", "Upward force equal to the weight of the liquid displaced."],
+    c8: ["Apparent weight?", "Real weight − buoyancy"],
+    c9: ["Density of sea water?", "≈ 1.03"],
+    c10: ["Mass of 1 L of air?", "≈ 1.2 to 1.3 g"],
+    c11: ["Dalton's law?", "Pp = P abs × proportion of the gas"],
+    c12: ["Usual limit for O₂ partial pressure?", "1.6 bar (≈ 66 m on air)"],
+    c13: ["Clear narcosis from which N₂ partial pressure?", "≈ 3.2 bar (≈ 30 m), very variable"],
+    c14: ["Henry's law?", "Dissolved gas is proportional to its partial pressure (at a given temperature)."],
+    c15: ["Saturation, undersaturation, supersaturation?", "Equilibrium / the tissue loads up / the tissue off-gases (ascent)."],
+    c16: ["Where does gas exchange take place?", "In the pulmonary alveoli."],
+    c17: ["What triggers the urge to breathe?", "Rising CO₂."],
+    c18: ["Eustachian tube?", "Connects the middle ear to the back of the throat."],
+    c19: ["PFO?", "Opening between the atria: bubbles can pass into the arteries."],
+    c20: ["Valsalva on the ascent?", "Never."],
+    c21: ["Action plan for a diving accident?", "High-flow O₂ + alert (VHF 16 / 196 / 15 / 112) + flat on the water if conscious + monitoring."],
+    c22: ["Narcosis: what do you do?", "Ascend a few metres."],
+    c23: ["Out of breath: cause and reaction?", "CO₂: stop exercising, breathe out slowly and fully, tell your buddy, ascend a little."],
+    c24: ["Mask squeeze?", "Breathe out through the nose into the mask."],
+    c25: ["Signs of DCS?", "Unusual fatigue, itching, joint pain, tingling, paralysis, dizziness."],
+    c26: ["Factors that favour DCS?", "Exertion, cold, fatigue, dehydration, yo-yo profiles, repetitive dives, freediving or flying afterwards."],
+    c27: ["MN90 speed from the bottom to the 1st stop?", "15 to 17 m/min"],
+    c28: ["MN90 speed between stops and to the surface?", "6 m/min"],
+    c29: ["Dive time (tables)?", "From leaving the surface to the start of the ascent."],
+    c30: ["Consecutive dive?", "Interval < 15 min: maximum depth, times added together."],
+    c31: ["Successive dive?", "Interval 15 min to 12 h: GPS → residual nitrogen → penalty."],
+    c32: ["Group with several computers?", "Follow the most conservative one."],
+    c33: ["1st stage?", "Cylinder HP → IP (≈ 8 to 10 bar above ambient)."],
+    c34: ["2nd stage?", "IP → ambient pressure, on demand."],
+    c35: ["Freezing (free-flow)?", "Continuous flow: switch to another air source and ascend."],
+    c36: ["Rinsing the regulator?", "Fresh water, dry cap in place."],
+    c37: ["What a N2 diver is qualified for?", "PE40 and PA20."],
+    c38: ["Maximum autonomous group?", "3 divers."],
+    c39: ["Maximum depth on air for recreational diving?", "60 m."],
+    c40: ["Role of the DP (dive director)?", "Organises, forms the groups, sets the parameters, is present on the site."],
+    c41: ["Alpha flag?", "Divers in the water: keep clear, slow down."],
+    c42: ["Posidonia?", "A protected marine flowering plant."],
+    c43: ["Weever fish sting?", "Heat (without burning yourself), then see a doctor."],
+    c44: ["First colour absorbed?", "Red."],
+    c45: ["Vision underwater?", "Objects look ≈ 4/3 bigger, at ≈ 3/4 of the distance."],
+    c46: ["Method for teaching a skill?", "Explain → Show → Have them do it → Correct → Repeat"],
+    c47: ["Content of a briefing?", "Objective, sequence, signals, safety, what to do if there is a problem."],
+    c48: ["The 3 instructions of an intro dive?", "Breathe normally through the mouth, equalise, signals OK / problem / up."],
+    c49: ["Losing the group (common principle)?", "Search for ≈ 1 min, then ascend normally with stops and meet at the surface."],
+    c50: ["Who sets the parameters for autonomous dives?", "The dive director."],
+    c51: ["The dive ends on…?", "The diver with the least air."],
+    c52: ["Raising the alarm at sea?", "VHF channel 16 or 196 (CROSS)."],
+    c53: ["Content of the alert?", "Who, where, what, the victim's condition, what has been done. Hang up when told to."],
+    c54: ["Endurance of an O₂ cylinder?", "Volume × pressure ÷ flow rate."],
+    c55: ["High-concentration mask: flow rate?", "≈ 15 L/min."],
+    c56: ["Unconscious but breathing?", "Recovery position, oxygen, alert, monitoring."],
+    c57: ["Unconscious and not breathing?", "Alert, CPR, defibrillator, oxygen on the bag-valve mask."],
+    "x6-d-bapteme-0": ["What does the first-time diver do during the dive?", "They breathe calmly and look around: the instructor handles everything else."],
+    "x6-d-bapteme-1": ["Why never hold your breath while ascending?", "The air in the lungs expands: it must be able to escape."],
+    "x6-d-bapteme-2": ["The 3 signals of an intro dive?", "OK · something's wrong · we go up."],
+    "x6-d-materiel-0": ["What does the regulator do?", "It delivers the cylinder's air at water pressure, when you inhale."],
+    "x6-d-materiel-1": ["12 L cylinder at 200 bar: how much air?", "≈ 2,400 L (12 × 200)."],
+    "x6-d-materiel-2": ["BCD and weights: who does what?", "The weights help you descend, the BCD compensates at depth."],
+    "x6-d-oreilles-0": ["How do you equalise your ears?", "Pinch the nose, mouth closed, blow gently: the “pop”."],
+    "x6-d-oreilles-1": ["When to equalise?", "From the surface, then every metre, before it hurts."],
+    "x6-d-oreilles-2": ["It's blocked: what to do?", "Ascend a little, try again gently, tell your buddy. Never force it."],
+    "x6-n1-signes-0": ["Thumb up underwater?", "“Let's ascend” (not “OK”)."],
+    "x6-n1-signes-1": ["Flat hand cutting across the throat?", "“I'm out of air”."],
+    "x6-n1-signes-2": ["A signal with no answer?", "Move closer and repeat it."],
+    "x6-n1-physique-0": ["Absolute pressure at 20 m?", "3 bar (1 of air + 2 of water)."],
+    "x6-n1-physique-1": ["A 1 L balloon at the surface, at 10 m?", "½ L: the pressure has doubled."],
+    "x6-n1-physique-2": ["Where does pressure change the most in proportion?", "Between 0 and 10 m: it doubles."],
+    "x6-n1-accidents-0": ["Mask squeezing on the way down?", "Blow a little air through the nose into the mask."],
+    "x6-n1-accidents-1": ["Out of breath: what to do?", "Stop, hold on, breathe out slowly and fully, signal."],
+    "x6-n1-accidents-2": ["Have a cold: do you dive?", "No: sinuses and ears may not equalise."],
+    "x6-n1-secu-0": ["Privileges of the N1?", "Dive supervised down to 20 m (PE20), to be validated."],
+    "x6-n1-secu-1": ["Out of air: the reaction?", "“Out of air” signal, alternate air source, ascend together."],
+    "x6-n1-secu-2": ["Ascent speed?", "Slow, ≈ 10-15 m/min depending on the procedures."],
+    "x6-n1-milieu-0": ["Posidonia is…", "a protected flowering plant (not an alga)."],
+    "x6-n1-milieu-1": ["Best protection for the seabed?", "Good buoyancy control: touch nothing."],
+    "x6-n1-milieu-2": ["Scorpionfish?", "Venomous spines: look without touching."],
+    "x6-r-role-0": ["RIFAP stands for?", "Reactions and Intervention in the Event of a Diving Accident (Réactions et Intervention Face à un Accident de Plongée)."],
+    "x6-r-role-1": ["The chain of rescue?", "Protect, assess, alert, rescue, monitor."],
+    "x6-r-role-2": ["What does RIFAP complete?", "General first aid (PSC1), with what is specific to diving."],
+    "x6-r-cas-0": ["Pain after a dive?", "Think DCS: oxygen, water, alert, monitor."],
+    "x6-r-cas-1": ["Unconscious victim who is breathing?", "Recovery position, oxygen, alert, monitoring."],
+    "x6-r-cas-2": ["When to give oxygen?", "At the slightest doubt, as early as possible."],
+    "x6-e2-role-0": ["Where does the initiator (E1) teach?", "Pool, diving pit and open water 0-6 m, under a monitor's authority."],
+    "x6-e2-role-1": ["Their attitude?", "Exemplary, kind and demanding, responsible."],
+    "x6-e2-role-2": ["Who do they report to?", "The monitor or the dive director in charge."],
+    "x6-e2-com-0": ["A good signal underwater…", "always calls for an answer."],
+    "x6-e2-com-1": ["An effective instruction?", "Short, with an action verb: “Breathe out as you ascend”."],
+    "x6-e2-com-2": ["Check understanding?", "Ask them to rephrase it or to show it."],
+    "x6-e1-piscine-0": ["First thing to do in the pool?", "Breathe calmly on the regulator."],
+    "x6-e1-piscine-1": ["Why games?", "To work on skills without stress."],
+    "x6-e1-piscine-2": ["To avoid at the end of a session?", "Prolonged breath-holds."],
+    "x6-n3-gaz-0": ["O₂ partial pressure of air at 60 m?", "7 × 0.21 ≈ 1.47 bar."],
+    "x6-n3-gaz-1": ["Why does narcosis increase with depth?", "The nitrogen partial pressure rises with pressure."],
+    "x6-n3-gaz-2": ["N₂ partial pressure of air at 30 m?", "4 × 0.79 ≈ 3.16 bar."],
+    "x6-n3-deco-0": ["Consecutive dives?", "Interval too short: they count as a single dive."],
+    "x6-n3-deco-1": ["Residual nitrogen?", "The nitrogen left after a dive, taken into account for the next one."],
+    "x6-n3-deco-2": ["Ascent too fast?", "Follow the planned procedure (longer stops if possible) and monitor."],
+    "x6-n3-autonomie-0": ["Consumption at 40 m for 20 L/min at the surface?", "20 × 5 = 100 L/min."],
+    "x6-n3-autonomie-1": ["The 3 pressures to set beforehand?", "Turnaround, start of the ascent, reserve."],
+    "x6-n3-autonomie-2": ["Incident at 50 m: the order?", "Breathe, stabilise, think, act."],
+    "x6-n3-accidents-0": ["DCS: origin?", "Nitrogen bubbles formed when you off-gas too quickly."],
+    "x6-n3-accidents-1": ["Sign of neurological DCS?", "Tingling, weakness in a limb, vision or speech problems."],
+    "x6-n3-accidents-2": ["Action plan?", "Oxygen, flat on the water, alert, monitoring, evacuation sheet."],
+    "x6-n3-materiel-0": ["Redundancy means…", "having a plan B for every vital item."],
+    "x6-n3-materiel-1": ["Regulator freezing?", "Switch to the other regulator, close the first one's valve."],
+    "x6-n3-materiel-2": ["What is the safety-stop surface marker buoy for?", "To signal yourself and hold a stop in open water."],
+    "x6-n3-cadre-0": ["The N3 is autonomous down to…", "60 m (PA60), under a DP's authority."],
+    "x6-n3-cadre-1": ["Who sets the parameters?", "The dive director."],
+    "x6-n3-cadre-2": ["Equipment required for autonomous diving?", "Means to know your depth and time, and to signal yourself (to be validated)."],
+    "x6-n3-physio-0": ["Why is breathing harder at depth?", "The air is denser."],
+    "x6-n3-physio-1": ["Good ventilation?", "Long, complete exhalation, calm inhalation."],
+    "x6-n3-physio-2": ["Exertion and cold…", "change the circulation and therefore the nitrogen."],
+    "x6-n4-guide-0": ["The guide sets the pace by…", "the weakest diver."],
+    "x6-n4-guide-1": ["The guide's 3 phases?", "Before (briefing), during (supervise), after (debrief)."],
+    "x6-n4-guide-2": ["Who sets the guide's framework?", "The dive director."],
+    "x6-n4-air-0": ["Who sets the turnaround?", "The diver who uses the most air."],
+    "x6-n4-air-1": ["Sharing air: consequence?", "Two divers on one cylinder: consumption doubles."],
+    "x6-n4-air-2": ["Consumption of 25 L/min at 30 m?", "25 × 4 = 100 L/min."],
+    "x6-n4-assistance-0": ["First action in an assist?", "Check the diver and their breathing."],
+    "x6-n4-assistance-1": ["At the surface?", "Positive buoyancy, distress signal, tow."],
+    "x6-n4-assistance-2": ["Don't forget…", "the rest of the group."],
+    "x6-n4-orga-0": ["Role of the DP?", "Organise, form the groups, set the parameters, trigger the rescue."],
+    "x6-n4-orga-1": ["Emergency equipment on site?", "Alert, oxygen, first-aid kit, water, evacuation sheet."],
+    "x6-n4-orga-2": ["Where to find the rules?", "Sports code and federation: the texts in force."],
+    "x6-n4-deco-0": ["Different stops within the group?", "Follow the most conservative computer, all together."],
+    "x6-n4-deco-1": ["Recommended profile?", "From the deepest to the shallowest."],
+    "x6-n4-deco-2": ["Why avoid yo-yo profiles?", "Repeated ascents and descents favour bubbles."],
+    "x6-n4-physio-0": ["When to watch for DCS?", "After the dive, during the following minutes and hours."],
+    "x6-n4-physio-1": ["Narcosis in a diver?", "Unusual behaviour, no longer answers signals."],
+    "x6-n4-physio-2": ["Hypothermia?", "Shivering, clumsy movements: cut the dive short."],
+    "x6-e2-enseigner20-0": ["The E2 teaches down to…", "20 m, under a monitor's authority (to be validated)."],
+    "x6-e2-enseigner20-1": ["When to go deeper?", "When the skill is automatic higher up."],
+    "x6-e2-enseigner20-2": ["A skill is acquired when…", "it is done calmly, several times."],
+    "x6-e2-securite-0": ["Signs of stress?", "Fixed stare, fast breathing, disorganised movements."],
+    "x6-e2-securite-1": ["Where does the teacher position themselves?", "Within arm's reach, facing the student."],
+    "x6-e2-securite-2": ["Student who is cold?", "Cut the session short."],
+    "x6-e2-evaluer-0": ["A good criterion is…", "observable."],
+    "x6-e2-evaluer-1": ["How many corrections at a time?", "One, the most important for safety."],
+    "x6-e2-evaluer-2": ["When to debrief?", "Right after the session, calmly."],
+    "x6-nx-base-0": ["MOD: formula?", "(Max O₂ partial pressure ÷ %O₂ − 1) × 10."],
+    "x6-nx-base-1": ["MOD of 32 % nitrox at 1.4 bar?", "≈ 33 m."],
+    "x6-nx-base-2": ["Benefit of nitrox?", "Less nitrogen: more margin for the same profile."],
+    "x6-nx-securite-0": ["Best mix for 30 m at 1.4 bar?", "1.4 ÷ 4 = 35 % at most."],
+    "x6-nx-securite-1": ["Exceeding the MOD exposes you to…", "oxygen toxicity (convulsions)."],
+    "x6-nx-securite-2": ["The MOD is rounded…", "down."],
+    "x6-nx-pratique-0": ["Before analysing your cylinder?", "Calibrate the analyser on air (21 %)."],
+    "x6-nx-pratique-1": ["On the label?", "% O₂, MOD, date, name."],
+    "x6-nx-pratique-2": ["Computer set to air while diving nitrox?", "It does not monitor the O₂ partial pressure: set it to the right mix."],
+    "x3-p1": ["Lifting: from mass to bar taken from the cylinder", "Apparent weight (L at depth) × P abs = L at the surface; ÷ cylinder volume = bar."],
+    "x3-p2": ["Henry's law", "Dissolved gas is proportional to its Pp: you load up on the way down, off-gas on the way up."],
+    "x3-p3": ["Vision through the mask", "Closer (≈ ¾), bigger (≈ 4/3), red lost first."],
+    "x3-b1": ["Lung overpressure: cause and signs", "Holding your breath on the ascent. Chest pain, bloody sputum, neurological signs. O₂, alert."],
+    "x3-b2": ["Alternobaric vertigo", "The two ears do not clear at the same time on the ascent: stop, it passes."],
+    "x3-b3": ["Forced Valsalva", "Risk to the inner ear: vertigo, ringing → O₂ and medical advice."],
+    "x3-t1": ["Parameters of a table", "Maximum depth reached; time from the start of the descent to leaving the bottom; round up."],
+    "x3-t2": ["Altitude and flying", "Lower surface pressure: altitude method, wait before going up."],
+    "x3-o1": ["Return heading", "Outbound heading + 180° (or − 180° if you go past 360°)."],
+    "x3-o2": ["Missed anchor line", "Stop in open water with the surface marker buoy, grouped, wait for the boat."],
+    "x3-s1": ["Night: equipment and signals", "Two torches, light marker; circle = OK; never in the eyes."],
+    "x3-s2": ["Cold water", "Freezing → free-flow: close the outlet, switch to the other regulator."],
+    "x3-k1": ["PS and PE", "PS: maximum filling. PE: test pressure, higher (often 1.5 × PS)."],
+    "x3-k2": ["TIV and requalification", "TIV: visual inspection, at least yearly in a club. Requalification: periodic pressure test."],
+    "x4-p1": ["Method for an exam calculation", "Sketch, data, law, calculation in P abs, check the result."],
+    "x4-p2": ["Classic physics traps", "Gauge pressure, forgotten density 1.03, Celsius instead of kelvins."],
+    "x4-a1": ["The 4 families of accidents", "Mechanical, biochemical, biophysical, environment-related."],
+    "x4-a2": ["Outline of an answer on an accident", "Mechanism, signs, action plan, prevention."],
+    "x4-m1": ["Critical supersaturation coefficient", "Ratio of tension to ambient pressure not to exceed: otherwise a stop."],
+    "x4-m2": ["Gradient factors", "Lower values = more conservative (30/85 < 50/95)."],
+    "x4-d1": ["Downstream valve of the 2nd stage", "IP too high → free-flow, not blockage."],
+    "x4-d2": ["Compressor", "Several stages, cooling, drains, filters, clean air intake."],
+    "x4-r1": ["Civil or criminal?", "Civil: compensate (insured). Criminal: punish (personal)."],
+    "x4-r2": ["Obligation of means", "Having acted with the prudence of a competent guide."],
+    "x4-e1": ["Rule of twelfths", "1, 2, 3, 3, 2, 1: strongest current in the 3rd and 4th hours."],
+    "x4-e2": ["Tidal coefficient", "20 (neap tides) to 120 (spring tides)."],
+    "x1-c1": ["Aim of the N1", "Dive supervised, self-reliant with your own equipment, basic skills mastered."],
+    "x1-c2": ["Skill acquired", "Done calmly, several times, in context."],
+    "x1-a1": ["Three phases of learning", "Discovery, stabilisation, automation."],
+    "x1-a2": ["Good feedback", "Quick, precise, positive: what went well, then one point."],
+    "x1-x1": ["Risk of losing the mouthpiece", "Holding your breath: blow small bubbles."],
+    "x1-x2": ["Forbidden in a session", "Prolonged breath-holds, hyperventilation, repeated ascents."],
+    "x1-t1": ["Outline of a lesson", "Hook, objective, development, check, conclusion."],
+    "x1-p1": ["Children", "Short, playful, watch for cold, equipment their size."],
+    "x1-r1": ["Civil or criminal?", "Civil: compensate, insured. Criminal: punish, personal."],
+    "x1-r2": ["Before the session", "Licence, medical certificate, rescue equipment, sheet."],
+    "x2-m1": ["Transfer from pool to sea", "Start again shallow, go deeper when it is automatic."],
+    "x2-o1": ["Briefing at sea", "Objective, sequence, signals, parameters, what to do if."],
+    "x2-x1": ["When to do the skills?", "At the start, on the bottom, with air and not cold."],
+    "x2-i1": ["Student incident", "Spot it early, stabilise, decide, report."],
+    "x2-i2": ["Fast ascent", "Slow it down without endangering yourself, inform the DP, monitor."],
+    "xr-b1": ["Vital check", "Consciousness, breathing (10 s), circulation."],
+    "xr-c1": ["Adult resuscitation cycle", "30 compressions, 2 breaths, AED as soon as possible."],
+    "xr-c2": ["Drowning", "Arrest from lack of O₂: initial breaths."],
+    "xr-s1": ["Towing", "On the back, face out of the water, head held."],
+    "xr-a1": ["Suspicious sign after a dive", "Oxygen, alert, check, monitoring."],
+    "xn-c1": ["MOD", "Max O₂ Pp ÷ FO₂ = max P abs; round down."],
+    "xn-c2": ["Best mix", "Max O₂ Pp ÷ P abs; round down."],
+    "xn-t1": ["Paul Bert", "Neurological toxicity: O₂ Pp too high, convulsions."],
+    "xn-t2": ["Lorrain Smith", "Pulmonary toxicity: long exposure."],
+    "xn-g1": ["Gas switch", "Stop, identify, have it checked, set the computer."],
+    "ordi-c1": ["NDL", "Time left without a mandatory stop at the current depth. Ascend well before zero."],
+    "ordi-c2": ["Two different computers in the group", "Follow the most conservative one, all together."],
+    "ordi-c3": ["Settings before diving", "Analysed mix, conservatism factor, altitude, battery."],
+    "ordi-c4": ["Computer failure at depth", "Signal, follow a buddy with the same profile, slow ascent, extended safety stop."],
+    "ordi-c5": ["Why never lend your computer?", "It keeps in memory the nitrogen of the person who wore it."],
+    "ordi-c6": ["NO FLY", "Wait time before flying: cabin pressure drops, bubbles grow."]
+  };
+  const o = {}; for (const id in T) o[id] = { f: T[id][0], b: T[id][1] };
+  AA.content.over("cards", o);
+})();
+
+},function(){
+/* content/en/glossaire.js */
+/* Abysse Academy · EN content · Glossary and frequent pitfalls (overlay by id) */
+(function () {
+  const G = {
+    add: ["DCS", ["decompression sickness", "decompression illness"], "Illness caused by nitrogen bubbles that form in the body after a dive. It can affect the skin, joints, spinal cord and brain. Emergency: oxygen and alert."],
+    alerte: ["Alert", ["CROSS", "112", "196", "raise the alarm"], "Call for help as quickly as possible with a clear message: who, where, what, how many, what has been done. Know the emergency numbers at sea."],
+    autonomie: ["Air endurance", ["endurance"], "How long you can dive on the air available (cylinder pressure minus the reserve), depending on depth and your consumption."],
+    bapteme: ["Intro dive", ["discovery dive", "first-time dive"], "A person's first dive: closely supervised, shallow, focused on enjoyment and safety."],
+    bar: ["Bar", [], "Unit of pressure used in diving. 1 bar ≈ the pressure of the air at sea level ≈ 10 m of sea water."],
+    baro: ["Barotrauma", ["barotraumas"], "Injury to an air space (ear, sinus, lungs, teeth, mask) when its pressure is not balanced with the outside. A direct consequence of Boyle's law."],
+    bilan: ["Assessment", ["vital check", "primary survey"], "Organised observation of the victim: consciousness, breathing, signs of an accident, in order to act and report to the rescuers."],
+    bloc: ["Cylinder", ["tank", "scuba cylinder"], "Tank of compressed air (often 12 or 15 L, filled to about 200 or 230 bar). Subject to regular inspections and requalifications."],
+    briefing: ["Briefing", ["debriefing", "debrief"], "Explanation before the dive: objective, sequence, signals, safety. The debriefing after the dive reviews it."],
+    co2: ["CO₂", ["carbon dioxide"], "Gas produced by exertion. Its build-up causes breathlessness. Breathe out fully and avoid hard exertion underwater."],
+    code: ["Sports Code", ["Code du sport"], "The text that governs diving in structures in France: privileges, supervision, equipment. Details change: check with your instructor."],
+    conso: ["Air consumption", ["consumption", "SAC rate"], "Volume of air breathed per minute at the surface, multiplied by the absolute pressure at depth. At 20 m (3 bar), you use three times more than at the surface."],
+    ndl: ["No-decompression limit", ["NDL", "no-stop time", "safety curve"], "Maximum time at a given depth without a mandatory stop. Beyond it, stops become necessary."],
+    detendeur: ["Regulator", ["1st stage", "2nd stage", "first stage", "second stage"], "Reduces the cylinder pressure to ambient pressure so you can breathe. First stage on the valve, second stage in the mouth."],
+    dp: ["Dive director", ["DP", "dive leader"], "Person in charge of organising the outing: sets the groups, the parameters and the rescue organisation."],
+    essoufflement: ["Breathlessness", ["out of breath", "shortness of breath"], "Fast, shallow breathing: CO₂ builds up and the feeling of not getting enough air gets worse. Stop, breathe out fully, calm down, tell your buddy."],
+    flottabilite: ["Buoyancy", ["neutral buoyancy"], "Tendency to sink, float or hover. Neutral: the apparent weight is zero, you neither rise nor sink."],
+    foramen: ["Foramen ovale", ["PFO", "patent foramen ovale"], "A small opening between the two atria of the heart, present in some people. It can favour certain cases of DCS. A medical subject: talk to a doctor."],
+    stab: ["BCD", ["buoyancy control device", "jacket", "wing"], "Jacket you inflate or deflate to adjust your buoyancy. Also a way of bringing a diver in difficulty to the surface."],
+    gps: ["Repetitive group", ["successive-dive group", "group letter", "letter"], "Letter given by the table at the end of a dive. It sums up the remaining nitrogen and is used to calculate a following dive."],
+    gp: ["Dive guide", ["group leader", "N4", "guide"], "Diver who supervises an exploration group. Level 4 in the federal (FFESSM) scheme."],
+    hyperoxie: ["Hyperoxia", ["oxygen toxicity", "Paul Bert effect"], "Oxygen toxicity when its partial pressure is too high. Mostly a subject for enriched mixes and great depth: study it further with your instructor."],
+    hypothermie: ["Hypothermia", ["cold"], "Drop in body temperature. Water cools you quickly: suitable protection, shorten the dive if you shiver."],
+    e1: ["Initiator", ["E1"], "First federal level of instructor: teaches in the zone close to the surface, under a monitor's authority."],
+    lacher: ["Regulator removal", ["mask clearing", "regulator recovery"], "Basic skills: removing and retrieving your regulator, clearing your mask. They prepare you to handle incidents calmly."],
+    lestage: ["Weighting", ["weights", "ballast", "lead"], "Lead added to offset the buoyancy of the body and the suit. Well weighted: at the end of the dive, with an almost empty cylinder, you hold your stop effortlessly."],
+    dalton: ["Dalton's law", ["Dalton", "partial pressure"], "In a mix, each gas acts according to its partial pressure: absolute pressure × its proportion. Example: PpO₂ = P abs × 0.21 for air."],
+    henry: ["Henry's law", ["Henry", "dissolution"], "A gas dissolves in a liquid in proportion to its pressure. On the way down nitrogen dissolves in the body; on the way up it comes back out."],
+    mariotte: ["Boyle's law", ["Boyle-Mariotte", "Boyle", "Mariotte"], "At constant temperature, a gas's volume decreases when pressure increases: P × V stays constant. Explains barotraumas and the consumption that rises with depth."],
+    majoration: ["Penalty time", ["penalty", "majoration"], "Time added to the duration of a successive dive, read from the table according to the group and the surface interval."],
+    mano: ["Pressure gauge", ["SPG", "contents gauge"], "Shows the pressure left in the cylinder. You check it often and call your reserve."],
+    narcose: ["Narcosis", ["nitrogen narcosis", "rapture of the deep"], "Effect of nitrogen under pressure: euphoria, errors of judgement, slowness. Goes away when you ascend a few metres. Varies from day to day."],
+    objectif: ["Teaching objective", ["learning objective"], "What the student will be able to do at the end of a session, worded in an observable way."],
+    octopus: ["Octopus", ["alternate air source"], "A spare 2nd stage, to give air to a buddy. Required for autonomous diving: check with your instructor depending on the framework."],
+    ordi: ["Dive computer", ["computer"], "Calculates decompression in real time from your profile. Handy, but you must know it: alarms, calculation mode, settings. One per diver."],
+    o2: ["Oxygen therapy", ["normobaric oxygen", "O₂", "oxygen first aid"], "Giving pure oxygen to an injured diver as early as possible. The exact protocol is that of your club and your training."],
+    pa20: ["PA20", ["PA", "autonomous"], "Privilege of diving autonomously down to 20 m, between qualified divers, under the responsibility of a dive director."],
+    palanquee: ["Dive group", ["group", "buddy team", "party"], "Divers who dive together, with the same parameters and one plan."],
+    palier: ["Decompression stop", ["stop", "safety stop", "deco stop"], "Pause at a set depth during the ascent to let the nitrogen be eliminated. Required by the table or computer; a safety stop can be added."],
+    panne: ["Out of air", ["out-of-air"], "No more air to breathe. Response: signal, share air with your buddy (octopus), controlled ascent together."],
+    parachute: ["Surface marker buoy", ["SMB", "marker buoy"], "Buoy inflated underwater to show your position at the surface during stops, especially in open water or far from the boat."],
+    pe40: ["PE40", ["PE"], "Privilege of diving supervised down to 40 m, with a dive guide. Part of the N2 qualification."],
+    periode: ["Half-time (tissue)", ["compartment", "tissue", "half-time"], "Time for a tissue to go half-way to saturation. The tables model several tissues, from fast to slow."],
+    altitude: ["Altitude diving", ["mountain lake"], "In a mountain lake the atmospheric pressure is lower: tables and computers must take it into account."],
+    successive: ["Successive dive", ["repetitive dive", "consecutive dive"], "A second dive made while some nitrogen from the first remains. A penalty is added to account for this residual nitrogen."],
+    pls: ["Recovery position", ["PLS", "lateral safety position"], "Position on the side for an unconscious victim who is breathing, to protect the airway."],
+    posidonie: ["Posidonia", ["seagrass", "seagrass meadow"], "Protected marine flowering plant forming the seagrass meadows of the Mediterranean. A fish nursery: don't uproot it and don't anchor in it."],
+    poumon: ["Lung ballast", ["lung volume"], "Fine adjustment of buoyancy with your breathing: breathe in, rise a little; breathe out, sink a little."],
+    archimede: ["Archimedes' principle", ["Archimedes", "buoyancy force"], "Any body immersed in water is pushed upwards by a force equal to the weight of the water it displaces. Apparent weight = real weight − buoyancy."],
+    ppo2: ["PpO₂", ["PpO2", "oxygen partial pressure"], "Partial pressure of oxygen. Too low: faintness (hypoxia). Too high: toxicity (hyperoxia). Review the exact limits with your instructor."],
+    pabs: ["Absolute pressure", ["P abs", "absolute pressure"], "Total pressure experienced: pressure of the air above the water (about 1 bar at sea level) plus the water pressure. At sea: 1 + depth / 10."],
+    patm: ["Atmospheric pressure", ["air pressure"], "Weight of the air above us. We use 1 bar at sea level; it drops with altitude (mountain lakes)."],
+    prel: ["Gauge pressure", ["relative pressure", "hydrostatic pressure"], "Pressure due to the water alone: about 1 bar every 10 m at sea. This is what a depth gauge measures."],
+    rcp: ["CPR", ["cardiac massage", "resuscitation"], "Cardiopulmonary resuscitation: chest compressions (and rescue breaths depending on training), defibrillator as soon as possible."],
+    reserve: ["Reserve", ["turn pressure", "reserve pressure"], "Air kept to ascend, make stops and handle the unexpected. A value to set before the dive with your group."],
+    rifap: ["RIFAP", [], "Réactions et intervention face à un accident de plongée: the diver's first-aid training."],
+    saturation: ["Saturation", ["desaturation", "supersaturation", "off-gassing"], "State of a tissue that has dissolved all the nitrogen possible at a given pressure. On the ascent the tissue is supersaturated: the nitrogen must come out gently."],
+    signes: ["Dive signals", ["signal", "hand signals", "communication"], "Coded gestures to communicate underwater: OK, not OK, reserve, out of air, ascend, out of breath…"],
+    surpression: ["Lung overpressure", ["pulmonary barotrauma", "burst lung"], "Serious accident on the ascent when air expands in lungs that are blocked (breath-holding, panic). Prevention: breathe out on the way up, never hold your breath."],
+    mn90: ["MN90 tables", ["MN90", "table", "tables"], "Decompression tables used in federal training. They give stops and the group according to depth and time. Read the values on your club's table."],
+    thermocline: ["Thermocline", [], "Layer of water where the temperature drops sharply. You feel it as a passage into colder water."],
+    tour: ["Look around", ["all-round check"], "On the ascent, look around and above you to avoid boats and obstacles."],
+    valsalva: ["Valsalva", ["equalising", "ear equalisation", "equalise"], "Ear-equalising manoeuvre: blow gently with the nose pinched and mouth closed. Equalise early and often on the way down, without forcing."],
+    vitesse: ["Ascent rate", ["ascent speed", "ascent"], "Ascending slowly lets the nitrogen out without bubbles. Respect the speed set by your table or computer; never exceed it."]
+  };
+  const o = {}; for (const id in G) o[id] = { t: G[id][0], alt: G[id][1], d: G[id][2] };
+  AA.content.over("glossary", o);
+
+  AA.content.over("pitfalls", {
+    oubli1: { title: "Forgetting the “+ 1” for the atmosphere", re: "absolute|bar.*m\\b", why: "You work out the water pressure (depth / 10) and forget the air above the surface. At 20 m you get 2 bar instead of 3.", fix: "Always write “1 +” before doing the rest. Absolute pressure = 1 (air) + depth / 10 (water)." },
+    relabs: { title: "Mixing up gauge and absolute pressure", re: "gauge|relative|hydrostatic|pressure gauge|depth gauge", why: "The two terms look alike. Gauge pressure counts only the water; absolute adds the air. The laws (Boyle, Dalton) always use absolute.", fix: "In a gas calculation, ask yourself: “did I count the air at the surface?”. If not, it is not the right pressure." },
+    mariotte: { title: "Volume and pressure the wrong way round", re: "volume|balloon|lung", why: "You multiply instead of dividing. When the pressure doubles, the volume is halved, and the reverse on the way up.", fix: "Before calculating, predict: “does it get bigger or smaller?”. If your answer goes the other way, start again. P1 × V1 = P2 × V2." },
+    surface: { title: "The danger is near the surface", re: "surface|last metres|variation", why: "You think the bottom is the dangerous part. In fact the volume changes are largest between 10 m and the surface (from 2 to 1 bar: volume doubled).", fix: "Remember: the last 10 metres = the biggest change. Slow ascent and breathe out all the way." },
+    archi: { title: "Apparent weight: sign and units", re: "buoyancy|weight|apparent|float|fresh water|sea water|salt water", why: "You forget that buoyancy depends on the volume displaced and on the density of the water (sea water carries more than fresh), or you get the sign wrong.", fix: "Apparent weight = real weight − buoyancy. Positive: it sinks. Negative: it floats. Sea water ≈ 1.03 kg per litre." },
+    dalton: { title: "Partial pressure: multiply by the right proportion", re: "partial|ppo|ppn|dalton|%", why: "You use the depth instead of the absolute pressure, or you get the percentage wrong (21 % O₂, 79 % nitrogen in simplified air).", fix: "Pp = absolute pressure × proportion of the gas. Always start by calculating the absolute pressure, then multiply." },
+    conso: { title: "Consumption: think about depth", re: "consum|endurance|litres|reserve", why: "You keep the surface consumption at depth. At 30 m (4 bar), each breath takes four times more air.", fix: "Consumption at depth = surface consumption × absolute pressure. And subtract the reserve before calculating endurance." },
+    deco: { title: "Tables: reading and successive dives", re: "table|stop|penalty|successive|group|interval", why: "You read the wrong row (you round down), you forget the penalty for a successive dive, or you confuse duration and time of exit.", fix: "Always round up (depth and time). Successive: group → residual nitrogen → penalty → new reading." },
+    acc: { title: "Confusing accidents with each other", re: "symptom|sign|accident|DCS|overpressure|narcosis|breathless|barotrauma", why: "Several accidents have similar signs. You mix them up when you don't link the sign to its cause (pressure, nitrogen, CO₂, exertion).", fix: "For each accident, remember the trio: cause → when it happens (descent, bottom, ascent, after) → first action." },
+    regles: { title: "Privileges and organisation", re: "privilege|autonomous|supervis|director|group|PE|PA|guide|age", why: "The acronyms look alike (PE, PA, GP, DP) and the figures change with the level. The regulatory framework can also change.", fix: "Make yourself a sheet: who decides (DP), who guides (GP), how deep supervised (PE40) and autonomous (PA20). Check the details with your instructor." },
+    secours: { title: "Order of rescue actions", re: "alert|oxygen|O2|victim|recovery position|PLS|CPR|assessment|rescue", why: "You know the actions, but not their order or priority: you lose time doing a secondary action before the essential one.", fix: "Protect, assess, alert, oxygen, monitor. Recite the chain out loud: it should come out without thinking." }
+  });
+})();
+
+},function(){
+/* content/en/scenarios.js */
+/* Abysse Academy · EN content · Scenarios, chapters, daily quests, aquarium creatures (overlay by id) */
+(function () {
+  const O = AA.content.over;
+  const S = (title, intro, steps) => ({ title, intro, steps: steps.map(([q, cs]) => ({ q, c: cs.map(([t, e]) => [t, null, e]) })) });
+  O("scenarios", {
+    s1: S("Tingling on the boat", "Dive to 32 m, 25 min, stops done. 20 min after the dive, your buddy Léo complains of tingling in the left hand and great fatigue.", [
+      ["What is your first thought?", [["Tendinitis flared up by carrying the cylinder", "Tendon pain does not cause tingling. Neurological signs after a dive = DCS until proven otherwise."], ["He got cold and circulation is coming back", "Cold can make it worse, but localised tingling with great fatigue points to DCS."], ["Suspected decompression sickness", "Yes: even with the stops respected, DCS remains possible."]]],
+      ["What do you do first?", [["You lay him down and start high-flow oxygen", "O₂ is the number-one action."], ["You make him drink a lot and watch him", "Drinking still water helps, but oxygen comes first."], ["You sit him down somewhere warm and give him aspirin", "Aspirin is not a diving first-aid action: oxygen and alert first."]]],
+      ["And at the same time?", [["You tell the DP, who will decide whether to call", "The DP must be told, but the alert to the rescue services must not wait: VHF 16 or 196."], ["You call 15 from your phone", "On land that is the right number. At sea you go through the CROSS (VHF 16 or 196), which coordinates the evacuation."], ["You raise the alarm: VHF channel 16 or 196", "The CROSS organises evacuation to a recompression chamber."]]],
+      ["While waiting for help…", [["Oxygen until he feels better, then rest in the shade", "Keep the O₂ going until he is handed over, even if he feels better."], ["Still water, blanket, monitoring, time and parameters noted", "This information will be valuable for the doctor."], ["You walk him around a bit to get circulation going", "No exertion: it favours bubbles."]]]
+    ]),
+    s2: S("Out of air at 18 m", "You are diving autonomously with Sarah at 18 m. She gives you the “I'm out of air” signal.", [
+      ["Your first action?", [["You point to the surface and follow her up, breathing out", "An ascent with no air from 18 m is very dangerous: your octopus is right there."], ["You give her your octopus and hold on to her", "Air first, and contact so she cannot bolt."], ["You give her your octopus and show her her gauge", "Contact (holding her) comes first: a diver with no air can panic and shoot to the surface."]]],
+      ["She is breathing on your octopus. Next?", [["Controlled ascent together, holding on to each other", "You manage the buoyancy for two, slow speed."], ["You join the guide so they manage the ascent", "No detour: you are breathing for two, the ascent starts now."], ["You finish the route at 10 m, then ascend", "Running out of air ends the dive: you ascend."]]],
+      ["During the ascent, Sarah over-inflates her BCD and you speed up.", [["You inflate your BCD a little to keep up with her", "That speeds you up even more: you dump air, you don't inflate."], ["You dump air and slow down, fins in opposition if needed", "Boyle: the higher you go, the faster you accelerate. Dump early."], ["You let her go and carry on at your own pace", "She is breathing on your octopus: you stay together."]]],
+      ["At the surface?", [["Inflate the BCDs, signal, report to the DP, monitor", "Then look for the cause: gauge not checked?"], ["Inflate the BCDs and head back to the boat without saying anything", "You have to report and watch for signs appearing."], ["Inflate the BCDs, then check your gauge to understand", "Understanding comes later: first signal to the boat and tell the DP."]]]
+    ]),
+    s3: S("Out of breath at 25 m", "You are kicking against the current at 25 m. Your buddy is breathing very fast, making big movements and giving you a confused signal.", [
+      ["What is probably happening?", [["Narcosis making them lose their means", "At 25 m, narcosis is possible, but fast breathing and a feeling of not getting enough air after exertion point to breathlessness."], ["Breathlessness", "Exertion + depth + a stressed regulator: CO₂ builds up."], ["A failed regulator", "The regulator is delivering air: it is the exertion that makes CO₂ rise."]]],
+      ["Your reaction?", [["Kick hard to get out of the current quickly", "More exertion = more CO₂."], ["Give them your octopus so they have more air", "They have air: the problem is CO₂. They need to stop the effort and breathe out."], ["Stop the effort, find shelter, help them breathe out slowly and fully", "Break the vicious circle of CO₂."]]],
+      ["They do not recover.", [["Ascend a few metres together, in control", "The pressure drops, breathing gets easier."], ["Stay where you are until it passes", "If they do not recover, you ascend a little: less dense air is easier to breathe."], ["Ascend straight to the surface as fast as possible", "A fast ascent adds a risk of accident. A few metres is often enough."]]]
+    ]),
+    s4: S("Panic ascent", "During a skill at 12 m, your buddy panics, drops everything and shoots to the surface holding their breath. At the surface they cough and complain of chest pain.", [
+      ["What can you suspect?", [["Decompression sickness", "After a fast ascent with a closed glottis, chest pain points first to lung overpressure."], ["Breathlessness that lingers", "Chest pain after a fast ascent is a warning sign, not simple breathlessness."], ["Lung overpressure", "Ascent with a closed glottis: the expanded air damages the lungs."]]],
+      ["What do you do?", [["Get them out of the water, oxygen, alert", "Life-threatening emergency."], ["Get them out of the water, make them cough, monitor", "This is a life-threatening emergency: oxygen and alert without waiting."], ["Get them out of the water, lay them down, call their doctor", "You alert the rescue services (CROSS or 15), not their family doctor, and give oxygen."]]],
+      ["To prevent this kind of accident in a student (E2 mindset)…", [["Do the skills deeper, away from the surface", "Going deeper solves nothing: the risk is on the ascent."], ["Breathe out on the ascent, watch closely near the surface", "The 0 to 10 m zone is the riskiest for the lungs."], ["Limit the ascent rate to 6 m/min", "Speed matters for DCS, but overpressure comes first from a blocked exhalation."]]]
+    ])
+  });
+  O("chapters", {
+    q1: { title: "Chapter 1 · N2 certificate and PA20 autonomy", desc: "The priority: pass the written exam and become autonomous at 20 m.", steps: [
+      { t: "Finish the quiz of a first course" }, { t: "Read the “Go deeper” part of a course" }, { t: "2 stars on “Diving autonomously (PA20)”" },
+      { t: "Pass the “Out of air at 18 m” scenario" }, { t: "1 star on 6 N2 topics" }, { t: "1 star on all the N2 topics" },
+      { t: "Enter 5 lines of your club's table" }, { t: "5 daily dives" }, { t: "15/20 on a full exam" }] },
+    q2: { title: "Chapter 2 · RIFAP", desc: "Knowing how to react to a diving accident.", steps: [
+      { t: "1 star on each of the RIFAP reefs" }, { t: "Pass all the accident scenarios" }, { t: "3 stars on “Accidents”" }] },
+    q3: { title: "Chapter 3 · Initiator E1", desc: "Learning to pass it on, without losing your N2 basics.", steps: [
+      { t: "1 star on all the initiator's islands" }, { t: "3 stars on “Teaching”" }, { t: "Keeping skills sharp: no N2 topic “To review”" }, { t: "2 stars on all the N2 topics" }] },
+    q4: { title: "Chapter 4 · Towards E2", desc: "Your real milestones, to tick when you earn them.", steps: [
+      { t: "Level 2 obtained" }, { t: "RIFAP validated" }, { t: "Initiator (E1) obtained" }, { t: "Level 3 obtained" }, { t: "Level 4 · dive guide obtained" }, { t: "E2" }] }
+  });
+  O("dailyQuests", {
+    daily: { t: "Finish today's dive" }, ans20: { t: "Answer 20 questions" }, ok15: { t: "Give 15 correct answers" }, flash10: { t: "Review 10 flashcards" },
+    scen: { t: "Play an accident scenario" }, apnee5: { t: "Breath-hold challenge: 5 correct answers" }, read: { t: "Read or re-read a course" },
+    keep: { t: "Review a “To review” topic or your oldest one" }, "dq-five": { t: "Do a “5 minutes” session" }
+  });
+})();
+
+},function(){
+/* content/en/faune.js */
+/* Abysse Academy · EN content · Wildlife and flora, aquarium creatures, game badges (overlay by id) */
+(function () {
+  const O = AA.content.over;
+  const F = {
+    posidonie: ["Posidonia", "posidonias?|neptune grass|seagrass", "Flowering plant (not an alga) that forms the Mediterranean seagrass meadows. Protected: fish nursery, oxygen, stabilised seabed. Never anchor in it."],
+    gorgone: ["Purple gorgonian", "(?:red |purple )?gorgonians?|sea fans?", "A colony of animals (polyps), not a plant. Fixed on the walls, it grows a few centimetres a year: one fin kick breaks it."],
+    "gorgone-jaune": ["Yellow gorgonian", "yellow gorgonians?|yellow sea fans?", "Smaller and more flexible than the purple gorgonian, equally fragile: keep your fins away from it."],
+    merou: ["Dusky grouper", "(?:dusky |brown )?groupers?", "Big, curious fish of rocky crevices, protected on French coasts: that is why we see it again. Observe it without chasing it."],
+    nacre: ["Noble pen shell", "(?:noble )?pen shells?|fan mussels?", "The largest shell in the Mediterranean (up to 1 m), planted in the seagrass. Protected, decimated by a disease since 2016: do not touch it."],
+    rascasse: ["Brown scorpionfish", "scorpionfish|scorpion fish|rascasses?", "Motionless and camouflaged on the rocks. Its dorsal spines are venomous: intense pain. The venom does not withstand heat."],
+    chapon: ["Large red scorpionfish", "large red scorpionfish|red scorpionfish|chapons?", "The biggest of the scorpionfish, red, often deeper. Same venomous spines: look, don't touch."],
+    vive: ["Greater weever", "weever fish|weevers?|greater weevers?", "Buried in the sand with only the eyes showing. Venomous spines on the back and gill covers: a very painful sting, soak in very hot water without burning yourself."],
+    pelagie: ["Mauve stinger (jellyfish)", "mauve stingers?|pelagia|jellyfish", "The most common stinging jellyfish in the Mediterranean, purple and luminous at night. Its filaments sting even when detached: don't rub, rinse with sea water."],
+    oursin: ["Purple sea urchin", "(?:purple |edible )?sea urchins?|urchins?", "Algae grazer of shallow rocks. Its spines break off in the skin: watch your hands and knees when you settle."],
+    "oursin-noir": ["Black sea urchin", "black sea urchins?|black urchins?", "Black and shiny, on wave-beaten rocks near the surface. Short, hard spines: avoid leaning on it."],
+    murene: ["Moray eel", "moray(?: eels?)?|morays", "Lives in a hole, mouth open to breathe (it is not a threat). It bites if you put your hand in its hole."],
+    poulpe: ["Octopus", "octopus(?:es)?|octopi", "Changes colour and texture in an instant. Spot it by its hole ringed with empty shells. Be patient: it puts out one arm, then two."],
+    datte: ["Date mussel", "date mussels?|date shells?", "A shell that bores into rock. Harvesting it destroys rocky seabed: fishing and sale are forbidden."],
+    corail: ["Red coral", "red corals?", "Small red branches with white polyps, in the shade of caves and overhangs. Very slow growth, regulated harvesting."],
+    anemone: ["Green anemone", "(?:green |snakelocks )?anemones?|sea anemones?", "Its green tentacles with purple tips sting (stinging cells). Look without touching."],
+    parazoanthus: ["Yellow encrusting anemone", "yellow encrusting anemones?|encrusting anemones?|yellow cluster anemones?", "A carpet of small yellow polyps on shaded walls, often beside gorgonians. Very fragile to rubbing."],
+    congre: ["Conger eel", "conger(?: eels?)?", "Large grey snake-like fish with no scales, found on wrecks and in crevices. It comes out mostly at night."],
+    seiche: ["Cuttlefish", "cuttlefish|cuttlefishes", "Cephalopod with a skirt-like fin that changes colour. It lays its clusters of black eggs in the seagrass in spring."],
+    hippocampe: ["Spotted seahorse", "seahorses?", "Hangs on to the seagrass by its tail. The male carries the eggs. Rare and fragile: don't move it for a photo."],
+    girelle: ["Mediterranean rainbow wrasse", "rainbow wrasses?|wrasses?|girelles?", "Small colourful fish, very common and curious, that follows divers. It sleeps buried in the sand at night."],
+    castagnole: ["Damselfish", "damselfish(?:es)?|castagnoles?", "Small brown-black fish in schools in front of the walls. The young are electric blue."],
+    sar: ["White seabream", "(?:white |common )?seabreams?|sargo|sars?", "Silver fish with dark vertical bands, in schools around rocks and wrecks."],
+    saupe: ["Salema", "salemas?|saupes?", "Schools of yellow-striped fish that graze on the Posidonia seagrass."],
+    corb: ["Brown meagre", "meagres?|corbs?", "Golden-brown fish with black-edged fins that hides in crevices. Protected (fishing banned) in France."],
+    denti: ["Common dentex", "dentex(?:es)?|dentis?", "Silver predator of the open sea, often in open water along the walls and the shoals."],
+    barracuda: ["Barracuda", "barracudas?", "In motionless schools in open water over the shoals. Impressive but harmless to divers."],
+    pastenague: ["Stingray", "stingrays?|common stingrays?", "Ray lying on the sand, with a venomous barb on its tail. Don't corner it and don't pass right over it close to the bottom."],
+    torpille: ["Marbled electric ray", "electric rays?|torpedo rays?|marbled electric rays?", "Round ray buried in the sand, able to give an electric shock. Don't touch it."],
+    tortue: ["Loggerhead turtle", "(?:loggerhead )?(?:sea )?turtles?", "The most frequent sea turtle in the Mediterranean. Protected: don't touch it, don't chase it."],
+    dauphin: ["Bottlenose dolphin", "(?:bottlenose )?dolphins?", "Protected mammal: at the surface the boat slows down; in the water, don't try to touch or follow it."],
+    etoile: ["Red starfish", "(?:red )?starfish(?:es)?|sea stars?", "Bright red starfish of rocky seabeds and seagrass. Leave it where it is."],
+    flabelline: ["Flabellina", "flabellinas?|nudibranchs?|sea slugs?", "Small purple sea slug (a nudibranch) that feeds on hydroids. It takes a watchful eye and good buoyancy control."],
+    langouste: ["Spiny lobster", "(?:spiny )?lobsters?|langoustes?", "Crustacean with long antennae, hidden in crevices by day. Comes out at night."],
+    araignee: ["Spider crab", "spider crabs?", "Big crab with long legs, often covered in algae for camouflage."],
+    laminaire: ["Kelp", "kelps?|laminaria", "Large brown alga of the Channel and Atlantic coasts, in forests where fish and crustaceans shelter."]
+  };
+  const f = {}; for (const id in F) f[id] = { n: F[id][0], re: F[id][1], d: F[id][2] };
+  O("faune", f);
+
+  const K = {
+    castagnole: ["Damselfish", "Finish a first topic", "Always in small groups above the rocks. The young are electric blue, the adults dark brown."],
+    girelle: ["Rainbow wrasse", "Read 3 courses", "It can change sex and colours during its life. At night it buries itself in the sand to sleep."],
+    saupe: ["Salema", "Combo ×5", "A grazing fish: it eats algae in tight schools. Spot its fine golden lines."],
+    oblade: ["Saddled seabream", "Review 30 flashcards", "The black spot at the tip of its tail gives it away. It often swims in open water, near the surface."],
+    sar: ["White seabream", "3 days in a row", "Dark vertical bands and a spot near the tail. Curious, it sometimes follows divers who stir up the sand."],
+    etoile: ["Red starfish", "Read 2 “Go deeper” parts", "It can regrow a lost arm. It moves using hundreds of tiny feet under its body."],
+    flabelline: ["Flabellina", "3 stars on Pressure", "A purple sea slug. Some of its cousins keep the stinging cells of the prey they eat to defend themselves."],
+    hippocampe: ["Seahorse", "1 star on 4 N2 topics", "The male carries the eggs in a belly pouch until they hatch. It holds on to the seagrass with its tail."],
+    rascasse: ["Scorpionfish", "Catch up 5 mistakes", "Master of camouflage, motionless on the rock. Its spines are venomous: look, don't touch."],
+    poulpe: ["Octopus", "Do 3 daily sessions", "Three hearts, bluish blood, and skin that changes colour and texture in a split second."],
+    pelagie: ["Mauve stinger", "8 correct answers in breath-hold", "A stinging jellyfish, common in some summers. It can glow in the dark when disturbed."],
+    murene: ["Moray eel", "Pass all the scenarios", "It opens and closes its mouth to pass water over its gills: that is not a threat. Still keep your fingers away from its hole."],
+    corb: ["Brown meagre", "Finish 3 “5 minutes” sessions", "It makes sounds by vibrating its swim bladder. A fragile species, protected in France by a fishing moratorium."],
+    girellepaon: ["Ornate wrasse", "Open 10 glossary words", "Bright tropical-reef colours, yet well present in the Mediterranean. A sign of warming waters in the north of the basin."],
+    denti: ["Common dentex", "75 % success (60 answers min.)", "A silver predator that hunts in open water. It often passes quickly, at the edge of the blue."],
+    araignee: ["Spider crab", "Enter a table line", "It camouflages itself by sticking algae and sponges on its shell. Its long legs make it very slow."],
+    eponge: ["Sponge", "Validate 2 topics with your instructor", "It is an animal! It filters thousands of litres of water a day to feed."],
+    congre: ["Conger eel", "20 cards in box 3 or higher", "Bigger than the moray, scaleless, plain grey. It likes wrecks and comes out mostly at night."],
+    barracuda: ["Barracuda", "15/20 on a mock exam", "In the Mediterranean it circles in motionless schools in open water. Impressive, but not dangerous for the diver."],
+    merou: ["Dusky grouper", "Defeat the Guardian of the 40 metres", "It can live over 50 years. Protected in France for years, it has become curious about divers again."],
+    torpille: ["Electric ray", "Finish an adventure", "It can send out an electric discharge to defend itself or stun prey. Lying on the sand, it lets itself be forgotten."],
+    tortue: ["Loggerhead turtle", "Reach level 8", "It breathes air: at rest, it can stay underwater a long time. Don't touch it, and don't follow too close."],
+    poissonlune: ["Sunfish", "Answer 1,000 questions", "The heaviest of the bony fishes. It sometimes comes to be cleaned near the surface by other fish."],
+    manta: ["Island ray", "Defeat the Island Ray", "The initiators' trophy. A big ray that glides above the drop-offs, as if flying."]
+  };
+  const k = {}; for (const id in K) k[id] = { name: K[id][0], how: K[id][1], fact: K[id][2] };
+  O("creatures", k);
+
+  O("badges", {
+    "gm-mini1": { name: "First guardian", desc: "Defeat a course guardian" },
+    "gm-mini5": { name: "Guardian hunter", desc: "Defeat 5 guardians" },
+    "gm-mini15": { name: "Terror of guardians", desc: "Defeat 15 guardians" },
+    "gm-miniall": { name: "Master of guardians", desc: "Defeat all the guardians, from Discovery to E2" },
+    "gm-boss1": { name: "Boss slayer", desc: "Defeat a first final boss" },
+    "gm-boss5": { name: "Legend of the deep", desc: "Defeat 5 final bosses" },
+    "gm-p1": { name: "Good memory", desc: "Finish a game of Pairs" },
+    "gm-p10": { name: "Elephant-seal memory", desc: "Finish 10 games of Pairs" },
+    "gm-vf15": { name: "Reflexes", desc: "15 correct answers in one game of True or false" },
+    "gm-vf30": { name: "Lightning of the deep", desc: "30 correct answers in one game of True or false" }
+  });
+})();
+
 }]};
 
 /* js/core/ns.js */
@@ -8776,6 +9223,28 @@ AA.content.trans("e2-incidents", {
     Object.assign(d, x);
     const m = C.byId[d.m], re = new RegExp(`<h3>[^<]*</h3><figure data-diagram="situ-${id}">`);
     if (m) for (const k of ["essentiel", "approfondir"]) if (m[k]) m[k] = m[k].replace(re, situBlock(id).replace("</figure>", "") );
+  };
+  /* Traduction par id des autres contenus : over("cards", { c0: {f, b}, … }). Les champs fournis remplacent ceux du français ;
+     tableaux et objets sont fusionnés position par position (null = garder le français : les drapeaux « bon / faux » restent donc ceux du français). */
+  const merge = (a, b) => {
+    if (b == null) return a;
+    if (Array.isArray(a) && Array.isArray(b) && b.every(e => typeof e === "string")) return b; /* liste de textes (synonymes…) : remplacée */
+    if (Array.isArray(a) && Array.isArray(b)) return a.map((x, i) => (i < b.length ? merge(x, b[i]) : x)).concat(b.slice(a.length));
+    if (a && b && typeof a === "object" && typeof b === "object" && !Array.isArray(a) && !Array.isArray(b)) { for (const k in b) a[k] = merge(a[k], b[k]); return a; }
+    return b;
+  };
+  C.merge = merge;
+  C.over = (kind, map) => {
+    const find = {
+      cards: id => C.cards.find(x => x.id === id), glossary: id => C.glossById[id], scenarios: id => C.scenById[id],
+      pitfalls: id => C.pitfalls.find(x => x.id === id), computer: id => C.computer.find(x => x.id === id),
+      badges: id => C.badges.find(x => x.id === id), chapters: id => C.chapters.find(x => x.id === id),
+      dailyQuests: id => C.dailyQuests.find(x => x.id === id), stories: id => C.storyById[id], creatures: id => C.creatures.find(x => x.id === id),
+      faune: id => (C.faune || []).find(x => x.id === id), help: id => (C.help || {})[id], situs: id => C.situById[id]
+    }[kind];
+    if (!find) return;
+    for (const id in map) { const t = find(id); if (t) merge(t, map[id]); }
+    if (kind === "glossary") C.glossary.sort((a, b) => a.t.localeCompare(b.t, AA.i18n.locale));
   };
   /* Ajoute des questions à un module existant (pratique pour un pack d'extension). */
   C.addQuestions = (id, qs) => { const m = C.byId[id]; if (m) m.quiz.push(...qs); };
