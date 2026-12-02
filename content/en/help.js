@@ -7,7 +7,7 @@
     daily: { t: "Today's dive", goL: "Start today's dive", html: `<p>A set of <b>10 questions picked for you</b>: your recent mistakes, your doubts, your weakest theme, some old reminders and 2 calculations.</p><p>Do it once a day: it is the most effective way to progress (+30 XP the first time).</p>` },
     five: { t: "5-minute mode", goL: "Start 5 minutes", html: `<p>A quick mix of cards, mistakes and new material that stops by itself after 5 minutes. Ideal on the commute or while waiting for the boat.</p>` },
     quests: { t: "Quests", goL: "See my quests", html: `<p><b>Daily quests</b>: 3 small goals that change every day. <b>Tap a quest to do it</b>: the app takes you to the right place.</p>
-        <p>When the bar is full, go to <b>Profile › Quests</b> and tap <b>+20 XP</b> to collect your reward. All 3 quests done = a 30 XP bonus.</p>
+        <p>When the bar is full, the <b>20 XP</b> are added to your total straight away: nothing to collect. All 3 quests done = a 30 XP bonus, also credited automatically.</p>
         <p><b>Chapters</b>: the big stages of your path (N2, RIFAP, Initiator…), to finish over several weeks.</p>` },
     streak: { t: "The flame: your streak", goL: "Keep my streak", html: `<p>The flame counts the <b>days in a row</b> on which you answered at least one question.</p><p>A single quiz, a single card or the question of the day is enough to keep it alight. If you skip a day, it starts again from zero.</p>` },
     xp: { t: "The bolt: your experience points (XP)", goL: "See my level", html: `<p>XP rewards what you <b>learn</b>, not the number of clicks: redoing the same quiz ten times on the same day earns almost nothing.</p>

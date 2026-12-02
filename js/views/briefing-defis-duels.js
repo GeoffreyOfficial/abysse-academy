@@ -125,7 +125,7 @@
      ===================================================================== */
   const chLine = (ch, full) => {
     const w = V.week(), v = Math.min(V.weekVal(ch), ch.n), done = v >= ch.n, got = w.got[ch.id];
-    const right = got ? `<span class="chip ok">✓</span>` : done ? (full ? `<button class="btn gold sm" data-wclaim="${ch.id}">+50 XP</button>` : `<span class="chip gold">${t("wk.claim")}</span>`) : `<span class="xs muted mono">${v}/${ch.n}</span>`;
+    const right = got || done ? `<span class="chip ok">✓ +50 XP</span>` : `<span class="xs muted mono">${v}/${ch.n}</span>`;
     return `<div class="wk-ch ${done ? "done" : ""}"><span class="wk-ic">${AA.icon(done ? "check" : ch.ic || "target")}</span><span class="wk-tx"><b class="small">${u.esc(ch.t)}</b>${ui.bar(v / ch.n, "var(--gold)")}</span>${right}${full && !done && ch.go ? `<button class="btn ghost sm" data-wgo="${u.esc(ch.go)}" aria-label="${t("home.doIt")}">${AA.icon("next")}</button>` : ""}</div>`;
   };
   const evCard = (full) => {
@@ -134,7 +134,7 @@
     const [v, n] = V.evProgress(e), done = v >= n, s = evState(e), left = daysLeft(e);
     return `<section class="card ev-card" style="--ec:var(${e.color || "--primary"})"><div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal ev-medal">${AA.icon(e.ic)}</span><div class="grow"><p class="eyebrow">${t("ev.now")} · ${t(left > 1 ? "ev.left" : "ev.last", { n: left })}</p><h3>${u.esc(e.title)}</h3></div></div>
       <p class="small" style="margin:var(--sp-2) 0">${u.esc(e.text)}</p>${ui.bar(v / n, `var(${e.color || "--primary"})`)}
-      <div class="row between" style="margin-top:6px"><span class="xs muted mono">${v}/${n}</span>${s.got ? `<span class="chip ok">${t("ev.done")}</span>` : done ? (full ? `<button class="btn gold sm" data-evclaim="${e.id}">+${e.xp} XP</button>` : `<a class="chip gold" href="#/quests">${t("wk.claim")}</a>`) : `<span class="chip">+${e.xp} XP</span>`}</div></section>`;
+      <div class="row between" style="margin-top:6px"><span class="xs muted mono">${v}/${n}</span>${s.got || done ? `<span class="chip ok">${t("ev.done")} · +${e.xp} XP</span>` : `<span class="chip">+${e.xp} XP</span>`}</div></section>`;
   };
   const evDate = mmdd => { const [m, d] = mmdd.split("-").map(Number); return new Date(2000, m - 1, d).toLocaleDateString(AA.i18n ? AA.i18n.locale : "fr-FR", { day: "numeric", month: "long" }); };
   AA.weekCard = () => {
@@ -147,26 +147,27 @@
     const chs = V.weekChallenges(), w = V.week(), all = chs.every(c => V.weekVal(c) >= c.n);
     return `<section class="card wk-full"><div class="row" style="gap:var(--sp-3)"><span class="medal">${AA.icon("trophy")}</span><div class="grow"><h3>${t("wk.title")}</h3><p class="small muted" style="margin:0">${t("wk.sub", { n: 7 - ((new Date().getDay() + 6) % 7) })}</p></div></div>
       <div class="stack" style="margin-top:var(--sp-3);gap:var(--sp-2)">${chs.map(c => chLine(c, true)).join("")}</div>
-      ${all ? (w.got.all ? `<p class="small muted">${t("wk.allDone")}</p>` : `<button class="btn block" data-wclaim="all" style="margin-top:var(--sp-3)">${AA.icon("trophy")} ${t("wk.bonus")}</button>`) : `<p class="xs muted" style="margin:var(--sp-2) 0 0">${t("wk.bonusS")}</p>`}</section>
+      ${all ? `<p class="small muted">${t("wk.allDone")}</p>` : `<p class="xs muted" style="margin:var(--sp-2) 0 0">${t("wk.bonusS")}</p>`}</section>
       <div style="margin-top:var(--sp-4)">${evCard(true)}</div>`;
   };
-  /* Réclamer : délégation globale (accueil et quêtes). */
+  /* 2.38.0 : plus rien à « récupérer ». Dès qu'un défi ou un événement est fini, son XP est créditée
+     une seule fois (got = date du jour), appelée par AA.game.autoClaim (js/views/xp-directe.js).
+     Renvoie [{ t: libellé, xp }]. Les anciennes sauvegardes avec des défis finis non récupérés
+     sont créditées au premier lancement. */
+  V.autoClaim = () => {
+    const out = [], v = st();
+    V.events().forEach(ev => {
+      const s = evState(ev), [p, n] = V.evProgress(ev);
+      if (!s.got && p >= n) { s.got = u.today(); v.events++; giveXp(ev.xp); out.push({ t: ev.title, xp: ev.xp }); }
+    });
+    const w = V.week(), chs = V.weekChallenges();
+    chs.forEach(ch => { if (!w.got[ch.id] && V.weekVal(ch) >= ch.n) { w.got[ch.id] = u.today(); giveXp(50); out.push({ t: ch.t, xp: 50 }); } });
+    if (chs.length && !w.got.all && chs.every(c => V.weekVal(c) >= c.n)) { w.got.all = u.today(); v.weeks++; giveXp(100); out.push({ t: t("wk.allDone"), xp: 100 }); }
+    return out;
+  };
   document.addEventListener("click", e => {
-    const b = e.target.closest("[data-wclaim],[data-evclaim],[data-wgo]"); if (!b) return;
-    e.preventDefault();
-    if (b.dataset.wgo) { fx.sfx.tap(); AA.goTo(b.dataset.wgo); return; }
-    const v = st();
-    if (b.dataset.evclaim) {
-      const ev = V.events().find(x => x.id === b.dataset.evclaim); if (!ev) return;
-      const s = evState(ev), [p, n] = V.evProgress(ev); if (s.got || p < n) return;
-      s.got = u.today(); v.events++; giveXp(ev.xp, b);
-    } else {
-      const w = V.week(), id = b.dataset.wclaim, chs = V.weekChallenges();
-      if (w.got[id]) return;
-      if (id === "all") { if (!chs.every(c => V.weekVal(c) >= c.n)) return; w.got.all = u.today(); v.weeks++; giveXp(100, b); }
-      else { const ch = chs.find(c => c.id === id); if (!ch || V.weekVal(ch) < ch.n) return; w.got[id] = u.today(); giveXp(50, b); }
-    }
-    AA.store.save(); fx.sfx.badge(); fx.buzz([20, 30, 20]); fx.burstAt(b, 24, "rgba(255,200,87,.9)"); G.checkBadges(); setTimeout(AA.router.refresh, 450);
+    const b = e.target.closest("[data-wgo]"); if (!b) return;
+    e.preventDefault(); fx.sfx.tap(); AA.goTo(b.dataset.wgo);
   });
 
   /* =====================================================================

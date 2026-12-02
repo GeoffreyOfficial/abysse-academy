@@ -12,22 +12,51 @@
 
   /* 2.7.1 · Jamais deux fois la même question dans une série : même identifiant, même énoncé
      (doublons du contenu) ou même calcul généré (mêmes chiffres changés). Les places libérées
-     sont reprises par d'autres questions du même thème, puis du même niveau. */
+     sont reprises par d'autres questions du même thème, puis du même niveau.
+     2.38.0 · Aussi jamais deux « jumelles » : une question devenue « Vrai ou faux » compte comme
+     sa question d'origine, et deux énoncés presque identiques (mêmes mots, chiffres différents :
+     un calcul tiré au hasard et la même question du cours, « Ballon de 2 L… » / « Ballon de 5 L… »)
+     ou de même bonne réponse avec des mots proches ne sortent pas ensemble. */
   const normQ = s => String(s || "").replace(/<[^>]+>/g, " ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-  Q.key = q => q.gen ? "gen:" + q.gen : q.proc ? "proc:" + q.id : "q:" + normQ(q.q).replace(/\d+/g, "#");
+  const baseQ = q => (q && q.vf && C.qById[q.vf]) || q;
+  Q.key = q => { q = baseQ(q); return q.gen ? "gen:" + q.gen : q.proc ? "proc:" + q.id : "q:" + normQ(q.q).replace(/\d+/g, "#"); };
+  const STOPW = new Set("les des une un le la de du et en au aux est que qui quoi on il elle se sa son ses ce ces par sur pour dans avec plus moins tu te ton ta tes ne pas ou the of and to in is for with what your you are".split(" "));
+  const WC = new WeakMap();
+  Q.words = q => {
+    q = baseQ(q); if (!q || typeof q !== "object") return new Set();
+    let w = WC.get(q); if (w) return w;
+    w = new Set(String(q.q || "").replace(/<[^>]+>/g, " ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\d+([.,]\d+)?/g, "#")
+      .split(/[^a-z#]+/).filter(x => x.length >= 3 && !STOPW.has(x)).map(x => x.slice(0, 6)));
+    WC.set(q, w); return w;
+  };
+  const answerOf = q => { q = baseQ(q); const c = q && Array.isArray(q.c) && typeof q.a === "number" ? q.c[q.a] : ""; return normQ(c); };
+  /* Deux questions jumelles : énoncés à 75 % identiques (chiffres masqués), ou à 45 % avec la même bonne réponse. */
+  Q.twin = (a, b) => {
+    if (!a || !b || a.proc || b.proc) return false;
+    const A = Q.words(a), B = Q.words(b); if (A.size < 2 || B.size < 2) return false;
+    let n = 0; A.forEach(w => B.has(w) && n++); const j = n / (A.size + B.size - n);
+    if (j >= .75) return true;
+    const ra = answerOf(a); return j >= .45 && !!ra && ra === answerOf(b);
+  };
+  /* Les paires jumelles d'une liste (pour les tests). */
+  Q.twinsIn = qs => { const out = []; qs.forEach((a, i) => qs.slice(i + 1).forEach(b => { if (Q.key(a) === Q.key(b) || baseQ(a).id === baseQ(b).id || Q.twin(a, b)) out.push([a.id, b.id]); })); return out; };
+  /* Duels : même liste des deux côtés, on ne retire que les vrais doublons. */
+  const EXACT = ["errors", "srs", "duel", "rduel", "pc"];
   Q.uniq = (qs, mode, opts) => {
     if (mode === "gen" || mode === "apnee") return qs; /* calculs à la chaîne : même méthode, chiffres neufs, voulu */
-    const seen = new Set(), out = [], lost = [];
-    qs.forEach(q => { const k = Q.key(q); if (seen.has(k) || seen.has("id:" + q.id)) lost.push(q); else { seen.add(k); seen.add("id:" + q.id); out.push(q); } });
-    if (!lost.length || ["errors", "srs", "duel", "rduel", "pc"].includes(mode)) return out;
-    const ok = q => { const T = AA.tutor; return !seen.has(Q.key(q)) && !seen.has("id:" + q.id) && q.c && q.c.length > 1 && (!T || !T.qOk || ["place"].includes(mode) || T.qOk(q)); };
+    const seen = new Set(), out = [], lost = [], twins = !EXACT.includes(mode);
+    const clash = q => seen.has(Q.key(q)) || seen.has("id:" + baseQ(q).id) || (twins && out.some(k => Q.twin(k, q)));
+    const keep = q => { seen.add(Q.key(q)); seen.add("id:" + baseQ(q).id); };
+    qs.forEach(q => { if (clash(q)) lost.push(q); else { keep(q); out.push(q); } });
+    if (!lost.length || !twins) return out;
+    const ok = q => { const T = AA.tutor; return !clash(q) && q.c && q.c.length > 1 && (!T || !T.qOk || ["place"].includes(mode) || T.qOk(q)); };
     lost.forEach(q => {
       const m = C.byId[q.m], w = m && m.world;
       let r = null;
-      if (q.gen && w) { const k = u.shuffle(G.genKeys().filter(k => C.generators[k].m && C.byId[C.generators[k].m] && C.byId[C.generators[k].m].world === w && !seen.has("gen:" + k)))[0]; r = k ? G.gen(k) : null; }
+      if (q.gen && w) { for (const k of u.shuffle(G.genKeys().filter(k => C.generators[k].m && C.byId[C.generators[k].m] && C.byId[C.generators[k].m].world === w && !seen.has("gen:" + k)))) { const g = G.gen(k); if (g && ok(g)) { r = g; break; } } }
       if (!r && m) r = u.shuffle(m.quiz.filter(x => !x.lvl || x.lvl === q.lvl || mode !== "exam")).find(ok) || null;
       if (!r && w) r = u.shuffle(C.questions.filter(x => x.world === w && x.lvl !== 2)).find(ok) || null;
-      if (r) { seen.add(Q.key(r)); seen.add("id:" + r.id); out.splice(Math.floor(Math.random() * (out.length + 1)), 0, r); }
+      if (r) { keep(r); out.splice(Math.floor(Math.random() * (out.length + 1)), 0, r); }
     });
     return out;
   };

@@ -332,7 +332,6 @@ AA.i18n.add("en", {
   "gx.wk": "Weekly challenges",
   "gx.ev": "Event: {t}",
   "gx.evNext": "Next event: {t}",
-  "gx.claim": { one: "{n} reward to claim", other: "{n} rewards to claim" },
   "gx.open": "See quests, challenges and chapters",
   "gx.miniS": "Two minutes to anchor vocabulary and reflexes, on the lessons you have read.",
   "gx.fightT": "Fights",

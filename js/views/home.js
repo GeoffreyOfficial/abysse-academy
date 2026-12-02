@@ -157,8 +157,8 @@
         </div>
         </div><aside class="col-side">
         <div class="section-title"><h3>${t("home.quests")} ${AA.helpBtn("quests")}</h3><a class="small" href="#/quests">${t("home.allQuests")}</a></div>
-        <section class="card">${G.todayQuests().map(q => { const [v, n] = G.cond(q.test), ok = v >= n, cl = S.claimed[u.today() + q.id], go = G.questGo(q.test);
-          return ok ? `<a class="dq done dq-go" href="#/quests"><span class="ck">${AA.icon("check")}</span><span><b class="small">${u.esc(q.t)}</b>${AA.ui.bar(1)}</span>${cl ? `<span class="chip ok">✓</span>` : `<span class="chip gold">${t("home.claim")}</span>`}</a>`
+        <section class="card">${G.todayQuests().map(q => { const [v, n] = G.cond(q.test), ok = v >= n, go = G.questGo(q.test);
+          return ok ? `<a class="dq done dq-go" href="#/quests"><span class="ck">${AA.icon("check")}</span><span><b class="small">${u.esc(q.t)}</b>${AA.ui.bar(1)}</span><span class="chip ok">✓ +20 XP</span></a>`
             : `<button class="dq dq-go" data-go="${u.esc(go || "")}"><span class="ck"></span><span><b class="small">${u.esc(q.t)}</b>${AA.ui.bar(v / n)}</span><span class="dq-do">${t("home.doIt")} ${AA.icon("next")}</span></button>`; }).join("")}
           ${ns ? `<a class="questline" href="#/quests"><span class="eyebrow">${t("home.questNow")}</span><b>${u.esc(ns.st.t)}</b><span class="small muted">${u.esc(ns.c.title)}</span></a>` : ""}</section>
         ${AA.weekCard ? AA.weekCard() : ""}

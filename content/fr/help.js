@@ -24,7 +24,7 @@
       html: `<p>Un mélange rapide de cartes, d’erreurs et de nouveautés, qui s’arrête tout seul au bout de 5 minutes. Idéal dans les transports ou en attendant le bateau.</p>` },
     quests: { t: "Les quêtes", ic: "flag", go: "quests", goL: "Voir mes quêtes",
       html: `<p><b>Quêtes du jour</b> : 3 petits objectifs qui changent chaque jour. <b>Touche une quête pour la faire</b> : l’appli t’emmène au bon endroit.</p>
-        <p>Quand la barre est pleine, va dans <b>Profil › Quêtes</b> et touche <b>+20 XP</b> pour récupérer ta récompense. Les 3 quêtes faites = bonus de 30 XP.</p>
+        <p>Quand la barre est pleine, les <b>20 XP</b> sont ajoutés tout de suite à ton total : rien à récupérer. Les 3 quêtes faites = bonus de 30 XP, crédité lui aussi automatiquement.</p>
         <p><b>Chapitres</b> : les grandes étapes de ton parcours (N2, RIFAP, Initiateur…), à finir sur plusieurs semaines.</p>` },
     streak: { t: "La flamme : ta série", ic: "flame", go: "daily", goL: "Garder ma série",
       html: `<p>La flamme compte les <b>jours d’affilée</b> où tu as répondu à au moins une question.</p><p>Un seul quiz, une seule carte ou la question du jour suffit à la garder allumée. Si tu sautes un jour, elle repart de zéro.</p>` },

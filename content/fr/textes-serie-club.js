@@ -51,7 +51,7 @@
     "gx.jumpA": "Aller à une famille de jeux",
     "gx.dayT": "Chaque jour", "gx.dayS": "Des petits objectifs qui changent chaque jour et chaque semaine, pour garder le rythme. Ils se remplissent tout seuls quand tu révises.",
     "gx.dq": "Quêtes du jour", "gx.wk": "Défis de la semaine", "gx.ev": "Événement : {t}", "gx.evNext": "Prochain événement : {t}",
-    "gx.claim": { one: "{n} récompense à récupérer", other: "{n} récompenses à récupérer" }, "gx.open": "Voir les quêtes, défis et chapitres",
+    "gx.open": "Voir les quêtes, défis et chapitres",
     "gx.miniS": "Deux minutes pour ancrer le vocabulaire et les réflexes, sur tes cours lus.",
     "gx.fightT": "Combats", "gx.fightS": "Chaque cours lu réveille un gardien ; tous les cours d’un niveau réveillent le boss final. Les questions viennent de ce que tu as lu.",
     "gx.moreT": "Aventures et collection", "gx.moreS": "Pour le plaisir : des plongées à choix où chaque décision compte, et un aquarium qui se remplit avec tes progrès.",

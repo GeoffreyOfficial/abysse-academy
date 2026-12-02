@@ -27,11 +27,10 @@
   wrap("story", (el, [id]) => { if (id) return; const b = u.$(".pagehead a.closebtn", el); if (b) b.setAttribute("href", "#/jeux"); });
 
   const daily = () => {
-    const s = S(), V19 = AA.v19, out = { dq: 0, dqn: 0, wk: 0, wkn: 0, ev: null, evNext: null, claim: 0 };
+    const s = S(), V19 = AA.v19, out = { dq: 0, dqn: 0, wk: 0, wkn: 0, ev: null, evNext: null };
     try { const dq = G.todayQuests(); out.dqn = dq.length; out.dq = dq.filter(q => { const [v, n] = G.cond(q.test); return v >= n; }).length; } catch (e) {}
     try { const ch = V19.weekChallenges(); out.wkn = ch.length; out.wk = ch.filter(c => V19.weekVal(c) >= c.n).length; } catch (e) {}
     try { out.ev = V19.events()[0] || null; if (out.ev) { const [v, n] = V19.evProgress(out.ev); out.evP = [v, n]; } else out.evNext = V19.nextEvent(); } catch (e) {}
-    try { out.claim = G.claimable0 ? G.claimable0() : 0; } catch (e) {}
     out.aq = Object.keys(s.aqua || {}).filter(id => C.creatures.some(c => c.id === id)).length; out.aqn = C.creatures.length;
     out.st = (C.stories || []).filter(x => (s.story[x.id] || {}).done).length; out.stn = (C.stories || []).length;
     return out;
@@ -45,7 +44,7 @@
       <nav class="gx-jump" aria-label="${t("gx.jumpA")}">${[["gxDay", "sun", "gx.dayT"], ["gxMini", "cards", "gm.minis"], ["gxFight", "swords", "gx.fightT"], ["gxMore", "fish", "gx.moreT"]].map(([id, ic, k]) => `<a class="chip" href="#${id}" data-gxj="${id}">${AA.icon(ic)} ${t(k)}</a>`).join("")}</nav>
       <div class="section-title" id="gxDay"><h3>${t("gx.dayT")}</h3>${AA.helpBtn("quests")}</div><p class="small muted gx-why">${t("gx.dayS")}</p>
       <a class="card gx-day" href="#/quests">${meter("sun", t("gx.dq"), d.dq, d.dqn)}${meter("trophy", t("gx.wk"), d.wk, d.wkn)}${evLine}
-        <span class="row between"><span class="small">${d.claim ? `<span class="chip gold">${t("gx.claim", { n: d.claim })}</span>` : t("gx.open")}</span>${AA.icon("next")}</span></a>
+        <span class="row between"><span class="small">${t("gx.open")}</span>${AA.icon("next")}</span></a>
       <div class="section-title" id="gxMini"><h3>${t("gm.minis")}</h3></div><p class="small muted gx-why">${t("gx.miniS")}</p>`);
     minis.insertAdjacentHTML("afterend", `<div class="section-title" id="gxFight"><h3>${t("gx.fightT")}</h3></div><p class="small muted gx-why">${t("gx.fightS")}</p>`);
     el.insertAdjacentHTML("beforeend", `<div class="section-title" id="gxMore"><h3>${t("gx.moreT")}</h3></div><p class="small muted gx-why">${t("gx.moreS")}</p>
@@ -55,17 +54,16 @@
       </div>`);
     u.$$("[data-gxj]", el).forEach(a => a.onclick = e => { e.preventDefault(); const x = document.getElementById(a.dataset.gxj); if (x) x.scrollIntoView({ behavior: "smooth", block: "start" }); });
   });
-  /* 2.12.1 : le compteur dit ce qu'il compte (avant, un « 2 » seul sous l'icône des Jeux). */
-  const claimChip = n => `<span class="chip gold gx-claim">${AA.icon("trophy")} ${t("gx.claim", { n })}</span>`;
+  /* 2.38.0 : plus de compteur « n récompenses à récupérer » : l'XP est créditée toute seule (xp-directe.js). */
   /* Entraîner : la carte d'entrée dit tout ce que contient l'espace Jeux. */
-  wrap("train", el => { const s = u.$(".gm-entry .small", el); if (s) s.textContent = t("gx.tileS"); const d = daily(), e = u.$(".gm-entry", el); const g = e && u.$(".grow", e); if (g && d.claim && !u.$(".gx-claim", e)) g.insertAdjacentHTML("beforeend", claimChip(d.claim)); });
+  wrap("train", el => { const s = u.$(".gm-entry .small", el); if (s) s.textContent = t("gx.tileS"); });
 
   /* Accueil : une seule petite carte, calme, en bas de la colonne. */
   wrap("home", el => {
     const side = u.$(".col-side", el); if (!side || u.$(".gx-home", el)) return;
     const d = daily();
     side.insertAdjacentHTML("beforeend", `<a class="card gx-home" href="#/jeux"><span class="medal">${AA.icon("swords")}</span><span class="grow"><b>${t("gx.homeT")}</b>
-      <span class="xs muted">${t("gx.homeS", { dq: d.dq, dqn: d.dqn, wk: d.wk, wkn: d.wkn })}${d.ev ? " · " + esc(d.ev.title) : ""}</span>${d.claim ? claimChip(d.claim) : ""}</span>${AA.icon("next")}</a>`);
+      <span class="xs muted">${t("gx.homeS", { dq: d.dq, dqn: d.dqn, wk: d.wk, wkn: d.wkn })}${d.ev ? " · " + esc(d.ev.title) : ""}</span></span>${AA.icon("next")}</a>`);
   });
 
   /* ---------- Visite guidée ---------- */

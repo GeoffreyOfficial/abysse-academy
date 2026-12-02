@@ -10249,7 +10249,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     daily: { t: "Today's dive", goL: "Start today's dive", html: `<p>A set of <b>10 questions picked for you</b>: your recent mistakes, your doubts, your weakest theme, some old reminders and 2 calculations.</p><p>Do it once a day: it is the most effective way to progress (+30 XP the first time).</p>` },
     five: { t: "5-minute mode", goL: "Start 5 minutes", html: `<p>A quick mix of cards, mistakes and new material that stops by itself after 5 minutes. Ideal on the commute or while waiting for the boat.</p>` },
     quests: { t: "Quests", goL: "See my quests", html: `<p><b>Daily quests</b>: 3 small goals that change every day. <b>Tap a quest to do it</b>: the app takes you to the right place.</p>
-        <p>When the bar is full, go to <b>Profile › Quests</b> and tap <b>+20 XP</b> to collect your reward. All 3 quests done = a 30 XP bonus.</p>
+        <p>When the bar is full, the <b>20 XP</b> are added to your total straight away: nothing to collect. All 3 quests done = a 30 XP bonus, also credited automatically.</p>
         <p><b>Chapters</b>: the big stages of your path (N2, RIFAP, Initiator…), to finish over several weeks.</p>` },
     streak: { t: "The flame: your streak", goL: "Keep my streak", html: `<p>The flame counts the <b>days in a row</b> on which you answered at least one question.</p><p>A single quiz, a single card or the question of the day is enough to keep it alight. If you skip a day, it starts again from zero.</p>` },
     xp: { t: "The bolt: your experience points (XP)", goL: "See my level", html: `<p>XP rewards what you <b>learn</b>, not the number of clicks: redoing the same quiz ten times on the same day earns almost nothing.</p>
@@ -13223,7 +13223,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.37.3";
+  AA.VERSION = "2.38.0";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -15553,8 +15553,8 @@ AA.content.mixEN = (id, q, ch, e) => {
         </div>
         </div><aside class="col-side">
         <div class="section-title"><h3>${t("home.quests")} ${AA.helpBtn("quests")}</h3><a class="small" href="#/quests">${t("home.allQuests")}</a></div>
-        <section class="card">${G.todayQuests().map(q => { const [v, n] = G.cond(q.test), ok = v >= n, cl = S.claimed[u.today() + q.id], go = G.questGo(q.test);
-          return ok ? `<a class="dq done dq-go" href="#/quests"><span class="ck">${AA.icon("check")}</span><span><b class="small">${u.esc(q.t)}</b>${AA.ui.bar(1)}</span>${cl ? `<span class="chip ok">✓</span>` : `<span class="chip gold">${t("home.claim")}</span>`}</a>`
+        <section class="card">${G.todayQuests().map(q => { const [v, n] = G.cond(q.test), ok = v >= n, go = G.questGo(q.test);
+          return ok ? `<a class="dq done dq-go" href="#/quests"><span class="ck">${AA.icon("check")}</span><span><b class="small">${u.esc(q.t)}</b>${AA.ui.bar(1)}</span><span class="chip ok">✓ +20 XP</span></a>`
             : `<button class="dq dq-go" data-go="${u.esc(go || "")}"><span class="ck"></span><span><b class="small">${u.esc(q.t)}</b>${AA.ui.bar(v / n)}</span><span class="dq-do">${t("home.doIt")} ${AA.icon("next")}</span></button>`; }).join("")}
           ${ns ? `<a class="questline" href="#/quests"><span class="eyebrow">${t("home.questNow")}</span><b>${u.esc(ns.st.t)}</b><span class="small muted">${u.esc(ns.c.title)}</span></a>` : ""}</section>
         ${AA.weekCard ? AA.weekCard() : ""}
@@ -15884,22 +15884,51 @@ AA.content.mixEN = (id, q, ch, e) => {
 
   /* 2.7.1 · Jamais deux fois la même question dans une série : même identifiant, même énoncé
      (doublons du contenu) ou même calcul généré (mêmes chiffres changés). Les places libérées
-     sont reprises par d'autres questions du même thème, puis du même niveau. */
+     sont reprises par d'autres questions du même thème, puis du même niveau.
+     2.38.0 · Aussi jamais deux « jumelles » : une question devenue « Vrai ou faux » compte comme
+     sa question d'origine, et deux énoncés presque identiques (mêmes mots, chiffres différents :
+     un calcul tiré au hasard et la même question du cours, « Ballon de 2 L… » / « Ballon de 5 L… »)
+     ou de même bonne réponse avec des mots proches ne sortent pas ensemble. */
   const normQ = s => String(s || "").replace(/<[^>]+>/g, " ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-  Q.key = q => q.gen ? "gen:" + q.gen : q.proc ? "proc:" + q.id : "q:" + normQ(q.q).replace(/\d+/g, "#");
+  const baseQ = q => (q && q.vf && C.qById[q.vf]) || q;
+  Q.key = q => { q = baseQ(q); return q.gen ? "gen:" + q.gen : q.proc ? "proc:" + q.id : "q:" + normQ(q.q).replace(/\d+/g, "#"); };
+  const STOPW = new Set("les des une un le la de du et en au aux est que qui quoi on il elle se sa son ses ce ces par sur pour dans avec plus moins tu te ton ta tes ne pas ou the of and to in is for with what your you are".split(" "));
+  const WC = new WeakMap();
+  Q.words = q => {
+    q = baseQ(q); if (!q || typeof q !== "object") return new Set();
+    let w = WC.get(q); if (w) return w;
+    w = new Set(String(q.q || "").replace(/<[^>]+>/g, " ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\d+([.,]\d+)?/g, "#")
+      .split(/[^a-z#]+/).filter(x => x.length >= 3 && !STOPW.has(x)).map(x => x.slice(0, 6)));
+    WC.set(q, w); return w;
+  };
+  const answerOf = q => { q = baseQ(q); const c = q && Array.isArray(q.c) && typeof q.a === "number" ? q.c[q.a] : ""; return normQ(c); };
+  /* Deux questions jumelles : énoncés à 75 % identiques (chiffres masqués), ou à 45 % avec la même bonne réponse. */
+  Q.twin = (a, b) => {
+    if (!a || !b || a.proc || b.proc) return false;
+    const A = Q.words(a), B = Q.words(b); if (A.size < 2 || B.size < 2) return false;
+    let n = 0; A.forEach(w => B.has(w) && n++); const j = n / (A.size + B.size - n);
+    if (j >= .75) return true;
+    const ra = answerOf(a); return j >= .45 && !!ra && ra === answerOf(b);
+  };
+  /* Les paires jumelles d'une liste (pour les tests). */
+  Q.twinsIn = qs => { const out = []; qs.forEach((a, i) => qs.slice(i + 1).forEach(b => { if (Q.key(a) === Q.key(b) || baseQ(a).id === baseQ(b).id || Q.twin(a, b)) out.push([a.id, b.id]); })); return out; };
+  /* Duels : même liste des deux côtés, on ne retire que les vrais doublons. */
+  const EXACT = ["errors", "srs", "duel", "rduel", "pc"];
   Q.uniq = (qs, mode, opts) => {
     if (mode === "gen" || mode === "apnee") return qs; /* calculs à la chaîne : même méthode, chiffres neufs, voulu */
-    const seen = new Set(), out = [], lost = [];
-    qs.forEach(q => { const k = Q.key(q); if (seen.has(k) || seen.has("id:" + q.id)) lost.push(q); else { seen.add(k); seen.add("id:" + q.id); out.push(q); } });
-    if (!lost.length || ["errors", "srs", "duel", "rduel", "pc"].includes(mode)) return out;
-    const ok = q => { const T = AA.tutor; return !seen.has(Q.key(q)) && !seen.has("id:" + q.id) && q.c && q.c.length > 1 && (!T || !T.qOk || ["place"].includes(mode) || T.qOk(q)); };
+    const seen = new Set(), out = [], lost = [], twins = !EXACT.includes(mode);
+    const clash = q => seen.has(Q.key(q)) || seen.has("id:" + baseQ(q).id) || (twins && out.some(k => Q.twin(k, q)));
+    const keep = q => { seen.add(Q.key(q)); seen.add("id:" + baseQ(q).id); };
+    qs.forEach(q => { if (clash(q)) lost.push(q); else { keep(q); out.push(q); } });
+    if (!lost.length || !twins) return out;
+    const ok = q => { const T = AA.tutor; return !clash(q) && q.c && q.c.length > 1 && (!T || !T.qOk || ["place"].includes(mode) || T.qOk(q)); };
     lost.forEach(q => {
       const m = C.byId[q.m], w = m && m.world;
       let r = null;
-      if (q.gen && w) { const k = u.shuffle(G.genKeys().filter(k => C.generators[k].m && C.byId[C.generators[k].m] && C.byId[C.generators[k].m].world === w && !seen.has("gen:" + k)))[0]; r = k ? G.gen(k) : null; }
+      if (q.gen && w) { for (const k of u.shuffle(G.genKeys().filter(k => C.generators[k].m && C.byId[C.generators[k].m] && C.byId[C.generators[k].m].world === w && !seen.has("gen:" + k)))) { const g = G.gen(k); if (g && ok(g)) { r = g; break; } } }
       if (!r && m) r = u.shuffle(m.quiz.filter(x => !x.lvl || x.lvl === q.lvl || mode !== "exam")).find(ok) || null;
       if (!r && w) r = u.shuffle(C.questions.filter(x => x.world === w && x.lvl !== 2)).find(ok) || null;
-      if (r) { seen.add(Q.key(r)); seen.add("id:" + r.id); out.splice(Math.floor(Math.random() * (out.length + 1)), 0, r); }
+      if (r) { keep(r); out.splice(Math.floor(Math.random() * (out.length + 1)), 0, r); }
     });
     return out;
   };
@@ -16835,7 +16864,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     render(el) {
       const S = AA.S, lv = G.levelOf(S.xp), got = C.badges.filter(b => S.badges[b.id]).length;
       const tot = Object.values(S.stats).reduce((a, v) => [a[0] + v.n, a[1] + v.ok], [0, 0]);
-      const weak = G.weakModules(3), claim = G.claimable();
+      const weak = G.weakModules(3);
       const name = S.profile.name || t("home.diver");
       el.innerHTML = `
         <section class="profile"><button class="ava-btn" id="avedit" aria-label="${t("ava.change")}">${AA.avatar.mine("lg")}<span class="ava-pen">${AA.icon("edit")}</span></button><div class="stack" style="gap:6px">
@@ -16852,7 +16881,7 @@ AA.content.mixEN = (id, q, ch, e) => {
           ${ui.tile("niveaux", "sparkle", "var(--world-dec)", t("lg.title"), t("lg.tileS"))}
           ${ui.tile("cursus", "layers", "var(--world-n3)", t("cur.title"), t("cur.tileS"))}
           ${ui.tile("parcours", "compass", "var(--accent)", t("path.title"), AA.path.summary())}
-          ${ui.tile("quests", "flag", "var(--gold)", t("prof.quests"), t("prof.questsS"), claim ? [t("prof.claim", { n: claim }), "gold"] : null)}
+          ${ui.tile("quests", "flag", "var(--gold)", t("prof.quests"), t("prof.questsS"))}
           ${ui.tile("club", "users", "var(--primary)", t("prof.club"), t("prof.clubS"))}
           ${ui.tile("aquarium", "fish", "var(--primary)", t("aqua.title"), t("home.aquaS", { n: Object.keys(S.aqua).length, tot: C.creatures.length }))}
           ${ui.tile("reports", "flag", "var(--accent)", t("rep.list"), (S.reports || []).length ? t("rep.n", { n: S.reports.length }) : t("rep.tileS"), (S.reports || []).length ? [String(S.reports.length), "warn"] : null)}
@@ -16886,14 +16915,14 @@ AA.content.mixEN = (id, q, ch, e) => {
     render(el) {
       const S = AA.S, today = u.today(), dq = G.todayQuests();
       let all = true;
-      const dqh = dq.map(q => { const [v, n] = G.cond(q.test), done = v >= n, key = today + q.id, cl = S.claimed[key]; if (!done) all = false;
+      /* 2.38.0 : l'XP est créditée toute seule (js/views/xp-directe.js), plus de bouton « +20 XP » à toucher. */
+      const dqh = dq.map(q => { const [v, n] = G.cond(q.test), done = v >= n; if (!done) all = false;
         if (!done) return `<button class="dq dq-go" data-go="${u.esc(G.questGo(q.test) || "daily")}"><span class="ck"></span><span><b class="small">${u.esc(q.t)}</b>${ui.bar(v / n, "var(--gold)")}<span class="xs muted mono">${Math.min(v, n)}/${n}</span></span><span class="dq-do">${t("home.doIt")} ${AA.icon("next")}</span></button>`;
-        return `<div class="dq done"><span class="ck">${AA.icon("check")}</span><span><b class="small">${u.esc(q.t)}</b>${ui.bar(1, "var(--gold)")}</span>${cl ? `<span class="chip ok">✓</span>` : `<button class="btn gold sm" data-claim="${key}" data-xp="20">+20 XP</button>`}</div>`; }).join("");
-      const bk = today + "bonus";
+        return `<div class="dq done"><span class="ck">${AA.icon("check")}</span><span><b class="small">${u.esc(q.t)}</b>${ui.bar(1, "var(--gold)")}</span><span class="chip ok">✓ +20 XP</span></div>`; }).join("");
       el.innerHTML = `${ui.head(t("prof.quests"), "profile", AA.helpBtn("quests"))}${ui.intro("quests")}${AA.weekSection ? AA.weekSection() + `<div style="height:var(--sp-4)"></div>` : ""}
         <section class="card"><div class="row" style="gap:var(--sp-3)"><span class="medal">${AA.icon("sun")}</span><div class="grow"><h3>${t("quests.daily")}</h3><p class="small muted" style="margin:0">${t("quests.dailyS")}</p></div></div>
           <div style="margin-top:var(--sp-3)">${dqh}</div>
-          ${all ? (S.claimed[bk] ? `<p class="small muted">${t("quests.bonusDone")}</p>` : `<button class="btn block" data-claim="${bk}" data-xp="30" style="margin-top:var(--sp-3)">${t("quests.bonus")}</button>`) : ""}</section>
+          <p class="small muted" style="margin:var(--sp-3) 0 0">${all ? t("quests.bonusDone") : t("quests.bonus")}</p></section>
         ${C.chapters.map(c => {
           const steps = c.steps.map((st, k) => ({ st, k, done: c.real ? !!S.real[c.id + k] : G.met(st.test) })), nd = steps.filter(x => x.done).length;
           return `<section class="card" style="margin-top:var(--sp-4)"><div class="row between"><h3 style="color:var(${c.color})">${u.esc(c.title)}</h3><span class="chip">${nd} / ${steps.length}</span></div>
@@ -16903,9 +16932,8 @@ AA.content.mixEN = (id, q, ch, e) => {
               const [v, n] = G.cond(st.test);
               const go = !done && G.questGo(st.test);
               if (go) return `<button class="dq dq-go" data-go="${u.esc(go)}"><span class="ck"></span><span><b class="small">${u.esc(st.t)}</b>${n > 1 ? `<span class="xs muted mono"> ${Math.min(v, n)}/${n}</span>` : ""}</span><span class="dq-do"><span class="chip">${st.xp} XP</span>${AA.icon("next")}</span></button>`;
-              return `<div class="dq ${done ? "done" : ""}"><span class="ck">${done ? AA.icon("check") : ""}</span><span><b class="small">${u.esc(st.t)}</b>${!done && n > 1 ? `<span class="xs muted mono"> ${Math.min(v, n)}/${n}</span>` : ""}</span>${S.claimed[key] ? `<span class="chip ok">✓</span>` : done ? `<button class="btn gold sm" data-claim="${key}" data-xp="${st.xp}">+${st.xp} XP</button>` : `<span class="chip">${st.xp} XP</span>`}</div>`; }).join("")}</div>
+              return `<div class="dq ${done ? "done" : ""}"><span class="ck">${done ? AA.icon("check") : ""}</span><span><b class="small">${u.esc(st.t)}</b>${!done && n > 1 ? `<span class="xs muted mono"> ${Math.min(v, n)}/${n}</span>` : ""}</span>${done ? `<span class="chip ok">✓ +${st.xp} XP</span>` : `<span class="chip">${st.xp} XP</span>`}</div>`; }).join("")}</div>
             ${c.real ? `<p class="xs muted" style="margin-top:8px">${t("quests.realNote")}</p>` : ""}</section>`; }).join("")}`;
-      u.$$("[data-claim]", el).forEach(b => b.onclick = () => { S.claimed[b.dataset.claim] = 1; AA.store.save(); fx.sfx.badge(); fx.buzz([20, 30, 20]); G.addXp(+b.dataset.xp, b); fx.burstAt(b, 24, "rgba(255,200,87,.9)"); G.checkBadges(); setTimeout(AA.router.refresh, 450); });
       u.$$("[data-go]", el).forEach(b => b.onclick = () => { fx.sfx.tap(); AA.goTo(b.dataset.go); });
       u.$$("[data-real]", el).forEach(cb => cb.onchange = () => { S.real[cb.dataset.real] = cb.checked ? today : 0; AA.store.save(); if (cb.checked) { fx.sfx.up(); fx.burst(innerWidth / 2, innerHeight / 2, 50, "rgba(255,200,87,.9)"); fx.toast(t("quests.realT"), t("quests.realS"), "flag"); } AA.router.refresh(); });
     }
@@ -19232,7 +19260,7 @@ AA.content.mixEN = (id, q, ch, e) => {
      ===================================================================== */
   const chLine = (ch, full) => {
     const w = V.week(), v = Math.min(V.weekVal(ch), ch.n), done = v >= ch.n, got = w.got[ch.id];
-    const right = got ? `<span class="chip ok">✓</span>` : done ? (full ? `<button class="btn gold sm" data-wclaim="${ch.id}">+50 XP</button>` : `<span class="chip gold">${t("wk.claim")}</span>`) : `<span class="xs muted mono">${v}/${ch.n}</span>`;
+    const right = got || done ? `<span class="chip ok">✓ +50 XP</span>` : `<span class="xs muted mono">${v}/${ch.n}</span>`;
     return `<div class="wk-ch ${done ? "done" : ""}"><span class="wk-ic">${AA.icon(done ? "check" : ch.ic || "target")}</span><span class="wk-tx"><b class="small">${u.esc(ch.t)}</b>${ui.bar(v / ch.n, "var(--gold)")}</span>${right}${full && !done && ch.go ? `<button class="btn ghost sm" data-wgo="${u.esc(ch.go)}" aria-label="${t("home.doIt")}">${AA.icon("next")}</button>` : ""}</div>`;
   };
   const evCard = (full) => {
@@ -19241,7 +19269,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     const [v, n] = V.evProgress(e), done = v >= n, s = evState(e), left = daysLeft(e);
     return `<section class="card ev-card" style="--ec:var(${e.color || "--primary"})"><div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal ev-medal">${AA.icon(e.ic)}</span><div class="grow"><p class="eyebrow">${t("ev.now")} · ${t(left > 1 ? "ev.left" : "ev.last", { n: left })}</p><h3>${u.esc(e.title)}</h3></div></div>
       <p class="small" style="margin:var(--sp-2) 0">${u.esc(e.text)}</p>${ui.bar(v / n, `var(${e.color || "--primary"})`)}
-      <div class="row between" style="margin-top:6px"><span class="xs muted mono">${v}/${n}</span>${s.got ? `<span class="chip ok">${t("ev.done")}</span>` : done ? (full ? `<button class="btn gold sm" data-evclaim="${e.id}">+${e.xp} XP</button>` : `<a class="chip gold" href="#/quests">${t("wk.claim")}</a>`) : `<span class="chip">+${e.xp} XP</span>`}</div></section>`;
+      <div class="row between" style="margin-top:6px"><span class="xs muted mono">${v}/${n}</span>${s.got || done ? `<span class="chip ok">${t("ev.done")} · +${e.xp} XP</span>` : `<span class="chip">+${e.xp} XP</span>`}</div></section>`;
   };
   const evDate = mmdd => { const [m, d] = mmdd.split("-").map(Number); return new Date(2000, m - 1, d).toLocaleDateString(AA.i18n ? AA.i18n.locale : "fr-FR", { day: "numeric", month: "long" }); };
   AA.weekCard = () => {
@@ -19254,26 +19282,27 @@ AA.content.mixEN = (id, q, ch, e) => {
     const chs = V.weekChallenges(), w = V.week(), all = chs.every(c => V.weekVal(c) >= c.n);
     return `<section class="card wk-full"><div class="row" style="gap:var(--sp-3)"><span class="medal">${AA.icon("trophy")}</span><div class="grow"><h3>${t("wk.title")}</h3><p class="small muted" style="margin:0">${t("wk.sub", { n: 7 - ((new Date().getDay() + 6) % 7) })}</p></div></div>
       <div class="stack" style="margin-top:var(--sp-3);gap:var(--sp-2)">${chs.map(c => chLine(c, true)).join("")}</div>
-      ${all ? (w.got.all ? `<p class="small muted">${t("wk.allDone")}</p>` : `<button class="btn block" data-wclaim="all" style="margin-top:var(--sp-3)">${AA.icon("trophy")} ${t("wk.bonus")}</button>`) : `<p class="xs muted" style="margin:var(--sp-2) 0 0">${t("wk.bonusS")}</p>`}</section>
+      ${all ? `<p class="small muted">${t("wk.allDone")}</p>` : `<p class="xs muted" style="margin:var(--sp-2) 0 0">${t("wk.bonusS")}</p>`}</section>
       <div style="margin-top:var(--sp-4)">${evCard(true)}</div>`;
   };
-  /* Réclamer : délégation globale (accueil et quêtes). */
+  /* 2.38.0 : plus rien à « récupérer ». Dès qu'un défi ou un événement est fini, son XP est créditée
+     une seule fois (got = date du jour), appelée par AA.game.autoClaim (js/views/xp-directe.js).
+     Renvoie [{ t: libellé, xp }]. Les anciennes sauvegardes avec des défis finis non récupérés
+     sont créditées au premier lancement. */
+  V.autoClaim = () => {
+    const out = [], v = st();
+    V.events().forEach(ev => {
+      const s = evState(ev), [p, n] = V.evProgress(ev);
+      if (!s.got && p >= n) { s.got = u.today(); v.events++; giveXp(ev.xp); out.push({ t: ev.title, xp: ev.xp }); }
+    });
+    const w = V.week(), chs = V.weekChallenges();
+    chs.forEach(ch => { if (!w.got[ch.id] && V.weekVal(ch) >= ch.n) { w.got[ch.id] = u.today(); giveXp(50); out.push({ t: ch.t, xp: 50 }); } });
+    if (chs.length && !w.got.all && chs.every(c => V.weekVal(c) >= c.n)) { w.got.all = u.today(); v.weeks++; giveXp(100); out.push({ t: t("wk.allDone"), xp: 100 }); }
+    return out;
+  };
   document.addEventListener("click", e => {
-    const b = e.target.closest("[data-wclaim],[data-evclaim],[data-wgo]"); if (!b) return;
-    e.preventDefault();
-    if (b.dataset.wgo) { fx.sfx.tap(); AA.goTo(b.dataset.wgo); return; }
-    const v = st();
-    if (b.dataset.evclaim) {
-      const ev = V.events().find(x => x.id === b.dataset.evclaim); if (!ev) return;
-      const s = evState(ev), [p, n] = V.evProgress(ev); if (s.got || p < n) return;
-      s.got = u.today(); v.events++; giveXp(ev.xp, b);
-    } else {
-      const w = V.week(), id = b.dataset.wclaim, chs = V.weekChallenges();
-      if (w.got[id]) return;
-      if (id === "all") { if (!chs.every(c => V.weekVal(c) >= c.n)) return; w.got.all = u.today(); v.weeks++; giveXp(100, b); }
-      else { const ch = chs.find(c => c.id === id); if (!ch || V.weekVal(ch) < ch.n) return; w.got[id] = u.today(); giveXp(50, b); }
-    }
-    AA.store.save(); fx.sfx.badge(); fx.buzz([20, 30, 20]); fx.burstAt(b, 24, "rgba(255,200,87,.9)"); G.checkBadges(); setTimeout(AA.router.refresh, 450);
+    const b = e.target.closest("[data-wgo]"); if (!b) return;
+    e.preventDefault(); fx.sfx.tap(); AA.goTo(b.dataset.wgo);
   });
 
   /* =====================================================================
@@ -21955,11 +21984,10 @@ AA.content.mixEN = (id, q, ch, e) => {
   wrap("story", (el, [id]) => { if (id) return; const b = u.$(".pagehead a.closebtn", el); if (b) b.setAttribute("href", "#/jeux"); });
 
   const daily = () => {
-    const s = S(), V19 = AA.v19, out = { dq: 0, dqn: 0, wk: 0, wkn: 0, ev: null, evNext: null, claim: 0 };
+    const s = S(), V19 = AA.v19, out = { dq: 0, dqn: 0, wk: 0, wkn: 0, ev: null, evNext: null };
     try { const dq = G.todayQuests(); out.dqn = dq.length; out.dq = dq.filter(q => { const [v, n] = G.cond(q.test); return v >= n; }).length; } catch (e) {}
     try { const ch = V19.weekChallenges(); out.wkn = ch.length; out.wk = ch.filter(c => V19.weekVal(c) >= c.n).length; } catch (e) {}
     try { out.ev = V19.events()[0] || null; if (out.ev) { const [v, n] = V19.evProgress(out.ev); out.evP = [v, n]; } else out.evNext = V19.nextEvent(); } catch (e) {}
-    try { out.claim = G.claimable0 ? G.claimable0() : 0; } catch (e) {}
     out.aq = Object.keys(s.aqua || {}).filter(id => C.creatures.some(c => c.id === id)).length; out.aqn = C.creatures.length;
     out.st = (C.stories || []).filter(x => (s.story[x.id] || {}).done).length; out.stn = (C.stories || []).length;
     return out;
@@ -21973,7 +22001,7 @@ AA.content.mixEN = (id, q, ch, e) => {
       <nav class="gx-jump" aria-label="${t("gx.jumpA")}">${[["gxDay", "sun", "gx.dayT"], ["gxMini", "cards", "gm.minis"], ["gxFight", "swords", "gx.fightT"], ["gxMore", "fish", "gx.moreT"]].map(([id, ic, k]) => `<a class="chip" href="#${id}" data-gxj="${id}">${AA.icon(ic)} ${t(k)}</a>`).join("")}</nav>
       <div class="section-title" id="gxDay"><h3>${t("gx.dayT")}</h3>${AA.helpBtn("quests")}</div><p class="small muted gx-why">${t("gx.dayS")}</p>
       <a class="card gx-day" href="#/quests">${meter("sun", t("gx.dq"), d.dq, d.dqn)}${meter("trophy", t("gx.wk"), d.wk, d.wkn)}${evLine}
-        <span class="row between"><span class="small">${d.claim ? `<span class="chip gold">${t("gx.claim", { n: d.claim })}</span>` : t("gx.open")}</span>${AA.icon("next")}</span></a>
+        <span class="row between"><span class="small">${t("gx.open")}</span>${AA.icon("next")}</span></a>
       <div class="section-title" id="gxMini"><h3>${t("gm.minis")}</h3></div><p class="small muted gx-why">${t("gx.miniS")}</p>`);
     minis.insertAdjacentHTML("afterend", `<div class="section-title" id="gxFight"><h3>${t("gx.fightT")}</h3></div><p class="small muted gx-why">${t("gx.fightS")}</p>`);
     el.insertAdjacentHTML("beforeend", `<div class="section-title" id="gxMore"><h3>${t("gx.moreT")}</h3></div><p class="small muted gx-why">${t("gx.moreS")}</p>
@@ -21983,17 +22011,16 @@ AA.content.mixEN = (id, q, ch, e) => {
       </div>`);
     u.$$("[data-gxj]", el).forEach(a => a.onclick = e => { e.preventDefault(); const x = document.getElementById(a.dataset.gxj); if (x) x.scrollIntoView({ behavior: "smooth", block: "start" }); });
   });
-  /* 2.12.1 : le compteur dit ce qu'il compte (avant, un « 2 » seul sous l'icône des Jeux). */
-  const claimChip = n => `<span class="chip gold gx-claim">${AA.icon("trophy")} ${t("gx.claim", { n })}</span>`;
+  /* 2.38.0 : plus de compteur « n récompenses à récupérer » : l'XP est créditée toute seule (xp-directe.js). */
   /* Entraîner : la carte d'entrée dit tout ce que contient l'espace Jeux. */
-  wrap("train", el => { const s = u.$(".gm-entry .small", el); if (s) s.textContent = t("gx.tileS"); const d = daily(), e = u.$(".gm-entry", el); const g = e && u.$(".grow", e); if (g && d.claim && !u.$(".gx-claim", e)) g.insertAdjacentHTML("beforeend", claimChip(d.claim)); });
+  wrap("train", el => { const s = u.$(".gm-entry .small", el); if (s) s.textContent = t("gx.tileS"); });
 
   /* Accueil : une seule petite carte, calme, en bas de la colonne. */
   wrap("home", el => {
     const side = u.$(".col-side", el); if (!side || u.$(".gx-home", el)) return;
     const d = daily();
     side.insertAdjacentHTML("beforeend", `<a class="card gx-home" href="#/jeux"><span class="medal">${AA.icon("swords")}</span><span class="grow"><b>${t("gx.homeT")}</b>
-      <span class="xs muted">${t("gx.homeS", { dq: d.dq, dqn: d.dqn, wk: d.wk, wkn: d.wkn })}${d.ev ? " · " + esc(d.ev.title) : ""}</span>${d.claim ? claimChip(d.claim) : ""}</span>${AA.icon("next")}</a>`);
+      <span class="xs muted">${t("gx.homeS", { dq: d.dq, dqn: d.dqn, wk: d.wk, wkn: d.wkn })}${d.ev ? " · " + esc(d.ev.title) : ""}</span></span>${AA.icon("next")}</a>`);
   });
 
   /* ---------- Visite guidée ---------- */
@@ -28200,6 +28227,70 @@ AA.content.mixEN = (id, q, ch, e) => {
   });
 })();
 
+/* js/views/xp-directe.js */
+/* =====================================================================
+   Abysse Academy 2.38.0 · l'XP tout de suite, plus rien à « récupérer »
+   Avant, une quête du jour, une étape de chapitre, un défi de la semaine
+   ou un événement fini attendait un bouton « +20 XP » / « Récupérer ».
+   Maintenant l'XP est créditée dès que l'objectif est atteint :
+   - AA.game.autoClaim() : crédite tout ce qui est fini et pas encore
+     crédité (marques S.claimed pour les quêtes et chapitres, v19.week.got
+     et v19.ev[…].got pour les défis et événements), une seule fois.
+     Renvoie l'XP créditée. Un petit message dit ce qui a rapporté.
+   - Lancé après chaque sauvegarde (réponse, fin de série, lecture…) et au
+     démarrage : les récompenses restées en attente dans une ancienne
+     sauvegarde sont créditées une fois, sans doublon (mêmes marques).
+   - AA.game.claimable() vaut toujours 0 : plus de pastille ni de compteur.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, u = AA.u, t = AA.t, C = AA.content, G = AA.game, fx = AA.fx;
+  const S = () => AA.S;
+
+  /* Quêtes du jour (+20, bonus +30 pour les trois) et étapes des chapitres. */
+  const quests = () => {
+    const s = S(), out = [], day = u.today();
+    if (!s.claimed || typeof s.claimed !== "object") s.claimed = {};
+    const give = (key, xp, label) => { s.claimed[key] = 1; G.addXp(xp); out.push({ t: label, xp }); };
+    const dq = G.todayQuests();
+    dq.forEach(q => { if (!s.claimed[day + q.id] && G.met(q.test)) give(day + q.id, 20, q.t); });
+    if (dq.length && !s.claimed[day + "bonus"] && dq.every(q => G.met(q.test))) give(day + "bonus", 30, t("xpd.bonus"));
+    C.chapters.forEach(c => { if (!c.real) c.steps.forEach((st, k) => { if (!s.claimed[c.id + k] && G.met(st.test)) give(c.id + k, st.xp, st.t); }); });
+    return out;
+  };
+
+  let busy = false;
+  G.autoClaim = () => {
+    if (busy || !AA.S || !AA.S.profile || !AA.S.profile.onboarded) return 0;
+    busy = true;
+    const got = [];
+    try {
+      /* Une XP créditée peut finir un autre objectif (« gagner 300 XP ») : on refait un tour, 4 au plus. */
+      for (let i = 0; i < 4; i++) {
+        const n = got.length;
+        try { got.push(...quests()); } catch (e) { console.error(e); }
+        try { if (AA.v19 && AA.v19.autoClaim) got.push(...AA.v19.autoClaim()); } catch (e) { console.error(e); }
+        if (got.length === n) break;
+      }
+    } finally { busy = false; }
+    if (!got.length) return 0;
+    const xp = got.reduce((a, g) => a + g.xp, 0);
+    AA.store.save();
+    try { G.checkBadges(); } catch (e) {}
+    const names = got.slice(0, 2).map(g => g.t).join(" · ") + (got.length > 2 ? " · " + t("xpd.more", { n: got.length - 2 }) : "");
+    try { fx.sfx.badge(); fx.toast(t("xpd.toast", { n: xp }), names, "trophy"); } catch (e) {}
+    try { AA.ui.hud(); } catch (e) {}
+    return xp;
+  };
+  G.claimable = G.claimable0 = () => 0;
+
+  /* Après chaque sauvegarde (hors de celle qu'on fait nous-mêmes) et au démarrage. */
+  let timer = 0;
+  const later = () => { if (busy) return; clearTimeout(timer); timer = setTimeout(G.autoClaim, 60); };
+  if (AA.store.onSave) AA.store.onSave(later);
+  setTimeout(later, 0);
+})();
+
 /* locales/fr.js */
 /* =====================================================================
    Abysse Academy · textes de l'interface en français
@@ -28378,13 +28469,14 @@ AA.i18n.add("fr", {
   /* Profil */
   "prof.level": "Niveau {l} · {rank}", "prof.toNext": "{n} XP avant le niveau suivant",
   "prof.acc": "réussite sur {n} réponses", "prof.streak": "jours d’affilée", "prof.bestExam": "meilleur examen /20",
-  "prof.quests": "Quêtes", "prof.questsS": "Chapitres et quêtes du jour", "prof.claim": "{n} à récupérer",
+  "prof.quests": "Quêtes", "prof.questsS": "Chapitres et quêtes du jour",
   "prof.club": "Club", "prof.clubS": "Duel et partage de score",
   "prof.weak": "Tes points faibles", "prof.byModule": "Par thème", "prof.byModuleS": "barre : questions réussies · % : réussite globale",
   "prof.exams": "Examens blancs", "prof.noExam": "Pas encore d’examen. La ligne verte marquera 15/20.", "prof.examChart": "Notes des examens blancs", "prof.examLine": "Ligne verte : 15/20.",
   "prof.trophies": "Trophées", "prof.path": "Ton parcours",
   "quests.daily": "Quêtes du jour", "quests.dailyS": "Nouvelles chaque jour. 20 XP chacune, 30 XP de bonus pour les trois.",
-  "quests.bonus": "Bonus des 3 quêtes : +30 XP", "quests.bonusDone": "Bonus du jour récupéré.",
+  "quests.bonus": "Bonus des 3 quêtes : +30 XP", "quests.bonusDone": "Bonus des 3 quêtes : +30 XP crédités.",
+  "xpd.toast": "+{n} XP crédités", "xpd.bonus": "Les 3 quêtes du jour", "xpd.more": { one: "{n} autre", other: "{n} autres" },
   "quests.realNote": "Coche seulement ce que tu as vraiment obtenu. Le parcours exact vers E2 est à confirmer avec ton club.",
   "quests.realT": "Bravo !", "quests.realS": "Étape réelle franchie.",
   "club.duelS": "Deux plongeurs, un téléphone, les mêmes 8 questions. Le meilleur score gagne, le plus rapide départage.",
@@ -28643,7 +28735,7 @@ AA.i18n.add("fr", {
   "hud.xpT": "{xp} XP", "hud.xpLvl": "Niveau de joueur {l} · {rank}", "hud.earn": "Gagner des XP maintenant", "hud.seeProfile": "Voir mon profil",
   "hud.streakT": "Série : {n} jour(s)", "hud.streakOk": "Ta flamme est allumée aujourd’hui. Reviens demain pour la garder !",
   "hud.streakTodo": "Pas encore joué aujourd’hui : une seule question suffit à garder ta flamme.", "hud.last14": "Tes 14 derniers jours", "hud.keep": "5 minutes pour garder ma flamme",
-  "home.claim": "Récupérer", "home.doIt": "Faire", "home.whatFlash": "Flashcards ? C’est quoi",
+  "home.doIt": "Faire", "home.whatFlash": "Flashcards ? C’est quoi",
   /* Signalements */
   "rep.btn": "Signaler", "rep.title": "Signaler un problème", "rep.onQ": "Une question · {m}", "rep.onL": "{m} · {tab}",
   "rep.k.wrong": "C’est faux", "rep.k.unclear": "Pas clair", "rep.k.source": "Source à vérifier", "rep.k.typo": "Faute ou coquille", "rep.k.idea": "Idée",
@@ -28867,10 +28959,10 @@ AA.i18n.add("fr", {
   "su.ePc": "L’ordinateur garde la mémoire de la 1re plongée. Changer ou réinitialiser l’ordinateur lui fait oublier l’azote résiduel : il devient trop optimiste.",
   "su.perfect": "Sans faute : tu maîtrises la méthode sur ce cas.", "su.retry": "Relis les corrections, puis essaie un nouveau cas.",
   "su.next": "Un autre cas", "su.back": "Retour à l’atelier", "su.lesson": "Revoir le cours sur la décompression",
-  "wk.title": "Défis de la semaine", "wk.see": "Tout voir", "wk.claim": "À récupérer",
+  "wk.title": "Défis de la semaine", "wk.see": "Tout voir",
   "wk.ends": { one: "Nouveaux défis demain", other: "Nouveaux défis dans {n} jours" },
   "wk.sub": { one: "3 défis, renouvelés demain. 50 XP chacun.", other: "3 défis, renouvelés dans {n} jours. 50 XP chacun." },
-  "wk.bonus": "Les 3 défis réussis : +100 XP", "wk.bonusS": "Réussis les 3 défis pour gagner un bonus de 100 XP.", "wk.allDone": "Semaine parfaite !",
+  "wk.bonusS": "Réussis les 3 défis pour gagner un bonus de 100 XP.", "wk.allDone": "Semaine parfaite !",
   "ev.now": "Événement de saison", "ev.soon": "Prochain événement", "ev.from": "À partir du {d}", "ev.done": "Terminé ✓",
   "ev.left": { one: "dernier jour", other: "encore {n} jours" }, "ev.last": "dernier jour",
   "cl.me": "Moi", "cl.you": "toi", "cl.lv": "niveau {l}", "cl.streak": { one: "{n} jour de suite", other: "{n} jours de suite" }, "cl.upd": "mis à jour le {d}",
@@ -29298,13 +29390,14 @@ AA.i18n.add("en", {
   /* Profile */
   "prof.level": "Level {l} · {rank}", "prof.toNext": "{n} XP to the next level",
   "prof.acc": "success over {n} answers", "prof.streak": "day streak", "prof.bestExam": "best exam /20",
-  "prof.quests": "Quests", "prof.questsS": "Chapters and daily quests", "prof.claim": "{n} to claim",
+  "prof.quests": "Quests", "prof.questsS": "Chapters and daily quests",
   "prof.club": "Club", "prof.clubS": "Duel and score sharing",
   "prof.weak": "Your weak points", "prof.byModule": "By topic", "prof.byModuleS": "bar: questions passed · %: overall success",
   "prof.exams": "Mock exams", "prof.noExam": "No exam yet. The green line marks 15/20.", "prof.examChart": "Mock exam marks", "prof.examLine": "Green line: 15/20.",
   "prof.trophies": "Trophies", "prof.path": "Your path",
   "quests.daily": "Today’s quests", "quests.dailyS": "New every day. 20 XP each, 30 XP bonus for all three.",
-  "quests.bonus": "Bonus for the 3 quests: +30 XP", "quests.bonusDone": "Today’s bonus claimed.",
+  "quests.bonus": "Bonus for the 3 quests: +30 XP", "quests.bonusDone": "3-quest bonus: +30 XP credited.",
+  "xpd.toast": "+{n} XP credited", "xpd.bonus": "All 3 daily quests", "xpd.more": { one: "{n} more", other: "{n} more" },
   "quests.realNote": "Only tick what you have really obtained. The exact route to E2 should be confirmed with your club.",
   "quests.realT": "Well done!", "quests.realS": "Real-life step completed.",
   "club.duelS": "Two divers, one phone, the same 8 questions. The best score wins; the fastest breaks a tie.",
@@ -29563,7 +29656,7 @@ AA.i18n.add("en", {
   "hud.xpT": "{xp} XP", "hud.xpLvl": "Player level {l} · {rank}", "hud.earn": "Earn XP now", "hud.seeProfile": "See my profile",
   "hud.streakT": "Streak: {n} day(s)", "hud.streakOk": "Your flame is lit today. Come back tomorrow to keep it!",
   "hud.streakTodo": "Not played yet today: a single question is enough to keep your flame.", "hud.last14": "Your last 14 days", "hud.keep": "5 minutes to keep my flame",
-  "home.claim": "Claim", "home.doIt": "Do it", "home.whatFlash": "Flashcards? What are they",
+  "home.doIt": "Do it", "home.whatFlash": "Flashcards? What are they",
   /* Reports */
   "rep.btn": "Report", "rep.title": "Report a problem", "rep.onQ": "A question · {m}", "rep.onL": "{m} · {tab}",
   "rep.k.wrong": "It’s wrong", "rep.k.unclear": "Unclear", "rep.k.source": "Source to check", "rep.k.typo": "Typo", "rep.k.idea": "Idea",
@@ -29787,10 +29880,10 @@ AA.i18n.add("en", {
   "su.ePc": "The computer remembers the 1st dive. Changing or resetting the computer makes it forget the residual nitrogen: it becomes too optimistic.",
   "su.perfect": "Perfect: you master the method on this case.", "su.retry": "Re-read the corrections, then try a new case.",
   "su.next": "Another case", "su.back": "Back to the workshop", "su.lesson": "Review the decompression lesson",
-  "wk.title": "Weekly challenges", "wk.see": "See all", "wk.claim": "To claim",
+  "wk.title": "Weekly challenges", "wk.see": "See all",
   "wk.ends": { one: "New challenges tomorrow", other: "New challenges in {n} days" },
   "wk.sub": { one: "3 challenges, renewed tomorrow. 50 XP each.", other: "3 challenges, renewed in {n} days. 50 XP each." },
-  "wk.bonus": "All 3 challenges done: +100 XP", "wk.bonusS": "Complete all 3 challenges to earn a 100 XP bonus.", "wk.allDone": "Perfect week!",
+  "wk.bonusS": "Complete all 3 challenges to earn a 100 XP bonus.", "wk.allDone": "Perfect week!",
   "ev.now": "Seasonal event", "ev.soon": "Next event", "ev.from": "From {d}", "ev.done": "Done ✓",
   "ev.left": { one: "last day", other: "{n} days left" }, "ev.last": "last day",
   "cl.me": "Me", "cl.you": "you", "cl.lv": "level {l}", "cl.streak": { one: "{n} day in a row", other: "{n} days in a row" }, "cl.upd": "updated on {d}",
@@ -30372,7 +30465,6 @@ AA.i18n.add("en", {
   "gx.wk": "Weekly challenges",
   "gx.ev": "Event: {t}",
   "gx.evNext": "Next event: {t}",
-  "gx.claim": { one: "{n} reward to claim", other: "{n} rewards to claim" },
   "gx.open": "See quests, challenges and chapters",
   "gx.miniS": "Two minutes to anchor vocabulary and reflexes, on the lessons you have read.",
   "gx.fightT": "Fights",
@@ -33782,7 +33874,7 @@ AA.content.addPitfalls([
       html: `<p>Un mélange rapide de cartes, d’erreurs et de nouveautés, qui s’arrête tout seul au bout de 5 minutes. Idéal dans les transports ou en attendant le bateau.</p>` },
     quests: { t: "Les quêtes", ic: "flag", go: "quests", goL: "Voir mes quêtes",
       html: `<p><b>Quêtes du jour</b> : 3 petits objectifs qui changent chaque jour. <b>Touche une quête pour la faire</b> : l’appli t’emmène au bon endroit.</p>
-        <p>Quand la barre est pleine, va dans <b>Profil › Quêtes</b> et touche <b>+20 XP</b> pour récupérer ta récompense. Les 3 quêtes faites = bonus de 30 XP.</p>
+        <p>Quand la barre est pleine, les <b>20 XP</b> sont ajoutés tout de suite à ton total : rien à récupérer. Les 3 quêtes faites = bonus de 30 XP, crédité lui aussi automatiquement.</p>
         <p><b>Chapitres</b> : les grandes étapes de ton parcours (N2, RIFAP, Initiateur…), à finir sur plusieurs semaines.</p>` },
     streak: { t: "La flamme : ta série", ic: "flame", go: "daily", goL: "Garder ma série",
       html: `<p>La flamme compte les <b>jours d’affilée</b> où tu as répondu à au moins une question.</p><p>Un seul quiz, une seule carte ou la question du jour suffit à la garder allumée. Si tu sautes un jour, elle repart de zéro.</p>` },
@@ -35841,7 +35933,7 @@ Object.assign(AA.content.help, {
     "gx.jumpA": "Aller à une famille de jeux",
     "gx.dayT": "Chaque jour", "gx.dayS": "Des petits objectifs qui changent chaque jour et chaque semaine, pour garder le rythme. Ils se remplissent tout seuls quand tu révises.",
     "gx.dq": "Quêtes du jour", "gx.wk": "Défis de la semaine", "gx.ev": "Événement : {t}", "gx.evNext": "Prochain événement : {t}",
-    "gx.claim": { one: "{n} récompense à récupérer", other: "{n} récompenses à récupérer" }, "gx.open": "Voir les quêtes, défis et chapitres",
+    "gx.open": "Voir les quêtes, défis et chapitres",
     "gx.miniS": "Deux minutes pour ancrer le vocabulaire et les réflexes, sur tes cours lus.",
     "gx.fightT": "Combats", "gx.fightS": "Chaque cours lu réveille un gardien ; tous les cours d’un niveau réveillent le boss final. Les questions viennent de ce que tu as lu.",
     "gx.moreT": "Aventures et collection", "gx.moreS": "Pour le plaisir : des plongées à choix où chaque décision compte, et un aquarium qui se remplit avec tes progrès.",

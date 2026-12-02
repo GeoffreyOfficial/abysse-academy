@@ -405,6 +405,46 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(r.known.dup === 0 && r.known.n === 9, "doublon du contenu (même énoncé, deux identifiants) : écarté et remplacé, la série garde sa longueur");
         await ctx.close(); }
     }],
+    ["Plongée du jour sans jumelles, XP créditée sans bouton (2.38.0)", async () => {
+      { const { ctx, p } = await newPage(b, 390, 844, true); await p.goto(URL); await seed(p); await p.reload(); await ready(p);
+        const r = await p.evaluate(() => {
+          const Q = AA.quiz, C = AA.content, G = AA.game, S = AA.S; S.unlockAll = true;
+          C.modules.forEach(m => (S.read[m.id] = { e: AA.u.today() }));
+          let worst = 0, vf = 0; const lens = new Set();
+          for (let i = 0; i < 60; i++) { Q.daily(); const it = AA.ctx.items.map(x => x.q); lens.add(it.length); vf += it.filter(q => q.vf).length; worst = Math.max(worst, Q.twinsIn(it).length); location.hash = "#/home"; }
+          /* Le cas vu par Geoffrey : un calcul tiré au hasard et la même question à d'autres chiffres. */
+          let up = null; for (let i = 0; i < 60 && !up; i++) { const g = G.gen("n1vol"); if (/remonte/.test(g.q)) up = g; }
+          const b1 = G.gen("ballon"), fill = C.byId.physio.quiz.slice(2, 8);
+          const u1 = Q.uniq([b1, up].concat(fill), "daily");
+          /* Une question devenue « Vrai ou faux » et sa jumelle du contenu (même énoncé, autre identifiant). */
+          const u2 = Q.uniq([Q.toVf(C.qById["pa20-0"], true), C.qById["n3-autonomie-1"]].concat(fill), "daily");
+          return { worst, vf, lens: [...lens], twinCalc: Q.twin(b1, up), u1: [u1.length, Q.twinsIn(u1).length], u2: [u2.length, Q.twinsIn(u2).length] };
+        });
+        ok(r.worst === 0 && r.vf > 0 && r.lens.length === 1 && r.lens[0] === 10, `plongée du jour : 60 tirages, 10 questions, aucune jumelle même en « Vrai ou faux » (${JSON.stringify(r.lens)}, ${r.vf} vrai/faux)`);
+        ok(r.twinCalc && r.u1[0] === 8 && r.u1[1] === 0, "deux calculs de ballon à chiffres différents : un seul garde sa place, l’autre est remplacé");
+        ok(r.u2[0] === 8 && r.u2[1] === 0, "une question en « Vrai ou faux » et sa jumelle du contenu ne sortent pas ensemble");
+        /* XP directe : les quêtes du jour finies sont créditées une seule fois, sans bouton. */
+        const q = await p.evaluate(() => {
+          const G = AA.game, S = AA.S, d = AA.u.today(), dq = G.todayQuests(), met0 = G.met;
+          dq.forEach(x => delete S.claimed[d + x.id]); delete S.claimed[d + "bonus"];
+          G.met = c => dq.some(x => x.test === c) || met0(c);
+          const x0 = S.xp, got = G.autoClaim(), x1 = S.xp, again = G.autoClaim();
+          G.met = met0;
+          return { got, gain: x1 - x0, again, all: dq.every(x => S.claimed[d + x.id]) && !!S.claimed[d + "bonus"] };
+        });
+        ok(q.got >= 90 && q.gain === q.got && q.again === 0 && q.all, `quêtes du jour finies : +${q.got} XP crédités tout de suite, rien la seconde fois`);
+        /* Ancienne sauvegarde avec des défis de la semaine finis mais pas « récupérés » : crédités une fois au démarrage. */
+        const xp0 = await p.evaluate(() => { const V = AA.v19, S = AA.S, w = V.week(); V.weekChallenges().forEach(ch => (w.c[ch.k] = 999)); S.days = Array.from({ length: 7 }, (_, i) => AA.u.addDays(-i)); w.got = {}; AA.store.save(true); return S.xp; });
+        await p.reload(); await ready(p);
+        await p.waitForFunction(() => AA.v19.weekChallenges().every(ch => AA.v19.weekVal(ch) < ch.n || AA.v19.week().got[ch.id]), null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(200);
+        const m1 = await p.evaluate(() => { const V = AA.v19, w = V.week(), met = V.weekChallenges().filter(ch => V.weekVal(ch) >= ch.n); return { xp: AA.S.xp, n: met.length, each: met.every(ch => w.got[ch.id]), all: met.length < 3 || !!w.got.all }; });
+        await p.reload(); await ready(p); await p.waitForTimeout(400);
+        const xp2 = await p.evaluate(() => AA.S.xp);
+        ok(m1.n >= 2 && m1.all && m1.each && m1.xp - xp0 >= 50 * m1.n + (m1.n === 3 ? 100 : 0) && xp2 === m1.xp, `défis finis d’une ancienne sauvegarde : +${m1.xp - xp0} XP au démarrage, une seule fois`);
+        await p.goto(URL + "#/quests"); await p.waitForSelector(".wk-full", { state: "attached", timeout: 5000 });
+        ok(!(await p.$("[data-claim],[data-wclaim],[data-evclaim]")) && !/récupérer/i.test(await p.textContent("#view")), "quêtes : plus aucun bouton « récupérer »");
+        await ctx.close(); }
+    }],
     ["Réglages et thèmes alignés sur petit écran (2.7.2)", async () => {
       { const { ctx, p } = await newPage(b, 360, 820); await p.goto(URL); await seed(p); const bad = [];
         for (const w of [280, 320, 360]) for (const ts of [1, 1.4]) for (const th of ["nacre", "minuit", "auto"]) {
@@ -766,10 +806,9 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         await p.goto(URL + "#/profile"); ok(await p.waitForSelector('.aq3[href="#/aquarium"]', { state: "attached", timeout: 5000 }).then(() => true, () => false), "profil : l’aquarium est rangé dans la collection");
         await p.goto(URL + "#/aquarium"); ok(await p.waitForSelector('.pagehead a.closebtn[href="#/profile"]', { state: "attached", timeout: 5000 }).then(() => true, () => false), "aquarium : retour vers le profil");
         await p.goto(URL + "#/home"); ok(await p.waitForSelector(".gx-home", { state: "attached", timeout: 5000 }).then(() => true, () => false) && !(await p.$(".wk-card")), "accueil calme : une seule petite carte Jeux");
-        { const c0 = await p.evaluate(() => { const f = AA.game.claimable0; AA.game.claimable0 = () => 2; return !!f; });
-          const lbl = async (r, sel) => { await p.goto(URL + "#/" + r); await p.waitForSelector(sel, { state: "attached", timeout: 5000 }); return p.evaluate(s => { const c = document.querySelector(s + " .gx-claim"); return c ? c.textContent.trim() : ""; }, sel); };
+        { const lbl = async (r, sel) => { await p.goto(URL + "#/" + r); await p.waitForSelector(sel, { state: "attached", timeout: 5000 }); return p.evaluate(s => document.querySelector(s).textContent, sel); };
           const a = await lbl("train", ".gm-entry"), h = await lbl("home", ".gx-home");
-          ok(c0 && /2 récompenses à récupérer/.test(a) && /2 récompenses à récupérer/.test(h) && !(await p.$(".gx-home > .chip")), "carte Jeux : le compteur dit ce qu’il compte (« 2 récompenses à récupérer », pas un « 2 » seul)"); }
+          ok(!/récupérer/i.test(a + h) && !(await p.$(".gx-claim")) && await p.evaluate(() => AA.game.claimable() === 0), "carte Jeux : plus de « récompenses à récupérer » (l’XP est créditée toute seule, 2.38.0)"); }
         await p.evaluate(() => AA.tour.start(0)); ok(await p.waitForSelector(".tour .tour-card", { state: "attached", timeout: 5000 }).then(() => true, () => false) && (await p.$$(".tour-dots button")).length === await p.evaluate(() => AA.tour.STEPS.length), "visite guidée : s’ouvre avec ses étapes");
         await p.click('[data-tour="next"]'); await p.waitForTimeout(250); ok(await p.evaluate(() => AA.S.tour.step === 1 && !document.querySelector(".tour.free")), "visite : étape suivante, menu mis en lumière");
         await p.click('[data-tour-go="6"]'); await p.waitForTimeout(250); ok(await p.evaluate(() => AA.S.tour.step === 6), "visite : saut direct à une étape");

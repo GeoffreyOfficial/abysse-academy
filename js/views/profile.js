@@ -20,7 +20,7 @@
     render(el) {
       const S = AA.S, lv = G.levelOf(S.xp), got = C.badges.filter(b => S.badges[b.id]).length;
       const tot = Object.values(S.stats).reduce((a, v) => [a[0] + v.n, a[1] + v.ok], [0, 0]);
-      const weak = G.weakModules(3), claim = G.claimable();
+      const weak = G.weakModules(3);
       const name = S.profile.name || t("home.diver");
       el.innerHTML = `
         <section class="profile"><button class="ava-btn" id="avedit" aria-label="${t("ava.change")}">${AA.avatar.mine("lg")}<span class="ava-pen">${AA.icon("edit")}</span></button><div class="stack" style="gap:6px">
@@ -37,7 +37,7 @@
           ${ui.tile("niveaux", "sparkle", "var(--world-dec)", t("lg.title"), t("lg.tileS"))}
           ${ui.tile("cursus", "layers", "var(--world-n3)", t("cur.title"), t("cur.tileS"))}
           ${ui.tile("parcours", "compass", "var(--accent)", t("path.title"), AA.path.summary())}
-          ${ui.tile("quests", "flag", "var(--gold)", t("prof.quests"), t("prof.questsS"), claim ? [t("prof.claim", { n: claim }), "gold"] : null)}
+          ${ui.tile("quests", "flag", "var(--gold)", t("prof.quests"), t("prof.questsS"))}
           ${ui.tile("club", "users", "var(--primary)", t("prof.club"), t("prof.clubS"))}
           ${ui.tile("aquarium", "fish", "var(--primary)", t("aqua.title"), t("home.aquaS", { n: Object.keys(S.aqua).length, tot: C.creatures.length }))}
           ${ui.tile("reports", "flag", "var(--accent)", t("rep.list"), (S.reports || []).length ? t("rep.n", { n: S.reports.length }) : t("rep.tileS"), (S.reports || []).length ? [String(S.reports.length), "warn"] : null)}
@@ -71,14 +71,14 @@
     render(el) {
       const S = AA.S, today = u.today(), dq = G.todayQuests();
       let all = true;
-      const dqh = dq.map(q => { const [v, n] = G.cond(q.test), done = v >= n, key = today + q.id, cl = S.claimed[key]; if (!done) all = false;
+      /* 2.38.0 : l'XP est créditée toute seule (js/views/xp-directe.js), plus de bouton « +20 XP » à toucher. */
+      const dqh = dq.map(q => { const [v, n] = G.cond(q.test), done = v >= n; if (!done) all = false;
         if (!done) return `<button class="dq dq-go" data-go="${u.esc(G.questGo(q.test) || "daily")}"><span class="ck"></span><span><b class="small">${u.esc(q.t)}</b>${ui.bar(v / n, "var(--gold)")}<span class="xs muted mono">${Math.min(v, n)}/${n}</span></span><span class="dq-do">${t("home.doIt")} ${AA.icon("next")}</span></button>`;
-        return `<div class="dq done"><span class="ck">${AA.icon("check")}</span><span><b class="small">${u.esc(q.t)}</b>${ui.bar(1, "var(--gold)")}</span>${cl ? `<span class="chip ok">✓</span>` : `<button class="btn gold sm" data-claim="${key}" data-xp="20">+20 XP</button>`}</div>`; }).join("");
-      const bk = today + "bonus";
+        return `<div class="dq done"><span class="ck">${AA.icon("check")}</span><span><b class="small">${u.esc(q.t)}</b>${ui.bar(1, "var(--gold)")}</span><span class="chip ok">✓ +20 XP</span></div>`; }).join("");
       el.innerHTML = `${ui.head(t("prof.quests"), "profile", AA.helpBtn("quests"))}${ui.intro("quests")}${AA.weekSection ? AA.weekSection() + `<div style="height:var(--sp-4)"></div>` : ""}
         <section class="card"><div class="row" style="gap:var(--sp-3)"><span class="medal">${AA.icon("sun")}</span><div class="grow"><h3>${t("quests.daily")}</h3><p class="small muted" style="margin:0">${t("quests.dailyS")}</p></div></div>
           <div style="margin-top:var(--sp-3)">${dqh}</div>
-          ${all ? (S.claimed[bk] ? `<p class="small muted">${t("quests.bonusDone")}</p>` : `<button class="btn block" data-claim="${bk}" data-xp="30" style="margin-top:var(--sp-3)">${t("quests.bonus")}</button>`) : ""}</section>
+          <p class="small muted" style="margin:var(--sp-3) 0 0">${all ? t("quests.bonusDone") : t("quests.bonus")}</p></section>
         ${C.chapters.map(c => {
           const steps = c.steps.map((st, k) => ({ st, k, done: c.real ? !!S.real[c.id + k] : G.met(st.test) })), nd = steps.filter(x => x.done).length;
           return `<section class="card" style="margin-top:var(--sp-4)"><div class="row between"><h3 style="color:var(${c.color})">${u.esc(c.title)}</h3><span class="chip">${nd} / ${steps.length}</span></div>
@@ -88,9 +88,8 @@
               const [v, n] = G.cond(st.test);
               const go = !done && G.questGo(st.test);
               if (go) return `<button class="dq dq-go" data-go="${u.esc(go)}"><span class="ck"></span><span><b class="small">${u.esc(st.t)}</b>${n > 1 ? `<span class="xs muted mono"> ${Math.min(v, n)}/${n}</span>` : ""}</span><span class="dq-do"><span class="chip">${st.xp} XP</span>${AA.icon("next")}</span></button>`;
-              return `<div class="dq ${done ? "done" : ""}"><span class="ck">${done ? AA.icon("check") : ""}</span><span><b class="small">${u.esc(st.t)}</b>${!done && n > 1 ? `<span class="xs muted mono"> ${Math.min(v, n)}/${n}</span>` : ""}</span>${S.claimed[key] ? `<span class="chip ok">✓</span>` : done ? `<button class="btn gold sm" data-claim="${key}" data-xp="${st.xp}">+${st.xp} XP</button>` : `<span class="chip">${st.xp} XP</span>`}</div>`; }).join("")}</div>
+              return `<div class="dq ${done ? "done" : ""}"><span class="ck">${done ? AA.icon("check") : ""}</span><span><b class="small">${u.esc(st.t)}</b>${!done && n > 1 ? `<span class="xs muted mono"> ${Math.min(v, n)}/${n}</span>` : ""}</span>${done ? `<span class="chip ok">✓ +${st.xp} XP</span>` : `<span class="chip">${st.xp} XP</span>`}</div>`; }).join("")}</div>
             ${c.real ? `<p class="xs muted" style="margin-top:8px">${t("quests.realNote")}</p>` : ""}</section>`; }).join("")}`;
-      u.$$("[data-claim]", el).forEach(b => b.onclick = () => { S.claimed[b.dataset.claim] = 1; AA.store.save(); fx.sfx.badge(); fx.buzz([20, 30, 20]); G.addXp(+b.dataset.xp, b); fx.burstAt(b, 24, "rgba(255,200,87,.9)"); G.checkBadges(); setTimeout(AA.router.refresh, 450); });
       u.$$("[data-go]", el).forEach(b => b.onclick = () => { fx.sfx.tap(); AA.goTo(b.dataset.go); });
       u.$$("[data-real]", el).forEach(cb => cb.onchange = () => { S.real[cb.dataset.real] = cb.checked ? today : 0; AA.store.save(); if (cb.checked) { fx.sfx.up(); fx.burst(innerWidth / 2, innerHeight / 2, 50, "rgba(255,200,87,.9)"); fx.toast(t("quests.realT"), t("quests.realS"), "flag"); } AA.router.refresh(); });
     }
