@@ -447,7 +447,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         /* Trois étapes, gardien verrouillé avant lecture et quiz. */
         const mid = await p.evaluate(() => AA.content.inWorld("n2")[3].id);
         await p.evaluate(m => { location.hash = "#/gardien/" + m; }, mid); ok(await p.waitForSelector(".st3-lock", { state: "attached", timeout: 5000 }).then(() => true, () => false) && await p.$(".tu3-card .tu3.next"), "gardien : verrouillé tant que le cours n’est pas lu et le quiz pas réussi, avec l’étape suivante");
-        await p.evaluate(m => { AA.S.read[m] = { e: AA.u.today(), x: 1 }; AA.S.themes[m] = { best: 60, tries: 1 }; AA.store.save(true); location.hash = "#/home"; }, mid); await p.waitForTimeout(200);
+        await p.evaluate(m => { AA.S.read[m] = { e: AA.u.today(), a: AA.u.today(), x: 1 }; AA.S.themes[m] = { best: 60, tries: 1 }; AA.store.save(true); location.hash = "#/home"; }, mid); await p.waitForTimeout(200);
         await p.evaluate(m => { location.hash = "#/gardien/" + m; }, mid); await p.waitForTimeout(400);
         ok(!(await p.$(".st3-lock")) && await p.$("#btGo"), "gardien : ouvert après lecture et quiz réussi");
         await p.evaluate(m => { location.hash = "#/lesson/" + m; }, mid); await p.waitForTimeout(400);
@@ -833,7 +833,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
           await R.p.click("#nextq"); await R.p.waitForTimeout(300);
           ok(await R.p.evaluate(() => AA.ctx.done && !/undefined/.test(document.querySelector("#view").innerText) && /ne savais pas/.test(document.querySelector("#view").innerText)), "quiz : bilan lisible après des « Je ne sais pas »");
           /* 2.8 : le gardien demande le cours lu et le quiz du thème réussi. */
-          await R.p.evaluate(() => { AA.S.read.pression = Object.assign({}, AA.S.read.pression, { e: AA.u.today(), x: 1 }); AA.S.themes.pression = Object.assign({ tries: 1 }, AA.S.themes.pression, { best: Math.max(60, (AA.S.themes.pression || {}).best || 0) }); AA.store.save(true); });
+          await R.p.evaluate(() => { AA.S.read.pression = Object.assign({}, AA.S.read.pression, { e: AA.u.today(), a: AA.u.today(), x: 1 }); AA.S.themes.pression = Object.assign({ tries: 1 }, AA.S.themes.pression, { best: Math.max(60, (AA.S.themes.pression || {}).best || 0) }); AA.store.save(true); });
           await R.p.goto(URL + "#/gardien/pression"); await R.p.waitForTimeout(300); await R.p.click("#btGo"); await R.p.waitForTimeout(400);
           await R.p.click("#btDk"); await R.p.waitForTimeout(900);
           ok(await R.p.evaluate(() => document.querySelectorAll("#btLives span.off").length === 1 && !!document.querySelector(".bt-c.good") && !document.querySelector("#btDk")), "combat : « Je ne sais pas » montre la réponse (une vie perdue)");

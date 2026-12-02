@@ -879,3 +879,6 @@ AA.i18n.add("en", {
   "cs.legend": "What the states mean", "cs.d.new": "Nothing read or practised yet.", "cs.d.doing": "You started practising, but the lesson is not read yet.", "cs.d.essential": "The essentials are read; the “Go deeper” part is still to read.", "cs.d.deep": "Essentials and “Go deeper” are read (or the lesson has no deeper part).", "cs.d.quiz": "The topic quiz is done (50% or more).", "cs.d.master": "Whole lesson read and notions well anchored.",
   "cs.deepLeft": "{n} to go deeper (“Go deeper” part not read yet)", "cs.hint": "Almost done: the “Go deeper” part is still to read.", "cs.hintGo": "Read “Go deeper”"
 });
+AA.i18n.add("en", {
+  "st3.h.deep": "Read the “Go deeper” part of the lesson: it unlocks the guardian.", "cs.lockT": "Read “Go deeper” first", "cs.lockS": "To face this guardian you need to have read both the essentials and the “Go deeper” part of the lesson, then passed the topic quiz (50% or more)."
+});

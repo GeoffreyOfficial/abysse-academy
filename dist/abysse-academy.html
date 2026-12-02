@@ -13049,7 +13049,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.34.0";
+  AA.VERSION = "2.34.1";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -27881,6 +27881,25 @@ AA.content.mixEN = (id, q, ch, e) => {
     if (w && !u.$(".cs-legend", el)) w.insertAdjacentHTML("afterend", legend(false));
   });
 
+  /* Le gardien attend aussi l'Approfondir (sauf gardien déjà vaincu ou thème validé autrement). */
+  const st0 = T.steps;
+  T.steps = mid => {
+    const s = st0(mid), dt = deepTodo(mid) && !s.guard && !s.free;
+    s.deepTodo = dt;
+    if (dt) { s.ready = false; if (s.next === "guard") s.next = "deep"; }
+    return s;
+  };
+  if (V.gardien) {
+    const g0 = V.gardien.render;
+    V.gardien.render = function (el, args) {
+      const mid = (args || [])[0], m = C.byId[mid], live = AA.games.battle && AA.games.battle();
+      if (!m || !T.steps(mid).deepTodo || (live && live.def && live.def.mid === mid)) return g0.call(this, el, args);
+      el.innerHTML = `${AA.ui.head(t("gm.guardOf", { t: esc(m.title) }), "cours/" + m.world)}
+        <section class="card st3-lock"><span class="medal">${AA.icon("lock")}</span><h2 class="h3">${t("cs.lockT")}</h2><p class="small muted">${t("cs.lockS")}</p>
+        <a class="btn block" href="#/lesson/${mid}/approfondir">${AA.icon("layers")} ${t("cs.hintGo")}</a></section>${T.stepsHtml(mid)}`;
+    };
+  }
+
   /* Page du cours : l'étape « Lire » dit qu'il reste l'Approfondir, et l'onglet Approfondir porte un point. */
   const sh0 = T.stepsHtml;
   if (sh0) T.stepsHtml = (mid, compact) => {
@@ -27888,6 +27907,8 @@ AA.content.mixEN = (id, q, ch, e) => {
     h = h.replace("tu3 done", "tu3 done half");
     if (compact) return h;
     const hint = `${t("cs.hint")} <a href="#/lesson/${mid}/approfondir">${t("cs.hintGo")}</a>`;
+    const dh = t("st3.h.deep");
+    if (h.indexOf(dh) >= 0) return h.replace(dh, `${dh} <a href="#/lesson/${mid}/approfondir">${t("cs.hintGo")}</a>`);
     return h.indexOf(t("st3.h.done")) >= 0 ? h.replace(t("st3.h.done"), hint) : h.replace("</section>", `<p class="small cs-hint">${hint}</p></section>`);
   };
   wrap("lesson", (el, [id]) => {
@@ -28775,6 +28796,9 @@ AA.i18n.add("fr", {
   "cs.legend": "Légende des états", "cs.d.new": "Rien n’est lu ni travaillé pour l’instant.", "cs.d.doing": "Tu as commencé à t’entraîner, mais le cours n’est pas encore lu.", "cs.d.essential": "L’essentiel est lu ; la partie Approfondir reste à lire.", "cs.d.deep": "L’essentiel et l’Approfondir sont lus (ou le cours n’a pas d’Approfondir).", "cs.d.quiz": "Le quiz du thème est fait (50 % ou plus).", "cs.d.master": "Cours lu en entier et notions bien ancrées.",
   "cs.deepLeft": "{n} à approfondir (partie « Approfondir » pas encore lue)", "cs.hint": "Presque bouclé : il reste la partie Approfondir à lire.", "cs.hintGo": "Lire l’Approfondir"
 });
+AA.i18n.add("fr", {
+  "st3.h.deep": "Lis la partie Approfondir du cours : elle débloque le gardien.", "cs.lockT": "Lis d’abord l’Approfondir", "cs.lockS": "Pour affronter ce gardien, il faut avoir lu l’essentiel et la partie Approfondir du cours, puis réussi le quiz du thème (50 % ou plus)."
+});
 
 /* locales/en.js */
 /* =====================================================================
@@ -29658,6 +29682,9 @@ AA.i18n.add("en", {
   "cs.legend": "What the states mean", "cs.d.new": "Nothing read or practised yet.", "cs.d.doing": "You started practising, but the lesson is not read yet.", "cs.d.essential": "The essentials are read; the “Go deeper” part is still to read.", "cs.d.deep": "Essentials and “Go deeper” are read (or the lesson has no deeper part).", "cs.d.quiz": "The topic quiz is done (50% or more).", "cs.d.master": "Whole lesson read and notions well anchored.",
   "cs.deepLeft": "{n} to go deeper (“Go deeper” part not read yet)", "cs.hint": "Almost done: the “Go deeper” part is still to read.", "cs.hintGo": "Read “Go deeper”"
 });
+AA.i18n.add("en", {
+  "st3.h.deep": "Read the “Go deeper” part of the lesson: it unlocks the guardian.", "cs.lockT": "Read “Go deeper” first", "cs.lockS": "To face this guardian you need to have read both the essentials and the “Go deeper” part of the lesson, then passed the topic quiz (50% or more)."
+});
 
 /* locales/en-jeux.js */
 /* =====================================================================
@@ -30048,7 +30075,7 @@ AA.i18n.add("en", {
   "tour.home.s": "Home is deliberately light: the big card at the top is your next step (read a lesson, revise, fill a gap or take the mock exam). Around it: where you stand in your level, your gaps and a “to resume” series if you stopped partway. The boss quest only appears once you can actually do it.",
   "tour.home.w": "So you never ask yourself “what do I do now?”. One button, and off you go.",
   "tour.cours.t": "Path: list or map",
-  "tour.cours.s": "All the lessons of your level, in the suggested order, with the mock exam at the end. The “List | Map” button at the top switches the view: the list to read, the map to see the dive with its guardians and the boss at the bottom. Each lesson shows where you stand: not started, in progress, essentials read, deep-read, quiz done, mastered (the legend sits just under the level). Until the “Go deeper” part is read, the lesson stays marked “go deeper”. The level chips (Discovery, N1, N2… E2) keep your choice from one view to the other. The “More from your tutor” block holds today’s revision and reinforcement.",
+  "tour.cours.s": "All the lessons of your level, in the suggested order, with the mock exam at the end. The “List | Map” button at the top switches the view: the list to read, the map to see the dive with its guardians and the boss at the bottom. Each lesson shows where you stand: not started, in progress, essentials read, deep-read, quiz done, mastered (the legend sits just under the level). Until the “Go deeper” part is read, the lesson stays marked “go deeper” and its guardian stays locked. The level chips (Discovery, N1, N2… E2) keep your choice from one view to the other. The “More from your tutor” block holds today’s revision and reinforcement.",
   "tour.cours.w": "You only practise on what you have read: that avoids questions on notions you have never seen.",
   "tour.train.t": "Train: all the exercises",
   "tour.train.s": "Spaced revision, flashcards, calculations, mistakes to rework, mock exams… What isn’t possible yet is greyed out, with the reason written underneath.",
@@ -35482,7 +35509,7 @@ Object.assign(AA.content.help, {
     "tour.hello.w": "Tu peux sauter une étape avec les points, ou passer toute la visite et la reprendre plus tard depuis Profil.",
     "tour.home.t": "Accueil : ton tuteur", "tour.home.s": "L’accueil est volontairement léger : la grande carte du haut, c’est ta prochaine étape (lire un cours, réviser, combler une lacune ou passer l’examen blanc). Autour : où tu en es dans ton niveau, tes lacunes et une série « à reprendre » si tu t’es arrêté en cours de route. La quête du boss n’apparaît que lorsqu’elle est faisable.",
     "tour.home.w": "Pour ne jamais te demander « je fais quoi maintenant ? ». Un bouton, et c’est parti.",
-    "tour.cours.t": "Parcours : liste ou carte", "tour.cours.s": "Tous les cours de ton niveau, dans l’ordre conseillé, avec l’examen blanc à la fin. Le bouton « Liste | Carte » en haut change d’affichage : la liste pour lire, la carte pour voir la plongée avec les gardiens et le boss au fond. Chaque cours affiche où tu en es : non commencé, en cours, essentiel lu, approfondi, quiz fait, maîtrisé (la légende est juste sous le niveau). Tant que la partie « Approfondir » n’est pas lue, le cours reste marqué « à approfondir ». Les pastilles de niveau (Découverte, N1, N2… E2) gardent ton choix d’un affichage à l’autre. Le bloc « Autres suggestions du tuteur » range les révisions du jour et le renforcement.",
+    "tour.cours.t": "Parcours : liste ou carte", "tour.cours.s": "Tous les cours de ton niveau, dans l’ordre conseillé, avec l’examen blanc à la fin. Le bouton « Liste | Carte » en haut change d’affichage : la liste pour lire, la carte pour voir la plongée avec les gardiens et le boss au fond. Chaque cours affiche où tu en es : non commencé, en cours, essentiel lu, approfondi, quiz fait, maîtrisé (la légende est juste sous le niveau). Tant que la partie « Approfondir » n’est pas lue, le cours reste marqué « à approfondir » et son gardien reste verrouillé. Les pastilles de niveau (Découverte, N1, N2… E2) gardent ton choix d’un affichage à l’autre. Le bloc « Autres suggestions du tuteur » range les révisions du jour et le renforcement.",
     "tour.cours.w": "On ne s’entraîne que sur ce qu’on a lu : ça évite les questions sur des notions jamais vues.",
     "tour.train.t": "Entraîner : tous les exercices", "tour.train.s": "Révisions espacées, cartes mémoire, calculs, erreurs à retravailler, examens blancs… Ce qui n’est pas encore faisable est grisé, avec la raison écrite dessous.",
     "tour.train.w": "Répondre, se tromper, revoir au bon moment : c’est ce qui fait retenir.",

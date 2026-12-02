@@ -86,6 +86,25 @@
     if (w && !u.$(".cs-legend", el)) w.insertAdjacentHTML("afterend", legend(false));
   });
 
+  /* Le gardien attend aussi l'Approfondir (sauf gardien déjà vaincu ou thème validé autrement). */
+  const st0 = T.steps;
+  T.steps = mid => {
+    const s = st0(mid), dt = deepTodo(mid) && !s.guard && !s.free;
+    s.deepTodo = dt;
+    if (dt) { s.ready = false; if (s.next === "guard") s.next = "deep"; }
+    return s;
+  };
+  if (V.gardien) {
+    const g0 = V.gardien.render;
+    V.gardien.render = function (el, args) {
+      const mid = (args || [])[0], m = C.byId[mid], live = AA.games.battle && AA.games.battle();
+      if (!m || !T.steps(mid).deepTodo || (live && live.def && live.def.mid === mid)) return g0.call(this, el, args);
+      el.innerHTML = `${AA.ui.head(t("gm.guardOf", { t: esc(m.title) }), "cours/" + m.world)}
+        <section class="card st3-lock"><span class="medal">${AA.icon("lock")}</span><h2 class="h3">${t("cs.lockT")}</h2><p class="small muted">${t("cs.lockS")}</p>
+        <a class="btn block" href="#/lesson/${mid}/approfondir">${AA.icon("layers")} ${t("cs.hintGo")}</a></section>${T.stepsHtml(mid)}`;
+    };
+  }
+
   /* Page du cours : l'étape « Lire » dit qu'il reste l'Approfondir, et l'onglet Approfondir porte un point. */
   const sh0 = T.stepsHtml;
   if (sh0) T.stepsHtml = (mid, compact) => {
@@ -93,6 +112,8 @@
     h = h.replace("tu3 done", "tu3 done half");
     if (compact) return h;
     const hint = `${t("cs.hint")} <a href="#/lesson/${mid}/approfondir">${t("cs.hintGo")}</a>`;
+    const dh = t("st3.h.deep");
+    if (h.indexOf(dh) >= 0) return h.replace(dh, `${dh} <a href="#/lesson/${mid}/approfondir">${t("cs.hintGo")}</a>`);
     return h.indexOf(t("st3.h.done")) >= 0 ? h.replace(t("st3.h.done"), hint) : h.replace("</section>", `<p class="small cs-hint">${hint}</p></section>`);
   };
   wrap("lesson", (el, [id]) => {

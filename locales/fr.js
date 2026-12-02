@@ -876,3 +876,6 @@ AA.i18n.add("fr", {
   "cs.legend": "Légende des états", "cs.d.new": "Rien n’est lu ni travaillé pour l’instant.", "cs.d.doing": "Tu as commencé à t’entraîner, mais le cours n’est pas encore lu.", "cs.d.essential": "L’essentiel est lu ; la partie Approfondir reste à lire.", "cs.d.deep": "L’essentiel et l’Approfondir sont lus (ou le cours n’a pas d’Approfondir).", "cs.d.quiz": "Le quiz du thème est fait (50 % ou plus).", "cs.d.master": "Cours lu en entier et notions bien ancrées.",
   "cs.deepLeft": "{n} à approfondir (partie « Approfondir » pas encore lue)", "cs.hint": "Presque bouclé : il reste la partie Approfondir à lire.", "cs.hintGo": "Lire l’Approfondir"
 });
+AA.i18n.add("fr", {
+  "st3.h.deep": "Lis la partie Approfondir du cours : elle débloque le gardien.", "cs.lockT": "Lis d’abord l’Approfondir", "cs.lockS": "Pour affronter ce gardien, il faut avoir lu l’essentiel et la partie Approfondir du cours, puis réussi le quiz du thème (50 % ou plus)."
+});
