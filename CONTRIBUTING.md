@@ -2,6 +2,8 @@
 
 Pas de framework, pas d’installation : du HTML, du CSS et du JavaScript simple. Après chaque modification, lance `python3 build.py`.
 
+**Avant chaque envoi sur `main`**, lance `python3 build.py` puis `npm test` (contenu, navigateur, et les contrôles rapides de débordement à 280 px avec texte ×1,4). La CI lance exactement les mêmes étapes : si `npm test` est vert en local, le run GitHub l’est aussi. La plupart des e-mails « Run failed » venaient d’un envoi sans `tests/sweep.test.js rapide` (un texte trop large à 280 px).
+
 ## Où est quoi
 
 Règle de nommage : **un fichier porte le nom de ce qu'il fait** (jamais un numéro de version). L'en-tête de chaque fichier dit en quelques lignes son rôle. Les noms de fichiers sont en minuscules, mots séparés par des tirets.

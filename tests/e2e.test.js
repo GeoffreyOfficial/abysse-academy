@@ -926,8 +926,12 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(opened.every(x => !x.includes("→")), "chaque atelier ouvre son écran : " + opened.join(", "));
         await p.goto(URL + "#/pc"); await p.waitForTimeout(200); await p.click('.tile[data-t="quick"]'); await p.waitForFunction(() => AA.router.name === "quiz", null, { timeout: 4000 }).catch(() => {});
         ok(await p.evaluate(() => AA.router.name === "quiz" && AA.ctx.mode === "pc" && AA.ctx.items.length === 6 && !!document.querySelector("#view .dc")), "mode ordinateur : série rapide avec écran");
-        await p.goto(URL + "#/train"); await p.waitForTimeout(150); await p.click(`.tile[data-t="scen"]`); await p.waitForTimeout(250); const sid = await p.$eval("#view .tile", b => b.dataset.t); await p.click("#view .tile"); await p.waitForTimeout(250);
-        ok(await p.evaluate(s => location.hash === "#/scen/" + s && !!document.querySelector(".qcard"), sid), "scénario ouvert depuis les ateliers (aucun clic fantôme)");
+        /* Attente d'un état précis (et non d'un délai fixe) : sur un runner lent, 250 ms ne suffisaient pas toujours
+           et la tuile lue était encore celle des ateliers. */
+        await p.goto(URL + "#/train"); await p.waitForFunction(() => AA.router.name === "train" || AA.router.name === "lab", null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(150);
+        await p.click(`.tile[data-t="scen"]`); await p.waitForFunction(() => AA.router.name === "scen" && !!document.querySelector("#view .tile"), null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(150);
+        const sid = await p.$eval("#view .tile", b => b.dataset.t); await p.click("#view .tile");
+        ok(await p.waitForFunction(s => location.hash === "#/scen/" + s && !!document.querySelector(".qcard"), sid, { timeout: 5000 }).then(() => true, () => false), "scénario ouvert depuis les ateliers (aucun clic fantôme)");
         /* Simulateur : pause */
         await p.goto(URL + "#/sim"); await p.waitForTimeout(250); await p.click("#sdown"); await p.waitForTimeout(600);
         await p.click("#spp"); const t1 = await p.evaluate(() => AA.ctx.sim.t); await p.waitForTimeout(600);

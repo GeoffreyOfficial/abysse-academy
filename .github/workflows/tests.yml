@@ -3,6 +3,11 @@ name: Tests
 on:
   push:
   pull_request:
+# Plusieurs envois rapprochés : seul le dernier est testé, les runs devenus inutiles
+# sont annulés (pas d'e-mail « Run failed » pour un commit déjà remplacé).
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   tests:
     runs-on: ubuntu-latest
