@@ -13049,7 +13049,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.34.1";
+  AA.VERSION = "2.35.0";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -19894,7 +19894,7 @@ AA.content.mixEN = (id, q, ch, e) => {
       const s = S(), P = s.profile, wid = G.goalWorld(), W = C.worldById[wid], WI = T.worldInfo(wid);
       const hr = new Date().getHours(), hello = t(hr < 5 ? "home.night" : hr < 18 ? "home.hello" : "home.evening", { name: esc(P.name || t("home.diver")) });
       const dx = G.daysToExam(), st = G.streak(), line = dx != null && dx >= 0 ? t("home.examIn", { n: dx }) : st ? t("home.streak", { n: st }) : t("home.first");
-      const acts = (T._acts = T.actions()), a0 = acts[0], gaps = T.gaps().slice(0, 3), anyRead = C.modules.some(m => activeMod(m.id));
+      const acts = (T._acts = T.actions()), a0 = acts[0], anyRead = C.modules.some(m => activeMod(m.id));
       el.innerHTML = `
         <header class="hello has-ava"><a class="ava-link" href="#/profile" aria-label="${t("tab.profile")}">${AA.avatar.mine("md")}</a><div><h1>${hello}</h1><p>${line}</p></div></header>
         ${AA.pathView && AA.pathView.homeCard ? AA.pathView.homeCard() : ""}
@@ -19909,8 +19909,6 @@ AA.content.mixEN = (id, q, ch, e) => {
           <h3>${t("tu.goal", { w: esc(W.short) })}</h3>${bars(WI)}
           <p class="small" style="margin:var(--sp-3) 0">${T.planText(wid)}</p>
           <div class="row">${!P.examDate ? `<a class="btn ghost sm" href="#/settings">${AA.icon("calendar")} ${t("tu.setDate")}</a>` : ""}<a class="btn ghost sm" href="#/cours/${wid}">${AA.icon("book")} ${t("tu.seeAll")}</a></div></section>
-        <div class="section-title"><h3>${t("tu.gapsT")}</h3>${AA.helpBtn("maitrise")}</div>
-        <section class="card tu-gaps">${gaps.length ? gapRows(gaps) : `<p class="small muted" style="margin:0">${t("tu.gapsNone")}</p>`}</section>
         </aside></div>`;
       if (AA.pathView && AA.pathView.wireHome) AA.pathView.wireHome();
       AA.avatar.checkEvolution();
@@ -22685,7 +22683,7 @@ AA.content.mixEN = (id, q, ch, e) => {
    2.6.1 · Accueil sans répétitions : une seule entrée par fonction.
    - « Ta prochaine étape » : l'action prioritaire du tuteur.
    - « Ensuite » : 3 autres actions au plus, sans séance ni diagnostic
-     (et sans lacune déjà listée dans « Tes lacunes »).
+     (et sans lacune : le tuteur les propose lui-même, la liste est dans Progrès).
    - Un seul bloc « Ton tuteur » : séance adaptée + diagnostic.
    ===================================================================== */
 (function () {
@@ -30072,7 +30070,7 @@ AA.i18n.add("en", {
   "tour.hello.s": "Here you prepare the theory for your diving levels, from try-dive to instructor: you read a lesson, you practise on it, and the app spots what you have mastered and what to review. In 2 minutes, we go into each tab to see what it contains.",
   "tour.hello.w": "You can skip a step with the dots, or skip the whole tour and resume it later from Profile.",
   "tour.home.t": "Home: your tutor",
-  "tour.home.s": "Home is deliberately light: the big card at the top is your next step (read a lesson, revise, fill a gap or take the mock exam). Around it: where you stand in your level, your gaps and a “to resume” series if you stopped partway. The boss quest only appears once you can actually do it.",
+  "tour.home.s": "Home is deliberately light: the big card at the top is your next step (read a lesson, revise, fill a gap or take the mock exam). The tutor spots your gaps and has you work on them; their list is in Progress. Around it: where you stand in your level and a “to resume” series if you stopped partway. The boss quest only appears once you can actually do it.",
   "tour.home.w": "So you never ask yourself “what do I do now?”. One button, and off you go.",
   "tour.cours.t": "Path: list or map",
   "tour.cours.s": "All the lessons of your level, in the suggested order, with the mock exam at the end. The “List | Map” button at the top switches the view: the list to read, the map to see the dive with its guardians and the boss at the bottom. Each lesson shows where you stand: not started, in progress, essentials read, deep-read, quiz done, mastered (the legend sits just under the level). Until the “Go deeper” part is read, the lesson stays marked “go deeper” and its guardian stays locked. The level chips (Discovery, N1, N2… E2) keep your choice from one view to the other. The “More from your tutor” block holds today’s revision and reinforcement.",
@@ -35507,7 +35505,7 @@ Object.assign(AA.content.help, {
     "tour.tile": "Visite guidée", "tour.tileS": "Revoir à quoi sert chaque menu", "tour.tileResume": "Reprendre là où tu t’étais arrêté",
     "tour.hello.t": "Bienvenue dans Abysse Academy 🤿", "tour.hello.s": "Ici, tu prépares la théorie de tes niveaux de plongée, du baptême jusqu’à moniteur : tu lis un cours, tu t’entraînes dessus, l’appli repère ce que tu maîtrises et ce qu’il faut revoir. En 2 minutes, on entre dans chaque onglet pour voir ce qu’il contient.",
     "tour.hello.w": "Tu peux sauter une étape avec les points, ou passer toute la visite et la reprendre plus tard depuis Profil.",
-    "tour.home.t": "Accueil : ton tuteur", "tour.home.s": "L’accueil est volontairement léger : la grande carte du haut, c’est ta prochaine étape (lire un cours, réviser, combler une lacune ou passer l’examen blanc). Autour : où tu en es dans ton niveau, tes lacunes et une série « à reprendre » si tu t’es arrêté en cours de route. La quête du boss n’apparaît que lorsqu’elle est faisable.",
+    "tour.home.t": "Accueil : ton tuteur", "tour.home.s": "L’accueil est volontairement léger : la grande carte du haut, c’est ta prochaine étape (lire un cours, réviser, combler une lacune ou passer l’examen blanc). Le tuteur repère tes lacunes et te les fait travailler ; leur liste est dans Progrès. Autour : où tu en es dans ton niveau et une série « à reprendre » si tu t’es arrêté en cours de route. La quête du boss n’apparaît que lorsqu’elle est faisable.",
     "tour.home.w": "Pour ne jamais te demander « je fais quoi maintenant ? ». Un bouton, et c’est parti.",
     "tour.cours.t": "Parcours : liste ou carte", "tour.cours.s": "Tous les cours de ton niveau, dans l’ordre conseillé, avec l’examen blanc à la fin. Le bouton « Liste | Carte » en haut change d’affichage : la liste pour lire, la carte pour voir la plongée avec les gardiens et le boss au fond. Chaque cours affiche où tu en es : non commencé, en cours, essentiel lu, approfondi, quiz fait, maîtrisé (la légende est juste sous le niveau). Tant que la partie « Approfondir » n’est pas lue, le cours reste marqué « à approfondir » et son gardien reste verrouillé. Les pastilles de niveau (Découverte, N1, N2… E2) gardent ton choix d’un affichage à l’autre. Le bloc « Autres suggestions du tuteur » range les révisions du jour et le renforcement.",
     "tour.cours.w": "On ne s’entraîne que sur ce qu’on a lu : ça évite les questions sur des notions jamais vues.",

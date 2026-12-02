@@ -201,7 +201,7 @@
    2.6.1 · Accueil sans répétitions : une seule entrée par fonction.
    - « Ta prochaine étape » : l'action prioritaire du tuteur.
    - « Ensuite » : 3 autres actions au plus, sans séance ni diagnostic
-     (et sans lacune déjà listée dans « Tes lacunes »).
+     (et sans lacune : le tuteur les propose lui-même, la liste est dans Progrès).
    - Un seul bloc « Ton tuteur » : séance adaptée + diagnostic.
    ===================================================================== */
 (function () {

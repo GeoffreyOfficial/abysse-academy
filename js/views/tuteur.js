@@ -419,7 +419,7 @@
       const s = S(), P = s.profile, wid = G.goalWorld(), W = C.worldById[wid], WI = T.worldInfo(wid);
       const hr = new Date().getHours(), hello = t(hr < 5 ? "home.night" : hr < 18 ? "home.hello" : "home.evening", { name: esc(P.name || t("home.diver")) });
       const dx = G.daysToExam(), st = G.streak(), line = dx != null && dx >= 0 ? t("home.examIn", { n: dx }) : st ? t("home.streak", { n: st }) : t("home.first");
-      const acts = (T._acts = T.actions()), a0 = acts[0], gaps = T.gaps().slice(0, 3), anyRead = C.modules.some(m => activeMod(m.id));
+      const acts = (T._acts = T.actions()), a0 = acts[0], anyRead = C.modules.some(m => activeMod(m.id));
       el.innerHTML = `
         <header class="hello has-ava"><a class="ava-link" href="#/profile" aria-label="${t("tab.profile")}">${AA.avatar.mine("md")}</a><div><h1>${hello}</h1><p>${line}</p></div></header>
         ${AA.pathView && AA.pathView.homeCard ? AA.pathView.homeCard() : ""}
@@ -434,8 +434,6 @@
           <h3>${t("tu.goal", { w: esc(W.short) })}</h3>${bars(WI)}
           <p class="small" style="margin:var(--sp-3) 0">${T.planText(wid)}</p>
           <div class="row">${!P.examDate ? `<a class="btn ghost sm" href="#/settings">${AA.icon("calendar")} ${t("tu.setDate")}</a>` : ""}<a class="btn ghost sm" href="#/cours/${wid}">${AA.icon("book")} ${t("tu.seeAll")}</a></div></section>
-        <div class="section-title"><h3>${t("tu.gapsT")}</h3>${AA.helpBtn("maitrise")}</div>
-        <section class="card tu-gaps">${gaps.length ? gapRows(gaps) : `<p class="small muted" style="margin:0">${t("tu.gapsNone")}</p>`}</section>
         </aside></div>`;
       if (AA.pathView && AA.pathView.wireHome) AA.pathView.wireHome();
       AA.avatar.checkEvolution();
