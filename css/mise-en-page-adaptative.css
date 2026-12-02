@@ -62,7 +62,7 @@ html[data-vt="tab"]::view-transition-old(root){animation-name:vtFadeOut} html[da
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 .choice{transition:transform .12s var(--ease),border-color .15s,background .15s,box-shadow .15s}
 .choice.good .mk svg,.choice.wrong .mk svg{animation:tabPop .4s var(--ease)}
-.holding{transition:transform .55s linear!important;transform:scale(.97)!important;border-color:var(--gold)!important}
+.holding{transition:transform .45s linear!important;transform:scale(.97)!important;border-color:var(--gold)!important}
 .choice.swiping.sw-right{border-color:var(--primary);background:var(--primary-soft);transform:translateX(10px)}
 .fc.swiping.sw-right .face{box-shadow:0 0 0 3px var(--ok) inset} .fc.swiping.sw-left .face{box-shadow:0 0 0 3px var(--accent) inset}
 .gesture-hint{display:flex;align-items:center;justify-content:center;gap:6px;margin:var(--sp-3) 0 0} .gesture-hint svg{width:1rem;height:1rem;flex:0 0 auto}

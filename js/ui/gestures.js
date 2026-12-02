@@ -49,8 +49,14 @@
     el.addEventListener("click", e => { if (el.dataset.swiped) { e.stopPropagation(); e.preventDefault(); } }, true);
   };
 
-  g.hold = (el, fn, ms = 550) => {
+  g.hold = (el, fn, ms = 450) => {
     if (!el) return;
+    /* Safari iPhone (2.35.1) : sans ces styles, iOS lance son propre appui long
+       (sélection du texte, loupe, menu « Copier ») vers 500 ms et annule le toucher
+       (pointercancel) avant notre minuterie. On coupe ce geste système sur l'élément
+       et on déclenche à 450 ms, avant lui. Le défilement vertical reste permis. */
+    el.style.webkitTouchCallout = "none"; el.style.webkitUserSelect = "none"; el.style.userSelect = "none";
+    if (!el.style.touchAction) el.style.touchAction = "pan-y";
     let tm = null, x0 = 0, y0 = 0, fired = false;
     const cancel = () => { clearTimeout(tm); tm = null; el.classList.remove("holding"); };
     el.addEventListener("pointerdown", e => {
@@ -61,6 +67,7 @@
     el.addEventListener("pointermove", e => { if (tm && Math.hypot(e.clientX - x0, e.clientY - y0) > 12) cancel(); });
     ["pointerup", "pointercancel", "pointerleave"].forEach(ev => el.addEventListener(ev, cancel));
     el.addEventListener("contextmenu", e => { if (on()) e.preventDefault(); });
+    el.addEventListener("selectstart", e => { if (on()) e.preventDefault(); });
     /* Après un appui long, on n'enregistre pas le clic (pas de réponse involontaire). */
     el.addEventListener("click", e => { if (fired) { fired = false; e.stopPropagation(); e.preventDefault(); } }, true);
   };

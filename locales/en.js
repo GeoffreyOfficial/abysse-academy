@@ -238,7 +238,7 @@ AA.i18n.add("en", {
   "train.storyS": "Dive into a story", "train.storyN": "{n} / {tot}", "train.mistS": "Your pitfalls and how to avoid them",
   "train.boss": "End-of-world boss", "train.bossS": "The big exam to move on to the next world",
   "five.cardEyebrow": "Flashcard", "five.recall": "Remember",
-  "gest.quizHint": "Tip: swipe a choice to the right to answer, long-press to answer “unsure”.",
+  "gest.quizHint": "Tip: long-press a choice to answer “unsure”.",
   "gest.cardHint": "Swipe the card: right for “I knew it”, left for “to review”.",
   "gest.doubtT": "Unsure answer", "gest.doubtS": "This question will come back in your revisions.",
 
@@ -311,7 +311,7 @@ AA.i18n.add("en", {
   "set.cvd": "Colour-blind mode", "set.cvdS": "Blue and orange instead of green and red.", "set.cvdOk": "Right", "set.cvdBad": "Wrong",
   "set.motion": "Animations", "set.motionS": "Turn off for a static display (less motion).",
   "set.scene": "Animated seabed", "set.sceneS": "Fish, light and darkness depending on depth.",
-  "set.gestures": "Touch gestures", "set.gesturesS": "Swipe to answer, long-press to mark unsure.",
+  "set.gestures": "Touch gestures", "set.gesturesS": "Long-press a choice to mark unsure, swipe the cards.",
   "set.voice": "Read aloud", "set.voice.slow": "Slow", "set.voice.normal": "Normal", "set.voice.fast": "Fast", "set.voiceTest": "Test the voice",
   "set.voiceSample": "Absolute pressure equals one, plus the depth divided by ten.", "set.noVoice": "Read aloud is not available in this browser.",
   "set.online": "Online", "set.offline": "Offline", "set.offlineS": "Once installed, the app works entirely without a network."

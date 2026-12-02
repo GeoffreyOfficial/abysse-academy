@@ -235,7 +235,7 @@ AA.i18n.add("fr", {
   "train.storyS": "Plonge dans une histoire", "train.storyN": "{n} / {tot}", "train.mistS": "Tes pièges et comment les éviter",
   "train.boss": "Boss de fin de monde", "train.bossS": "Le grand examen pour passer au monde suivant",
   "five.cardEyebrow": "Flashcard", "five.recall": "Rappelle-toi",
-  "gest.quizHint": "Astuce : balaie un choix vers la droite pour répondre, appui long pour répondre « au doute ».",
+  "gest.quizHint": "Astuce : appui long sur un choix pour répondre « au doute ».",
   "gest.cardHint": "Balaie la carte : à droite « je savais », à gauche « à revoir ».",
   "gest.doubtT": "Réponse au doute", "gest.doubtS": "Cette question reviendra dans tes révisions.",
 
@@ -308,7 +308,7 @@ AA.i18n.add("fr", {
   "set.cvd": "Mode daltonien", "set.cvdS": "Bleu et orange au lieu de vert et rouge.", "set.cvdOk": "Juste", "set.cvdBad": "Faux",
   "set.motion": "Animations", "set.motionS": "Désactive pour un affichage fixe (moins de mouvement).",
   "set.scene": "Fond marin animé", "set.sceneS": "Poissons, lumière et pénombre selon la profondeur.",
-  "set.gestures": "Gestes tactiles", "set.gesturesS": "Balayer pour répondre, appui long pour douter.",
+  "set.gestures": "Gestes tactiles", "set.gesturesS": "Appui long sur un choix pour douter, balayage des cartes.",
   "set.voice": "Lecture vocale", "set.voice.slow": "Lente", "set.voice.normal": "Normale", "set.voice.fast": "Rapide", "set.voiceTest": "Tester la voix",
   "set.voiceSample": "Pression absolue égale un, plus la profondeur divisée par dix.", "set.noVoice": "La lecture vocale n’est pas disponible sur ce navigateur.",
   "set.online": "En ligne", "set.offline": "Hors ligne", "set.offlineS": "Une fois installée, l’appli marche entièrement sans réseau."
