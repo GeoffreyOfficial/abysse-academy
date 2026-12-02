@@ -225,6 +225,7 @@ const ASSETS = [
  "content/en/stories-4.js?v=2.34.0",
  "content/en/stories-5.js?v=2.34.0",
  "content/en/stories-6.js?v=2.34.0",
+ "content/en/stories-7.js?v=2.34.0",
  "assets/faune/anemone.webp",
  "assets/faune/araignee.webp",
  "assets/faune/barracuda.webp",
