@@ -55,7 +55,7 @@
   /* Traduction d'une mise en situation : fusionne les champs et met à jour l'intertitre dans le cours. */
   C.transSitu = (id, x) => {
     const d = C.situById[id]; if (!d) return;
-    Object.assign(d, x);
+    C.merge(d, x);
     const m = C.byId[d.m], re = new RegExp(`<h3>[^<]*</h3><figure data-diagram="situ-${id}">`);
     if (m) for (const k of ["essentiel", "approfondir"]) if (m[k]) m[k] = m[k].replace(re, situBlock(id).replace("</figure>", "") );
   };
