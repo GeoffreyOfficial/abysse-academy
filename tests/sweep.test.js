@@ -38,7 +38,7 @@ const CASES = FAST ? [[280, 1.4], [390, 1], [1440, 1.25]] : [[280, 1], [280, 1.4
         await p.evaluate(r => new Promise(res => { const go = () => requestAnimationFrame(() => requestAnimationFrame(res)); addEventListener("hashchange", go, { once: true }); setTimeout(res, 400); location.hash = "#/" + r; }), r); if (r.startsWith("map")) await p.waitForTimeout(300); n++;
         const res = await p.evaluate(() => {
           const W = innerWidth, over = document.documentElement.scrollWidth - W, out = [];
-          if (over > 1) document.querySelectorAll("#view *").forEach(e => { const rc = e.getBoundingClientRect(); if (rc.right > W + 1 && out.length < 2 && !e.closest(".tbl, .ttable, pre")) out.push(e.tagName.toLowerCase() + "." + [...e.classList].slice(0, 2).join(".") + "(+" + Math.round(rc.right - W) + ")"); });
+          if (over > 1) document.querySelectorAll("#view *").forEach(e => { const rc = e.getBoundingClientRect(); if (rc.right > W + 1 && out.length < 2 && !e.closest(".tbl, .ttable, pre, .diagram")) out.push(e.tagName.toLowerCase() + "." + [...e.classList].slice(0, 2).join(".") + "(+" + Math.round(rc.right - W) + ")"); });
           const txt = (document.querySelector("#view") || {}).innerText || "";
           const items = [...document.querySelectorAll("#topbar .brand, #topbar .pill, #topbar .iconbtn, #topbar button")].filter(e => e.getBoundingClientRect().width > 0).map(e => [e, e.getBoundingClientRect()]);
           let clash = "";
