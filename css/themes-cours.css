@@ -83,8 +83,8 @@ h1,h2,.pagetitle{text-wrap:balance}
 
 /* ---------- Cours : encadrés ---------- */
 .lesson-body .callout{position:relative;box-shadow:0 1px 0 var(--line-soft)}
-.lesson-body .callout .ce-eb{display:flex;align-items:center;gap:6px}
-.lesson-body .callout .ce-eb svg{width:15px;height:15px;flex:none}
+.lesson-body .callout .ce-eb{display:block}
+.lesson-body .callout .ce-eb svg{width:15px;height:15px;display:inline-block;vertical-align:-3px;margin-right:6px}
 .lesson-body .callout.ex{border-style:solid;border-color:color-mix(in srgb,var(--primary) 35%,transparent);background:linear-gradient(160deg,var(--primary-soft),transparent 120%);border-left:4px solid var(--primary)}
 .lesson-body .callout.trap{border-left:4px solid var(--accent)}
 .lesson-body .callout.check{border-left:4px solid var(--gold)}

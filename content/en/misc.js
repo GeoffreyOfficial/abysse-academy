@@ -214,4 +214,8 @@
     ["repetitive", "repetitive dives", "penalty"],
     ["hyperoxia", "paul bert effect", "oxygen toxicity"]
   ]);
+  /* Aquarium backdrops and floors, depth labels of the course map. */
+  C.over("aquaBgs", { med: { name: "Mediterranean" }, lagon: { name: "Lagoon" }, sunset: { name: "Sunset" }, grotte: { name: "Cave" }, recif: { name: "Tropical reef" }, abysse: { name: "Abyss" } });
+  C.over("aquaFloors", { sand: { name: "Fine sand" }, pebble: { name: "Pebbles" }, black: { name: "Volcanic sand" } });
+  C.modules.forEach(m => { if (typeof m.depth === "string") m.depth = m.depth.replace(/^Récif /, "Reef ").replace(/^Île /, "Island "); });
 })();

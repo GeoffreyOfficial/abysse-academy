@@ -50,8 +50,11 @@
     if (x.essentiel != null) m.tr = true;
     /* {{situ:ID}} : emplacement de la mise en situation animée (intertitre et schéma), comme dans le cours français */
     for (const k of ["essentiel", "approfondir"]) if (m[k] && m[k].includes("{{situ:")) m[k] = m[k].replace(/\{\{situ:([\w-]+)\}\}/g, (_, sid) => situBlock(sid));
-    (x.quiz || []).forEach((t, i) => { if (t && m.quiz[i]) Object.assign(m.quiz[i], Array.isArray(t) ? { q: t[0], c: t[1], e: t[2] } : t); });
+    const applyQ = () => (x.quiz || []).forEach((t, i) => { if (t && m.quiz[i]) Object.assign(m.quiz[i], Array.isArray(t) ? { q: t[0], c: t[1], e: t[2] } : t); });
+    applyQ(); if (C.translating) (C.retransQ = C.retransQ || []).push(applyQ);
   };
+  /* Les audits du français (C.build) réécrivent choix et explications après la traduction : on réapplique donc la langue une fois la base construite. */
+  C.retrans = () => { (C.retransQ || []).forEach(f => f()); (C.retransO || []).forEach(f => f()); };
   /* Traduction d'une mise en situation : fusionne les champs et met à jour l'intertitre dans le cours. */
   C.transSitu = (id, x) => {
     const d = C.situById[id]; if (!d) return;
@@ -78,6 +81,7 @@
       faune: id => (C.faune || []).find(x => x.id === id), help: id => (C.help || {})[id], situs: id => C.situById[id]
     }[kind] || (id => { const s = kind.split(".").reduce((o, k) => (o ? o[k] : o), C); return Array.isArray(s) ? (s.find(x => x && x.id === id) || s[+id]) : s && s[id]; });
     for (const id in map) { const t = find(id); if (t) merge(t, map[id]); }
+    if (C.translating && /^(mix|procs|computer)$/.test(kind)) (C.retransO = C.retransO || []).push(() => { for (const id in map) { const t = find(id); if (t) merge(t, map[id]); } });
     if (kind === "glossary") C.glossary.sort((a, b) => a.t.localeCompare(b.t, AA.i18n.locale));
   };
   /* Ajoute des questions à un module existant (pratique pour un pack d'extension). */

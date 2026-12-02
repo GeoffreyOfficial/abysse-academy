@@ -922,7 +922,7 @@ svg[viewBox="0 0 24 24"]{max-width:6rem;max-height:6rem}
 .ex-bar{height:6px;border-radius:3px;background:var(--surface-3);overflow:hidden} .ex-bar i{display:block;height:100%;border-radius:3px;background:var(--bad)} .ex-bar i.mid{background:var(--gold)} .ex-bar i.ok{background:var(--ok)}
 .rv-acts{gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
 @media (min-width:1024px){.ex-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}.ex-themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:360px){.ex-fmts{grid-template-columns:1fr}.ex-dl{grid-template-columns:1fr}}
+@media (max-width:430px){.ex-fmts{grid-template-columns:1fr}.ex-dl{grid-template-columns:1fr}}
 .fic-tools{gap:8px;flex-wrap:wrap;align-items:center;margin:var(--sp-2) 0}
 .fic-diag{cursor:pointer;gap:6px;display:inline-flex;align-items:center}
 .fic-link{gap:8px;flex-wrap:wrap;margin-top:var(--sp-3)}
@@ -1035,3 +1035,4 @@ h1,h2,h3,.pagetitle{overflow-wrap:break-word}
 @container (max-width:15rem){.tile .badge{position:static;justify-self:start;max-width:100%;order:3}}
 @media (max-width:519px){.pagehead .lvchip{order:9;flex:1 1 100%;white-space:normal;justify-content:flex-start} .hide-xs{display:none}}
 .g29-intro .row .chip{white-space:normal;max-width:100%;text-align:left}
+.ex-dl dd{min-width:0;overflow-wrap:anywhere}

@@ -87,7 +87,7 @@ DESIGNED FOR YOU
 
 Abysse Academy is a revision tool. It does not replace an instructor, training in an approved organisation, or your tables and dive computer. It is an independent project, not affiliated with, endorsed by or sponsored by FFESSM, ANMP or any other federation. Federation and certification names only describe the training programmes.
 ```
-(Note: lessons are being translated in batches; until then the English app shows some lessons in French with a "not translated yet" tag. Publish the English listing once lessons are translated.)
+(Note: all content is now translated into English (79 lessons, quizzes, flashcards, glossary, scenarios, 28 adventures, boss fights, fauna, printable sheets, diagrams). The English listing can be published.)
 
 ## Visuels à envoyer
 | Emplacement console | Fichier |

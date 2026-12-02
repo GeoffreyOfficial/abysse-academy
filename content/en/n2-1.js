@@ -51,7 +51,7 @@ In the sea, at 15 m: 2.5 / 1 = 2.5
   moniteur: ["In the written exam, should we use 1 bar or 1.013 bar for atmospheric pressure?", "Are altitude exercises part of our exam?"],
   quiz: [
     ["What is the absolute pressure at 30 m in the sea?", ["3 bar", "4 bar", "3.1 bar", "30 bar"], "P abs = 1 bar (atmosphere) + 30 ÷ 10 = 3 bar of water, i.e. 4 bar. You never forget the 1 bar of the air: the depth gauge, for its part, does not count it."],
-    ["In which band is the relative pressure change the greatest?", ["0 to 10 m", "10 to 20 m", "20 to 30 m", "30 to 40 m"], "From 0 to 10 m you go from 1 to 2 bar: the pressure doubles. From 30 to 40 m you go from 4 to 5 bar: only +25%. Hence the vigilance near the surface."],
+    { q: "In which band is the relative pressure change the greatest?", c: ["0 to 10 m", "10 to 20 m", "20 to 30 m", "30 to 40 m"], vfModele: "The relative pressure change is greatest in the band {}.", e: "From 0 to 10 m you go from 1 to 2 bar: the pressure doubles. From 30 to 40 m you go from 4 to 5 bar: only +25%. Hence the vigilance near the surface." },
     ["Your cylinder's pressure gauge reads 180 bar. This is a… pressure.", ["gauge (relative)", "absolute", "partial", "hydrostatic"], "The gauge measures the difference from ambient pressure: it is a gauge (relative) pressure."],
     ["Lake at 1,500 m (P atm ≈ 0.85 bar). Absolute pressure at 20 m?", ["3 bar", "2.85 bar", "2.15 bar", "2.7 bar"], "0.85 + 2 = 2.85 bar. You add the water pressure to the atmospheric pressure of the place."],
     ["What is the hydrostatic pressure at 25 m in the sea?", ["3.5 bar", "2.5 bar", "25 bar", "1.25 bar"], "Hydrostatic pressure = depth / 10 = 2.5 bar. The absolute pressure would be 3.5 bar."],

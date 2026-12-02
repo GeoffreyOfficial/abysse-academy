@@ -81,6 +81,21 @@
     "gm-p1": { name: "Good memory", desc: "Finish a game of Pairs" },
     "gm-p10": { name: "Elephant-seal memory", desc: "Finish 10 games of Pairs" },
     "gm-vf15": { name: "Reflexes", desc: "15 correct answers in one game of True or false" },
-    "gm-vf30": { name: "Lightning of the deep", desc: "30 correct answers in one game of True or false" }
+    "gm-vf30": { name: "Lightning of the deep", desc: "30 correct answers in one game of True or false" },
+    "gm-b-decouverte": { name: "The Mischievous Octopus", desc: "Defeat the Discovery final boss" },
+    "gm-b-n1": { name: "The Rock Crab", desc: "Defeat the N1 final boss" },
+    "gm-b-n2": { name: "The Guardian of 40 Metres", desc: "Defeat the N2 final boss" },
+    "gm-b-rifap": { name: "The Reef Moray", desc: "Defeat the RIFAP final boss" },
+    "gm-b-n3": { name: "The Wreck Conger", desc: "Defeat the N3 final boss" },
+    "gm-b-e1": { name: "The Island Ray", desc: "Defeat the E1 final boss" },
+    "gm-b-n4": { name: "The Open-Sea Barracuda", desc: "Defeat the N4 final boss" },
+    "gm-b-e2": { name: "The Sunfish", desc: "Defeat the E2 final boss" }
+  });
+  O("aquaTiers", { 0: { name: "Fishbowl" }, 2: { name: "Big tank" }, 3: { name: "Private lagoon" }, 4: { name: "Ocean" } });
+  O("dive.missions", {
+    stab: { t: "Find your balance", s: "Descend to 12 m, stay stable for 20 seconds, then ascend and do your safety stop.", brief: "You are at the surface, BCD slightly inflated. Sandy bottom at 20 m. Plan: 12 m maximum." },
+    n2: { t: "Return from 30 m", s: "25 minutes spent at 30 m. Read your computer and ascend without a mistake.", brief: "End of the wreck dive. You are stabilised at 30 m. Your computer may announce stops: it's up to you to read them." },
+    deep: { t: "Ascent from 40 m", s: "Deep dive, several stops possible, air counted.", brief: "At the foot of the drop-off, at 40 m, after 16 minutes. Every minute costs air: read your computer carefully." },
+    free: { t: "Free dive", s: "No instructions: descend, explore, ascend. The debrief will tell all.", brief: "You are at the surface. Bottom at 28 m. Do your dive as you feel, then return to the surface." }
   });
 })();

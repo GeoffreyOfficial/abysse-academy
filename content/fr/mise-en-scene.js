@@ -23,7 +23,7 @@
   });
 
   /* Alerte au récif : le plongeur inconnu, d'abord au loin, puis à bord. */
-  const VIC = { vic: { name: "Le plongeur", place: "water" } };
+  const VIC = { vic: { get name() { return AA.L("Le plongeur", "The diver"); }, place: "water" } };
   S("recif", { z: "deck" }, {
     r1: { add: VIC, far: { k: "vic", p: "limp" }, ev: { k: "limp", who: "vic" } },
     r2: { add: VIC, who: ["me", "lou", "vic"], lie: "vic", ev: { k: "limp", who: "vic" } },

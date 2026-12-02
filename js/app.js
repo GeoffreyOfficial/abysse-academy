@@ -28,6 +28,7 @@
     await loadLangFiles(lang.id);
     if (AA.S.profile.lang !== lang.id) { AA.S.profile.lang = lang.id; }
     AA.content.build();
+    AA.content.retrans();
     AA.ui.applyTheme();
     AA.a11y.apply();
     AA.fx.initBubbles();

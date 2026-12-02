@@ -22,7 +22,7 @@
       C.mix.forEach(q => {
         q.m = q.m || (q.mods ? q.mods[q.mods.length - 1] : null);
         if (C.byId[q.m]) q.world = C.byId[q.m].world;
-        if (q.type === "multi" && Array.isArray(q.opts)) { q.c = [q.ok.map(i => q.opts[i]).join(" + "), "Une autre combinaison"]; q.a = 0; }
+        if (q.type === "multi" && Array.isArray(q.opts)) { q.c = [q.ok.map(i => q.opts[i]).join(" + "), AA.L("Une autre combinaison", "Another combination")]; q.a = 0; }
         C.qById[q.id] = q;
       });
       return r;
