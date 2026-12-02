@@ -102,7 +102,7 @@ Les mêmes 8 écrans dans chaque série, avec l'interface dans la langue de la f
 
 Dans la console : Présence sur le Play Store > Fiche principale, d'abord en français, puis choisir la langue anglaise en haut (« Gérer les traductions ») et déposer la série `en`. Les captures 10 pouces conviennent aussi pour les Chromebook (grand écran) si la console les demande.
 
-Pour les refaire après une mise à jour : `node scripts/store-screenshots.js` (options `--lang fr,en`, `--device telephone,tablette-7,tablette-10`, et un filtre de nom, par ex. `quiz`) et `node scripts/store-graphic.js`.
+Pour les refaire après une mise à jour : `node scripts/store-screenshots.js` (options `--lang fr,en`, `--device telephone,tablette-7,tablette-10`, et un filtre de nom, par ex. `quiz`) et `node scripts/store-graphic.js`. L’icône (appli, Android, store) se refait avec `node scripts/app-icons.js`.
 
 ## Réponses aux questionnaires de la console
 
