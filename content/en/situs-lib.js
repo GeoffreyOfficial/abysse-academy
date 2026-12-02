@@ -12,3 +12,10 @@ AA.content.situEN = (id, title, ctx, marks, steps, retenir, defi) => {
   });
   C.transSitu(id, x);
 };
+
+/* Mixed questions (cross-course): mixEN(id, question, choices, explanation) ; choices = single-answer options or the options of a multi-answer question (null = unchanged). */
+AA.content.mixEN = (id, q, ch, e) => {
+  const C = AA.content, m = (C.mix || []).find(x => x.id === id); if (!m) return;
+  const x = { q, e }; if (ch) x[m.type === "multi" ? "opts" : "c"] = ch;
+  C.merge(m, x);
+};

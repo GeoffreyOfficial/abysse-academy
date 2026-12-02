@@ -76,8 +76,7 @@
       badges: id => C.badges.find(x => x.id === id), chapters: id => C.chapters.find(x => x.id === id),
       dailyQuests: id => C.dailyQuests.find(x => x.id === id), stories: id => C.storyById[id], creatures: id => C.creatures.find(x => x.id === id),
       faune: id => (C.faune || []).find(x => x.id === id), help: id => (C.help || {})[id], situs: id => C.situById[id]
-    }[kind];
-    if (!find) return;
+    }[kind] || (id => { const s = kind.split(".").reduce((o, k) => (o ? o[k] : o), C); return Array.isArray(s) ? (s.find(x => x && x.id === id) || s[+id]) : s && s[id]; });
     for (const id in map) { const t = find(id); if (t) merge(t, map[id]); }
     if (kind === "glossary") C.glossary.sort((a, b) => a.t.localeCompare(b.t, AA.i18n.locale));
   };

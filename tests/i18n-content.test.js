@@ -13,7 +13,7 @@ const tags = h => (norm(h).match(/<\/?[a-z0-9]+[^>]*>/gi) || []).map(t => t.repl
 const nums = h => (norm(h).replace(/<[^>]*>/g, " ").replace(/(\d)[\s  ,.](?=\d{3}\b)/g, "$1").replace(/(\d),(\d)/g, "$1.$2").match(/\d+(?:\.\d+)?/g) || []).sort().join(" ");
 const situs = h => ((String(h || "").match(/situ-[\w-]+|\{\{situ:[\w-]+\}\}/g) || []).map(s => s.replace(/\{\{situ:|\}\}/g, "situ-"))).sort().join();
 const fr = {}; for (const m of C.modules) fr[m.id] = JSON.parse(JSON.stringify({ essentiel: m.essentiel, approfondir: m.approfondir, memo: m.memo, moniteur: m.moniteur, quiz: m.quiz }));
-const KINDS = { cards: C.cards, glossary: C.glossary, scenarios: C.scenarios, pitfalls: C.pitfalls, badges: C.badges, chapters: C.chapters, dailyQuests: C.dailyQuests, stories: C.stories, creatures: C.creatures, faune: C.faune || [], situs: C.situs };
+const KINDS = { cards: C.cards, glossary: C.glossary, scenarios: C.scenarios, pitfalls: C.pitfalls, badges: C.badges, chapters: C.chapters, dailyQuests: C.dailyQuests, stories: C.stories, creatures: C.creatures, faune: C.faune || [], situs: C.situs, mix: C.mix || [], chasse: (C.games29 || {}).scenes || [], incidents: (C.games29 || {}).incidents || [], procs: C.procs || [] };
 const strs = (o, out = []) => { if (typeof o === "string") out.push(o); else if (Array.isArray(o)) o.forEach(x => strs(x, out)); else if (o && typeof o === "object") for (const k in o) strs(o[k], out); return out; };
 const shape = o => JSON.stringify(o, (k, v) => (typeof v === "string" ? 0 : Array.isArray(v) && v.every(e => typeof e === "string") ? undefined : v));
 const frK = {}; for (const k in KINDS) frK[k] = KINDS[k].map(x => ({ id: x.id, shape: shape(x), s: strs(x).join(" ¦ ") }));
