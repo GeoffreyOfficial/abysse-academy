@@ -218,7 +218,7 @@ h1,h2,.pagetitle{text-wrap:balance}
 .ord-it.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
 .ord-it.wrong b{background:var(--bad)}
 .ord-it:disabled{cursor:default}
-.ord-it:not(:disabled):hover{border-color:var(--primary)}
+@media (hover:hover){.ord-it:not(:disabled):hover{border-color:var(--primary)}}
 .ord-ok{margin:6px 0 10px;padding-left:1.4em;display:grid;gap:4px}
 .ord-ok i{font-style:normal;color:var(--muted)}
 .ord-ok .chip{font-size:.7rem;padding:1px 8px;vertical-align:middle}
@@ -525,7 +525,7 @@ html.dc-on #view{margin-bottom:var(--dc-h,0px)}
 .g29-scene{margin-top:var(--sp-3)}.g29-artw{margin:calc(-1 * var(--sp-3)) calc(-1 * var(--sp-3)) var(--sp-2);border-radius:var(--r-lg) var(--r-lg) 0 0;overflow:hidden}.g29-art{display:block;width:100%;height:auto;max-height:160px}
 .ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:var(--sp-2);margin-top:var(--sp-3)}
 .ch-it{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;text-align:left;padding:10px 12px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit}
-.ch-it:hover:not(:disabled){border-color:var(--primary)}.ch-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--surface-2)}.ch-ic svg{width:16px;height:16px}
+@media (hover:hover){.ch-it:hover:not(:disabled){border-color:var(--primary)}}.ch-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--surface-2)}.ch-ic svg{width:16px;height:16px}
 .ch-it small{grid-column:2;color:var(--muted)}.ch-it.hit{border-color:var(--ok);background:var(--ok-soft)}.ch-it.hit .ch-ic{background:var(--ok);color:#03231a}.ch-it.miss{border-color:var(--bad);background:var(--bad-soft)}.ch-it.miss .ch-ic{background:var(--bad);color:#fff}
 .sg-card{margin-top:var(--sp-3);text-align:center}.sg-diver{display:grid;place-items:center;width:64px;height:64px;margin:0 auto var(--sp-2);border-radius:50%;background:var(--primary-soft);color:var(--primary);animation:certfish 3s ease-in-out infinite}.sg-diver svg{width:32px;height:32px}
 .sg-q{font-size:clamp(1.05rem,3.4vw,1.3rem);font-weight:600;overflow-wrap:anywhere}

@@ -358,6 +358,8 @@
     const isNum = !isOrd && !isMul && it.inp;
     const okNow = answered && c.picked === q.a;
     const prog = c.mode === "apnee" ? c.time / 60 : (c.idx + (answered ? 1 : 0)) / n;
+    /* Safari : un bouton resté actif/survolé ne doit pas marquer le bouton de même position de la question suivante. */
+    try { const ae = document.activeElement; if (ae && ae !== document.body && el.contains(ae) && ae.blur) ae.blur(); } catch (e) {}
     const tags = [];
     if (q.m && C.byId[q.m]) tags.push(`<span class="chip">${u.esc(C.byId[q.m].title)}</span>`);
     if (isOrd) tags.push(`<span class="chip warn">${AA.icon("plan")}${t("ord.chip")}</span>`);
