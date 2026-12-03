@@ -483,6 +483,7 @@ body.immersive .shell{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 32px
 .questline .eyebrow{color:var(--gold)}
 .dq .bar{height:6px;margin-top:6px}
 .dq .switch{justify-self:end}
+.onb-langs .ic{font:700 var(--fs-md) var(--font-display);letter-spacing:.04em}
 .onb-points{list-style:none;padding:0;margin:0;display:grid;gap:10px;text-align:left}
 .onb-points li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line-soft);color:var(--ink-2);font-size:var(--fs-sm)}
 .onb-points svg{width:24px;height:24px;color:var(--primary);justify-self:center}
@@ -13223,7 +13224,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.39.1";
+  AA.VERSION = "2.40.0";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -15435,69 +15436,62 @@ AA.content.mixEN = (id, q, ch, e) => {
   "use strict";
   const AA = window.AA, u = AA.u, t = AA.t, G = AA.game, C = AA.content, fx = AA.fx;
 
-  /* ---------- Premier lancement ---------- */
+  /* ---------- Premier lancement (2.40.0 : 5 écrans de réglages, rien d'obligatoire à comprendre) ---------- */
   AA.view("welcome", {
     immersive: true, depth: 0,
     guard: () => !AA.S.profile.onboarded, fallback: "home",
     render(el) {
       const S = AA.S, P = S.profile;
       const o = AA.ctx.onb || (AA.ctx.onb = { step: 0, name: P.name, goal: "", daily: P.dailyGoal, theme: P.theme, exam: P.examDate, lv: P.level || "none", rifap: false, nitrox: false, dives: P.dives || 0, place: true, modes: null, key: "" });
-      const drv = AA.sync.possible() && !!AA.sync.clientId() && !AA.sync.linked();
-      const steps = drv ? 9 : 8, last = steps - 1, dots = `<div class="dots" aria-hidden="true">${Array.from({ length: steps }, (_, i) => `<i class="${i === o.step ? "on" : ""}"></i>`).join("")}</div>`;
+      /* Écrans : la langue n'est demandée qu'une fois (sinon elle est déjà choisie), puis présentation, prénom, niveau, parcours, rythme. */
+      if (o.askLang == null) o.askLang = AA.LANGS.length > 1 && !AA.i18n.stored() && !P.langSet;
+      const askLang = o.askLang;
+      const ids = [...(askLang ? ["lang"] : []), "intro", "name", "level", "path", "daily"], id = ids[Math.min(o.step, ids.length - 1)], last = ids.length - 1;
+      const q = ids.indexOf("name"), qn = ids.length - q, qi = ids.indexOf(id) - q + 1;
+      const dots = `<div class="dots" aria-hidden="true">${ids.map((_, i) => `<i class="${i === o.step ? "on" : ""}"></i>`).join("")}</div>`;
       const nav = (label, extra) => `<div class="stack">${dots}<button class="btn block" id="onext">${label} ${AA.icon("next")}</button>${extra || ""}</div>`;
+      const eyebrow = `<p class="eyebrow">${qi} / ${qn}</p>`;
       const PV = AA.pathView, PA = AA.path;
       /* Modes conseillés recalculés seulement si le niveau déclaré change. */
       const key = [o.lv, o.rifap, o.nitrox].join("|");
       if (o.key !== key) { const d = PA.defaults(o.lv, o); o.modes = d.modes; o.cov = d.cov; o.goal = d.goal; o.key = key; }
       let h = "";
-      if (o.step === 0) {
+      if (id === "lang") {
+        h = `<div class="logo-big">${AA.logo()}</div>
+          <div><h1>Langue<br>Language</h1><p class="muted">Choisis la langue de l’appli.<br>Choose the app language.</p></div>
+          <div class="choicecards onb-langs" role="group" aria-label="Langue · Language">${AA.LANGS.map(l => `<button data-lang="${l.id}" lang="${l.id}" aria-pressed="${l.id === AA.i18n.lang}"><span class="ic">${l.short}</span><span><b>${l.name}</b>${l.id !== "fr" ? `<span>${t("lang.partial")}</span>` : ""}</span></button>`).join("")}</div>
+          ${nav(AA.L("Continuer", "Continue"))}`;
+      } else if (id === "intro") {
         const mods = Object.keys(S.themes).length;
-        const langs = `<div class="seg onb-lang" role="group" aria-label="Langue · Language">${AA.LANGS.map(l => `<button data-lang="${l.id}" lang="${l.id}" aria-pressed="${l.id === AA.i18n.lang}">${l.name}</button>`).join("")}</div>${AA.i18n.lang !== "fr" ? `<p class="xs muted center" style="margin:6px 0 0">${t("lang.partial")}</p>` : ""}`;
-        h = `${AA.LANGS.length > 1 ? langs : ""}<div class="logo-big">${AA.logo()}</div><div><p class="eyebrow">${t("onb.eyebrow")}</p><h1>${t("app.name")}</h1><p class="muted">${t("onb.tagline")}</p></div>
+        h = `<div class="logo-big">${AA.logo()}</div><div><p class="eyebrow">${t("onb.eyebrow")}</p><h1>${t("app.name")}</h1><p class="muted">${t("onb.tagline")}</p></div>
           ${P.imported ? `<div class="card soft"><b>${t("onb.importedT")}</b><p class="muted small" style="margin:4px 0 0">${t("onb.importedS", { xp: S.xp, n: mods })}</p></div>` : ""}
           <ul class="onb-points">${["onb.p1", "onb.p2", "onb.p3"].map((k, i) => `<li>${AA.icon(["book", "sparkle", "refresh"][i])}<span>${t(k)}</span></li>`).join("")}</ul>
           ${nav(t("onb.start"), `<a class="linkbtn" href="#/backup">${AA.icon("transfer")} ${t("onb.have")}</a>`)}`;
-      } else if (o.step === 1) {
-        h = `<div><p class="eyebrow">1 / ${last}</p><h1>${t("onb.nameQ")}</h1><p class="muted">${t("onb.nameS")}</p></div>
+      } else if (id === "name") {
+        h = `<div>${eyebrow}<h1>${t("onb.nameQ")}</h1><p class="muted">${t("onb.nameS")}</p></div>
           <div class="field"><label for="oname" class="sr">${t("onb.nameQ")}</label><input class="input center" id="oname" maxlength="24" autocomplete="given-name" placeholder="${t("onb.namePh")}" value="${u.esc(o.name)}"></div>${nav(t("common.next"))}`;
-      } else if (o.step === 2) {
-        h = `<div><p class="eyebrow">2 / ${last}</p><h1>${t("lg.onbT")}</h1><p class="muted">${t("lg.onbS")}</p><button class="linkbtn small" id="olgskip">${t("lg.onbSkip")} ${AA.icon("next")}</button></div>
-          ${AA.levelGuide.html("onb")}${nav(t("common.next"))}`;
-      } else if (o.step === 3) {
-        h = `<div><p class="eyebrow">3 / ${last}</p><h1>${t("onb.levelQ")}</h1><p class="muted">${t("onb.levelS")}</p>${AA.levelGuide.button()}</div>
-          ${PV.levelCards(o.lv)}<div class="card soft stack" style="gap:0;text-align:left">${PV.extras(o)}</div>${nav(t("common.next"))}`;
-      } else if (o.step === 4) {
-        h = `<div><p class="eyebrow">4 / ${last}</p><h1>${t("onb.divesQ")}</h1><p class="muted">${t("onb.divesS")}</p></div>
-          ${PV.divesSeg(o.dives)}<p class="small muted">${t(o.dives >= 100 || ["n3", "n4", "e1", "e2"].includes(o.lv) ? "path.expertOn" : "path.expertOff")}</p>${nav(t("common.next"))}`;
-      } else if (o.step === 5) {
+      } else if (id === "level") {
+        h = `<div>${eyebrow}<h1>${t("onb.levelQ")}</h1><p class="muted">${t("onb.levelS")}</p>${AA.levelGuide.button()}</div>
+          ${PV.levelCards(o.lv)}<div class="card soft stack" style="gap:0;text-align:left">${PV.extras(o)}</div>
+          <div><h2 class="h3" style="margin:0 0 4px">${t("onb.divesQ")}</h2><p class="muted small" style="margin:0 0 8px">${t("onb.divesS")}</p>${PV.divesSeg(o.dives)}</div>${nav(t("common.next"))}`;
+      } else if (id === "path") {
         const ws = C.worlds.filter(w => !w.soon && C.inWorld(w.id).length);
-        h = `<div><p class="eyebrow">5 / ${last}</p><h1>${t("onb.pathQ")}</h1><p class="muted">${t("onb.pathS")}</p></div>
+        h = `<div>${eyebrow}<h1>${t("onb.pathQ")}</h1><p class="muted">${t("onb.path2S")}</p></div>
           <div class="field"><label>${t("onb.goalQ")}</label><div class="seg">${ws.map(w => `<button data-goal="${w.id}" aria-pressed="${o.goal === w.id}">${u.esc(w.short)}</button>`).join("")}</div></div>
-          <div class="pmlist">${ws.map(w => `<div class="pmrow" style="--wc:var(${w.color})"><span class="ic">${AA.icon(w.icon)}</span><b>${u.esc(w.short)}</b><div class="seg">${["learn", "review", "skip"].map(m => `<button data-om="${m}" data-w="${w.id}" aria-pressed="${o.modes[w.id] === m}" aria-label="${u.esc(w.short)} : ${t("path.m." + m)}">${t("path.m." + m)}</button>`).join("")}</div></div>`).join("")}</div>
-          <p class="xs muted" style="margin:0">${t("onb.pathHint")}</p>
           <label class="setting"><span class="grow"><b>${t("onb.placeQ")}</b><span>${t("onb.placeS")}</span></span><span class="switch"><input type="checkbox" id="oplace" ${o.place ? "checked" : ""}><i></i></span></label>
           <div class="field"><label for="oexam">${t("onb.examQ")}</label><input class="input" type="date" id="oexam" value="${u.esc(o.exam)}"></div>${nav(t("common.next"))}`;
-      } else if (o.step === 6) {
-        h = `<div><p class="eyebrow">6 / ${last}</p><h1>${t("onb.dailyQ")}</h1><p class="muted">${t("onb.dailyS")}</p></div>
-          <div class="choicecards">${[[10, "relax", "wave"], [20, "regular", "target"], [40, "intense", "flame"]].map(([n, k, ic]) => `<button data-daily="${n}" aria-pressed="${o.daily === n}"><span class="ic">${AA.icon(ic)}</span><span><b>${t("onb.d." + k)}</b><span>${t("onb.dailyN", { n })}</span></span></button>`).join("")}</div>${nav(t("common.next"))}`;
-      } else if (o.step === 7) {
-        h = `<div><p class="eyebrow">7 / ${last}</p><h1>${t("onb.themeQ")}</h1><p class="muted">${t("onb.themeS")}</p></div>
-          ${swatches(o.theme)}${nav(drv ? t("common.next") : t("onb.go"))}`;
       } else {
-        h = `<div><p class="eyebrow">8 / ${last}</p><div class="drive-hero">${AA.icon("save")}</div><h1>${t("dr.onbT")}</h1><p class="muted">${t("dr.onbS")}</p></div>
-          <ul class="onb-points">${["dr.p1", "dr.p2", "dr.p3"].map((k, i) => `<li>${AA.icon(["check", "transfer", "lock"][i])}<span>${t(k)}</span></li>`).join("")}</ul>
-          <div class="stack">${dots}<button class="btn block" id="odrive">${AA.icon("transfer")} ${t("dr.link")}</button>
-          <button class="btn ghost block" id="onext">${t("dr.later")}</button><p class="xs muted center" style="margin:0">${t("dr.laterS")}</p></div>`;
+        h = `<div>${eyebrow}<h1>${t("onb.dailyQ")}</h1><p class="muted">${t("onb.dailyS")}</p></div>
+          <div class="choicecards">${[[10, "relax", "wave"], [20, "regular", "target"], [40, "intense", "flame"]].map(([n, k, ic]) => `<button data-daily="${n}" aria-pressed="${o.daily === n}"><span class="ic">${AA.icon(ic)}</span><span><b>${t("onb.d." + k)}</b><span>${t("onb.dailyN", { n })}</span></span></button>`).join("")}</div>
+          <div><h2 class="h3" style="margin:0 0 8px">${t("onb.themeQ")}</h2>${swatches(o.theme)}</div>${nav(t("onb.go"))}`;
       }
       el.innerHTML = `<section class="onb">${h}${o.step ? `<button class="linkbtn" id="oback">${t("nav.back")}</button>` : ""}</section>`;
       const save = () => { const n = u.$("#oname"); if (n) o.name = n.value.trim(); const e = u.$("#oexam"); if (e) o.exam = e.value; const pl = u.$("#oplace"); if (pl) o.place = pl.checked; };
-      u.$$("[data-lang]", el).forEach(b => b.onclick = () => { if (b.dataset.lang !== AA.i18n.lang) { fx.sfx.tap(); AA.i18n.choose(b.dataset.lang); } });
-      u.$$("[data-lgstart]", el).forEach(b => b.onclick = () => { if (b.dataset.lgstart) o.lv = b.dataset.lgstart; fx.sfx.tap(); o.step = 3; AA.router.refresh(); });
-      const lgs = u.$("#olgskip"); if (lgs) lgs.onclick = () => { fx.sfx.tap(); o.step = 3; AA.router.refresh(); };
+      /* Langue : changer recharge l'appli (les contenus se chargent à part) ; garder la langue affichée suffit à continuer. */
+      u.$$("[data-lang]", el).forEach(b => b.onclick = () => { fx.sfx.tap(); if (b.dataset.lang !== AA.i18n.lang) AA.i18n.choose(b.dataset.lang); });
       u.$$("[data-lv]", el).forEach(b => b.onclick = () => { o.lv = b.dataset.lv; fx.sfx.tap(); AA.router.refresh(); });
       AA.pathView.wireExtras(o, () => AA.router.refresh());
       u.$$("[data-dives]", el).forEach(b => b.onclick = () => { o.dives = +b.dataset.dives; fx.sfx.tap(); AA.router.refresh(); });
-      u.$$("[data-om]", el).forEach(b => b.onclick = () => { save(); o.modes[b.dataset.w] = b.dataset.om; fx.sfx.tap(); AA.router.refresh(); });
       u.$$("[data-goal]", el).forEach(b => b.onclick = () => { save(); o.goal = b.dataset.goal; fx.sfx.tap(); AA.router.refresh(); });
       u.$$("[data-daily]", el).forEach(b => b.onclick = () => { o.daily = +b.dataset.daily; fx.sfx.tap(); AA.router.refresh(); });
       u.$$("[data-theme]", el).forEach(b => b.onclick = () => { o.theme = b.dataset.theme; AA.S.profile.theme = o.theme; AA.ui.applyTheme(); fx.sfx.tap(); AA.router.refresh(); });
@@ -15505,18 +15499,19 @@ AA.content.mixEN = (id, q, ch, e) => {
       const n = u.$("#oname"); if (n) { n.focus(); n.onkeydown = e => { if (e.key === "Enter") u.$("#onext").click(); }; }
       u.$("#onext").onclick = () => {
         save(); fx.sfx.tap();
+        if (id === "lang") AA.i18n.choose(AA.i18n.lang, false);
         if (o.step < last) { o.step++; AA.router.refresh(); return; }
         finish();
-        if (drv) { AA.S.profile.driveNag = u.addDays(3); AA.S.profile.driveNagN = 1; AA.store.save(true); }
       };
       const finish = () => {
         const S2 = AA.S; S2.certs = S2.certs || {}; S2.path = Object.assign({}, o.modes);
         (o.cov || []).forEach(w => { if (!S2.certs[w]) S2.certs[w] = u.today(); });
         Object.assign(S2.profile, { name: o.name, goal: o.goal, dailyGoal: o.daily, theme: o.theme, examDate: o.exam, level: o.lv, dives: o.dives, placeAsk: !!o.place, onboarded: true });
+        /* La sauvegarde (Google Drive ou fichier) n'est plus demandée au départ : la carte de l'accueil la propose dans 2 jours. */
+        S2.profile.driveNag = u.addDays(2); S2.profile.driveNagN = 1;
         AA.store.save(true); fx.sfx.up(); fx.burst(innerWidth / 2, innerHeight / 2, 50, "rgba(62,230,216,.8)");
         AA.router.go("home", {}, true);
       };
-      const od = u.$("#odrive"); if (od) od.onclick = () => { finish(); AA.sync.connect().then(ok => fx.toast(ok ? t("dr.okT") : t("dr.failT"), ok ? t("dr.okS") : t("dr.failS"), ok ? "check" : "info")); };
     }
   });
   const swatches = cur => `<div class="swatches" role="group" aria-label="${t("set.theme")}">${AA.THEMES.map(th => `<button class="swatch" data-theme="${th.id}" aria-pressed="${cur === th.id}"><i style="background:linear-gradient(135deg,${th.preview[0]} 0 50%,${th.preview[1]} 50% 75%,${th.preview[2]} 75%)"></i>${t("theme." + th.id)}</button>`).join("")}</div>`;
@@ -22060,6 +22055,7 @@ AA.content.mixEN = (id, q, ch, e) => {
   /* ---------- Visite guidée ---------- */
   /* 2.5 : la visite entre dans chaque onglet et montre ce qu'il contient. */
   const goal = () => { try { return AA.game.goalWorld(); } catch (e) { return "n2"; } };
+  /* 2.40.0 : visite express, 10 étapes courtes (avant : 16, avec un lexique de 13 mots). */
   const STEPS = [
     { k: "hello" },
     { k: "home", route: "home", sel: "#view .card" },
@@ -22067,19 +22063,11 @@ AA.content.mixEN = (id, q, ch, e) => {
     { k: "lesson", route: () => "lesson/" + ((C.inWorld(goal())[0] || C.modules[0]).id), sel: "#view .lesson-tabs" },
     { k: "train", route: "train", sel: "#view .tiles" },
     { k: "jeux", route: () => "jeux/" + goal(), sel: '.tabbar [data-tab="train"]' },
-    { k: "story", route: "story", sel: "#view .story-card" },
-    { k: "boss", route: () => "boss/" + goal(), sel: "#view .bt-card" },
     { k: "progres", route: "progres", sel: '.tabbar [data-tab="progres"]' },
     { k: "profile", route: "profile", sel: '.tabbar [data-tab="profile"]' },
     { k: "streak", route: "home", sel: '#topbar [data-hud="streak"]' },
-    { k: "xp", route: "home", sel: '#topbar [data-hud="xp"]' },
-    { k: "search", route: "home", sel: '#topbar a[href="#/search"]' },
-    { k: "words" },
-    { k: "help" },
     { k: "end", route: "home" }
   ];
-  const WORDS = ["niveau", "cours", "notion", "tuteur", "lacune", "explique", "aventure", "quete", "gardien", "boss", "examen", "xp", "flamme"];
-  const wordsHtml = () => `<dl class="tour-words">${WORDS.map(w => `<div><dt>${t("tour.w." + w + ".t")}</dt><dd>${t("tour.w." + w + ".s")}</dd></div>`).join("")}</dl>`;
   const TO = (AA.tour = {});
   let cur = -1, box = null;
   const st = () => { const s = S(); if (!s.tour || typeof s.tour !== "object") s.tour = {}; return s.tour; };
@@ -22090,7 +22078,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     box.classList.toggle("free", !r);
     if (!r) { spot.style.cssText = ""; card.style.cssText = ""; return; }
     const pad = 6; spot.style.cssText = `left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px`;
-    const cw = Math.min(380, innerWidth - 24), ch = card.offsetHeight, gap = 14;
+    const cw = Math.min(380, innerWidth - 24), gap = 14; card.style.width = cw + "px"; const ch = card.offsetHeight;
     let left = r.left + r.width / 2 - cw / 2, top;
     if (r.left > innerWidth * 0.6 && r.top < innerHeight / 2 && r.width < 80 && innerWidth > 700) left = r.right - cw;
     if (innerWidth >= 1024 && r.left < 140 && r.top > 60) { left = r.right + gap; top = Math.min(Math.max(12, r.top + r.height / 2 - ch / 2), innerHeight - ch - 12); }
@@ -22103,8 +22091,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     box.innerHTML = `<div class="tour-spot"></div><section class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourT" tabindex="-1">
       <div class="row between"><span class="eyebrow">${t("tour.step", { i: cur + 1, n })}</span><button class="linkbtn xs" data-tour="skip">${t(last ? "tour.close" : "tour.skipAll")}</button></div>
       <h3 id="tourT">${t("tour." + S1.k + ".t")}</h3>
-      <p class="small" style="margin:0">${t("tour." + S1.k + ".s")}</p>${S1.k === "words" ? wordsHtml() : ""}
-      ${t("tour." + S1.k + ".w") !== "tour." + S1.k + ".w" ? `<p class="xs muted tour-why"><b>${t(S1.k === "hello" || S1.k === "help" ? "tour.tip" : "tour.why")}</b> ${t("tour." + S1.k + ".w")}</p>` : ""}
+      <p class="small" style="margin:0">${t("tour." + S1.k + ".s")}</p>
       <div class="tour-dots" role="tablist">${STEPS.map((x, i) => `<button class="${i === cur ? "on" : i < cur ? "seen" : ""}" data-tour-go="${i}" aria-label="${t("tour.goto", { i: i + 1 })}" ${i === cur ? 'aria-current="step"' : ""}></button>`).join("")}</div>
       <div class="row tour-btns">${cur > 0 ? `<button class="btn ghost sm" data-tour="prev">${AA.icon("back")} ${t("tour.prev")}</button>` : `<button class="btn ghost sm" data-tour="later">${t("tour.later")}</button>`}
         <span class="grow"></span>${last ? `<button class="btn sm" data-tour="done">${AA.icon("play")} ${t("tour.go")}</button>` : `<button class="btn sm" data-tour="next">${t(cur === 0 ? "tour.start" : "tour.next")} ${AA.icon("next")}</button>`}</div></section>`;
@@ -28234,8 +28221,8 @@ AA.content.mixEN = (id, q, ch, e) => {
         <ol class="lg-ladder">${RUNGS.map((r, i) => rung(r, i, link)).join("")}</ol></section>
       <section class="lg-block"><h3>${t("lg.sideT")}</h3><p class="xs muted">${t("lg.sideS")}</p>
         <ul class="lg-sides">${SIDE.map(s => side(s, link)).join("")}</ul></section>
-      <section class="lg-block"><h3>${t("lg.startT")}</h3>${mode === "onb" ? `<p class="xs muted">${t("lg.startOnb")}</p>` : ""}
-        <div class="lg-starts">${START.map(s => start(s, mode)).join("")}</div></section>
+      <section class="lg-block"><h3>${t("lg.startT")}</h3>${mode === "onb" || (mode === "sheet" && AA.router.name === "welcome") ? `<p class="xs muted">${t("lg.startOnb")}</p>` : ""}
+        <div class="lg-starts">${START.map(s => start(s, mode === "sheet" && AA.router.name === "welcome" ? "onb" : mode)).join("")}</div></section>
       <details class="lg-words"><summary>${t("lg.wordsT")}</summary>
         <dl>${WORDS.map(w => `<div><dt>${t("lg.w." + w + ".t")}</dt><dd>${t("lg.w." + w + ".s")}</dd></div>`).join("")}</dl></details>
       <p class="xs muted lg-foot">${t("lg.foot")}</p>
@@ -28245,6 +28232,8 @@ AA.content.mixEN = (id, q, ch, e) => {
     const close = ui.sheet(`<div class="stack"><p class="eyebrow">${t("lg.eyebrow")}</p><h3>${t("lg.title")}</h3>${LG.html("sheet")}
       <button class="btn block" data-lgok>${t("help.ok")}</button></div>`, t("lg.title"));
     const b = u.$("[data-lgok]"); if (b) b.onclick = () => { close(); if (after) setTimeout(after, 250); };
+    /* Premier lancement : « Par où commencer » choisit le niveau, ferme la fenêtre et revient à l'écran du niveau. */
+    u.$$("[data-lgstart]").forEach(x => x.onclick = () => { const o = AA.ctx && AA.ctx.onb; if (o && x.dataset.lgstart) o.lv = x.dataset.lgstart; close(); setTimeout(() => AA.router.refresh(), 250); });
     return close;
   };
   /* Bouton « C'est quoi N1, N2, E1 ? » (premier lancement, choix du niveau).
@@ -28723,6 +28712,7 @@ AA.i18n.add("fr", {
   "onb.extraQ": "Tu as aussi :", "onb.rifapS": "Réactions et intervention face à un accident de plongée.", "onb.nitroxS": "Plongée à l’air enrichi en oxygène.",
   "onb.divesQ": "Combien de plongées ?", "onb.divesS": "Environ. Un plongeur expérimenté reçoit plus vite des questions approfondies.",
   "onb.pathQ": "Ton parcours", "onb.pathS": "Pour chaque monde : tu apprends, tu révises, ou tu passes. Tout est déjà réglé selon ton niveau.",
+  "onb.path2S": "Tout le reste est réglé selon ton niveau : tu pourras ajuster chaque monde dans Profil › Mon parcours.",
   "onb.pathHint": "Apprendre : cours complets, déblocage pas à pas. Réviser : tout ouvert, cours allégés. Passer : masqué des révisions, sans bloquer la suite.",
   "onb.placeQ": "Faire un test de positionnement", "onb.placeS": "Quelques questions par thème : ce que tu sais déjà est validé, tu ne revois que le reste.",
   /* Mon parcours */
@@ -29242,7 +29232,6 @@ AA.i18n.add("fr", {
   "lg.foot": "Pas de panique : tu pourras changer ton niveau à tout moment dans Profil › Mon parcours.",
   "lg.more": "En savoir plus", "lg.toCursus": "Le cursus détaillé (accès, examen, équivalences)",
   "lg.curCardT": "Tu débutes ?", "lg.curCardS": "Les niveaux expliqués simplement, en une minute.", "lg.tileS": "N1, N2, E1… en mots simples",
-  "tour.w.niveau.t": "Niveau (N1, N2… E1, E2)", "tour.w.niveau.s": "Un brevet de plongée : N pour plongeur, E pour encadrant. Profil › Les niveaux expliqués les présente en une minute."
 });
 
 /* locales/en.js */
@@ -29646,6 +29635,7 @@ AA.i18n.add("en", {
   "onb.extraQ": "You also have:", "onb.rifapS": "Reactions and response to a diving accident (RIFAP, rescue and first aid for divers).", "onb.nitroxS": "Diving with oxygen-enriched air (nitrox).",
   "onb.divesQ": "How many dives?", "onb.divesS": "Roughly. An experienced diver gets deeper questions sooner.",
   "onb.pathQ": "Your path", "onb.pathS": "For each world: you learn, you review, or you skip. Everything is already set for your level.",
+  "onb.path2S": "Everything else is set from your level: you can adjust each world later in Profile › My path.",
   "onb.pathHint": "Learn: full lessons, unlocked step by step. Review: everything open, lighter lessons. Skip: hidden from revisions, without blocking what follows.",
   "onb.placeQ": "Take a placement test", "onb.placeS": "A few questions per topic: what you already know is validated, you only go through the rest.",
   /* My path */
@@ -30165,7 +30155,6 @@ AA.i18n.add("en", {
   "lg.foot": "Don’t worry: you can change your level at any time in Profile › My path.",
   "lg.more": "Learn more", "lg.toCursus": "The detailed path (entry, exam, equivalences)",
   "lg.curCardT": "New to diving?", "lg.curCardS": "The levels explained simply, in one minute.", "lg.tileS": "N1, N2, E1… in plain words",
-  "tour.w.niveau.t": "Level (N1, N2… E1, E2)", "tour.w.niveau.s": "A diving certification: N for diver, E for instructor. Profile › Diving levels explained presents them in one minute."
 });
 
 /* locales/en-jeux.js */
@@ -30536,8 +30525,6 @@ AA.i18n.add("en", {
   "quiz.dkT": "No problem: here is the answer",
   "quiz.dkYours": "You didn’t know.",
   "gm.dk": "No problem, it strikes back anyway!",
-  "tour.why": "Why?",
-  "tour.tip": "Tip:",
   "tour.goto": "Go to step {i}",
   "tour.prev": "Back",
   "tour.next": "Next",
@@ -30549,75 +30536,26 @@ AA.i18n.add("en", {
   "tour.tile": "Guided tour",
   "tour.tileS": "See again what each menu is for",
   "tour.tileResume": "Resume where you left off",
-  "tour.hello.t": "Welcome to Abysse Academy 🤿",
-  "tour.hello.s": "Here you prepare the theory for your diving levels, from try-dive to instructor: you read a lesson, you practise on it, and the app spots what you have mastered and what to review. In 2 minutes, we go into each tab to see what it contains.",
-  "tour.hello.w": "You can skip a step with the dots, or skip the whole tour and resume it later from Profile.",
-  "tour.home.t": "Home: your tutor",
-  "tour.home.s": "Home is deliberately light: the big card at the top is your next step (read a lesson, revise, fill a gap or take the mock exam). The tutor spots your gaps and has you work on them; their list is in Progress. Around it: where you stand in your level and a “to resume” series if you stopped partway. The boss quest only appears once you can actually do it.",
-  "tour.home.w": "So you never ask yourself “what do I do now?”. One button, and off you go.",
-  "tour.cours.t": "Path: list or map",
-  "tour.cours.s": "All the lessons of your level, in the suggested order, with the mock exam at the end. The “List | Map” button at the top switches the view: the list to read, the map to see the dive with its guardians and the boss at the bottom. Each lesson shows where you stand: not started, in progress, essentials read, deep-read, quiz done, mastered (the legend sits just under the level). Until the “Go deeper” part is read, the lesson stays marked “go deeper” and its guardian stays locked. The level chips (Discovery, N1, N2… E2) keep your choice from one view to the other. The “More from your tutor” block holds today’s revision and reinforcement.",
-  "tour.cours.w": "You only practise on what you have read: that avoids questions on notions you have never seen.",
-  "tour.train.t": "Train: all the exercises",
-  "tour.train.s": "Spaced revision, flashcards, calculations, mistakes to rework, mock exams… What isn’t possible yet is greyed out, with the reason written underneath.",
-  "tour.train.w": "Answer, get it wrong, review at the right time: that’s what makes you remember.",
-  "tour.jeux.t": "Games: learning by having fun",
-  "tour.jeux.s": "The Games area for your level: today’s quests (small goals), weekly challenges, a guardian per lesson, the final boss, mini-games (pairs, true or false), adventures and your aquarium.",
-  "tour.jeux.w": "Everything is in one place so the home screen stays calm. Every correct answer in a game also counts for your revisions.",
-  "tour.progres.t": "Progress: what you really know",
-  "tour.progres.s": "Your mastery notion by notion, your gaps and your history. A weak notion? A button to fill it.",
-  "tour.progres.w": "To revise what matters, not what you already know.",
-  "tour.lesson.t": "A lesson, from the inside",
-  "tour.lesson.s": "Three tabs: “The essentials” (what you need to know, with examples and animated diagrams), “Go deeper” (to go further) and “Key points” (the memo sheet). At the bottom: “I’ve read this lesson”, then “Dive in” to practise on it.",
-  "tour.lesson.w": "After a mistake in a quiz, the “Explain it to me” button opens a mini-lesson on your exact question.",
-  "tour.story.t": "Adventures",
-  "tour.story.s": "Realistic diving stories where you decide: try-dive, autonomous diver, dive leader, instructor, rescuer… Every choice has consequences, and a mistake can end badly (we explain why, then you try again).",
-  "tour.story.w": "The “guardian quests” are the adventures that lead to each level’s boss: you have to live them to face it.",
-  "tour.boss.t": "Guardians and bosses",
-  "tour.boss.s": "A question fight: every correct answer takes health points off the creature, every mistake costs you a life. Each lesson has its guardian; at the bottom of each level, a final boss.",
-  "tour.boss.w": "To wake the boss: read all the lessons of the level and live its guardian quest. Beating it opens the next levels.",
-  "tour.words.t": "The app’s vocabulary",
-  "tour.words.s": "So you never have to guess:",
-  "tour.w.cours.t": "Lesson",
-  "tour.w.cours.s": "A topic of the syllabus (e.g. “Pressure”), to read then work on.",
-  "tour.w.notion.t": "Notion",
-  "tour.w.notion.s": "A precise idea within a lesson (e.g. “absolute pressure”). Your mastery is tracked notion by notion.",
-  "tour.w.tuteur.t": "Tutor",
-  "tour.w.tuteur.s": "The app’s coach: it chooses your questions and your next step based on your answers.",
-  "tour.w.lacune.t": "Gap",
-  "tour.w.lacune.s": "A notion you get wrong several times. The tutor offers a targeted series to fill it.",
-  "tour.w.explique.t": "Explain it to me",
-  "tour.w.explique.s": "A step-by-step mini-lesson on the question you have just missed.",
-  "tour.w.aventure.t": "Adventure",
-  "tour.w.aventure.s": "An interactive story: you choose what to do, and the story continues according to your choices.",
-  "tour.w.quete.t": "Quest",
-  "tour.w.quete.s": "A small goal for the day (“read a lesson”, “5 correct answers”) that earns XP. The “guardian quest” is the adventure that leads to the boss.",
-  "tour.w.gardien.t": "Guardian",
-  "tour.w.gardien.s": "A creature to beat at the end of a lesson, with questions from that lesson.",
-  "tour.w.boss.t": "Boss",
-  "tour.w.boss.s": "The big end-of-level fight, covering the whole syllabus of the level.",
-  "tour.w.examen.t": "Mock exam",
-  "tour.w.examen.s": "A timed practice written test, marked out of 20, covering all the topics of the level.",
-  "tour.w.xp.t": "XP",
-  "tour.w.xp.s": "Your experience points: they raise your level, your rank and your avatar.",
-  "tour.w.flamme.t": "Flame",
-  "tour.w.flamme.s": "The number of days in a row on which you answered at least one question.",
-  "tour.profile.t": "Profile: you",
-  "tour.profile.s": "Your evolving avatar, your level, your trophies, the Club (leaderboard and duels between friends), your notes and the settings.",
-  "tour.profile.w": "To personalise the app and play with your club, with no account and no server.",
-  "tour.streak.t": "The flame: your streak",
-  "tour.streak.s": "The number of days in a row on which you answered at least one question. It grows and changes colour at 3, 7, 14, 30, 60, 100 days…",
-  "tour.streak.w": "A little every day beats a lot once a week.",
-  "tour.xp.t": "The bolt: your XP",
-  "tour.xp.s": "Every lesson read, every correct answer, every gap filled earns XP. XP raises your level, your rank and your avatar.",
-  "tour.xp.w": "To see your effort rewarded. The scale favours useful revision, not grinding.",
-  "tour.search.t": "Search",
-  "tour.search.s": "A word, a notion, a question (“decompression stop”, “Boyle”, “DCS”): you land directly on the right passage of the lesson.",
-  "tour.help.t": "In doubt? The “?” icons",
-  "tour.help.s": "Everywhere in the app, a small “?” explains what you are looking at. Tap it whenever something isn’t clear.",
-  "tour.help.w": "You can restart this tour at any time: Profile › Guided tour.",
+  "tour.hello.t": "Welcome 🤿",
+  "tour.hello.s": "Express tour: 10 quick steps, about a minute. You can leave it at any time with “Skip the tour”.",
+  "tour.home.t": "Home",
+  "tour.home.s": "Your next step in one button: read a lesson, revise or fill a gap.",
+  "tour.cours.t": "Path",
+  "tour.cours.s": "All the lessons of your level, as a list or a map. Read first, then practise.",
+  "tour.lesson.t": "A lesson",
+  "tour.lesson.s": "“The essentials” for the exam, “Go deeper” to understand, “Key points” for the memo sheet. Then “Dive in” to practise.",
+  "tour.train.t": "Train",
+  "tour.train.s": "Revision, flashcards, calculations, mock exams. Greyed-out items aren’t available yet: the reason is written underneath.",
+  "tour.jeux.t": "Games",
+  "tour.jeux.s": "Daily quests, adventures where you decide, a guardian per lesson and a final boss. It all counts for your revision too.",
+  "tour.progres.t": "Progress",
+  "tour.progres.s": "What you master, your gaps and your history. A weak notion? A button to fill it.",
+  "tour.profile.t": "Profile",
+  "tour.profile.s": "Your avatar, trophies, notes and settings. Replay this tour here: Profile › Guided tour.",
+  "tour.streak.t": "Flame and XP",
+  "tour.streak.s": "The flame counts your days in a row; XP rewards every answer and raises your rank.",
   "tour.end.t": "Ready to dive?",
-  "tour.end.s": "Start with Home: your tutor suggests the first step. Happy diving!"
+  "tour.end.s": "A little “?” everywhere explains what you see, and the magnifier finds any word from the lessons. Start with Home!"
 });
 
 /* ---- content/fr/rangs-situations.js (colour ranks of scenario games) ---- */
@@ -35985,51 +35923,19 @@ Object.assign(AA.content.help, {
     "run.backT": "On reprend à la question {i} / {n}", "run.backS": "Tes réponses précédentes sont gardées. Touche ici pour recommencer à zéro.",
     "run.quitQ": "Faire une pause ? Tes {i} réponses sur {n} sont gardées : tu reprendras à la question suivante depuis l’accueil.", "run.quitYes": "Pause, retour à l’accueil",
     "quiz.dk": "Je ne sais pas", "quiz.dkT": "Pas grave : voici la réponse", "quiz.dkYours": "Tu ne savais pas.", "gm.dk": "Pas grave, il riposte quand même !",
-    "tour.why": "Pourquoi ?", "tour.tip": "Astuce :",
     "tour.goto": "Aller à l’étape {i}", "tour.prev": "Retour", "tour.next": "Suivant", "tour.start": "C’est parti", "tour.later": "Plus tard", "tour.go": "Commencer à apprendre",
     "tour.laterT": "Visite mise de côté", "tour.laterS": "Reprends-la quand tu veux : Profil › Visite guidée.",
     "tour.tile": "Visite guidée", "tour.tileS": "Revoir à quoi sert chaque menu", "tour.tileResume": "Reprendre là où tu t’étais arrêté",
-    "tour.hello.t": "Bienvenue dans Abysse Academy 🤿", "tour.hello.s": "Ici, tu prépares la théorie de tes niveaux de plongée, du baptême jusqu’à moniteur : tu lis un cours, tu t’entraînes dessus, l’appli repère ce que tu maîtrises et ce qu’il faut revoir. En 2 minutes, on entre dans chaque onglet pour voir ce qu’il contient.",
-    "tour.hello.w": "Tu peux sauter une étape avec les points, ou passer toute la visite et la reprendre plus tard depuis Profil.",
-    "tour.home.t": "Accueil : ton tuteur", "tour.home.s": "L’accueil est volontairement léger : la grande carte du haut, c’est ta prochaine étape (lire un cours, réviser, combler une lacune ou passer l’examen blanc). Le tuteur repère tes lacunes et te les fait travailler ; leur liste est dans Progrès. Autour : où tu en es dans ton niveau et une série « à reprendre » si tu t’es arrêté en cours de route. La quête du boss n’apparaît que lorsqu’elle est faisable.",
-    "tour.home.w": "Pour ne jamais te demander « je fais quoi maintenant ? ». Un bouton, et c’est parti.",
-    "tour.cours.t": "Parcours : liste ou carte", "tour.cours.s": "Tous les cours de ton niveau, dans l’ordre conseillé, avec l’examen blanc à la fin. Le bouton « Liste | Carte » en haut change d’affichage : la liste pour lire, la carte pour voir la plongée avec les gardiens et le boss au fond. Chaque cours affiche où tu en es : non commencé, en cours, essentiel lu, approfondi, quiz fait, maîtrisé (la légende est juste sous le niveau). Tant que la partie « Approfondir » n’est pas lue, le cours reste marqué « à approfondir » et son gardien reste verrouillé. Les pastilles de niveau (Découverte, N1, N2… E2) gardent ton choix d’un affichage à l’autre. Le bloc « Autres suggestions du tuteur » range les révisions du jour et le renforcement.",
-    "tour.cours.w": "On ne s’entraîne que sur ce qu’on a lu : ça évite les questions sur des notions jamais vues.",
-    "tour.train.t": "Entraîner : tous les exercices", "tour.train.s": "Révisions espacées, cartes mémoire, calculs, erreurs à retravailler, examens blancs… Ce qui n’est pas encore faisable est grisé, avec la raison écrite dessous.",
-    "tour.train.w": "Répondre, se tromper, revoir au bon moment : c’est ce qui fait retenir.",
-    "tour.jeux.t": "Jeux : apprendre en s’amusant", "tour.jeux.s": "L’espace Jeux de ton niveau : quêtes du jour (petits objectifs), défis de la semaine, un gardien par cours, le boss final, des mini-jeux (paires, vrai ou faux), les aventures et ton aquarium.",
-    "tour.jeux.w": "Tout est rangé au même endroit pour que l’accueil reste calme. Chaque bonne réponse en jeu compte aussi pour tes révisions.",
-    "tour.progres.t": "Progrès : ce que tu sais vraiment", "tour.progres.s": "Ta maîtrise notion par notion, tes lacunes et ton historique. Une notion faible ? Un bouton pour la combler.",
-    "tour.progres.w": "Pour réviser ce qui compte, pas ce que tu sais déjà.",
-    "tour.lesson.t": "Un cours, de l’intérieur", "tour.lesson.s": "Trois onglets : « L’essentiel » (ce qu’il faut savoir, avec exemples et schémas animés), « Approfondir » (pour aller plus loin) et « À retenir » (la fiche mémo). En bas : « J’ai lu ce cours », puis « Plonger » pour t’entraîner dessus.",
-    "tour.lesson.w": "Après une erreur dans un quiz, le bouton « Explique-moi » ouvre un mini-cours sur ta question précise.",
-    "tour.story.t": "Les aventures", "tour.story.s": "Des histoires de plongée réalistes où c’est toi qui décides : baptisé, plongeur autonome, guide, moniteur, secouriste… Chaque choix a des conséquences, et une erreur peut mal finir (on t’explique pourquoi, puis tu reprends).",
-    "tour.story.w": "Les « quêtes du gardien » sont les aventures qui mènent jusqu’au boss de chaque niveau : il faut les vivre pour l’affronter.",
-    "tour.boss.t": "Gardiens et boss", "tour.boss.s": "Un combat de questions : chaque bonne réponse fait perdre des points de vie à la créature, chaque erreur te coûte une vie. Chaque cours a son gardien ; au fond de chaque niveau, un boss final.",
-    "tour.boss.w": "Pour réveiller le boss : lire tous les cours du niveau et vivre sa quête du gardien. Le battre ouvre les niveaux suivants.",
-    "tour.words.t": "Les mots de l’appli", "tour.words.s": "Pour ne jamais deviner :",
-    "tour.w.cours.t": "Cours", "tour.w.cours.s": "Un thème du programme (ex. « Pression »), à lire puis à travailler.",
-    "tour.w.notion.t": "Notion", "tour.w.notion.s": "Une idée précise d’un cours (ex. « pression absolue »). Ta maîtrise est suivie notion par notion.",
-    "tour.w.tuteur.t": "Tuteur", "tour.w.tuteur.s": "Le coach de l’appli : il choisit tes questions et ta prochaine étape selon tes réponses.",
-    "tour.w.lacune.t": "Lacune", "tour.w.lacune.s": "Une notion où tu te trompes plusieurs fois. Le tuteur te propose une série ciblée pour la combler.",
-    "tour.w.explique.t": "Explique-moi", "tour.w.explique.s": "Un mini-cours, étape par étape, sur la question que tu viens de rater.",
-    "tour.w.aventure.t": "Aventure", "tour.w.aventure.s": "Une histoire interactive : tu choisis quoi faire, l’histoire continue selon tes choix.",
-    "tour.w.quete.t": "Quête", "tour.w.quete.s": "Un petit objectif du jour (« lire un cours », « 5 bonnes réponses ») qui rapporte de l’XP. La « quête du gardien » est l’aventure qui mène au boss.",
-    "tour.w.gardien.t": "Gardien", "tour.w.gardien.s": "Une créature à battre à la fin d’un cours, avec des questions de ce cours.",
-    "tour.w.boss.t": "Boss", "tour.w.boss.s": "Le grand combat de fin de niveau, sur tout le programme du niveau.",
-    "tour.w.examen.t": "Examen blanc", "tour.w.examen.s": "Un écrit d’entraînement chronométré, noté sur 20, qui couvre tous les thèmes du niveau.",
-    "tour.w.xp.t": "XP", "tour.w.xp.s": "Tes points d’expérience : ils font monter ton niveau, ton rang et ton avatar.",
-    "tour.w.flamme.t": "Flamme", "tour.w.flamme.s": "Le nombre de jours d’affilée où tu as répondu à au moins une question.",
-    "tour.profile.t": "Profil : toi", "tour.profile.s": "Ton avatar qui évolue, ton niveau, tes trophées, le Club (classement et duels entre copains), tes notes et les réglages.",
-    "tour.profile.w": "Personnaliser l’appli et jouer avec ton club, sans compte ni serveur.",
-    "tour.streak.t": "La flamme : ta série", "tour.streak.s": "Le nombre de jours d’affilée où tu as répondu à au moins une question. Elle grandit et change de couleur à 3, 7, 14, 30, 60, 100 jours…",
-    "tour.streak.w": "Un peu chaque jour vaut mieux que beaucoup une fois par semaine.",
-    "tour.xp.t": "L’éclair : ton XP", "tour.xp.s": "Chaque cours lu, chaque bonne réponse, chaque lacune comblée rapporte de l’XP. L’XP fait monter ton niveau, ton rang et ton avatar.",
-    "tour.xp.w": "Pour voir tes efforts récompensés. Le barème favorise les révisions utiles, pas le farm.",
-    "tour.search.t": "Recherche", "tour.search.s": "Un mot, une notion, une question (« palier », « Mariotte », « ADD ») : tu tombes directement sur le bon passage du cours.",
-    "tour.help.t": "Un doute ? Les « ? »", "tour.help.s": "Partout dans l’appli, un petit « ? » explique ce que tu as sous les yeux. Touche-le dès que quelque chose n’est pas clair.",
-    "tour.help.w": "Tu peux relancer cette visite à tout moment : Profil › Visite guidée.",
-    "tour.end.t": "Prêt à plonger ?", "tour.end.s": "Commence par l’Accueil : ton tuteur te propose la première étape. Bonne plongée !"
+    "tour.hello.t": "Bienvenue 🤿", "tour.hello.s": "Visite express : 10 petites étapes, environ une minute. Tu peux la quitter à tout moment avec « Passer la visite ».",
+    "tour.home.t": "Accueil", "tour.home.s": "Ta prochaine étape en un bouton : lire un cours, réviser ou combler une lacune.",
+    "tour.cours.t": "Parcours", "tour.cours.s": "Tous les cours de ton niveau, en liste ou en carte. Tu lis d’abord, tu t’entraînes ensuite.",
+    "tour.lesson.t": "Un cours", "tour.lesson.s": "« L’essentiel » pour l’examen, « Approfondir » pour comprendre, « À retenir » pour la fiche mémo. Puis « Plonger » pour t’entraîner.",
+    "tour.train.t": "Entraîner", "tour.train.s": "Révisions, cartes mémoire, calculs, examens blancs. Ce qui est grisé n’est pas encore faisable : la raison est écrite dessous.",
+    "tour.jeux.t": "Jeux", "tour.jeux.s": "Quêtes du jour, aventures où tu décides, un gardien par cours et un boss final. Tout compte aussi pour tes révisions.",
+    "tour.progres.t": "Progrès", "tour.progres.s": "Ce que tu maîtrises, tes lacunes et ton historique. Une notion faible ? Un bouton pour la combler.",
+    "tour.profile.t": "Profil", "tour.profile.s": "Ton avatar, tes trophées, tes notes et les réglages. Tu peux relancer cette visite ici : Profil › Visite guidée.",
+    "tour.streak.t": "Flamme et XP", "tour.streak.s": "La flamme compte tes jours d’affilée ; l’XP récompense chaque réponse et fait monter ton rang.",
+    "tour.end.t": "Prêt à plonger ?", "tour.end.s": "Partout, un petit « ? » explique ce que tu vois, et la loupe retrouve n’importe quel mot du cours. Commence par l’accueil !"
   });
 })();
 

@@ -62,8 +62,8 @@
         <ol class="lg-ladder">${RUNGS.map((r, i) => rung(r, i, link)).join("")}</ol></section>
       <section class="lg-block"><h3>${t("lg.sideT")}</h3><p class="xs muted">${t("lg.sideS")}</p>
         <ul class="lg-sides">${SIDE.map(s => side(s, link)).join("")}</ul></section>
-      <section class="lg-block"><h3>${t("lg.startT")}</h3>${mode === "onb" ? `<p class="xs muted">${t("lg.startOnb")}</p>` : ""}
-        <div class="lg-starts">${START.map(s => start(s, mode)).join("")}</div></section>
+      <section class="lg-block"><h3>${t("lg.startT")}</h3>${mode === "onb" || (mode === "sheet" && AA.router.name === "welcome") ? `<p class="xs muted">${t("lg.startOnb")}</p>` : ""}
+        <div class="lg-starts">${START.map(s => start(s, mode === "sheet" && AA.router.name === "welcome" ? "onb" : mode)).join("")}</div></section>
       <details class="lg-words"><summary>${t("lg.wordsT")}</summary>
         <dl>${WORDS.map(w => `<div><dt>${t("lg.w." + w + ".t")}</dt><dd>${t("lg.w." + w + ".s")}</dd></div>`).join("")}</dl></details>
       <p class="xs muted lg-foot">${t("lg.foot")}</p>
@@ -73,6 +73,8 @@
     const close = ui.sheet(`<div class="stack"><p class="eyebrow">${t("lg.eyebrow")}</p><h3>${t("lg.title")}</h3>${LG.html("sheet")}
       <button class="btn block" data-lgok>${t("help.ok")}</button></div>`, t("lg.title"));
     const b = u.$("[data-lgok]"); if (b) b.onclick = () => { close(); if (after) setTimeout(after, 250); };
+    /* Premier lancement : « Par où commencer » choisit le niveau, ferme la fenêtre et revient à l'écran du niveau. */
+    u.$$("[data-lgstart]").forEach(x => x.onclick = () => { const o = AA.ctx && AA.ctx.onb; if (o && x.dataset.lgstart) o.lv = x.dataset.lgstart; close(); setTimeout(() => AA.router.refresh(), 250); });
     return close;
   };
   /* Bouton « C'est quoi N1, N2, E1 ? » (premier lancement, choix du niveau).

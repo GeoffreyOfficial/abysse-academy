@@ -398,6 +398,7 @@ AA.i18n.add("en", {
   "onb.extraQ": "You also have:", "onb.rifapS": "Reactions and response to a diving accident (RIFAP, rescue and first aid for divers).", "onb.nitroxS": "Diving with oxygen-enriched air (nitrox).",
   "onb.divesQ": "How many dives?", "onb.divesS": "Roughly. An experienced diver gets deeper questions sooner.",
   "onb.pathQ": "Your path", "onb.pathS": "For each world: you learn, you review, or you skip. Everything is already set for your level.",
+  "onb.path2S": "Everything else is set from your level: you can adjust each world later in Profile › My path.",
   "onb.pathHint": "Learn: full lessons, unlocked step by step. Review: everything open, lighter lessons. Skip: hidden from revisions, without blocking what follows.",
   "onb.placeQ": "Take a placement test", "onb.placeS": "A few questions per topic: what you already know is validated, you only go through the rest.",
   /* My path */
@@ -917,5 +918,4 @@ AA.i18n.add("en", {
   "lg.foot": "Don’t worry: you can change your level at any time in Profile › My path.",
   "lg.more": "Learn more", "lg.toCursus": "The detailed path (entry, exam, equivalences)",
   "lg.curCardT": "New to diving?", "lg.curCardS": "The levels explained simply, in one minute.", "lg.tileS": "N1, N2, E1… in plain words",
-  "tour.w.niveau.t": "Level (N1, N2… E1, E2)", "tour.w.niveau.s": "A diving certification: N for diver, E for instructor. Profile › Diving levels explained presents them in one minute."
 });

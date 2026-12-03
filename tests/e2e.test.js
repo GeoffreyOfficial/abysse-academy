@@ -65,21 +65,23 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
     ["Premier lancement", async () => {
       { const { ctx, p } = await newPage(b, 390, 844);
         await p.goto(URL); await p.waitForSelector("#onext");
-        for (let i = 0; i < 9 && await p.$("#onext"); i++) {
-          if (i === 1) await p.fill("#oname", "Test");
-          if (i === 2) { ok(await p.evaluate(() => document.querySelectorAll(".lg-rung").length === 5 && document.querySelectorAll(".lg-side").length === 3 && document.querySelectorAll("[data-lgstart]").length === 4), "accueil : les niveaux expliqués aux débutants (chemin, à côté, par où commencer)");
-            await p.click('[data-lgstart="bapteme"]'); await p.waitForTimeout(150);
-            ok(await p.evaluate(() => document.querySelector('[data-lv="bapteme"]').getAttribute("aria-pressed") === "true"), "« J’ai fait un baptême » : niveau pré-choisi à l’étape suivante");
-            await p.click("[data-lgwhat]"); await p.waitForSelector(".sheet .lg"); ok(true, "« C’est quoi N1, N2, E1 ? » rouvre l’explication");
-            await p.click("[data-lgok]"); await p.waitForTimeout(250); await p.click("#oback"); await p.waitForTimeout(120); }
-          if (i === 3) { ok((await p.$$("[data-lv]")).length === 8, "accueil : 8 niveaux proposés (de « pas de niveau » à E2)"); await p.click('[data-lv="n3"]'); await p.waitForTimeout(120); }
-          if (i === 4) await p.click('[data-dives="100"]');
-          if (i === 5) { ok(await p.evaluate(() => document.querySelector('[data-om="review"][data-w="n2"]').getAttribute("aria-pressed") === "true" && document.querySelector('[data-om="learn"][data-w="n4"]').getAttribute("aria-pressed") === "true"), "accueil : parcours pré-réglé selon le niveau (N2 en révision, N4 à apprendre)"); await p.click('[data-om="skip"][data-w="decouverte"]'); await p.waitForTimeout(120); }
-          if (i === 8) ok(!!await p.$("#odrive"), "étape « Protège ta progression » (Google Drive conseillé)");
+        /* 2.40.0 : langue (une fois), présentation, prénom, niveau + plongées, parcours, rythme + thème. */
+        for (let i = 0; i < 8 && await p.$("#onext"); i++) {
+          if (i === 0) ok(await p.evaluate(() => document.querySelectorAll(".onb-langs [data-lang]").length === 2 && document.querySelectorAll(".onb .dots i").length === 6), "premier lancement : écran de langue clair (2 langues, 6 écrans)");
+          if (i === 2) { await p.fill("#oname", "Test"); ok(await p.evaluate(() => /1 \/ 4/.test(document.querySelector(".onb .eyebrow").textContent)), "premier lancement : 4 questions seulement"); }
+          if (i === 3) {
+            ok(await p.evaluate(() => document.querySelectorAll("[data-dives]").length >= 4 && !!document.querySelector("[data-lgwhat]")), "accueil : niveau et plongées sur le même écran, « C’est quoi N1, N2, E1 ? » à portée");
+            await p.click("[data-lgwhat]"); await p.waitForSelector(".sheet .lg"); ok(await p.evaluate(() => document.querySelectorAll(".lg-rung").length === 5 && document.querySelectorAll(".lg-side").length === 3 && document.querySelectorAll("[data-lgstart]").length === 4), "accueil : les niveaux expliqués aux débutants (chemin, à côté, par où commencer)");
+            await p.click('[data-lgstart="bapteme"]'); await p.waitForTimeout(250);
+            ok(await p.evaluate(() => document.querySelector('[data-lv="bapteme"]').getAttribute("aria-pressed") === "true"), "« J’ai fait un baptême » : niveau pré-choisi");
+            ok((await p.$$("[data-lv]")).length === 8, "accueil : 8 niveaux proposés (de « pas de niveau » à E2)"); await p.click('[data-lv="n3"]'); await p.waitForTimeout(120);
+            await p.click('[data-dives="100"]'); await p.waitForTimeout(120); }
+          if (i === 4) ok(await p.evaluate(() => !document.querySelector("[data-om]") && document.querySelectorAll("[data-goal]").length >= 3 && !!document.querySelector("#oexam")), "parcours : objectif et date d’examen seulement (les modes par monde restent dans Mon parcours)");
+          if (i === 5) ok(await p.evaluate(() => document.querySelectorAll("[data-daily]").length === 3 && document.querySelectorAll("[data-theme]").length >= 3), "dernier écran : rythme et thème ensemble");
           await p.click("#onext"); await p.waitForTimeout(150);
         }
         ok(await p.evaluate(() => AA.router.name === "home" && AA.S.profile.onboarded), "accueil atteint après l’accueil");
-        ok(await p.evaluate(() => { const S = AA.S; return S.profile.level === "n3" && S.profile.goal === "n4" && S.certs.n2 && S.path.decouverte === "skip" && S.path.n1 === "review" && AA.path.expert() && AA.tutor.isRead("n3-gaz") && !AA.tutor.isRead("n4-guide") && !AA.game.inPlay("d-bapteme"); }), "niveau N3 : objectif N4, niveaux obtenus acquis, Découverte passée, expérience prise en compte");
+        ok(await p.evaluate(() => { const S = AA.S; return S.profile.level === "n3" && S.profile.goal === "n4" && S.certs.n2 && S.path.n1 === "review" && AA.path.expert() && AA.tutor.isRead("n3-gaz") && !AA.tutor.isRead("n4-guide"); }), "niveau N3 : objectif N4, niveaux obtenus acquis, expérience prise en compte");
         ok(await p.$(".place-card"), "accueil : test de positionnement proposé");
         await p.click("#plgo"); await p.waitForTimeout(250);
         for (let i = 0; i < 40 && !(await p.$(".result")); i++) { await p.click(".choice >> nth=0"); await p.waitForTimeout(40); const n = await p.$("#nextq"); if (n) await n.click(); await p.waitForTimeout(40); }

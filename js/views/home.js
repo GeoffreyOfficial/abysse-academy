@@ -5,69 +5,62 @@
   "use strict";
   const AA = window.AA, u = AA.u, t = AA.t, G = AA.game, C = AA.content, fx = AA.fx;
 
-  /* ---------- Premier lancement ---------- */
+  /* ---------- Premier lancement (2.40.0 : 5 écrans de réglages, rien d'obligatoire à comprendre) ---------- */
   AA.view("welcome", {
     immersive: true, depth: 0,
     guard: () => !AA.S.profile.onboarded, fallback: "home",
     render(el) {
       const S = AA.S, P = S.profile;
       const o = AA.ctx.onb || (AA.ctx.onb = { step: 0, name: P.name, goal: "", daily: P.dailyGoal, theme: P.theme, exam: P.examDate, lv: P.level || "none", rifap: false, nitrox: false, dives: P.dives || 0, place: true, modes: null, key: "" });
-      const drv = AA.sync.possible() && !!AA.sync.clientId() && !AA.sync.linked();
-      const steps = drv ? 9 : 8, last = steps - 1, dots = `<div class="dots" aria-hidden="true">${Array.from({ length: steps }, (_, i) => `<i class="${i === o.step ? "on" : ""}"></i>`).join("")}</div>`;
+      /* Écrans : la langue n'est demandée qu'une fois (sinon elle est déjà choisie), puis présentation, prénom, niveau, parcours, rythme. */
+      if (o.askLang == null) o.askLang = AA.LANGS.length > 1 && !AA.i18n.stored() && !P.langSet;
+      const askLang = o.askLang;
+      const ids = [...(askLang ? ["lang"] : []), "intro", "name", "level", "path", "daily"], id = ids[Math.min(o.step, ids.length - 1)], last = ids.length - 1;
+      const q = ids.indexOf("name"), qn = ids.length - q, qi = ids.indexOf(id) - q + 1;
+      const dots = `<div class="dots" aria-hidden="true">${ids.map((_, i) => `<i class="${i === o.step ? "on" : ""}"></i>`).join("")}</div>`;
       const nav = (label, extra) => `<div class="stack">${dots}<button class="btn block" id="onext">${label} ${AA.icon("next")}</button>${extra || ""}</div>`;
+      const eyebrow = `<p class="eyebrow">${qi} / ${qn}</p>`;
       const PV = AA.pathView, PA = AA.path;
       /* Modes conseillés recalculés seulement si le niveau déclaré change. */
       const key = [o.lv, o.rifap, o.nitrox].join("|");
       if (o.key !== key) { const d = PA.defaults(o.lv, o); o.modes = d.modes; o.cov = d.cov; o.goal = d.goal; o.key = key; }
       let h = "";
-      if (o.step === 0) {
+      if (id === "lang") {
+        h = `<div class="logo-big">${AA.logo()}</div>
+          <div><h1>Langue<br>Language</h1><p class="muted">Choisis la langue de l’appli.<br>Choose the app language.</p></div>
+          <div class="choicecards onb-langs" role="group" aria-label="Langue · Language">${AA.LANGS.map(l => `<button data-lang="${l.id}" lang="${l.id}" aria-pressed="${l.id === AA.i18n.lang}"><span class="ic">${l.short}</span><span><b>${l.name}</b>${l.id !== "fr" ? `<span>${t("lang.partial")}</span>` : ""}</span></button>`).join("")}</div>
+          ${nav(AA.L("Continuer", "Continue"))}`;
+      } else if (id === "intro") {
         const mods = Object.keys(S.themes).length;
-        const langs = `<div class="seg onb-lang" role="group" aria-label="Langue · Language">${AA.LANGS.map(l => `<button data-lang="${l.id}" lang="${l.id}" aria-pressed="${l.id === AA.i18n.lang}">${l.name}</button>`).join("")}</div>${AA.i18n.lang !== "fr" ? `<p class="xs muted center" style="margin:6px 0 0">${t("lang.partial")}</p>` : ""}`;
-        h = `${AA.LANGS.length > 1 ? langs : ""}<div class="logo-big">${AA.logo()}</div><div><p class="eyebrow">${t("onb.eyebrow")}</p><h1>${t("app.name")}</h1><p class="muted">${t("onb.tagline")}</p></div>
+        h = `<div class="logo-big">${AA.logo()}</div><div><p class="eyebrow">${t("onb.eyebrow")}</p><h1>${t("app.name")}</h1><p class="muted">${t("onb.tagline")}</p></div>
           ${P.imported ? `<div class="card soft"><b>${t("onb.importedT")}</b><p class="muted small" style="margin:4px 0 0">${t("onb.importedS", { xp: S.xp, n: mods })}</p></div>` : ""}
           <ul class="onb-points">${["onb.p1", "onb.p2", "onb.p3"].map((k, i) => `<li>${AA.icon(["book", "sparkle", "refresh"][i])}<span>${t(k)}</span></li>`).join("")}</ul>
           ${nav(t("onb.start"), `<a class="linkbtn" href="#/backup">${AA.icon("transfer")} ${t("onb.have")}</a>`)}`;
-      } else if (o.step === 1) {
-        h = `<div><p class="eyebrow">1 / ${last}</p><h1>${t("onb.nameQ")}</h1><p class="muted">${t("onb.nameS")}</p></div>
+      } else if (id === "name") {
+        h = `<div>${eyebrow}<h1>${t("onb.nameQ")}</h1><p class="muted">${t("onb.nameS")}</p></div>
           <div class="field"><label for="oname" class="sr">${t("onb.nameQ")}</label><input class="input center" id="oname" maxlength="24" autocomplete="given-name" placeholder="${t("onb.namePh")}" value="${u.esc(o.name)}"></div>${nav(t("common.next"))}`;
-      } else if (o.step === 2) {
-        h = `<div><p class="eyebrow">2 / ${last}</p><h1>${t("lg.onbT")}</h1><p class="muted">${t("lg.onbS")}</p><button class="linkbtn small" id="olgskip">${t("lg.onbSkip")} ${AA.icon("next")}</button></div>
-          ${AA.levelGuide.html("onb")}${nav(t("common.next"))}`;
-      } else if (o.step === 3) {
-        h = `<div><p class="eyebrow">3 / ${last}</p><h1>${t("onb.levelQ")}</h1><p class="muted">${t("onb.levelS")}</p>${AA.levelGuide.button()}</div>
-          ${PV.levelCards(o.lv)}<div class="card soft stack" style="gap:0;text-align:left">${PV.extras(o)}</div>${nav(t("common.next"))}`;
-      } else if (o.step === 4) {
-        h = `<div><p class="eyebrow">4 / ${last}</p><h1>${t("onb.divesQ")}</h1><p class="muted">${t("onb.divesS")}</p></div>
-          ${PV.divesSeg(o.dives)}<p class="small muted">${t(o.dives >= 100 || ["n3", "n4", "e1", "e2"].includes(o.lv) ? "path.expertOn" : "path.expertOff")}</p>${nav(t("common.next"))}`;
-      } else if (o.step === 5) {
+      } else if (id === "level") {
+        h = `<div>${eyebrow}<h1>${t("onb.levelQ")}</h1><p class="muted">${t("onb.levelS")}</p>${AA.levelGuide.button()}</div>
+          ${PV.levelCards(o.lv)}<div class="card soft stack" style="gap:0;text-align:left">${PV.extras(o)}</div>
+          <div><h2 class="h3" style="margin:0 0 4px">${t("onb.divesQ")}</h2><p class="muted small" style="margin:0 0 8px">${t("onb.divesS")}</p>${PV.divesSeg(o.dives)}</div>${nav(t("common.next"))}`;
+      } else if (id === "path") {
         const ws = C.worlds.filter(w => !w.soon && C.inWorld(w.id).length);
-        h = `<div><p class="eyebrow">5 / ${last}</p><h1>${t("onb.pathQ")}</h1><p class="muted">${t("onb.pathS")}</p></div>
+        h = `<div>${eyebrow}<h1>${t("onb.pathQ")}</h1><p class="muted">${t("onb.path2S")}</p></div>
           <div class="field"><label>${t("onb.goalQ")}</label><div class="seg">${ws.map(w => `<button data-goal="${w.id}" aria-pressed="${o.goal === w.id}">${u.esc(w.short)}</button>`).join("")}</div></div>
-          <div class="pmlist">${ws.map(w => `<div class="pmrow" style="--wc:var(${w.color})"><span class="ic">${AA.icon(w.icon)}</span><b>${u.esc(w.short)}</b><div class="seg">${["learn", "review", "skip"].map(m => `<button data-om="${m}" data-w="${w.id}" aria-pressed="${o.modes[w.id] === m}" aria-label="${u.esc(w.short)} : ${t("path.m." + m)}">${t("path.m." + m)}</button>`).join("")}</div></div>`).join("")}</div>
-          <p class="xs muted" style="margin:0">${t("onb.pathHint")}</p>
           <label class="setting"><span class="grow"><b>${t("onb.placeQ")}</b><span>${t("onb.placeS")}</span></span><span class="switch"><input type="checkbox" id="oplace" ${o.place ? "checked" : ""}><i></i></span></label>
           <div class="field"><label for="oexam">${t("onb.examQ")}</label><input class="input" type="date" id="oexam" value="${u.esc(o.exam)}"></div>${nav(t("common.next"))}`;
-      } else if (o.step === 6) {
-        h = `<div><p class="eyebrow">6 / ${last}</p><h1>${t("onb.dailyQ")}</h1><p class="muted">${t("onb.dailyS")}</p></div>
-          <div class="choicecards">${[[10, "relax", "wave"], [20, "regular", "target"], [40, "intense", "flame"]].map(([n, k, ic]) => `<button data-daily="${n}" aria-pressed="${o.daily === n}"><span class="ic">${AA.icon(ic)}</span><span><b>${t("onb.d." + k)}</b><span>${t("onb.dailyN", { n })}</span></span></button>`).join("")}</div>${nav(t("common.next"))}`;
-      } else if (o.step === 7) {
-        h = `<div><p class="eyebrow">7 / ${last}</p><h1>${t("onb.themeQ")}</h1><p class="muted">${t("onb.themeS")}</p></div>
-          ${swatches(o.theme)}${nav(drv ? t("common.next") : t("onb.go"))}`;
       } else {
-        h = `<div><p class="eyebrow">8 / ${last}</p><div class="drive-hero">${AA.icon("save")}</div><h1>${t("dr.onbT")}</h1><p class="muted">${t("dr.onbS")}</p></div>
-          <ul class="onb-points">${["dr.p1", "dr.p2", "dr.p3"].map((k, i) => `<li>${AA.icon(["check", "transfer", "lock"][i])}<span>${t(k)}</span></li>`).join("")}</ul>
-          <div class="stack">${dots}<button class="btn block" id="odrive">${AA.icon("transfer")} ${t("dr.link")}</button>
-          <button class="btn ghost block" id="onext">${t("dr.later")}</button><p class="xs muted center" style="margin:0">${t("dr.laterS")}</p></div>`;
+        h = `<div>${eyebrow}<h1>${t("onb.dailyQ")}</h1><p class="muted">${t("onb.dailyS")}</p></div>
+          <div class="choicecards">${[[10, "relax", "wave"], [20, "regular", "target"], [40, "intense", "flame"]].map(([n, k, ic]) => `<button data-daily="${n}" aria-pressed="${o.daily === n}"><span class="ic">${AA.icon(ic)}</span><span><b>${t("onb.d." + k)}</b><span>${t("onb.dailyN", { n })}</span></span></button>`).join("")}</div>
+          <div><h2 class="h3" style="margin:0 0 8px">${t("onb.themeQ")}</h2>${swatches(o.theme)}</div>${nav(t("onb.go"))}`;
       }
       el.innerHTML = `<section class="onb">${h}${o.step ? `<button class="linkbtn" id="oback">${t("nav.back")}</button>` : ""}</section>`;
       const save = () => { const n = u.$("#oname"); if (n) o.name = n.value.trim(); const e = u.$("#oexam"); if (e) o.exam = e.value; const pl = u.$("#oplace"); if (pl) o.place = pl.checked; };
-      u.$$("[data-lang]", el).forEach(b => b.onclick = () => { if (b.dataset.lang !== AA.i18n.lang) { fx.sfx.tap(); AA.i18n.choose(b.dataset.lang); } });
-      u.$$("[data-lgstart]", el).forEach(b => b.onclick = () => { if (b.dataset.lgstart) o.lv = b.dataset.lgstart; fx.sfx.tap(); o.step = 3; AA.router.refresh(); });
-      const lgs = u.$("#olgskip"); if (lgs) lgs.onclick = () => { fx.sfx.tap(); o.step = 3; AA.router.refresh(); };
+      /* Langue : changer recharge l'appli (les contenus se chargent à part) ; garder la langue affichée suffit à continuer. */
+      u.$$("[data-lang]", el).forEach(b => b.onclick = () => { fx.sfx.tap(); if (b.dataset.lang !== AA.i18n.lang) AA.i18n.choose(b.dataset.lang); });
       u.$$("[data-lv]", el).forEach(b => b.onclick = () => { o.lv = b.dataset.lv; fx.sfx.tap(); AA.router.refresh(); });
       AA.pathView.wireExtras(o, () => AA.router.refresh());
       u.$$("[data-dives]", el).forEach(b => b.onclick = () => { o.dives = +b.dataset.dives; fx.sfx.tap(); AA.router.refresh(); });
-      u.$$("[data-om]", el).forEach(b => b.onclick = () => { save(); o.modes[b.dataset.w] = b.dataset.om; fx.sfx.tap(); AA.router.refresh(); });
       u.$$("[data-goal]", el).forEach(b => b.onclick = () => { save(); o.goal = b.dataset.goal; fx.sfx.tap(); AA.router.refresh(); });
       u.$$("[data-daily]", el).forEach(b => b.onclick = () => { o.daily = +b.dataset.daily; fx.sfx.tap(); AA.router.refresh(); });
       u.$$("[data-theme]", el).forEach(b => b.onclick = () => { o.theme = b.dataset.theme; AA.S.profile.theme = o.theme; AA.ui.applyTheme(); fx.sfx.tap(); AA.router.refresh(); });
@@ -75,18 +68,19 @@
       const n = u.$("#oname"); if (n) { n.focus(); n.onkeydown = e => { if (e.key === "Enter") u.$("#onext").click(); }; }
       u.$("#onext").onclick = () => {
         save(); fx.sfx.tap();
+        if (id === "lang") AA.i18n.choose(AA.i18n.lang, false);
         if (o.step < last) { o.step++; AA.router.refresh(); return; }
         finish();
-        if (drv) { AA.S.profile.driveNag = u.addDays(3); AA.S.profile.driveNagN = 1; AA.store.save(true); }
       };
       const finish = () => {
         const S2 = AA.S; S2.certs = S2.certs || {}; S2.path = Object.assign({}, o.modes);
         (o.cov || []).forEach(w => { if (!S2.certs[w]) S2.certs[w] = u.today(); });
         Object.assign(S2.profile, { name: o.name, goal: o.goal, dailyGoal: o.daily, theme: o.theme, examDate: o.exam, level: o.lv, dives: o.dives, placeAsk: !!o.place, onboarded: true });
+        /* La sauvegarde (Google Drive ou fichier) n'est plus demandée au départ : la carte de l'accueil la propose dans 2 jours. */
+        S2.profile.driveNag = u.addDays(2); S2.profile.driveNagN = 1;
         AA.store.save(true); fx.sfx.up(); fx.burst(innerWidth / 2, innerHeight / 2, 50, "rgba(62,230,216,.8)");
         AA.router.go("home", {}, true);
       };
-      const od = u.$("#odrive"); if (od) od.onclick = () => { finish(); AA.sync.connect().then(ok => fx.toast(ok ? t("dr.okT") : t("dr.failT"), ok ? t("dr.okS") : t("dr.failS"), ok ? "check" : "info")); };
     }
   });
   const swatches = cur => `<div class="swatches" role="group" aria-label="${t("set.theme")}">${AA.THEMES.map(th => `<button class="swatch" data-theme="${th.id}" aria-pressed="${cur === th.id}"><i style="background:linear-gradient(135deg,${th.preview[0]} 0 50%,${th.preview[1]} 50% 75%,${th.preview[2]} 75%)"></i>${t("theme." + th.id)}</button>`).join("")}</div>`;

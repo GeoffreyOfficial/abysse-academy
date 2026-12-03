@@ -395,6 +395,7 @@ AA.i18n.add("fr", {
   "onb.extraQ": "Tu as aussi :", "onb.rifapS": "Réactions et intervention face à un accident de plongée.", "onb.nitroxS": "Plongée à l’air enrichi en oxygène.",
   "onb.divesQ": "Combien de plongées ?", "onb.divesS": "Environ. Un plongeur expérimenté reçoit plus vite des questions approfondies.",
   "onb.pathQ": "Ton parcours", "onb.pathS": "Pour chaque monde : tu apprends, tu révises, ou tu passes. Tout est déjà réglé selon ton niveau.",
+  "onb.path2S": "Tout le reste est réglé selon ton niveau : tu pourras ajuster chaque monde dans Profil › Mon parcours.",
   "onb.pathHint": "Apprendre : cours complets, déblocage pas à pas. Réviser : tout ouvert, cours allégés. Passer : masqué des révisions, sans bloquer la suite.",
   "onb.placeQ": "Faire un test de positionnement", "onb.placeS": "Quelques questions par thème : ce que tu sais déjà est validé, tu ne revois que le reste.",
   /* Mon parcours */
@@ -914,5 +915,4 @@ AA.i18n.add("fr", {
   "lg.foot": "Pas de panique : tu pourras changer ton niveau à tout moment dans Profil › Mon parcours.",
   "lg.more": "En savoir plus", "lg.toCursus": "Le cursus détaillé (accès, examen, équivalences)",
   "lg.curCardT": "Tu débutes ?", "lg.curCardS": "Les niveaux expliqués simplement, en une minute.", "lg.tileS": "N1, N2, E1… en mots simples",
-  "tour.w.niveau.t": "Niveau (N1, N2… E1, E2)", "tour.w.niveau.s": "Un brevet de plongée : N pour plongeur, E pour encadrant. Profil › Les niveaux expliqués les présente en une minute."
 });

@@ -69,6 +69,7 @@
   /* ---------- Visite guidée ---------- */
   /* 2.5 : la visite entre dans chaque onglet et montre ce qu'il contient. */
   const goal = () => { try { return AA.game.goalWorld(); } catch (e) { return "n2"; } };
+  /* 2.40.0 : visite express, 10 étapes courtes (avant : 16, avec un lexique de 13 mots). */
   const STEPS = [
     { k: "hello" },
     { k: "home", route: "home", sel: "#view .card" },
@@ -76,19 +77,11 @@
     { k: "lesson", route: () => "lesson/" + ((C.inWorld(goal())[0] || C.modules[0]).id), sel: "#view .lesson-tabs" },
     { k: "train", route: "train", sel: "#view .tiles" },
     { k: "jeux", route: () => "jeux/" + goal(), sel: '.tabbar [data-tab="train"]' },
-    { k: "story", route: "story", sel: "#view .story-card" },
-    { k: "boss", route: () => "boss/" + goal(), sel: "#view .bt-card" },
     { k: "progres", route: "progres", sel: '.tabbar [data-tab="progres"]' },
     { k: "profile", route: "profile", sel: '.tabbar [data-tab="profile"]' },
     { k: "streak", route: "home", sel: '#topbar [data-hud="streak"]' },
-    { k: "xp", route: "home", sel: '#topbar [data-hud="xp"]' },
-    { k: "search", route: "home", sel: '#topbar a[href="#/search"]' },
-    { k: "words" },
-    { k: "help" },
     { k: "end", route: "home" }
   ];
-  const WORDS = ["niveau", "cours", "notion", "tuteur", "lacune", "explique", "aventure", "quete", "gardien", "boss", "examen", "xp", "flamme"];
-  const wordsHtml = () => `<dl class="tour-words">${WORDS.map(w => `<div><dt>${t("tour.w." + w + ".t")}</dt><dd>${t("tour.w." + w + ".s")}</dd></div>`).join("")}</dl>`;
   const TO = (AA.tour = {});
   let cur = -1, box = null;
   const st = () => { const s = S(); if (!s.tour || typeof s.tour !== "object") s.tour = {}; return s.tour; };
@@ -99,7 +92,7 @@
     box.classList.toggle("free", !r);
     if (!r) { spot.style.cssText = ""; card.style.cssText = ""; return; }
     const pad = 6; spot.style.cssText = `left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px`;
-    const cw = Math.min(380, innerWidth - 24), ch = card.offsetHeight, gap = 14;
+    const cw = Math.min(380, innerWidth - 24), gap = 14; card.style.width = cw + "px"; const ch = card.offsetHeight;
     let left = r.left + r.width / 2 - cw / 2, top;
     if (r.left > innerWidth * 0.6 && r.top < innerHeight / 2 && r.width < 80 && innerWidth > 700) left = r.right - cw;
     if (innerWidth >= 1024 && r.left < 140 && r.top > 60) { left = r.right + gap; top = Math.min(Math.max(12, r.top + r.height / 2 - ch / 2), innerHeight - ch - 12); }
@@ -112,8 +105,7 @@
     box.innerHTML = `<div class="tour-spot"></div><section class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourT" tabindex="-1">
       <div class="row between"><span class="eyebrow">${t("tour.step", { i: cur + 1, n })}</span><button class="linkbtn xs" data-tour="skip">${t(last ? "tour.close" : "tour.skipAll")}</button></div>
       <h3 id="tourT">${t("tour." + S1.k + ".t")}</h3>
-      <p class="small" style="margin:0">${t("tour." + S1.k + ".s")}</p>${S1.k === "words" ? wordsHtml() : ""}
-      ${t("tour." + S1.k + ".w") !== "tour." + S1.k + ".w" ? `<p class="xs muted tour-why"><b>${t(S1.k === "hello" || S1.k === "help" ? "tour.tip" : "tour.why")}</b> ${t("tour." + S1.k + ".w")}</p>` : ""}
+      <p class="small" style="margin:0">${t("tour." + S1.k + ".s")}</p>
       <div class="tour-dots" role="tablist">${STEPS.map((x, i) => `<button class="${i === cur ? "on" : i < cur ? "seen" : ""}" data-tour-go="${i}" aria-label="${t("tour.goto", { i: i + 1 })}" ${i === cur ? 'aria-current="step"' : ""}></button>`).join("")}</div>
       <div class="row tour-btns">${cur > 0 ? `<button class="btn ghost sm" data-tour="prev">${AA.icon("back")} ${t("tour.prev")}</button>` : `<button class="btn ghost sm" data-tour="later">${t("tour.later")}</button>`}
         <span class="grow"></span>${last ? `<button class="btn sm" data-tour="done">${AA.icon("play")} ${t("tour.go")}</button>` : `<button class="btn sm" data-tour="next">${t(cur === 0 ? "tour.start" : "tour.next")} ${AA.icon("next")}</button>`}</div></section>`;
