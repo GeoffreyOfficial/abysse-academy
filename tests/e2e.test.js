@@ -867,6 +867,40 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(wp.empty === true && wp.emptyReset && wp.emptyNoWrite, "réinitialiser : effacer un Drive vide réussit, sans rien écrire ni erreur");
         ok(wp.http === false && wp.httpReset && wp.httpKind === "other", "réinitialiser : erreur Drive → remise à zéro locale faite, message générique");
         ok(wp.off === false && wp.offReset && wp.offKind === "network", "réinitialiser : hors ligne → remise à zéro locale faite, message « hors connexion »");
+        /* 2.42.0 : sauvegarde fiable entre le site (PWA) et l'appli Play : fichier Drive illisible jamais écrasé, copie avant fusion, rien ne se perd, connexion native Android, plus d'invite d'installation dans l'appli. */
+        const sv = await p.evaluate(async () => {
+          const out = {}, c0 = AA.sync.clientId, f0 = window.fetch, g0 = window.google, nat0 = AA.native, cap0 = window.Capacitor;
+          AA.sync.clientId = () => "test"; AA.sync.disconnect();
+          window.google = { accounts: { oauth2: { initTokenClient: () => ({ requestAccessToken() { this.callback({ access_token: "tk", expires_in: 3600 }); } }), revoke() {} } } };
+          let media = "{oops", calls = [];
+          window.fetch = async (u, o) => { const m = (o && o.method) || "GET"; calls.push({ m, u, auth: o && o.headers && o.headers.Authorization, body: o && o.body });
+            if (m === "GET" && /alt=media/.test(u)) return new Response(media, { status: 200 });
+            if (m === "GET") return new Response(JSON.stringify({ files: [{ id: "f1" }] }), { status: 200 });
+            return new Response(JSON.stringify({ id: "f1" }), { status: 200 }); };
+          /* 1. fichier du Drive abîmé : on s'arrête, aucune écriture */
+          const xp0 = AA.S.xp; out.badOk = await AA.sync.now(true); out.badWrite = calls.some(c => c.m !== "GET"); out.badErr = AA.sync.status().err; out.badKeep = AA.S.xp === xp0;
+          /* 2. copie du Drive plus avancée : fusion sans perte + copie de secours « avant synchro » */
+          const rem = JSON.parse(AA.store.exportText()); rem.xp = 99990; rem.savedAt = Date.now() + 5000; rem.stats = Object.assign({}, rem.stats, { "zz-test": { n: 9, ok: 9 } }); media = JSON.stringify(rem); calls = [];
+          out.mergeOk = await AA.sync.now(true); out.mergeXp = AA.S.xp; out.mergeStat = !!AA.S.stats["zz-test"] && Object.keys(AA.S.stats).length > 3;
+          const put = calls.find(c => c.m !== "GET"); out.pushed = !!put && JSON.parse(put.body).xp === 99990;
+          out.snap = (await AA.store.snapshots()).some(x => x.kind === "sync");
+          /* 3. copie du Drive plus ancienne : la progression locale reste */
+          const old = JSON.parse(AA.store.exportText()); old.xp = 10; old.savedAt = 1; old.stats = {}; media = JSON.stringify(old); out.oldOk = await AA.sync.now(true); out.oldKeep = AA.S.xp === 99990 && !!AA.S.stats["zz-test"];
+          /* 4. appli Android : connexion native, même fichier, plus d'installation proposée */
+          AA.sync.disconnect(); AA.native = true; const log = [];
+          window.Capacitor = { Plugins: { SocialLogin: { initialize: async o => log.push(["init", o.google.webClientId]), login: async o => { log.push(["login", o.options.scopes[0]]); return { result: { accessToken: { token: "ntk" }, profile: { email: "x@y.z" } } }; }, refresh: async () => {}, getAuthorizationCode: async () => ({ accessToken: "ntk2" }), logout: async () => {} } } };
+          out.natPossible = AA.sync.possible(); calls = []; media = JSON.stringify(rem);
+          out.natOk = await AA.sync.now(true); out.natLogin = log.some(l => l[0] === "login" && /drive\.file/.test(l[1])); out.natAuth = calls.length > 0 && calls.every(c => c.auth === "Bearer ntk"); out.natAuto = AA.sync.canAuto();
+          out.natKind = AA.pwa.installedKind(); document.body.insertAdjacentHTML("beforeend", '<button id="dlapp"></button>'); AA.pwa.wireSettings(() => {}); out.natBtn = document.querySelector("#dlapp").disabled; document.querySelector("#dlapp").remove();
+          AA.sync.disconnect(); AA.native = nat0; if (cap0) window.Capacitor = cap0; else delete window.Capacitor;
+          AA.sync.clientId = c0; window.fetch = f0; window.google = g0; return out;
+        });
+        ok(sv.badOk === false && !sv.badWrite && sv.badErr === "format" && sv.badKeep, "Drive : fichier illisible → jamais écrasé, progression locale intacte");
+        ok(sv.mergeOk && sv.mergeXp === 99990 && sv.mergeStat && sv.pushed, "Drive : copie plus avancée → fusion sans perte, résultat renvoyé au Drive");
+        ok(sv.snap, "Drive : copie de secours « avant synchro » créée avant la fusion");
+        ok(sv.oldOk && sv.oldKeep, "Drive : copie plus ancienne → la progression locale reste");
+        ok(sv.natPossible && sv.natOk && sv.natLogin && sv.natAuth && sv.natAuto, "appli Android : synchro Drive par connexion Google native (même fichier)");
+        ok(sv.natKind === "play" && sv.natBtn, "appli Android : plus d’invite « installer l’appli »");
         ok(await p.evaluate(() => { const F = AA.store.FRESH(), on = { profile: { onboarded: true } }, f = AA.sync.onbAfter; return f(false, F, false) === false && f(true, F, false) === true && f(false, on, false) === true && f(true, F, true) === false; }),
           "synchro Drive après réinitialisation : l’accueil (prénom, niveau, plongées) n’est plus sauté");
         { const R = await newPage(b, 390, 844); await R.p.goto(URL); await seed(R.p); await R.p.goto(URL + "#/settings"); await R.p.waitForTimeout(300);

@@ -20,7 +20,7 @@
         ${row("XP", a.xp, b.xp)}${row(t("bk.themes"), a.themes, b.themes)}${row(t("bk.answers"), a.answers, b.answers)}${row(t("bk.saved"), a.saved ? a.saved.toLocaleString(AA.i18n.locale) : "—", b.saved ? b.saved.toLocaleString(AA.i18n.locale) : "—")}</table></div>
       <button class="btn block" id="imerge">${AA.icon("transfer")} ${t("bk.merge")}</button><p class="xs muted" style="margin:-6px 0 0">${t("bk.mergeS")}</p>
       <button class="btn ghost block" id="ireplace">${t("bk.replace")}</button></div>`, t("bk.importT"));
-    const done = mode => { AA.S = mode === "merge" ? st.merge(AA.S, o) : o; AA.S.profile.onboarded = true; st.save(true); AA.ui.applyTheme(); AA.a11y.apply(); AA.game.checkBadges(); close(); fx.sfx.up(); msg && msg(t("set.restored", { xp: AA.S.xp })); AA.router.refresh(); };
+    const done = async mode => { try { await st.snapshot("import"); } catch (e) {} AA.S = mode === "merge" ? st.merge(AA.S, o) : o; AA.S.profile.onboarded = true; st.save(true); AA.ui.applyTheme(); AA.a11y.apply(); AA.game.checkBadges(); close(); fx.sfx.up(); msg && msg(t("set.restored", { xp: AA.S.xp })); AA.router.refresh(); };
     u.$("#imerge").onclick = () => done("merge"); u.$("#ireplace").onclick = () => done("replace");
   }
   AA.backup = { askImport };
@@ -50,7 +50,7 @@
       const msg = s => { const m = u.$("#bkmsg"); if (m) m.textContent = s; };
 
       /* Stockage durable */
-      if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(p => { const e = u.$("#persist"); if (e) e.textContent = p ? t("bk.persistOk") : t("bk.persistNo"); }).catch(() => {});
+      if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(p => { const e = u.$("#persist"); if (e) e.textContent = p ? t("bk.persistOk") : AA.native || (AA.pwa && AA.pwa.installedKind()) ? "" : t("bk.persistNo"); }).catch(() => {});
 
       /* Google Drive */
       const drive = () => {
@@ -58,7 +58,7 @@
         if (!s.possible) { box.innerHTML = `<p class="callout"><span class="eyebrow">${t("bk.driveHere")}</span>${t("bk.driveOnly")} <a href="${appUrl()}" target="_blank" rel="noopener">${u.esc(appUrl().replace(/^https:\/\//, ""))}</a></p>`; return; }
         box.innerHTML = s.linked
           ? `<div class="row between"><span class="chip ${s.err ? "warn" : "ok"}">${AA.icon(s.err ? "info" : "check")} ${s.err ? t("bk.driveErr") : t("bk.driveOn")}</span><span class="xs muted">${t("bk.driveLast", { when: ago(s.last) })}</span></div>
-             ${s.err ? `<p class="xs muted">${t("bk.driveErrS")} (${u.esc(s.err)})</p>` : ""}
+             ${s.err ? `<p class="xs muted">${t(s.err === "format" ? "bk.errFormat" : s.native && /plugin|noaccess|28444|developer|not set up|unknown|config/i.test(s.err) ? "bk.errConfig" : "bk.driveErrS")} (${u.esc(s.err)})</p>` : ""}
              <div class="row" style="margin-top:var(--sp-3)"><button class="btn grow" id="dsync" ${s.busy ? "disabled" : ""}>${AA.icon("refresh")} ${s.busy ? t("bk.syncing") : t("bk.syncNow")}</button><button class="btn ghost" id="doff">${t("bk.driveOff")}</button></div>`
           : `<button class="btn block" id="don" ${s.hasId ? "" : "disabled"}>${AA.icon("transfer")} ${t("bk.driveConnect")}</button>
              <p class="xs muted">${t("bk.drivePriv")}</p>`;
@@ -93,7 +93,7 @@
       /* Copies de secours */
       st.snapshots().then(list => {
         const box = u.$("#snaps"); if (!box) return;
-        box.innerHTML = list.length ? list.map(s => `<div class="dq"><span class="ck">${AA.icon("calendar")}</span><span><b class="small">${s.reset ? t("rs.snapLabel") + " · " : ""}${s.date}</b><span class="xs muted"> · ${s.xp} XP</span></span><button class="btn ghost sm" data-snap="${s.key}">${t("bk.restore")}</button></div>`).join("") : `<p class="xs muted">${t("bk.noSnap")}</p>`;
+        box.innerHTML = list.length ? list.map(s => `<div class="dq"><span class="ck">${AA.icon("calendar")}</span><span><b class="small">${s.kind ? ({ reset: t("bk.snap_reset"), sync: t("bk.snap_sync"), restore: t("bk.snap_restore"), import: t("bk.snap_import") }[s.kind] || "") + " · " : ""}${s.date}</b><span class="xs muted"> · ${s.xp} XP</span></span><button class="btn ghost sm" data-snap="${s.key}">${t("bk.restore")}</button></div>`).join("") : `<p class="xs muted">${t("bk.noSnap")}</p>`;
         u.on(box, "click", "[data-snap]", (e, b) => ui.confirm(t("bk.restoreQ"), t("bk.restore"), async () => { if (await st.restoreSnapshot(b.dataset.snap)) { msg(t("set.restored", { xp: AA.S.xp })); AA.ui.applyTheme(); AA.router.refresh(); } }));
       }).catch(() => {});
     }

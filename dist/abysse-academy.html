@@ -13487,15 +13487,24 @@ AA.content.mixEN = (id, q, ch, e) => {
   store.snapshot = async name => {
     if (!AA.S.xp) return;
     const key = "snap-" + (name ? name + "-" : "") + u.today(), list = (await DB.get("snaps")) || [];
+    /* « sync » : copie faite juste avant de fusionner avec le Drive ; une seule par jour, la toute première (l'état d'avant). */
+    if (name === "sync" && list.includes(key)) return;
     DB.put(key, u.clone(AA.S));
-    if (!list.includes(key)) { list.push(key); list.sort(); while (list.length > 5) DB.del(list.shift()); DB.put("snaps", list); }
+    if (!list.includes(key)) {
+      list.push(key);
+      /* 5 copies quotidiennes + 4 copies nommées (avant réinitialisation / avant synchro) : les unes n'effacent pas les autres. */
+      const date = k => k.slice(-10), named = k => !/^snap-\d/.test(k);
+      const trim = (isNamed, max) => { const g = list.filter(k => named(k) === isNamed).sort((a, b) => (date(a) < date(b) ? -1 : date(a) > date(b) ? 1 : 0)); while (g.length > max) { const k = g.shift(); DB.del(k); list.splice(list.indexOf(k), 1); } };
+      trim(false, 5); trim(true, 4);
+      list.sort(); DB.put("snaps", list);
+    }
   };
   store.snapshots = async () => {
     await DB.open(); const list = (await DB.get("snaps")) || [], out = [];
-    for (const k of list.slice().reverse()) { const v = await DB.get(k); if (valid(v)) out.push({ key: k, date: k.slice(5).replace(/^reset-/, ""), reset: /^snap-reset-/.test(k), xp: v.xp, savedAt: v.savedAt }); }
+    for (const k of list.slice().sort((a, b) => (a.slice(-10) < b.slice(-10) ? -1 : a.slice(-10) > b.slice(-10) ? 1 : 0)).reverse()) { const v = await DB.get(k); if (valid(v)) out.push({ key: k, date: k.slice(-10), reset: /^snap-reset-/.test(k), kind: (k.match(/^snap-([a-z]+)-/) || [])[1] || "", xp: v.xp, savedAt: v.savedAt }); }
     return out;
   };
-  store.restoreSnapshot = async key => { const v = await DB.get(key); if (!valid(v)) return false; AA.S = migrate(v); AA.S.profile.onboarded = true; store.save(true); return true; };
+  store.restoreSnapshot = async key => { const v = await DB.get(key); if (!valid(v)) return false; try { await store.snapshot("restore"); } catch (e) {} AA.S = migrate(v); AA.S.profile.onboarded = true; store.save(true); return true; };
 
   let t = null;
   store.save = (now, quiet) => {
@@ -15226,7 +15235,7 @@ AA.content.mixEN = (id, q, ch, e) => {
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const inArtifact = () => !!(window.claude && window.claude.use);
 
-  addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; if (AA.router && AA.router.name === "settings") AA.router.refresh(); });
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); if (AA.native || standalone()) return; deferred = e; if (AA.router && AA.router.name === "settings") AA.router.refresh(); });
 
   pwa.saveFile = async (name, text, msg) => {
     if (inArtifact()) {
@@ -15250,9 +15259,15 @@ AA.content.mixEN = (id, q, ch, e) => {
     } catch (e) { msg && msg(t("set.fileFail")); }
   };
 
+  /* Déjà installée sous une forme ou une autre ? Appli Play Store (Capacitor), PWA lancée de l'écran d'accueil,
+     ou appli Play détectée depuis le navigateur (getInstalledRelatedApps). Dans ces cas on ne propose JAMAIS d'installer. */
+  pwa.installedKind = () => (AA.native ? "play" : standalone() ? "pwa" : "");
   pwa.wireSettings = msg => {
     const b = u.$("#dlapp"); if (!b) return;
-    if (standalone()) { b.innerHTML = AA.icon("check") + " " + t("set.installed"); b.disabled = true; return; }
+    const done = k => { b.innerHTML = AA.icon("check") + " " + t(k === "play" ? "set.installedPlay" : k === "other" ? "set.installedOther" : "set.installed"); b.disabled = true; b.onclick = null; };
+    const k0 = pwa.installedKind(); if (k0) { done(k0); return; }
+    /* Navigateur : si l'appli du Play Store est déjà sur le téléphone, on le dit au lieu de proposer d'installer. */
+    if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(l => { if (l && l.length && u.$("#dlapp") === b) done("other"); }).catch(() => {});
     if (deferred) {
       b.onclick = async () => { deferred.prompt(); const r = await deferred.userChoice; deferred = null; msg(r.outcome === "accepted" ? t("set.installOk") : t("set.installNo")); };
       return;
@@ -15308,18 +15323,41 @@ AA.content.mixEN = (id, q, ch, e) => {
   sy.clientId = () => (st.clientId || (AA.CONFIG && AA.CONFIG.googleClientId) || "").trim();
   sy.setClientId = id => { st.clientId = String(id || "").trim(); ls.set(st); client = null; emit(); };
   /* Pas de synchro dans l'artefact claude.ai ni en fichier local : l'adresse n'est pas autorisée chez Google. */
-  sy.possible = () => !AA.native && /^https?:$/.test(location.protocol) && !(window.claude && window.claude.use) && !AA.BUNDLED;
+  /* Appli Android (2.42) : la fenêtre Google web est refusée dans la WebView ; on passe par la connexion Google
+     native (plugin SocialLogin, Credential Manager). Même fichier Drive, même format que la version web. */
+  const nativeSL = () => AA.native && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SocialLogin;
+  sy.possible = () => AA.native ? !!nativeSL() : /^https?:$/.test(location.protocol) && !(window.claude && window.claude.use) && !AA.BUNDLED;
+  /* Synchro automatique permise sans toucher l'écran : jeton valable, ou appli Android déjà reliée (jeton redemandé en silence). */
+  sy.canAuto = () => sy.tokenOk() || (!!nativeSL() && sy.linked());
   sy.linked = () => !!st.linked;
   sy.tokenOk = () => !!(st.token && st.exp > Date.now() + 60e3);
-  sy.status = () => ({ possible: sy.possible(), hasId: !!sy.clientId(), linked: sy.linked(), tokenOk: sy.tokenOk(), last: st.last || 0, err: st.err || "", busy: !!busy, email: st.email || "" });
+  sy.status = () => ({ native: !!AA.native, possible: sy.possible(), hasId: !!sy.clientId(), linked: sy.linked(), tokenOk: sy.tokenOk(), last: st.last || 0, err: st.err || "", busy: !!busy, email: st.email || "" });
 
   const loadGis = () => new Promise((res, rej) => {
     if (window.google && google.accounts && google.accounts.oauth2) return res();
     const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
     s.onload = () => res(); s.onerror = () => rej(new Error("gis")); document.head.appendChild(s);
   });
+  /* Android : connexion Google native. interactive=false : jeton redemandé en silence (échoue sans bruit si Google veut l'avis de l'utilisateur). */
+  const within = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
+  const nativeToken = interactive => within(nativeTokenRaw(interactive), interactive ? 120e3 : 20e3);
+  const nativeTokenRaw = async interactive => {
+    const SL = nativeSL(); if (!SL) throw new Error("plugin");
+    await SL.initialize({ google: { webClientId: sy.clientId(), mode: "online" } });
+    let tk = "";
+    if (interactive) {
+      const r = await SL.login({ provider: "google", options: { scopes: [SCOPE] } }), res = r && r.result;
+      tk = res && res.accessToken && res.accessToken.token || "";
+      if (res && res.profile && res.profile.email) st.email = res.profile.email;
+      if (!tk) throw new Error("noaccess");
+    } else {
+      try { await SL.refresh({ provider: "google", options: { scopes: [SCOPE] } }); const a = await SL.getAuthorizationCode({ provider: "google" }); tk = a && a.accessToken || ""; } catch (e) {}
+      if (!tk) throw new Error("auth");
+    }
+    st.token = tk; st.exp = Date.now() + 55 * 60e3; st.linked = true; ls.set(st); return tk;
+  };
   /* Demande un jeton. interactive=false : silencieux si possible (déjà autorisé). */
-  const token = interactive => new Promise(async (res, rej) => {
+  const token = interactive => AA.native ? nativeToken(interactive) : new Promise(async (res, rej) => {
     /* Garde-fou (2.39.1) : si Google n'ouvre jamais sa fenêtre (appli installée, bloqueur), on abandonne au bout de 90 s au lieu de rester bloqué. */
     const guard = setTimeout(() => rej(new Error("timeout")), 90e3), done = f => v => { clearTimeout(guard); f(v); };
     res = done(res); rej = done(rej);
@@ -15349,7 +15387,13 @@ AA.content.mixEN = (id, q, ch, e) => {
   };
   const pull = async () => {
     const id = await findFile(); if (!id) return null;
-    try { const r = await api(`${API}/${id}?alt=media`); return AA.store.parse(await r.text()); }
+    try {
+      const r = await api(`${API}/${id}?alt=media`), txt = await r.text();
+      if (!txt.trim()) return null;
+      /* Fichier du Drive illisible (abîmé, format inconnu) : on ne l'écrase JAMAIS, on s'arrête avec un message. */
+      const o = AA.store.parse(txt); if (!o) throw new Error("format");
+      return o;
+    }
     catch (e) { if (/404/.test(e.message)) { st.fileId = ""; ls.set(st); return null; } throw e; }
   };
   const push = async () => {
@@ -15375,13 +15419,15 @@ AA.content.mixEN = (id, q, ch, e) => {
           try { await AA.store.snapshot("reset"); } catch (e) {}
           if (AA.fx) AA.fx.toast(AA.t("rs.remoteT"), AA.t("rs.remoteS"), "refresh");
         }
-        if (remote) { AA.S = AA.store.merge(AA.S, remote); AA.S.profile.onboarded = sy.onbAfter(wasOnb, remote, adopt); AA.store.save(true, true); }
+        if (remote) { try { await AA.store.snapshot("sync"); } catch (e) {} AA.S = AA.store.merge(AA.S, remote); AA.S.profile.onboarded = sy.onbAfter(wasOnb, remote, adopt); AA.store.save(true, true); }
         try { await push(); } catch (e) { if (!/404/.test(e.message)) throw e; st.fileId = ""; ls.set(st); await push(); }
         st.last = Date.now(); st.err = ""; ls.set(st);
         const changed = remote && before !== JSON.stringify([AA.S.xp, Object.keys(AA.S.stats).length, AA.S.savedAt, AA.S.profile.onboarded]);
         if (changed && AA.router) { AA.ui.applyTheme(); AA.a11y.apply(); AA.router.refresh(); }
         return true;
       } catch (e) {
+        /* Appli Android, synchro automatique : si Google veut l'avis de l'utilisateur, on ne montre pas d'erreur, le bouton « Synchroniser » reste là. */
+        if (!interactive && AA.native && e.message === "auth") return false;
         st.err = e.message || "?"; ls.set(st);
         return false;
       } finally { busy = null; emit(); }
@@ -15412,9 +15458,10 @@ AA.content.mixEN = (id, q, ch, e) => {
     } catch (e) { st.err = e.message || "?"; ls.set(st); emit(); return false; }
   };
   /* Raison lisible d'un échec du Drive : "cancel" (fenêtre Google fermée ou refusée), "network" (hors ligne) ou "other". */
-  sy.errKind = () => { const e = st.err || ""; return /popup|access_denied|consent|interaction|timeout/.test(e) ? "cancel" : /network|gis|abort/.test(e) ? "network" : "other"; };
+  sy.errKind = () => { const e = st.err || ""; return /popup|access_denied|consent|interaction|timeout|cancel/i.test(e) ? "cancel" : /network|gis|abort/.test(e) ? "network" : "other"; };
   sy.disconnect = () => {
-    try { if (st.token && window.google) google.accounts.oauth2.revoke(st.token, () => {}); } catch (e) {}
+    try { if (st.token && window.google && google.accounts) google.accounts.oauth2.revoke(st.token, () => {}); } catch (e) {}
+    try { const SL = nativeSL(); if (SL) SL.logout({ provider: "google" }).catch(() => {}); } catch (e) {}
     st = { clientId: st.clientId }; ls.set(st); emit();
   };
 
@@ -15422,9 +15469,9 @@ AA.content.mixEN = (id, q, ch, e) => {
   let tm = null;
   sy.init = () => {
     if (!sy.possible() || !sy.linked() || !sy.clientId()) return;
-    if (sy.tokenOk()) sy.now(false);
-    AA.store.onSave(fromSync => { if (fromSync === true || !sy.tokenOk()) return; clearTimeout(tm); tm = setTimeout(() => sy.now(false), 20000); });
-    document.addEventListener("visibilitychange", () => { if (document.hidden && sy.tokenOk()) { clearTimeout(tm); sy.now(false); } else if (!document.hidden && sy.tokenOk() && Date.now() - (st.last || 0) > 60e3) sy.now(false); });
+    if (sy.canAuto()) sy.now(false);
+    AA.store.onSave(fromSync => { if (fromSync === true || !sy.canAuto()) return; clearTimeout(tm); tm = setTimeout(() => sy.now(false), 20000); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden && sy.canAuto()) { clearTimeout(tm); sy.now(false); } else if (!document.hidden && sy.canAuto() && Date.now() - (st.last || 0) > 60e3) sy.now(false); });
   };
 })();
 
@@ -17023,7 +17070,7 @@ AA.content.mixEN = (id, q, ch, e) => {
           ${sw("snd", p.sound, t("set.sound"), t("set.soundS"))}${sw("hap", p.haptics, t("set.haptics"), t("set.hapticsS"))}${sw("unl", S.unlockAll, t("set.unlock"), t("set.unlockS"))}</section>
         <a class="card linkcard" href="#/backup" style="margin-top:var(--sp-4)"><span class="medal">${AA.icon("save")}</span><span class="grow"><b>${t("bk.title")}</b><span class="small muted">${t("set.backupS")}</span></span>${AA.icon("next")}</a>
         <a class="card linkcard" href="#/about" id="aboutlink" style="margin-top:var(--sp-4)"><span class="medal">${AA.icon("info")}</span><span class="grow"><b>${t("about.title")}</b><span class="small muted">${t("about.tileS")}</span></span>${AA.icon("next")}</a>
-        <section class="card" style="margin-top:var(--sp-4)" id="install"><h3>${t("set.install")}</h3><p class="small muted">${t("set.installS")}</p>
+        <section class="card" style="margin-top:var(--sp-4)" id="install"><h3>${t("set.install")}</h3><p class="small muted">${t(AA.native ? "set.installPlayS" : "set.installS")}</p>
           <div class="stack"><button class="btn block" id="dlapp">${AA.icon("install")} ${t("set.installBtn")}</button></div>
           <p class="small" id="dlmsg" role="status"></p>
           <p class="xs muted"><span class="chip ${navigator.onLine ? "ok" : "warn"}">${AA.icon(navigator.onLine ? "check" : "offline")} ${navigator.onLine ? t("set.online") : t("set.offline")}</span> ${t("set.offlineS")}</p></section>
@@ -18297,7 +18344,7 @@ AA.content.mixEN = (id, q, ch, e) => {
         ${row("XP", a.xp, b.xp)}${row(t("bk.themes"), a.themes, b.themes)}${row(t("bk.answers"), a.answers, b.answers)}${row(t("bk.saved"), a.saved ? a.saved.toLocaleString(AA.i18n.locale) : "—", b.saved ? b.saved.toLocaleString(AA.i18n.locale) : "—")}</table></div>
       <button class="btn block" id="imerge">${AA.icon("transfer")} ${t("bk.merge")}</button><p class="xs muted" style="margin:-6px 0 0">${t("bk.mergeS")}</p>
       <button class="btn ghost block" id="ireplace">${t("bk.replace")}</button></div>`, t("bk.importT"));
-    const done = mode => { AA.S = mode === "merge" ? st.merge(AA.S, o) : o; AA.S.profile.onboarded = true; st.save(true); AA.ui.applyTheme(); AA.a11y.apply(); AA.game.checkBadges(); close(); fx.sfx.up(); msg && msg(t("set.restored", { xp: AA.S.xp })); AA.router.refresh(); };
+    const done = async mode => { try { await st.snapshot("import"); } catch (e) {} AA.S = mode === "merge" ? st.merge(AA.S, o) : o; AA.S.profile.onboarded = true; st.save(true); AA.ui.applyTheme(); AA.a11y.apply(); AA.game.checkBadges(); close(); fx.sfx.up(); msg && msg(t("set.restored", { xp: AA.S.xp })); AA.router.refresh(); };
     u.$("#imerge").onclick = () => done("merge"); u.$("#ireplace").onclick = () => done("replace");
   }
   AA.backup = { askImport };
@@ -18327,7 +18374,7 @@ AA.content.mixEN = (id, q, ch, e) => {
       const msg = s => { const m = u.$("#bkmsg"); if (m) m.textContent = s; };
 
       /* Stockage durable */
-      if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(p => { const e = u.$("#persist"); if (e) e.textContent = p ? t("bk.persistOk") : t("bk.persistNo"); }).catch(() => {});
+      if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(p => { const e = u.$("#persist"); if (e) e.textContent = p ? t("bk.persistOk") : AA.native || (AA.pwa && AA.pwa.installedKind()) ? "" : t("bk.persistNo"); }).catch(() => {});
 
       /* Google Drive */
       const drive = () => {
@@ -18335,7 +18382,7 @@ AA.content.mixEN = (id, q, ch, e) => {
         if (!s.possible) { box.innerHTML = `<p class="callout"><span class="eyebrow">${t("bk.driveHere")}</span>${t("bk.driveOnly")} <a href="${appUrl()}" target="_blank" rel="noopener">${u.esc(appUrl().replace(/^https:\/\//, ""))}</a></p>`; return; }
         box.innerHTML = s.linked
           ? `<div class="row between"><span class="chip ${s.err ? "warn" : "ok"}">${AA.icon(s.err ? "info" : "check")} ${s.err ? t("bk.driveErr") : t("bk.driveOn")}</span><span class="xs muted">${t("bk.driveLast", { when: ago(s.last) })}</span></div>
-             ${s.err ? `<p class="xs muted">${t("bk.driveErrS")} (${u.esc(s.err)})</p>` : ""}
+             ${s.err ? `<p class="xs muted">${t(s.err === "format" ? "bk.errFormat" : s.native && /plugin|noaccess|28444|developer|not set up|unknown|config/i.test(s.err) ? "bk.errConfig" : "bk.driveErrS")} (${u.esc(s.err)})</p>` : ""}
              <div class="row" style="margin-top:var(--sp-3)"><button class="btn grow" id="dsync" ${s.busy ? "disabled" : ""}>${AA.icon("refresh")} ${s.busy ? t("bk.syncing") : t("bk.syncNow")}</button><button class="btn ghost" id="doff">${t("bk.driveOff")}</button></div>`
           : `<button class="btn block" id="don" ${s.hasId ? "" : "disabled"}>${AA.icon("transfer")} ${t("bk.driveConnect")}</button>
              <p class="xs muted">${t("bk.drivePriv")}</p>`;
@@ -18370,7 +18417,7 @@ AA.content.mixEN = (id, q, ch, e) => {
       /* Copies de secours */
       st.snapshots().then(list => {
         const box = u.$("#snaps"); if (!box) return;
-        box.innerHTML = list.length ? list.map(s => `<div class="dq"><span class="ck">${AA.icon("calendar")}</span><span><b class="small">${s.reset ? t("rs.snapLabel") + " · " : ""}${s.date}</b><span class="xs muted"> · ${s.xp} XP</span></span><button class="btn ghost sm" data-snap="${s.key}">${t("bk.restore")}</button></div>`).join("") : `<p class="xs muted">${t("bk.noSnap")}</p>`;
+        box.innerHTML = list.length ? list.map(s => `<div class="dq"><span class="ck">${AA.icon("calendar")}</span><span><b class="small">${s.kind ? ({ reset: t("bk.snap_reset"), sync: t("bk.snap_sync"), restore: t("bk.snap_restore"), import: t("bk.snap_import") }[s.kind] || "") + " · " : ""}${s.date}</b><span class="xs muted"> · ${s.xp} XP</span></span><button class="btn ghost sm" data-snap="${s.key}">${t("bk.restore")}</button></div>`).join("") : `<p class="xs muted">${t("bk.noSnap")}</p>`;
         u.on(box, "click", "[data-snap]", (e, b) => ui.confirm(t("bk.restoreQ"), t("bk.restore"), async () => { if (await st.restoreSnapshot(b.dataset.snap)) { msg(t("set.restored", { xp: AA.S.xp })); AA.ui.applyTheme(); AA.router.refresh(); } }));
       }).catch(() => {});
     }
@@ -28615,7 +28662,7 @@ AA.i18n.add("fr", {
   "bk.title": "Sauvegarde et synchro", "bk.autoT": "Sauvegarde automatique", "bk.autoS": "Sur cet appareil, à chaque réponse. Dernière : {when}.",
   "bk.persistOk": "Stockage protégé : le navigateur ne l’effacera pas pour faire de la place.", "bk.persistNo": "Astuce : installe l’appli sur l’écran d’accueil pour protéger le stockage.",
   "bk.never": "jamais", "bk.now": "à l’instant", "bk.min": "il y a {n} min", "bk.hour": "il y a {n} h",
-  "bk.driveT": "Google Drive", "bk.driveS": "Ta progression te suit du téléphone à l’ordinateur. Connecte chaque appareil une fois.",
+  "bk.driveT": "Google Drive", "bk.driveS": "Ta progression te suit entre l’appli du Play Store, le site installé et l’ordinateur : un seul fichier Drive pour tous. Connecte chaque appareil une fois.",
   "bk.driveConnect": "Connecter Google Drive", "bk.drivePriv": "Abysse crée un seul fichier (abysse-academy-sauvegarde.json) et ne voit que lui.",
   "bk.driveOn": "Synchro Drive active", "bk.driveErr": "Synchro à relancer", "bk.driveErrS": "Touche « Synchroniser » pour te reconnecter.",
   "bk.driveLast": "Dernière synchro : {when}", "bk.syncNow": "Synchroniser", "bk.syncing": "Synchronisation…", "bk.driveOff": "Déconnecter",
@@ -28630,7 +28677,10 @@ AA.i18n.add("fr", {
   "bk.importT": "Importer une progression", "bk.here": "Ici", "bk.there": "Importée", "bk.themes": "Thèmes", "bk.answers": "Réponses", "bk.saved": "Sauvegardée",
   "bk.merge": "Fusionner (recommandé)", "bk.mergeS": "Garde le meilleur des deux : rien n’est perdu.", "bk.replace": "Remplacer par la version importée",
   "bk.reading": "Lecture du lien…", "bk.badLink": "Ce lien est incomplet ou abîmé. Demande-le à nouveau.",
-  "bk.snapT": "Copies de secours", "bk.snapS": "Une copie par jour, les 5 derniers jours, gardée sur cet appareil.", "bk.noSnap": "La première copie sera faite aujourd’hui.",
+  "bk.snapT": "Copies de secours", "bk.snapS": "Une copie par jour (5 jours), plus une copie juste avant chaque fusion avec le Drive, import, restauration ou réinitialisation. Gardées sur cet appareil.", "bk.noSnap": "La première copie sera faite aujourd’hui.",
+  "set.installedPlay": "Appli du Play Store installée", "set.installedOther": "Appli du Play Store déjà installée", "set.installPlayS": "Tu utilises l’appli du Play Store : elle marche sans connexion. Pour ne rien perdre, connecte Google Drive dans Sauvegarde : le même fichier sert au site web, tu peux donc utiliser les deux.",
+  "bk.snap_reset": "Avant réinitialisation", "bk.snap_sync": "Avant synchro Drive", "bk.snap_restore": "Avant restauration", "bk.snap_import": "Avant import",
+  "bk.errFormat": "Le fichier du Drive est illisible. Rien n’a été écrasé. Exporte ta sauvegarde à la main (Envoyer) en attendant.", "bk.errConfig": "Google refuse la connexion depuis cette appli. Ta progression reste sur le téléphone ; utilise l’export en fichier en attendant.",
   "bk.restore": "Restaurer", "bk.restoreQ": "Revenir à cette copie ? La progression actuelle sera remplacée.",
   "prof.backupS": "Drive, transfert, copies", "set.backupS": "Synchro Google Drive, transfert, copies de secours",
   "onb.have": "J’ai déjà une progression",
@@ -29538,7 +29588,7 @@ AA.i18n.add("en", {
   "bk.title": "Backup and sync", "bk.autoT": "Automatic backup", "bk.autoS": "On this device, after every answer. Last one: {when}.",
   "bk.persistOk": "Protected storage: the browser won’t erase it to free up space.", "bk.persistNo": "Tip: install the app on your home screen to protect the storage.",
   "bk.never": "never", "bk.now": "just now", "bk.min": "{n} min ago", "bk.hour": "{n} h ago",
-  "bk.driveT": "Google Drive", "bk.driveS": "Your progress follows you from phone to computer. Connect each device once.",
+  "bk.driveT": "Google Drive", "bk.driveS": "Your progress follows you between the Play Store app, the installed website and your computer: one Drive file for all. Connect each device once.",
   "bk.driveConnect": "Connect Google Drive", "bk.drivePriv": "Abysse creates a single file (abysse-academy-sauvegarde.json) and can only see that one.",
   "bk.driveOn": "Drive sync active", "bk.driveErr": "Sync needs restarting", "bk.driveErrS": "Tap “Sync” to reconnect.",
   "bk.driveLast": "Last sync: {when}", "bk.syncNow": "Sync", "bk.syncing": "Syncing…", "bk.driveOff": "Disconnect",
@@ -29553,7 +29603,10 @@ AA.i18n.add("en", {
   "bk.importT": "Import progress", "bk.here": "Here", "bk.there": "Imported", "bk.themes": "Topics", "bk.answers": "Answers", "bk.saved": "Saved",
   "bk.merge": "Merge (recommended)", "bk.mergeS": "Keeps the best of both: nothing is lost.", "bk.replace": "Replace with the imported version",
   "bk.reading": "Reading the link…", "bk.badLink": "This link is incomplete or damaged. Ask for it again.",
-  "bk.snapT": "Safety copies", "bk.snapS": "One copy a day, the last 5 days, kept on this device.", "bk.noSnap": "The first copy will be made today.",
+  "bk.snapT": "Safety copies", "bk.snapS": "One copy a day (5 days), plus a copy right before each Drive merge, import, restore or reset. Kept on this device.", "bk.noSnap": "The first copy will be made today.",
+  "set.installedPlay": "Play Store app installed", "set.installedOther": "Play Store app already installed", "set.installPlayS": "You are using the Play Store app: it works offline. To lose nothing, connect Google Drive in Backup: the same file serves the website, so you can use both.",
+  "bk.snap_reset": "Before reset", "bk.snap_sync": "Before Drive sync", "bk.snap_restore": "Before restore", "bk.snap_import": "Before import",
+  "bk.errFormat": "The Drive file is unreadable. Nothing was overwritten. Export your backup by hand (Send) meanwhile.", "bk.errConfig": "Google refuses the sign-in from this app. Your progress stays on the phone; use the file export meanwhile.",
   "bk.restore": "Restore", "bk.restoreQ": "Go back to this copy? Your current progress will be replaced.",
   "prof.backupS": "Drive, transfer, copies", "set.backupS": "Google Drive sync, transfer, safety copies",
   "onb.have": "I already have progress",

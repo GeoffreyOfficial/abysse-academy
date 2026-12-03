@@ -131,15 +131,24 @@
   store.snapshot = async name => {
     if (!AA.S.xp) return;
     const key = "snap-" + (name ? name + "-" : "") + u.today(), list = (await DB.get("snaps")) || [];
+    /* « sync » : copie faite juste avant de fusionner avec le Drive ; une seule par jour, la toute première (l'état d'avant). */
+    if (name === "sync" && list.includes(key)) return;
     DB.put(key, u.clone(AA.S));
-    if (!list.includes(key)) { list.push(key); list.sort(); while (list.length > 5) DB.del(list.shift()); DB.put("snaps", list); }
+    if (!list.includes(key)) {
+      list.push(key);
+      /* 5 copies quotidiennes + 4 copies nommées (avant réinitialisation / avant synchro) : les unes n'effacent pas les autres. */
+      const date = k => k.slice(-10), named = k => !/^snap-\d/.test(k);
+      const trim = (isNamed, max) => { const g = list.filter(k => named(k) === isNamed).sort((a, b) => (date(a) < date(b) ? -1 : date(a) > date(b) ? 1 : 0)); while (g.length > max) { const k = g.shift(); DB.del(k); list.splice(list.indexOf(k), 1); } };
+      trim(false, 5); trim(true, 4);
+      list.sort(); DB.put("snaps", list);
+    }
   };
   store.snapshots = async () => {
     await DB.open(); const list = (await DB.get("snaps")) || [], out = [];
-    for (const k of list.slice().reverse()) { const v = await DB.get(k); if (valid(v)) out.push({ key: k, date: k.slice(5).replace(/^reset-/, ""), reset: /^snap-reset-/.test(k), xp: v.xp, savedAt: v.savedAt }); }
+    for (const k of list.slice().sort((a, b) => (a.slice(-10) < b.slice(-10) ? -1 : a.slice(-10) > b.slice(-10) ? 1 : 0)).reverse()) { const v = await DB.get(k); if (valid(v)) out.push({ key: k, date: k.slice(-10), reset: /^snap-reset-/.test(k), kind: (k.match(/^snap-([a-z]+)-/) || [])[1] || "", xp: v.xp, savedAt: v.savedAt }); }
     return out;
   };
-  store.restoreSnapshot = async key => { const v = await DB.get(key); if (!valid(v)) return false; AA.S = migrate(v); AA.S.profile.onboarded = true; store.save(true); return true; };
+  store.restoreSnapshot = async key => { const v = await DB.get(key); if (!valid(v)) return false; try { await store.snapshot("restore"); } catch (e) {} AA.S = migrate(v); AA.S.profile.onboarded = true; store.save(true); return true; };
 
   let t = null;
   store.save = (now, quiet) => {

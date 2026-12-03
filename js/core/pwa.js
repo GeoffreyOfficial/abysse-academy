@@ -14,7 +14,7 @@
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const inArtifact = () => !!(window.claude && window.claude.use);
 
-  addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; if (AA.router && AA.router.name === "settings") AA.router.refresh(); });
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); if (AA.native || standalone()) return; deferred = e; if (AA.router && AA.router.name === "settings") AA.router.refresh(); });
 
   pwa.saveFile = async (name, text, msg) => {
     if (inArtifact()) {
@@ -38,9 +38,15 @@
     } catch (e) { msg && msg(t("set.fileFail")); }
   };
 
+  /* Déjà installée sous une forme ou une autre ? Appli Play Store (Capacitor), PWA lancée de l'écran d'accueil,
+     ou appli Play détectée depuis le navigateur (getInstalledRelatedApps). Dans ces cas on ne propose JAMAIS d'installer. */
+  pwa.installedKind = () => (AA.native ? "play" : standalone() ? "pwa" : "");
   pwa.wireSettings = msg => {
     const b = u.$("#dlapp"); if (!b) return;
-    if (standalone()) { b.innerHTML = AA.icon("check") + " " + t("set.installed"); b.disabled = true; return; }
+    const done = k => { b.innerHTML = AA.icon("check") + " " + t(k === "play" ? "set.installedPlay" : k === "other" ? "set.installedOther" : "set.installed"); b.disabled = true; b.onclick = null; };
+    const k0 = pwa.installedKind(); if (k0) { done(k0); return; }
+    /* Navigateur : si l'appli du Play Store est déjà sur le téléphone, on le dit au lieu de proposer d'installer. */
+    if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(l => { if (l && l.length && u.$("#dlapp") === b) done("other"); }).catch(() => {});
     if (deferred) {
       b.onclick = async () => { deferred.prompt(); const r = await deferred.userChoice; deferred = null; msg(r.outcome === "accepted" ? t("set.installOk") : t("set.installNo")); };
       return;

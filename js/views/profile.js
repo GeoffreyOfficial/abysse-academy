@@ -143,7 +143,7 @@
           ${sw("snd", p.sound, t("set.sound"), t("set.soundS"))}${sw("hap", p.haptics, t("set.haptics"), t("set.hapticsS"))}${sw("unl", S.unlockAll, t("set.unlock"), t("set.unlockS"))}</section>
         <a class="card linkcard" href="#/backup" style="margin-top:var(--sp-4)"><span class="medal">${AA.icon("save")}</span><span class="grow"><b>${t("bk.title")}</b><span class="small muted">${t("set.backupS")}</span></span>${AA.icon("next")}</a>
         <a class="card linkcard" href="#/about" id="aboutlink" style="margin-top:var(--sp-4)"><span class="medal">${AA.icon("info")}</span><span class="grow"><b>${t("about.title")}</b><span class="small muted">${t("about.tileS")}</span></span>${AA.icon("next")}</a>
-        <section class="card" style="margin-top:var(--sp-4)" id="install"><h3>${t("set.install")}</h3><p class="small muted">${t("set.installS")}</p>
+        <section class="card" style="margin-top:var(--sp-4)" id="install"><h3>${t("set.install")}</h3><p class="small muted">${t(AA.native ? "set.installPlayS" : "set.installS")}</p>
           <div class="stack"><button class="btn block" id="dlapp">${AA.icon("install")} ${t("set.installBtn")}</button></div>
           <p class="small" id="dlmsg" role="status"></p>
           <p class="xs muted"><span class="chip ${navigator.onLine ? "ok" : "warn"}">${AA.icon(navigator.onLine ? "check" : "offline")} ${navigator.onLine ? t("set.online") : t("set.offline")}</span> ${t("set.offlineS")}</p></section>

@@ -16,7 +16,7 @@ L'appli Android est la **même appli que la version web**, emballée avec [Capac
 | `confidentialite.html` | politique de confidentialité (publiée sur GitHub Pages) |
 | `store/` | icône, image de présentation, captures, textes de la fiche |
 
-Particularités dans l'appli Android (`AA.native`) : pas de service worker (inutile), pas de synchro Google Drive (non autorisée depuis l'appli ; la sauvegarde par fichier marche via la feuille de partage d'Android).
+Particularités dans l'appli Android (`AA.native`) : pas de service worker (inutile), synchro Google Drive par la connexion Google native (plugin `@capgo/capacitor-social-login`, depuis 2.42.0 ; voir « Sauvegarde Google Drive » plus bas) ; la sauvegarde par fichier marche aussi via la feuille de partage d'Android.
 
 ## Étape 1 · Créer ta clé d'envoi (une seule fois, sur ton PC)
 Google signe l'appli finale lui-même (« Play App Signing »). Toi, tu as besoin d'une **clé d'envoi** pour prouver que les fichiers viennent de toi.
@@ -100,3 +100,15 @@ npx cap open android     # ouvre Android Studio
 - **« APK specifies a version code that has already been used »** : relance simplement le workflow (le numéro augmente).
 - **« You need to use a different package name »** : l'identifiant `com.geoffreyofficial.abysseacademy` est pris dans ton compte ; il ne se change pas après la première release.
 - **Sauvegarde/partage de fichiers** : dans l'appli Android, le bouton ouvre la feuille de partage d'Android (Drive, mail…).
+
+
+## Sauvegarde Google Drive dans l'appli Android (2.42.0)
+L'appli du Play Store et le site (PWA) partagent **le même fichier Drive** `abysse-academy-sauvegarde.json` (droit `drive.file`, même format, fusion « le plus avancé gagne »). Dans l'appli Android, la connexion passe par Google Credential Manager (la fenêtre web de Google est refusée dans une WebView). Il faut une fois, dans **le même projet Google Cloud** que l'identifiant web (`846329946315-…`, voir `js/core/ns.js`) :
+
+1. [console.cloud.google.com](https://console.cloud.google.com) > **API et services > Identifiants > Créer des identifiants > ID client OAuth > Android**, nom libre, **nom du package** `com.geoffreyofficial.abysseacademy`, **empreinte SHA-1** du certificat de signature.
+   - Appli installée depuis le Play Store : SHA-1 de la **clé de signature d'appli** Google (Play Console > Test et publication > Intégrité de l'appli > Signature d'appli).
+   - APK/AAB signé avec ta clé d'envoi (test interne, installation directe) : SHA-1 de `abysse-upload.jks` (`keytool -list -v -keystore abysse-upload.jks`).
+   - Crée **un ID client Android par SHA-1** (les deux si tu veux que les deux marchent).
+2. Ne change pas l'ID client web : c'est lui qui est donné au plugin (`webClientId`).
+3. **API Google Drive** activée dans le projet ; **écran de consentement OAuth** : droit `…/auth/drive.file` ajouté ; s'il est en mode « Test », ajoute ton compte Google (et ceux des testeurs) aux utilisateurs de test, ou passe-le en production.
+4. Dans l'appli : Profil > Sauvegarde > Google Drive > Connecter. En cas d'échec, `adb logcat | grep -i GoogleProvider` affiche le package et le SHA-1 vus par Google.
