@@ -179,7 +179,7 @@
       case "streak": return [G.streak(), c.n];
       case "level": return [G.levelOf(s.xp).l, c.n];
       case "read": return [Object.keys(s.read).filter(k => s.read[k].e).length, c.n];
-      case "deep": return [Object.keys(s.read).filter(k => s.read[k].a).length, c.n];
+      case "deep": return [Object.keys(s.read).filter(k => s.read[k].a).length, Math.min(c.n, C.modules.filter(m => m.approfondir && String(m.approfondir).replace(/<[^>]+>/g, "").trim()).length || 1)];
       case "validated": return [Object.values(s.notes).filter(n => n.ok).length, c.n];
       case "chapter": return [G.chapterDone(c.id) ? 1 : 0, 1];
       case "day": return [dc[c.f] || 0, c.n];

@@ -209,6 +209,9 @@
 
   /* ---------- Cours ---------- */
   const TABS = ["essentiel", "approfondir", "memo", "moniteur"];
+  /* Un cours sans partie « Approfondir » n'affiche pas l'onglet (et rien ne dépend de cette partie pour le valider). */
+  const hasDeep = m => !!(m && m.approfondir && String(m.approfondir).replace(/<[^>]+>/g, "").trim());
+  const tabsOf = m => TABS.filter(k => k !== "approfondir" || hasDeep(m));
   AA.view("lesson", {
     tab: "map",
     depth: ([id]) => AA.scene.depthOf(C.byId[id]),
@@ -217,7 +220,7 @@
     render(el, [id, tabArg]) {
       const m = C.byId[id], w = C.worldById[m.world], S = AA.S, list = C.inWorld(m.world), i = list.indexOf(m);
       /* En révision, le cours s'ouvre sur « À retenir » (cours allégé). */
-      const tab = TABS.includes(tabArg) ? tabArg : AA.path.mode(m.world) === "review" && m.memo.length ? "memo" : "essentiel";
+      const tab = tabsOf(m).includes(tabArg) ? tabArg : AA.path.mode(m.world) === "review" && m.memo.length ? "memo" : "essentiel";
       const ok = G.unlocked(m), st = G.stars(m.id), read = S.read[m.id] || {}, note = S.notes[m.id] || { text: "", ok: "" };
       const deepQ = m.quiz.filter(q => q.lvl === 2).length, gens = G.genKeys(m.id).length;
       const acc = G.moduleAcc(m.id);
@@ -248,7 +251,7 @@
         </header>
         ${!ok ? `<div class="callout trap"><span class="eyebrow">${t("map.locked")}</span>${u.esc(G.lockReason(m))} ${t("lesson.lockedRead")}</div>` : ""}
         <div class="lesson-layout"><div class="lesson-main">
-        <div class="seg lesson-tabs" role="tablist" style="margin-top:var(--sp-4)">${TABS.map(k => `<button role="tab" data-tab="${k}" aria-pressed="${k === tab}" aria-selected="${k === tab}">${t("lesson.tab." + k)}</button>`).join("")}</div>
+        <div class="seg lesson-tabs" role="tablist" style="margin-top:var(--sp-4)">${tabsOf(m).map(k => `<button role="tab" data-tab="${k}" aria-pressed="${k === tab}" aria-selected="${k === tab}">${t("lesson.tab." + k)}</button>`).join("")}</div>
         <article class="card lesson-body" style="margin-top:var(--sp-3)">${body}</article>
         <div class="row between lesson-nav">${i > 0 ? `<a class="btn ghost sm" href="#/lesson/${list[i - 1].id}">${AA.icon("back")} ${u.esc(list[i - 1].title)}</a>` : "<span></span>"}${i < list.length - 1 ? `<a class="btn ghost sm" href="#/lesson/${list[i + 1].id}">${u.esc(list[i + 1].title)} ${AA.icon("next")}</a>` : ""}</div>
         </div><aside class="lesson-side">
