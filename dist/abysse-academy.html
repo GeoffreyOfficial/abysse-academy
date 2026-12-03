@@ -13229,7 +13229,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.43.0";
+  AA.VERSION = "2.43.1";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -14228,7 +14228,7 @@ AA.content.mixEN = (id, q, ch, e) => {
           if (driveOk === false && AA.sync.linked()) AA.sync.disconnect();
           const why = driveOk === false && AA.sync.errKind ? AA.sync.errKind() : "";
           close(); AA.ctx = {}; AA.ui.applyTheme(); AA.a11y.apply(); AA.ui.hud();
-          fx.toast(t("rs.doneT"), t(driveOk ? "rs.doneDrive" : driveOk === false ? (why === "cancel" ? "rs.doneDriveCancel" : why === "network" ? "rs.doneDriveOff" : "rs.doneDriveFail") : "rs.doneS"), "refresh");
+          fx.toast(t("rs.doneT"), t(driveOk ? "rs.doneDrive" : driveOk === false ? (why === "cancel" || why === "timeout" ? "rs.doneDriveCancel" : why === "network" ? "rs.doneDriveOff" : "rs.doneDriveFail") : "rs.doneS"), "refresh");
           AA.router.go("welcome", {}, true);
         };
       }
@@ -15344,17 +15344,21 @@ AA.content.mixEN = (id, q, ch, e) => {
     s.onload = () => res(); s.onerror = () => rej(new Error("gis")); document.head.appendChild(s);
   });
   /* Android : connexion Google native. interactive=false : jeton redemandé en silence (échoue sans bruit si Google veut l'avis de l'utilisateur). */
+  /* Texte d'erreur du plugin (objet Capacitor {message, code} ou texte) : court, avec son code. */
+  const nativeMsg = e => { if (!e) return "?"; const m = String(e.message || e.errorMessage || e).replace(/\s+/g, " ").trim(); return (e.code ? "[" + e.code + "] " : "") + m.slice(0, 260); };
   const within = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
   const nativeToken = interactive => within(nativeTokenRaw(interactive), interactive ? 120e3 : 20e3);
   const nativeTokenRaw = async interactive => {
     const SL = nativeSL(); if (!SL) throw new Error("plugin");
-    await SL.initialize({ google: { webClientId: sy.clientId(), mode: "online" } });
+    /* Chaque étape nomme son échec (init / login) et garde le code du plugin : ils s'affichent à l'écran (2.43.1). */
+    const step = (name, p) => Promise.resolve(p).catch(e => { throw new Error(name + ": " + nativeMsg(e)); });
+    await step("init", SL.initialize({ google: { webClientId: sy.clientId(), mode: "online" } }));
     let tk = "";
     if (interactive) {
-      const r = await SL.login({ provider: "google", options: { scopes: [SCOPE] } }), res = r && r.result;
+      const r = await step("login", SL.login({ provider: "google", options: { scopes: [SCOPE] } })), res = r && r.result;
       tk = res && res.accessToken && res.accessToken.token || "";
       if (res && res.profile && res.profile.email) st.email = res.profile.email;
-      if (!tk) throw new Error("noaccess");
+      if (!tk) throw new Error("noaccess: " + (res ? Object.keys(res).join(",") : "vide"));
     } else {
       try { await SL.refresh({ provider: "google", options: { scopes: [SCOPE] } }); const a = await SL.getAuthorizationCode({ provider: "google" }); tk = a && a.accessToken || ""; } catch (e) {}
       if (!tk) throw new Error("auth");
@@ -15433,7 +15437,7 @@ AA.content.mixEN = (id, q, ch, e) => {
       } catch (e) {
         /* Appli Android, synchro automatique : si Google veut l'avis de l'utilisateur, on ne montre pas d'erreur, le bouton « Synchroniser » reste là. */
         if (!interactive && AA.native && e.message === "auth") return false;
-        st.err = e.message || "?"; ls.set(st);
+        st.err = nativeMsg(e); st.errAt = Date.now(); ls.set(st);
         return false;
       } finally { busy = null; emit(); }
     })();
@@ -15463,7 +15467,15 @@ AA.content.mixEN = (id, q, ch, e) => {
     } catch (e) { st.err = e.message || "?"; ls.set(st); emit(); return false; }
   };
   /* Raison lisible d'un échec du Drive : "cancel" (fenêtre Google fermée ou refusée), "network" (hors ligne) ou "other". */
-  sy.errKind = () => { const e = st.err || ""; return /popup|access_denied|consent|interaction|timeout|cancel/i.test(e) ? "cancel" : /network|gis|abort/.test(e) ? "network" : "other"; };
+  sy.errKind = () => {
+    const e = st.err || "";
+    if (/network|gis|abort|failed to fetch|unable to resolve|timed out|unreachable/i.test(e) && !/^(init|login): .*(credential|developer|oauth)/i.test(e)) return "network";
+    if (/user cancel|cancell?ed|\[?12501\]?|popup|access_denied|consent|interaction|activity|closed/i.test(e)) return "cancel";
+    if (/timeout/i.test(e)) return "timeout";
+    if (/no credential|not configured|developer|28444|\[10\]|reauth|\[16\]|oauth|noaccess|invalid.*client|unauthorized|not set up|sha-?1|webclientid|unknown|config|plugin|^init:/i.test(e)) return "config";
+    return "other";
+  };
+  sy.errClear = () => { st.err = ""; ls.set(st); emit(); };
   sy.disconnect = () => {
     try { if (st.token && window.google && google.accounts) google.accounts.oauth2.revoke(st.token, () => {}); } catch (e) {}
     try { const SL = nativeSL(); if (SL) SL.logout({ provider: "google" }).catch(() => {}); } catch (e) {}
@@ -18464,18 +18476,21 @@ AA.content.mixEN = (id, q, ch, e) => {
       if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(p => { const e = u.$("#persist"); if (e) e.textContent = p ? t("bk.persistOk") : AA.native || (AA.pwa && AA.pwa.installedKind()) ? "" : t("bk.persistNo"); }).catch(() => {});
 
       /* Google Drive */
+      /* Erreur Drive visible juste sous le bouton, avec son code (2.43.1) : liée ou non, plus jamais silencieuse. */
+      const errBlock = s => { if (!s.err) return ""; const k = s.err === "format" ? "format" : AA.sync.errKind(); return `<div class="callout trap" id="driveerr" role="alert"><span class="eyebrow">${t("bk.errT")}</span>${t({ cancel: "bk.err_cancel", timeout: "bk.err_timeout", network: "bk.err_network", config: "bk.err_config", format: "bk.err_format" }[k] || "bk.err_other")}<br><span class="xs muted">${t("bk.errCode")} : <code>${u.esc(s.err)}</code></span></div>`; };
       const drive = () => {
         const s = AA.sync.status(), box = u.$("#drivebox"); if (!box) return;
         if (!s.possible) { box.innerHTML = `<p class="callout"><span class="eyebrow">${t("bk.driveHere")}</span>${t("bk.driveOnly")} <a href="${appUrl()}" target="_blank" rel="noopener">${u.esc(appUrl().replace(/^https:\/\//, ""))}</a></p>`; return; }
         box.innerHTML = s.linked
           ? `<div class="row between"><span class="chip ${s.err ? "warn" : "ok"}">${AA.icon(s.err ? "info" : "check")} ${s.err ? t("bk.driveErr") : t("bk.driveOn")}</span><span class="xs muted">${t("bk.driveLast", { when: ago(s.last) })}</span></div>
-             ${s.err ? `<p class="xs muted">${t(s.err === "format" ? "bk.errFormat" : s.native && /plugin|noaccess|28444|developer|not set up|unknown|config/i.test(s.err) ? "bk.errConfig" : "bk.driveErrS")} (${u.esc(s.err)})</p>` : ""}
+             ${errBlock(s)}
              <div class="row" style="margin-top:var(--sp-3)"><button class="btn grow" id="dsync" ${s.busy ? "disabled" : ""}>${AA.icon("refresh")} ${s.busy ? t("bk.syncing") : t("bk.syncNow")}</button><button class="btn ghost" id="doff">${t("bk.driveOff")}</button></div>`
-          : `<button class="btn block" id="don" ${s.hasId ? "" : "disabled"}>${AA.icon("transfer")} ${t("bk.driveConnect")}</button>
+          : `<button class="btn block" id="don" ${s.hasId ? "" : "disabled"}>${AA.icon("transfer")} ${s.busy ? t("bk.syncing") : t("bk.driveConnect")}</button>
+             <p class="small center" id="drivemsg" role="status"></p>${errBlock(s)}
              <p class="xs muted">${t("bk.drivePriv")}</p>`;
         box.innerHTML += `<details class="xs" style="margin-top:var(--sp-3)"><summary class="muted">${t("bk.advanced")}</summary><label class="xs muted" for="cid">${t("bk.clientId")}</label><input class="input mono xs" id="cid" value="${u.esc(AA.sync.clientId())}" spellcheck="false"><p class="xs muted">${t("bk.clientIdS")}</p></details>`;
-        const on = u.$("#don"); if (on) on.onclick = async () => { msg(t("bk.syncing")); const ok = await AA.sync.connect(); msg(ok ? t("bk.syncOk", { xp: AA.S.xp }) : t("bk.syncFail")); if (ok) { fx.sfx.up(); AA.sync.init(); } drive(); };
-        const sn = u.$("#dsync"); if (sn) sn.onclick = async () => { const ok = await AA.sync.now(true); msg(ok ? t("bk.syncOk", { xp: AA.S.xp }) : t("bk.syncFail")); if (ok) fx.sfx.ok(); drive(); };
+        const on = u.$("#don"); if (on) on.onclick = async () => { AA.sync.errClear(); msg(t("bk.syncing")); const dm = u.$("#drivemsg"); if (dm) dm.textContent = t("bk.syncing"); const ok = await AA.sync.connect(); msg(ok ? t("bk.syncOk", { xp: AA.S.xp }) : t("bk.syncFail")); if (ok) { fx.sfx.up(); AA.sync.init(); } drive(); const e = u.$("#driveerr"); if (e && e.scrollIntoView) e.scrollIntoView({ block: "center" }); };
+        const sn = u.$("#dsync"); if (sn) sn.onclick = async () => { AA.sync.errClear(); const ok = await AA.sync.now(true); msg(ok ? t("bk.syncOk", { xp: AA.S.xp }) : t("bk.syncFail")); if (ok) fx.sfx.ok(); drive(); };
         const of = u.$("#doff"); if (of) of.onclick = () => ui.confirm(t("bk.driveOffQ"), t("bk.driveOff"), () => { AA.sync.disconnect(); drive(); });
         u.$("#cid").onchange = e => { AA.sync.setClientId(e.target.value); drive(); };
       };
@@ -28803,6 +28818,7 @@ AA.i18n.add("fr", {
   "bk.snapT": "Copies de secours", "bk.snapS": "Une copie par jour (5 jours), plus une copie juste avant chaque fusion avec le Drive, import, restauration ou réinitialisation. Gardées sur cet appareil.", "bk.noSnap": "La première copie sera faite aujourd’hui.",
   "set.installedPlay": "Appli du Play Store installée", "set.installedOther": "Appli du Play Store déjà installée", "set.installPlayS": "Tu utilises l’appli du Play Store : elle marche sans connexion. Pour ne rien perdre, connecte Google Drive dans Sauvegarde : le même fichier sert au site web, tu peux donc utiliser les deux.",
   "bk.snap_reset": "Avant réinitialisation", "bk.snap_sync": "Avant synchro Drive", "bk.snap_restore": "Avant restauration", "bk.snap_import": "Avant import",
+  "bk.errT": "La connexion à Google a échoué", "bk.errCode": "Code d’erreur", "bk.err_cancel": "La fenêtre Google a été fermée ou refusée. Touche « Connecter » et accepte l’accès à ton Drive.", "bk.err_timeout": "Google n’a pas répondu à temps. Réessaie ; si ça recommence, redémarre l’appli.", "bk.err_network": "Pas de connexion à Internet. Réessaie quand tu es en ligne.", "bk.err_config": "Google ne reconnaît pas cette appli ou ne trouve aucun compte utilisable. Vérifie qu’un compte Google est ajouté sur le téléphone, puis envoie-moi le code ci-dessous.", "bk.err_other": "Une erreur inattendue est survenue. Envoie-moi le code ci-dessous.", "bk.err_format": "Le fichier du Drive est illisible. Rien n’a été écrasé. Exporte ta sauvegarde à la main (Envoyer) en attendant.",
   "bk.errFormat": "Le fichier du Drive est illisible. Rien n’a été écrasé. Exporte ta sauvegarde à la main (Envoyer) en attendant.", "bk.errConfig": "Google refuse la connexion depuis cette appli. Ta progression reste sur le téléphone ; utilise l’export en fichier en attendant.",
   "bk.restore": "Restaurer", "bk.restoreQ": "Revenir à cette copie ? La progression actuelle sera remplacée.",
   "prof.backupS": "Drive, transfert, copies", "set.backupS": "Synchro Google Drive, transfert, copies de secours",
@@ -29731,6 +29747,7 @@ AA.i18n.add("en", {
   "bk.snapT": "Safety copies", "bk.snapS": "One copy a day (5 days), plus a copy right before each Drive merge, import, restore or reset. Kept on this device.", "bk.noSnap": "The first copy will be made today.",
   "set.installedPlay": "Play Store app installed", "set.installedOther": "Play Store app already installed", "set.installPlayS": "You are using the Play Store app: it works offline. To lose nothing, connect Google Drive in Backup: the same file serves the website, so you can use both.",
   "bk.snap_reset": "Before reset", "bk.snap_sync": "Before Drive sync", "bk.snap_restore": "Before restore", "bk.snap_import": "Before import",
+  "bk.errT": "Google sign-in failed", "bk.errCode": "Error code", "bk.err_cancel": "The Google window was closed or refused. Tap “Connect” and allow access to your Drive.", "bk.err_timeout": "Google did not answer in time. Try again; if it keeps happening, restart the app.", "bk.err_network": "No Internet connection. Try again when you are online.", "bk.err_config": "Google does not recognise this app or finds no usable account. Check that a Google account is added on the phone, then send me the code below.", "bk.err_other": "An unexpected error occurred. Send me the code below.", "bk.err_format": "The Drive file is unreadable. Nothing was overwritten. Export your backup by hand (Send) meanwhile.",
   "bk.errFormat": "The Drive file is unreadable. Nothing was overwritten. Export your backup by hand (Send) meanwhile.", "bk.errConfig": "Google refuses the sign-in from this app. Your progress stays on the phone; use the file export meanwhile.",
   "bk.restore": "Restore", "bk.restoreQ": "Go back to this copy? Your current progress will be replaced.",
   "prof.backupS": "Drive, transfer, copies", "set.backupS": "Google Drive sync, transfer, safety copies",

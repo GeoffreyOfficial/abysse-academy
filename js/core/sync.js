@@ -40,17 +40,21 @@
     s.onload = () => res(); s.onerror = () => rej(new Error("gis")); document.head.appendChild(s);
   });
   /* Android : connexion Google native. interactive=false : jeton redemandé en silence (échoue sans bruit si Google veut l'avis de l'utilisateur). */
+  /* Texte d'erreur du plugin (objet Capacitor {message, code} ou texte) : court, avec son code. */
+  const nativeMsg = e => { if (!e) return "?"; const m = String(e.message || e.errorMessage || e).replace(/\s+/g, " ").trim(); return (e.code ? "[" + e.code + "] " : "") + m.slice(0, 260); };
   const within = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
   const nativeToken = interactive => within(nativeTokenRaw(interactive), interactive ? 120e3 : 20e3);
   const nativeTokenRaw = async interactive => {
     const SL = nativeSL(); if (!SL) throw new Error("plugin");
-    await SL.initialize({ google: { webClientId: sy.clientId(), mode: "online" } });
+    /* Chaque étape nomme son échec (init / login) et garde le code du plugin : ils s'affichent à l'écran (2.43.1). */
+    const step = (name, p) => Promise.resolve(p).catch(e => { throw new Error(name + ": " + nativeMsg(e)); });
+    await step("init", SL.initialize({ google: { webClientId: sy.clientId(), mode: "online" } }));
     let tk = "";
     if (interactive) {
-      const r = await SL.login({ provider: "google", options: { scopes: [SCOPE] } }), res = r && r.result;
+      const r = await step("login", SL.login({ provider: "google", options: { scopes: [SCOPE] } })), res = r && r.result;
       tk = res && res.accessToken && res.accessToken.token || "";
       if (res && res.profile && res.profile.email) st.email = res.profile.email;
-      if (!tk) throw new Error("noaccess");
+      if (!tk) throw new Error("noaccess: " + (res ? Object.keys(res).join(",") : "vide"));
     } else {
       try { await SL.refresh({ provider: "google", options: { scopes: [SCOPE] } }); const a = await SL.getAuthorizationCode({ provider: "google" }); tk = a && a.accessToken || ""; } catch (e) {}
       if (!tk) throw new Error("auth");
@@ -129,7 +133,7 @@
       } catch (e) {
         /* Appli Android, synchro automatique : si Google veut l'avis de l'utilisateur, on ne montre pas d'erreur, le bouton « Synchroniser » reste là. */
         if (!interactive && AA.native && e.message === "auth") return false;
-        st.err = e.message || "?"; ls.set(st);
+        st.err = nativeMsg(e); st.errAt = Date.now(); ls.set(st);
         return false;
       } finally { busy = null; emit(); }
     })();
@@ -159,7 +163,15 @@
     } catch (e) { st.err = e.message || "?"; ls.set(st); emit(); return false; }
   };
   /* Raison lisible d'un échec du Drive : "cancel" (fenêtre Google fermée ou refusée), "network" (hors ligne) ou "other". */
-  sy.errKind = () => { const e = st.err || ""; return /popup|access_denied|consent|interaction|timeout|cancel/i.test(e) ? "cancel" : /network|gis|abort/.test(e) ? "network" : "other"; };
+  sy.errKind = () => {
+    const e = st.err || "";
+    if (/network|gis|abort|failed to fetch|unable to resolve|timed out|unreachable/i.test(e) && !/^(init|login): .*(credential|developer|oauth)/i.test(e)) return "network";
+    if (/user cancel|cancell?ed|\[?12501\]?|popup|access_denied|consent|interaction|activity|closed/i.test(e)) return "cancel";
+    if (/timeout/i.test(e)) return "timeout";
+    if (/no credential|not configured|developer|28444|\[10\]|reauth|\[16\]|oauth|noaccess|invalid.*client|unauthorized|not set up|sha-?1|webclientid|unknown|config|plugin|^init:/i.test(e)) return "config";
+    return "other";
+  };
+  sy.errClear = () => { st.err = ""; ls.set(st); emit(); };
   sy.disconnect = () => {
     try { if (st.token && window.google && google.accounts) google.accounts.oauth2.revoke(st.token, () => {}); } catch (e) {}
     try { const SL = nativeSL(); if (SL) SL.logout({ provider: "google" }).catch(() => {}); } catch (e) {}

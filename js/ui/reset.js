@@ -79,7 +79,7 @@
           if (driveOk === false && AA.sync.linked()) AA.sync.disconnect();
           const why = driveOk === false && AA.sync.errKind ? AA.sync.errKind() : "";
           close(); AA.ctx = {}; AA.ui.applyTheme(); AA.a11y.apply(); AA.ui.hud();
-          fx.toast(t("rs.doneT"), t(driveOk ? "rs.doneDrive" : driveOk === false ? (why === "cancel" ? "rs.doneDriveCancel" : why === "network" ? "rs.doneDriveOff" : "rs.doneDriveFail") : "rs.doneS"), "refresh");
+          fx.toast(t("rs.doneT"), t(driveOk ? "rs.doneDrive" : driveOk === false ? (why === "cancel" || why === "timeout" ? "rs.doneDriveCancel" : why === "network" ? "rs.doneDriveOff" : "rs.doneDriveFail") : "rs.doneS"), "refresh");
           AA.router.go("welcome", {}, true);
         };
       }

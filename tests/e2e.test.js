@@ -881,6 +881,18 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(wp.empty === true && wp.emptyReset && wp.emptyNoWrite, "réinitialiser : effacer un Drive vide réussit, sans rien écrire ni erreur");
         ok(wp.http === false && wp.httpReset && wp.httpKind === "other", "réinitialiser : erreur Drive → remise à zéro locale faite, message générique");
         ok(wp.off === false && wp.offReset && wp.offKind === "network", "réinitialiser : hors ligne → remise à zéro locale faite, message « hors connexion »");
+        /* 2.42.4 : un échec de « Connecter » s'affiche sous le bouton avec son code, même sans être relié. */
+        const ce = await p.evaluate(async () => {
+          const s0 = AA.sync.possible, c0 = AA.sync.clientId, SLold = window.Capacitor, n0 = AA.native;
+          AA.native = true; AA.sync.possible = () => true; AA.sync.clientId = () => "test";
+          window.Capacitor = { Plugins: { SocialLogin: { initialize: async () => {}, login: async () => { const e = new Error("No credentials available"); e.code = "NO_CREDENTIAL"; throw e; } } } };
+          AA.S.profile.onboarded = true; AA.sync.disconnect(); AA.router.go("backup", {}, true); for (let i = 0; i < 30 && !document.querySelector("#don"); i++) await new Promise(r => setTimeout(r, 100));
+          document.querySelector("#don").click(); await new Promise(r => setTimeout(r, 600));
+          const b = document.querySelector("#driveerr"), out = { shown: !!b, code: !!b && /login: \[NO_CREDENTIAL\] No credentials/.test(b.textContent), kind: AA.sync.errKind() };
+          AA.sync.errClear(); AA.sync.possible = s0; AA.sync.clientId = c0; AA.native = n0; window.Capacitor = SLold;
+          return out;
+        });
+        ok(ce.shown && ce.code && ce.kind === "config", "Drive : l’échec de connexion s’affiche avec son code d’erreur");
         /* 2.42.0 : sauvegarde fiable entre le site (PWA) et l'appli Play : fichier Drive illisible jamais écrasé, copie avant fusion, rien ne se perd, connexion native Android, plus d'invite d'installation dans l'appli. */
         const sv = await p.evaluate(async () => {
           const out = {}, c0 = AA.sync.clientId, f0 = window.fetch, g0 = window.google, nat0 = AA.native, cap0 = window.Capacitor;

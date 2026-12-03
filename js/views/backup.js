@@ -53,18 +53,21 @@
       if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(p => { const e = u.$("#persist"); if (e) e.textContent = p ? t("bk.persistOk") : AA.native || (AA.pwa && AA.pwa.installedKind()) ? "" : t("bk.persistNo"); }).catch(() => {});
 
       /* Google Drive */
+      /* Erreur Drive visible juste sous le bouton, avec son code (2.43.1) : liée ou non, plus jamais silencieuse. */
+      const errBlock = s => { if (!s.err) return ""; const k = s.err === "format" ? "format" : AA.sync.errKind(); return `<div class="callout trap" id="driveerr" role="alert"><span class="eyebrow">${t("bk.errT")}</span>${t({ cancel: "bk.err_cancel", timeout: "bk.err_timeout", network: "bk.err_network", config: "bk.err_config", format: "bk.err_format" }[k] || "bk.err_other")}<br><span class="xs muted">${t("bk.errCode")} : <code>${u.esc(s.err)}</code></span></div>`; };
       const drive = () => {
         const s = AA.sync.status(), box = u.$("#drivebox"); if (!box) return;
         if (!s.possible) { box.innerHTML = `<p class="callout"><span class="eyebrow">${t("bk.driveHere")}</span>${t("bk.driveOnly")} <a href="${appUrl()}" target="_blank" rel="noopener">${u.esc(appUrl().replace(/^https:\/\//, ""))}</a></p>`; return; }
         box.innerHTML = s.linked
           ? `<div class="row between"><span class="chip ${s.err ? "warn" : "ok"}">${AA.icon(s.err ? "info" : "check")} ${s.err ? t("bk.driveErr") : t("bk.driveOn")}</span><span class="xs muted">${t("bk.driveLast", { when: ago(s.last) })}</span></div>
-             ${s.err ? `<p class="xs muted">${t(s.err === "format" ? "bk.errFormat" : s.native && /plugin|noaccess|28444|developer|not set up|unknown|config/i.test(s.err) ? "bk.errConfig" : "bk.driveErrS")} (${u.esc(s.err)})</p>` : ""}
+             ${errBlock(s)}
              <div class="row" style="margin-top:var(--sp-3)"><button class="btn grow" id="dsync" ${s.busy ? "disabled" : ""}>${AA.icon("refresh")} ${s.busy ? t("bk.syncing") : t("bk.syncNow")}</button><button class="btn ghost" id="doff">${t("bk.driveOff")}</button></div>`
-          : `<button class="btn block" id="don" ${s.hasId ? "" : "disabled"}>${AA.icon("transfer")} ${t("bk.driveConnect")}</button>
+          : `<button class="btn block" id="don" ${s.hasId ? "" : "disabled"}>${AA.icon("transfer")} ${s.busy ? t("bk.syncing") : t("bk.driveConnect")}</button>
+             <p class="small center" id="drivemsg" role="status"></p>${errBlock(s)}
              <p class="xs muted">${t("bk.drivePriv")}</p>`;
         box.innerHTML += `<details class="xs" style="margin-top:var(--sp-3)"><summary class="muted">${t("bk.advanced")}</summary><label class="xs muted" for="cid">${t("bk.clientId")}</label><input class="input mono xs" id="cid" value="${u.esc(AA.sync.clientId())}" spellcheck="false"><p class="xs muted">${t("bk.clientIdS")}</p></details>`;
-        const on = u.$("#don"); if (on) on.onclick = async () => { msg(t("bk.syncing")); const ok = await AA.sync.connect(); msg(ok ? t("bk.syncOk", { xp: AA.S.xp }) : t("bk.syncFail")); if (ok) { fx.sfx.up(); AA.sync.init(); } drive(); };
-        const sn = u.$("#dsync"); if (sn) sn.onclick = async () => { const ok = await AA.sync.now(true); msg(ok ? t("bk.syncOk", { xp: AA.S.xp }) : t("bk.syncFail")); if (ok) fx.sfx.ok(); drive(); };
+        const on = u.$("#don"); if (on) on.onclick = async () => { AA.sync.errClear(); msg(t("bk.syncing")); const dm = u.$("#drivemsg"); if (dm) dm.textContent = t("bk.syncing"); const ok = await AA.sync.connect(); msg(ok ? t("bk.syncOk", { xp: AA.S.xp }) : t("bk.syncFail")); if (ok) { fx.sfx.up(); AA.sync.init(); } drive(); const e = u.$("#driveerr"); if (e && e.scrollIntoView) e.scrollIntoView({ block: "center" }); };
+        const sn = u.$("#dsync"); if (sn) sn.onclick = async () => { AA.sync.errClear(); const ok = await AA.sync.now(true); msg(ok ? t("bk.syncOk", { xp: AA.S.xp }) : t("bk.syncFail")); if (ok) fx.sfx.ok(); drive(); };
         const of = u.$("#doff"); if (of) of.onclick = () => ui.confirm(t("bk.driveOffQ"), t("bk.driveOff"), () => { AA.sync.disconnect(); drive(); });
         u.$("#cid").onchange = e => { AA.sync.setClientId(e.target.value); drive(); };
       };
