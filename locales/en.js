@@ -104,7 +104,7 @@ AA.i18n.add("en", {
   "quiz.emptyT": "Nothing to offer", "quiz.emptyS": "First open a few topics on the map.",
 
   /* Modes */
-  "mode.daily": "Dive of the day", "mode.flash": "Flashcards", "mode.errors": "Rescue", "mode.stale": "Knowledge refresh", "mode.doubt": "My doubts",
+  "mode.daily": "Dive of the day", "mode.flash": "Flashcards", "mode.errors": "Questions to catch up", "mode.stale": "Knowledge refresh", "mode.doubt": "My doubts",
   "mode.calcs": "Calculation room", "mode.examFull": "Full exam", "mode.examQuick": "Quick exam", "mode.apnee": "Freediving challenge", "mode.duel": "Duel", "mode.pc": "Dive computer mode",
 
   /* Results */
@@ -112,7 +112,7 @@ AA.i18n.add("en", {
   "result.score": v => v.good > 1 ? `${v.good} correct answers out of ${v.n}.` : `${v.good} correct answer out of ${v.n}.`,
   "result.air0Tip": "Re-read the lesson and dive again with 200 bar.", "result.s3": "Perfect, topic mastered.", "result.s1": "Next step unlocked. Aim for 3 stars.", "result.s0": "You need 50% to unlock the next step.",
   "result.combo": "best combo ×{n}", "result.redive": "Dive again", "result.again": "Start over", "result.reread": "Re-read the lesson", "result.continue": "Continue",
-  "result.review": "Corrections", "result.reviewHint": "Mistakes come back in “Rescue”.", "result.yours": "Your answer:", "result.toLesson": "Review “{title}”",
+  "result.review": "Corrections", "result.reviewHint": "Mistakes come back in “Questions to catch up”.", "result.yours": "Your answer:", "result.toLesson": "Review “{title}”",
   "exam.fullLabel": "Full exam · 40 questions", "exam.quickLabel": "Quick exam · 20 questions",
   "exam.good": "Solid. You are in the zone for the written exam.", "exam.mid": "Decent. Go back over the topics where you lost points.", "exam.low": "Go back through the topics one by one before trying again.",
   "exam.unanswered": "({n} unanswered)", "exam.part": "Section", "exam.success": "Success", "exam.calcs": "Generated calculations",
@@ -187,7 +187,7 @@ AA.i18n.add("en", {
   "prof.level": "Level {l} · {rank}", "prof.toNext": "{n} XP to the next level",
   "prof.acc": "success over {n} answers", "prof.streak": "day streak", "prof.bestExam": "best exam /20",
   "prof.quests": "Quests", "prof.questsS": "Chapters and daily quests",
-  "prof.club": "Club", "prof.clubS": "Duel and score sharing",
+  "prof.club": "Duel and sharing", "prof.clubS": "Duel and score sharing",
   "prof.weak": "Your weak points", "prof.byModule": "By topic", "prof.byModuleS": "bar: questions passed · %: overall success",
   "prof.exams": "Mock exams", "prof.noExam": "No exam yet. The green line marks 15/20.", "prof.examChart": "Mock exam marks", "prof.examLine": "Green line: 15/20.",
   "prof.trophies": "Trophies", "prof.path": "Your path",
@@ -284,7 +284,7 @@ AA.i18n.add("en", {
   "gloss.ph": "Look up a word", "gloss.az": "Letters", "gloss.term": "Glossary", "gloss.alt": "Also:", "gloss.see": "See also",
   "gloss.cta": "{n} illustrated words, from A to Z", "gloss.define": "Definition of {t}",
 
-  "mist.title": "My common mistakes", "mist.short": "My mistakes", "mist.intro": "Here we don’t just count your mistakes: we look for why you make them, so you stop repeating them.",
+  "mist.title": "My common mistakes", "mist.short": "Pitfalls to avoid", "mist.intro": "Here we don’t just count your mistakes: we look for why you make them, so you stop repeating them.",
   "mist.emptyT": "No mistakes to analyse yet", "mist.emptyS": "Answer a few quizzes: this page will fill itself.", "mist.start": "Get started",
   "mist.errs": "mistakes in total", "mist.acc": "success ({n} answers)", "mist.toRescue": "to recover", "mist.doubts": "unsure answers",
   "mist.pitfalls": "Your pitfalls", "mist.pitfallsS": "ranked by frequency", "mist.times": { one: "{n} time", other: "{n} times" },
@@ -754,7 +754,7 @@ AA.i18n.add("en", {
   "g29.sg.t": "Underwater signals", "g29.sg.s": "Recognise the signals before the timer runs out", "g29.sg.rules": "{n} signals, {s} seconds for each. Sometimes you’re given the gesture, sometimes the meaning.",
   "g29.sg.askMeaning": "What does this signal mean?", "g29.sg.askGesture": "What gesture do you make to say:", "g29.sg.late": "Too late! Underwater, you have to answer quickly.", "g29.sg.was": "It was: {a}",
   "g29.sg.end": "End of the series", "g29.sg.top": "You speak the divers’ language fluently.", "g29.sg.mid": "Not bad! Review the signals you missed.", "g29.sg.low": "Review the signals in the N1 lesson, then try again.", "g29.sg.mist": "Signals to review",
-  "g29.sv.t": "Rescue against the clock", "g29.sv.s": "Put the emergency actions in order, fast", "g29.sv.rules": "Tap the actions in order. A mistake: +5 s. A dangerous action: +8 s.",
+  "g29.sv.t": "Emergency actions on the clock", "g29.sv.s": "Put the emergency actions in order, fast", "g29.sv.rules": "Tap the actions in order. A mistake: +5 s. A dangerous action: +8 s.",
   "g29.sv.next": "Action {n} of {tot}…", "g29.sv.other": "Another situation", "g29.sv.trapT": "Dangerous action", "g29.sv.trapS": "This action is not part of the procedure: +8 s.",
   "g29.sv.end": "Procedure completed", "g29.sv.endS": "{e} mistake(s), {p} s penalty", "g29.sv.or": "or", "g29.sv.best": "record {s} s", "g29.sv.played": "{n} rescue(s) completed",
   "g29.in.t": "Live incident", "g29.in.s": "Out of air or strong current: decide fast", "g29.in.rules": "Five decisions, {s} seconds for each. Every mistake raises the dive group’s stress.",
@@ -932,4 +932,10 @@ AA.i18n.add("en", {
   "lg.foot": "Don’t worry: you can change your level at any time in Profile › My path.",
   "lg.more": "Learn more", "lg.toCursus": "The detailed path (entry, exam, equivalences)",
   "lg.curCardT": "New to diving?", "lg.curCardS": "The levels explained simply, in one minute.", "lg.tileS": "N1, N2, E1… in plain words",
+  "ms.title": "App display", "ms.simple": "Simple", "ms.full": "Full",
+  "ms.simpleS": "You see the essentials: lessons, revision, exam, simulator and a few games. Switch to Full to show everything (duels, challenges, quests, scenarios, sheets…). Nothing is lost.",
+  "ms.fullS": "Everything is shown. Switch to Simple to keep only the essentials.",
+  "ms.moreT": "There’s more", "ms.moreS": "Switch to Full mode to show everything",
+  "ms.toastSimple": "Simple mode", "ms.toastFull": "Full mode", "ms.toastS": "You can change this any time in Profile.",
+  "ms.all": "Show all (+{n})", "ms.fewer": "Show less", "ms.stats": "Detailed statistics", "ms.support": "Support and information", "ms.adv": "Advanced", "ms.advMore": "Advanced: sources, reports and reset",
 });

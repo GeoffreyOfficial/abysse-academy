@@ -101,7 +101,7 @@ AA.i18n.add("fr", {
   "quiz.emptyT": "Rien à proposer", "quiz.emptyS": "Ouvre d’abord quelques thèmes sur la carte.",
 
   /* Modes */
-  "mode.daily": "Plongée du jour", "mode.flash": "Flashcards", "mode.errors": "Sauvetage", "mode.stale": "Rappel des acquis", "mode.doubt": "Mes doutes",
+  "mode.daily": "Plongée du jour", "mode.flash": "Flashcards", "mode.errors": "Questions à rattraper", "mode.stale": "Rappel des acquis", "mode.doubt": "Mes doutes",
   "mode.calcs": "Salle des calculs", "mode.examFull": "Examen complet", "mode.examQuick": "Examen rapide", "mode.apnee": "Défi apnée", "mode.duel": "Duel", "mode.pc": "Mode ordinateur",
 
   /* Résultats */
@@ -109,7 +109,7 @@ AA.i18n.add("fr", {
   "result.score": v => v.good > 1 ? `${v.good} bonnes réponses sur ${v.n}.` : `${v.good} bonne réponse sur ${v.n}.`,
   "result.air0Tip": "Relis le cours et replonge avec 200 bar.", "result.s3": "Parfait, thème maîtrisé.", "result.s1": "Étape suivante ouverte. Vise les 3 étoiles.", "result.s0": "Il faut 50 % pour ouvrir l’étape suivante.",
   "result.combo": "meilleur combo ×{n}", "result.redive": "Replonger", "result.again": "Recommencer", "result.reread": "Relire le cours", "result.continue": "Continuer",
-  "result.review": "Correction", "result.reviewHint": "Les erreurs reviennent dans « Sauvetage ».", "result.yours": "Ta réponse :", "result.toLesson": "Revoir « {title} »",
+  "result.review": "Correction", "result.reviewHint": "Les erreurs reviennent dans « Questions à rattraper ».", "result.yours": "Ta réponse :", "result.toLesson": "Revoir « {title} »",
   "exam.fullLabel": "Examen complet · 40 questions", "exam.quickLabel": "Examen rapide · 20 questions",
   "exam.good": "Solide. Tu es dans la zone pour l’écrit.", "exam.mid": "Correct. Repasse par les thèmes où tu as perdu des points.", "exam.low": "Reprends la descente thème par thème avant de retenter.",
   "exam.unanswered": "({n} sans réponse)", "exam.part": "Partie", "exam.success": "Réussite", "exam.calcs": "Calculs générés",
@@ -184,7 +184,7 @@ AA.i18n.add("fr", {
   "prof.level": "Niveau {l} · {rank}", "prof.toNext": "{n} XP avant le niveau suivant",
   "prof.acc": "réussite sur {n} réponses", "prof.streak": "jours d’affilée", "prof.bestExam": "meilleur examen /20",
   "prof.quests": "Quêtes", "prof.questsS": "Chapitres et quêtes du jour",
-  "prof.club": "Club", "prof.clubS": "Duel et partage de score",
+  "prof.club": "Duel et partage", "prof.clubS": "Duel et partage de score",
   "prof.weak": "Tes points faibles", "prof.byModule": "Par thème", "prof.byModuleS": "barre : questions réussies · % : réussite globale",
   "prof.exams": "Examens blancs", "prof.noExam": "Pas encore d’examen. La ligne verte marquera 15/20.", "prof.examChart": "Notes des examens blancs", "prof.examLine": "Ligne verte : 15/20.",
   "prof.trophies": "Trophées", "prof.path": "Ton parcours",
@@ -281,7 +281,7 @@ AA.i18n.add("fr", {
   "gloss.ph": "Chercher un mot", "gloss.az": "Lettres", "gloss.term": "Glossaire", "gloss.alt": "Aussi :", "gloss.see": "Voir aussi",
   "gloss.cta": "{n} mots illustrés, de A à Z", "gloss.define": "Définition de {t}",
 
-  "mist.title": "Mes erreurs fréquentes", "mist.short": "Mes erreurs", "mist.intro": "Ici, on ne compte pas seulement tes erreurs : on cherche pourquoi tu les fais, pour ne plus les refaire.",
+  "mist.title": "Mes erreurs fréquentes", "mist.short": "Pièges à éviter", "mist.intro": "Ici, on ne compte pas seulement tes erreurs : on cherche pourquoi tu les fais, pour ne plus les refaire.",
   "mist.emptyT": "Pas encore d’erreurs à analyser", "mist.emptyS": "Réponds à quelques quiz : cette page se remplira toute seule.", "mist.start": "Commencer",
   "mist.errs": "erreurs au total", "mist.acc": "réussite ({n} réponses)", "mist.toRescue": "à rattraper", "mist.doubts": "réponses au doute",
   "mist.pitfalls": "Tes pièges", "mist.pitfallsS": "classés par fréquence", "mist.times": { one: "{n} fois", other: "{n} fois" },
@@ -751,7 +751,7 @@ AA.i18n.add("fr", {
   "g29.sg.t": "Signes sous l’eau", "g29.sg.s": "Reconnais les signes avant la fin du chrono", "g29.sg.rules": "{n} signes, {s} secondes pour chacun. Parfois on te donne le geste, parfois le sens.",
   "g29.sg.askMeaning": "Que veut dire ce signe ?", "g29.sg.askGesture": "Quel geste fais-tu pour dire :", "g29.sg.late": "Trop tard ! Sous l’eau, il faut répondre vite.", "g29.sg.was": "C’était : {a}",
   "g29.sg.end": "Fin de la série", "g29.sg.top": "Tu parles couramment le langage des plongeurs.", "g29.sg.mid": "Pas mal ! Revois les signes manqués.", "g29.sg.low": "Revois les signes au cours N1, puis retente.", "g29.sg.mist": "Signes à revoir",
-  "g29.sv.t": "Sauvetage chrono", "g29.sv.s": "Remets les gestes d’urgence dans l’ordre, vite", "g29.sv.rules": "Touche les gestes dans l’ordre. Une erreur : +5 s. Un geste dangereux : +8 s.",
+  "g29.sv.t": "Gestes d’urgence chrono", "g29.sv.s": "Remets les gestes d’urgence dans l’ordre, vite", "g29.sv.rules": "Touche les gestes dans l’ordre. Une erreur : +5 s. Un geste dangereux : +8 s.",
   "g29.sv.next": "Geste {n} sur {tot}…", "g29.sv.other": "Autre situation", "g29.sv.trapT": "Geste dangereux", "g29.sv.trapS": "Ce geste ne fait pas partie de la procédure : +8 s.",
   "g29.sv.end": "Procédure terminée", "g29.sv.endS": "{e} erreur(s), {p} s de pénalité", "g29.sv.or": "ou", "g29.sv.best": "record {s} s", "g29.sv.played": "{n} sauvetage(s) réussi(s)",
   "g29.in.t": "Incident en direct", "g29.in.s": "Panne d’air ou courant fort : décide vite", "g29.in.rules": "Cinq décisions, {s} secondes pour chacune. Chaque erreur fait monter le stress de la palanquée.",
@@ -929,4 +929,10 @@ AA.i18n.add("fr", {
   "lg.foot": "Pas de panique : tu pourras changer ton niveau à tout moment dans Profil › Mon parcours.",
   "lg.more": "En savoir plus", "lg.toCursus": "Le cursus détaillé (accès, examen, équivalences)",
   "lg.curCardT": "Tu débutes ?", "lg.curCardS": "Les niveaux expliqués simplement, en une minute.", "lg.tileS": "N1, N2, E1… en mots simples",
+  "ms.title": "Affichage de l’appli", "ms.simple": "Simple", "ms.full": "Complet",
+  "ms.simpleS": "Tu vois l’essentiel : cours, révisions, examen, simulateur et quelques jeux. Passe en Complet pour tout afficher (duels, défis, quêtes, scénarios, fiches…). Rien n’est perdu.",
+  "ms.fullS": "Tout est affiché. Passe en Simple pour ne garder que l’essentiel.",
+  "ms.moreT": "Il y a plus", "ms.moreS": "Passer en mode Complet pour tout afficher",
+  "ms.toastSimple": "Mode Simple", "ms.toastFull": "Mode Complet", "ms.toastS": "Tu peux changer à tout moment dans Profil.",
+  "ms.all": "Voir tout (+{n})", "ms.fewer": "Réduire", "ms.stats": "Statistiques détaillées", "ms.support": "Support et informations", "ms.adv": "Avancé", "ms.advMore": "Avancé : sources, signalements et réinitialisation",
 });

@@ -55,6 +55,8 @@ async function newPage(b, w, h, rich) {
   return { ctx, p };
 }
 const ready = p => p.waitForFunction(() => window.AA && AA.router && AA.router.name && document.documentElement.classList.contains("ready"));
+/* Entraîner replie ses groupes (« Voir tout ») : les tests déplient avant de cliquer une tuile repliée. */
+const unfold = p => p.evaluate(() => { document.querySelectorAll('.ms-foldbtn[aria-expanded="false"]').forEach(b => b.click()); document.querySelectorAll("details.ms-adv").forEach(d => (d.open = true)); });
 const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA.S; S.profile.onboarded = true; S.profile.name = "Test"; S.xp = 500; S.evoSeen = 9; S.profile.driveNag = "2099-01-01"; AA.path.applyLevel("n1"); S.profile.goal = "n2"; AA.content.inWorld("n2").forEach(m => (S.read[m.id] = { e: AA.u.today() })); AA.content.questions.slice(0, 30).forEach((q, i) => { S.stats[q.id] = { n: 2, ok: i % 2 }; if (i % 2) S.wrong[q.id] = { [(q.a + 1) % q.c.length]: 1 }; }); AA.store.save(true); }); };
 
 (async () => {
@@ -975,7 +977,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         for (let i = 0; i < 10; i++) { await p.click(".choice >> nth=0"); await p.waitForTimeout(60); const n = await p.$("#nextq"); if (n) await n.click(); await p.waitForTimeout(60); if (await p.$(".result")) break; }
         ok(await p.$(".result"), "quiz de thème jusqu’au résultat");
         /* 5 minutes */
-        await p.goto(URL + "#/train"); await p.waitForTimeout(250); await p.click('.tile[data-t="five"]'); await p.waitForTimeout(300);
+        await p.goto(URL + "#/train"); await p.waitForTimeout(250); await unfold(p); await p.click('.tile[data-t="five"]'); await p.waitForTimeout(300);
         for (let i = 0; i < 14 && !(await p.$(".result")); i++) {
           if (await p.$("#show")) { await p.click("#show"); await p.waitForTimeout(80); await p.click("#yes"); }
           else { await p.click(".choice >> nth=0"); await p.waitForTimeout(60); const n = await p.$("#nextq"); if (n) await n.click(); }
@@ -1050,14 +1052,14 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         /* Labo : chaque tuile ouvre son propre écran */
         await p.goto(URL + "#/train"); await p.waitForTimeout(200);
         const tiles = ["sim", "pc", "scen", "tables", "brief", "succ", "calc"], opened = [];
-        for (const id of tiles) { await p.goto(URL + "#/train"); await p.waitForTimeout(150); await p.click(`.tile[data-t="${id}"]`); await p.waitForTimeout(250); opened.push(await p.evaluate(() => AA.router.name) === id ? id : id + "→" + await p.evaluate(() => AA.router.name)); }
+        for (const id of tiles) { await p.goto(URL + "#/train"); await p.waitForTimeout(150); await unfold(p); await p.click(`.tile[data-t="${id}"]`); await p.waitForTimeout(250); opened.push(await p.evaluate(() => AA.router.name) === id ? id : id + "→" + await p.evaluate(() => AA.router.name)); }
         ok(opened.every(x => !x.includes("→")), "chaque atelier ouvre son écran : " + opened.join(", "));
         await p.goto(URL + "#/pc"); await p.waitForTimeout(200); await p.click('.tile[data-t="quick"]'); await p.waitForFunction(() => AA.router.name === "quiz", null, { timeout: 4000 }).catch(() => {});
         ok(await p.evaluate(() => AA.router.name === "quiz" && AA.ctx.mode === "pc" && AA.ctx.items.length === 6 && !!document.querySelector("#view .dc")), "mode ordinateur : série rapide avec écran");
         /* Attente d'un état précis (et non d'un délai fixe) : sur un runner lent, 250 ms ne suffisaient pas toujours
            et la tuile lue était encore celle des ateliers. */
         await p.goto(URL + "#/train"); await p.waitForFunction(() => AA.router.name === "train" || AA.router.name === "lab", null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(150);
-        await p.click(`.tile[data-t="scen"]`); await p.waitForFunction(() => AA.router.name === "scen" && !!document.querySelector("#view .tile"), null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(150);
+        await unfold(p); await p.click(`.tile[data-t="scen"]`); await p.waitForFunction(() => AA.router.name === "scen" && !!document.querySelector("#view .tile"), null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(150);
         const sid = await p.$eval("#view .tile", b => b.dataset.t); await p.click("#view .tile");
         ok(await p.waitForFunction(s => location.hash === "#/scen/" + s && !!document.querySelector(".qcard"), sid, { timeout: 5000 }).then(() => true, () => false), "scénario ouvert depuis les ateliers (aucun clic fantôme)");
         /* Simulateur : pause */
@@ -1096,7 +1098,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         const nComp = (await p.$$(".ava-comp")).length; await p.click('.ava-comp[data-cid="poulpe"]'); await p.click("#avok"); await p.waitForTimeout(150);
         ok(nComp >= 15 && await p.evaluate(() => { const a = AA.avatar, av = a.get(); return av.kind === "creature" && av.id === "poulpe" && a.formName(av, 1) === "Poulpinet" && a.formName(av, 40) === "Kraken des abysses" && a.formName(av, 50) === "Kraken des abysses ★"; }), `compagnons : ${nComp} au choix, le poulpe évolue en Kraken`);
         /* Réinitialisation : 3 étapes, bouton bloqué tant que le mot n'est pas tapé */
-        await p.goto(URL + "#/settings"); await p.waitForTimeout(200); await p.click("#reset"); await p.waitForTimeout(150);
+        await p.goto(URL + "#/settings"); await p.waitForTimeout(200); await unfold(p); await p.click("#reset"); await p.waitForTimeout(150);
         await p.click("#rsnext"); await p.waitForTimeout(100);
         const lock2 = await p.$eval("#rsnext", b => b.disabled); await p.check("#rsok"); await p.click("#rsnext"); await p.waitForTimeout(100);
         await p.fill("#rsword", "effacer"); const lock3 = await p.$eval("#rsgo", b => b.disabled);

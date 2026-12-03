@@ -14,7 +14,7 @@
     "tq.r.top": "100 % : sans aucune faute",
     "tq.r.legend": "sans faute ET l’exploit du jeu ci-dessous",
     "tq.exT": "Score et exploit légendaire",
-    "tq.g.palier": "Simulateur", "tq.g.chasse": "Chasse aux erreurs", "tq.g.signes": "Signes sous l’eau", "tq.g.sauvetage": "Sauvetage chrono", "tq.g.incident": "Incident en direct", "tq.g.scen": "Scénarios d’accident",
+    "tq.g.palier": "Simulateur", "tq.g.chasse": "Chasse aux erreurs", "tq.g.signes": "Signes sous l’eau", "tq.g.sauvetage": "Gestes d’urgence chrono", "tq.g.incident": "Incident en direct", "tq.g.scen": "Scénarios d’accident",
     "tq.ex.palier": "score du débrief. Légendaire : 100/100 deux fois de suite sur la même mission.",
     "tq.ex.chasse": "tout trouvé sans erreur 100 %, une vie perdue 85 %, deux vies 70 %. Légendaire : sans erreur en 60 s maximum.",
     "tq.ex.signes": "10 % par bonne réponse. Légendaire : 10/10, chaque réponse en 5 s maximum.",

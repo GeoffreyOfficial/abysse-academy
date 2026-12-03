@@ -75,7 +75,7 @@
       const finish = () => {
         const S2 = AA.S; S2.certs = S2.certs || {}; S2.path = Object.assign({}, o.modes);
         (o.cov || []).forEach(w => { if (!S2.certs[w]) S2.certs[w] = u.today(); });
-        Object.assign(S2.profile, { name: o.name, goal: o.goal, dailyGoal: o.daily, theme: o.theme, examDate: o.exam, level: o.lv, dives: o.dives, placeAsk: !!o.place, onboarded: true });
+        Object.assign(S2.profile, { name: o.name, goal: o.goal, dailyGoal: o.daily, theme: o.theme, examDate: o.exam, level: o.lv, dives: o.dives, placeAsk: !!o.place, onboarded: true, uiMode: "simple" });
         /* La sauvegarde (Google Drive ou fichier) n'est plus demandée au départ : la carte de l'accueil la propose dans 2 jours. */
         S2.profile.driveNag = u.addDays(2); S2.profile.driveNagN = 1;
         AA.store.save(true); fx.sfx.up(); fx.burst(innerWidth / 2, innerHeight / 2, 50, "rgba(62,230,216,.8)");

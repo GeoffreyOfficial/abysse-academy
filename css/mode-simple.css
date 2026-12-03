@@ -1,0 +1,9 @@
+/* Mode Simple / Complet : éléments masqués et carte de bascule (voir js/views/mode-simple.js) */
+.ms-hide { display: none !important; }
+.ms-card { margin-top: var(--sp-4); }
+.ms-more { margin-top: var(--sp-5); width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.tiles:not(.ms-open) > .ms-fold { display: none; }
+.ms-foldbtn { margin: var(--sp-3) 0 var(--sp-2); }
+.ms-adv > summary { cursor: pointer; padding: var(--sp-2) 0; }
+.ms-adv[open] > summary { margin-bottom: var(--sp-3); }
+.ms-adv > section.card, .ms-adv > section { margin-top: var(--sp-3); }

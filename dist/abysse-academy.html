@@ -4629,6 +4629,17 @@ html.fau-open{overflow:hidden}
   .lg-page .lg-sides{grid-template-columns:1fr}
 }
 
+/* css/mode-simple.css */
+/* Mode Simple / Complet : éléments masqués et carte de bascule (voir js/views/mode-simple.js) */
+.ms-hide { display: none !important; }
+.ms-card { margin-top: var(--sp-4); }
+.ms-more { margin-top: var(--sp-5); width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.tiles:not(.ms-open) > .ms-fold { display: none; }
+.ms-foldbtn { margin: var(--sp-3) 0 var(--sp-2); }
+.ms-adv > summary { cursor: pointer; padding: var(--sp-2) 0; }
+.ms-adv[open] > summary { margin-bottom: var(--sp-3); }
+.ms-adv > section.card, .ms-adv > section { margin-top: var(--sp-3); }
+
 /* css/contrastes.css */
 /* =====================================================================
    Abysse Academy · contrastes lisibles (WCAG AA) dans tous les thèmes
@@ -10293,7 +10304,7 @@ AA.content.mixEN = (id, q, ch, e) => {
         <ul><li><b>Blinking bubble</b>: your next theme.</li><li><b>Gold</b>: theme passed (at least 1 star).</li><li><b>Padlock</b>: finish the previous theme, or set this world to “Review” in “My path”.</li><li><b>Orange “!”</b>: theme to review (not seen for a long time).</li><li><b>Boss</b> at the bottom: the world's final challenge.</li></ul>` },
     parcours: { t: "My path", goL: "Open My path", html: `<p>For each world, you choose:</p><ul><li><b>Learn</b>: full lessons, the themes open one by one.</li><li><b>Review</b>: everything is open, lessons start with “To remember”.</li><li><b>Skip</b>: the world leaves your reviews, without blocking what follows.</li></ul><p>“I got this level” records a real certification. The <b>placement test</b> validates what you already know.</p>` },
     stale: { t: "Themes to review", goL: "Review now", html: `<p>A theme you passed but <b>haven't seen for a long time</b> may fade from memory. The app flags it with an orange “!”. A short review is enough to bring it up to date.</p>` },
-    errors: { t: "Rescue mode", goL: "Rescue my mistakes", html: `<p>Takes up the questions you got wrong. Each corrected mistake earns an XP bonus. A question leaves the list when you answer it correctly.</p>` },
+    errors: { t: "Questions to catch up", goL: "Catch up on my mistakes", html: `<p>Takes up the questions you got wrong. Each corrected mistake earns an XP bonus. A question leaves the list when you answer it correctly.</p>` },
     mistakes: { t: "Common mistakes", goL: "See the pitfalls", html: `<p>The classic exam traps, with <b>your</b> statistics on each. Tap a pitfall to have it explained and to practise on it.</p>` },
     qod: { t: "Question of the day", html: `<p>One question drawn each day from your open themes. Answer right on the home screen: +15 XP if it is correct. Your answer is kept until the next day.</p>` },
     validate: { t: "“To be validated with your instructor”", goL: "See the list", html: `<p>There is <b>nothing to do in the app</b>. It is the list of points the app cannot guarantee: the exact format of your exam, the version of the tables, your club's rules…</p><p>Show it to your instructor. When they have confirmed a point, tick it: it turns green. If they tell you something different, tap “Report” so we can fix the app.</p>` },
@@ -13229,7 +13240,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.43.4";
+  AA.VERSION = "2.44.0";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -15653,7 +15664,7 @@ AA.content.mixEN = (id, q, ch, e) => {
       const finish = () => {
         const S2 = AA.S; S2.certs = S2.certs || {}; S2.path = Object.assign({}, o.modes);
         (o.cov || []).forEach(w => { if (!S2.certs[w]) S2.certs[w] = u.today(); });
-        Object.assign(S2.profile, { name: o.name, goal: o.goal, dailyGoal: o.daily, theme: o.theme, examDate: o.exam, level: o.lv, dives: o.dives, placeAsk: !!o.place, onboarded: true });
+        Object.assign(S2.profile, { name: o.name, goal: o.goal, dailyGoal: o.daily, theme: o.theme, examDate: o.exam, level: o.lv, dives: o.dives, placeAsk: !!o.place, onboarded: true, uiMode: "simple" });
         /* La sauvegarde (Google Drive ou fichier) n'est plus demandée au départ : la carte de l'accueil la propose dans 2 jours. */
         S2.profile.driveNag = u.addDays(2); S2.profile.driveNagN = 1;
         AA.store.save(true); fx.sfx.up(); fx.burst(innerWidth / 2, innerHeight / 2, 50, "rgba(62,230,216,.8)");
@@ -22219,7 +22230,7 @@ AA.content.mixEN = (id, q, ch, e) => {
   /* ---------- Visite guidée ---------- */
   /* 2.5 : la visite entre dans chaque onglet et montre ce qu'il contient. */
   const goal = () => { try { return AA.game.goalWorld(); } catch (e) { return "n2"; } };
-  /* 2.40.0 : visite express, 10 étapes courtes (avant : 16, avec un lexique de 13 mots). */
+  /* 2.40.0 : visite express, étapes courtes (avant : 16, avec un lexique de 13 mots) ; 2.44 : une étape explique le mode Simple / Complet. */
   const STEPS = [
     { k: "hello" },
     { k: "home", route: "home", sel: "#view .card" },
@@ -22229,6 +22240,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     { k: "jeux", route: () => "jeux/" + goal(), sel: '.tabbar [data-tab="train"]' },
     { k: "progres", route: "progres", sel: '.tabbar [data-tab="progres"]' },
     { k: "profile", route: "profile", sel: '.tabbar [data-tab="profile"]' },
+    { k: "mode", route: "profile", sel: "#uiModeCard" },
     { k: "streak", route: "home", sel: '#topbar [data-hud="streak"]' },
     { k: "end", route: "home" }
   ];
@@ -22252,11 +22264,13 @@ AA.content.mixEN = (id, q, ch, e) => {
     left = Math.max(12, Math.min(left, innerWidth - cw - 12)); top = Math.max(12, Math.min(top, innerHeight - ch - 12));
     card.style.cssText = `left:${left}px;top:${top}px;width:${cw}px`;
   };
+  /* Mode Simple : certaines étapes parlent d'autres tuiles (clé « .ss » si elle existe). */
+  const stepText = k => { const ss = "tour." + k + ".ss"; return AA.uiSimple && AA.uiSimple() && t(ss) !== ss ? t(ss) : t("tour." + k + ".s", { n: STEPS.length }); };
   const cardHtml = () => {
     const S1 = STEPS[cur], n = STEPS.length, last = cur === n - 1;
     return `<div class="row between"><span class="eyebrow">${t("tour.step", { i: cur + 1, n })}</span><button class="linkbtn xs" data-tour="skip">${t(last ? "tour.close" : "tour.skipAll")}</button></div>
       <h3 id="tourT">${t("tour." + S1.k + ".t")}</h3>
-      <p class="small" style="margin:0">${t("tour." + S1.k + ".s")}</p>
+      <p class="small" style="margin:0">${stepText(S1.k)}</p>
       <div class="tour-dots" role="tablist">${STEPS.map((x, i) => `<button class="${i === cur ? "on" : i < cur ? "seen" : ""}" data-tour-go="${i}" aria-label="${t("tour.goto", { i: i + 1 })}" ${i === cur ? 'aria-current="step"' : ""}></button>`).join("")}</div>
       <div class="row tour-btns">${cur > 0 ? `<button class="btn ghost sm" data-tour="prev">${AA.icon("back")} ${t("tour.prev")}</button>` : `<button class="btn ghost sm" data-tour="later">${t("tour.later")}</button>`}
         <span class="grow"></span>${last ? `<button class="btn sm" data-tour="done">${AA.icon("play")} ${t("tour.go")}</button>` : `<button class="btn sm" data-tour="next">${t(cur === 0 ? "tour.start" : "tour.next")} ${AA.icon("next")}</button>`}</div>`;
@@ -28513,6 +28527,145 @@ AA.content.mixEN = (id, q, ch, e) => {
   setTimeout(later, 0);
 })();
 
+/* js/views/mode-simple.js */
+/* =====================================================================
+   Abysse Academy · mode Simple / Complet
+   Trop de choses à l'écran pour un débutant : en mode Simple, les écrans
+   Entraîner, Jeux, Profil et Réglages ne montrent que l'essentiel. Rien
+   n'est supprimé : tout revient en mode Complet (Profil ou Réglages) et
+   reste atteignable par la recherche.
+   - profile.uiMode : "simple" | "full". Absent = Complet (les utilisateurs
+     existants ne voient aucun changement) ; l'accueil de départ choisit Simple.
+   - Le masquage se fait sur le DOM déjà dessiné (classe ms-hide), donc les
+     écrans eux-mêmes ne changent pas. Idempotent : un MutationObserver le
+     réapplique quand un écran se redessine tout seul.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, u = AA.u, t = AA.t, ui = AA.ui;
+  const simple = () => !!(AA.S && AA.S.profile && AA.S.profile.uiMode === "simple");
+  AA.uiSimple = simple;
+
+  /* Ce que le mode Simple cache, par écran (sélecteurs dans #view). */
+  const HIDE = [
+    /* Entraîner : reste tuteur, révisions espacées, flashcards, examen complet, simulateur, calculette */
+    ...["diagnostic", "errors", "doubt", "calcs", "procs", "examquick", "five", "apnee", "duel", "mistakes", "pc", "scen", "tables", "brief", "succ"].map(k => `.tile[data-t="${k}"]`),
+    /* Jeux : reste Mini-jeux (4 phares) et Combats */
+    '[data-gxj="gxDay"]', '[data-gxj="gxMore"]', '.gm-tile[href="#/chasse"]', '.gm-tile[href="#/sauvetage"]', '.gm-tile[href="#/incident"]',
+    /* Profil : reste parcours, niveaux expliqués, sauvegarde, visite guidée */
+    ...["notes", "club", "reports", "fiches", "sources", "moniteur"].map(k => `.tile[data-t="${k}"]`),
+    /* Réglages : reste apparence, langue, profil, taille du texte, son, sauvegarde, à propos */
+    "#cvd", "#mot", "#scn", "#gst", "#autord", "#hap", "#unl",
+    /* Accueil : la carte « Jeux du jour » (quêtes, défis, événement) */
+    ".gx-home"
+  ];
+  /* Un réglage est une ligne entière, pas seulement sa case. */
+  const WHOLE = ["#cvd", "#mot", "#scn", "#gst", "#autord", "#hap", "#unl"];
+
+  const groupFrom = (head, stop) => { const out = [head]; for (let n = head.nextElementSibling; n && !stop(n); n = n.nextElementSibling) out.push(n); return out; };
+  const targets = v => {
+    const out = new Set();
+    HIDE.forEach(s => v.querySelectorAll(s).forEach(e => out.add(WHOLE.includes(s) ? (e.closest("label.setting") || e) : e)));
+    /* Jeux : les blocs « Chaque jour » et « Aventures » en entier (titre, phrase, contenu). */
+    ["gxDay", "gxMore"].forEach(id => { const h = v.querySelector("#" + id); if (h) groupFrom(h, n => n.classList.contains("section-title") && n.id !== id).forEach(e => out.add(e)); });
+    /* Profil : statistiques d'examens, flashcards et mémoire (elles restent dans Progrès). */
+    const pc = v.querySelector('.section-title a[href="#/parcours"]'), head = pc && pc.closest(".section-title"), aq = v.querySelector(".aq3");
+    if (head && aq) { for (let n = head.previousElementSibling; n && n !== aq; n = n.previousElementSibling) out.add(n); }
+    /* Réglages : le détail avancé. */
+    v.querySelectorAll(".cvd-demo, .danger-zone, #valider, #vtest").forEach(e => out.add(e.id === "vtest" ? (e.closest(".row") || e) : e));
+    const vr = v.querySelector("[data-vr]"); if (vr) out.add(vr.closest(".field") || vr);
+    return out;
+  };
+
+  const modeCard = () => {
+    const s = simple();
+    return `<section class="card ms-card" id="uiModeCard"><h3>${t("ms.title")}</h3>
+      <div class="seg" role="group" aria-label="${t("ms.title")}"><button data-uimode="simple" aria-pressed="${s}">${t("ms.simple")}</button><button data-uimode="full" aria-pressed="${!s}">${t("ms.full")}</button></div>
+      <p class="small muted" style="margin:var(--sp-3) 0 0">${t(s ? "ms.simpleS" : "ms.fullS")}</p></section>`;
+  };
+  /* ---------- Repli (Complet aussi) : l'essentiel d'abord, « Voir tout » pour le reste ---------- */
+  const KEEP = ["tutor", "srs", "flash", "examfull", "sim", "calc"];
+  const foldOpen = {};
+  const foldTrain = v => {
+    v.querySelectorAll(".tiles").forEach((grid, gi) => {
+      if (grid.nextElementSibling && grid.nextElementSibling.classList.contains("ms-foldbtn")) return;
+      const extra = [...grid.querySelectorAll(".tile")].filter(x => !KEEP.includes(x.dataset.t) && !x.classList.contains("ms-hide"));
+      if (!extra.length) return;
+      extra.forEach(x => x.classList.add("ms-fold"));
+      grid.classList.toggle("ms-open", !!foldOpen[gi]);
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost sm ms-foldbtn"; b.setAttribute("aria-expanded", !!foldOpen[gi]);
+      const label = () => { const o = grid.classList.contains("ms-open"); b.textContent = o ? t("ms.fewer") : t("ms.all", { n: extra.length }); b.setAttribute("aria-expanded", o); };
+      label(); b.onclick = () => { foldOpen[gi] = !grid.classList.contains("ms-open"); grid.classList.toggle("ms-open", foldOpen[gi]); label(); AA.fx.sfx.tap(); };
+      grid.insertAdjacentElement("afterend", b);
+    });
+  };
+  /* Profil : statistiques détaillées et pages d'aide dans des blocs repliés. */
+  const foldProfile = v => {
+    if (v.querySelector(".ms-stats")) return;
+    const pc = v.querySelector('.section-title a[href="#/parcours"]'), head = pc && pc.closest(".section-title"), aq = v.querySelector(".aq3");
+    if (head && aq) {
+      const mid = []; for (let n = head.previousElementSibling; n && n !== aq; n = n.previousElementSibling) mid.unshift(n);
+      if (mid.length) { const d = document.createElement("details"); d.className = "card ms-stats ms-adv"; d.innerHTML = `<summary><b>${t("ms.stats")}</b></summary>`; head.before(d); mid.forEach(n => d.appendChild(n)); }
+    }
+    const tiles = v.querySelector(".tiles"), sup = ["reports", "sources", "moniteur"].map(k => tiles && tiles.querySelector(`.tile[data-t="${k}"]`)).filter(Boolean);
+    if (tiles && sup.length) { const d = document.createElement("details"); d.className = "card ms-support ms-adv"; d.innerHTML = `<summary><b>${t("ms.support")}</b></summary><div class="tiles"></div>`; tiles.after(d); sup.forEach(x => d.lastChild.appendChild(x)); }
+  };
+  /* Réglages : « Avancé » replié (confort visuel détaillé, vibrations, sources, zone sensible). */
+  const foldSettings = v => {
+    if (v.querySelector(".ms-adv")) return;
+    const mk = () => { const d = document.createElement("details"); d.className = "ms-adv"; d.innerHTML = `<summary><b>${t("ms.adv")}</b></summary>`; return d; };
+    const a11y = v.querySelector("#a11y"), tsf = a11y && a11y.querySelector("[data-ts]") && a11y.querySelector("[data-ts]").closest(".field");
+    if (tsf) { const rest = []; for (let n = tsf.nextElementSibling; n; n = n.nextElementSibling) rest.push(n); if (rest.length) { const d = mk(); a11y.appendChild(d); rest.forEach(n => d.appendChild(n)); } }
+    const hap = v.querySelector("#hap"), unl = v.querySelector("#unl");
+    if (hap && unl) { const d = mk(), card = hap.closest("section"); card.appendChild(d); [hap, unl].forEach(x => d.appendChild(x.closest("label.setting"))); }
+    const tail = [v.querySelector("#valider"), v.querySelector(".danger-zone")].filter(Boolean);
+    if (tail.length) { const d = mk(); d.className = "ms-adv card"; d.querySelector("b").textContent = t("ms.advMore"); tail[0].before(d); tail.forEach(x => d.appendChild(x)); }
+    const a = AA.router.parse().args[0], e = a && v.querySelector("#" + a), d = e && e.closest("details"); if (d) d.open = true;
+  };
+  const MORE_ON = ["train", "jeux", "profile", "settings"];
+
+  let busy = false;
+  const filter = () => {
+    if (busy) return; const v = document.getElementById("view"); if (!v) return; busy = true;
+    try {
+      const on = simple(), name = AA.router.name, want = on ? targets(v) : new Set();
+      v.querySelectorAll(".ms-hide").forEach(e => { if (!want.has(e)) e.classList.remove("ms-hide"); });
+      want.forEach(e => { if (!e.classList.contains("ms-hide")) e.classList.add("ms-hide"); });
+      document.body.classList.toggle("ui-simple", on);
+      if (name === "train") foldTrain(v);
+      if (!on && name === "profile") foldProfile(v);
+      if (!on && name === "settings") foldSettings(v);
+      /* Carte de bascule : en haut de Profil et de Réglages. */
+      if ((name === "profile" || name === "settings") && !v.querySelector("#uiModeCard")) {
+        const anchor = name === "profile" ? v.querySelector("section.profile") : v.querySelector(".pagehead");
+        if (anchor) { anchor.insertAdjacentHTML("afterend", modeCard()); wire(v); }
+      }
+      /* Bandeau « Il y a plus » en bas des écrans réduits. */
+      const more = v.querySelector(".ms-more");
+      if (on && MORE_ON.includes(name) && !more) {
+        v.insertAdjacentHTML("beforeend", `<button class="card linkcard ms-more" type="button" data-uimode="full"><span class="grow"><b>${t("ms.moreT")}</b><span class="small muted">${t("ms.moreS")}</span></span>${AA.icon("next")}</button>`); wire(v);
+      } else if ((!on || !MORE_ON.includes(name)) && more) more.remove();
+    } finally { busy = false; }
+  };
+  const wire = v => v.querySelectorAll("[data-uimode]:not([data-ms])").forEach(b => { b.dataset.ms = 1; b.addEventListener("click", () => { AA.fx.sfx.tap(); AA.setUiMode(b.dataset.uimode); }); });
+  AA.setUiMode = m => {
+    AA.S.profile.uiMode = m === "simple" ? "simple" : "full"; AA.store.save();
+    const y = window.scrollY; AA.router.refresh();
+    AA.fx.toast(t(m === "simple" ? "ms.toastSimple" : "ms.toastFull"), t("ms.toastS"), "compass");
+  };
+
+  /* Après chaque écran dessiné (ui.hud est appelé à la fin), puis à chaque redessin partiel. */
+  let mo = null, queued = false;
+  const sched = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; filter(); }); };
+  const hud0 = ui.hud;
+  ui.hud = function () {
+    const r = hud0.apply(this, arguments);
+    const v = document.getElementById("view");
+    if (v) { if (mo) mo.disconnect(); mo = new MutationObserver(sched); mo.observe(v, { childList: true, subtree: true }); }
+    filter(); return r;
+  };
+})();
+
 /* locales/fr.js */
 /* =====================================================================
    Abysse Academy · textes de l'interface en français
@@ -28617,7 +28770,7 @@ AA.i18n.add("fr", {
   "quiz.emptyT": "Rien à proposer", "quiz.emptyS": "Ouvre d’abord quelques thèmes sur la carte.",
 
   /* Modes */
-  "mode.daily": "Plongée du jour", "mode.flash": "Flashcards", "mode.errors": "Sauvetage", "mode.stale": "Rappel des acquis", "mode.doubt": "Mes doutes",
+  "mode.daily": "Plongée du jour", "mode.flash": "Flashcards", "mode.errors": "Questions à rattraper", "mode.stale": "Rappel des acquis", "mode.doubt": "Mes doutes",
   "mode.calcs": "Salle des calculs", "mode.examFull": "Examen complet", "mode.examQuick": "Examen rapide", "mode.apnee": "Défi apnée", "mode.duel": "Duel", "mode.pc": "Mode ordinateur",
 
   /* Résultats */
@@ -28625,7 +28778,7 @@ AA.i18n.add("fr", {
   "result.score": v => v.good > 1 ? `${v.good} bonnes réponses sur ${v.n}.` : `${v.good} bonne réponse sur ${v.n}.`,
   "result.air0Tip": "Relis le cours et replonge avec 200 bar.", "result.s3": "Parfait, thème maîtrisé.", "result.s1": "Étape suivante ouverte. Vise les 3 étoiles.", "result.s0": "Il faut 50 % pour ouvrir l’étape suivante.",
   "result.combo": "meilleur combo ×{n}", "result.redive": "Replonger", "result.again": "Recommencer", "result.reread": "Relire le cours", "result.continue": "Continuer",
-  "result.review": "Correction", "result.reviewHint": "Les erreurs reviennent dans « Sauvetage ».", "result.yours": "Ta réponse :", "result.toLesson": "Revoir « {title} »",
+  "result.review": "Correction", "result.reviewHint": "Les erreurs reviennent dans « Questions à rattraper ».", "result.yours": "Ta réponse :", "result.toLesson": "Revoir « {title} »",
   "exam.fullLabel": "Examen complet · 40 questions", "exam.quickLabel": "Examen rapide · 20 questions",
   "exam.good": "Solide. Tu es dans la zone pour l’écrit.", "exam.mid": "Correct. Repasse par les thèmes où tu as perdu des points.", "exam.low": "Reprends la descente thème par thème avant de retenter.",
   "exam.unanswered": "({n} sans réponse)", "exam.part": "Partie", "exam.success": "Réussite", "exam.calcs": "Calculs générés",
@@ -28700,7 +28853,7 @@ AA.i18n.add("fr", {
   "prof.level": "Niveau {l} · {rank}", "prof.toNext": "{n} XP avant le niveau suivant",
   "prof.acc": "réussite sur {n} réponses", "prof.streak": "jours d’affilée", "prof.bestExam": "meilleur examen /20",
   "prof.quests": "Quêtes", "prof.questsS": "Chapitres et quêtes du jour",
-  "prof.club": "Club", "prof.clubS": "Duel et partage de score",
+  "prof.club": "Duel et partage", "prof.clubS": "Duel et partage de score",
   "prof.weak": "Tes points faibles", "prof.byModule": "Par thème", "prof.byModuleS": "barre : questions réussies · % : réussite globale",
   "prof.exams": "Examens blancs", "prof.noExam": "Pas encore d’examen. La ligne verte marquera 15/20.", "prof.examChart": "Notes des examens blancs", "prof.examLine": "Ligne verte : 15/20.",
   "prof.trophies": "Trophées", "prof.path": "Ton parcours",
@@ -28797,7 +28950,7 @@ AA.i18n.add("fr", {
   "gloss.ph": "Chercher un mot", "gloss.az": "Lettres", "gloss.term": "Glossaire", "gloss.alt": "Aussi :", "gloss.see": "Voir aussi",
   "gloss.cta": "{n} mots illustrés, de A à Z", "gloss.define": "Définition de {t}",
 
-  "mist.title": "Mes erreurs fréquentes", "mist.short": "Mes erreurs", "mist.intro": "Ici, on ne compte pas seulement tes erreurs : on cherche pourquoi tu les fais, pour ne plus les refaire.",
+  "mist.title": "Mes erreurs fréquentes", "mist.short": "Pièges à éviter", "mist.intro": "Ici, on ne compte pas seulement tes erreurs : on cherche pourquoi tu les fais, pour ne plus les refaire.",
   "mist.emptyT": "Pas encore d’erreurs à analyser", "mist.emptyS": "Réponds à quelques quiz : cette page se remplira toute seule.", "mist.start": "Commencer",
   "mist.errs": "erreurs au total", "mist.acc": "réussite ({n} réponses)", "mist.toRescue": "à rattraper", "mist.doubts": "réponses au doute",
   "mist.pitfalls": "Tes pièges", "mist.pitfallsS": "classés par fréquence", "mist.times": { one: "{n} fois", other: "{n} fois" },
@@ -29267,7 +29420,7 @@ AA.i18n.add("fr", {
   "g29.sg.t": "Signes sous l’eau", "g29.sg.s": "Reconnais les signes avant la fin du chrono", "g29.sg.rules": "{n} signes, {s} secondes pour chacun. Parfois on te donne le geste, parfois le sens.",
   "g29.sg.askMeaning": "Que veut dire ce signe ?", "g29.sg.askGesture": "Quel geste fais-tu pour dire :", "g29.sg.late": "Trop tard ! Sous l’eau, il faut répondre vite.", "g29.sg.was": "C’était : {a}",
   "g29.sg.end": "Fin de la série", "g29.sg.top": "Tu parles couramment le langage des plongeurs.", "g29.sg.mid": "Pas mal ! Revois les signes manqués.", "g29.sg.low": "Revois les signes au cours N1, puis retente.", "g29.sg.mist": "Signes à revoir",
-  "g29.sv.t": "Sauvetage chrono", "g29.sv.s": "Remets les gestes d’urgence dans l’ordre, vite", "g29.sv.rules": "Touche les gestes dans l’ordre. Une erreur : +5 s. Un geste dangereux : +8 s.",
+  "g29.sv.t": "Gestes d’urgence chrono", "g29.sv.s": "Remets les gestes d’urgence dans l’ordre, vite", "g29.sv.rules": "Touche les gestes dans l’ordre. Une erreur : +5 s. Un geste dangereux : +8 s.",
   "g29.sv.next": "Geste {n} sur {tot}…", "g29.sv.other": "Autre situation", "g29.sv.trapT": "Geste dangereux", "g29.sv.trapS": "Ce geste ne fait pas partie de la procédure : +8 s.",
   "g29.sv.end": "Procédure terminée", "g29.sv.endS": "{e} erreur(s), {p} s de pénalité", "g29.sv.or": "ou", "g29.sv.best": "record {s} s", "g29.sv.played": "{n} sauvetage(s) réussi(s)",
   "g29.in.t": "Incident en direct", "g29.in.s": "Panne d’air ou courant fort : décide vite", "g29.in.rules": "Cinq décisions, {s} secondes pour chacune. Chaque erreur fait monter le stress de la palanquée.",
@@ -29445,6 +29598,12 @@ AA.i18n.add("fr", {
   "lg.foot": "Pas de panique : tu pourras changer ton niveau à tout moment dans Profil › Mon parcours.",
   "lg.more": "En savoir plus", "lg.toCursus": "Le cursus détaillé (accès, examen, équivalences)",
   "lg.curCardT": "Tu débutes ?", "lg.curCardS": "Les niveaux expliqués simplement, en une minute.", "lg.tileS": "N1, N2, E1… en mots simples",
+  "ms.title": "Affichage de l’appli", "ms.simple": "Simple", "ms.full": "Complet",
+  "ms.simpleS": "Tu vois l’essentiel : cours, révisions, examen, simulateur et quelques jeux. Passe en Complet pour tout afficher (duels, défis, quêtes, scénarios, fiches…). Rien n’est perdu.",
+  "ms.fullS": "Tout est affiché. Passe en Simple pour ne garder que l’essentiel.",
+  "ms.moreT": "Il y a plus", "ms.moreS": "Passer en mode Complet pour tout afficher",
+  "ms.toastSimple": "Mode Simple", "ms.toastFull": "Mode Complet", "ms.toastS": "Tu peux changer à tout moment dans Profil.",
+  "ms.all": "Voir tout (+{n})", "ms.fewer": "Réduire", "ms.stats": "Statistiques détaillées", "ms.support": "Support et informations", "ms.adv": "Avancé", "ms.advMore": "Avancé : sources, signalements et réinitialisation",
 });
 
 /* locales/en.js */
@@ -29554,7 +29713,7 @@ AA.i18n.add("en", {
   "quiz.emptyT": "Nothing to offer", "quiz.emptyS": "First open a few topics on the map.",
 
   /* Modes */
-  "mode.daily": "Dive of the day", "mode.flash": "Flashcards", "mode.errors": "Rescue", "mode.stale": "Knowledge refresh", "mode.doubt": "My doubts",
+  "mode.daily": "Dive of the day", "mode.flash": "Flashcards", "mode.errors": "Questions to catch up", "mode.stale": "Knowledge refresh", "mode.doubt": "My doubts",
   "mode.calcs": "Calculation room", "mode.examFull": "Full exam", "mode.examQuick": "Quick exam", "mode.apnee": "Freediving challenge", "mode.duel": "Duel", "mode.pc": "Dive computer mode",
 
   /* Results */
@@ -29562,7 +29721,7 @@ AA.i18n.add("en", {
   "result.score": v => v.good > 1 ? `${v.good} correct answers out of ${v.n}.` : `${v.good} correct answer out of ${v.n}.`,
   "result.air0Tip": "Re-read the lesson and dive again with 200 bar.", "result.s3": "Perfect, topic mastered.", "result.s1": "Next step unlocked. Aim for 3 stars.", "result.s0": "You need 50% to unlock the next step.",
   "result.combo": "best combo ×{n}", "result.redive": "Dive again", "result.again": "Start over", "result.reread": "Re-read the lesson", "result.continue": "Continue",
-  "result.review": "Corrections", "result.reviewHint": "Mistakes come back in “Rescue”.", "result.yours": "Your answer:", "result.toLesson": "Review “{title}”",
+  "result.review": "Corrections", "result.reviewHint": "Mistakes come back in “Questions to catch up”.", "result.yours": "Your answer:", "result.toLesson": "Review “{title}”",
   "exam.fullLabel": "Full exam · 40 questions", "exam.quickLabel": "Quick exam · 20 questions",
   "exam.good": "Solid. You are in the zone for the written exam.", "exam.mid": "Decent. Go back over the topics where you lost points.", "exam.low": "Go back through the topics one by one before trying again.",
   "exam.unanswered": "({n} unanswered)", "exam.part": "Section", "exam.success": "Success", "exam.calcs": "Generated calculations",
@@ -29637,7 +29796,7 @@ AA.i18n.add("en", {
   "prof.level": "Level {l} · {rank}", "prof.toNext": "{n} XP to the next level",
   "prof.acc": "success over {n} answers", "prof.streak": "day streak", "prof.bestExam": "best exam /20",
   "prof.quests": "Quests", "prof.questsS": "Chapters and daily quests",
-  "prof.club": "Club", "prof.clubS": "Duel and score sharing",
+  "prof.club": "Duel and sharing", "prof.clubS": "Duel and score sharing",
   "prof.weak": "Your weak points", "prof.byModule": "By topic", "prof.byModuleS": "bar: questions passed · %: overall success",
   "prof.exams": "Mock exams", "prof.noExam": "No exam yet. The green line marks 15/20.", "prof.examChart": "Mock exam marks", "prof.examLine": "Green line: 15/20.",
   "prof.trophies": "Trophies", "prof.path": "Your path",
@@ -29734,7 +29893,7 @@ AA.i18n.add("en", {
   "gloss.ph": "Look up a word", "gloss.az": "Letters", "gloss.term": "Glossary", "gloss.alt": "Also:", "gloss.see": "See also",
   "gloss.cta": "{n} illustrated words, from A to Z", "gloss.define": "Definition of {t}",
 
-  "mist.title": "My common mistakes", "mist.short": "My mistakes", "mist.intro": "Here we don’t just count your mistakes: we look for why you make them, so you stop repeating them.",
+  "mist.title": "My common mistakes", "mist.short": "Pitfalls to avoid", "mist.intro": "Here we don’t just count your mistakes: we look for why you make them, so you stop repeating them.",
   "mist.emptyT": "No mistakes to analyse yet", "mist.emptyS": "Answer a few quizzes: this page will fill itself.", "mist.start": "Get started",
   "mist.errs": "mistakes in total", "mist.acc": "success ({n} answers)", "mist.toRescue": "to recover", "mist.doubts": "unsure answers",
   "mist.pitfalls": "Your pitfalls", "mist.pitfallsS": "ranked by frequency", "mist.times": { one: "{n} time", other: "{n} times" },
@@ -30204,7 +30363,7 @@ AA.i18n.add("en", {
   "g29.sg.t": "Underwater signals", "g29.sg.s": "Recognise the signals before the timer runs out", "g29.sg.rules": "{n} signals, {s} seconds for each. Sometimes you’re given the gesture, sometimes the meaning.",
   "g29.sg.askMeaning": "What does this signal mean?", "g29.sg.askGesture": "What gesture do you make to say:", "g29.sg.late": "Too late! Underwater, you have to answer quickly.", "g29.sg.was": "It was: {a}",
   "g29.sg.end": "End of the series", "g29.sg.top": "You speak the divers’ language fluently.", "g29.sg.mid": "Not bad! Review the signals you missed.", "g29.sg.low": "Review the signals in the N1 lesson, then try again.", "g29.sg.mist": "Signals to review",
-  "g29.sv.t": "Rescue against the clock", "g29.sv.s": "Put the emergency actions in order, fast", "g29.sv.rules": "Tap the actions in order. A mistake: +5 s. A dangerous action: +8 s.",
+  "g29.sv.t": "Emergency actions on the clock", "g29.sv.s": "Put the emergency actions in order, fast", "g29.sv.rules": "Tap the actions in order. A mistake: +5 s. A dangerous action: +8 s.",
   "g29.sv.next": "Action {n} of {tot}…", "g29.sv.other": "Another situation", "g29.sv.trapT": "Dangerous action", "g29.sv.trapS": "This action is not part of the procedure: +8 s.",
   "g29.sv.end": "Procedure completed", "g29.sv.endS": "{e} mistake(s), {p} s penalty", "g29.sv.or": "or", "g29.sv.best": "record {s} s", "g29.sv.played": "{n} rescue(s) completed",
   "g29.in.t": "Live incident", "g29.in.s": "Out of air or strong current: decide fast", "g29.in.rules": "Five decisions, {s} seconds for each. Every mistake raises the dive group’s stress.",
@@ -30382,6 +30541,12 @@ AA.i18n.add("en", {
   "lg.foot": "Don’t worry: you can change your level at any time in Profile › My path.",
   "lg.more": "Learn more", "lg.toCursus": "The detailed path (entry, exam, equivalences)",
   "lg.curCardT": "New to diving?", "lg.curCardS": "The levels explained simply, in one minute.", "lg.tileS": "N1, N2, E1… in plain words",
+  "ms.title": "App display", "ms.simple": "Simple", "ms.full": "Full",
+  "ms.simpleS": "You see the essentials: lessons, revision, exam, simulator and a few games. Switch to Full to show everything (duels, challenges, quests, scenarios, sheets…). Nothing is lost.",
+  "ms.fullS": "Everything is shown. Switch to Simple to keep only the essentials.",
+  "ms.moreT": "There’s more", "ms.moreS": "Switch to Full mode to show everything",
+  "ms.toastSimple": "Simple mode", "ms.toastFull": "Full mode", "ms.toastS": "You can change this any time in Profile.",
+  "ms.all": "Show all (+{n})", "ms.fewer": "Show less", "ms.stats": "Detailed statistics", "ms.support": "Support and information", "ms.adv": "Advanced", "ms.advMore": "Advanced: sources, reports and reset",
 });
 
 /* locales/en-jeux.js */
@@ -30764,7 +30929,7 @@ AA.i18n.add("en", {
   "tour.tileS": "See again what each menu is for",
   "tour.tileResume": "Resume where you left off",
   "tour.hello.t": "Welcome 🤿",
-  "tour.hello.s": "Express tour: 10 quick steps, about a minute. You can leave it at any time with “Skip the tour”.",
+  "tour.hello.s": "Express tour: {n} quick steps, about a minute. You can leave it at any time with “Skip the tour”.",
   "tour.home.t": "Home",
   "tour.home.s": "Your next step in one button: read a lesson, revise or fill a gap.",
   "tour.cours.t": "Path",
@@ -30772,13 +30937,18 @@ AA.i18n.add("en", {
   "tour.lesson.t": "A lesson",
   "tour.lesson.s": "“The essentials” for the exam, “Go deeper” to understand, “Key points” for the memo sheet. Then “Dive in” to practise.",
   "tour.train.t": "Train",
-  "tour.train.s": "Revision, flashcards, calculations, mock exams. Greyed-out items aren’t available yet: the reason is written underneath.",
+  "tour.train.s": "Revision, flashcards, calculations, mock exams. Tap “Show all” under a group for the rest: duel, challenges, tables workshop… Greyed-out items aren’t available yet: the reason is written underneath.",
+  "tour.train.ss": "Tutor session, revision, flashcards, full exam, simulator. Greyed-out items aren’t available yet: the reason is written underneath.",
   "tour.jeux.t": "Games",
   "tour.jeux.s": "Daily quests, adventures where you decide, a guardian per lesson and a final boss. It all counts for your revision too.",
+  "tour.jeux.ss": "A few mini-games, a guardian per lesson and a final boss. It all counts for your revision too.",
   "tour.progres.t": "Progress",
   "tour.progres.s": "What you master, your gaps and your history. A weak notion? A button to fill it.",
   "tour.profile.t": "Profile",
   "tour.profile.s": "Your avatar, trophies, notes and settings. Replay this tour here: Profile › Guided tour.",
+  "tour.profile.ss": "Your avatar, your path, your backup and settings. Replay this tour here: Profile › Guided tour.",
+  "tour.mode.t": "Simple or Full", "tour.mode.s": "Here you choose what the app shows. Simple keeps the essentials; Full shows everything, including duels, challenges, quests and sheets. Change it any time, here or in Settings.",
+  "tour.mode.ss": "You are in Simple mode: essentials only. Tap “Full” here (or in Settings) to show everything: duels, challenges, quests, scenarios, sheets. Nothing is lost.",
   "tour.streak.t": "Flame and XP",
   "tour.streak.s": "The flame counts your days in a row; XP rewards every answer and raises your rank.",
   "tour.end.t": "Ready to dive?",
@@ -30804,7 +30974,7 @@ AA.i18n.add("en", {
   "tq.g.palier": "Simulator",
   "tq.g.chasse": "Error hunt",
   "tq.g.signes": "Underwater signals",
-  "tq.g.sauvetage": "Rescue against the clock",
+  "tq.g.sauvetage": "Emergency actions on the clock",
   "tq.g.incident": "Live incident",
   "tq.g.scen": "Accident scenarios",
   "tq.ex.palier": "debrief score. Legendary: 100/100 twice in a row on the same mission.",
@@ -34118,7 +34288,7 @@ AA.content.addPitfalls([
       html: `<p>Pour chaque monde, tu choisis :</p><ul><li><b>Apprendre</b> : cours complets, les thèmes s’ouvrent un par un.</li><li><b>Réviser</b> : tout est ouvert, les cours commencent par « À retenir ».</li><li><b>Passer</b> : le monde sort de tes révisions, sans bloquer la suite.</li></ul><p>« J’ai obtenu ce niveau » marque un brevet réel. Le <b>test de positionnement</b> valide ce que tu sais déjà.</p>` },
     stale: { t: "Thèmes à réviser", ic: "refresh", go: "stale", goL: "Réviser maintenant",
       html: `<p>Un thème réussi mais <b>pas revu depuis longtemps</b> risque de s’oublier. L’appli te le signale avec un « ! » orange. Une courte révision suffit à le remettre à jour.</p>` },
-    errors: { t: "Mode sauvetage", ic: "buoy", go: "errors", goL: "Sauver mes erreurs",
+    errors: { t: "Questions à rattraper", ic: "buoy", go: "errors", goL: "Rattraper mes erreurs",
       html: `<p>Reprend les questions que tu as ratées. Chaque erreur corrigée rapporte un bonus de XP. Une question disparaît de la liste quand tu y réponds juste.</p>` },
     mistakes: { t: "Erreurs fréquentes", ic: "brain", go: "mistakes", goL: "Voir les pièges",
       html: `<p>Les pièges classiques de l’examen, avec <b>ta</b> statistique sur chacun. Touche un piège pour l’expliquer et t’entraîner dessus.</p>` },
@@ -36156,14 +36326,19 @@ Object.assign(AA.content.help, {
     "tour.goto": "Aller à l’étape {i}", "tour.prev": "Retour", "tour.next": "Suivant", "tour.start": "C’est parti", "tour.later": "Plus tard", "tour.go": "Commencer à apprendre",
     "tour.laterT": "Visite mise de côté", "tour.laterS": "Reprends-la quand tu veux : Profil › Visite guidée.",
     "tour.tile": "Visite guidée", "tour.tileS": "Revoir à quoi sert chaque menu", "tour.tileResume": "Reprendre là où tu t’étais arrêté",
-    "tour.hello.t": "Bienvenue 🤿", "tour.hello.s": "Visite express : 10 petites étapes, environ une minute. Tu peux la quitter à tout moment avec « Passer la visite ».",
+    "tour.hello.t": "Bienvenue 🤿", "tour.hello.s": "Visite express : {n} petites étapes, environ une minute. Tu peux la quitter à tout moment avec « Passer la visite ».",
     "tour.home.t": "Accueil", "tour.home.s": "Ta prochaine étape en un bouton : lire un cours, réviser ou combler une lacune.",
     "tour.cours.t": "Parcours", "tour.cours.s": "Tous les cours de ton niveau, en liste ou en carte. Tu lis d’abord, tu t’entraînes ensuite.",
     "tour.lesson.t": "Un cours", "tour.lesson.s": "« L’essentiel » pour l’examen, « Approfondir » pour comprendre, « À retenir » pour la fiche mémo. Puis « Plonger » pour t’entraîner.",
-    "tour.train.t": "Entraîner", "tour.train.s": "Révisions, cartes mémoire, calculs, examens blancs. Ce qui est grisé n’est pas encore faisable : la raison est écrite dessous.",
+    "tour.train.t": "Entraîner", "tour.train.s": "Révisions, cartes mémoire, calculs, examens blancs. Touche « Voir tout » sous un groupe pour le reste : duel, défis, atelier tables… Ce qui est grisé n’est pas encore faisable : la raison est écrite dessous.",
+    "tour.train.ss": "Séance du tuteur, révisions, cartes mémoire, examen complet, simulateur. Ce qui est grisé n’est pas encore faisable : la raison est écrite dessous.",
     "tour.jeux.t": "Jeux", "tour.jeux.s": "Quêtes du jour, aventures où tu décides, un gardien par cours et un boss final. Tout compte aussi pour tes révisions.",
+    "tour.jeux.ss": "Quelques mini-jeux, un gardien par cours et un boss final. Tout compte aussi pour tes révisions.",
     "tour.progres.t": "Progrès", "tour.progres.s": "Ce que tu maîtrises, tes lacunes et ton historique. Une notion faible ? Un bouton pour la combler.",
     "tour.profile.t": "Profil", "tour.profile.s": "Ton avatar, tes trophées, tes notes et les réglages. Tu peux relancer cette visite ici : Profil › Visite guidée.",
+    "tour.profile.ss": "Ton avatar, ton parcours, ta sauvegarde et les réglages. Tu peux relancer cette visite ici : Profil › Visite guidée.",
+    "tour.mode.t": "Simple ou Complet", "tour.mode.s": "Ici tu choisis ce que l’appli affiche. Simple garde l’essentiel ; Complet montre tout, y compris les duels, défis, quêtes et fiches. Tu peux changer quand tu veux, ici ou dans Réglages.",
+    "tour.mode.ss": "Tu es en mode Simple : l’essentiel seulement. Touche « Complet » ici (ou dans Réglages) pour tout afficher : duels, défis, quêtes, scénarios, fiches. Rien n’est perdu.",
     "tour.streak.t": "Flamme et XP", "tour.streak.s": "La flamme compte tes jours d’affilée ; l’XP récompense chaque réponse et fait monter ton rang.",
     "tour.end.t": "Prêt à plonger ?", "tour.end.s": "Partout, un petit « ? » explique ce que tu vois, et la loupe retrouve n’importe quel mot du cours. Commence par l’accueil !"
   });
@@ -42671,7 +42846,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
     "tq.r.top": "100 % : sans aucune faute",
     "tq.r.legend": "sans faute ET l’exploit du jeu ci-dessous",
     "tq.exT": "Score et exploit légendaire",
-    "tq.g.palier": "Simulateur", "tq.g.chasse": "Chasse aux erreurs", "tq.g.signes": "Signes sous l’eau", "tq.g.sauvetage": "Sauvetage chrono", "tq.g.incident": "Incident en direct", "tq.g.scen": "Scénarios d’accident",
+    "tq.g.palier": "Simulateur", "tq.g.chasse": "Chasse aux erreurs", "tq.g.signes": "Signes sous l’eau", "tq.g.sauvetage": "Gestes d’urgence chrono", "tq.g.incident": "Incident en direct", "tq.g.scen": "Scénarios d’accident",
     "tq.ex.palier": "score du débrief. Légendaire : 100/100 deux fois de suite sur la même mission.",
     "tq.ex.chasse": "tout trouvé sans erreur 100 %, une vie perdue 85 %, deux vies 70 %. Légendaire : sans erreur en 60 s maximum.",
     "tq.ex.signes": "10 % par bonne réponse. Légendaire : 10/10, chaque réponse en 5 s maximum.",

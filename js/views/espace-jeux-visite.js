@@ -69,7 +69,7 @@
   /* ---------- Visite guidée ---------- */
   /* 2.5 : la visite entre dans chaque onglet et montre ce qu'il contient. */
   const goal = () => { try { return AA.game.goalWorld(); } catch (e) { return "n2"; } };
-  /* 2.40.0 : visite express, 10 étapes courtes (avant : 16, avec un lexique de 13 mots). */
+  /* 2.40.0 : visite express, étapes courtes (avant : 16, avec un lexique de 13 mots) ; 2.44 : une étape explique le mode Simple / Complet. */
   const STEPS = [
     { k: "hello" },
     { k: "home", route: "home", sel: "#view .card" },
@@ -79,6 +79,7 @@
     { k: "jeux", route: () => "jeux/" + goal(), sel: '.tabbar [data-tab="train"]' },
     { k: "progres", route: "progres", sel: '.tabbar [data-tab="progres"]' },
     { k: "profile", route: "profile", sel: '.tabbar [data-tab="profile"]' },
+    { k: "mode", route: "profile", sel: "#uiModeCard" },
     { k: "streak", route: "home", sel: '#topbar [data-hud="streak"]' },
     { k: "end", route: "home" }
   ];
@@ -102,11 +103,13 @@
     left = Math.max(12, Math.min(left, innerWidth - cw - 12)); top = Math.max(12, Math.min(top, innerHeight - ch - 12));
     card.style.cssText = `left:${left}px;top:${top}px;width:${cw}px`;
   };
+  /* Mode Simple : certaines étapes parlent d'autres tuiles (clé « .ss » si elle existe). */
+  const stepText = k => { const ss = "tour." + k + ".ss"; return AA.uiSimple && AA.uiSimple() && t(ss) !== ss ? t(ss) : t("tour." + k + ".s", { n: STEPS.length }); };
   const cardHtml = () => {
     const S1 = STEPS[cur], n = STEPS.length, last = cur === n - 1;
     return `<div class="row between"><span class="eyebrow">${t("tour.step", { i: cur + 1, n })}</span><button class="linkbtn xs" data-tour="skip">${t(last ? "tour.close" : "tour.skipAll")}</button></div>
       <h3 id="tourT">${t("tour." + S1.k + ".t")}</h3>
-      <p class="small" style="margin:0">${t("tour." + S1.k + ".s")}</p>
+      <p class="small" style="margin:0">${stepText(S1.k)}</p>
       <div class="tour-dots" role="tablist">${STEPS.map((x, i) => `<button class="${i === cur ? "on" : i < cur ? "seen" : ""}" data-tour-go="${i}" aria-label="${t("tour.goto", { i: i + 1 })}" ${i === cur ? 'aria-current="step"' : ""}></button>`).join("")}</div>
       <div class="row tour-btns">${cur > 0 ? `<button class="btn ghost sm" data-tour="prev">${AA.icon("back")} ${t("tour.prev")}</button>` : `<button class="btn ghost sm" data-tour="later">${t("tour.later")}</button>`}
         <span class="grow"></span>${last ? `<button class="btn sm" data-tour="done">${AA.icon("play")} ${t("tour.go")}</button>` : `<button class="btn sm" data-tour="next">${t(cur === 0 ? "tour.start" : "tour.next")} ${AA.icon("next")}</button>`}</div>`;

@@ -1,11 +1,11 @@
 {
   "name": "abysse-academy",
-  "version": "2.43.4",
+  "version": "2.44.0",
   "private": true,
   "description": "Apprendre la plongée en jouant : N2, PA20, RIFAP, initiateur.",
   "scripts": {
     "build": "python3 build.py",
-    "test": "node tests/build-fresh.test.js && npm run test:content && npm run test:e2e && node tests/sweep.test.js rapide && node tests/iphone.test.js && node tests/survol-tactile.test.js && node tests/overlap.test.js rapide && node tests/stage.test.js rapide && node tests/contrast.test.js && node tests/maj-android.test.js",
+    "test": "node tests/build-fresh.test.js && npm run test:content && npm run test:e2e && node tests/sweep.test.js rapide && node tests/iphone.test.js && node tests/survol-tactile.test.js && node tests/overlap.test.js rapide && node tests/stage.test.js rapide && node tests/contrast.test.js && node tests/maj-android.test.js && node tests/mode-simple.test.js",
     "test:stage": "node tests/stage.test.js",
     "test:contrast": "node tests/contrast.test.js",
     "test:content": "node tests/content.test.js",

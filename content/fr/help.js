@@ -65,7 +65,7 @@
       html: `<p>Pour chaque monde, tu choisis :</p><ul><li><b>Apprendre</b> : cours complets, les thèmes s’ouvrent un par un.</li><li><b>Réviser</b> : tout est ouvert, les cours commencent par « À retenir ».</li><li><b>Passer</b> : le monde sort de tes révisions, sans bloquer la suite.</li></ul><p>« J’ai obtenu ce niveau » marque un brevet réel. Le <b>test de positionnement</b> valide ce que tu sais déjà.</p>` },
     stale: { t: "Thèmes à réviser", ic: "refresh", go: "stale", goL: "Réviser maintenant",
       html: `<p>Un thème réussi mais <b>pas revu depuis longtemps</b> risque de s’oublier. L’appli te le signale avec un « ! » orange. Une courte révision suffit à le remettre à jour.</p>` },
-    errors: { t: "Mode sauvetage", ic: "buoy", go: "errors", goL: "Sauver mes erreurs",
+    errors: { t: "Questions à rattraper", ic: "buoy", go: "errors", goL: "Rattraper mes erreurs",
       html: `<p>Reprend les questions que tu as ratées. Chaque erreur corrigée rapporte un bonus de XP. Une question disparaît de la liste quand tu y réponds juste.</p>` },
     mistakes: { t: "Erreurs fréquentes", ic: "brain", go: "mistakes", goL: "Voir les pièges",
       html: `<p>Les pièges classiques de l’examen, avec <b>ta</b> statistique sur chacun. Touche un piège pour l’expliquer et t’entraîner dessus.</p>` },
