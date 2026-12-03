@@ -61,11 +61,16 @@
     let pool = def.kind === "mini" ? mods.flatMap(m => m.quiz.filter(q => q.c && q.c.length > 1)) : qsOf(mods); if (!pool.length) return T.needAny(def.wid);
     /* Gardien d'un petit thème : on complète avec les autres thèmes lus du niveau, sans répéter. */
     const need = def.hp + def.lives + 3;
-    if (new Set(pool.map(AA.quiz.key)).size < need && def.kind === "mini") { const more = qsOf(C.inWorld(def.wid).filter(m => m.id !== def.mid && T.isRead(m.id))); pool = pool.concat(u.shuffle(more).slice(0, need * 2)); }
+    /* 2.41 : le gardien d’un thème porte sur ce thème. Seul filet de sécurité (thème à très peu de questions) : des thèmes déjà lus du niveau. */
+    if (new Set(pool.map(AA.quiz.key)).size < Math.min(need, 7) && def.kind === "mini") { const more = qsOf(C.inWorld(def.wid).filter(m => m.id !== def.mid && T.isRead(m.id))); pool = pool.concat(u.shuffle(more).slice(0, need * 2)); }
     /* Questions croisées : plusieurs cours lus à la fois (gardien du thème ou boss du niveau). */
-    if (AA.quiz.mixPool) pool = pool.concat(AA.quiz.mixPool(def.kind === "mini" ? [def.mid] : mods.map(m => m.id), def.kind === "mini"));
+    let cross = [];
+    if (AA.quiz.mixPool) { cross = AA.quiz.mixPool(def.kind === "mini" ? [def.mid] : mods.map(m => m.id), def.kind === "mini"); pool = pool.concat(cross); }
     clearT();
-    B = { def, qs: pickQs(pool, def.hp + def.lives + 3), i: 0, hp: def.hp, lives: def.lives, combo: 0, phase: 1, answers: [], picked: null, done: false, won: false, xp: 0, timers: [], fresh: true };
+    let picked = pickQs(pool, def.hp + def.lives + 3);
+    /* 2.41 : au gardien d’un thème, au moins 1 question qui relie CE thème à un thème déjà lu (si elle existe). */
+    if (def.kind === "mini" && cross.length && !picked.some(q => cross.includes(q))) { const x = u.pick(cross), i = picked.findIndex(q => !cross.includes(q)); if (i >= 0) picked[i] = x; }
+    B = { def, qs: picked, i: 0, hp: def.hp, lives: def.lives, combo: 0, phase: 1, answers: [], picked: null, done: false, won: false, xp: 0, timers: [], fresh: true };
     B.order = B.qs.map(q => u.shuffle(q.c.map((_, k) => k)));
     AA.router.refresh();
   };

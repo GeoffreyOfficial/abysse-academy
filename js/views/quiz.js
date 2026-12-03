@@ -268,6 +268,8 @@
   const NUMRE = /^\s*[≈~]?\s*(-?\d[\d\s  ]*(?:[.,]\d+)?)\s*(.*)$/;
   Q.numOf = s => { const m = String(s == null ? "" : s).replace(/[  ]/g, " ").match(NUMRE); if (!m) return null; const v = parseFloat(m[1].replace(/\s/g, "").replace(",", ".")); return isFinite(v) ? v : null; };
   const unitOf = s => { const m = String(s).replace(/[  ]/g, " ").match(NUMRE); return m ? m[2].trim() : ""; };
+  /* Unité attendue : celle de la bonne réponse, sinon q.unit (réponse sans unité dans les choix). */
+  const unitQ = q => unitOf(q.c[q.a]) || q.unit || "";
   /* Calcul « à taper » : toutes les propositions sont un nombre suivi d'une unité courte. */
   Q.canType = q => !!(q && q.calc && Array.isArray(q.c) && q.c.length >= 2 && q.c.every(x => { const m = String(x).replace(/[  ]/g, " ").match(NUMRE); return m && m[2].length <= 12 && !/\d/.test(m[2]); }) && new Set(q.c.map(Q.numOf)).size === q.c.length);
   Q.numTol = q => {
@@ -321,7 +323,7 @@
     };
   }
   function numHtml(c, it, answered) {
-    const q = it.q, unit = unitOf(q.c[q.a]);
+    const q = it.q, unit = unitQ(q);
     if (answered) { const ok = c.picked === q.a; return `<div class="numres ${ok ? "good" : "wrong"}">${AA.icon(ok ? "check" : "x")}<span>${t("num.yours")} <b>${it.typed != null ? u.esc(it.typed) : "—"}</b></span></div>`; }
     return `<form class="numin" id="numf" autocomplete="off"><label for="numv" class="small">${t("num.label")}</label>
       <div class="numrow"><input id="numv" type="text" inputmode="decimal" enterkeyhint="done" spellcheck="false" placeholder="${t("num.ph")}">${unit ? `<span class="unit">${u.esc(unit)}</span>` : ""}</div>
@@ -337,7 +339,7 @@
       if (v == null) { inp.classList.add("shake"); setTimeout(() => inp.classList.remove("shake"), 500); fx.toast(t("num.badT"), t("num.badS"), "calc"); return; }
       const ans = Q.numOf(q.c[q.a]), ok = Math.abs(v - ans) <= Q.numTol(q);
       let ci = q.a; if (!ok) { let best = Infinity; q.c.forEach((x, i) => { if (i === q.a) return; const d = Math.abs(Q.numOf(x) - v); if (d < best) { best = d; ci = i; } }); }
-      it.typed = inp.value.trim() + (unitOf(q.c[q.a]) && !/[a-z%°]/i.test(inp.value) ? " " + unitOf(q.c[q.a]) : "");
+      it.typed = inp.value.trim() + (unitQ(q) && !/[a-z%°]/i.test(inp.value) ? " " + unitQ(q) : "");
       answer(c, ci, u.$("#numGo", f));
     };
     const qc = u.$("#numQcm", f); if (qc) qc.onclick = () => { it.inp = false; draw(el, c); };

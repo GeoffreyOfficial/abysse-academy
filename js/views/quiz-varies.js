@@ -7,9 +7,10 @@
      cours différents (ex. Dalton + narcose + ordinateur). Elles ne sortent
      que quand TOUS leurs cours sont lus, sauf au brevet blanc (comme le
      jour J, tout le niveau est au programme).
-   Où elles sortent :
-   - série d'un thème : 1 question croisée qui touche ce thème (si ses
-     cours sont lus) et 1 question à plusieurs réponses du thème ;
+   Où elles sortent (2.41 : une série de cours ou un gardien portent sur CE
+   cours ; une croisée n'y entre que si elle relie ce cours à un cours déjà lu) :
+   - série d'un thème : jusqu'à 2 questions croisées reliant CE thème à un
+     thème déjà lu et 1 question à plusieurs réponses du thème ;
    - brevet blanc : 2 à 4 croisées et 1 à 2 à plusieurs réponses ;
    - gardiens et boss : questions croisées dans le tirage (QCM).
    Sous window.AA_PLAIN (anciens tests en QCM), rien n'est injecté.
@@ -35,7 +36,7 @@
     const set = new Set(mids);
     return L().filter(q => cross(q) && q.type !== "multi" && Q.mixPlayable(q) && (mini ? q.mods.some(m => set.has(m)) : q.mods.every(m => set.has(m))));
   };
-  Q.mixFor = (mid, { multi = 1, x = 1 } = {}) => {
+  Q.mixFor = (mid, { multi = 1, x = 2 } = {}) => {
     const out = [];
     if (x) out.push(...fresh(L().filter(q => cross(q) && q.mods.includes(mid) && Q.mixPlayable(q))).slice(0, x));
     if (multi) out.push(...fresh(L().filter(q => q.type === "multi" && !cross(q) && q.m === mid)).slice(0, multi));

@@ -13224,7 +13224,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.40.0";
+  AA.VERSION = "2.41.0";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -16169,6 +16169,8 @@ AA.content.mixEN = (id, q, ch, e) => {
   const NUMRE = /^\s*[≈~]?\s*(-?\d[\d\s  ]*(?:[.,]\d+)?)\s*(.*)$/;
   Q.numOf = s => { const m = String(s == null ? "" : s).replace(/[  ]/g, " ").match(NUMRE); if (!m) return null; const v = parseFloat(m[1].replace(/\s/g, "").replace(",", ".")); return isFinite(v) ? v : null; };
   const unitOf = s => { const m = String(s).replace(/[  ]/g, " ").match(NUMRE); return m ? m[2].trim() : ""; };
+  /* Unité attendue : celle de la bonne réponse, sinon q.unit (réponse sans unité dans les choix). */
+  const unitQ = q => unitOf(q.c[q.a]) || q.unit || "";
   /* Calcul « à taper » : toutes les propositions sont un nombre suivi d'une unité courte. */
   Q.canType = q => !!(q && q.calc && Array.isArray(q.c) && q.c.length >= 2 && q.c.every(x => { const m = String(x).replace(/[  ]/g, " ").match(NUMRE); return m && m[2].length <= 12 && !/\d/.test(m[2]); }) && new Set(q.c.map(Q.numOf)).size === q.c.length);
   Q.numTol = q => {
@@ -16222,7 +16224,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     };
   }
   function numHtml(c, it, answered) {
-    const q = it.q, unit = unitOf(q.c[q.a]);
+    const q = it.q, unit = unitQ(q);
     if (answered) { const ok = c.picked === q.a; return `<div class="numres ${ok ? "good" : "wrong"}">${AA.icon(ok ? "check" : "x")}<span>${t("num.yours")} <b>${it.typed != null ? u.esc(it.typed) : "—"}</b></span></div>`; }
     return `<form class="numin" id="numf" autocomplete="off"><label for="numv" class="small">${t("num.label")}</label>
       <div class="numrow"><input id="numv" type="text" inputmode="decimal" enterkeyhint="done" spellcheck="false" placeholder="${t("num.ph")}">${unit ? `<span class="unit">${u.esc(unit)}</span>` : ""}</div>
@@ -16238,7 +16240,7 @@ AA.content.mixEN = (id, q, ch, e) => {
       if (v == null) { inp.classList.add("shake"); setTimeout(() => inp.classList.remove("shake"), 500); fx.toast(t("num.badT"), t("num.badS"), "calc"); return; }
       const ans = Q.numOf(q.c[q.a]), ok = Math.abs(v - ans) <= Q.numTol(q);
       let ci = q.a; if (!ok) { let best = Infinity; q.c.forEach((x, i) => { if (i === q.a) return; const d = Math.abs(Q.numOf(x) - v); if (d < best) { best = d; ci = i; } }); }
-      it.typed = inp.value.trim() + (unitOf(q.c[q.a]) && !/[a-z%°]/i.test(inp.value) ? " " + unitOf(q.c[q.a]) : "");
+      it.typed = inp.value.trim() + (unitQ(q) && !/[a-z%°]/i.test(inp.value) ? " " + unitQ(q) : "");
       answer(c, ci, u.$("#numGo", f));
     };
     const qc = u.$("#numQcm", f); if (qc) qc.onclick = () => { it.inp = false; draw(el, c); };
@@ -20726,11 +20728,16 @@ AA.content.mixEN = (id, q, ch, e) => {
     let pool = def.kind === "mini" ? mods.flatMap(m => m.quiz.filter(q => q.c && q.c.length > 1)) : qsOf(mods); if (!pool.length) return T.needAny(def.wid);
     /* Gardien d'un petit thème : on complète avec les autres thèmes lus du niveau, sans répéter. */
     const need = def.hp + def.lives + 3;
-    if (new Set(pool.map(AA.quiz.key)).size < need && def.kind === "mini") { const more = qsOf(C.inWorld(def.wid).filter(m => m.id !== def.mid && T.isRead(m.id))); pool = pool.concat(u.shuffle(more).slice(0, need * 2)); }
+    /* 2.41 : le gardien d’un thème porte sur ce thème. Seul filet de sécurité (thème à très peu de questions) : des thèmes déjà lus du niveau. */
+    if (new Set(pool.map(AA.quiz.key)).size < Math.min(need, 7) && def.kind === "mini") { const more = qsOf(C.inWorld(def.wid).filter(m => m.id !== def.mid && T.isRead(m.id))); pool = pool.concat(u.shuffle(more).slice(0, need * 2)); }
     /* Questions croisées : plusieurs cours lus à la fois (gardien du thème ou boss du niveau). */
-    if (AA.quiz.mixPool) pool = pool.concat(AA.quiz.mixPool(def.kind === "mini" ? [def.mid] : mods.map(m => m.id), def.kind === "mini"));
+    let cross = [];
+    if (AA.quiz.mixPool) { cross = AA.quiz.mixPool(def.kind === "mini" ? [def.mid] : mods.map(m => m.id), def.kind === "mini"); pool = pool.concat(cross); }
     clearT();
-    B = { def, qs: pickQs(pool, def.hp + def.lives + 3), i: 0, hp: def.hp, lives: def.lives, combo: 0, phase: 1, answers: [], picked: null, done: false, won: false, xp: 0, timers: [], fresh: true };
+    let picked = pickQs(pool, def.hp + def.lives + 3);
+    /* 2.41 : au gardien d’un thème, au moins 1 question qui relie CE thème à un thème déjà lu (si elle existe). */
+    if (def.kind === "mini" && cross.length && !picked.some(q => cross.includes(q))) { const x = u.pick(cross), i = picked.findIndex(q => !cross.includes(q)); if (i >= 0) picked[i] = x; }
+    B = { def, qs: picked, i: 0, hp: def.hp, lives: def.lives, combo: 0, phase: 1, answers: [], picked: null, done: false, won: false, xp: 0, timers: [], fresh: true };
     B.order = B.qs.map(q => u.shuffle(q.c.map((_, k) => k)));
     AA.router.refresh();
   };
@@ -26590,9 +26597,10 @@ AA.content.mixEN = (id, q, ch, e) => {
      cours différents (ex. Dalton + narcose + ordinateur). Elles ne sortent
      que quand TOUS leurs cours sont lus, sauf au brevet blanc (comme le
      jour J, tout le niveau est au programme).
-   Où elles sortent :
-   - série d'un thème : 1 question croisée qui touche ce thème (si ses
-     cours sont lus) et 1 question à plusieurs réponses du thème ;
+   Où elles sortent (2.41 : une série de cours ou un gardien portent sur CE
+   cours ; une croisée n'y entre que si elle relie ce cours à un cours déjà lu) :
+   - série d'un thème : jusqu'à 2 questions croisées reliant CE thème à un
+     thème déjà lu et 1 question à plusieurs réponses du thème ;
    - brevet blanc : 2 à 4 croisées et 1 à 2 à plusieurs réponses ;
    - gardiens et boss : questions croisées dans le tirage (QCM).
    Sous window.AA_PLAIN (anciens tests en QCM), rien n'est injecté.
@@ -26618,7 +26626,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     const set = new Set(mids);
     return L().filter(q => cross(q) && q.type !== "multi" && Q.mixPlayable(q) && (mini ? q.mods.some(m => set.has(m)) : q.mods.every(m => set.has(m))));
   };
-  Q.mixFor = (mid, { multi = 1, x = 1 } = {}) => {
+  Q.mixFor = (mid, { multi = 1, x = 2 } = {}) => {
     const out = [];
     if (x) out.push(...fresh(L().filter(q => cross(q) && q.mods.includes(mid) && Q.mixPlayable(q))).slice(0, x));
     if (multi) out.push(...fresh(L().filter(q => q.type === "multi" && !cross(q) && q.m === mid)).slice(0, multi));
@@ -31510,7 +31518,7 @@ En lac : poussée = 88 × 1 = 88 kg → lest ≈ 3 kg</pre>En passant de la mer 
     {"q":"Pour amorcer ta descente, tu…","c":["gonfles ton gilet","vides ton gilet et expires","palmes vers le haut","retires du lest"],"a":1,"e":"Gilet vide et poumons vides : tu réduis ton volume, donc la poussée."},
     {"q":"Un poids apparent nul signifie que le plongeur…","c":["coule","flotte en surface","est équilibré","n’a pas de lest"],"a":2,"e":"Poids réel = poussée : il ne monte ni ne descend. C’est la stabilisation."},
     {"q":"Pourquoi un parachute de relevage a-t-il tendance à s’emballer en remontant ?","c":["Il devient plus lourd","L’air se dilate, la poussée augmente","L’eau devient moins dense","Le froid le gonfle"],"a":1,"e":"Mariotte + Archimède : plus il monte, plus l’air se dilate, plus il pousse, plus il accélère. On purge en remontant."},
-    {"q":"La densité de l’eau de mer est d’environ…","c":["0,97","1","1,03","1,3"],"a":2,"e":"1 L d’eau de mer pèse ≈ 1,03 kg. On utilise souvent 1 pour simplifier, sauf indication."},
+    {"q":"La densité de l’eau de mer est d’environ…","c":["0,97 kg/L","1 kg/L","1,03 kg/L","1,3 kg/L"],"a":2,"e":"1 L d’eau de mer pèse ≈ 1,03 kg. On utilise souvent 1 pour simplifier, sauf indication."},
     {"q": "Un bloc de 15 L passe de 200 à 50 bar. Environ combien de masse d’air a-t-il perdu ?", "c": ["≈ 15 kg", "rien, l’air ne pèse rien", "≈ 2,9 kg", "≈ 0,3 kg"], "a": 2, "e": "15 × 150 = 2 250 L d’air × ≈ 1,3 g/L ≈ 2,9 kg.", "lvl": 2},
     {"q": "Pourquoi faut-il plus d’air dans le gilet au fond avec une combinaison épaisse ?", "c": ["Le néoprène s’écrase et perd du volume", "L’eau est plus dense au fond", "Le bloc s’alourdit", "Le lest grossit"], "a": 0, "e": "Les bulles du néoprène se compriment : volume plus petit, poussée plus faible.", "lvl": 2},
     {"q": "Tu passes de la mer au lac avec le même équipement. Ton lest…", "c": ["dépend de la profondeur seulement", "doit diminuer", "doit augmenter", "ne change pas"], "a": 1, "e": "L’eau douce porte moins (densité 1 au lieu de 1,03) : on coule plus facilement, il faut moins de lest.", "lvl": 2}
@@ -31835,7 +31843,7 @@ DTR ≈ 2 + 2 + 0,5 + 10 + 0,5 = 15 min</pre>Valeurs inventées pour la méthode
     {"q":"Tu remontes de 20 m au palier de 3 m à 15 m/min. Durée environ ?","c":["≈ 20 s","≈ 1 min","≈ 3 min","≈ 5 min"],"a":1,"e":"17 m / 15 m/min ≈ 1,1 min, soit un peu plus d’une minute."},
     {"q":"Ton ordinateur annonce un palier que la table ne demande pas. Tu…","c":["ignores l’ordinateur","fais le palier de l’ordinateur","remontes directement","fais la moyenne"],"a":1,"e":"On applique toujours la procédure la plus pénalisante."},
     {"q":"La table MN90 peut-elle s’utiliser telle quelle dans un lac de montagne ?","c":["Oui, sans changement","Non, il faut une procédure ou des tables altitude","Oui, si l’eau est froide","Seulement en été"],"a":1,"e":"La pression en surface est plus faible : les rapports de pression changent, il faut une procédure adaptée."},
-    {"q": "Combien de compartiments utilise le modèle des tables MN90 ?", "c": ["16", "3", "12", "5"], "a": 2, "e": "12 compartiments de périodes 5 à 120 min. Les modèles de type Bühlmann en utilisent souvent 16.", "lvl": 2},
+    {"q": "Combien de compartiments utilise le modèle des tables MN90 ?", "unit": "compartiments", "c": ["16", "3", "12", "5"], "a": 2, "e": "12 compartiments de périodes 5 à 120 min. Les modèles de type Bühlmann en utilisent souvent 16.", "lvl": 2},
     {"q": "Facteurs de gradient 30/85 contre 50/95 : lequel est le plus prudent ?", "c": ["30/85", "50/95", "identiques", "ça dépend de la profondeur seulement"], "a": 0, "e": "Des chiffres plus bas tolèrent moins de sursaturation : plus de prudence, paliers plus longs.", "lvl": 2},
     {"q": "Tu as atteint 31 m un court instant, le reste à 25 m. Quelle profondeur pour la table ?", "c": ["20 m", "31 m, donc la ligne immédiatement supérieure", "25 m", "28 m (moyenne)"], "a": 1, "e": "La profondeur retenue est toujours la plus grande atteinte.", "lvl": 2}
   ]
@@ -32622,7 +32630,7 @@ AA.content.module({
   quiz: [
     { q: "Qui fixe la durée de plongée d’une palanquée ?", c: ["Le guide seul", "Le plongeur qui consomme le plus", "Le plus expérimenté", "Celui qui a le plus gros bloc"], a: 1, e: "On se règle sur celui qui aura besoin de remonter le premier." },
     { q: "Lors d’un partage d’air, la consommation sur le bloc du donneur…", c: ["est divisée par deux", "double environ", "ne change pas", "devient nulle"], a: 1, e: "Deux plongeurs respirent sur le même bloc : la conso est environ doublée, voire plus avec le stress." },
-    { q: "À 30 m, un plongeur consomme 20 L/min en surface avec un 12 L. Environ combien de bar par minute ?", c: ["≈ 1,7", "≈ 5", "≈ 6,7", "≈ 10"], a: 2, e: "20 × 4 = 80 L/min ; 80 ÷ 12 ≈ 6,7 bar/min." },
+    { q: "À 30 m, un plongeur consomme 20 L/min en surface avec un 12 L. Environ combien de bar par minute ?", c: ["≈ 1,7 bar/min", "≈ 5 bar/min", "≈ 6,7 bar/min", "≈ 10 bar/min"], a: 2, e: "20 × 4 = 80 L/min ; 80 ÷ 12 ≈ 6,7 bar/min." },
     { q: "Pourquoi demander les pressions tôt dans la plongée ?", c: ["Pour repérer le gros consommateur et anticiper", "Pour faire la conversation", "Ce n’est pas utile", "Pour remplir le carnet"], a: 0, e: "Plus tôt on connaît les consommations, mieux on planifie le retour." },
     { q: "Le plan d’air d’une palanquée doit prévoir…", c: ["seulement la descente", "la remontée, les paliers et une marge pour un incident", "uniquement le palier", "rien"], a: 1, e: "Un incident au fond (partage d’air) doit rester gérable." },
     { q: "Un plongeur annonce 100 bar alors que les autres ont 150 bar. Le guide…", c: ["continue comme prévu", "adapte la suite de la plongée à ce plongeur", "lui dit de respirer moins", "l’ignore"], a: 1, e: "Il faut réviser le plan en fonction de l’air le plus bas." }
@@ -36552,7 +36560,7 @@ ${VAL}Les réglages de prudence utilisés au club et la façon de suivre plusieu
     moniteur: ["Quel réglage de prudence conseilles-tu pour mon ordinateur ?", "Comment le jury pose-t-il les questions sur les modèles ?"],
     quiz: [
       { q: "Dans le modèle de Haldane, un compartiment est défini par…", c: ["sa profondeur maximale", "sa période", "sa température", "sa vascularisation réelle"], a: 1, e: "La période fixe la vitesse de charge et de décharge du tissu théorique." },
-      { q: "Combien de compartiments utilisent les tables MN90 ?", c: ["5", "9", "12", "16"], a: 2, e: "12 compartiments. Les modèles d’ordinateurs en ont souvent 16 (Bühlmann)." },
+      { q: "Combien de compartiments utilisent les tables MN90 ?", unit: "compartiments", c: ["5", "9", "12", "16"], a: 2, e: "12 compartiments. Les modèles d’ordinateurs en ont souvent 16 (Bühlmann)." },
       { q: "La « tension » d’azote d’un compartiment, c’est…", c: ["la pression de l’eau sur le tissu", "la pression de l’azote dissous dans ce tissu", "la quantité d’azote que le tissu peut contenir", "la vitesse à laquelle le tissu se charge"], a: 1, e: "Elle tend vers la Pp N₂ ambiante : elle monte en descente, baisse en remontée." },
       { q: "Le coefficient de sursaturation critique fixe…", c: ["la vitesse de remontée entre les paliers", "jusqu’où on peut remonter sans palier", "la profondeur maxi selon le mélange", "la durée minimale de l’intervalle"], a: 1, e: "Tant que tension / pression ambiante reste sous ce coefficient, on peut remonter ; sinon on s’arrête au palier." },
       { q: "Ce sont surtout les compartiments longs qui…", c: ["imposent les premiers paliers d’une plongée courte et profonde", "imposent les longs paliers et pèsent sur l’azote résiduel", "ne servent jamais", "se vident en quelques minutes"], a: 1, e: "Ils se chargent lentement mais se vident lentement aussi." },

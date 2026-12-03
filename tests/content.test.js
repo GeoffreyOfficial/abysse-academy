@@ -306,6 +306,18 @@ section("Questions ni devinables ni répétées (2.9.1)");
   C.modules.forEach(m => ok(m.quiz.some(q => /pourquoi|\b(tu|ton|ta|tes)\b|\d|^(un|une|le|la|si|pendant|face) [^?…]{5,90}[.,] /i.test(q.q)), `${m.id} : aucune question de compréhension ou de situation`));
 }
 
+section("Réponses numériques : l’unité est toujours affichée (2.41)");
+{
+  const NUM = /^\s*[≈~]?\s*-?\d[\d\s\u00a0\u202f]*(?:[.,]\d+)?\s*(.*)$/, unit = x => { const m = String(x).match(NUM); return m ? m[1].trim() : null; };
+  /* Rapports et indices sans unité par nature. */
+  const SANS = new Set(["pression-8", "pression-11", "pression-12", "n4-physique-5", "nx-calculs-11"]);
+  C.questions.concat(C.mix || []).forEach(q => {
+    if (!q.c || !q.c.every(x => unit(x) === "")) return;
+    ok(q.unit || SANS.has(q.id), q.id + " : réponse chiffrée sans unité (ajouter l’unité aux choix ou q.unit)");
+  });
+  Object.keys(C.generators).forEach(k => { for (let i = 0; i < 20; i++) { const q = C.generators[k].make(); ok(q.c.every(x => unit(x)), "calcul " + k + " : unité manquante (" + q.c.join(" | ") + ")"); } });
+}
+
 section("Questions croisées et à plusieurs réponses");
 {
   const L = C.mix || [], ids = new Set(), base = new Set(C.questions.map(q => q.id)), len = s => String(s).length;
