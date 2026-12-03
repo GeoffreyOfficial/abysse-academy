@@ -2139,10 +2139,11 @@ html.reduce-motion .bt-arena *,html.reduce-motion .bt-intro *,html.reduce-motion
 .gx-home{display:flex;gap:12px;align-items:center;margin-top:var(--sp-4);color:inherit;text-decoration:none} .gx-home .grow{display:grid;min-width:0} .gx-home .medal{width:40px;height:40px;flex:0 0 auto;background:var(--surface-2);color:var(--primary);box-shadow:none} .gx-home .medal svg{width:20px;height:20px}
 [id^="gx"].section-title{scroll-margin-top:80px}
 .tour{position:fixed;inset:0;z-index:9000}
-.tour-spot{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(2,10,20,.72),0 0 0 3px var(--gold),0 0 24px var(--gold);transition:all .35s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
+.tour-spot{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(2,10,20,.72),0 0 0 3px var(--gold),0 0 24px var(--gold);transition:left .45s cubic-bezier(.4,0,.2,1),top .45s cubic-bezier(.4,0,.2,1),width .45s cubic-bezier(.4,0,.2,1),height .45s cubic-bezier(.4,0,.2,1);pointer-events:none}
 .tour.free .tour-spot{left:50%;top:50%;width:0;height:0;box-shadow:0 0 0 9999px rgba(2,10,20,.78)}
-.tour-card{position:fixed;display:grid;gap:10px;padding:var(--sp-4);border-radius:20px;background:var(--surface);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px var(--line,rgba(255,255,255,.1));transition:left .3s,top .3s;animation:flUp .35s ease-out both;outline:none;max-height:calc(100vh - 24px);overflow:auto}
+.tour-card{position:fixed;display:grid;gap:10px;padding:var(--sp-4);border-radius:20px;background:var(--surface);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px var(--line,rgba(255,255,255,.1));transition:left .45s cubic-bezier(.4,0,.2,1),top .45s cubic-bezier(.4,0,.2,1),width .45s cubic-bezier(.4,0,.2,1),opacity .13s ease;animation:flUp .35s ease-out both;outline:none;max-height:calc(100vh - 24px);overflow:auto}
 .tour.free .tour-card{left:50%;top:50%;width:min(420px,calc(100vw - 24px));transform:translate(-50%,-50%);animation:none}
+.tour.swap .tour-card{opacity:0}
 .tour-card h3{margin:0} .tour-card .eyebrow{margin:0}
 .tour-why{margin:0;padding:8px 10px;border-radius:10px;background:var(--surface-2)}
 .tour-dots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
@@ -13224,7 +13225,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.42.2";
+  AA.VERSION = "2.42.3";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -22130,10 +22131,12 @@ AA.content.mixEN = (id, q, ch, e) => {
   const TO = (AA.tour = {});
   let cur = -1, box = null;
   const st = () => { const s = S(); if (!s.tour || typeof s.tour !== "object") s.tour = {}; return s.tour; };
+  const RM = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   const visible = el => { if (!el) return null; const r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < innerHeight ? r : null; };
   const place = () => {
     if (!box) return;
     const S1 = STEPS[cur], tgt = S1.sel ? u.$(S1.sel) : null, r = visible(tgt), spot = u.$(".tour-spot", box), card = u.$(".tour-card", box);
+    if (!spot || !card) return;
     box.classList.toggle("free", !r);
     if (!r) { spot.style.cssText = ""; card.style.cssText = ""; return; }
     const pad = 6; spot.style.cssText = `left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px`;
@@ -22145,27 +22148,58 @@ AA.content.mixEN = (id, q, ch, e) => {
     left = Math.max(12, Math.min(left, innerWidth - cw - 12)); top = Math.max(12, Math.min(top, innerHeight - ch - 12));
     card.style.cssText = `left:${left}px;top:${top}px;width:${cw}px`;
   };
-  const draw = () => {
+  const cardHtml = () => {
     const S1 = STEPS[cur], n = STEPS.length, last = cur === n - 1;
-    box.innerHTML = `<div class="tour-spot"></div><section class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourT" tabindex="-1">
-      <div class="row between"><span class="eyebrow">${t("tour.step", { i: cur + 1, n })}</span><button class="linkbtn xs" data-tour="skip">${t(last ? "tour.close" : "tour.skipAll")}</button></div>
+    return `<div class="row between"><span class="eyebrow">${t("tour.step", { i: cur + 1, n })}</span><button class="linkbtn xs" data-tour="skip">${t(last ? "tour.close" : "tour.skipAll")}</button></div>
       <h3 id="tourT">${t("tour." + S1.k + ".t")}</h3>
       <p class="small" style="margin:0">${t("tour." + S1.k + ".s")}</p>
       <div class="tour-dots" role="tablist">${STEPS.map((x, i) => `<button class="${i === cur ? "on" : i < cur ? "seen" : ""}" data-tour-go="${i}" aria-label="${t("tour.goto", { i: i + 1 })}" ${i === cur ? 'aria-current="step"' : ""}></button>`).join("")}</div>
       <div class="row tour-btns">${cur > 0 ? `<button class="btn ghost sm" data-tour="prev">${AA.icon("back")} ${t("tour.prev")}</button>` : `<button class="btn ghost sm" data-tour="later">${t("tour.later")}</button>`}
-        <span class="grow"></span>${last ? `<button class="btn sm" data-tour="done">${AA.icon("play")} ${t("tour.go")}</button>` : `<button class="btn sm" data-tour="next">${t(cur === 0 ? "tour.start" : "tour.next")} ${AA.icon("next")}</button>`}</div></section>`;
-    requestAnimationFrame(() => { place(); const c = u.$(".tour-card", box); if (c) c.focus({ preventScroll: true }); });
-    setTimeout(place, 450);
+        <span class="grow"></span>${last ? `<button class="btn sm" data-tour="done">${AA.icon("play")} ${t("tour.go")}</button>` : `<button class="btn sm" data-tour="next">${t(cur === 0 ? "tour.start" : "tour.next")} ${AA.icon("next")}</button>`}</div>`;
+  };
+  /* 2.42.3 : la bulle et le spot restent les mêmes éléments d'une étape à l'autre (ils glissent au lieu de réapparaître). */
+  let token = 0;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const waitTarget = async (S1, tk) => {
+    if (!S1.sel) return null;
+    const t0 = Date.now();
+    while (tk === token && box && Date.now() - t0 < 1500) {
+      const el = u.$(S1.sel);
+      if (el && el.getBoundingClientRect().width > 4) { await wait(60); return u.$(S1.sel) || el; }
+      await wait(50);
+    }
+    return null;
+  };
+  const settle = async (el, tk) => {
+    if (!el) return;
+    const r = el.getBoundingClientRect(), tabbar = u.$(".tabbar"), top = 70, bottom = innerHeight - (tabbar ? tabbar.offsetHeight : 0) - 24;
+    if (r.top < top || r.bottom > bottom) {
+      const fixed = !!el.closest(".tabbar,#topbar");
+      if (!fixed) { el.scrollIntoView({ block: "center", behavior: RM() ? "auto" : "smooth" }); await wait(RM() ? 30 : 420); }
+    }
+  };
+  const draw = async (first) => {
+    const tk = ++token, card = u.$(".tour-card", box);
+    const fade = !first && !RM();
+    if (!first) {
+      if (fade) { box.classList.add("swap"); await wait(130); if (tk !== token || !box) return; }
+    }
+    card.innerHTML = cardHtml();
+    const el = await waitTarget(STEPS[cur], tk); if (tk !== token || !box) return;
+    await settle(el, tk); if (tk !== token || !box) return;
+    place(); box.classList.remove("swap");
+    const c = u.$(".tour-card", box); if (c) c.focus({ preventScroll: true });
+    setTimeout(() => { if (tk === token) place(); }, 450);
   };
   const nav = S1 => { if (!S1 || !S1.route) return; const r = typeof S1.route === "function" ? S1.route() : S1.route; if (location.hash !== "#/" + r) { AA.router.go(r); window.scrollTo(0, 0); } };
-  const go = i => { cur = Math.max(0, Math.min(STEPS.length - 1, i)); st().step = cur; AA.store.save(); fx.sfx.tap(); nav(STEPS[cur]); draw(); };
+  const go = i => { cur = Math.max(0, Math.min(STEPS.length - 1, i)); st().step = cur; AA.store.save(); fx.sfx.tap(); nav(STEPS[cur]); draw(false); };
   const close = how => {
     if (!box) return; const s = st();
     if (how === "done") { s.done = 1; s.step = 0; }
     else if (how === "skip") { s.skip = 1; s.step = cur; fx.toast(t("tour.laterT"), t("tour.laterS"), "compass"); }
     else { s.later = 1; s.step = cur; fx.toast(t("tour.laterT"), t("tour.laterS"), "compass"); }
     AA.store.save(); box.remove(); box = null; cur = -1;
-    removeEventListener("resize", place); removeEventListener("keydown", key, true);
+    token++; removeEventListener("resize", place); removeEventListener("scroll", place, true); removeEventListener("keydown", key, true);
   };
   const key = e => {
     if (!box) return;
@@ -22176,8 +22210,9 @@ AA.content.mixEN = (id, q, ch, e) => {
   TO.start = from => {
     if (box) return; if (AA.router.name !== "home" && !from) AA.router.go("home");
     box = document.createElement("div"); box.className = "tour"; document.body.appendChild(box);
-    cur = Math.min(from != null ? from : 0, STEPS.length - 1); nav(STEPS[cur]); draw();
-    addEventListener("resize", place); addEventListener("keydown", key, true);
+    box.innerHTML = `<div class="tour-spot"></div><section class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourT" tabindex="-1"></section>`;
+    cur = Math.min(from != null ? from : 0, STEPS.length - 1); nav(STEPS[cur]); draw(true);
+    addEventListener("resize", place); addEventListener("scroll", place, true); addEventListener("keydown", key, true);
     box.addEventListener("click", e => {
       const g = e.target.closest("[data-tour-go]"); if (g) return go(+g.dataset.tourGo);
       const b = e.target.closest("[data-tour]"); if (!b) return;

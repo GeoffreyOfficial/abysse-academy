@@ -346,10 +346,11 @@ html.reduce-motion .bt-arena *,html.reduce-motion .bt-intro *,html.reduce-motion
 .gx-home{display:flex;gap:12px;align-items:center;margin-top:var(--sp-4);color:inherit;text-decoration:none} .gx-home .grow{display:grid;min-width:0} .gx-home .medal{width:40px;height:40px;flex:0 0 auto;background:var(--surface-2);color:var(--primary);box-shadow:none} .gx-home .medal svg{width:20px;height:20px}
 [id^="gx"].section-title{scroll-margin-top:80px}
 .tour{position:fixed;inset:0;z-index:9000}
-.tour-spot{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(2,10,20,.72),0 0 0 3px var(--gold),0 0 24px var(--gold);transition:all .35s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
+.tour-spot{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(2,10,20,.72),0 0 0 3px var(--gold),0 0 24px var(--gold);transition:left .45s cubic-bezier(.4,0,.2,1),top .45s cubic-bezier(.4,0,.2,1),width .45s cubic-bezier(.4,0,.2,1),height .45s cubic-bezier(.4,0,.2,1);pointer-events:none}
 .tour.free .tour-spot{left:50%;top:50%;width:0;height:0;box-shadow:0 0 0 9999px rgba(2,10,20,.78)}
-.tour-card{position:fixed;display:grid;gap:10px;padding:var(--sp-4);border-radius:20px;background:var(--surface);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px var(--line,rgba(255,255,255,.1));transition:left .3s,top .3s;animation:flUp .35s ease-out both;outline:none;max-height:calc(100vh - 24px);overflow:auto}
+.tour-card{position:fixed;display:grid;gap:10px;padding:var(--sp-4);border-radius:20px;background:var(--surface);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px var(--line,rgba(255,255,255,.1));transition:left .45s cubic-bezier(.4,0,.2,1),top .45s cubic-bezier(.4,0,.2,1),width .45s cubic-bezier(.4,0,.2,1),opacity .13s ease;animation:flUp .35s ease-out both;outline:none;max-height:calc(100vh - 24px);overflow:auto}
 .tour.free .tour-card{left:50%;top:50%;width:min(420px,calc(100vw - 24px));transform:translate(-50%,-50%);animation:none}
+.tour.swap .tour-card{opacity:0}
 .tour-card h3{margin:0} .tour-card .eyebrow{margin:0}
 .tour-why{margin:0;padding:8px 10px;border-radius:10px;background:var(--surface-2)}
 .tour-dots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}

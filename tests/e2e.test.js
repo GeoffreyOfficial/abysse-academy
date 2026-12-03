@@ -814,9 +814,23 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
           const a = await lbl("train", ".gm-entry"), h = await lbl("home", ".gx-home");
           ok(!/récupérer/i.test(a + h) && !(await p.$(".gx-claim")) && await p.evaluate(() => AA.game.claimable() === 0), "carte Jeux : plus de « récompenses à récupérer » (l’XP est créditée toute seule, 2.38.0)"); }
         await p.evaluate(() => AA.tour.start(0)); ok(await p.waitForSelector(".tour .tour-card", { state: "attached", timeout: 5000 }).then(() => true, () => false) && (await p.$$(".tour-dots button")).length === await p.evaluate(() => AA.tour.STEPS.length), "visite guidée : s’ouvre avec ses étapes");
-        await p.click('[data-tour="next"]'); await p.waitForTimeout(250); ok(await p.evaluate(() => AA.S.tour.step === 1 && !document.querySelector(".tour.free")), "visite : étape suivante, menu mis en lumière");
-        await p.click('[data-tour-go="6"]'); await p.waitForTimeout(250); ok(await p.evaluate(() => AA.S.tour.step === 6), "visite : saut direct à une étape");
-        await p.click('[data-tour="skip"]'); await p.waitForTimeout(250); ok(!(await p.$(".tour")) && await p.evaluate(() => AA.S.tour.skip === 1 && AA.S.tour.step === 6), "visite : passer toute la visite, étape gardée");
+        const spot0 = await p.evaluate(() => { window.__sp = document.querySelector(".tour-spot"); window.__cd = document.querySelector(".tour-card"); return 1; });
+        await p.click('[data-tour="next"]'); await p.waitForFunction(() => AA.S.tour.step === 1 && !document.querySelector(".tour.free") && !document.querySelector(".tour.swap"), null, { timeout: 5000 }).catch(() => {});
+        ok(await p.evaluate(() => AA.S.tour.step === 1 && !document.querySelector(".tour.free")), "visite : étape suivante, menu mis en lumière");
+        ok(await p.evaluate(() => window.__sp === document.querySelector(".tour-spot") && window.__cd === document.querySelector(".tour-card")), "visite : le spot et la bulle glissent d’une étape à l’autre (mêmes éléments, pas de clignotement)");
+        await p.click('[data-tour-go="6"]'); await p.waitForFunction(() => AA.S.tour.step === 6 && !document.querySelector(".tour.swap"), null, { timeout: 5000 }).catch(() => {}); ok(await p.evaluate(() => AA.S.tour.step === 6), "visite : saut direct à une étape");
+        for (const w of [320, 360, 390]) {
+          await p.setViewportSize({ width: w, height: 700 });
+          const bad = [];
+          for (let i = 0; i < 10; i++) {
+            await p.click('[data-tour-go="' + i + '"]'); await p.waitForFunction(i => AA.S.tour.step === i && !document.querySelector(".tour.swap"), i, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(550);
+            const r = await p.evaluate(() => { const c = document.querySelector(".tour-card").getBoundingClientRect(), k = document.querySelector('[data-tour="skip"]').getBoundingClientRect(); return c.left >= -1 && c.top >= -1 && c.right <= innerWidth + 1 && c.bottom <= innerHeight + 1 && k.width > 0 && k.bottom <= innerHeight && k.right <= innerWidth + 1; });
+            if (!r) bad.push(i);
+          }
+          ok(bad.length === 0, "visite " + w + " px : bulle entière dans l’écran et bouton Passer visible à chaque étape" + (bad.length ? " (étapes " + bad + ")" : ""));
+        }
+        await p.setViewportSize({ width: 1280, height: 800 });
+        await p.click('[data-tour-go="6"]'); await p.waitForTimeout(700); await p.click('[data-tour="skip"]'); await p.waitForTimeout(250); ok(!(await p.$(".tour")) && await p.evaluate(() => AA.S.tour.skip === 1 && AA.S.tour.step === 6), "visite : passer toute la visite, étape gardée");
         await p.goto(URL + "#/profile"); await p.waitForTimeout(300); await p.click('.tile[data-t="tour"]'); await p.waitForTimeout(800);
         ok(await p.evaluate(() => !!document.querySelector(".tour") && document.querySelector(".tour-dots .on") === document.querySelectorAll(".tour-dots button")[6]), "visite : reprise depuis Profil à la bonne étape");
         await p.keyboard.press("Escape"); await p.waitForTimeout(200); ok(!(await p.$(".tour")), "visite : Échap la ferme");
