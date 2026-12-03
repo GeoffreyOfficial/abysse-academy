@@ -13224,7 +13224,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.41.0";
+  AA.VERSION = "2.42.0";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -15691,7 +15691,12 @@ AA.content.mixEN = (id, q, ch, e) => {
     return hs.length >= 3 ? `<nav class="toc" aria-label="${t("lesson.toc")}"><span class="eyebrow">${t("lesson.toc")}</span><div class="toc-list">${hs.map((h, i) => `<button class="chip" data-toc="${i}">${u.esc(h)}</button>`).join("")}</div></nav>` : "";
   };
   /* Exemple pas à pas : un calcul tiré au hasard, avec la méthode. Jamais les chiffres du quiz. */
-  const exKeys = m => { const own = G.genKeys(m.id); return own.length ? own : (C.exampleGens && C.exampleGens[m.id] || []).filter(k => C.generators[k]); };
+  /* Un cours ne tire que des calculs qui relèvent de lui : les siens, ou un calcul « cousin » dont le texte du cours parle vraiment. */
+  const exKeys = m => {
+    const own = G.genKeys(m.id); if (own.length) return own;
+    const txt = ((m.essentiel || "") + " " + (m.approfondir || "")).replace(/<[^>]+>/g, " "), top = C.exampleTopics || {};
+    return (C.exampleGens && C.exampleGens[m.id] || []).filter(k => C.generators[k] && top[k] && top[k].test(txt));
+  };
   const exampleCard = m => exKeys(m).length ? `<section class="example-card" id="exbox" aria-live="polite"></section>` : "";
   function drawExample(m) {
     const box = u.$("#exbox"); if (!box) return;
@@ -34002,7 +34007,6 @@ Object.assign(AA.content.help, {
   const DIAG = { "n1-physique": "pression", "d-oreilles": "pression", "n3-gaz": "dalton", "nx-base": "dalton", "nx-securite": "dalton", "n3-deco": "deco", "n3-materiel": "materiel", "d-materiel": "materiel", "n1-milieu": "environnement" };
   Object.keys(DIAG).forEach(id => { const m = C.byId[id]; if (m && !m.diagram) m.diagram = DIAG[id]; });
   /* Générateurs « cousins » pour les exemples (clé = module, valeur = générateurs existants). */
-  C.exampleGens = { "d-oreilles": ["n1pabs"], "n3-deco": ["n3ppo2"], "n4-guide": ["n4pal"], "n3-autonomie": ["n3air"], "n1-secu": ["n1pabs"] };
 })();
 
 /* content/fr/cursus.js */
@@ -35115,10 +35119,14 @@ Object.assign(AA.content.help, {
   fix("r-o2-5", { q: "Bouteille d’O₂ de 3 L à 200 bar, débit 15 L/min. Autonomie environ ?", c: ["40 min", "66 min", "20 min", "90 min"], a: 0,
     e: "3 × 200 = 600 L d’oxygène ; 600 ÷ 15 = 40 min. Une petite bouteille se vide vite : on prévoit une relève si l’évacuation est longue." });
 
-  /* Exemples pas à pas pour des thèmes sans générateur propre (générateurs cousins). */
-  Object.assign(C.exampleGens = C.exampleGens || {}, { "d-materiel": ["autonomie"], "d-bapteme": ["n1vol"], "n1-accidents": ["n1vol"], pa20: ["conso", "autonomie"], accidents: ["ballon"], physio: ["co"],
-    "n3-cadre": ["n3prof"], "n3-physio": ["n3narc"], "n3-accidents": ["remontee"], "n3-materiel": ["n3air"], "n4-deco": ["remontee"], "n4-physio": ["n3narc"], "n4-assistance": ["n4pal"], "n4-orga": ["ro2"],
-    "nx-pratique": ["nxmod", "nxbest"], "r-cas": ["ro2"], "r-alerte": ["ro2"], regles: ["prof"] });
+  /* Exemples pas à pas pour des cours sans générateur propre (2.42) : seulement un calcul « cousin » dont le cours
+     parle vraiment. Un cours qui n'en a pas (premier baptême, matériel de base, réglementation, alerter…) n'affiche
+     pas l'encadré. C.exampleTopics : mots que le texte du cours doit contenir pour que l'exemple lui convienne
+     (vérifié à l'affichage et par tests/content.test.js). */
+  C.exampleGens = { "d-oreilles": ["n1pabs"], accidents: ["ballon"], pa20: ["conso", "autonomie"], "n3-deco": ["consec"], "n4-deco": ["remontee"],
+    "n3-physio": ["n3narc"], "n4-physio": ["n3narc"], "nx-pratique": ["nxmod", "nxbest"] };
+  C.exampleTopics = { n1pabs: /pression passe|\bbar\b/i, ballon: /Mariotte|volume d’un espace/i, conso: /Surveiller son air|consommation/i, autonomie: /Surveiller son air|autonomie en air/i,
+    consec: /plongées (successives|consécutives)/i, remontee: /palier/i, n3narc: /narcose/i, nxmod: /\bMOD\b/, nxbest: /Pp ?O₂/ };
 })();
 
 /* content/fr/briefing-defis-saison.js */

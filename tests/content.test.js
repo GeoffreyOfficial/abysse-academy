@@ -394,6 +394,23 @@ section("Mise en scène des aventures (2.17)");
   C.stories.filter(s => /^boss-/.test(s.id)).forEach(s => ok(Object.values(s.nodes).some(n => n.st && /far|near/.test(n.st.boss || "")), `${s.id} : le gardien n’apparaît dans aucune scène`));
 }
 
+section("Exemples pas à pas : un cours ne tire que des exemples qui relèvent de lui (2.42)");
+(function () {
+  const top = C.exampleTopics || {}, eg = C.exampleGens || {};
+  const text = m => ((m.essentiel || "") + " " + (m.approfondir || "")).replace(/<[^>]+>/g, " ");
+  Object.keys(eg).forEach(id => {
+    const m = C.byId[id]; ok(!!m, "exampleGens : cours inconnu " + id); if (!m) return;
+    eg[id].forEach(k => {
+      ok(!!C.generators[k], id + " : calcul « " + k + " » inconnu");
+      ok(top[k] && typeof top[k].test === "function", id + " : le calcul « " + k + " » n’a pas de sujet (C.exampleTopics)");
+      ok(top[k] && top[k].test(text(m)), id + " : l’exemple « " + k + " » ne correspond pas au contenu du cours");
+    });
+  });
+  /* Cours d'initiation : jamais d'exemple de calcul emprunté à un autre cours. */
+  ["d-bapteme", "d-materiel", "n1-secu", "n1-accidents", "regles", "r-alerte", "n4-orga", "n3-cadre", "n3-materiel", "n4-assistance", "n4-guide", "physio", "r-cas", "n3-accidents"]
+    .forEach(id => ok(!eg[id] && !Object.keys(C.generators).some(k => C.generators[k].m === id), id + " : pas d’exemple de calcul hors sujet"));
+})();
+
 section("Textes d'interface");
 const dict = {}; vm.runInContext("AA.i18n", sandbox);
 const used = new Set();

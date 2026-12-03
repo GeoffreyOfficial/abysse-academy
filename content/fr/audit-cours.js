@@ -210,8 +210,12 @@
   fix("r-o2-5", { q: "Bouteille d’O₂ de 3 L à 200 bar, débit 15 L/min. Autonomie environ ?", c: ["40 min", "66 min", "20 min", "90 min"], a: 0,
     e: "3 × 200 = 600 L d’oxygène ; 600 ÷ 15 = 40 min. Une petite bouteille se vide vite : on prévoit une relève si l’évacuation est longue." });
 
-  /* Exemples pas à pas pour des thèmes sans générateur propre (générateurs cousins). */
-  Object.assign(C.exampleGens = C.exampleGens || {}, { "d-materiel": ["autonomie"], "d-bapteme": ["n1vol"], "n1-accidents": ["n1vol"], pa20: ["conso", "autonomie"], accidents: ["ballon"], physio: ["co"],
-    "n3-cadre": ["n3prof"], "n3-physio": ["n3narc"], "n3-accidents": ["remontee"], "n3-materiel": ["n3air"], "n4-deco": ["remontee"], "n4-physio": ["n3narc"], "n4-assistance": ["n4pal"], "n4-orga": ["ro2"],
-    "nx-pratique": ["nxmod", "nxbest"], "r-cas": ["ro2"], "r-alerte": ["ro2"], regles: ["prof"] });
+  /* Exemples pas à pas pour des cours sans générateur propre (2.42) : seulement un calcul « cousin » dont le cours
+     parle vraiment. Un cours qui n'en a pas (premier baptême, matériel de base, réglementation, alerter…) n'affiche
+     pas l'encadré. C.exampleTopics : mots que le texte du cours doit contenir pour que l'exemple lui convienne
+     (vérifié à l'affichage et par tests/content.test.js). */
+  C.exampleGens = { "d-oreilles": ["n1pabs"], accidents: ["ballon"], pa20: ["conso", "autonomie"], "n3-deco": ["consec"], "n4-deco": ["remontee"],
+    "n3-physio": ["n3narc"], "n4-physio": ["n3narc"], "nx-pratique": ["nxmod", "nxbest"] };
+  C.exampleTopics = { n1pabs: /pression passe|\bbar\b/i, ballon: /Mariotte|volume d’un espace/i, conso: /Surveiller son air|consommation/i, autonomie: /Surveiller son air|autonomie en air/i,
+    consec: /plongées (successives|consécutives)/i, remontee: /palier/i, n3narc: /narcose/i, nxmod: /\bMOD\b/, nxbest: /Pp ?O₂/ };
 })();

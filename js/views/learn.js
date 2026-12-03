@@ -75,7 +75,12 @@
     return hs.length >= 3 ? `<nav class="toc" aria-label="${t("lesson.toc")}"><span class="eyebrow">${t("lesson.toc")}</span><div class="toc-list">${hs.map((h, i) => `<button class="chip" data-toc="${i}">${u.esc(h)}</button>`).join("")}</div></nav>` : "";
   };
   /* Exemple pas à pas : un calcul tiré au hasard, avec la méthode. Jamais les chiffres du quiz. */
-  const exKeys = m => { const own = G.genKeys(m.id); return own.length ? own : (C.exampleGens && C.exampleGens[m.id] || []).filter(k => C.generators[k]); };
+  /* Un cours ne tire que des calculs qui relèvent de lui : les siens, ou un calcul « cousin » dont le texte du cours parle vraiment. */
+  const exKeys = m => {
+    const own = G.genKeys(m.id); if (own.length) return own;
+    const txt = ((m.essentiel || "") + " " + (m.approfondir || "")).replace(/<[^>]+>/g, " "), top = C.exampleTopics || {};
+    return (C.exampleGens && C.exampleGens[m.id] || []).filter(k => C.generators[k] && top[k] && top[k].test(txt));
+  };
   const exampleCard = m => exKeys(m).length ? `<section class="example-card" id="exbox" aria-live="polite"></section>` : "";
   function drawExample(m) {
     const box = u.$("#exbox"); if (!box) return;

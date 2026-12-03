@@ -128,6 +128,8 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
           await p.click(f + ' [data-situ-go="1"]'); const s1 = await p.$eval(f, e => e.dataset.i + "|" + e.querySelectorAll(".situ-step:not([hidden])").length + "|" + e.querySelector(".situ-trace").getAttribute("points").split(" ").length);
           for (let k = 1; k < n; k++) await p.click(f + ' [data-situ-go="1"]');
           ok(s1 === "1|1|2" && await p.$eval(f + " .situ-end", e => !e.hidden && e.querySelectorAll("li").length >= 2), "cours : mise en situation animée, étape par étape jusqu’à « ce qu’il faut retenir »"); }
+        await p.goto(URL + "#/lesson/d-bapteme"); await p.waitForSelector(".lesson-body", { timeout: 5000 }); await p.waitForTimeout(150);
+        ok(!(await p.$("#exbox")) && !(await p.$(".example-card")), "premier baptême : pas d’exemple de calcul hors sujet (encadré masqué)");
         await p.goto(URL + "#/lesson/mariotte"); ok(await p.waitForSelector("#exbox .ex-q", { state: "attached", timeout: 5000 }).then(() => true, () => false) && await p.$("details.sources"), "cours : exemple tiré au hasard et sources");
         const q1 = await p.textContent("#exbox .ex-q"); let changed = false;
         for (let i = 0; i < 6 && !changed; i++) { await p.click("#exnew"); await p.waitForTimeout(80); changed = (await p.textContent("#exbox .ex-q")) !== q1; }
