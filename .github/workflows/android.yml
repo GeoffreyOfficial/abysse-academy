@@ -69,6 +69,13 @@ jobs:
           cd android
           ./gradlew bundleRelease -PversionCode=${{ github.run_number }} -PversionName=${{ steps.v.outputs.name }}
 
+      - name: Vérifier l'absence d'identifiant publicitaire (AD_ID)
+        run: |
+          M=$(find android/app/build/intermediates -path '*merged_manifests/release*' -name AndroidManifest.xml | head -1)
+          echo "Manifeste fusionné : $M"
+          grep -o 'uses-permission[^>]*' "$M" || true
+          if grep -q 'permission.AD_ID' "$M"; then echo "AD_ID présente !"; exit 1; fi
+
       - name: Garder le bundle
         uses: actions/upload-artifact@v4
         with:
