@@ -70,6 +70,30 @@ section("Mises en situation (2.18)");
   });
 }
 
+section("Couverture et pertinence des mises en situation (2.45)");
+{
+  /* Aucun cours n'est volontairement sans mise en situation : même la réglementation
+     (n2/regles) et l'organisation (n4-orga, e2-orga) ont une scène concrète.
+     Un cours ne pourrait s'en passer que s'il figurait ici AVEC sa justification. */
+  const SANS_SITUATION = {};
+  C.modules.forEach(m => {
+    const n = C.situs.filter(s => s.m === m.id).length;
+    ok(n > 0 || SANS_SITUATION[m.id], m.id + " : ni mise en situation ni justification dans SANS_SITUATION");
+    ok(!(n > 0 && SANS_SITUATION[m.id]), m.id + " : a une mise en situation, retirer sa justification");
+  });
+  Object.keys(SANS_SITUATION).forEach(id => ok(C.byId[id] && SANS_SITUATION[id].length > 20, id + " : justification trop courte ou cours inconnu"));
+  /* Une situation doit parler du cours où elle est : mots en commun avec son texte (hors balises). */
+  const tok = h => new Set((String(h).replace(/<[^>]+>/g, " ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z]{5,}/g) || []));
+  C.situs.forEach(s => {
+    const m = C.byId[s.m], body = (m.essentiel + (m.approfondir || "")).replace(/<figure data-diagram="situ-[^"]+"><\/figure>/g, "");
+    const mt = tok(body + " " + m.title + " " + m.quiz.map(q => q.q).join(" ")), st = tok(s.title + " " + s.ctx + " " + s.steps.map(x => x.h + " " + x.p).join(" ") + " " + s.retenir.join(" "));
+    const common = [...st].filter(w => mt.has(w)).length;
+    ok(common >= 6 && common / st.size >= 0.2 || /^e2-situ-n1$/.test(s.id) && common >= 6, "situation " + s.id + " : trop peu liée au cours « " + m.title + " » (" + common + " mots communs)");
+  });
+  /* 2e situation pour les sujets distincts que la première ne montre pas. */
+  ["n2-accidents-poumons", "n2-materiel-gilet", "n2-mariotte-autonomie", "n2-environnement-pique", "n2-ordi-panne", "n2-deco-altitude", "n3-situ-derivante"].forEach(id => ok(C.situById[id], id + " : situation complémentaire absente"));
+}
+
 section("QCM sans indice (2.2.4)");
 {
   /* Une question ne doit pas se deviner sans rien connaître : la bonne
