@@ -13229,7 +13229,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.43.1";
+  AA.VERSION = "2.43.2";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -15470,6 +15470,7 @@ AA.content.mixEN = (id, q, ch, e) => {
   sy.errKind = () => {
     const e = st.err || "";
     if (/network|gis|abort|failed to fetch|unable to resolve|timed out|unreachable/i.test(e) && !/^(init|login): .*(credential|developer|oauth)/i.test(e)) return "network";
+    if (/reauth|\[16\]|no credential|not configured|developer|28444|\[10\]/i.test(e)) return "config";
     if (/user cancel|cancell?ed|\[?12501\]?|popup|access_denied|consent|interaction|activity|closed/i.test(e)) return "cancel";
     if (/timeout/i.test(e)) return "timeout";
     if (/no credential|not configured|developer|28444|\[10\]|reauth|\[16\]|oauth|noaccess|invalid.*client|unauthorized|not set up|sha-?1|webclientid|unknown|config|plugin|^init:/i.test(e)) return "config";
@@ -28818,7 +28819,7 @@ AA.i18n.add("fr", {
   "bk.snapT": "Copies de secours", "bk.snapS": "Une copie par jour (5 jours), plus une copie juste avant chaque fusion avec le Drive, import, restauration ou réinitialisation. Gardées sur cet appareil.", "bk.noSnap": "La première copie sera faite aujourd’hui.",
   "set.installedPlay": "Appli du Play Store installée", "set.installedOther": "Appli du Play Store déjà installée", "set.installPlayS": "Tu utilises l’appli du Play Store : elle marche sans connexion. Pour ne rien perdre, connecte Google Drive dans Sauvegarde : le même fichier sert au site web, tu peux donc utiliser les deux.",
   "bk.snap_reset": "Avant réinitialisation", "bk.snap_sync": "Avant synchro Drive", "bk.snap_restore": "Avant restauration", "bk.snap_import": "Avant import",
-  "bk.errT": "La connexion à Google a échoué", "bk.errCode": "Code d’erreur", "bk.err_cancel": "La fenêtre Google a été fermée ou refusée. Touche « Connecter » et accepte l’accès à ton Drive.", "bk.err_timeout": "Google n’a pas répondu à temps. Réessaie ; si ça recommence, redémarre l’appli.", "bk.err_network": "Pas de connexion à Internet. Réessaie quand tu es en ligne.", "bk.err_config": "Google ne reconnaît pas cette appli ou ne trouve aucun compte utilisable. Vérifie qu’un compte Google est ajouté sur le téléphone, puis envoie-moi le code ci-dessous.", "bk.err_other": "Une erreur inattendue est survenue. Envoie-moi le code ci-dessous.", "bk.err_format": "Le fichier du Drive est illisible. Rien n’a été écrasé. Exporte ta sauvegarde à la main (Envoyer) en attendant.",
+  "bk.errT": "La connexion à Google a échoué", "bk.errCode": "Code d’erreur", "bk.err_cancel": "La fenêtre Google a été fermée ou refusée. Touche « Connecter » et accepte l’accès à ton Drive.", "bk.err_timeout": "Google n’a pas répondu à temps. Réessaie ; si ça recommence, redémarre l’appli.", "bk.err_network": "Pas de connexion à Internet. Réessaie quand tu es en ligne.", "bk.err_config": "Google refuse la connexion de cette appli (compte non reconnu ou appli non autorisée côté Google Cloud). Ta progression reste sur le téléphone. Envoie-moi le code ci-dessous.", "bk.err_other": "Une erreur inattendue est survenue. Envoie-moi le code ci-dessous.", "bk.err_format": "Le fichier du Drive est illisible. Rien n’a été écrasé. Exporte ta sauvegarde à la main (Envoyer) en attendant.",
   "bk.errFormat": "Le fichier du Drive est illisible. Rien n’a été écrasé. Exporte ta sauvegarde à la main (Envoyer) en attendant.", "bk.errConfig": "Google refuse la connexion depuis cette appli. Ta progression reste sur le téléphone ; utilise l’export en fichier en attendant.",
   "bk.restore": "Restaurer", "bk.restoreQ": "Revenir à cette copie ? La progression actuelle sera remplacée.",
   "prof.backupS": "Drive, transfert, copies", "set.backupS": "Synchro Google Drive, transfert, copies de secours",

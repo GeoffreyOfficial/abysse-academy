@@ -166,6 +166,7 @@
   sy.errKind = () => {
     const e = st.err || "";
     if (/network|gis|abort|failed to fetch|unable to resolve|timed out|unreachable/i.test(e) && !/^(init|login): .*(credential|developer|oauth)/i.test(e)) return "network";
+    if (/reauth|\[16\]|no credential|not configured|developer|28444|\[10\]/i.test(e)) return "config";
     if (/user cancel|cancell?ed|\[?12501\]?|popup|access_denied|consent|interaction|activity|closed/i.test(e)) return "cancel";
     if (/timeout/i.test(e)) return "timeout";
     if (/no credential|not configured|developer|28444|\[10\]|reauth|\[16\]|oauth|noaccess|invalid.*client|unauthorized|not set up|sha-?1|webclientid|unknown|config|plugin|^init:/i.test(e)) return "config";
