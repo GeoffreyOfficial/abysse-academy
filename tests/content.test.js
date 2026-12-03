@@ -417,5 +417,30 @@ const used = new Set();
 (function walk(d) { fs.readdirSync(d).forEach(f => { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (p.endsWith(".js")) { const s = fs.readFileSync(p, "utf8"); for (const m of s.matchAll(/\bt\("([a-zA-Z0-9_.\-]+)"/g)) if (!m[1].endsWith(".")) used.add(m[1]); } }); })(path.join(ROOT, "js"));
 used.forEach(k => ok(AA.i18n.raw(k) != null, `texte « ${k} » manquant dans locales/fr.js`));
 
+/* 2.43.4 : le texte « Pour aller plus loin » de l'onglet Approfondir parle du bon niveau (FR et EN). */
+section("Introduction de l’Approfondir selon le niveau");
+{
+  const LV = { decouverte: /Découverte|Discovery/, n1: /\bN1\b/, n2: /\bN2\b/, rifap: /RIFAP/, nitrox: /Nitrox/, n3: /\bN3\b/, e1: /\bE1\b/, n4: /\bN4\b/, e2: /\bE2\b/ };
+  const SELF = { decouverte: 0, n1: 1, n2: 2, n3: 3, n4: 4 };
+  const lang0 = AA.i18n.lang;
+  ["fr", "en"].forEach(lg => {
+    AA.i18n.lang = lg;
+    C.worlds.filter(w => !w.soon && C.inWorld(w.id).length).forEach(w => {
+      const key = w.id === "n2" ? "lesson.deepIntroS" : "lesson.deepIntroS." + w.id;
+      const txt = AA.i18n.raw(key);
+      ok(typeof txt === "string" && txt.length > 40, `${lg} · ${w.id} : texte « ${key} » manquant`);
+      if (typeof txt !== "string") return;
+      ok(LV[w.id] && LV[w.id].test(txt), `${lg} · ${w.id} : le texte ne nomme pas son propre niveau`);
+      /* Pas de brevet d'un autre niveau présenté comme l'examen ou le programme du cours. */
+      Object.keys(SELF).forEach(o => { if (o !== w.id && /^(?:N[1-4])$/.test(o.toUpperCase())) ok(!new RegExp("(écrit|programme|exam|syllabus)\\s+" + o.toUpperCase() + "\\b|" + o.toUpperCase() + "\\s+(written|syllabus)").test(txt), `${lg} · ${w.id} : parle de l’écrit ou du programme ${o.toUpperCase()}`); });
+    });
+    /* Le texte générique (monde sans texte propre) ne doit plus exister seul pour un autre monde que N2. */
+    ok(/N2/.test(AA.i18n.raw("lesson.deepIntroS")), `${lg} · le texte générique est celui du N2`);
+  });
+  AA.i18n.lang = lang0;
+  const learn = fs.readFileSync(path.join(ROOT, "js/views/learn.js"), "utf8");
+  ok(/lesson\.deepIntroS\." \+ m\.world/.test(learn), "learn.js choisit le texte selon le monde du cours");
+}
+
 console.log(`\n${checks} vérifications, ${fails} échec(s).`);
 process.exit(fails ? 1 : 0);

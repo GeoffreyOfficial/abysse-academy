@@ -13229,7 +13229,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.43.3";
+  AA.VERSION = "2.43.4";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -15987,7 +15987,7 @@ AA.content.mixEN = (id, q, ch, e) => {
       let body = "";
       const tail = `${AA.sourcesHtml(m)}<div class="row lesson-tools">${AA.reportBtn(`data-rep="${tab}"`)}</div>`;
       if (tab === "essentiel") body = `${toc(m.essentiel)}${m.diagram && C.diagrams[m.diagram] ? C.diagrams[m.diagram]() : ""}<div class="prose">${m.essentiel}</div>${exampleCard(m)}${readBtn("e", read.e)}${tail}`;
-      else if (tab === "approfondir") body = m.approfondir ? `<p class="callout"><span class="eyebrow">${t("lesson.deepIntro")}</span>${t("lesson.deepIntroS")}</p>${toc(m.approfondir)}<div class="prose">${m.approfondir}</div>${exampleCard(m)}${readBtn("a", read.a)}${tail}` : AA.ui.empty("layers", t("lesson.noDeepT"), t("lesson.noDeepS"));
+      else if (tab === "approfondir") body = m.approfondir ? `<p class="callout"><span class="eyebrow">${t("lesson.deepIntro")}</span>${AA.i18n.raw("lesson.deepIntroS." + m.world) != null ? t("lesson.deepIntroS." + m.world) : t("lesson.deepIntroS")}</p>${toc(m.approfondir)}<div class="prose">${m.approfondir}</div>${exampleCard(m)}${readBtn("a", read.a)}${tail}` : AA.ui.empty("layers", t("lesson.noDeepT"), t("lesson.noDeepS"));
       else if (tab === "memo") body = m.memo.length ? `<div class="memo">${m.memo.map(([a, b]) => `<div><b>${u.esc(a)}</b><span class="muted">${u.esc(b)}</span></div>`).join("")}</div><div class="row fic-link"><a class="btn ghost sm" href="#/fiches/${m.world}/${m.id}">${AA.icon("download")} ${t("fic.printOne")}</a><a class="btn ghost sm" href="#/fiches/${m.world}">${t("fic.printWorld")}</a></div>
           <p class="small muted" style="margin-top:var(--sp-4)">${t("lesson.memoHint")}</p><a class="btn ghost block" href="#/flash/${m.id}">${AA.icon("cards")} ${t("lesson.memoCards")}</a>` : AA.ui.empty("bulb", t("lesson.noMemoT"), "");
       else body = `<p class="muted">${t("lesson.coachIntro")}</p>
@@ -28582,6 +28582,14 @@ AA.i18n.add("fr", {
   "lesson.deep": "Approfondir",
   "lesson.deepIntro": "Pour aller plus loin",
   "lesson.deepIntroS": "Ce qui suit dépasse parfois l’écrit N2. C’est ce qui t’aidera à comprendre, à répondre aux questions pièges et à préparer la suite (N3, initiateur).",
+  "lesson.deepIntroS.decouverte": "Ce qui suit va un peu plus loin que la Découverte. C’est ce qui t’aidera à comprendre ce que ton corps et ton matériel font sous l’eau et à préparer la suite (N1).",
+  "lesson.deepIntroS.n1": "Ce qui suit dépasse parfois l’écrit N1. C’est ce qui t’aidera à comprendre, à répondre aux questions pièges et à préparer la suite (N2).",
+  "lesson.deepIntroS.rifap": "Ce qui suit dépasse parfois le programme RIFAP. C’est ce qui t’aidera à comprendre tes gestes, à répondre aux questions pièges et à garder les bons réflexes le jour où il faudra agir.",
+  "lesson.deepIntroS.nitrox": "Ce qui suit dépasse parfois le programme Nitrox. C’est ce qui t’aidera à comprendre tes calculs, à répondre aux questions pièges et à préparer la suite (Nitrox confirmé, N3).",
+  "lesson.deepIntroS.n3": "Ce qui suit dépasse parfois le programme N3. C’est ce qui t’aidera à comprendre, à répondre aux questions pièges et à préparer la suite (N4, initiateur).",
+  "lesson.deepIntroS.e1": "Ce qui suit dépasse parfois le programme initiateur (E1). C’est ce qui t’aidera à comprendre ce que tu enseignes, à répondre aux questions pièges et à préparer la suite (E2).",
+  "lesson.deepIntroS.n4": "Ce qui suit dépasse parfois le programme N4 (guide de palanquée). C’est ce qui t’aidera à comprendre, à répondre aux questions pièges et à préparer la suite (initiateur E1, puis E2).",
+  "lesson.deepIntroS.e2": "Ce qui suit dépasse parfois le programme E2. C’est ce qui t’aidera à comprendre ce que tu enseignes, à répondre aux questions pièges et à préparer la suite (moniteur).",
   "lesson.noDeepT": "Pas encore de partie « Approfondir »", "lesson.noDeepS": "Elle arrivera avec une prochaine mise à jour.",
   "lesson.noMemoT": "Pas encore de fiche mémo",
   "lesson.memoHint": "Relis ces points juste avant de dormir ou avant l’examen : quelques minutes suffisent.",
@@ -29511,6 +29519,14 @@ AA.i18n.add("en", {
   "lesson.deep": "Go deeper",
   "lesson.deepIntro": "To go further",
   "lesson.deepIntroS": "What follows sometimes goes beyond the N2 written exam. It will help you understand, answer trick questions and prepare for what comes next (N3, instructor).",
+  "lesson.deepIntroS.decouverte": "What follows goes a little beyond the Discovery course. It will help you understand what your body and gear do underwater and prepare for what comes next (N1).",
+  "lesson.deepIntroS.n1": "What follows sometimes goes beyond the N1 written exam. It will help you understand, answer trick questions and prepare for what comes next (N2).",
+  "lesson.deepIntroS.rifap": "What follows sometimes goes beyond the RIFAP syllabus. It will help you understand your actions, answer trick questions and keep the right reflexes on the day you have to act.",
+  "lesson.deepIntroS.nitrox": "What follows sometimes goes beyond the Nitrox syllabus. It will help you understand your calculations, answer trick questions and prepare for what comes next (Advanced Nitrox, N3).",
+  "lesson.deepIntroS.n3": "What follows sometimes goes beyond the N3 syllabus. It will help you understand, answer trick questions and prepare for what comes next (N4, instructor).",
+  "lesson.deepIntroS.e1": "What follows sometimes goes beyond the E1 (initiator) syllabus. It will help you understand what you teach, answer trick questions and prepare for what comes next (E2).",
+  "lesson.deepIntroS.n4": "What follows sometimes goes beyond the N4 (dive guide) syllabus. It will help you understand, answer trick questions and prepare for what comes next (initiator E1, then E2).",
+  "lesson.deepIntroS.e2": "What follows sometimes goes beyond the E2 syllabus. It will help you understand what you teach, answer trick questions and prepare for what comes next (instructor).",
   "lesson.noDeepT": "No “Go deeper” section yet", "lesson.noDeepS": "It will arrive with a future update.",
   "lesson.noMemoT": "No key-points sheet yet",
   "lesson.memoHint": "Re-read these points just before bed or before the exam: a few minutes is enough.",
