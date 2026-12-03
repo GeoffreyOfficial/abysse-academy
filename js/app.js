@@ -36,6 +36,7 @@
     AA.game.checkBadges();
     AA.store.loadAsync().then(changed => { AA.S.profile.lang = AA.i18n.lang; if (changed) { AA.ui.applyTheme(); AA.a11y.apply(); AA.router.refresh(); } AA.sync.init(); });
     AA.pwa.init();
+    AA.maj && AA.maj.init();
     /* Indicateur hors ligne discret. */
     const net = () => document.documentElement.classList.toggle("offline", !navigator.onLine);
     addEventListener("online", net); addEventListener("offline", net); net();

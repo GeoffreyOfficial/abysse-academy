@@ -217,6 +217,8 @@ AA.i18n.add("fr", {
   /* Notifications */
   "toast.level": "Niveau {l} !", "toast.rank": "Rang : {rank}", "toast.newRank": "Nouveau rang : {rank} !", "toast.badge": "Trophée : {name}",
   "toast.combo": "Combo ×{n} !", "toast.comboS": "Bonus d’XP à chaque bonne réponse",
+  "maj.newT": "Nouvelle version disponible", "maj.newS": "Une mise à jour d’Abysse Academy est prête sur le Play Store.", "maj.update": "Mettre à jour", "maj.later": "Plus tard",
+  "maj.loadT": "Téléchargement…", "maj.loadS": "Tu peux continuer à jouer, la mise à jour se prépare.", "maj.readyT": "Mise à jour prête", "maj.readyS": "Redémarre l’appli pour l’installer.", "maj.restart": "Redémarrer",
   "pwa.updateT": "Nouvelle version", "pwa.updateS": "Touche ici pour la charger."
 });
 

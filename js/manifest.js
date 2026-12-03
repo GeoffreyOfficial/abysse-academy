@@ -20,7 +20,7 @@ var AA_FILES = {
     "js/core/ns.js", "js/core/i18n.js", "js/core/store.js", "js/core/content.js", "js/core/vrai-faux.js", "js/ui/icons.js",
     "js/ui/creatures.js", "js/ui/avatar.js", "js/ui/reset.js", "js/core/a11y.js", "js/core/fx.js", "js/ui/scene.js",
     "js/ui/gestures.js", "js/core/game.js", "js/core/path.js", "js/core/router.js", "js/ui/ui.js", "js/core/pwa.js",
-    "js/core/sync.js",
+    "js/core/sync.js", "js/core/maj-android.js",
     // Écrans (un fichier par écran ou par fonction ; les derniers complètent ou remplacent les premiers)
     "js/views/home.js", "js/views/learn.js", "js/views/quiz.js", "js/views/train.js", "js/views/lab.js",
     "js/views/profile.js", "js/views/aquarium.js", "js/views/aventures.js", "js/views/recherche-base.js",

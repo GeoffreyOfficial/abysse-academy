@@ -524,6 +524,10 @@ html:not(.ready) .shell{opacity:0}
 @media (max-width:430px){.topbar .pill.cd{display:none}}
 .diagram .d-text{font-size:14px} .diagram .d-strong{font-size:15px}
 .diagram [class^="t-"],.diagram [class*=" t-"]{font-size:14px}
+/* Appli Android : bannière « Nouvelle version disponible » (discrète, non bloquante) */
+.maj-bandeau{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:79;width:max-content;max-width:calc(100% - 24px);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:flex-end;padding:8px 12px 8px 8px;border-radius:var(--r-lg);background:var(--surface-2);border:1px solid var(--gold);box-shadow:var(--shadow);animation:toastIn .35s var(--ease)}
+.maj-bandeau .medal{width:34px;height:34px;flex:0 0 auto} .maj-bandeau .medal svg{width:18px;height:18px}
+.maj-bandeau .maj-txt{flex:1 1 150px;min-width:0} .maj-bandeau b{display:block;color:var(--gold);font:700 var(--fs-md) var(--font-display)} .maj-bandeau .maj-txt span{font-size:var(--fs-sm);color:var(--ink-2)}
 
 /* css/mise-en-page-adaptative.css */
 /* =====================================================================
@@ -13225,7 +13229,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.42.3";
+  AA.VERSION = "2.43.0";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -15473,6 +15477,88 @@ AA.content.mixEN = (id, q, ch, e) => {
     if (sy.canAuto()) sy.now(false);
     AA.store.onSave(fromSync => { if (fromSync === true || !sy.canAuto()) return; clearTimeout(tm); tm = setTimeout(() => sy.now(false), 20000); });
     document.addEventListener("visibilitychange", () => { if (document.hidden && sy.canAuto()) { clearTimeout(tm); sy.now(false); } else if (!document.hidden && sy.canAuto() && Date.now() - (st.last || 0) > 60e3) sy.now(false); });
+  };
+})();
+
+/* js/core/maj-android.js */
+/* =====================================================================
+   Abysse Academy · appli Android : signale une version plus récente sur le Play Store
+   (API Google Play « In-App Updates », plugin Capacitor AppUpdate).
+   - Uniquement dans l'appli Android (AA.native) : jamais sur le site ni la PWA.
+   - Bannière discrète et non bloquante, jamais pendant un quiz, un combat ou une aventure.
+   - « Mettre à jour » : mise à jour flexible (téléchargée en arrière-plan), puis « Redémarrer ».
+   - Si l'API n'est pas disponible pour cette mise à jour : ouverture de la fiche Play Store.
+   - « Plus tard » : la bannière revient au plus tôt 3 jours après, ou pour une version encore plus récente.
+   - Aucun identifiant publicitaire, aucune donnée envoyée : tout passe par Google Play.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, u = AA.u, t = AA.t;
+  const maj = (AA.maj = {});
+  const KEY = "aa.majAndroid", PAUSE = 3 * 864e5, RECHECK = 6 * 36e5;
+  let info = null, banner = null, started = false, last = 0;
+
+  const plugin = () => AA.native && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AppUpdate;
+  const mem = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } };
+  const keep = o => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
+  const verOf = i => String((i && i.availableVersionCode) || "");
+
+  maj.hide = () => { if (banner) { banner.remove(); banner = null; } };
+  const show = (state, onGo) => {
+    maj.hide();
+    const ready = state === "ready", busyDl = state === "loading";
+    const d = (banner = document.createElement("div"));
+    d.className = "maj-bandeau"; d.setAttribute("role", "status");
+    d.innerHTML = `<span class="medal">${AA.icon(ready ? "check" : "sparkle")}</span>
+      <div class="maj-txt"><b>${u.esc(t(ready ? "maj.readyT" : busyDl ? "maj.loadT" : "maj.newT"))}</b><span>${u.esc(t(ready ? "maj.readyS" : busyDl ? "maj.loadS" : "maj.newS"))}</span></div>
+      ${busyDl ? "" : `<button class="btn gold sm" id="majGo">${u.esc(t(ready ? "maj.restart" : "maj.update"))}</button>`}
+      ${ready || busyDl ? "" : `<button class="btn ghost sm" id="majLater">${u.esc(t("maj.later"))}</button>`}`;
+    document.body.appendChild(d);
+    const go = d.querySelector("#majGo"), later = d.querySelector("#majLater");
+    if (go) go.onclick = onGo;
+    if (later) later.onclick = () => { keep({ v: verOf(info), at: Date.now() }); maj.hide(); };
+  };
+
+  const restart = () => { try { plugin().completeFlexibleUpdate(); } catch (e) {} };
+  const store = () => { const P = plugin(); P && P.openAppStore().catch(() => {}); maj.hide(); };
+  const start = async () => {
+    const P = plugin(); if (!P) return;
+    if (!info || !info.flexibleUpdateAllowed) { store(); return; }
+    show("loading");
+    try {
+      const r = await P.startFlexibleUpdate();
+      /* 1 = refusé dans la fenêtre de Google ; 2 = échec : on garde la bannière pour réessayer. */
+      if (r && r.code === 1) { keep({ v: verOf(info), at: Date.now() }); maj.hide(); }
+      else if (r && r.code === 2) show("new", store);
+    } catch (e) { show("new", store); }
+  };
+
+  const check = async () => {
+    const P = plugin(); if (!P) return;
+    last = Date.now();
+    /* Ne jamais couper une activité : on attend un moment calme. */
+    if (AA.fx && AA.fx.busy && AA.fx.busy()) { setTimeout(check, 25e3); return; }
+    try {
+      info = await P.getAppUpdateInfo();
+      if (info.installStatus === 11) { show("ready", restart); return; }              // déjà téléchargée
+      if (info.updateAvailability !== 2 && info.updateAvailability !== 3) { maj.hide(); return; }
+      const m = mem();
+      if (m.v === verOf(info) && Date.now() - (m.at || 0) < PAUSE) return;
+      show("new", start);
+    } catch (e) { /* appli installée hors Play Store, Play indisponible ou hors ligne : silence */ }
+  };
+
+  maj.init = () => {
+    if (started || !plugin()) return; started = true;
+    try {
+      plugin().addListener("onFlexibleUpdateStateChange", s => {
+        if (!s) return;
+        if (s.installStatus === 11) show("ready", restart);
+        else if (s.installStatus === 5 || s.installStatus === 6) check();
+      });
+    } catch (e) {}
+    setTimeout(check, 6e3);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - last > RECHECK) check(); });
   };
 })();
 
@@ -28629,6 +28715,8 @@ AA.i18n.add("fr", {
   /* Notifications */
   "toast.level": "Niveau {l} !", "toast.rank": "Rang : {rank}", "toast.newRank": "Nouveau rang : {rank} !", "toast.badge": "Trophée : {name}",
   "toast.combo": "Combo ×{n} !", "toast.comboS": "Bonus d’XP à chaque bonne réponse",
+  "maj.newT": "Nouvelle version disponible", "maj.newS": "Une mise à jour d’Abysse Academy est prête sur le Play Store.", "maj.update": "Mettre à jour", "maj.later": "Plus tard",
+  "maj.loadT": "Téléchargement…", "maj.loadS": "Tu peux continuer à jouer, la mise à jour se prépare.", "maj.readyT": "Mise à jour prête", "maj.readyS": "Redémarre l’appli pour l’installer.", "maj.restart": "Redémarrer",
   "pwa.updateT": "Nouvelle version", "pwa.updateS": "Touche ici pour la charger."
 });
 
@@ -29555,6 +29643,8 @@ AA.i18n.add("en", {
   /* Notifications */
   "toast.level": "Level {l}!", "toast.rank": "Rank: {rank}", "toast.newRank": "New rank: {rank}!", "toast.badge": "Trophy: {name}",
   "toast.combo": "Combo ×{n}!", "toast.comboS": "XP bonus on every correct answer",
+  "maj.newT": "New version available", "maj.newS": "An Abysse Academy update is ready on the Play Store.", "maj.update": "Update", "maj.later": "Later",
+  "maj.loadT": "Downloading…", "maj.loadS": "Keep playing, the update is getting ready.", "maj.readyT": "Update ready", "maj.readyS": "Restart the app to install it.", "maj.restart": "Restart",
   "pwa.updateT": "New version", "pwa.updateS": "Tap here to load it."
 });
 
@@ -46063,6 +46153,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
     AA.game.checkBadges();
     AA.store.loadAsync().then(changed => { AA.S.profile.lang = AA.i18n.lang; if (changed) { AA.ui.applyTheme(); AA.a11y.apply(); AA.router.refresh(); } AA.sync.init(); });
     AA.pwa.init();
+    AA.maj && AA.maj.init();
     /* Indicateur hors ligne discret. */
     const net = () => document.documentElement.classList.toggle("offline", !navigator.onLine);
     addEventListener("online", net); addEventListener("offline", net); net();

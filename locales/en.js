@@ -220,6 +220,8 @@ AA.i18n.add("en", {
   /* Notifications */
   "toast.level": "Level {l}!", "toast.rank": "Rank: {rank}", "toast.newRank": "New rank: {rank}!", "toast.badge": "Trophy: {name}",
   "toast.combo": "Combo ×{n}!", "toast.comboS": "XP bonus on every correct answer",
+  "maj.newT": "New version available", "maj.newS": "An Abysse Academy update is ready on the Play Store.", "maj.update": "Update", "maj.later": "Later",
+  "maj.loadT": "Downloading…", "maj.loadS": "Keep playing, the update is getting ready.", "maj.readyT": "Update ready", "maj.readyS": "Restart the app to install it.", "maj.restart": "Restart",
   "pwa.updateT": "New version", "pwa.updateS": "Tap here to load it."
 });
 
