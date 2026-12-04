@@ -76,7 +76,7 @@ let fails = 0; const ok = (c, m) => { if (c) console.log("  ✓ " + m); else { f
     ok(await vis("#a11y [data-ts]") && !await vis("#cvd") && await vis("details.ms-adv"), "Complet : Réglages replie l'avancé (taille du texte reste visible)");
     await openAdv();
     ok(await vis("#cvd") && await vis("#hap") && await vis(".danger-zone"), "Complet : l'avancé s'ouvre, rien n'est perdu");
-    ok(!await vis('a.linkcard[href="#/backup"]') && !await vis("#valider"), "Réglages : sauvegarde, sources et signalements ne sont plus en double de Profil");
+    ok(await vis('a.linkcard[href="#/backup"]') && !await vis("#valider"), "Réglages : la sauvegarde reste visible, sources et signalements ne sont plus en double de Profil");
 
     /* ---- Simple ---- */
     await setMode("simple"); await p.waitForTimeout(300);

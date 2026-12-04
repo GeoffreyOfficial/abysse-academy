@@ -53,8 +53,7 @@
     '.tile[data-t="club"]',                                                  /* Profil : le duel est dans Jeux */
     '.tu-mod > a.btn.ghost.sm[href^="#/lesson/"]',                           /* Progrès : le titre du cours est déjà le lien */
     '.gx-jump [data-gxj="gxMore"]',                                          /* Jeux : « Aventures » et l'aquarium ont déjà leur place */
-    '#valider',                                                              /* Réglages : sources et signalements sont dans Profil › Support */
-    'a.linkcard[href="#/backup"]'                                            /* Réglages : Profil et l'accueil proposent la sauvegarde */
+    '#valider'                                                               /* Réglages : sources et signalements sont dans Profil › Support (la carte Sauvegarde reste visible dans Réglages, 2.48.3) */
   ];
   const dups = v => {
     const out = new Set(); DUPS.forEach(s => v.querySelectorAll(s).forEach(e => out.add(e)));

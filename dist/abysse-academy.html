@@ -13482,7 +13482,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.48.2";
+  AA.VERSION = "2.48.3";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -29039,8 +29039,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     '.tile[data-t="club"]',                                                  /* Profil : le duel est dans Jeux */
     '.tu-mod > a.btn.ghost.sm[href^="#/lesson/"]',                           /* Progrès : le titre du cours est déjà le lien */
     '.gx-jump [data-gxj="gxMore"]',                                          /* Jeux : « Aventures » et l'aquarium ont déjà leur place */
-    '#valider',                                                              /* Réglages : sources et signalements sont dans Profil › Support */
-    'a.linkcard[href="#/backup"]'                                            /* Réglages : Profil et l'accueil proposent la sauvegarde */
+    '#valider'                                                               /* Réglages : sources et signalements sont dans Profil › Support (la carte Sauvegarde reste visible dans Réglages, 2.48.3) */
   ];
   const dups = v => {
     const out = new Set(); DUPS.forEach(s => v.querySelectorAll(s).forEach(e => out.add(e)));
