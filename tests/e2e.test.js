@@ -819,6 +819,22 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(await p.evaluate(() => document.querySelector(".pagehead a.closebtn").getAttribute("href") === "#/home"), "Quêtes ouvertes depuis l’accueil : le retour mène à l’accueil");
         await p.goto(URL + "#/jeux"); await p.waitForSelector(".g29-tiles", { state: "attached", timeout: 5000 }); await p.evaluate(() => { location.hash = "#/quests"; }); await p.waitForFunction(() => AA.router.name === "quests", null, { timeout: 5000 });
         ok(await p.evaluate(() => document.querySelector(".pagehead a.closebtn").getAttribute("href") === "#/jeux"), "Quêtes ouvertes depuis Jeux : le retour mène à Jeux");
+        /* Retour à l'écran d'origine après une série (2.49.0) */
+        { const finish = async () => { for (let i = 0; i < 12 && !(await p.$(".result")); i++) { const a = await p.evaluate(() => { const it = AA.ctx.items[AA.ctx.idx]; return it ? it.q.a : 0; }); const c = await p.$(`.choice[data-ci="${a}"]`); if (c) await c.click(); await p.waitForTimeout(60); const n = await p.$("#nextq"); if (n) await n.click(); await p.waitForTimeout(60); } };
+          const run = async (from, label) => {
+            await p.goto(URL + "#/" + from); await p.waitForTimeout(250);
+            await p.evaluate(() => { const qs = AA.content.questions.filter(q => !q.gen && !q.steps && q.c && q.c.length >= 3).slice(0, 3); AA.quiz.start("errors", qs, { title: "t", back: "home" }); });
+            await p.waitForFunction(() => AA.router.name === "quiz" && AA.ctx && AA.ctx.items, null, { timeout: 4000 });
+            ok(await p.evaluate(f => AA.ctx.back === f, from), label + " : l’origine est mémorisée au lancement");
+            await finish();
+            ok(await p.evaluate(f => { const a = [...document.querySelectorAll(".result a.btn.ghost")].pop(); return !!a && a.getAttribute("href") === "#/" + f; }, from), label + " : « Continuer » revient à l’écran d’origine");
+            ok(await p.evaluate(() => { const b = document.getElementById("again"); b.click(); return true; }) && await p.waitForFunction(f => AA.ctx && AA.ctx.back === f, from, { timeout: 4000 }).then(() => true, () => false), label + " : « Rejouer » garde l’origine"); await finish(); };
+          await run("progres", "Progrès"); await run("train", "Entraîner"); await run("home", "Accueil"); await run("quests", "Quêtes"); }
+        { const sid = await p.evaluate(() => (AA.content.stories || AA.content.adventures || [])[0].id), go = async h => { await p.evaluate(h => { location.hash = h; }, h); await p.waitForTimeout(450); };
+          await go("#/quests"); await go("#/story/" + sid); await p.click('#view .pagehead a.closebtn'); await p.waitForTimeout(400);
+          ok(await p.evaluate(() => AA.router.name === "quests"), "aventure ouverte depuis les Quêtes : la flèche retour revient aux Quêtes");
+          await go("#/progres"); await go("#/boss/" + await p.evaluate(() => AA.game.goalWorld()));
+          ok(await p.evaluate(() => !!document.querySelector('a.btn.ghost[href="#/progres"]')), "boss ouvert depuis Progrès : « Fuir » revient à Progrès"); }
         { const lbl = async (r, sel) => { await p.goto(URL + "#/" + r); await p.waitForSelector(sel, { state: "attached", timeout: 5000 }); return p.evaluate(s => document.querySelector(s).textContent, sel); };
           const a = await lbl("train", ".gm-entry"), h = await lbl("home", ".gx-home");
           ok(!/récupérer/i.test(a + h) && !(await p.$(".gx-claim")) && await p.evaluate(() => AA.game.claimable() === 0), "carte Jeux : plus de « récompenses à récupérer » (l’XP est créditée toute seule, 2.38.0)"); }

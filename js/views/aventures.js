@@ -447,7 +447,7 @@
           : conseq ? `<button class="btn warn block" id="stnext" style="margin-top:var(--sp-3)">${t("story.conseq")} ${AA.icon("next")}</button>` : `<p class="small muted center">${t("story.retry")}</p>`}`;
     }
     const role = (C.awRoles || {})[s.roleK];
-    el.innerHTML = `<div class="pagehead"><a class="closebtn" href="#/story" aria-label="${t("nav.back")}">${AA.icon("back")}</a><span class="eyebrow grow">${esc(s.title)} · ${n.ev ? t("aw2.rare") : n.alt ? t("story.alt") : t("story.step", { n: Math.min(stepN, total), tot: total })}</span>
+    el.innerHTML = `<div class="pagehead"><a class="closebtn" href="#/${AA.router.origin("story")}" aria-label="${t("nav.back")}">${AA.icon("back")}</a><span class="eyebrow grow">${esc(s.title)} · ${n.ev ? t("aw2.rare") : n.alt ? t("story.alt") : t("story.step", { n: Math.min(stepN, total), tot: total })}</span>
         <span class="chip">${AA.icon("gauge")} ${n.depth ? "−" + n.depth + " m" : t("story.surface")}</span>${AA.a11y.button("#stx", t("a11y.listen"))}</div>
       <div class="st-prog" aria-hidden="true"><i style="width:${Math.round(Math.min(1, c.steps / total) * 100)}%"></i></div>
       ${phaseBar(s, c)}

@@ -13540,7 +13540,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.49.0";
+  AA.VERSION = "2.49.1";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -15371,6 +15371,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     else if (replace) { history.replaceState(null, "", url); stack[stack.length - 1] = url; R.render("tab"); }
     else location.hash = url;
   };
+  R.prevHash = () => stack[stack.length - 2] || "";
   R.back = fallback => { if (history.length > 1 && R.prev) history.back(); else R.go(fallback || "home"); };
   /* Sens de navigation (pour l'animation) : retour si l'on revient à l'écran précédent. */
   const stack = [];
@@ -16967,7 +16968,7 @@ AA.content.mixEN = (id, q, ch, e) => {
       ${extra}
       <div class="stack"><button class="btn block" id="again">${AA.icon("refresh")} ${t(c.mode === "module" ? "result.redive" : "result.again")}</button>
       ${m ? `<a class="btn ghost block" href="#/lesson/${m.id}">${AA.icon("book")} ${t("result.reread")}</a>` : ""}
-      <a class="btn ghost block" href="#/${c.mode === "module" ? "map/" + (m ? m.world : "") : c.back || "home"}">${t("result.continue")}</a></div></section>
+      <a class="btn ghost block" href="#/${c.back && c.back !== "home" ? c.back : c.mode === "module" ? "map/" + (m ? m.world : "") : "home"}">${t("result.continue")}</a></div></section>
       ${c.answers.length ? `<div class="section-title"><h3>${t("result.review")}</h3><span class="muted small sec-note">${t("result.reviewHint")}</span></div>
       <div class="review">${c.answers.filter(a => !a.card).map(a => `<div class="rv ${a.ok ? "ok" : ""}"><b>${u.esc(a.q.q)}</b>
         ${Q.rvBody ? Q.rvBody(a) : `<span class="small">${a.ok ? t("result.yours") + " " + Q.yours(a) + " ✓" : (a.picked < 0 ? t("quiz.dkYours") : t("result.yours") + " " + Q.yours(a)) + "<br>" + t("quiz.answer") + " <b>" + u.esc(a.q.c[a.q.a]) + "</b>"}</span>`}
@@ -16998,7 +16999,7 @@ AA.content.mixEN = (id, q, ch, e) => {
         ${won ? "" : `<a class="btn ghost block" href="#/mistakes">${AA.icon("brain")} ${t("boss.study")}</a>`}</div></section>
       ${c.answers.some(a => !a.ok) ? `<div class="section-title"><h3>${t("boss.toReview")}</h3></div><div class="review">${c.answers.filter(a => !a.ok).map(a => `<div class="rv"><b>${u.esc(a.q.q)}</b><span class="small">${t("quiz.answer")} <b>${u.esc(a.q.c[a.q.a])}</b></span><p class="small muted" style="margin:6px 0 0">${u.esc(a.q.e)}</p></div>`).join("")}</div>` : ""}`;
     u.$("#again").onclick = () => Q.boss(c.world);
-    u.$("#rclose").onclick = () => AA.router.go("map/" + c.world);
+    u.$("#rclose").onclick = () => AA.router.go(c.back && c.back !== "home" ? c.back : "map/" + c.world);
   }
 
   /* ----- Duel ----- */
@@ -18237,7 +18238,7 @@ AA.content.mixEN = (id, q, ch, e) => {
           : conseq ? `<button class="btn warn block" id="stnext" style="margin-top:var(--sp-3)">${t("story.conseq")} ${AA.icon("next")}</button>` : `<p class="small muted center">${t("story.retry")}</p>`}`;
     }
     const role = (C.awRoles || {})[s.roleK];
-    el.innerHTML = `<div class="pagehead"><a class="closebtn" href="#/story" aria-label="${t("nav.back")}">${AA.icon("back")}</a><span class="eyebrow grow">${esc(s.title)} · ${n.ev ? t("aw2.rare") : n.alt ? t("story.alt") : t("story.step", { n: Math.min(stepN, total), tot: total })}</span>
+    el.innerHTML = `<div class="pagehead"><a class="closebtn" href="#/${AA.router.origin("story")}" aria-label="${t("nav.back")}">${AA.icon("back")}</a><span class="eyebrow grow">${esc(s.title)} · ${n.ev ? t("aw2.rare") : n.alt ? t("story.alt") : t("story.step", { n: Math.min(stepN, total), tot: total })}</span>
         <span class="chip">${AA.icon("gauge")} ${n.depth ? "−" + n.depth + " m" : t("story.surface")}</span>${AA.a11y.button("#stx", t("a11y.listen"))}</div>
       <div class="st-prog" aria-hidden="true"><i style="width:${Math.round(Math.min(1, c.steps / total) * 100)}%"></i></div>
       ${phaseBar(s, c)}
@@ -21360,11 +21361,11 @@ AA.content.mixEN = (id, q, ch, e) => {
   GM.mini = mid => {
     const m = C.byId[mid]; if (!m) return null;
     const L = (C.companions || []).filter(x => x.shape !== "sponge"), f = L.length ? L[(C.modules.indexOf(m) * 7) % L.length] : { shape: "fish", c: null, n: ["Gardien", "Gardien", "Gardien"] };
-    return { kind: "mini", id: mid, mid, wid: m.world, name: f.n[2] || f.n[1], title: t("gm.guardOf", { t: m.title }), shape: f.shape, colors: f.c, glow: (f.L || f.c || [])[1], hp: 4, lives: 3, intro: t("gm.introMini"), back: "map/" + m.world };
+    return { kind: "mini", id: mid, mid, wid: m.world, name: f.n[2] || f.n[1], title: t("gm.guardOf", { t: m.title }), shape: f.shape, colors: f.c, glow: (f.L || f.c || [])[1], hp: 4, lives: 3, intro: t("gm.introMini"), back: AA.router.origin("map/" + m.world) };
   };
   GM.final = wid => {
     const w = C.worldById[wid]; if (!w || !w.boss || w.soon) return null; const b = w.boss;
-    return { kind: "boss", id: wid, wid, name: b.name, title: w.title, depth: b.depth, shape: b.creature, colors: ["#2B1A3D", "#E94F6A", "#7A2BD1"], glow: "#FF4D6D", hp: Math.max(8, Math.min(14, b.hp || 10)), lives: 5, intro: b.intro, win: b.win, back: "map/" + wid };
+    return { kind: "boss", id: wid, wid, name: b.name, title: w.title, depth: b.depth, shape: b.creature, colors: ["#2B1A3D", "#E94F6A", "#7A2BD1"], glow: "#FF4D6D", hp: Math.max(8, Math.min(14, b.hp || 10)), lives: 5, intro: b.intro, win: b.win, back: AA.router.origin("map/" + wid) };
   };
   GM.miniWon = mid => !!((store().minis[mid] || {}).won);
   GM.bossWon = wid => !!((store().boss[wid] || {}).won);
@@ -29380,6 +29381,54 @@ AA.content.mixEN = (id, q, ch, e) => {
     st.insertAdjacentHTML("afterend", `<div class="tiles ent-prog" style="margin-top:var(--sp-4)">${ui.tile("diagnostic", "chart", "var(--world-n3)", t("dg.actT"), t("dg.actS"))}${ui.tile("mistakes", "brain", "var(--accent)", t("mist.short"), t("train.mistS"))}</div>`);
     u.on(el, "click", ".ent-prog .tile", (e, b) => { fx.sfx.tap(); AA.router.go(b.dataset.t); });
   });
+})();
+
+/* js/views/retour-origine.js */
+/* =====================================================================
+   Retour à l'écran d'origine (2.49.0).
+   « Continuer », la croix et le retour d'une série, d'un boss, d'un gardien
+   ou d'une aventure ramènent à l'écran d'où l'on venait (Progrès, Entraîner,
+   cours, carte, quêtes…), et à l'accueil seulement si l'origine est inconnue.
+   Un seul mécanisme :
+   - AA.router.origin(secours) : l'écran précédent de l'historique de l'appli ;
+   - Q.start le mémorise au lancement (c.back) et le garde pour « Rejouer ».
+   Les adresses qui lancent elles-mêmes une série (examen/…/full, club/d/…,
+   succ/go…) ne servent jamais d'origine : on y reviendrait en boucle.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, R = AA.router, Q = AA.quiz;
+  if (!R || !Q) return;
+  const clean = h => String(h || "").replace(/^#?\/?/, "");
+  /* Une adresse peut-elle servir d'origine ? */
+  R.plainRoute = h => {
+    const p = clean(h).split("/").filter(Boolean), name = p[0];
+    if (!name || ["quiz", "welcome", "import"].includes(name)) return false;
+    if (p.some(x => ["full", "quick", "go", "d", "c"].includes(x)) && ["examen", "club", "succ", "brief"].includes(name)) return false;
+    return true;
+  };
+  R.origin = fallback => {
+    const cur = clean(location.hash).split("/")[0], prev = R.prevHash && R.prevHash();
+    const h = clean(prev);
+    return R.plainRoute(h) && h.split("/")[0] !== cur ? h : fallback;
+  };
+  /* Aventure ouverte (story/<id>) : la flèche retour ramène à l'écran d'origine, à la liste des aventures sinon. */
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest('#view .pagehead a.closebtn[href="#/story"]'); if (!a) return;
+    const p = clean(location.hash).split("/"); if (p[0] !== "story" || !p[1]) return;
+    const o = R.origin("story"); if (o === "story") return;
+    e.preventDefault(); R.go(o);
+  });
+  const start0 = Q.start;
+  Q.start = function (mode, qs, opts) {
+    try {
+      const here = clean(location.hash);
+      if (here.split("/")[0] === "quiz") { if (AA._qOrigin && opts) opts.back = AA._qOrigin; }
+      else if (R.plainRoute(here)) { AA._qOrigin = here; opts = Object.assign({}, opts, { back: here }); }
+      else AA._qOrigin = null;
+    } catch (e) { /* origine facultative */ }
+    return start0.call(this, mode, qs, opts);
+  };
 })();
 
 /* locales/fr.js */

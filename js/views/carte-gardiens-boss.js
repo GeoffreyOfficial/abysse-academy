@@ -28,11 +28,11 @@
   GM.mini = mid => {
     const m = C.byId[mid]; if (!m) return null;
     const L = (C.companions || []).filter(x => x.shape !== "sponge"), f = L.length ? L[(C.modules.indexOf(m) * 7) % L.length] : { shape: "fish", c: null, n: ["Gardien", "Gardien", "Gardien"] };
-    return { kind: "mini", id: mid, mid, wid: m.world, name: f.n[2] || f.n[1], title: t("gm.guardOf", { t: m.title }), shape: f.shape, colors: f.c, glow: (f.L || f.c || [])[1], hp: 4, lives: 3, intro: t("gm.introMini"), back: "map/" + m.world };
+    return { kind: "mini", id: mid, mid, wid: m.world, name: f.n[2] || f.n[1], title: t("gm.guardOf", { t: m.title }), shape: f.shape, colors: f.c, glow: (f.L || f.c || [])[1], hp: 4, lives: 3, intro: t("gm.introMini"), back: AA.router.origin("map/" + m.world) };
   };
   GM.final = wid => {
     const w = C.worldById[wid]; if (!w || !w.boss || w.soon) return null; const b = w.boss;
-    return { kind: "boss", id: wid, wid, name: b.name, title: w.title, depth: b.depth, shape: b.creature, colors: ["#2B1A3D", "#E94F6A", "#7A2BD1"], glow: "#FF4D6D", hp: Math.max(8, Math.min(14, b.hp || 10)), lives: 5, intro: b.intro, win: b.win, back: "map/" + wid };
+    return { kind: "boss", id: wid, wid, name: b.name, title: w.title, depth: b.depth, shape: b.creature, colors: ["#2B1A3D", "#E94F6A", "#7A2BD1"], glow: "#FF4D6D", hp: Math.max(8, Math.min(14, b.hp || 10)), lives: 5, intro: b.intro, win: b.win, back: AA.router.origin("map/" + wid) };
   };
   GM.miniWon = mid => !!((store().minis[mid] || {}).won);
   GM.bossWon = wid => !!((store().boss[wid] || {}).won);

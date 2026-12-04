@@ -26,6 +26,7 @@
     else if (replace) { history.replaceState(null, "", url); stack[stack.length - 1] = url; R.render("tab"); }
     else location.hash = url;
   };
+  R.prevHash = () => stack[stack.length - 2] || "";
   R.back = fallback => { if (history.length > 1 && R.prev) history.back(); else R.go(fallback || "home"); };
   /* Sens de navigation (pour l'animation) : retour si l'on revient à l'écran précédent. */
   const stack = [];

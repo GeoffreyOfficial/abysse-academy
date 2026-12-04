@@ -527,7 +527,7 @@
       ${extra}
       <div class="stack"><button class="btn block" id="again">${AA.icon("refresh")} ${t(c.mode === "module" ? "result.redive" : "result.again")}</button>
       ${m ? `<a class="btn ghost block" href="#/lesson/${m.id}">${AA.icon("book")} ${t("result.reread")}</a>` : ""}
-      <a class="btn ghost block" href="#/${c.mode === "module" ? "map/" + (m ? m.world : "") : c.back || "home"}">${t("result.continue")}</a></div></section>
+      <a class="btn ghost block" href="#/${c.back && c.back !== "home" ? c.back : c.mode === "module" ? "map/" + (m ? m.world : "") : "home"}">${t("result.continue")}</a></div></section>
       ${c.answers.length ? `<div class="section-title"><h3>${t("result.review")}</h3><span class="muted small sec-note">${t("result.reviewHint")}</span></div>
       <div class="review">${c.answers.filter(a => !a.card).map(a => `<div class="rv ${a.ok ? "ok" : ""}"><b>${u.esc(a.q.q)}</b>
         ${Q.rvBody ? Q.rvBody(a) : `<span class="small">${a.ok ? t("result.yours") + " " + Q.yours(a) + " ✓" : (a.picked < 0 ? t("quiz.dkYours") : t("result.yours") + " " + Q.yours(a)) + "<br>" + t("quiz.answer") + " <b>" + u.esc(a.q.c[a.q.a]) + "</b>"}</span>`}
@@ -558,7 +558,7 @@
         ${won ? "" : `<a class="btn ghost block" href="#/mistakes">${AA.icon("brain")} ${t("boss.study")}</a>`}</div></section>
       ${c.answers.some(a => !a.ok) ? `<div class="section-title"><h3>${t("boss.toReview")}</h3></div><div class="review">${c.answers.filter(a => !a.ok).map(a => `<div class="rv"><b>${u.esc(a.q.q)}</b><span class="small">${t("quiz.answer")} <b>${u.esc(a.q.c[a.q.a])}</b></span><p class="small muted" style="margin:6px 0 0">${u.esc(a.q.e)}</p></div>`).join("")}</div>` : ""}`;
     u.$("#again").onclick = () => Q.boss(c.world);
-    u.$("#rclose").onclick = () => AA.router.go("map/" + c.world);
+    u.$("#rclose").onclick = () => AA.router.go(c.back && c.back !== "home" ? c.back : "map/" + c.world);
   }
 
   /* ----- Duel ----- */
