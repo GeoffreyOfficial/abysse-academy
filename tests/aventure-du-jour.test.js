@@ -30,8 +30,8 @@ let fails = 0; const ok = (c, m) => { if (c) console.log("  ✓ " + m); else { f
     /* Une aventure liée à un cours : la ligne apparaît dans le cours, puis après un quiz réussi. */
     const mid = await p.evaluate(() => { const C = AA.content; return C.modules.find(m => C.stories.some(s => !/^boss-/.test(s.id) && (!s.unlock || AA.game.met(s.unlock)) && Object.values(s.nodes || {}).some(n => (n.choices || []).some(c => c.m === m.id)))).id; });
     await go("lesson/" + mid);
-    ok(await p.locator(".lesson-main .ad-line").count() === 1, "cours « " + mid + " » : ligne « Mets ça en pratique »");
-    ok(await p.evaluate(() => { const a = document.querySelector(".ad-line"), n = document.querySelector(".lesson-nav"); return a.compareDocumentPosition(n) & 4; }), "la ligne est avant la navigation précédent/suivant");
+    ok(await p.locator(".lesson-side .sticky-cta .ad-line").count() === 1, "cours « " + mid + " » : « Mets ça en pratique » dans la même barre que les questions");
+    ok(await p.evaluate(() => { const c = document.querySelector(".sticky-cta .card"); return !!c.querySelector("#dive") && !!c.querySelector(".ad-line"); }), "la barre regroupe questions et aventure");
     await p.screenshot({ path: "/tmp/ad-lesson.png" });
     /* Aventure terminée : elle n'est plus proposée. */
     const sid = (await p.locator(".ad-line").getAttribute("href")).split("/")[2];

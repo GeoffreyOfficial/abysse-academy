@@ -261,7 +261,7 @@
         ${m.memo.length && tab !== "memo" ? `<section class="card side-card desk-only"><p class="eyebrow">${t("lesson.tab.memo")}</p><div class="memo mini">${m.memo.slice(0, 5).map(([a, b]) => `<div><b>${u.esc(a)}</b><span class="small muted">${u.esc(b)}</span></div>`).join("")}</div></section>` : ""}
         <div class="sticky-cta"><div class="card glass">
           <button class="btn grow" id="dive" ${ok ? "" : "disabled"}>${AA.icon("play")} ${tab === "approfondir" && deepQ ? t("lesson.diveDeep", { n: deepQ }) : t("lesson.dive", { n: Math.min(10, m.quiz.length) })}</button>
-          ${gens ? `<button class="btn gold sm" id="calc" ${ok ? "" : "disabled"} aria-label="${t("lesson.calcs")}">${AA.icon("calc")}</button>` : ""}
+          ${gens ? `<button class="btn gold sm" id="calc" ${ok ? "" : "disabled"} aria-label="${t("lesson.calcs")}">${AA.icon("calc")} ${t("lesson.calcShort")}</button>` : ""}
         </div></div></aside></div>`;
       u.$$("[data-diagram]", el).forEach(f => { const d = C.diagrams[f.dataset.diagram]; if (d) f.outerHTML = d(); });
       u.$$(".prose", el).forEach(p => AA.gloss.link(p));

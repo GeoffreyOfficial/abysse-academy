@@ -86,7 +86,7 @@ AA.i18n.add("fr", {
   "lesson.markRead": "J’ai lu l’essentiel", "lesson.markDeep": "J’ai lu la partie Approfondir", "lesson.markReread": "Je l’ai relu aujourd’hui",
   "lesson.readOn": "Lu le {d}", "lesson.readToday": "Lu aujourd’hui",
   "lesson.lockedRead": "Tu peux déjà lire le cours, le quiz s’ouvrira ensuite.",
-  "lesson.dive": "Plonger · {n} questions", "lesson.diveDeep": "Quiz Approfondir · {n} questions", "lesson.calcs": "Calculs de ce thème",
+  "lesson.dive": "Plonger · {n} questions", "lesson.diveDeep": "Quiz Approfondir · {n} questions", "lesson.calcs": "Calculs de ce thème", "lesson.calcShort": "Calcul",
 
   /* Quiz */
   "quiz.quit": "Quitter", "quiz.quitQ": "Quitter la plongée ? Tes réponses déjà données sont gardées.", "quiz.quitYes": "Remonter",
@@ -823,7 +823,7 @@ AA.i18n.add("fr", {
 
 /* 2.11 : maîtrise lisible, niveau bouclé avant le boss, chasse aux erreurs */
 AA.i18n.add("fr", {
-  "an.why": "Ancrer {s}/{n} : {s} notion(s) solide(s) sur {n}. Une notion devient solide quand tu l’as réussie sur 3 jours différents, dans 2 formats, avec au moins 5 réponses et 80 % de bonnes : un quiz ne suffit donc pas, reviens sur plusieurs jours.",
+  "an.why": "Une notion devient solide quand tu l’as réussie sur 3 jours différents, dans 2 formats différents, avec au moins 5 réponses et 80 % de bonnes. Un seul quiz ne suffit donc pas : reviens sur plusieurs jours.",
   "an.r.t": "Ancrage : {n}", "an.r.solid": "Notion solide.", "an.r.todo": "Pour qu’elle devienne solide, il reste :",
   "an.r.mod": "Ce thème : {s} notion(s) solide(s) sur {n}.",
   "an.r.read": "Relire le cours et toucher « J’ai lu ce cours ».",
@@ -837,7 +837,18 @@ AA.i18n.add("fr", {
   "an.r.run": "Réussir 3 questions d’affilée pour confirmer.",
   "an.step": "Ancrer {s}/{n}", "an.title": "Ancrer ce thème : un court quiz sur tes notions encore fragiles", "an.titleAll": "Toutes les notions sont solides : voir le diagnostic",
   "an.chip": "3 étapes faites · à ancrer", "an.pct": "Maîtrise {p} % · {s}/{n} notions solides",
-  "an.done": "Les 3 étapes sont faites : le gardien est vaincu. La maîtrise ({p} %, {s}/{n} notions solides) se gagne maintenant dans le temps.",
+  "an.done": "Les 3 étapes sont faites : le gardien est vaincu.",
+  "an.d.todo": "Reste à ancrer : {s} sur {n} notions solides (maîtrise {p} %).", "an.d.all": "Toutes les notions sont solides.", "an.d.gauge": "Notions solides : {s} sur {n}", "an.d.how": "Comment une notion devient solide ?",
+  "an.h2.untested": "À faire : refais une série du thème. Notions jamais testées : {n}.",
+  "an.h2.read": "À faire : relis le cours, puis touche « J’ai lu ce cours ».",
+  "an.h2.n": "À faire : réponds à plus de questions. Il faut au moins 5 réponses par notion, il en manque sur {n} d’entre elles.",
+  "an.h2.acc": "À faire : une séance ciblée, pour atteindre 80 % de bonnes réponses sur les 10 dernières.",
+  "an.h2.last": "À faire : enchaîne 3 bonnes réponses d’affilée. Notions concernées : {n}.",
+  "an.h2.run": "À faire : réussis 3 questions d’affilée pour confirmer. Notions concernées : {n}.",
+  "an.h2.days": "À faire : reviens un autre jour. Chaque notion doit être réussie sur 3 jours différents.",
+  "an.h2.fmt": "À faire : réussis dans un autre format (réponse tapée, vrai ou faux, combat, aventure). Notions concernées : {n}.",
+  "an.h2.fresh": "À faire : révise. Notions concernées : {n}, sans révision depuis plus de 30 jours.",
+  "st3.opt": "Aventure", "st3.optTag": "facultatif", "st3.optT": "Aventure facultative qui fait travailler ce cours : « {s} »",
   "an.h.all": "Toutes les notions sont solides : une révision de temps en temps suffit.",
   "an.h.untested": "Prochain cap : {n} notion(s) jamais testée(s), refais une série du thème.",
   "an.h.read": "Prochain cap : relis le cours, puis touche « J’ai lu ce cours ».",

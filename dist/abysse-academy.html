@@ -2930,6 +2930,18 @@ html.dc-on #view{margin-bottom:var(--dc-h,0px)}
 .ad-line .small.muted{color:inherit;opacity:.85}
 .ad-line .grow{display:flex;flex-direction:column;min-width:0}.ad-line svg{width:20px;height:20px;flex:none;color:var(--primary)}
 .sg-gimg{display:block;width:min(46%,150px);height:auto;aspect-ratio:1/1;margin:0 auto var(--sp-1);border-radius:16px;background:#aedde9;object-fit:cover}.sg-gcred{margin:0 0 var(--sp-2)}
+/* 2.56 : « Mets ça en pratique » dans la barre du cours (10 questions · Calcul · aventure) */
+.sticky-cta .card{flex-wrap:wrap}
+.sticky-cta .card #dive{flex:1 1 6.5rem;min-width:0}
+.sticky-cta .card #calc{flex:0 0 auto}
+.ad-line.in-bar{flex:1 1 100%;margin-top:0;padding:8px 4px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;gap:var(--sp-2)}
+.ad-line.in-bar b{font-size:var(--fs-sm,.9rem)}
+.ad-line.in-bar .small{font-size:var(--fs-xs,.78rem);overflow-wrap:anywhere}
+/* 2.57 : étapes du cours — jauge d'ancrage, critères repliés, aventure facultative */
+.tu3.opt{border-style:dashed;color:var(--text,inherit)}.tu3.opt .tu3-n{background:color-mix(in srgb,var(--primary) 18%,transparent);color:var(--primary)}
+.an-gauge{display:flex;align-items:center;gap:var(--sp-3);margin-top:var(--sp-2)}.an-gauge .bar{flex:1 1 auto;min-width:60px}.an-gauge .xs{flex:0 1 auto;overflow-wrap:anywhere}
+.an-why{margin-top:var(--sp-2)}.an-why summary{cursor:pointer;font:600 var(--fs-sm) var(--font-body);color:var(--primary);padding:4px 0}
+.an-why p{margin:var(--sp-1) 0 0}
 
 /* css/simulateur.css */
 /* =====================================================================
@@ -17007,7 +17019,7 @@ AA.content.over("procs", {
         ${m.memo.length && tab !== "memo" ? `<section class="card side-card desk-only"><p class="eyebrow">${t("lesson.tab.memo")}</p><div class="memo mini">${m.memo.slice(0, 5).map(([a, b]) => `<div><b>${u.esc(a)}</b><span class="small muted">${u.esc(b)}</span></div>`).join("")}</div></section>` : ""}
         <div class="sticky-cta"><div class="card glass">
           <button class="btn grow" id="dive" ${ok ? "" : "disabled"}>${AA.icon("play")} ${tab === "approfondir" && deepQ ? t("lesson.diveDeep", { n: deepQ }) : t("lesson.dive", { n: Math.min(10, m.quiz.length) })}</button>
-          ${gens ? `<button class="btn gold sm" id="calc" ${ok ? "" : "disabled"} aria-label="${t("lesson.calcs")}">${AA.icon("calc")}</button>` : ""}
+          ${gens ? `<button class="btn gold sm" id="calc" ${ok ? "" : "disabled"} aria-label="${t("lesson.calcs")}">${AA.icon("calc")} ${t("lesson.calcShort")}</button>` : ""}
         </div></div></aside></div>`;
       u.$$("[data-diagram]", el).forEach(f => { const d = C.diagrams[f.dataset.diagram]; if (d) f.outerHTML = d(); });
       u.$$(".prose", el).forEach(p => AA.gloss.link(p));
@@ -26197,7 +26209,7 @@ AA.content.over("procs", {
   };
   const stepsDone = mid => { const s = T.steps(mid); return s.guard && (s.read || s.free) && (s.train || s.free); };
   T.themeDone = mid => !!S().unlockAll || stepsDone(mid) || (AA.path && C.byId[mid] && AA.path.certified(C.byId[mid].world));
-  const hint = (mid, A) => A.all ? t("an.h.all") : t("an.h." + A.key, { n: A.n, s: A.solid, tot: A.tot });
+  const hint = (mid, A) => A.all ? t("an.h.all") : t("an.h2." + A.key, { n: A.n, s: A.solid, tot: A.tot });
   const ancHtml = (mid, big) => {
     const A = T.anchor(mid); if (!A.tot) return "";
     const lab = `<span class="tu3-n">${AA.icon(A.all ? "check" : "target")}</span><span class="tu3-l">${t("an.step", { s: A.solid, n: A.tot })}</span>`;
@@ -26216,7 +26228,14 @@ AA.content.over("procs", {
     const anc = ancHtml(mid, !compact);
     if (compact) return out.replace(/<\/span>$/, anc + "</span>");
     out = out.replace('</div><p class="small muted"', anc + '</div><p class="small muted"');
-    if (stepsDone(mid)) { const A = T.anchor(mid); out = out.replace(t("st3.h.done"), t("an.done", { p: A.pct, s: A.solid, n: A.tot }) + " " + hint(mid, A) + " " + t("an.why", { s: A.solid, n: A.tot })); }
+    if (stepsDone(mid)) {
+      /* 2.57 : une phrase simple, une jauge, les critères repliés (plus de « notion(s) »). */
+      const A = T.anchor(mid), sum = A.all ? t("an.d.all") : t("an.d.todo", { s: A.solid, n: A.tot, p: A.pct });
+      const gauge = A.tot ? `<div class="an-gauge" role="img" aria-label="${esc(t("an.d.gauge", { s: A.solid, n: A.tot }))}">${ui.bar(A.solid / A.tot, "var(--gold)")}<span class="xs muted">${t("an.d.gauge", { s: A.solid, n: A.tot })}</span></div>` : "";
+      const more = `<details class="an-why"><summary>${t("an.d.how")}</summary><p class="small muted">${t("an.why")}</p></details>`;
+      const re = new RegExp('<p class="small muted"[^>]*>' + t("st3.h.done").replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "</p>");
+      out = out.replace(re, `<p class="small" style="margin:var(--sp-2) 0 0"><b>${t("an.done")}</b> ${sum}</p>${gauge}<p class="small muted an-next" style="margin:var(--sp-2) 0 0">${hint(mid, A)}</p>${more}`);
+    }
     return out;
   };
   /* Statut : « 3 étapes faites · à ancrer » plutôt que « Lu · en cours ». */
@@ -26383,8 +26402,20 @@ AA.content.over("procs", {
         <p class="small" style="margin:0">${a.m ? t("ad.from", { c: esc(a.m.title) }) : esc(a.s.sub || "")}</p>
         <a class="btn sm" href="#/story/${a.s.id}">${AA.icon("scroll")} ${t(started ? "ep.advResume" : "ep.advGo")} · +${a.s.xp || 60} XP</a></div></section>`;
   };
-  const line = (s, mid) => `<a class="ad-line" href="#/story/${s.id}">${AA.icon("scroll")}<span class="grow"><b>${t("ad.practice")}</b><span class="small muted">« ${esc(s.title)} » · ${t("ad.min", { n: dur(s) })}</span></span>${AA.icon("next")}</a>`;
+  const line = (s, mid, inBar) => `<a class="ad-line${inBar ? " in-bar" : ""}" href="#/story/${s.id}">${AA.icon("scroll")}<span class="grow"><b>${t("ad.practice")}</b><span class="small muted">« ${esc(s.title)} » · ${t("ad.min", { n: dur(s) })}</span></span>${AA.icon("next")}</a>`;
 
+  /* 2.57 : l'aventure du cours, facultative, dans la liste des étapes (page du cours). */
+  AA.advFor = advFor;
+  const T = AA.tutor;
+  if (T && T.stepsHtml) {
+    const sh = T.stepsHtml;
+    T.stepsHtml = (mid, compact) => {
+      const out = sh(mid, compact); if (compact || !out || !C.byId[mid]) return out;
+      const s = advFor(mid); if (!s) return out;
+      const it = `<i class="tu3-j"></i><a class="tu3 opt" href="#/story/${s.id}" title="${esc(t("st3.optT", { s: s.title }))}"><span class="tu3-n">${AA.icon("scroll")}</span><span class="tu3-l">${t("st3.opt")} <span class="muted">· ${t("st3.optTag")}</span></span></a>`;
+      return out.replace('</div><p class="small', it + '</div><p class="small');
+    };
+  }
   wrap("home", el => {
     const old = u.$("#epadv", el); if (old && old.classList.contains("boss")) return; /* quête du boss ouverte : on garde */
     if (u.$("#advday", el)) return;
@@ -26395,8 +26426,11 @@ AA.content.over("procs", {
   });
   wrap("lesson", (el, args) => {
     const mid = args[0]; if (!mid || u.$(".ad-line", el)) return;
-    const s = advFor(mid), nav = u.$(".lesson-nav", el); if (!s || !nav) return;
-    nav.insertAdjacentHTML("beforebegin", line(s, mid));
+    const s = advFor(mid); if (!s) return;
+    /* 2.56 : dans la même barre que « Plonger · 10 questions » et « Calcul » */
+    const bar = u.$(".lesson-side .sticky-cta .card", el), nav = u.$(".lesson-nav", el);
+    if (bar) bar.insertAdjacentHTML("beforeend", line(s, mid, true));
+    else if (nav) nav.insertAdjacentHTML("beforebegin", line(s, mid));
   });
   wrap("quiz", el => {
     const res = u.$(".card.result", el); if (!res || u.$(".ad-line", el)) return;
@@ -30829,7 +30863,7 @@ AA.i18n.add("fr", {
   "lesson.markRead": "J’ai lu l’essentiel", "lesson.markDeep": "J’ai lu la partie Approfondir", "lesson.markReread": "Je l’ai relu aujourd’hui",
   "lesson.readOn": "Lu le {d}", "lesson.readToday": "Lu aujourd’hui",
   "lesson.lockedRead": "Tu peux déjà lire le cours, le quiz s’ouvrira ensuite.",
-  "lesson.dive": "Plonger · {n} questions", "lesson.diveDeep": "Quiz Approfondir · {n} questions", "lesson.calcs": "Calculs de ce thème",
+  "lesson.dive": "Plonger · {n} questions", "lesson.diveDeep": "Quiz Approfondir · {n} questions", "lesson.calcs": "Calculs de ce thème", "lesson.calcShort": "Calcul",
 
   /* Quiz */
   "quiz.quit": "Quitter", "quiz.quitQ": "Quitter la plongée ? Tes réponses déjà données sont gardées.", "quiz.quitYes": "Remonter",
@@ -31566,7 +31600,7 @@ AA.i18n.add("fr", {
 
 /* 2.11 : maîtrise lisible, niveau bouclé avant le boss, chasse aux erreurs */
 AA.i18n.add("fr", {
-  "an.why": "Ancrer {s}/{n} : {s} notion(s) solide(s) sur {n}. Une notion devient solide quand tu l’as réussie sur 3 jours différents, dans 2 formats, avec au moins 5 réponses et 80 % de bonnes : un quiz ne suffit donc pas, reviens sur plusieurs jours.",
+  "an.why": "Une notion devient solide quand tu l’as réussie sur 3 jours différents, dans 2 formats différents, avec au moins 5 réponses et 80 % de bonnes. Un seul quiz ne suffit donc pas : reviens sur plusieurs jours.",
   "an.r.t": "Ancrage : {n}", "an.r.solid": "Notion solide.", "an.r.todo": "Pour qu’elle devienne solide, il reste :",
   "an.r.mod": "Ce thème : {s} notion(s) solide(s) sur {n}.",
   "an.r.read": "Relire le cours et toucher « J’ai lu ce cours ».",
@@ -31580,7 +31614,18 @@ AA.i18n.add("fr", {
   "an.r.run": "Réussir 3 questions d’affilée pour confirmer.",
   "an.step": "Ancrer {s}/{n}", "an.title": "Ancrer ce thème : un court quiz sur tes notions encore fragiles", "an.titleAll": "Toutes les notions sont solides : voir le diagnostic",
   "an.chip": "3 étapes faites · à ancrer", "an.pct": "Maîtrise {p} % · {s}/{n} notions solides",
-  "an.done": "Les 3 étapes sont faites : le gardien est vaincu. La maîtrise ({p} %, {s}/{n} notions solides) se gagne maintenant dans le temps.",
+  "an.done": "Les 3 étapes sont faites : le gardien est vaincu.",
+  "an.d.todo": "Reste à ancrer : {s} sur {n} notions solides (maîtrise {p} %).", "an.d.all": "Toutes les notions sont solides.", "an.d.gauge": "Notions solides : {s} sur {n}", "an.d.how": "Comment une notion devient solide ?",
+  "an.h2.untested": "À faire : refais une série du thème. Notions jamais testées : {n}.",
+  "an.h2.read": "À faire : relis le cours, puis touche « J’ai lu ce cours ».",
+  "an.h2.n": "À faire : réponds à plus de questions. Il faut au moins 5 réponses par notion, il en manque sur {n} d’entre elles.",
+  "an.h2.acc": "À faire : une séance ciblée, pour atteindre 80 % de bonnes réponses sur les 10 dernières.",
+  "an.h2.last": "À faire : enchaîne 3 bonnes réponses d’affilée. Notions concernées : {n}.",
+  "an.h2.run": "À faire : réussis 3 questions d’affilée pour confirmer. Notions concernées : {n}.",
+  "an.h2.days": "À faire : reviens un autre jour. Chaque notion doit être réussie sur 3 jours différents.",
+  "an.h2.fmt": "À faire : réussis dans un autre format (réponse tapée, vrai ou faux, combat, aventure). Notions concernées : {n}.",
+  "an.h2.fresh": "À faire : révise. Notions concernées : {n}, sans révision depuis plus de 30 jours.",
+  "st3.opt": "Aventure", "st3.optTag": "facultatif", "st3.optT": "Aventure facultative qui fait travailler ce cours : « {s} »",
   "an.h.all": "Toutes les notions sont solides : une révision de temps en temps suffit.",
   "an.h.untested": "Prochain cap : {n} notion(s) jamais testée(s), refais une série du thème.",
   "an.h.read": "Prochain cap : relis le cours, puis touche « J’ai lu ce cours ».",
@@ -31836,7 +31881,7 @@ AA.i18n.add("en", {
   "lesson.markRead": "I’ve read the essentials", "lesson.markDeep": "I’ve read the “Go deeper” part", "lesson.markReread": "I re-read it today",
   "lesson.readOn": "Read on {d}", "lesson.readToday": "Read today",
   "lesson.lockedRead": "You can already read the lesson; the quiz opens afterwards.",
-  "lesson.dive": "Dive in · {n} questions", "lesson.diveDeep": "“Go deeper” quiz · {n} questions", "lesson.calcs": "Calculations for this topic",
+  "lesson.dive": "Dive in · {n} questions", "lesson.diveDeep": "“Go deeper” quiz · {n} questions", "lesson.calcs": "Calculations for this topic", "lesson.calcShort": "Calc",
 
   /* Quiz */
   "quiz.quit": "Quit", "quiz.quitQ": "Quit the dive? The answers you have already given are kept.", "quiz.quitYes": "Surface",
@@ -32574,7 +32619,7 @@ AA.i18n.add("en", {
 /* 2.11: readable mastery, level completed before the boss, error hunt */
 AA.i18n.add("en", {
   "an.step": "Anchor {s}/{n}", "an.title": "Anchor this topic: a short quiz on your still-fragile notions", "an.titleAll": "All notions are solid: see the diagnostic",
-  "an.why": "Anchor {s}/{n}: {s} solid notion(s) out of {n}. A notion becomes solid once you got it right on 3 different days, in 2 formats, with at least 5 answers and 80% correct: one quiz is not enough, come back over several days.",
+  "an.why": "A notion becomes solid once you got it right on 3 different days, in 2 different formats, with at least 5 answers and 80% correct. One quiz is not enough, so come back over several days.",
   "an.r.t": "Anchoring: {n}", "an.r.solid": "Solid notion.", "an.r.todo": "To make it solid, you still need:",
   "an.r.mod": "This topic: {s} solid notion(s) out of {n}.",
   "an.r.read": "Re-read the lesson and tap “I read this lesson”.",
@@ -32587,7 +32632,18 @@ AA.i18n.add("en", {
   "an.r.cert": "Level already earned.",
   "an.r.run": "Get 3 questions right in a row to confirm.",
   "an.chip": "3 steps done · to anchor", "an.pct": "Mastery {p}% · {s}/{n} solid notions",
-  "an.done": "All 3 steps are done: the guardian is beaten. Mastery ({p}%, {s}/{n} solid notions) is now earned over time.",
+  "an.done": "All 3 steps are done: the guardian is beaten.",
+  "an.d.todo": "Still to anchor: {s} of {n} notions are solid (mastery {p}%).", "an.d.all": "All the notions are solid.", "an.d.gauge": "Solid notions: {s} of {n}", "an.d.how": "How does a notion become solid?",
+  "an.h2.untested": "To do: run another series on the topic. Notions never tested: {n}.",
+  "an.h2.read": "To do: re-read the lesson, then tap “I’ve read this lesson”.",
+  "an.h2.n": "To do: answer more questions. Each notion needs at least 5 answers, and {n} of them are short.",
+  "an.h2.acc": "To do: a targeted session, to reach 80% correct over the last 10.",
+  "an.h2.last": "To do: string together 3 correct answers in a row. Notions concerned: {n}.",
+  "an.h2.run": "To do: get 3 questions right in a row to confirm. Notions concerned: {n}.",
+  "an.h2.days": "To do: come back another day. Each notion must be passed on 3 different days.",
+  "an.h2.fmt": "To do: pass in another format (typed answer, true or false, fight, adventure). Notions concerned: {n}.",
+  "an.h2.fresh": "To do: revise. Notions concerned: {n}, not reviewed for more than 30 days.",
+  "st3.opt": "Adventure", "st3.optTag": "optional", "st3.optT": "Optional adventure that practises this lesson: “{s}”",
   "an.h.all": "All the notions are solid: an occasional revision is enough.",
   "an.h.untested": "Next goal: {n} notion(s) never tested, do another series on the topic.",
   "an.h.read": "Next goal: re-read the lesson, then tap “I’ve read this lesson”.",

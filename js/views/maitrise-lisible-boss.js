@@ -34,7 +34,7 @@
   };
   const stepsDone = mid => { const s = T.steps(mid); return s.guard && (s.read || s.free) && (s.train || s.free); };
   T.themeDone = mid => !!S().unlockAll || stepsDone(mid) || (AA.path && C.byId[mid] && AA.path.certified(C.byId[mid].world));
-  const hint = (mid, A) => A.all ? t("an.h.all") : t("an.h." + A.key, { n: A.n, s: A.solid, tot: A.tot });
+  const hint = (mid, A) => A.all ? t("an.h.all") : t("an.h2." + A.key, { n: A.n, s: A.solid, tot: A.tot });
   const ancHtml = (mid, big) => {
     const A = T.anchor(mid); if (!A.tot) return "";
     const lab = `<span class="tu3-n">${AA.icon(A.all ? "check" : "target")}</span><span class="tu3-l">${t("an.step", { s: A.solid, n: A.tot })}</span>`;
@@ -53,7 +53,14 @@
     const anc = ancHtml(mid, !compact);
     if (compact) return out.replace(/<\/span>$/, anc + "</span>");
     out = out.replace('</div><p class="small muted"', anc + '</div><p class="small muted"');
-    if (stepsDone(mid)) { const A = T.anchor(mid); out = out.replace(t("st3.h.done"), t("an.done", { p: A.pct, s: A.solid, n: A.tot }) + " " + hint(mid, A) + " " + t("an.why", { s: A.solid, n: A.tot })); }
+    if (stepsDone(mid)) {
+      /* 2.57 : une phrase simple, une jauge, les critères repliés (plus de « notion(s) »). */
+      const A = T.anchor(mid), sum = A.all ? t("an.d.all") : t("an.d.todo", { s: A.solid, n: A.tot, p: A.pct });
+      const gauge = A.tot ? `<div class="an-gauge" role="img" aria-label="${esc(t("an.d.gauge", { s: A.solid, n: A.tot }))}">${ui.bar(A.solid / A.tot, "var(--gold)")}<span class="xs muted">${t("an.d.gauge", { s: A.solid, n: A.tot })}</span></div>` : "";
+      const more = `<details class="an-why"><summary>${t("an.d.how")}</summary><p class="small muted">${t("an.why")}</p></details>`;
+      const re = new RegExp('<p class="small muted"[^>]*>' + t("st3.h.done").replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "</p>");
+      out = out.replace(re, `<p class="small" style="margin:var(--sp-2) 0 0"><b>${t("an.done")}</b> ${sum}</p>${gauge}<p class="small muted an-next" style="margin:var(--sp-2) 0 0">${hint(mid, A)}</p>${more}`);
+    }
     return out;
   };
   /* Statut : « 3 étapes faites · à ancrer » plutôt que « Lu · en cours ». */

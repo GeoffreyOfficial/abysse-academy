@@ -636,3 +636,15 @@ html.dc-on #view{margin-bottom:var(--dc-h,0px)}
 .ad-line .small.muted{color:inherit;opacity:.85}
 .ad-line .grow{display:flex;flex-direction:column;min-width:0}.ad-line svg{width:20px;height:20px;flex:none;color:var(--primary)}
 .sg-gimg{display:block;width:min(46%,150px);height:auto;aspect-ratio:1/1;margin:0 auto var(--sp-1);border-radius:16px;background:#aedde9;object-fit:cover}.sg-gcred{margin:0 0 var(--sp-2)}
+/* 2.56 : « Mets ça en pratique » dans la barre du cours (10 questions · Calcul · aventure) */
+.sticky-cta .card{flex-wrap:wrap}
+.sticky-cta .card #dive{flex:1 1 6.5rem;min-width:0}
+.sticky-cta .card #calc{flex:0 0 auto}
+.ad-line.in-bar{flex:1 1 100%;margin-top:0;padding:8px 4px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;gap:var(--sp-2)}
+.ad-line.in-bar b{font-size:var(--fs-sm,.9rem)}
+.ad-line.in-bar .small{font-size:var(--fs-xs,.78rem);overflow-wrap:anywhere}
+/* 2.57 : étapes du cours — jauge d'ancrage, critères repliés, aventure facultative */
+.tu3.opt{border-style:dashed;color:var(--text,inherit)}.tu3.opt .tu3-n{background:color-mix(in srgb,var(--primary) 18%,transparent);color:var(--primary)}
+.an-gauge{display:flex;align-items:center;gap:var(--sp-3);margin-top:var(--sp-2)}.an-gauge .bar{flex:1 1 auto;min-width:60px}.an-gauge .xs{flex:0 1 auto;overflow-wrap:anywhere}
+.an-why{margin-top:var(--sp-2)}.an-why summary{cursor:pointer;font:600 var(--fs-sm) var(--font-body);color:var(--primary);padding:4px 0}
+.an-why p{margin:var(--sp-1) 0 0}

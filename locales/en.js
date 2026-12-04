@@ -89,7 +89,7 @@ AA.i18n.add("en", {
   "lesson.markRead": "I’ve read the essentials", "lesson.markDeep": "I’ve read the “Go deeper” part", "lesson.markReread": "I re-read it today",
   "lesson.readOn": "Read on {d}", "lesson.readToday": "Read today",
   "lesson.lockedRead": "You can already read the lesson; the quiz opens afterwards.",
-  "lesson.dive": "Dive in · {n} questions", "lesson.diveDeep": "“Go deeper” quiz · {n} questions", "lesson.calcs": "Calculations for this topic",
+  "lesson.dive": "Dive in · {n} questions", "lesson.diveDeep": "“Go deeper” quiz · {n} questions", "lesson.calcs": "Calculations for this topic", "lesson.calcShort": "Calc",
 
   /* Quiz */
   "quiz.quit": "Quit", "quiz.quitQ": "Quit the dive? The answers you have already given are kept.", "quiz.quitYes": "Surface",
@@ -827,7 +827,7 @@ AA.i18n.add("en", {
 /* 2.11: readable mastery, level completed before the boss, error hunt */
 AA.i18n.add("en", {
   "an.step": "Anchor {s}/{n}", "an.title": "Anchor this topic: a short quiz on your still-fragile notions", "an.titleAll": "All notions are solid: see the diagnostic",
-  "an.why": "Anchor {s}/{n}: {s} solid notion(s) out of {n}. A notion becomes solid once you got it right on 3 different days, in 2 formats, with at least 5 answers and 80% correct: one quiz is not enough, come back over several days.",
+  "an.why": "A notion becomes solid once you got it right on 3 different days, in 2 different formats, with at least 5 answers and 80% correct. One quiz is not enough, so come back over several days.",
   "an.r.t": "Anchoring: {n}", "an.r.solid": "Solid notion.", "an.r.todo": "To make it solid, you still need:",
   "an.r.mod": "This topic: {s} solid notion(s) out of {n}.",
   "an.r.read": "Re-read the lesson and tap “I read this lesson”.",
@@ -840,7 +840,18 @@ AA.i18n.add("en", {
   "an.r.cert": "Level already earned.",
   "an.r.run": "Get 3 questions right in a row to confirm.",
   "an.chip": "3 steps done · to anchor", "an.pct": "Mastery {p}% · {s}/{n} solid notions",
-  "an.done": "All 3 steps are done: the guardian is beaten. Mastery ({p}%, {s}/{n} solid notions) is now earned over time.",
+  "an.done": "All 3 steps are done: the guardian is beaten.",
+  "an.d.todo": "Still to anchor: {s} of {n} notions are solid (mastery {p}%).", "an.d.all": "All the notions are solid.", "an.d.gauge": "Solid notions: {s} of {n}", "an.d.how": "How does a notion become solid?",
+  "an.h2.untested": "To do: run another series on the topic. Notions never tested: {n}.",
+  "an.h2.read": "To do: re-read the lesson, then tap “I’ve read this lesson”.",
+  "an.h2.n": "To do: answer more questions. Each notion needs at least 5 answers, and {n} of them are short.",
+  "an.h2.acc": "To do: a targeted session, to reach 80% correct over the last 10.",
+  "an.h2.last": "To do: string together 3 correct answers in a row. Notions concerned: {n}.",
+  "an.h2.run": "To do: get 3 questions right in a row to confirm. Notions concerned: {n}.",
+  "an.h2.days": "To do: come back another day. Each notion must be passed on 3 different days.",
+  "an.h2.fmt": "To do: pass in another format (typed answer, true or false, fight, adventure). Notions concerned: {n}.",
+  "an.h2.fresh": "To do: revise. Notions concerned: {n}, not reviewed for more than 30 days.",
+  "st3.opt": "Adventure", "st3.optTag": "optional", "st3.optT": "Optional adventure that practises this lesson: “{s}”",
   "an.h.all": "All the notions are solid: an occasional revision is enough.",
   "an.h.untested": "Next goal: {n} notion(s) never tested, do another series on the topic.",
   "an.h.read": "Next goal: re-read the lesson, then tap “I’ve read this lesson”.",
