@@ -287,6 +287,8 @@ const ASSETS = [
  "content/en/generators.js?v=2.57.3",
  "content/en/approfondir-complements.js?v=2.57.3",
  "content/en/apnee-titres.js?v=2.57.3",
+ "content/en/apnee-lib.js?v=2.57.3",
+ "content/en/apnee-init.js?v=2.57.3",
  "assets/faune/anemone.webp",
  "assets/faune/araignee.webp",
  "assets/faune/barracuda.webp",
