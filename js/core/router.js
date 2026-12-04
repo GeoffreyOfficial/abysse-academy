@@ -59,7 +59,7 @@
     if (v.guard && !v.guard(args)) { R.go(v.fallback || "home", undefined, true); return; }
     if (!AA.S.profile.onboarded && !["welcome", "import", "backup"].includes(name)) { R.go("welcome", undefined, true); return; }
     if (current && current.leave) try { current.leave(); } catch (e) {}
-    R.prev = current; current = v; R.name = name;
+    R.prev = current; current = v; if (name !== R.name) R.prevName = R.name; R.name = name;
     AA.ui.frame(v);
     /* Conteneur neuf à chaque écran : les écouteurs d'un écran précédent
        ne doivent jamais réagir aux clics du suivant. */

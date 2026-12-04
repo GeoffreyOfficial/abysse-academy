@@ -23,7 +23,7 @@
 
   /* ---------- Les jeux reviennent dans l'espace Jeux ---------- */
   ["quests", "aquarium", "story"].forEach(n => { if (V[n]) V[n].tab = "train"; });
-  ["quests", "aquarium"].forEach(n => wrap(n, el => { const b = u.$(".pagehead a.closebtn", el); if (b) b.setAttribute("href", "#/jeux"); }));
+  ["quests", "aquarium"].forEach(n => wrap(n, el => { const b = u.$(".pagehead a.closebtn", el); if (b) b.setAttribute("href", n === "quests" && AA.router.prevName === "home" ? "#/home" : "#/jeux"); }));
   wrap("story", (el, [id]) => { if (id) return; const b = u.$(".pagehead a.closebtn", el); if (b) b.setAttribute("href", "#/jeux"); });
 
   const daily = () => {

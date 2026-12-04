@@ -815,6 +815,10 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         await p.goto(URL + "#/aquarium"); ok(await p.waitForSelector('.pagehead a.closebtn[href="#/profile"]', { state: "attached", timeout: 5000 }).then(() => true, () => false), "aquarium : retour vers le profil");
         await p.goto(URL + "#/home"); ok(await p.waitForSelector(".gx-home", { state: "attached", timeout: 5000 }).then(() => true, () => false) && !(await p.$(".wk-card")), "accueil calme : une seule petite carte Jeux");
         ok(await p.evaluate(() => { const c = document.querySelector(".gx-home"); return !!c && c.getAttribute("href") === "#/quests"; }), "accueil : « Quêtes du jour » ouvre directement l’écran Quêtes");
+        await p.click(".gx-home"); await p.waitForFunction(() => AA.router.name === "quests", null, { timeout: 5000 });
+        ok(await p.evaluate(() => document.querySelector(".pagehead a.closebtn").getAttribute("href") === "#/home"), "Quêtes ouvertes depuis l’accueil : le retour mène à l’accueil");
+        await p.goto(URL + "#/jeux"); await p.waitForSelector(".g29-tiles", { state: "attached", timeout: 5000 }); await p.evaluate(() => { location.hash = "#/quests"; }); await p.waitForFunction(() => AA.router.name === "quests", null, { timeout: 5000 });
+        ok(await p.evaluate(() => document.querySelector(".pagehead a.closebtn").getAttribute("href") === "#/jeux"), "Quêtes ouvertes depuis Jeux : le retour mène à Jeux");
         { const lbl = async (r, sel) => { await p.goto(URL + "#/" + r); await p.waitForSelector(sel, { state: "attached", timeout: 5000 }); return p.evaluate(s => document.querySelector(s).textContent, sel); };
           const a = await lbl("train", ".gm-entry"), h = await lbl("home", ".gx-home");
           ok(!/récupérer/i.test(a + h) && !(await p.$(".gx-claim")) && await p.evaluate(() => AA.game.claimable() === 0), "carte Jeux : plus de « récompenses à récupérer » (l’XP est créditée toute seule, 2.38.0)"); }
