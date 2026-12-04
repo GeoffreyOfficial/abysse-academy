@@ -1,0 +1,8 @@
+name = "abysse-signalements"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+REPO = "geoffreyofficial/abysse-academy"
+# Origines autorisées : PWA GitHub Pages + application Android (Capacitor).
+ORIGINS = "https://geoffreyofficial.github.io,https://localhost,capacitor://localhost"

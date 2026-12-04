@@ -110,7 +110,7 @@
   /* Réglages d'envoi, à un seul endroit. Pas de serveur : le signalement est gardé sur l'appareil puis envoyé par
      partage (Web Share), e-mail (si email est renseigné) ou copie. handled = questions déjà corrigées
      { "n2-12": "2.49.0" } : la liste « Mes signalements » affiche alors « Corrigé ». */
-  AA.REPORT = AA.REPORT || { email: "", repo: "geoffreyofficial/abysse-academy", handled: {} };
+  AA.REPORT = AA.REPORT || { email: "", endpoint: "", repo: "geoffreyofficial/abysse-academy", handled: {} };
   const KINDS_Q = ["wrong", "unclear", "hard", "disputed", "typo", "other"];
   const KINDS_L = ["wrong", "unclear", "source", "typo", "idea", "other"];
   /* Fichier(s) à corriger : le cours de base, et son complément « deep-* » (1.5) s'il existe. */
@@ -165,18 +165,47 @@
 
   const pending = () => (AA.S.reports || []).filter(r => r.status !== "sent");
   const handledIn = r => r.qid && AA.REPORT.handled && AA.REPORT.handled[r.qid];
-  const exportText = list => list.map((r, i) => `## ${i + 1}. ${t("rep.k." + r.kind)} · ${r.label}\n- Réf. : ${r.ref} (${r.file})\n${r.qid ? "- Question : " + r.qid + "\n" : ""}${r.course ? "- Cours : " + r.course + "\n" : ""}- Date : ${r.d}, v${r.v}${r.lang ? ", " + r.lang : ""}${r.mode ? ", mode " + r.mode : ""}\n${r.given ? "- Réponse donnée : " + r.given + "\n" : ""}${r.correct ? "- Bonne réponse : " + r.correct + "\n" : ""}- Remarque : ${r.note || "—"}\n\n${r.text}\n`).join("\n");
-  /* Envoi sans serveur : partage du système, sinon e-mail (si configuré), sinon copie. Renvoie le message à afficher. */
+  /* Version allégée d'un signalement : juste de quoi retrouver la question (scripts/signalement.js lit « ref » / « qid »).
+     Le texte de l'écran (200 car. max) n'est joint que si la référence seule ne suffit pas (écran, question générée). */
+  const compact = r => {
+    const c = { id: r.id, d: r.d, v: r.v, kind: r.kind, type: r.type, ref: r.ref };
+    if (r.qid) c.qid = r.qid;
+    if (r.note) c.note = r.note;
+    if (r.given) c.given = String(r.given).slice(0, 200);
+    if (r.lang) c.lang = r.lang;
+    if (r.mode) c.mode = r.mode;
+    if (!r.qid && r.type !== "lesson" && r.text) c.text = String(r.text).slice(0, 200);
+    return c;
+  };
+  const exportText = list => list.map((r, i) => `${i + 1}. ${t("rep.k." + r.kind)} · ${r.qid || r.ref} (v${r.v}${r.lang ? ", " + r.lang : ""})${r.given ? "\n   Réponse donnée : " + r.given : ""}${r.note ? "\n   Remarque : " + r.note : ""}`).join("\n");
+  const payload = list => ({ app: "abysse-academy", version: AA.VERSION, reports: list.map(compact) });
+  const mark = list => { list.forEach(r => { r.status = "sent"; r.sent = u.today(); }); AA.store.save(); };
+  /* Envoi automatique (AA.REPORT.endpoint = adresse du Worker, voir worker/README.md). « text/plain » évite la requête préliminaire CORS. */
+  const post = async list => {
+    const res = await fetch(AA.REPORT.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(payload(list)) });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+  };
+  /* Envoi : serveur si configuré (sinon mis en attente, renvoyé au retour du réseau), sinon partage du système, e-mail, copie. */
   const sendReports = async list => {
-    const txt = "Signalements Abysse Academy\n\n" + exportText(list) + "\n```json\n" + JSON.stringify({ app: "abysse-academy", version: AA.VERSION, reports: list }) + "\n```\n";
-    const mark = () => { list.forEach(r => { r.status = "sent"; r.sent = u.today(); }); AA.store.save(); };
     const R = AA.REPORT;
-    if (navigator.share) { try { await navigator.share({ title: "Signalements Abysse Academy", text: txt }); mark(); return t("rep.sentOk"); } catch (e) { if (e && e.name === "AbortError") return ""; } }
+    if (R.endpoint) {
+      try { await post(list); mark(list); return t("rep.sentAuto"); }
+      catch (e) { list.forEach(r => { r.status = "queued"; }); AA.store.save(); return t("rep.queued"); }
+    }
+    const txt = "Signalements Abysse Academy\n\n" + exportText(list) + "\n```json\n" + JSON.stringify(payload(list)) + "\n```\n";
+    if (navigator.share) { try { await navigator.share({ title: "Signalements Abysse Academy", text: txt }); mark(list); return t("rep.sentOk"); } catch (e) { if (e && e.name === "AbortError") return ""; } }
     let copied = false; try { await navigator.clipboard.writeText(txt); copied = true; } catch (e) {}
-    if (R.email) { mark(); const url = "mailto:" + R.email + "?subject=" + encodeURIComponent("Signalement Abysse Academy") + "&body=" + encodeURIComponent(txt.slice(0, 1800)); try { window.open(url, "_self"); } catch (e) {} return copied ? t("rep.mailCopied") : t("rep.mailOpened"); }
-    if (copied) { mark(); return t("rep.copiedOk"); }
+    if (R.email) { mark(list); const url = "mailto:" + R.email + "?subject=" + encodeURIComponent("Signalement Abysse Academy") + "&body=" + encodeURIComponent(txt.slice(0, 1800)); try { window.open(url, "_self"); } catch (e) {} return copied ? t("rep.mailCopied") : t("rep.mailOpened"); }
+    if (copied) { mark(list); return t("rep.copiedOk"); }
     return t("club.copyFail");
   };
+  /* Renvoie les signalements que le joueur a déjà choisi d'envoyer (« queued ») quand le réseau revient. */
+  const flush = async () => {
+    if (!AA.REPORT.endpoint || navigator.onLine === false) return;
+    const q = (AA.S.reports || []).filter(r => r.status === "queued"); if (!q.length) return;
+    try { await post(q); mark(q); } catch (e) {}
+  };
+  window.addEventListener("online", flush); setTimeout(flush, 4000);
   AA.reportsSend = sendReports;
   AA.view("reports", {
     tab: "profile", depth: 3,
@@ -193,7 +222,7 @@
         : ui.empty("flag", t("rep.noneT"), t("rep.noneS"))}`;
       const msg = s => { const m = u.$("#repmsg"); if (m) m.textContent = s; };
       const sd = u.$("#repsend"); if (sd) sd.onclick = async () => { const res = await sendReports(todo); if (res) { msg(res); setTimeout(() => AA.router.refresh(), 1200); } };
-      const x = u.$("#repx"); if (x) x.onclick = () => AA.pwa.saveFile("abysse-signalements-" + u.today() + ".json", JSON.stringify({ app: "abysse-academy", version: AA.VERSION, exported: u.today(), reports: list }, null, 2), msg);
+      const x = u.$("#repx"); if (x) x.onclick = () => AA.pwa.saveFile("abysse-signalements-" + u.today() + ".json", JSON.stringify(Object.assign(payload(list), { exported: u.today() })), msg);
       const c = u.$("#repc"); if (c) c.onclick = async () => {
         const txt = "Signalements Abysse Academy\n\n" + exportText(list);
         try { await navigator.clipboard.writeText(txt); msg(t("rep.copiedOk")); } catch (e) { msg(t("club.copyFail")); }

@@ -470,7 +470,7 @@ AA.i18n.add("en", {
   "rep.btn": "Report", "rep.title": "Report a problem", "rep.onQ": "A question · {m}", "rep.onL": "{m} · {tab}",
   "rep.k.wrong": "It’s wrong", "rep.k.unclear": "Unclear", "rep.k.source": "Source to check", "rep.k.typo": "Typo", "rep.k.idea": "Idea",
   "rep.noteQ": "Explain in a few words (optional)", "rep.notePh": "E.g.: my instructor says instead… / I don’t understand why…",
-  "rep.send": "Save the report", "rep.where": "Kept on your phone. You send it whenever you like from Profile › My reports.",
+  "rep.sentAuto": "Sent automatically, thank you!", "rep.queued": "No network: your report will be sent automatically as soon as you are online.", "rep.send": "Save the report", "rep.where": "Kept on your phone. You send it whenever you like from Profile › My reports.",
   "rep.okT": "Thank you, noted!", "rep.okS": "{n} report(s) waiting. Tap here to send them.",
   "rep.list": "My reports", "rep.listS": "Export the file and send it: each report gives the exact text to correct, and the update then arrives in the app.",
   "rep.export": "Export the file", "rep.copy": "Copy or share", "rep.open": "Open the lesson", "rep.del": "Delete", "rep.clear": "Erase all",

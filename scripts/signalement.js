@@ -55,8 +55,8 @@ reports.forEach((r, i) => {
     console.log("  Question " + q.id + " (cours " + q.m + ", monde " + q.world + ")\n  " + q.q);
     (q.c || q.opts || []).forEach((c, k) => console.log("   " + (k === q.a ? "✓" : "·") + " " + c));
     if (q.steps) console.log("   ordre : " + q.steps.map(g => Array.isArray(g) ? g.join(" + ") : g).join(" → "));
-    console.log("  Explication : " + q.e + "\n  Fichier : " + r.file);
-  } else if (r.type === "lesson") console.log("  Cours " + r.ref + " → " + r.file);
+    console.log("  Explication : " + q.e + "\n  Fichier : " + (r.file || r.ref));
+  } else if (r.type === "lesson") console.log("  Cours " + r.ref + " → " + (r.file || r.ref));
   else { missing++; console.log("  ⚠ question introuvable (" + (r.ref || "?") + ") — générée, supprimée ou renommée ?\n" + (r.text || "")); }
 });
 process.exitCode = missing ? 2 : 0;
