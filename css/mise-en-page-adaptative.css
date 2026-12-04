@@ -1038,3 +1038,5 @@ h1,h2,h3,.pagetitle{overflow-wrap:break-word}
 @media (max-width:519px){.pagehead .lvchip{order:9;flex:1 1 100%;white-space:normal;justify-content:flex-start} .hide-xs{display:none}}
 .g29-intro .row .chip{white-space:normal;max-width:100%;text-align:left}
 .ex-dl dd{min-width:0;overflow-wrap:anywhere}
+/* Redessin sur place (R.refresh) : les cartes ne rejouent pas leur animation d'entrée */
+#view[data-still]>section,#view[data-still]>.card,#view[data-still]>.tiles>*,#view[data-still]>.quicks>*,#view[data-still]>.explore>*,#view[data-still] .stack>.story-card,#view[data-still] .results>.result{animation:none}

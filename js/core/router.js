@@ -65,6 +65,8 @@
        ne doivent jamais réagir aux clics du suivant. */
     const old = document.getElementById("view"), el = old.cloneNode(false); old.replaceWith(el);
     el.className = kind && !vt ? "view-enter view-" + kind : "";
+    /* Simple mise à jour de l'écran (choix, bascule, filtre) : pas d'animation d'entrée rejouée, sinon l'écran « flashe » à chaque clic. */
+    if (R.still) el.dataset.still = "1";
     v.render(el, args);
     if (AA.scene) AA.scene.set(typeof v.depth === "function" ? v.depth(args) : v.depth != null ? v.depth : 5);
     AA.ui.hud();
@@ -72,7 +74,7 @@
     const h = el.querySelector("h1,h2"); if (h && !v.immersive) { h.setAttribute("tabindex", "-1"); }
   };
   R.scroll = {};
-  R.refresh = () => { const y = window.scrollY; R.render(); requestAnimationFrame(() => window.scrollTo(0, y)); };
+  R.refresh = () => { const y = window.scrollY; R.still = true; try { R.render(); } finally { R.still = false; } requestAnimationFrame(() => window.scrollTo(0, y)); };
   addEventListener("scroll", () => { R.scroll[location.hash] = window.scrollY; }, { passive: true });
   /* 2.6.2 : garde de session. Écouteur posé avant ceux des écrans : R.hold peut
      annuler un changement d'écran (retour système, onglet, lien) pendant un

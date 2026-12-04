@@ -46,6 +46,10 @@ let fails = 0; const ok = (c, m) => { if (c) console.log("  ✓ " + m); else { f
     ok(await p.evaluate(() => window.__v === document.getElementById("view")), "choix de niveau : l'écran n'est pas reconstruit");
     ok(await p.evaluate(() => document.querySelectorAll("[data-lv][aria-pressed=true]").length === 1), "un seul niveau sélectionné");
     ok(await p.evaluate(() => AA.i18n.lang) === "fr", "retour en français");
+    await p.evaluate(() => { const S = AA.S; S.profile.onboarded = true; S.profile.name = "T"; S.evoSeen = 9; S.profile.driveNag = "2099-01-01"; AA.store.save(true); location.hash = "#/settings"; });
+    await p.waitForTimeout(1200);
+    const rises = await p.evaluate(() => { AA.router.refresh(); return new Promise(r => requestAnimationFrame(() => r(document.getAnimations().filter(a => a.animationName === "rise" && a.playState === "running").length))); });
+    ok(rises === 0, "redessin d'un écran (réglages) : aucune animation d'entrée rejouée (" + rises + ")");
   } finally { await b.close(); server.close(); }
   ok(!errs.length, "aucune erreur JS " + errs.join("|"));
   process.exit(fails ? 1 : 0);

@@ -1576,6 +1576,8 @@ h1,h2,h3,.pagetitle{overflow-wrap:break-word}
 @media (max-width:519px){.pagehead .lvchip{order:9;flex:1 1 100%;white-space:normal;justify-content:flex-start} .hide-xs{display:none}}
 .g29-intro .row .chip{white-space:normal;max-width:100%;text-align:left}
 .ex-dl dd{min-width:0;overflow-wrap:anywhere}
+/* Redessin sur place (R.refresh) : les cartes ne rejouent pas leur animation d'entrée */
+#view[data-still]>section,#view[data-still]>.card,#view[data-still]>.tiles>*,#view[data-still]>.quicks>*,#view[data-still]>.explore>*,#view[data-still] .stack>.story-card,#view[data-still] .results>.result{animation:none}
 
 /* css/tuteur.css */
 /* =====================================================================
@@ -15394,6 +15396,8 @@ AA.content.mixEN = (id, q, ch, e) => {
        ne doivent jamais réagir aux clics du suivant. */
     const old = document.getElementById("view"), el = old.cloneNode(false); old.replaceWith(el);
     el.className = kind && !vt ? "view-enter view-" + kind : "";
+    /* Simple mise à jour de l'écran (choix, bascule, filtre) : pas d'animation d'entrée rejouée, sinon l'écran « flashe » à chaque clic. */
+    if (R.still) el.dataset.still = "1";
     v.render(el, args);
     if (AA.scene) AA.scene.set(typeof v.depth === "function" ? v.depth(args) : v.depth != null ? v.depth : 5);
     AA.ui.hud();
@@ -15401,7 +15405,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     const h = el.querySelector("h1,h2"); if (h && !v.immersive) { h.setAttribute("tabindex", "-1"); }
   };
   R.scroll = {};
-  R.refresh = () => { const y = window.scrollY; R.render(); requestAnimationFrame(() => window.scrollTo(0, y)); };
+  R.refresh = () => { const y = window.scrollY; R.still = true; try { R.render(); } finally { R.still = false; } requestAnimationFrame(() => window.scrollTo(0, y)); };
   addEventListener("scroll", () => { R.scroll[location.hash] = window.scrollY; }, { passive: true });
   /* 2.6.2 : garde de session. Écouteur posé avant ceux des écrans : R.hold peut
      annuler un changement d'écran (retour système, onglet, lien) pendant un
