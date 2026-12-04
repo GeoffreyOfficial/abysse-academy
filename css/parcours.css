@@ -22,9 +22,14 @@
 .node.examn{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD9B0,var(--accent) 60%,#8A3A00);color:#2a1200;box-shadow:0 6px 0 #5A2600,0 0 0 6px var(--accent-soft,rgba(255,150,60,.2));text-decoration:none}
 .node.examn.done{background:radial-gradient(circle at 35% 30%,#C9F5D6,var(--ok) 60%,#0B5A2A);color:#04251A}
 .node.examn.lock{background:var(--surface-3);color:var(--muted);box-shadow:0 6px 0 var(--surface-2)}
-.et-spot{margin-inline:auto!important}
 .et-spot .info .et-chip,.map .bossspot .info .et-chip{display:block;width:max-content;max-width:100%;margin-top:4px}
 .ml-row.et-row .et-chip{flex:0 0 auto}
 
-.et-opt .tu-num,.et-spot[data-etape=exo] .node{border-style:dashed}
+.et-opt .tu-num{border-style:dashed}
 .et-chip.et-opt-chip{margin-inline-start:4px}
+.et-mini{margin:8px 0;gap:10px}
+.et-mini .node.sm{width:3rem;height:3rem;border:2px dashed color-mix(in srgb,var(--wc) 70%,#fff);box-shadow:none}
+.et-mini .node.sm svg{width:1.3rem;height:1.3rem}
+.et-mini .node.sm.cur::after{display:none}
+.et-mini .info b{font-size:.85rem;margin:0}
+.et-mini .info .et-chip{display:block;width:max-content;max-width:100%;margin-top:2px}

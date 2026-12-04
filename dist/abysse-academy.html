@@ -4660,12 +4660,17 @@ html.fau-open{overflow:hidden}
 .node.examn{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD9B0,var(--accent) 60%,#8A3A00);color:#2a1200;box-shadow:0 6px 0 #5A2600,0 0 0 6px var(--accent-soft,rgba(255,150,60,.2));text-decoration:none}
 .node.examn.done{background:radial-gradient(circle at 35% 30%,#C9F5D6,var(--ok) 60%,#0B5A2A);color:#04251A}
 .node.examn.lock{background:var(--surface-3);color:var(--muted);box-shadow:0 6px 0 var(--surface-2)}
-.et-spot{margin-inline:auto!important}
 .et-spot .info .et-chip,.map .bossspot .info .et-chip{display:block;width:max-content;max-width:100%;margin-top:4px}
 .ml-row.et-row .et-chip{flex:0 0 auto}
 
-.et-opt .tu-num,.et-spot[data-etape=exo] .node{border-style:dashed}
+.et-opt .tu-num{border-style:dashed}
 .et-chip.et-opt-chip{margin-inline-start:4px}
+.et-mini{margin:8px 0;gap:10px}
+.et-mini .node.sm{width:3rem;height:3rem;border:2px dashed color-mix(in srgb,var(--wc) 70%,#fff);box-shadow:none}
+.et-mini .node.sm svg{width:1.3rem;height:1.3rem}
+.et-mini .node.sm.cur::after{display:none}
+.et-mini .info b{font-size:.85rem;margin:0}
+.et-mini .info .et-chip{display:block;width:max-content;max-width:100%;margin-top:2px}
 
 /* css/etat-cours.css */
 /* État de chaque cours : repères sur la carte, la liste et la page du cours */
@@ -13577,7 +13582,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.52.2";
+  AA.VERSION = "2.52.3";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -29187,7 +29192,7 @@ AA.content.mixEN = (id, q, ch, e) => {
       const read = !mod || !AA.tutor || AA.tutor.isRead(mid);
       const st = sv.done ? "done" : !read ? "lock" : sv.doing ? "doing" : "todo";
       const sub = st === "lock" ? t("ex.after", { c: u.esc(mod.title) }) : st === "done" ? t("ex.done." + c.k, sv.vars) : t("ex.sub." + c.k, sv.vars) + (mod ? " · " + t("ex.with", { c: u.esc(mod.title) }) : "");
-      out.push({ k: "exo", id: c.k, opt: true, st, icon: c.ic, href: c.href(wid), eyebrow: t("ex.eyebrow"), title: t("ex.t." + c.k), sub });
+      out.push({ k: "exo", id: c.k, opt: true, st, icon: c.ic, href: c.href(wid), eyebrow: t("ex.eyebrow"), title: t("ex.t." + c.k), short: t("ex.s." + c.k), sub });
     });
     return out;
   };
@@ -29272,6 +29277,27 @@ AA.content.mixEN = (id, q, ch, e) => {
   /* ---------- Carte : le même ordre, sur la corde et dans la liste latérale ---------- */
   const spot = (x, depth) => `<div class="spot et-spot${x.k === "quest" ? " questspot" : ""}" data-etape="${x.k}" data-depth="${depth}"><a class="node et-node ${x.k === "quest" ? "quest" : "examn"} ${x.st === "done" ? "done" : x.st === "lock" ? "lock" : "cur"}" href="${x.href}" aria-label="${x.title} · ${stLabel(x)}">${AA.icon(x.st === "lock" ? "lock" : x.icon)}</a>
     <div class="info"><small>${x.eyebrow}</small><b>${x.title}</b><span class="et-sub">${x.sub}</span><span class="chip xs et-chip es-${x.st}">${stLabel(x)}</span></div></div>`;
+  /* Étape facultative : petit nœud discret, titre court, une seule pastille. Le détail est dans l'aria-label et dans la Liste. */
+  const mini = (x, depth) => `<div class="spot et-spot et-mini" data-etape="exo" data-exo="${x.id}" data-depth="${depth}"><a class="node et-node sm examn ${x.st === "done" ? "done" : x.st === "lock" ? "lock" : "cur"}" href="${x.href}" aria-label="${x.title} · ${t("ex.opt")} · ${stLabel(x)}" title="${x.title}">${AA.icon(x.st === "lock" ? "lock" : x.icon)}</a>
+    <div class="info"><b>${x.short}</b><span class="chip xs et-chip es-${x.st}">${stLabel(x)}</span></div></div>`;
+  /* Profondeur : plafonnée à ce que le niveau permet, jamais décroissante, seulement pour les cours qui ont une profondeur propre. */
+  const DMAX = { decouverte: 6, n1: 20, n2: 40, nitrox: 50, n3: 60, n4: 60, e1: 20, e2: 20 };
+  const num = txt => { const n = String(txt || "").replace("−", "-").match(/-?\d+/); return n && /m\s*$/.test(String(txt).trim()) ? Math.abs(+n[0]) : null; };
+  const fixDepth = (el, wid) => {
+    const cap = DMAX[wid] || 60; let run = 0, lab = "";
+    u.$$(".spot", el).forEach(sp => {
+      const m = C.byId[(u.$(".node[data-id]", sp) || {}).dataset ? (u.$(".node[data-id]", sp) || {}).dataset.id : ""], small = u.$(".info small", sp);
+      const own = sp.classList.contains("bossspot") ? num(sp.dataset.label) : m ? num(m.depth) : null;
+      const isE = sp.classList.contains("et-spot");
+      if (own != null && !isE) {
+        const d = Math.min(own, cap);
+        if (d >= run) { run = d; lab = "−" + d + " m"; if (small) small.textContent = lab; sp.dataset.label = lab; }
+        else { if (small) small.remove(); sp.dataset.label = lab; }
+        sp.dataset.depth = run;
+      } else { if (isE && small) small.remove(); if (isE || m || sp.classList.contains("bossspot")) { sp.dataset.depth = run; if (isE || own != null) sp.dataset.label = lab; } }
+    });
+  };
+  const alternate = el => u.$$(".spot:not(.bossspot)", el).forEach((sp, i) => sp.classList.toggle("r", i % 2 === 1));
   const row = x => `<a class="ml-row et-row es-${x.st}" data-etape="${x.k}" href="${x.href}"><span class="ml-ic">${AA.icon(x.st === "lock" ? "lock" : x.icon)}</span><span class="grow"><b>${x.title}</b><span class="xs muted">${x.sub}</span></span><span class="chip xs et-chip es-${x.st}">${stLabel(x)}</span></a>`;
   const wrapMap = () => {
     const v = V.map; if (!v) return; const r = v.render;
@@ -29284,13 +29310,14 @@ AA.content.mixEN = (id, q, ch, e) => {
         u.$$(".questspot, .et-spot", el).forEach(x => x.remove());
         const anchor = bs || u.$("#diver", el);
         if (anchor) {
-          anchor.insertAdjacentHTML("beforebegin", exo.map((x, i) => spot(x, D - 2 - (exo.length - i) * .1)).join("") + spot(exm, D - 2) + (q ? spot(q, D - 1) : ""));
+          anchor.insertAdjacentHTML("beforebegin", exo.map((x, i) => mini(x, D - 2 - (exo.length - i) * .1)).join("") + spot(exm, D - 2) + (q ? spot(q, D - 1) : ""));
           if (bs && b) {
             const inf = u.$(".info", bs), bn = u.$("#bossnode", bs);
             if (inf) { const sp = u.$("span", inf); if (sp) sp.innerHTML = b.sub; u.$$(".et-chip", inf).forEach(x => x.remove()); inf.insertAdjacentHTML("beforeend", `<span class="chip xs et-chip es-${b.st}">${stLabel(b)}</span>`); }
             if (bn) bn.setAttribute("aria-label", b.title + " · " + stLabel(b));
           }
         }
+        fixDepth(el, wid); alternate(el);
         const nav = u.$(".modlist", el), bossRow = nav && u.$(".ml-row.boss", nav);
         if (nav) {
           u.$$(".et-row:not(.boss)", nav).forEach(x => x.remove());
@@ -30177,6 +30204,13 @@ AA.i18n.add("fr", {
   "et.questLock": "Verrouillée · {n} thème(s) à boucler d’abord", "et.bossLockPrep": "Termine le niveau, puis l’aventure", "et.bossLockQuest": "Termine l’aventure d’abord", "et.bossLockRead": "Lis tous les cours d’abord",
   "et.s.lock": "Verrouillé", "et.s.todo": "À faire", "et.s.doing": "En cours", "et.s.done": "Fait",
   "ex.opt": "Facultatif",
+  "ex.s.procs": "Cas de problème",
+  "ex.s.briefAuto": "Briefing",
+  "ex.s.briefGp": "Briefing",
+  "ex.s.succ": "Successives",
+  "ex.s.scen": "Scénarios",
+  "ex.s.sim": "Simulateur",
+  "ex.s.pc": "Ordinateur",
   "ex.eyebrow": "Exercice pratique · facultatif",
   "ex.with": "en lien avec « {c} »",
   "ex.after": "Conseillé après le cours « {c} »",
@@ -31172,6 +31206,13 @@ AA.i18n.add("en", {
   "et.questLock": "Locked · {n} topic(s) to finish first", "et.bossLockPrep": "Finish the level, then the adventure", "et.bossLockQuest": "Finish the adventure first", "et.bossLockRead": "Read all the lessons first",
   "et.s.lock": "Locked", "et.s.todo": "To do", "et.s.doing": "In progress", "et.s.done": "Done",
   "ex.opt": "Optional",
+  "ex.s.procs": "Problems",
+  "ex.s.briefAuto": "Briefing",
+  "ex.s.briefGp": "Briefing",
+  "ex.s.succ": "Repetitive dives",
+  "ex.s.scen": "Scenarios",
+  "ex.s.sim": "Simulator",
+  "ex.s.pc": "Computer",
   "ex.eyebrow": "Practice exercise · optional",
   "ex.with": "linked to “{c}”",
   "ex.after": "Best after the lesson “{c}”",

@@ -39,7 +39,7 @@
       const read = !mod || !AA.tutor || AA.tutor.isRead(mid);
       const st = sv.done ? "done" : !read ? "lock" : sv.doing ? "doing" : "todo";
       const sub = st === "lock" ? t("ex.after", { c: u.esc(mod.title) }) : st === "done" ? t("ex.done." + c.k, sv.vars) : t("ex.sub." + c.k, sv.vars) + (mod ? " · " + t("ex.with", { c: u.esc(mod.title) }) : "");
-      out.push({ k: "exo", id: c.k, opt: true, st, icon: c.ic, href: c.href(wid), eyebrow: t("ex.eyebrow"), title: t("ex.t." + c.k), sub });
+      out.push({ k: "exo", id: c.k, opt: true, st, icon: c.ic, href: c.href(wid), eyebrow: t("ex.eyebrow"), title: t("ex.t." + c.k), short: t("ex.s." + c.k), sub });
     });
     return out;
   };
