@@ -4950,6 +4950,19 @@ mark{color:var(--ink)}
 @keyframes uniIn{to{transform:translateY(0)}} @keyframes uniOut{from{transform:translateY(0)}to{transform:translateY(-100%)}} @keyframes uniUp{to{transform:translateY(-110vh)}}
 @media (prefers-reduced-motion:reduce){.uni-wipe{display:none}}
 
+/* 2.55.2 : en apnée, on masque les entrées propres à la plongée bouteille (simulateurs, ordinateur, signes
+   de bouteille, scénarios d'accident, calculs de gaz, niveaux N1…E2, fiches). Tout revient en bouteille. */
+html[data-aa-univers="apnee"] .tile[data-t="calculs"],
+html[data-aa-univers="apnee"] .tile[data-t="niveaux"],
+html[data-aa-univers="apnee"] .tile[data-t="fiches"],
+html[data-aa-univers="apnee"] .gm-tile[href="#/palier"],
+html[data-aa-univers="apnee"] .gm-tile[href="#/sim"],
+html[data-aa-univers="apnee"] .gm-tile[href="#/pc"],
+html[data-aa-univers="apnee"] .gm-tile[href="#/signes"],
+html[data-aa-univers="apnee"] .gm-tile[href="#/scen"],
+html[data-aa-univers="apnee"] .gm-tile[href="#/incident"],
+html[data-aa-univers="apnee"] .gm-tile[href="#/chasse"] { display: none !important; }
+
 /* css/safari.css */
 /* =====================================================================
    Abysse Academy · ajustements Safari / iPhone (2.45.1)
@@ -13804,7 +13817,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.55.1";
+  AA.VERSION = "2.55.2";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -50421,6 +50434,326 @@ ${ex("Exemple", "Camille doit remonter en 2 min 10. À 2 min 25 elle n’est pas
   const T = [" sur le moment", " dans ce cas précis", " pendant la séance", " sans autre précaution", " au cours de la séance"];
   const find = id => { if (/^(x|mu)-/.test(id)) return (C.mix || []).find(q => q.id === id); const m = id.replace(/-\d+$/, ""), i = +id.slice(m.length + 1), mod = C.byId[m]; return mod && mod.quiz[i]; };
   P.forEach(([id, i, need]) => { const q = find(id); if (!q || q.c[i] == null) return; let k = 0; while (q.c[i].length < need && k < T.length) q.c[i] += T[k++]; });
+})();
+
+/* content/fr/apnee/apnee-trophees.js */
+/* Abysse Academy 2.55.2 · APNÉE · trophées et quête dédiés (affichés seulement en apnée : champ univers).
+   Conditions déclaratives, voir content/fr/progress.js. */
+(function () {
+  "use strict";
+  const C = AA.content;
+  const W = (w, n, min) => ({ k: "worldStars", w, n: n || "all", min });
+  const B = [
+    { id: "ap-t-init", icon: "wave", name: "Première respiration", desc: "Un premier cours d’Initiation réussi à 50 % ou plus", test: W("ap-init", 1) },
+    { id: "ap-t-init-all", icon: "lungs", name: "À l’aise en bassin", desc: "Tous les cours d’Initiation réussis à 50 % ou plus", test: W("ap-init") },
+    { id: "ap-t-a1", icon: "heart", name: "Réflexe d’immersion", desc: "Tous les cours A1 réussis à 50 % ou plus", test: W("ap-a1") },
+    { id: "ap-t-a2", icon: "dive", name: "Apnéiste autonome", desc: "Tous les cours A2 réussis à 50 % ou plus", test: W("ap-a2") },
+    { id: "ap-t-rifaa", icon: "buoy", name: "Secouriste d’apnée", desc: "Tous les cours RIFAA réussis à 50 % ou plus", test: W("ap-rifaa") },
+    { id: "ap-t-a3", icon: "compass", name: "Cap sur 20 m", desc: "Tous les cours A3 réussis à 50 % ou plus", test: W("ap-a3") },
+    { id: "ap-t-a4", icon: "trophy", name: "Le grand bleu", desc: "Tous les cours A4 réussis à 50 % ou plus", test: W("ap-a4") },
+    { id: "ap-t-gold1", icon: "star", name: "A1 sans faute", desc: "Tous les cours A1 réussis à 100 %", test: W("ap-a1", "all", 3) },
+    { id: "ap-t-gold2", icon: "star", name: "A2 sans faute", desc: "Tous les cours A2 réussis à 100 %", test: W("ap-a2", "all", 3) },
+    { id: "ap-t-goldr", icon: "star", name: "RIFAA sans faute", desc: "Tous les cours RIFAA réussis à 100 %", test: W("ap-rifaa", "all", 3) },
+    { id: "ap-t-gold4", icon: "star", name: "A4 sans faute", desc: "Tous les cours A4 réussis à 100 %", test: W("ap-a4", "all", 3) },
+    { id: "ap-b-init", icon: "swords", name: "La Méduse paisible", desc: "Vaincre le boss de l’Initiation", test: { k: "boss", w: "ap-init" } },
+    { id: "ap-b-a1", icon: "swords", name: "La Tortue de la baie", desc: "Vaincre le boss de l’A1", test: { k: "boss", w: "ap-a1" } },
+    { id: "ap-b-a2", icon: "swords", name: "La Raie du tombant", desc: "Vaincre le boss de l’A2", test: { k: "boss", w: "ap-a2" } },
+    { id: "ap-b-rifaa", icon: "swords", name: "La Murène des récifs", desc: "Vaincre le boss du RIFAA", test: { k: "boss", w: "ap-rifaa" } },
+    { id: "ap-b-a3", icon: "swords", name: "Le Thon rouge", desc: "Vaincre le boss de l’A3", test: { k: "boss", w: "ap-a3" } },
+    { id: "ap-b-a4", icon: "swords", name: "Le Géant du grand bleu", desc: "Vaincre le boss de l’A4", test: { k: "boss", w: "ap-a4" } },
+    { id: "ap-s-souffle", icon: "lungs", name: "Souffle maîtrisé", desc: "3 étoiles sur « Respirer et se détendre »", test: { k: "stars", m: "ap-respirer", n: 3 } },
+    { id: "ap-s-oreilles", icon: "sound", name: "Équilibriste", desc: "3 étoiles sur « Équilibrer oreilles et masque »", test: { k: "stars", m: "ap-oreilles", n: 3 } },
+    { id: "ap-s-binome", icon: "users", name: "Binôme en or", desc: "3 étoiles sur « Le binôme et le protocole de surface »", test: { k: "stars", m: "ap-binome", n: 3 } },
+    { id: "ap-s-lest", icon: "scale", name: "Maître du lest", desc: "3 étoiles sur « Flottabilité et lestage »", test: { k: "stars", m: "ap-flotte", n: 3 } },
+    { id: "ap-s-syncope", icon: "o2", name: "Sang-froid", desc: "3 étoiles sur « Le besoin de respirer et la syncope »", test: { k: "stars", m: "ap-hypo", n: 3 } },
+    { id: "ap-s-btt", icon: "shield", name: "Gestes qui sauvent", desc: "3 étoiles sur « Réagir à une syncope en apnée »", test: { k: "stars", m: "ap-rifaa-syncope", n: 3 } },
+    { id: "ap-s-frenzel", icon: "sound", name: "Frenzel au point", desc: "3 étoiles sur « L’équilibrage avancé : Frenzel »", test: { k: "stars", m: "ap-frenzel", n: 3 } },
+    { id: "ap-s-profond", icon: "gauge", name: "Profondeur maîtrisée", desc: "3 étoiles sur « La profondeur et ton corps »", test: { k: "stars", m: "ap-profondeur", n: 3 } },
+    { id: "ap-s-resp", icon: "flag", name: "Responsable de séance", desc: "3 étoiles sur « Organiser une séance profonde »", test: { k: "stars", m: "ap-planif", n: 3 } },
+    { id: "ap-s-mental", icon: "brain", name: "Mental d’acier", desc: "3 étoiles sur « Le mental de l’apnéiste »", test: { k: "stars", m: "ap-mental", n: 3 } },
+    { id: "ap-q1", icon: "flag", name: "Quête apnée terminée", desc: "Finir la quête « De l’Initiation au grand bleu »", test: { k: "chapter", id: "ap-q1" } }
+  ].map(b => Object.assign({ univers: "apnee" }, b));
+  C.addBadges(B);
+
+  C.addChapters([
+    { id: "ap-q1", univers: "apnee", title: "Quête · De l’Initiation au grand bleu", desc: "Progresse d’un niveau d’apnée à l’autre, avec le RIFAA en chemin.", color: "--world-n1", steps: [
+      { t: "Tous les cours d’Initiation à 50 % ou plus", test: W("ap-init"), xp: 40 },
+      { t: "Tous les cours A1 à 50 % ou plus", test: W("ap-a1"), xp: 60 },
+      { t: "Vaincre La Tortue de la baie", test: { k: "boss", w: "ap-a1" }, xp: 60 },
+      { t: "Tous les cours A2 à 50 % ou plus", test: W("ap-a2"), xp: 80 },
+      { t: "Tous les cours RIFAA à 50 % ou plus", test: W("ap-rifaa"), xp: 80 },
+      { t: "Tous les cours A3 à 50 % ou plus", test: W("ap-a3"), xp: 100 },
+      { t: "Tous les cours A4 à 50 % ou plus", test: W("ap-a4"), xp: 120 }] }
+  ]);
+})();
+
+/* content/fr/apnee/apnee-formation.js */
+/* Abysse Academy 2.55.2 · APNÉE · partie « formateur » de chaque cours : erreurs fréquentes, exercice, check-list.
+   Ajoutée à l'Approfondir de chaque cours d'apnée. Contenu rédigé à partir de sources publiques : À FAIRE VALIDER par un moniteur d'apnée. */
+(function () {
+  "use strict";
+  const C = AA.content;
+  const F = {
+    "ap-decouverte": [["Croire que l’apnée se pratique à deux « quand on veut » : le binôme est la règle, pas une option.", "Chercher un temps ou une distance dès la première séance.", "Confondre apnée et plongée avec bouteille : les règles de souffle s’opposent."], "Cite à voix haute la règle d’or, puis explique à un proche la différence entre STA, DYN et CWT en une phrase chacune.", ["Je sais pourquoi on ne pratique jamais seul.", "Je distingue statique, dynamique et profondeur.", "Je sais ce qu’apporte chaque niveau (A1 à A4)."]],
+    "ap-respirer": [["Hyperventiler « pour tenir plus longtemps ».", "Inspirer à fond jusqu’à se crisper.", "Enchaîner les apnées sans repos."], "À sec, assis : 2 minutes de respiration (4 s inspirer, 6 s expirer), puis note ta tension dans les épaules de 0 à 10 avant et après.", ["Je respire lentement et sans forcer.", "Je sais pourquoi l’hyperventilation est dangereuse.", "Je laisse un repos suffisant entre deux apnées."]],
+    "ap-materiel": [["Choisir un masque à grand volume.", "Oublier de vérifier la boucle de lest.", "Partir sans bouée ni ligne."], "Fais l’inventaire de ton matériel : pour chaque pièce, dis à quoi elle sert et ce que tu vérifies avant l’eau.", ["Je sais qu’il n’y a ni bouteille ni détendeur.", "Je sais larguer mon lest d’un geste.", "Je connais le rôle de la bouée et de la ligne."]],
+    "ap-milieu": [["Ignorer le courant parce que « ça passe ».", "Plonger sans voir son binôme.", "Toucher ou nourrir les animaux."], "Pour un site de ton choix, écris les 5 questions à te poser (température, courant, houle, visibilité, accès) et ce que tu fais si une réponse est mauvaise.", ["Je lis les conditions avant de me mettre à l’eau.", "J’adapte ou j’annule quand le doute apparaît.", "Je respecte le vivant."]],
+    "ap-signes": [["Faire un « OK » par politesse alors qu’on est mal.", "Oublier de dire « ça va ».", "Ne pas rappeler les signes avant la séance."], "Avec un binôme, rejouez la fin d’une apnée : OK, « ça va », surveillance. Faites ensuite un « pas bien » volontaire : comment réagit-on ?", ["Je connais les signes de base.", "Je sais pourquoi OK et parole vont ensemble.", "J’ose dire « pas bien »."]],
+    "ap-reflexe": [["Penser que le réflexe protège de la syncope.", "Plonger tendu et sans mouiller le visage.", "Résister au froid au lieu de s’équiper."], "Note, en eau fraîche, la différence de sensation entre une apnée détendue et une apnée tendue. Que se passe-t-il pour ta respiration ?", ["Je sais citer les trois adaptations (cœur, vaisseaux, blood shift).", "Je sais que le réflexe ne remplace pas la surveillance.", "Je me détends avant l’apnée."]],
+    "ap-pression": [["Oublier que le volume est divisé par deux dès 10 m.", "Calculer la pression sans ajouter le 1 bar de l’air.", "Penser que les poumons sont en danger de surpression à la remontée comme en bouteille."], "Calcule le volume de 6 L de gaz à 10, 20, 30 et 40 m. Vérifie avec le schéma du cours.", ["Je calcule la pression absolue de tête.", "Je sais où la variation est la plus forte.", "Je comprends pourquoi on progresse par petits paliers."]],
+    "ap-oreilles": [["Souffler très fort pour « passer ».", "Attendre la douleur pour équilibrer.", "Plonger avec un rhume."], "À sec, pince le nez et entraîne-toi au geste d’équilibrage 10 fois, doucement. Où sens-tu l’air passer ?", ["J’équilibre dès les premiers mètres.", "Je m’arrête dès que ça fait mal.", "Je compense aussi mon masque."]],
+    "ap-binome": [["Se laisser distraire pendant que le binôme est sous l’eau.", "Accepter un OK sans parole.", "Enchaîner sans repos."], "À deux, jouez trois fois le protocole de surface en alternant les rôles. Le surveillant annonce à voix haute ce qu’il observe.", ["Je connais le protocole de surface.", "Je surveille environ 30 secondes après la remontée.", "Je note les temps de repos."]],
+    "ap-sante": [["Plonger fatigué ou enrhumé.", "Faire un gros repas avant la séance.", "Consommer de l’alcool la veille d’une séance profonde."], "Prépare ta veille de séance : sommeil, repas, boisson, ce que tu évites. Compare avec la liste du cours.", ["J’ai un certificat médical à jour.", "Je sais adapter la séance quand je suis fatigué.", "Je dis quand je ne suis pas en forme."]],
+    "ap-eau-libre": [["S’éloigner de la bouée sans prévenir.", "Se mettre à l’eau en sautant.", "Oublier le décompte à la sortie."], "Dessine le plan d’une séance sur ton site : accès, bouée, zone, sortie, rôles. Où fais-tu le décompte ?", ["Je reste près de la bouée.", "Je garde mon binôme à portée de main.", "Je participe au décompte."]],
+    "ap-secours-a1": [["Se jeter sur une victime paniquée.", "Minimiser un petit malaise.", "Croire qu’aider suffit sans alerter."], "Mime avec un partenaire : tendre une bouée, parler calmement, soutenir le visage hors de l’eau, prévenir le responsable. Qui dit quoi ?", ["Je sais reconnaître un binôme en difficulté.", "J’approche sans me faire entraîner.", "J’alerte le responsable."]],
+    "ap-flotte": [["Ajouter du lest « au jugé ».", "Fixer la ceinture d’un nœud difficile à larguer.", "Oublier de changer le lestage avec une autre combinaison."], "Teste ton lestage en piscine avec ton moniteur : flottes-tu au niveau des yeux poumons pleins ? Note la masse et la combinaison.", ["Je sais pourquoi je deviens plus lourd en descendant.", "Je sais régler mon lest par petits pas.", "Ma boucle se largue d’un geste."]],
+    "ap-hypo": [["Prendre l’absence d’envie de respirer pour une bonne nouvelle.", "Ignorer une LMC.", "Remonter vite et se relâcher en surface."], "Explique en 4 phrases à un débutant : pourquoi le CO₂ prévient, pourquoi l’oxygène non, et pourquoi le binôme reste.", ["Je distingue besoin de respirer et manque d’oxygène.", "Je connais les signes d’une LMC.", "Je sais que la fin de remontée est la zone à risque."]],
+    "ap-technique": [["Faire le canard trop vite.", "Palmer des genoux.", "Se précipiter dans les derniers mètres."], "En piscine, descends 3 m en canard lent puis remonte : filme-toi ou demande un retour sur ton palmage.", ["Mon palmage est ample et lent.", "J’équilibre pendant la descente.", "Je remonte face à la surface sans sprint."]],
+    "ap-dyn": [["Partir en force.", "Chercher 25 m sans progression.", "Nager seul sans surveillant."], "Planifie une progression de distance sur 4 séances, avec repos et surveillance à chaque fois.", ["Je sais ce que signifient DYN et DNF.", "Je nage avec un surveillant au bord.", "Je progresse par petits ajouts."]],
+    "ap-sta": [["Serrer la mâchoire pendant les contractions.", "Forcer au-delà du signal.", "Ne pas reposer assez."], "Fais une STA courte avec un chronomètre tenu par ton binôme. Note à quel moment apparaissent les premières contractions.", ["Je reste immobile et détendu.", "Je termine calmement quand c’est trop fort.", "Je respecte le repos."]],
+    "ap-froid": [["Rester dans l’eau en grelottant.", "Garder un lestage identique après changement de combinaison.", "Se rhabiller trop tard."], "Choisis l’équipement pour une eau à 14 °C et une à 24 °C. Justifie l’épaisseur et le lestage.", ["Je reconnais les signes d’hypothermie.", "Je choisis une combinaison adaptée.", "Je sais me réchauffer après la séance."]],
+    "ap-rifaa-syncope": [["Laisser la victime à plat ventre.", "Oublier de retirer le masque.", "Ne pas alerter après une reprise rapide."], "À deux en piscine, mimez la séquence : visage hors de l’eau, masque, BTT, alerte, ventilation. Chronométrez.", ["Je connais l’ordre des gestes.", "Je sais ce que signifie BTT.", "J’alerte même après une reprise."]],
+    "ap-rifaa-bilan": [["Raccrocher avant les secours.", "Donner un message incomplet.", "Oublier de noter l’heure de l’oxygène."], "Rédige un message d’alerte complet pour une syncope à 25 m, en 6 lignes maximum.", ["Mon message dit qui, où, quoi, état, gestes faits.", "Je note l’heure d’oxygène.", "Je transmets le bilan aux secours."]],
+    "ap-rifaa-accidents": [["Sous-estimer des crachats rosés.", "Replonger après un malaise.", "Réchauffer brutalement une victime."], "Fais un tableau signes / conduite à tenir pour : barotraumatisme, œdème d’immersion, noyade, hypothermie.", ["Je sais reconnaître chaque accident.", "Je connais la conduite à tenir.", "Je ne remets personne à l’eau trop tôt."]],
+    "ap-rifaa-materiel": [["Ne pas vérifier la pression.", "Graisser du matériel d’oxygène.", "Ne pas savoir où est le matériel."], "Calcule l’autonomie d’une bouteille de 5 L à 120 bar à 15 L/min, puis liste le matériel à vérifier avant ta prochaine séance.", ["Je sais calculer l’autonomie.", "Je sais où est le matériel.", "Je le vérifie avant la séance."]],
+    "ap-rifaa-noyade": [["Commencer par des compressions sans ventiler.", "Interrompre les gestes trop tôt.", "Oublier le défibrillateur."], "Avec un mannequin, enchaîne 5 insufflations puis 30 compressions et 2 insufflations, sous le regard d’un formateur.", ["Je sais commencer par ventiler.", "Je connais le cycle 30 et 2.", "Je fais chercher le défibrillateur."]],
+    "ap-rifaa-remorquage": [["Entrer à l’eau sans flottabilité.", "Garder son lest.", "Laisser le visage de la victime dans l’eau."], "En piscine, remorque un binôme sur 25 m en le gardant sur le dos, le visage hors de l’eau.", ["Je largue mon lest.", "Je garde les voies aériennes libres.", "J’appelle de l’aide."]],
+    "ap-barotraumas": [["Forcer l’équilibrage.", "Poursuivre malgré un saignement d’oreille.", "Plonger profond juste après une plongée bouteille."], "Liste les quatre zones à risque et, pour chacune, un signe et une prévention.", ["Je connais les quatre zones.", "Je sais quand arrêter.", "Je connais la règle après la bouteille."]],
+    "ap-entrainement": [["S’entraîner seul dans l’eau.", "Chercher le chiffre plutôt que le ressenti.", "Faire une table O₂ sans encadrement."], "Construis une table CO₂ de 8 apnées et note ce qui change entre chaque série.", ["Je sais différencier tables CO₂ et O₂.", "Je m’entraîne à sec avec quelqu’un.", "Je ne force pas."]],
+    "ap-physio3": [["Chercher à pousser la tolérance à l’hypoxie.", "Forcer la dernière apnée d’une séance.", "Ignorer la fatigue du jour."], "Après une séance, note pour chaque apnée la facilité de 0 à 10 : que remarques-tu sur la 3ᵉ ?", ["Je sais ce que fait la rate.", "Je garde de la marge.", "J’adapte à mon état du jour."]],
+    "ap-frenzel": [["Apprendre directement en profondeur.", "Forcer quand ça ne passe pas.", "Commencer trop tard."], "À sec, apprends le geste Frenzel : nez pincé, langue comme piston. Sens-tu le « clic » ?", ["Je comprends le principe de piston.", "Je commence dès les premiers mètres.", "Je remonte si ça bloque."]],
+    "ap-ligne": [["S’accrocher à la ligne de tout son poids.", "Ne pas la garder dans son champ de vision.", "Ignorer les règles du club sur la lanière."], "Fais le schéma d’une ligne : bouée, câble, plaque, lest, point de rencontre de la sécurité.", ["Je sais ce que fait la ligne.", "Je distingue CWT et FIM.", "Je connais le rôle de la sécurité."]],
+    "ap-profondeur": [["Descendre plus profond que prévu.", "Enchaîner les apnées profondes sans repos.", "Ne pas parler d’un vertige."], "Calcule pression et volume à 40 m, puis liste trois règles de prudence.", ["Je connais pression et volume à 40 m.", "Je connais les risques de décompression.", "Je gagne de la marge."]],
+    "ap-planif": [["Ne pas annuler malgré le courant.", "Ne pas définir le plan d’urgence.", "Ne pas faire de débriefing."], "Rédige le plan d’une séance à 30 m : rôles, temps maximal, signal de retard, plan d’urgence.", ["J’ai défini les rôles.", "J’ai prévu les conditions d’annulation.", "Je débriefe après la séance."]],
+    "ap-mouthfill": [["L’essayer d’emblée en profondeur.", "Se crisper pour garder l’air.", "L’apprendre sans cadre."], "À sec, sens la poche d’air en bouche en restant détendu pendant 20 secondes.", ["Je sais ce qu’est le mouthfill.", "Je l’apprends par paliers.", "J’ai un cadre."]],
+    "ap-mental": [["Nier sa peur.", "Descendre pour se prouver qu’on le peut.", "Ne pas avoir de routine."], "Écris ta routine d’avant apnée en 5 étapes et répète-la à sec.", ["J’ai une routine.", "Je visualise la descente.", "J’accepte d’annuler."]],
+    "ap-secu-profonde": [["Ne pas définir de signal de retard.", "Attendre trop longtemps avant d’agir.", "Ne pas répartir les rôles."], "Rédige les rôles d’une séance à quatre et le scénario d’un retard de 15 secondes.", ["Les rôles sont clairs.", "Le signal de retard est connu.", "Le débriefing est prévu."]]
+  };
+  Object.keys(F).forEach(id => {
+    const [err, ex, chk] = F[id];
+    C.extend(id, { approfondir: `
+<h3>Les erreurs fréquentes</h3>
+<ul>${err.map(e => `<li>${e}</li>`).join("")}</ul>
+<div class="callout ex"><span class="eyebrow">À toi de jouer</span>${ex}</div>
+<h3>Avant de passer à la suite</h3>
+<ul>${chk.map(c => `<li>☐ ${c}</li>`).join("")}</ul>` });
+  });
+})();
+
+/* content/fr/apnee/apnee-situs-2.js */
+/* Abysse Academy 2.55.2 · APNÉE · deuxième mise en situation de chaque cours (placée dans l'Approfondir).
+   Vrais apnéistes : combinaison, masque, tuba, palmes, bouée et ligne, jamais de bouteille.
+   Contenu rédigé à partir de sources publiques : À FAIRE VALIDER par un moniteur d'apnée. */
+(function () {
+  "use strict";
+  const C = AA.content;
+  const S2 = (m, title, ctx, steps, retenir) => C.situ({ id: "ap-sx-" + m.replace(/^ap-/, ""), m, tab: "approfondir", title, ctx, team: 2,
+    steps: steps.map(([t, d, h, p, mood]) => (mood ? { t, d, h, p, mood } : { t, d, h, p })), retenir });
+
+  S2("ap-decouverte", "De l’initiation au premier niveau", "Un groupe de débutants · bassin · moniteur de bord", [
+    [0, 0, "Le groupe", "Quatre débutants se placent par deux : dans chaque binôme, un apnéiste fait l’exercice pendant que l’autre surveille de près."],
+    [3, 1, "Statique", "Chacun fait une apnée statique, le visage dans l’eau. Le surveillant garde la main près de l’épaule de son binôme."],
+    [6, 1, "Dynamique", "Le moniteur propose 10 m de dynamique avec palmes : le surveillant marche le long du bord à hauteur de l’apnéiste."],
+    [9, 0, "Bilan", "Le groupe fait le point : détente, binôme, protocole. Aucun chiffre de performance n’est relevé.", "ok"]
+  ], ["Binômes : un fait, l’autre surveille.", "Statique puis dynamique, en douceur.", "Pas de performance chiffrée en initiation."]);
+  S2("ap-respirer", "Préparer sa respiration à sec", "Une apnéiste · tapis · coach à côté", [
+    [0, 0, "Installation", "Léa s’allonge sur le dos, un coussin sous la tête, les mains sur le ventre, avec un coach près d’elle."],
+    [3, 0, "Respiration calme", "Elle inspire 4 secondes et expire 6, en relâchant épaules et mâchoire : le rythme ralentit."],
+    [6, 0, "Dernière inspiration", "Elle inspire ample mais confortable, sans gonfler à fond ni hyperventiler, puis commence son apnée."],
+    [8, 0, "Retour", "En fin d’apnée, elle reprend des respirations calmes et actives, puis laisse un long repos.", "ok"]
+  ], ["Expirer plus longtemps qu’inspirer.", "Dernière inspiration sans forcer.", "Repos long entre apnées."]);
+  S2("ap-materiel", "Un masque qui se plaque", "Un apnéiste · lagon · masque grand volume", [
+    [0, 0, "Au bord", "Théo a acheté un masque à grand volume en pensant mieux voir, avec un tuba et des palmes longues."],
+    [2, 6, "À 6 m", "Le masque se plaque sur son visage : il doit souffler beaucoup d’air par le nez pour le compenser.", "warn"],
+    [4, 4, "Le conseil", "Son binôme lui montre un masque à faible volume : moins d’air à compenser, le nez reste accessible pour équilibrer."],
+    [7, 8, "Essai concluant", "Avec le nouveau masque, Théo descend à 8 m sans gêne et remonte détendu.", "ok"]
+  ], ["Faible volume : moins d’air à compenser.", "Le nez doit rester accessible.", "Essayer le matériel avant de l’acheter."]);
+  S2("ap-milieu", "Lire la mer avant la séance", "Trois apnéistes · plage · vent qui se lève", [
+    [0, 0, "Sur la plage", "Le groupe observe la mer : houle courte, vent de travers, eau claire, un léger courant parallèle à la plage."],
+    [3, 0, "Questions", "Température de l’eau ? Visibilité ? Courant ? Houle ? Ils notent chaque réponse avant de décider."],
+    [5, 2, "Décision", "La houle gêne la surveillance : ils choisissent une zone abritée, à 5 m de fond maximum.", "warn"],
+    [8, 0, "Retour", "À la sortie, ils comptent tout le monde, notent les conditions et rangent sans rien laisser sur la plage.", "ok"]
+  ], ["Température, courant, houle, visibilité.", "Une zone abritée si la houle gêne.", "Décompte et respect du site."]);
+  S2("ap-signes", "Briefing de signes", "Deux apnéistes et un moniteur · bassin", [
+    [0, 0, "Le briefing", "Le moniteur rappelle les signes : OK suivi de « ça va », main à plat pour stop, bras levé pour l’aide."],
+    [3, 1, "Un faux OK", "Au retour d’une apnée, Lou fait un OK sans parler. Son binôme le remarque et lui demande de répondre à voix haute.", "warn"],
+    [5, 0, "Un malaise", "Lou admet qu’il se sent flou : le binôme l’aide à respirer et la séance s’arrête pour lui.", "ok"],
+    [8, 0, "Débriefing", "Le moniteur félicite le binôme : mieux vaut une fausse alerte qu’un malaise ignoré."]
+  ], ["OK + « ça va » : les deux ensemble.", "Un OK sans parole alerte.", "Dire « pas bien » est une bonne décision."]);
+  S2("ap-reflexe", "Eau froide et détente", "Deux apnéistes · lac à 16 °C · combinaison", [
+    [0, 0, "Avant l’apnée", "Anna mouille le visage, se détend, respire calmement. Le binôme note ses sensations."],
+    [2, 3, "Visage immergé", "Dans l’eau fraîche, son cœur ralentit : le réflexe d’immersion se déclenche."],
+    [4, 3, "Le sang se redistribue", "Ses vaisseaux des bras et des jambes se resserrent : le sang est dirigé vers le cœur, le cerveau et les poumons."],
+    [7, 0, "Retour calme", "Anna sort le visage, respire, dit « ça va ». Le binôme surveille encore 30 secondes.", "ok"]
+  ], ["Cœur plus lent, vaisseaux resserrés.", "La détente renforce le réflexe.", "Surveillance même quand tout va bien."]);
+  S2("ap-pression", "Le calcul de Mariotte en direct", "Deux apnéistes · ligne de 20 m · bouée", [
+    [0, 0, "Surface", "En surface, la pression est de 1 bar. Les poumons de Sam contiennent environ 6 litres."],
+    [3, 10, "À 10 mètres", "La pression est de 2 bar : le volume de ses poumons est divisé par deux, soit 3 litres. Il équilibre ses oreilles."],
+    [6, 20, "À 20 mètres", "La pression est de 3 bar : 6 ÷ 3 = 2 litres. Il se sent plus lourd et reste détendu."],
+    [9, 0, "Remontée", "En remontant, le volume de ses poumons revient : il garde son souffle et remonte sans sprint.", "ok"]
+  ], ["Pression absolue = 1 + profondeur ÷ 10.", "Volume = volume de surface ÷ pression.", "Le volume revient à la remontée."]);
+  S2("ap-oreilles", "Équilibrer, tôt et souvent", "Un apnéiste · ligne de 12 m · lagon", [
+    [0, 1, "Dès 1 m", "Hugo pince le nez et équilibre doucement : le premier « clic » est facile."],
+    [2, 4, "À 4 m", "Il répète le geste tous les mètres. La trompe d’Eustache reste ouverte."],
+    [4, 8, "À 8 m", "Une gêne apparaît à gauche. Il remonte d’un mètre, équilibre doucement et la gêne disparaît.", "warn"],
+    [7, 0, "En surface", "Il dit à son binôme que l’oreille gauche était limite : ils s’arrêtent à 8 m pour la séance.", "ok"]
+  ], ["Équilibrer dès le premier mètre.", "Gêne : remonter, réessayer doucement.", "S’arrêter plutôt que forcer."]);
+  S2("ap-binome", "Le surveillant distrait", "Deux apnéistes · lagon · bouée", [
+    [0, 0, "Le départ", "Nina part pour une apnée pendant que son binôme Eli règle son tuba et regarde ailleurs.", "warn"],
+    [3, 5, "En descente", "Eli lève les yeux et perd de vue Nina quelques secondes : il se rapproche aussitôt."],
+    [5, 0, "À la remontée", "Nina fait surface. Eli est à portée de main, attend le OK et le « ça va », et surveille 30 secondes."],
+    [8, 0, "Leçon", "Ils se promettent de ne plus se distraire : le surveillant garde les yeux sur l’apnéiste du début à la fin.", "ok"]
+  ], ["Le surveillant ne quitte jamais l’apnéiste des yeux.", "À portée de main à la remontée.", "OK, parole, 30 secondes."]);
+  S2("ap-sante", "Quand on ne se sent pas bien", "Deux apnéistes · piscine · matin froid", [
+    [0, 0, "Au vestiaire", "Maya a le nez pris et mal dormi. Elle hésite à plonger."],
+    [2, 0, "La décision", "Elle prévient son binôme et le moniteur : pas de plongée avec un rhume qui bloque les oreilles.", "warn"],
+    [5, 0, "Un rôle utile", "Elle devient surveillante : elle reste attentive et apprend le protocole pour sa prochaine séance."],
+    [8, 0, "Plus tard", "Une semaine après, rétablie, elle plonge reposée et sans gêne.", "ok"]
+  ], ["Rhume : on ne plonge pas.", "Prévenir le moniteur.", "Surveiller est un rôle utile."]);
+  S2("ap-eau-libre", "Une séance A1 bien organisée", "Quatre apnéistes · lagon · bouée à 100 m de la plage", [
+    [0, 0, "Briefing", "Le responsable présente la zone, la bouée, les signes et le plan d’urgence."],
+    [3, 1, "Mise à l’eau", "Les binômes entrent calmement et rejoignent la bouée en nageant sur le ventre."],
+    [6, 3, "Apnées peu profondes", "Chacun alterne apnée et surveillance autour de la bouée, à 3 m maximum."],
+    [10, 0, "Décompte", "À la sortie, le responsable compte quatre apnéistes : personne ne manque.", "ok"]
+  ], ["Briefing complet avant l’eau.", "Rester près de la bouée.", "Décompte final."]);
+  S2("ap-secours-a1", "Aider sans se faire entraîner", "Deux apnéistes · mer calme · bouée", [
+    [0, 0, "L’alerte", "Paul fait surface en toussant et agite la main : il a avalé de l’eau et panique."],
+    [2, 0, "Approche", "Zoé s’arrête à un bras de distance, lui tend sa bouée et lui parle calmement.", "warn"],
+    [4, 0, "Soutien", "Paul s’accroche à la bouée, tient le visage hors de l’eau. Zoé reste à côté."],
+    [7, 0, "Alerte", "Zoé appelle le responsable, qui aide Paul à sortir. Il est surveillé et resté au repos.", "ok"]
+  ], ["Tendre un objet plutôt que se jeter sur la victime.", "Visage hors de l’eau.", "Alerter le responsable."]);
+  S2("ap-flotte", "Régler son lest en piscine", "Un apnéiste et un moniteur · fosse de 5 m", [
+    [0, 0, "Test en surface", "Tom met 4 kg et une combinaison de 5 mm. Poumons pleins, il flotte au niveau des yeux : bon début."],
+    [3, 5, "Descente", "À 5 m, il commence à couler doucement : les poumons et le néoprène se compressent."],
+    [6, 5, "Poumons vides", "Poumons vides, il coule sans effort : le moniteur propose de retirer 500 g pour rester neutre vers 10 m."],
+    [9, 0, "Ajustement noté", "Tom note le lestage avec cette combinaison pour les prochaines séances.", "ok"]
+  ], ["Flotter au niveau des yeux poumons pleins.", "Ajuster par petits pas.", "Noter lest et combinaison."]);
+  S2("ap-hypo", "Une série d’apnées trop rapprochées", "Deux apnéistes · tombant · séance de 10 m", [
+    [0, 5, "Apnée 1", "Ben enchaîne une première apnée à 10 m, repos correct, tout va bien."],
+    [4, 10, "Apnée 3", "À la troisième apnée, le repos est court : il ressent des contractions dès le fond.", "warn"],
+    [6, 0, "Fin de remontée", "Près de la surface, ses gestes deviennent saccadés : LMC. Son binôme le soutient aussitôt.", "bad"],
+    [9, 0, "Arrêt", "Ben reprend ses esprits, la séance s’arrête. Ils prévoient des repos plus longs la prochaine fois.", "ok"]
+  ], ["Repos trop courts : le risque monte.", "LMC : soutenir et arrêter.", "La fin de remontée est la zone à risque."]);
+  S2("ap-technique", "Un canard raté puis réussi", "Une apnéiste · ligne de 8 m · mer calme", [
+    [0, 0, "Premier essai", "Lina plie le buste trop vite : les jambes partent de travers et elle perd le fil de la ligne.", "warn"],
+    [3, 0, "Reprise", "Elle recommence plus lentement, en regardant ses pieds monter à la verticale."],
+    [5, 8, "Descente fluide", "Elle descend droite le long de la ligne, oreilles équilibrées, sans palmer en chute libre."],
+    [9, 0, "Remontée", "Elle remonte face à la surface, palmage ample et lent, et fait le protocole.", "ok"]
+  ], ["Canard lent et vertical.", "Chute libre sans palmer.", "Remonter face à la surface."]);
+  S2("ap-dyn", "Progresser de 15 à 20 m", "Deux apnéistes · piscine de 25 m", [
+    [0, 1, "15 mètres", "Inès réussit 15 m en palmage ample. Son surveillant marche le long du bord."],
+    [3, 1, "Repos", "Elle respire calmement 3 minutes : un repos au moins égal à l’effort."],
+    [6, 1, "20 mètres", "Elle tente 20 m, ralentit à 18 m, termine doucement. Le surveillant l’accompagne à la surface.", "warn"],
+    [9, 0, "Consolidation", "Elles décident de refaire 18 m dans une prochaine séance avant d’aller plus loin.", "ok"]
+  ], ["Progresser par petits ajouts.", "Repos suffisants.", "Surveillant le long du bord."]);
+  S2("ap-sta", "Gérer les contractions", "Une apnéiste · bassin · surveillance au bord", [
+    [0, 0, "Détente", "Rita respire calmement 2 minutes et se relâche, le visage dans l’eau."],
+    [2, 0, "Immobile", "Elle reste immobile. Son binôme tient le chronomètre."],
+    [3, 0, "Premières contractions", "À 1 min 15, les contractions du diaphragme apparaissent : elle relâche la mâchoire et se rappelle que c’est le CO₂.", "warn"],
+    [5, 0, "Fin sereine", "À 1 min 40 elle termine calmement, fait OK et « ça va », sans chercher à dépasser sa limite.", "ok"]
+  ], ["Contractions : CO₂, pas danger immédiat.", "Relâcher la mâchoire.", "Finir sereinement."]);
+  S2("ap-froid", "Du frisson à la sortie de l’eau", "Deux apnéistes · lac à 14 °C", [
+    [0, 0, "Équipement", "Max met une combinaison de 7 mm, une cagoule, des gants et des chaussons."],
+    [4, 4, "Les premiers frissons", "Après 40 minutes, ses mains tremblent et il enchaîne mal ses apnées.", "warn"],
+    [6, 0, "Sortie", "Son binôme lui demande de sortir. Il se sèche, se couvre et boit chaud."],
+    [10, 0, "Récupération", "Il se réchauffe progressivement : pas de douche brûlante. Il ne replonge pas.", "ok"]
+  ], ["Frissons = signal d’arrêt.", "Se sécher, se couvrir, boire chaud.", "Réchauffer progressivement."]);
+  S2("ap-rifaa-syncope", "Syncope à 1 m de la bouée", "Trois apnéistes · mer calme · bouée de surface", [
+    [0, 0, "L’alerte", "Éva fait surface, s’affaisse le visage dans l’eau. Karim la saisit par derrière."],
+    [1, 0, "Voies aériennes", "Il lui sort le visage de l’eau, retire le masque et dégage la bouche.", "warn"],
+    [2, 0, "BTT", "Souffler sur le visage, tapoter les joues, parler fort : Éva ouvre les yeux, tousse et respire."],
+    [5, 0, "Suite", "Karim fait alerter, ramène Éva au bord et demande l’oxygène : elle est surveillée, pas remise à l’eau.", "ok"]
+  ], ["Voies aériennes d’abord.", "BTT en trois gestes.", "Alerter même après reprise."]);
+  S2("ap-rifaa-bilan", "Un appel qui aide vraiment", "Deux secouristes · bateau · VHF", [
+    [0, 0, "Le message", "Noé appelle le CROSS sur le canal 16 : bateau Alizé, position, syncope en apnée, victime consciente depuis 2 minutes."],
+    [2, 0, "Détails", "Il précise les gestes faits : BTT, oxygène depuis 14 h 10, respiration normale."],
+    [4, 0, "Écoute", "Il ne raccroche pas avant que les secours aient tout compris et lui demandent de rester en ligne."],
+    [8, 0, "Bilan écrit", "Pendant l’attente, Lisa note l’heure de l’oxygène, la durée de l’apnée et les signes observés.", "ok"]
+  ], ["Message : qui, où, quoi, état, gestes.", "Ne pas raccrocher avant les secours.", "Bilan écrit remis aux secours."]);
+  S2("ap-rifaa-accidents", "Hypothermie après une longue séance", "Deux apnéistes · lac · fin de séance", [
+    [0, 0, "Signe", "Ali sort de l’eau en grelottant, répond avec lenteur et a les lèvres bleues.", "warn"],
+    [2, 0, "Soins", "Chloé le sèche, le couvre d’une couverture de survie et lui donne une boisson chaude."],
+    [4, 0, "Surveillance", "Elle surveille sa conscience et sa respiration, et alerte les secours si l’état empire."],
+    [8, 0, "Retour au calme", "Ali se réchauffe progressivement et ne reprend pas l’eau.", "ok"]
+  ], ["Hypothermie : sortir, sécher, couvrir.", "Boisson chaude, surveillance.", "Pas de remise à l’eau."]);
+  S2("ap-rifaa-materiel", "Un contrôle qui change tout", "Deux secouristes · quai · matériel de secours", [
+    [0, 0, "Avant la séance", "Lou ouvre la bouteille d’oxygène et lit 110 bar : 5 × 110 = 550 litres."],
+    [2, 0, "Calcul", "À 15 litres par minute, 550 ÷ 15 ≈ 36 minutes : trop court pour deux heures de séance.", "warn"],
+    [4, 0, "Décision", "Elle fait remplir la bouteille et prévoit une seconde bouteille de réserve."],
+    [7, 0, "Rangement", "Le masque, le ballon et la couverture sont propres, rangés à portée de main.", "ok"]
+  ], ["Contrôler la pression.", "Autonomie = volume ÷ débit.", "Prévoir une réserve."]);
+  S2("ap-rifaa-noyade", "Réanimation à deux", "Deux secouristes · bateau · ballon-masque", [
+    [0, 0, "Constat", "Une victime sort de l’eau, inconsciente et sans respiration. Un secouriste appelle les secours."],
+    [1, 0, "Insufflations", "L’autre donne cinq insufflations avec le ballon-masque.", "warn"],
+    [3, 0, "Cycle", "Pas de signe de vie : trente compressions, deux insufflations. Le défibrillateur est apporté.", "bad"],
+    [8, 0, "Reprise", "La victime respire : PLS, oxygène, surveillance jusqu’aux secours.", "ok"]
+  ], ["Commencer par ventiler.", "30 compressions, 2 insufflations.", "Défibrillateur dès que possible."]);
+  S2("ap-rifaa-remorquage", "Remorquer sur 40 mètres", "Deux secouristes · mer calme · bateau à 40 m", [
+    [0, 0, "L’appel", "Une apnéiste est inconsciente à 40 m du bateau. Dan largue son lest et prend la bouée."],
+    [2, 0, "La prise", "Il la prend par derrière, la met sur le dos, le visage hors de l’eau, et palme."],
+    [5, 0, "En route", "Il insuffle de l’air tous les cinq coups de palme, pendant que Mia prépare l’oxygène.", "warn"],
+    [9, 0, "Sortie", "À plusieurs, ils la sortent de l’eau, allongée, la tête protégée. L’oxygène démarre.", "ok"]
+  ], ["Larguer le lest.", "Sur le dos, visage hors de l’eau.", "Sortie à plusieurs."]);
+  S2("ap-barotraumas", "Un masque et des yeux rouges", "Deux apnéistes · ligne de 20 m", [
+    [0, 5, "Début", "Yann descend en équilibrant ses oreilles, mais oublie de souffler dans son masque."],
+    [3, 15, "Placage", "À 15 m, le masque se plaque et lui tire les yeux : il remonte aussitôt.", "warn"],
+    [6, 0, "En surface", "Ses yeux sont rouges : un barotraumatisme du masque. Pas grave, mais il note l’oubli."],
+    [9, 0, "Prévention", "À la séance suivante, il souffle un peu d’air dans le masque à chaque équilibrage.", "ok"]
+  ], ["Masque : souffler par le nez.", "Yeux rouges : barotraumatisme du masque.", "Prévention : compenser tous les espaces d’air."]);
+  S2("ap-entrainement", "Une table CO₂ à sec", "Deux apnéistes · salle · tapis", [
+    [0, 0, "Installation", "Elio s’assoit confortablement. Son binôme tient le chronomètre."],
+    [3, 0, "Séries", "Huit apnées de 1 min 30 avec un repos qui passe de 2 minutes à 30 secondes."],
+    [6, 0, "Contractions", "Aux dernières séries, les contractions arrivent plus vite : c’est le but d’une table CO₂.", "warn"],
+    [10, 0, "Arrêt", "Dès que la gêne devient trop forte, Elio termine calmement. Son binôme note les temps.", "ok"]
+  ], ["Table CO₂ : repos qui diminue.", "À sec, avec un binôme.", "S’arrêter sans forcer."]);
+  S2("ap-physio3", "La troisième apnée", "Une apnéiste · piscine · série de quatre", [
+    [0, 0, "Apnée 1", "Clara fait une première apnée de 1 min 30 : quelques contractions en fin."],
+    [3, 0, "Apnée 2", "La seconde est un peu plus facile : sa rate libère déjà des globules rouges."],
+    [6, 0, "Apnée 3", "Elle trouve la troisième encore plus aisée : le corps est « en route »."],
+    [9, 0, "Pas de forcing", "Elle ne cherche pas à battre son record avec la quatrième : elle garde de la marge.", "ok"]
+  ], ["Rate : plus de globules rouges.", "Les premières apnées sont plus dures.", "Marge toujours."]);
+  S2("ap-frenzel", "Frenzel à sec puis à 10 m", "Un apnéiste et un moniteur", [
+    [0, 0, "À sec", "Marc pince le nez, pousse la langue contre le palais : il sent un clic dans les oreilles."],
+    [3, 3, "En piscine", "À 3 m, il répète le geste à chaque mètre. Il remarque qu’il lui faut très peu d’air."],
+    [6, 10, "En mer", "À 10 m, l’oreille droite résiste : il remonte de 2 m, essaie encore et passe.", "warn"],
+    [9, 0, "Bilan", "Le moniteur note qu’il équilibre tôt et sans forcer : il peut tenter 15 m.", "ok"]
+  ], ["Frenzel : peu d’air.", "Équilibrer tôt.", "Remonter si ça bloque."]);
+  S2("ap-ligne", "Descendre sans s’agripper", "Deux apnéistes · ligne de 20 m · plaque", [
+    [0, 0, "Préparation", "Sacha vérifie la bouée, la ligne tendue et la plaque posée à 20 m."],
+    [3, 10, "Descente", "Nora descend en CWT, la ligne dans le champ de vision, sans tirer dessus."],
+    [6, 20, "Plaque", "Elle prend le repère, fait demi-tour et remonte détendue.", "warn"],
+    [10, 0, "Surface", "OK et « ça va », puis Sacha la surveille encore 30 secondes.", "ok"]
+  ], ["CWT : sans traction.", "La ligne reste un repère.", "Protocole en surface."]);
+  S2("ap-profondeur", "À 35 mètres, calmement", "Équipe de trois · ligne de 40 m", [
+    [0, 0, "Plan", "Le responsable rappelle la profondeur maximale, les temps et le point de rencontre."],
+    [5, 35, "Au fond", "À 35 m, la pression est de 4,5 bar : les poumons sont très comprimés. Lila garde la détente.", "warn"],
+    [8, 18, "Rencontre", "La sécurité la rejoint à 18 m et l’accompagne jusqu’à la surface."],
+    [12, 0, "Repos", "Elle respecte un long repos avant la suivante pour éviter la décompression.", "ok"]
+  ], ["Pression à 35 m : 4,5 bar.", "Sécurité à mi-chemin.", "Repos long entre apnées profondes."]);
+  S2("ap-planif", "Briefing d’une séance profonde", "Équipe de quatre · bateau · ligne de 30 m", [
+    [0, 0, "Conditions", "Le responsable lit la météo : courant faible, mer peu agitée, bonne visibilité. Il peut maintenir la séance."],
+    [3, 0, "Rôles", "Il attribue les rôles : apnéiste, sécurité, surface, observateur de la ligne."],
+    [6, 0, "Plan d’urgence", "Il rappelle qui alerte, où est l’oxygène et quel est l’hôpital le plus proche."],
+    [10, 0, "Débriefing", "Après la séance, l’équipe note les temps, les sensations et un point à améliorer.", "ok"]
+  ], ["Conditions d’abord.", "Rôles clairs.", "Plan d’urgence connu."]);
+  S2("ap-mouthfill", "Le mouthfill par paliers", "Deux apnéistes et un moniteur · ligne de 15 m", [
+    [0, 0, "À sec", "Eva apprend à stocker une petite poche d’air en bouche, assise, sans tension."],
+    [3, 5, "À 5 m", "Elle teste le geste à 5 m puis à 10 m, sous le regard du moniteur."],
+    [6, 10, "Un doute", "À 10 m, elle sent qu’elle se crispe : elle remonte et en parle.", "warn"],
+    [9, 0, "Décision", "Le moniteur lui conseille de rester à faible profondeur jusqu’à ce que le geste soit facile.", "ok"]
+  ], ["Mouthfill : technique avancée.", "Rester à faible profondeur tant que c’est difficile.", "Toujours encadré."]);
+  S2("ap-mental", "Gérer l’appréhension", "Une apnéiste et son binôme · bateau", [
+    [0, 0, "Avant l’apnée", "Ava visualise la descente : oreilles, plaque, remontée. Elle respire calmement."],
+    [3, 0, "La peur", "Une tension monte dans sa poitrine. Elle en parle à son binôme au lieu de la cacher.", "warn"],
+    [5, 0, "Routine", "Elle fait sa routine de respiration et relâche les épaules : la tension diminue."],
+    [9, 0, "Décision", "Elle fait une descente à mi-profondeur, sereine, et remet la profondeur à plus tard.", "ok"]
+  ], ["Visualiser et respirer.", "Parler de sa peur.", "Choisir la prudence."]);
+  S2("ap-secu-profonde", "Un retard et une rencontre", "Équipe de quatre · ligne de 30 m", [
+    [0, 0, "Plan", "Temps maximal : 2 min. Signal de retard : 15 secondes. Rencontre à 15 m."],
+    [3, 30, "Au fond", "Léa atteint la plaque à 30 m et commence sa remontée."],
+    [4, 15, "Retard", "À 2 min 15, la surface donne le signal : la sécurité descend et rejoint Léa à 15 m.", "warn"],
+    [7, 0, "Surface", "Léa fait un OK clair. L’équipe applique le protocole et note l’incident au débriefing.", "ok"]
+  ], ["Signal de retard convenu.", "Rencontre à profondeur fixée.", "Protocole et débriefing."]);
 })();
 
 /* js/app.js */

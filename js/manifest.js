@@ -60,7 +60,7 @@ var AA_FILES = {
     "content/fr/plongee-cours-niveaux.js", "content/fr/plongee-cours-plus-a.js", "content/fr/plongee-cours-plus-b.js",
     "content/fr/plongee-cours-plus-c.js", "content/fr/approfondir-complements.js", "content/fr/plongee-cours-plus-d.js", "content/fr/faune.js",
     // Apnée : après les sigles et les combats de boss
-    "content/fr/apnee/apnee-mondes.js", "content/fr/apnee/apnee-init.js", "content/fr/apnee/apnee-a1.js", "content/fr/apnee/apnee-a2.js", "content/fr/apnee/apnee-rifaa.js", "content/fr/apnee/apnee-a3.js", "content/fr/apnee/apnee-a4.js", "content/fr/apnee/apnee-croises.js", "content/fr/apnee/apnee-schemas.js", "content/fr/apnee/apnee-complements.js", "content/fr/apnee/apnee-plus-1.js", "content/fr/apnee/apnee-plus-2.js", "content/fr/apnee/apnee-plus-3.js", "content/fr/apnee/apnee-croises-2.js", "content/fr/apnee/apnee-audit.js", 
+    "content/fr/apnee/apnee-mondes.js", "content/fr/apnee/apnee-init.js", "content/fr/apnee/apnee-a1.js", "content/fr/apnee/apnee-a2.js", "content/fr/apnee/apnee-rifaa.js", "content/fr/apnee/apnee-a3.js", "content/fr/apnee/apnee-a4.js", "content/fr/apnee/apnee-croises.js", "content/fr/apnee/apnee-schemas.js", "content/fr/apnee/apnee-complements.js", "content/fr/apnee/apnee-plus-1.js", "content/fr/apnee/apnee-plus-2.js", "content/fr/apnee/apnee-plus-3.js", "content/fr/apnee/apnee-croises-2.js", "content/fr/apnee/apnee-audit.js", "content/fr/apnee/apnee-trophees.js", "content/fr/apnee/apnee-formation.js", "content/fr/apnee/apnee-situs-2.js", 
     // Démarrage
     "js/app.js"
   ]

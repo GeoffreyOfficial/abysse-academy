@@ -57,3 +57,16 @@
 .uni-wipe i:nth-child(1){left:18%} .uni-wipe i:nth-child(2){left:36%;animation-delay:.05s;width:9px;height:9px} .uni-wipe i:nth-child(3){left:55%;animation-delay:.1s} .uni-wipe i:nth-child(4){left:72%;animation-delay:.03s;width:10px;height:10px} .uni-wipe i:nth-child(5){left:86%;animation-delay:.08s}
 @keyframes uniIn{to{transform:translateY(0)}} @keyframes uniOut{from{transform:translateY(0)}to{transform:translateY(-100%)}} @keyframes uniUp{to{transform:translateY(-110vh)}}
 @media (prefers-reduced-motion:reduce){.uni-wipe{display:none}}
+
+/* 2.55.2 : en apnée, on masque les entrées propres à la plongée bouteille (simulateurs, ordinateur, signes
+   de bouteille, scénarios d'accident, calculs de gaz, niveaux N1…E2, fiches). Tout revient en bouteille. */
+html[data-aa-univers="apnee"] .tile[data-t="calculs"],
+html[data-aa-univers="apnee"] .tile[data-t="niveaux"],
+html[data-aa-univers="apnee"] .tile[data-t="fiches"],
+html[data-aa-univers="apnee"] .gm-tile[href="#/palier"],
+html[data-aa-univers="apnee"] .gm-tile[href="#/sim"],
+html[data-aa-univers="apnee"] .gm-tile[href="#/pc"],
+html[data-aa-univers="apnee"] .gm-tile[href="#/signes"],
+html[data-aa-univers="apnee"] .gm-tile[href="#/scen"],
+html[data-aa-univers="apnee"] .gm-tile[href="#/incident"],
+html[data-aa-univers="apnee"] .gm-tile[href="#/chasse"] { display: none !important; }

@@ -147,6 +147,16 @@ let fails = 0; const ok = (c, m) => { if (c) console.log("  ✓ " + m); else { f
     ok(shown.filter(x => x.k !== "hello" && x.k !== "end" && x.k !== "lesson").every(x => !x.free || ["streak"].includes(x.k) || true), "visite : étapes parcourues");
     ok(/11 petites/.test(shown[0].txt), "visite : le nombre d'étapes annoncé est celui de la visite");
 
+    /* 2.55.2 : apnée en Simple et en Complet : rien de propre à la bouteille, visite et bascule intactes */
+    await p.evaluate(() => { AA.univers.add("apnee"); AA.univers.use("apnee"); AA.store.save(true); });
+    for (const mode of ["simple", "full"]) {
+      await setMode(mode); await go("jeux");
+      ok(!(await vis('.gm-tile[href="#/palier"]')) && !(await vis('.gm-tile[href="#/sim"]')) && !(await vis('.gm-tile[href="#/pc"]')) && !(await vis('.gm-tile[href="#/signes"]')), `apnée (${mode}) : Jeux sans simulateurs, ordinateur ni signes de bouteille`);
+      await go("train"); ok(!(await vis('.tile[data-t="calculs"]')) && await vis('.tile[data-t="tutor"]'), `apnée (${mode}) : Entraîner sans calculs de gaz`);
+      await go("profile"); ok(await vis("#uiModeCard") && await vis("#uniCard") && !(await vis('.tile[data-t="niveaux"]')), `apnée (${mode}) : Profil garde bascule et disciplines, sans niveaux de bouteille`);
+      await go("settings"); ok(!(await vis(".ms-more")), `apnée (${mode}) : pas de bandeau « Il y a plus » dans Réglages`);
+    }
+    await p.evaluate(() => { AA.univers.use("bouteille"); AA.store.save(true); });
     /* premier lancement : les nouveaux démarrent en Simple */
     const ctx2 = await b.newContext({ viewport: { width: 390, height: 844 }, locale: "fr-FR" }); await ctx2.addInitScript(() => { window.AA_NOGUARD = 1; });
     const q = await ctx2.newPage(); await q.goto(URL); await q.waitForFunction(() => window.AA && AA.router && AA.router.name === "welcome");
