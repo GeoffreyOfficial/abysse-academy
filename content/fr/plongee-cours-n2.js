@@ -181,7 +181,7 @@
     ctx: "Autonomie PA20 · Lucas a oublié de surveiller son manomètre",
     team: 2, marks: [{ d: 5, l: "palier de sécurité", cls: "ok" }],
     steps: [
-      { t: 20, d: 18, h: "Le signe « plus d’air »", p: "Lucas arrive vers toi, main en tranchant sur la gorge. Son détendeur ne donne plus rien.", mood: "bad", hud: [air(0, "Manomètre de Lucas"), air(110)] },
+      { t: 20, d: 18, h: "Le signe « plus d’air »", p: "Lucas arrive vers toi, main à plat, paume vers le bas, en travers de la gorge. Son détendeur ne donne plus rien.", mood: "bad", hud: [air(0, "Manomètre de Lucas"), air(110)] },
       { t: 20.3, d: 18, h: "Tu donnes ton octopus", p: "Tu lui présentes ton <b>détendeur de secours</b> (jaune), embout dans le bon sens. Vous vous tenez par la sangle du gilet, face à face.", mood: "warn" },
       { t: 21, d: 18, h: "Stabiliser, souffler, se regarder", p: "Avant de remonter, vous attendez quelques respirations que Lucas se calme. Signe « OK » ? Signe « on remonte ».", hud: [air(105)] },
       { t: 24, d: 5, h: "Remontée ensemble, lentement", p: "Une seule personne gère la vitesse (toi, avec ton gilet), l’autre purge. Vous consommez <b>à deux sur ton bloc</b> : ≈ 2 × 20 × 2 = 80 L/min à 10 m.", why: "Ta réserve est faite pour ça : arriver au palier avec assez d’air pour deux.", mood: "warn", hud: [air(80)] },

@@ -13470,7 +13470,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     ["Prévenir le DP, surveiller, pas d’autre plongée dans la journée.", "Inform the DP, monitor, no other dive that day."],
     ["Remontée rapide : la procédure de la table MN# (à valider avec la table fédérale de ton club).", "Fast ascent: the MN# table procedure (to be validated with your club's federal table)."],
     ["Signe « plus d’air »", "“Out of air” signal"],
-    ["Main en tranchant sur la gorge. On s’arrête, on se rapproche.", "Hand slicing across the throat. You stop, you move closer."],
+    ["Main à plat, paume vers le bas, en travers de la gorge. On s’arrête, on se rapproche.", "Flat hand, palm down, across the throat. You stop, you move closer."],
     ["Donner l’octopus", "Give the octopus"],
     ["Ton détendeur de secours, embout dans le bon sens. Tu gardes le tien.", "Your backup regulator, mouthpiece the right way round. You keep your own."],
     ["Se tenir et se calmer", "Hold on and calm down"],
@@ -13702,7 +13702,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.53.1";
+  AA.VERSION = "2.53.2";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -32897,7 +32897,7 @@ AA.content.module({
     { q: "Sous l’eau, le pouce levé signifie…", c: ["ça va", "on remonte", "on descend", "super"], a: 1, e: "Pouce vers le haut = « on remonte ». Pour dire « ça va », on fait un rond avec le pouce et l’index." },
     { q: "Ton guide te fait le signe « ça va » (rond pouce-index). Tu vas bien. Tu réponds…", c: ["Pouce levé", "Le même signe « ça va »", "Rien", "Main qui oscille"], a: 1, e: "On répond toujours par le même signe pour confirmer." },
     { q: "Tu as mal à une oreille. Que signes-tu ?", c: ["« Ça va »", "« Ça ne va pas » puis tu montres l’oreille", "« On remonte »", "« Plus d’air »"], a: 1, e: "Main qui oscille (ça ne va pas), puis on désigne l’endroit : le guide sait tout de suite quoi faire." },
-    { q: "Main en tranchant passée sur la gorge, cela signifie…", c: ["Je suis fatigué", "Je n’ai plus d’air", "Il fait froid", "On s’arrête"], a: 1, e: "C’est le signe « panne d’air ». La réponse : donner son détendeur de secours tout de suite." },
+    { q: "Main à plat, paume vers le bas, passée en travers de la gorge, cela signifie…", c: ["Je suis fatigué", "Je n’ai plus d’air", "Il fait froid", "On s’arrête"], a: 1, e: "C’est le signe « panne d’air ». La réponse : donner son détendeur de secours tout de suite." },
     { q: "En surface, un plongeur agite le bras. Cela veut dire…", c: ["Tout va bien", "Détresse, il faut venir l’aider", "Il dit bonjour", "Il a froid"], a: 1, e: "Le bras qui s’agite en surface est un signal de détresse. Le grand rond au-dessus de la tête veut dire « ça va »." },
     { q: "Comment bien faire un signe sous l’eau ?", c: ["Vite, dans son dos", "Bien visible devant le masque de l’autre, puis attendre la réponse", "En tapant sur la bouteille seulement", "En criant dans le détendeur"], a: 1, e: "Un signe doit être vu et compris. On attend toujours la réponse pour être sûr." },
     { q: "Le signe « réserve » se fait…", c: ["Poing fermé posé sur la tête", "Pouce vers le bas", "Main à plat sur la poitrine", "Deux doigts en V"], a: 0, e: "Il prévient que la réserve d’air est atteinte : la palanquée organise la remontée. (Le signe exact peut varier : vérifie au club.)" },
@@ -36762,7 +36762,7 @@ Object.assign(AA.content.help, {
     K("d-bapteme", [["Que fait le baptisé pendant la plongée ?", "Il respire calmement et regarde : le moniteur gère tout le reste."], ["Pourquoi ne jamais bloquer sa respiration en remontant ?", "L’air des poumons se dilate : il doit pouvoir sortir."], ["Les 3 signes du baptême ?", "OK · ça ne va pas · on remonte."]]),
     K("d-materiel", [["À quoi sert le détendeur ?", "Donner l’air de la bouteille à la pression de l’eau, quand on inspire."], ["Bloc 12 L à 200 bar : combien d’air ?", "≈ 2 400 L (12 × 200)."], ["Gilet et lest : qui fait quoi ?", "Le lest aide à descendre, le gilet compense en profondeur."]]),
     K("d-oreilles", [["Comment équilibrer ses oreilles ?", "Nez pincé, bouche fermée, souffler doucement : le « pop »."], ["Quand équilibrer ?", "Dès la surface, puis tous les mètres, avant d’avoir mal."], ["Ça bloque : que faire ?", "Remonter un peu, réessayer doucement, prévenir. Ne jamais forcer."]]),
-    K("n1-signes", [["Pouce vers le haut sous l’eau ?", "« On remonte » (pas « ça va »)."], ["Main tranchante sur la gorge ?", "« Je n’ai plus d’air »."], ["Un signe sans réponse ?", "On se rapproche et on recommence."]]),
+    K("n1-signes", [["Pouce vers le haut sous l’eau ?", "« On remonte » (pas « ça va »)."], ["Main à plat sur la gorge ?", "« Je n’ai plus d’air »."], ["Un signe sans réponse ?", "On se rapproche et on recommence."]]),
     K("n1-physique", [["Pression absolue à 20 m ?", "3 bar (1 d’air + 2 d’eau)."], ["Un ballon de 1 L en surface, à 10 m ?", "½ L : la pression a doublé."], ["Où la pression varie le plus en proportion ?", "Entre 0 et 10 m : elle double."]]),
     K("n1-accidents", [["Masque qui serre en descendant ?", "Souffler un peu d’air par le nez dans le masque."], ["Essoufflé : que faire ?", "S’arrêter, s’accrocher, expirer longuement, signaler."], ["Enrhumé : on plonge ?", "Non : sinus et oreilles risquent de ne pas s’équilibrer."]]),
     K("n1-secu", [["Prérogative du N1 ?", "Plonger encadré jusqu’à 20 m (PE20), à faire valider."], ["Panne d’air : la réaction ?", "Signe « plus d’air », détendeur de secours, remontée ensemble."], ["Vitesse de remontée ?", "Lente, ≈ 10-15 m/min selon les procédures."]]),
@@ -39958,7 +39958,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
     { q: "Ton guide te montre deux doigts posés sur sa paume. Que demande-t-il ?", c: ["Si tu as froid et veux finir la plongée", "Ta pression ou ton état d’air, selon le signe convenu au briefing", "Que tu te mettes à côté de lui, en binôme", "De montrer ton ordinateur pour vérifier la profondeur"], a: 1, e: "Les signes de pression varient selon les clubs. On les revoit au briefing : c’est là qu’on convient du sens exact." },
     { q: "Pourquoi répète-t-on les signes au briefing avant chaque plongée ?", c: ["Parce que les signes changent selon la mer et la saison", "Parce que la loi oblige à les réciter avant la mise à l’eau", "Pour être sûrs de tous se comprendre sous l’eau, même entre clubs", "Pour vérifier que chacun parle bien français avant de plonger"], a: 2, e: "Il existe des variantes. Les revoir ensemble évite les malentendus au fond." },
     { q: "Ton binôme croise les bras et se frotte les épaules. Il veut dire…", c: ["« J’ai froid »", "« Je suis essoufflé »", "« Stop, on reste ici »", "« Regarde, un animal »"], a: 0, e: "Bras croisés, mains qui frottent les épaules : le signe du froid. On le prend au sérieux." },
-    { q: "Tu es essoufflé. Quel signe fais-tu ?", c: ["Le pouce levé, pour qu’on remonte tout de suite", "La main ouverte qui bat devant la poitrine", "La main en tranchant sur la gorge", "Le rond pouce-index, pour rassurer le guide"], a: 1, e: "Main qui bat devant la poitrine : essoufflement. Le guide fait arrêter l’effort. Le pouce levé voudrait dire « on remonte »." }
+    { q: "Tu es essoufflé. Quel signe fais-tu ?", c: ["Le pouce levé, pour qu’on remonte tout de suite", "La main ouverte qui bat devant la poitrine", "La main à plat qui passe en travers de la gorge", "Le rond pouce-index, pour rassurer le guide"], a: 1, e: "Main qui bat devant la poitrine : essoufflement. Le guide fait arrêter l’effort. Le pouce levé voudrait dire « on remonte »." }
   ]);
   x("n1-physique", [
     { q: "Quelle est la pression absolue à 30 m en mer ?", c: ["3 bar", "4 bar", "30 bar", "31 bar"], a: 1, e: "1 bar d’air + 3 bar d’eau (30 m) = 4 bar." },
@@ -40712,7 +40712,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
 ],
 "n1-signes-6": [
 "Poing fermé posé sur la tête",
-"Main en tranchant sur la gorge",
+"Main à plat qui passe en travers de la gorge",
 "Pouce vers le bas",
 "Main à plat qui oscille"
 ],
@@ -46058,7 +46058,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
       ["Après", "Prévenir le DP, surveiller, pas d’autre plongée dans la journée."]
     ], "Remontée rapide : la procédure de la table MN90 (à valider avec la table fédérale de ton club)."),
     "panne-air": () => D.flow([
-      ["Signe « plus d’air »", "Main en tranchant sur la gorge. On s’arrête, on se rapproche."],
+      ["Signe « plus d’air »", "Main à plat, paume vers le bas, en travers de la gorge. On s’arrête, on se rapproche."],
       ["Donner l’octopus", "Ton détendeur de secours, embout dans le bon sens. Tu gardes le tien."],
       ["Se tenir et se calmer", "Sangle du gilet, face à face. Quelques respirations avant de bouger."],
       ["Remonter ensemble", "Un seul gère la vitesse. On purge, on expire. Palier si l’air le permet."],
@@ -46352,7 +46352,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
     ctx: "Autonomie PA20 · Lucas a oublié de surveiller son manomètre",
     team: 2, marks: [{ d: 5, l: "palier de sécurité", cls: "ok" }],
     steps: [
-      { t: 20, d: 18, h: "Le signe « plus d’air »", p: "Lucas arrive vers toi, main en tranchant sur la gorge. Son détendeur ne donne plus rien.", mood: "bad", hud: [air(0, "Manomètre de Lucas"), air(110)] },
+      { t: 20, d: 18, h: "Le signe « plus d’air »", p: "Lucas arrive vers toi, main à plat, paume vers le bas, en travers de la gorge. Son détendeur ne donne plus rien.", mood: "bad", hud: [air(0, "Manomètre de Lucas"), air(110)] },
       { t: 20.3, d: 18, h: "Tu donnes ton octopus", p: "Tu lui présentes ton <b>détendeur de secours</b> (jaune), embout dans le bon sens. Vous vous tenez par la sangle du gilet, face à face.", mood: "warn" },
       { t: 21, d: 18, h: "Stabiliser, souffler, se regarder", p: "Avant de remonter, vous attendez quelques respirations que Lucas se calme. Signe « OK » ? Signe « on remonte ».", hud: [air(105)] },
       { t: 24, d: 5, h: "Remontée ensemble, lentement", p: "Une seule personne gère la vitesse (toi, avec ton gilet), l’autre purge. Vous consommez <b>à deux sur ton bloc</b> : ≈ 2 × 20 × 2 = 80 L/min à 10 m.", why: "Ta réserve est faite pour ça : arriver au palier avec assez d’air pour deux.", mood: "warn", hud: [air(80)] },

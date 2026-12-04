@@ -815,7 +815,7 @@
     ["Prévenir le DP, surveiller, pas d’autre plongée dans la journée.", "Inform the DP, monitor, no other dive that day."],
     ["Remontée rapide : la procédure de la table MN# (à valider avec la table fédérale de ton club).", "Fast ascent: the MN# table procedure (to be validated with your club's federal table)."],
     ["Signe « plus d’air »", "“Out of air” signal"],
-    ["Main en tranchant sur la gorge. On s’arrête, on se rapproche.", "Hand slicing across the throat. You stop, you move closer."],
+    ["Main à plat, paume vers le bas, en travers de la gorge. On s’arrête, on se rapproche.", "Flat hand, palm down, across the throat. You stop, you move closer."],
     ["Donner l’octopus", "Give the octopus"],
     ["Ton détendeur de secours, embout dans le bon sens. Tu gardes le tien.", "Your backup regulator, mouthpiece the right way round. You keep your own."],
     ["Se tenir et se calmer", "Hold on and calm down"],

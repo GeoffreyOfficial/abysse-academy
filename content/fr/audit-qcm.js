@@ -707,7 +707,7 @@
 ],
 "n1-signes-6": [
 "Poing fermé posé sur la tête",
-"Main en tranchant sur la gorge",
+"Main à plat qui passe en travers de la gorge",
 "Pouce vers le bas",
 "Main à plat qui oscille"
 ],

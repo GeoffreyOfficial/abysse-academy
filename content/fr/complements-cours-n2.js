@@ -54,7 +54,7 @@
       ["Après", "Prévenir le DP, surveiller, pas d’autre plongée dans la journée."]
     ], "Remontée rapide : la procédure de la table MN90 (à valider avec la table fédérale de ton club)."),
     "panne-air": () => D.flow([
-      ["Signe « plus d’air »", "Main en tranchant sur la gorge. On s’arrête, on se rapproche."],
+      ["Signe « plus d’air »", "Main à plat, paume vers le bas, en travers de la gorge. On s’arrête, on se rapproche."],
       ["Donner l’octopus", "Ton détendeur de secours, embout dans le bon sens. Tu gardes le tien."],
       ["Se tenir et se calmer", "Sangle du gilet, face à face. Quelques respirations avant de bouger."],
       ["Remonter ensemble", "Un seul gère la vitesse. On purge, on expire. Palier si l’air le permet."],
