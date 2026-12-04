@@ -322,6 +322,8 @@
     "pg.fix": "Réviser",
     "pg.coursT": "Mes cours",
     "pg.coursS": "Touche un cours lu pour voir ses notions.",
+    "pg.st.anchor": "À ancrer",
+    "pg.st.placed": "Validé au test",
     "pg.figsT": "Chiffres et trophées",
     "tu.progT": "Progrès",
     "tu.progS": "Ce que tu maîtrises, notion par notion, et ce qu’il reste à travailler.",

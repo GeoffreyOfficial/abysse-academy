@@ -129,6 +129,8 @@ AA.i18n.add("en", {
   "pg.fix": "Review",
   "pg.coursT": "My lessons",
   "pg.coursS": "Tap a lesson you have read to see its notions.",
+  "pg.st.anchor": "To anchor",
+  "pg.st.placed": "Passed the test",
   "pg.figsT": "Figures and trophies",
   "tu.progT": "Progress",
   "tu.progS": "What you master, notion by notion, and what is left to work on.",

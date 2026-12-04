@@ -497,8 +497,9 @@
         <p class="small muted" style="margin-top:0">${t("pg.coursS")}</p>
         ${worldChips(wid, "pw")}
         <div class="tu-mods">${WI.l.map(m => { const I = T.modInfo(m.id), r = T.isRead(m.id);
-          return r ? `<details class="card tu-mod"><summary class="tu-mod-h"><b>${esc(m.title)}</b>${T.chip(m.id)}<span class="pg-pct small">${pct(I.mastery)} %</span><span class="pg-bar">${ui.bar(I.mastery, barCol(I.mastery))}</span></summary>${notionRows(m)}<a class="small" href="#/lesson/${m.id}">${t("tu.reread")} : ${esc(m.title)}</a></details>`
-            : `<section class="card tu-mod"><div class="tu-mod-h"><a href="#/lesson/${m.id}"><b>${esc(m.title)}</b></a>${T.chip(m.id)}</div></section>`; }).join("")}</div>
+          const chip = T.chip(m.id).replace(t("an.chip"), t("pg.st.anchor")).replace(t("tu.st.placed"), t("pg.st.placed"));
+          return r ? `<details class="card tu-mod"><summary class="pg-sum"><b class="pg-t">${esc(m.title)}</b><span class="pg-st">${chip}</span><span class="pg-meter">${ui.bar(I.mastery, barCol(I.mastery))}<span class="pg-pct small">${pct(I.mastery)} %</span></span></summary>${notionRows(m)}<a class="small" href="#/lesson/${m.id}">${t("tu.reread")} : ${esc(m.title)}</a></details>`
+            : `<section class="card tu-mod pg-unread"><a class="pg-t" href="#/lesson/${m.id}"><b>${esc(m.title)}</b></a><span class="pg-st">${chip}</span></section>`; }).join("")}</div>
         <div class="section-title"><h3>${t("tu.examsT")}</h3><a class="small" href="#/examen/${wid}">${t("exm.histBtn")}</a></div><section class="card">${AA.profile.spark()}</section>
         <details class="card tu-troph" style="margin-top:var(--sp-5)"><summary><b>${t("pg.figsT")}</b> <span class="muted small">${t("tu.trophies")} ${got} / ${C.badges.length}</span></summary>
         <div class="stats" style="margin-top:var(--sp-3)"><div class="stat"><b>${s.xp}</b><span>XP</span></div><div class="stat"><b>${G.streak()}</b><span>${t("prof.streak")}</span></div>

@@ -224,11 +224,16 @@ html.reduce-motion .lesson-body .sr-flash{animation:none;background:color-mix(in
 .pg-prep .row{align-items:center}
 .pg-big{font-size:2.4rem;font-weight:800;line-height:1.1;margin:var(--sp-2) 0}
 .pg-more summary,.tu-mod summary{cursor:pointer}
-details.tu-mod>summary.tu-mod-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;margin-bottom:0;list-style:none}
-details.tu-mod>summary.tu-mod-h::-webkit-details-marker{display:none}
-details.tu-mod[open]>summary.tu-mod-h{margin-bottom:var(--sp-3)}
-details.tu-mod .pg-pct{justify-self:end}
-details.tu-mod .pg-bar{grid-column:1/-1}
+.tu-mod.pg-unread,details.tu-mod>summary.pg-sum{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}
+details.tu-mod>summary.pg-sum{list-style:none}
+details.tu-mod>summary.pg-sum::-webkit-details-marker{display:none}
+details.tu-mod[open]>summary.pg-sum{margin-bottom:var(--sp-3)}
+.pg-t{font-size:var(--fs-md,1rem);line-height:1.3;min-width:0;overflow-wrap:break-word;hyphens:auto}
+.pg-st{display:block;min-width:0}
+.pg-st .chip{max-width:100%;white-space:normal;text-align:left}
+.pg-meter{display:flex;align-items:center;gap:12px}
+.pg-meter .bar{flex:1;min-width:0;margin:0}
+.pg-pct{flex:none;min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
 details.tu-mod>a{display:inline-block;margin-top:var(--sp-3)}
 .tu-nbtn{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 @media (max-width:560px){.tu-nrow{grid-template-columns:minmax(0,1fr)}.tu-nbtn{justify-content:flex-start}}
