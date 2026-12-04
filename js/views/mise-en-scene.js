@@ -55,18 +55,20 @@
   const HAIR = ["#2B1D14", "#5A3A22", "#C9A15E", "#1A1A1A", "#8C4A2F", "#D8D2C8"];
   const ACC = [["#FF7A45", "#F2C230"], ["#B48CFF", "#C9D3DD"], ["#4ADE80", "#E5484D"], ["#FF5FA2", "#F2C230"], ["#FFD166", "#5B8DEF"], ["#5EEAD4", "#F97316"], ["#F472B6", "#94A3B8"]];
   const BOATR = /directeur|directrice|\bDP\b|pilote|gonfleu|sœur|soeur|surveill|capitaine/i;
+  /* 2.58 : discipline apnée : plongeurs libres, sans bouteille, gilet ni détendeur. */
+  const isApn = s => !!s && (s.univers === "apnee" || /^ap-/.test(s.world || ""));
   function castOf(s) {
     if (s._dir) return s._dir;
-    const L = [], hs = hash(s.id);
-    L.push({ k: "me", name: t("dir.me"), me: 1, place: s.roleK === "dp" ? "boat" : "water", acc: "#3EE6F0", tank: "#FFD23F", skin: SKIN[hs % SKIN.length], hair: HAIR[hs % HAIR.length], role: s.role || "" });
+    const L = [], hs = hash(s.id), apn = isApn(s);
+    L.push({ k: "me", apn, name: t("dir.me"), me: 1, place: s.roleK === "dp" ? "boat" : "water", acc: "#3EE6F0", tank: "#FFD23F", skin: SKIN[hs % SKIN.length], hair: HAIR[hs % HAIR.length], role: s.role || "" });
     Object.entries(s.cast || {}).forEach(([k, lab], i) => {
       const parts = String(lab).split(","), name = parts[0].trim(), role = parts.slice(1).join(",").trim(), h = hash(k + name), P = ACC[(i + hs) % ACC.length];
-      L.push({ k, name, role, place: BOATR.test(role) || k === "dp" ? "boat" : "water", acc: P[0], tank: P[1], skin: SKIN[h % SKIN.length], hair: HAIR[(h >> 3) % HAIR.length],
+      L.push({ k, apn, name, role, place: BOATR.test(role) || k === "dp" ? "boat" : "water", acc: P[0], tank: P[1], skin: SKIN[h % SKIN.length], hair: HAIR[(h >> 3) % HAIR.length],
         dp: /directeur|directrice|\bDP\b/i.test(role) || k === "dp", pilot: /pilote|capitaine/i.test(role), kid: /\b1[0-2] ans|enfant/i.test(role) });
     });
     return (s._dir = { L, by: Object.fromEntries(L.map(a => [a.k, a])) });
   }
-  const actorOf = (s, k, add) => castOf(s).by[k] || (add && add[k] ? Object.assign({ k, acc: ACC[hash(k) % ACC.length][0], tank: ACC[hash(k) % ACC.length][1], skin: SKIN[hash(k) % SKIN.length], hair: HAIR[hash(k) % HAIR.length], place: "water" }, add[k]) : null);
+  const actorOf = (s, k, add) => castOf(s).by[k] || (add && add[k] ? Object.assign({ k, apn: isApn(s), acc: ACC[hash(k) % ACC.length][0], tank: ACC[hash(k) % ACC.length][1], skin: SKIN[hash(k) % SKIN.length], hair: HAIR[hash(k) % HAIR.length], place: "water" }, add[k]) : null);
 
   /* ---------- Lecture du texte : lieu, situation, victime ---------- */
   const LAND = ["deck", "quay", "beach", "poolside", "shore", "club"];
@@ -157,7 +159,7 @@
     if (z === "surf") who = cast.L.filter(a => a.place === "water").map(a => a.k).concat(cast.L.filter(a => a.place === "boat").map(a => a.k));
     if (z === "pool") who = cast.L.filter(a => a.place === "water").map(a => a.k);
     const present = who.map(k => cast.by[k]).filter(Boolean);
-    const sp = { z, d, site, who, a: {}, fx: [], props: [], cr: [], bot: 0 };
+    const sp = { apn: isApn(s), z, d, site, who, a: {}, fx: [], props: [], cr: [], bot: 0 };
     /* Fond visible */
     const mx = Math.max(10, ...Object.values(s.nodes).map(x => x.depth || 0));
     sp.bot = z === "pool" || (d > 0 && (d >= mx * .8 || /fond|sable|herbier|épave|pont|cale|gorgone|rocher|faille|pied du|salle|jarre|genoux|hélice|posidonie|tombant/.test(T))) ? 1 : 0;
@@ -278,12 +280,12 @@
     const scan = P.scan && !R ? `<animateTransform attributeName="transform" type="rotate" values="-6 22 -1;8 22 -1;-6 22 -1" dur="2.4s" repeatCount="indefinite"/>` : "";
     return `${legs}
       <g opacity=".95">${armSvg(o.arm2 || P.arm2, "#0D1219", 4.2, o.acc)}</g>
-      <rect x="-17" y="-15.5" width="29" height="8.6" rx="4.3" fill="${o.tank}"/><rect x="-15" y="-14.3" width="25" height="1.7" rx=".85" fill="#fff" opacity=".38"/><path d="M12 -13.6h3v-2.4h2.6v4.8h-5.6z" fill="#8A96A3"/>
+      ${o.apn ? "" : `<rect x="-17" y="-15.5" width="29" height="8.6" rx="4.3" fill="${o.tank}"/><rect x="-15" y="-14.3" width="25" height="1.7" rx=".85" fill="#fff" opacity=".38"/><path d="M12 -13.6h3v-2.4h2.6v4.8h-5.6z" fill="#8A96A3"/>`}
       <path d="M-14 -6.5Q0 -9 13 -7Q20 -1 15 6.5Q0 9.5 -14 6.5Q-17 0 -14 -6.5Z" fill="${SUIT}"/>
       <path d="M-12 2.8Q0 4.8 13 2.8" stroke="${o.acc}" stroke-width="1.7" fill="none" opacity=".95"/>
-      <path d="${bcd ? "M-11 -10Q2 -13 14 -10L15.5 7Q2 10.5 -11 7Z" : "M-9 -8Q2 -9.6 12 -8L13 5Q2 7 -9 5Z"}" fill="#2A3342"/><rect x="-5" y="${bcd ? 1 : 0}" width="9" height="4" rx="1.5" fill="${o.acc}" opacity=".9"/>
+      ${o.apn ? `<path d="M-10 4.2Q2 6.6 13 4.2" stroke="${o.acc}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/><rect x="-1" y="3" width="8" height="3.6" rx="1.4" fill="#5B6778"/>` : `<path d="${bcd ? "M-11 -10Q2 -13 14 -10L15.5 7Q2 10.5 -11 7Z" : "M-9 -8Q2 -9.6 12 -8L13 5Q2 7 -9 5Z"}" fill="#2A3342"/><rect x="-5" y="${bcd ? 1 : 0}" width="9" height="4" rx="1.5" fill="${o.acc}" opacity=".9"/>`}
       <g>${scan}<circle cx="22.5" cy="-1" r="6.3" fill="${HOOD}"/><path d="M24.4 -5.9h6a1.7 1.7 0 0 1 1.7 1.7v3.5a1.7 1.7 0 0 1 -1.7 1.7h-6z" fill="#8FE0FF" stroke="${o.acc}" stroke-width=".9"/><path d="M26 -4.7h2.8" stroke="#fff" stroke-width=".8" opacity=".85"/>
-      <path d="M15 -13Q24 -14.5 27.6 -3L28.4 2" stroke="#1E2228" stroke-width="1.5" fill="none"/><rect x="27" y="1.4" width="4.4" height="3.5" rx="1.2" fill="#2B2F36"/></g>
+      ${o.apn ? `<path d="M19 -6.5Q17 -15 19.5 -19" stroke="#E5484D" stroke-width="1.7" fill="none" stroke-linecap="round"/>` : `<path d="M15 -13Q24 -14.5 27.6 -3L28.4 2" stroke="#1E2228" stroke-width="1.5" fill="none"/><rect x="27" y="1.4" width="4.4" height="3.5" rx="1.2" fill="#2B2F36"/>`}</g>
       ${P.slate ? `<rect x="22" y="6" width="11" height="8" rx="1.2" fill="#F2F5F7" stroke="#9AA7B4" stroke-width=".6" transform="rotate(-20 27 10)"/>` : ""}
       <g>${armA}${armSvg(o.arm || P.arm, SUIT, 4.6, o.acc)}</g>`;
   }
@@ -301,7 +303,7 @@
     const dy = sit ? 14 : kneel ? 10 : 0;
     const L = limb(4, -40 + dy, a[0], a[1], 10.5, 10), L2 = limb(-3, -40 + dy, 100, -8, 10.5, 10);
     const wave = o.p === "wave" && !R ? `<animateTransform attributeName="transform" type="rotate" values="-16 4 ${-40 + dy};14 4 ${-40 + dy};-16 4 ${-40 + dy}" dur=".8s" repeatCount="indefinite"/>` : "";
-    const tank = o.tank && !o.dry ? `<rect x="-13" y="${-47 + dy}" width="7.5" height="22" rx="3.4" fill="${o.tank}"/><path d="M-11 ${-47 + dy}v-3h3v3" fill="#8A96A3"/>` : "";
+    const tank = o.tank && !o.dry && !o.apn ? `<rect x="-13" y="${-47 + dy}" width="7.5" height="22" rx="3.4" fill="${o.tank}"/><path d="M-11 ${-47 + dy}v-3h3v3" fill="#8A96A3"/>` : "";
     const head = `<circle cx="1" cy="${-51 + dy}" r="6.2" fill="${o.skin}"/>${o.dp || o.pilot ? `<path d="M-5.6 ${-53 + dy}Q1 ${-61 + dy} 7 ${-53 + dy}L11 ${-52 + dy}L-5.6 ${-52 + dy}Z" fill="${o.dp ? "#E5484D" : "#1E3A5F"}"/>` : o.dry ? `<path d="M-5.8 ${-52 + dy}Q-4 ${-59 + dy} 2 ${-58.4 + dy}Q7 ${-58 + dy} 7 ${-53 + dy}Q2 ${-55 + dy} -1 ${-54 + dy}Q-3 ${-50 + dy} -5.8 ${-49 + dy}Z" fill="${o.hair}"/>` : `<path d="M-5.6 ${-51 + dy}Q-5 ${-59 + dy} 1.5 ${-58.6 + dy}Q7.6 ${-58 + dy} 7.2 ${-51 + dy}L5 ${-51.5 + dy}Q1 ${-55 + dy} -3 ${-51 + dy}Z" fill="${HOOD}"/>`}
       <circle cx="4.4" cy="${-51.6 + dy}" r=".9" fill="#1B222C"/>${o.me ? "" : ""}`;
     const prop = o.p === "clip" ? `<rect x="${f1(L.hx - 3)}" y="${f1(L.hy - 7)}" width="8" height="10" rx="1" fill="#F2E8CF" stroke="#8B7355" stroke-width=".7"/>` : o.p === "phone" ? `<rect x="${f1(L.hx - 1.5)}" y="${f1(L.hy - 3)}" width="3.4" height="6" rx="1" fill="#1B222C"/>` : "";
@@ -380,7 +382,7 @@
     if (sp.props.includes("rescue") && z === "deck" && !sp.props.includes("heli")) sp.props.push("heli");
     if (sp.props.includes("heli")) out.sky += `<g transform="translate(${f1(W * .3)} 30)"><g class="dir-heli"><path d="M-26 0q0 -12 18 -12h14q14 0 16 12q-2 9 -16 9h-18q-14 0 -14 -9z" fill="#E5484D"/><path d="M6 -4h12v6h-12z" fill="#9ED8F0"/><path d="M-26 -2h-30l-4 -6h4l6 4h24z" fill="#E5484D"/><path class="dir-rotor" d="M-40 -16h80" stroke="#1B222C" stroke-width="2"/><path d="M-4 -12v-4" stroke="#1B222C" stroke-width="2"/><path d="M-16 9l-4 6h34l-4 -6" stroke="#1B222C" stroke-width="1.6" fill="none"/><path d="M0 9v${f1(70)}" stroke="#F2E8CF" stroke-width="1" stroke-dasharray="3 2"/></g></g>`;
     if (sp.props.includes("rescue") && isLand(z) && z !== "deck") out.mid += `<g transform="translate(14 ${z === "quay" ? 150 : 128})"><rect x="0" y="-30" width="64" height="26" rx="3" fill="#D93636"/><rect x="40" y="-24" width="20" height="10" rx="2" fill="#9ED8F0"/><rect x="6" y="-22" width="28" height="3" fill="#fff"/><circle cx="14" cy="-3" r="5" fill="#1B222C"/><circle cx="50" cy="-3" r="5" fill="#1B222C"/><rect class="dir-blink" x="24" y="-35" width="10" height="5" rx="2" fill="#5B8DEF"/></g>`;
-    if (z === "deck") out.mid += boatSvg(cx, 150, Math.min(W - 30, 440), { o2: sp.props.includes("o2") });
+    if (z === "deck") out.mid += boatSvg(cx, 150, Math.min(W - 30, 440), { o2: sp.props.includes("o2"), tanks: !sp.apn });
     if (z === "quay") out.mid += boatSvg(cx + Math.min(W * .35, 170), surfaceY - 8, Math.min(W * .55, 260), { cls: "far", o2: false });
     if (z === "surf" && site !== "lac" && site !== "fosse") out.mid += `<g transform="translate(${f1(W - 92)} ${surfaceY - 4}) scale(.6)">${boatSvg(0, 0, 260, { cls: "far" })}</g>`;
     if (z === "shallow" || z === "palier" || (z === "deep" && d <= 12)) {
@@ -582,7 +584,7 @@
       const g = `<g class="dir-act dv ${o.me ? "me" : ""} ${o.lost ? "lost" : ""} ${o.alarm ? "alarm" : ""} ${P.shiver ? "shiver" : ""} ${P.sway ? "sway" : ""} ${o.rise ? "rise" : ""}" style="--ph:-${f1(o.ph)}s">
         <g class="dir-bob"><g transform="translate(${f1(o.x)} ${f1(o.y)}) scale(${f1(o.f * o.sc)} ${f1(o.sc)}) rotate(${o.ang})">${o.me ? `<circle cx="0" cy="0" r="34" fill="url(#dHalo)"/>` : ""}${diverSvg(o, R)}</g></g></g>`;
       /* bulles d'air */
-      const nb = o.lost ? 1 : P.bub === 3 ? 9 : P.bub === 2 ? 6 : P.bub ? 3 : 0;
+      const nb = o.apn ? 0 : o.lost ? 1 : P.bub === 3 ? 9 : P.bub === 2 ? 6 : P.bub ? 3 : 0;
       if (nb && (sp.z !== "surf")) { const [hx, hy] = toWorld(o, 30, 3); for (let i = 0; i < nb; i++) bubs.push(`<circle class="dir-bb ${P.bub >= 2 ? "fast" : ""}" style="--d:-${f1(i * (P.bub >= 2 ? .25 : .9) + o.ph)}s" cx="${f1(hx + (r() - .5) * 4)}" cy="${f1(hy)}" r="${f1((P.bub === 3 ? 1.8 : 1.2) + r() * 1.4)}"/>`); }
       if (o.p === "flow") { const [vx, vy] = toWorld(o, 15, -15); for (let i = 0; i < 12; i++) bubs.push(`<circle class="dir-bb fast big" style="--d:-${f1(i * .14)}s" cx="${f1(vx + (r() - .5) * 8)}" cy="${f1(vy)}" r="${f1(1.6 + r() * 2.6)}"/>`); }
       return g;

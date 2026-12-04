@@ -33,6 +33,12 @@
   const full = () => ((S().profile || {}).amb || "full") === "full";
   const plain = () => !!window.AA_PLAIN;
   const store = () => { const s = S(); s.boss = s.boss || {}; return s; };
+  /* 2.58 : combat d'apnée : pas de bouteille ni d'octopus. La jauge devient le souffle (en %), la lampe un conseil du moniteur,
+     l'octopus des respirations de récupération guidées par le binôme. Les points internes restent sur 200 (2 par %). */
+  let introDef = null;
+  const apn = def => { def = def || (X && X.def) || introDef; return !!def && /^ap-/.test(def.wid || ""); };
+  const D = v => (apn() ? Math.round(v / 2) : Math.round(v));
+  const UN = () => (apn() ? "%" : "bar");
 
   /* ---------- Réglages ---------- */
   const DIFF = {
@@ -48,8 +54,8 @@
     trouble: { ic: "eye", hurt: 30, tm: 1.15, col: "#C9A26B", get n() { return AA.L("Eau trouble", "Murky water"); }, get d() { return AA.L("Il soulève le fond : les réponses se découvrent une à une, dans le désordre. Répondre à l'aveugle et se tromper double les dégâts.", "It stirs up the bottom: the answers are revealed one by one, in random order. Answering blind and getting it wrong doubles the damage."); } },
     narcose: { ic: "brain", hurt: 35, tm: 1, col: "#B57BFF", get n() { return AA.L("Narcose", "Narcosis"); }, get d() { return AA.L("Les réponses se brouillent puis changent de place. Garde la tête froide.", "The answers blur then change places. Keep a cool head."); } },
     courant: { ic: "wave", hurt: 30, tm: .55, col: "#4DD2FF", get n() { return AA.L("Courant", "Current"); }, get d() { return AA.L("Chrono presque divisé par deux : décide vite.", "Timer almost cut in half: decide fast."); } },
-    souffle: { ic: "lungs", hurt: 25, tm: 1, drain: 2.5, col: "#7CF0B0", get n() { return AA.L("Essoufflement", "Out of breath"); }, get d() { return AA.L("Ton air file 2,5 fois plus vite. Stop, souffle, réfléchis.", "Your air runs out 2.5 times faster. Stop, breathe, think."); } },
-    proc: { ic: "cross", hurt: 40, tm: 0, col: "#FF7A3D", get n() { return AA.L("Urgence", "Emergency"); }, get d() { return AA.L("Vraie situation d'urgence : les bons gestes, dans l'ordre. Les gestes pièges coûtent de l'air.", "A real emergency: the right actions, in order. Trap actions cost air."); } },
+    souffle: { ic: "lungs", hurt: 25, tm: 1, drain: 2.5, col: "#7CF0B0", get n() { return AA.L("Essoufflement", "Out of breath"); }, get d() { return apn() ? AA.L("Ton souffle file 2,5 fois plus vite. Calme-toi, relâche tout, réfléchis.", "Your breath runs out 2.5 times faster. Calm down, relax, think.") : AA.L("Ton air file 2,5 fois plus vite. Stop, souffle, réfléchis.", "Your air runs out 2.5 times faster. Stop, breathe, think."); } },
+    proc: { ic: "cross", hurt: 40, tm: 0, col: "#FF7A3D", get n() { return AA.L("Urgence", "Emergency"); }, get d() { return apn() ? AA.L("Vraie situation d'urgence : les bons gestes, dans l'ordre. Les gestes pièges coûtent du souffle.", "A real emergency: the right actions, in order. Trap actions cost breath.") : AA.L("Vraie situation d'urgence : les bons gestes, dans l'ordre. Les gestes pièges coûtent de l'air.", "A real emergency: the right actions, in order. Trap actions cost air."); } },
     calc: { ic: "calc", hurt: 30, tm: 1.7, col: "#5CE1E6", get n() { return AA.L("Calcul", "Calculation"); }, get d() { return AA.L("Un calcul sous pression. La calculatrice est permise.", "A calculation under pressure. The calculator is allowed."); } },
     charge: { ic: "bolt", hurt: 55, tm: .75, col: "#FF1F4B", get n() { return AA.L("Charge ultime", "Ultimate charge"); }, get d() { return AA.L("Échec : dégâts doublés. Réussite : contre-attaque de 2 PV.", "Failure: double damage. Success: 2 HP counter-attack."); } },
     last: { ic: "heart", hurt: 30, tm: .8, col: "#4DFF9A", get n() { return AA.L("Dernier souffle", "Last breath"); }, get d() { return AA.L("Il lui reste peu de PV : si tu te trompes, il se soigne.", "It has few HP left: if you get it wrong, it heals."); } }
@@ -174,11 +180,11 @@
   const DEPTH = [.25, .85, .5];
   const mano = () => {
     const a = -120 + 240 * Math.max(0, Math.min(1, X.air / X.cfg.air));
-    return `<div class="bx-mano" id="bxMano" role="img" aria-label="${AA.L("Air", "Air")} : ${Math.round(X.air)} bar"><svg viewBox="0 0 100 100" aria-hidden="true">
+    return `<div class="bx-mano" id="bxMano" role="img" aria-label="${apn() ? AA.L("Souffle", "Breath") : AA.L("Air", "Air")} : ${D(X.air)} ${UN()}"><svg viewBox="0 0 100 100" aria-hidden="true">
       <circle cx="50" cy="50" r="46" class="bx-m-bg"/><path d="M14.7 70.4A40 40 0 0 1 21.7 21.7" class="bx-m-red"/><path d="M21.7 21.7A40 40 0 0 1 85.3 70.4" class="bx-m-ok"/>
       ${Array.from({ length: 9 }, (_, k) => { const r = (-120 + k * 30) * Math.PI / 180; return `<line x1="${50 + 34 * Math.sin(r)}" y1="${50 - 34 * Math.cos(r)}" x2="${50 + 40 * Math.sin(r)}" y2="${50 - 40 * Math.cos(r)}" class="bx-m-tk"/>`; }).join("")}
       <g class="bx-m-needle" style="transform:rotate(${a}deg)"><path d="M50 14 L53 52 L47 52 Z"/></g><circle cx="50" cy="50" r="6" class="bx-m-hub"/></svg>
-      <b class="mono" id="bxAirN">${Math.round(X.air)}</b><span class="xs">bar</span></div>`;
+      <b class="mono" id="bxAirN">${D(X.air)}</b><span class="xs">${UN()}</span></div>`;
   };
   const arena = def => {
     const cr = AA.creature(def.shape, def.colors, "bt-cr");
@@ -195,8 +201,8 @@
       <div class="bt-flash" id="btFlash"></div></div>`;
   };
   const tools = (proc) => `<div class="bx-tools">
-      ${proc ? "" : `<button class="btn ghost sm bx-tool" id="bxLamp" ${X.items.lamp ? "" : "disabled"} title="${AA.L("Élimine une mauvaise réponse", "Removes a wrong answer")}">${AA.icon("bulb")} ${AA.L("Lampe", "Torch")} <b class="mono">×${X.items.lamp}</b></button>`}
-      <button class="btn ghost sm bx-tool" id="bxOcto" ${X.items.octo ? "" : "disabled"} title="${AA.L("Ton binôme te donne de l'air : +50 bar", "Your buddy gives you air: +50 bar")}">${AA.icon("users")} Octopus <b class="mono">×${X.items.octo}</b></button>
+      ${proc ? "" : `<button class="btn ghost sm bx-tool" id="bxLamp" ${X.items.lamp ? "" : "disabled"} title="${AA.L("Élimine une mauvaise réponse", "Removes a wrong answer")}">${AA.icon("bulb")} ${apn() ? AA.L("Conseil", "Tip") : AA.L("Lampe", "Torch")} <b class="mono">×${X.items.lamp}</b></button>`}
+      <button class="btn ghost sm bx-tool" id="bxOcto" ${X.items.octo ? "" : "disabled"} title="${apn() ? AA.L("Ton binôme te guide pour des respirations de récupération : +25 % de souffle", "Your buddy guides your recovery breaths: +25% breath") : AA.L("Ton binôme te donne de l'air : +50 bar", "Your buddy gives you air: +50 bar")}">${AA.icon("users")} ${apn() ? AA.L("Récupération", "Recovery") : "Octopus"} <b class="mono">×${X.items.octo}</b></button>
       <button class="btn ghost sm bt-dk" id="btDk">${AA.icon("doubt")} ${proc ? AA.L("Abandonner", "Give up") : t("quiz.dk")}</button></div>`;
   const head = (tr) => {
     const a = ATK[tr.atk];
@@ -246,8 +252,8 @@
   const air = () => {
     const A = u.$("#btA"); if (!A || !X) return;
     const n = u.$("#bxAirN", A), nd = u.$(".bx-m-needle", A), m = u.$("#bxMano", A), k = Math.max(0, Math.min(1, X.air / X.cfg.air));
-    if (n) n.textContent = Math.round(Math.max(0, X.air)); if (nd) nd.style.transform = `rotate(${-120 + 240 * k}deg)`;
-    if (m) m.setAttribute("aria-label", `${AA.L("Air", "Air")} : ${Math.round(Math.max(0, X.air))} bar`);
+    if (n) n.textContent = D(Math.max(0, X.air)); if (nd) nd.style.transform = `rotate(${-120 + 240 * k}deg)`;
+    if (m) m.setAttribute("aria-label", `${apn() ? AA.L("Souffle", "Breath") : AA.L("Air", "Air")} : ${D(Math.max(0, X.air))} ${UN()}`);
     const low = X.air <= 50; A.classList.toggle("bx-low", low); A.classList.toggle("ep-danger", low);
   };
   const markDepth = () => {
@@ -300,7 +306,7 @@
   const resolve = code => { const tr = turn(); if (cur().proc) return procEnd(false, code); answer(code, null); };
 
   /* ---------- Réponses ---------- */
-  const fbAtk = (tr, loss, extra) => `<b>${esc(atkName(X, tr.atk))} : −${loss} bar</b>${extra ? ` <span>${extra}</span>` : ""}`;
+  const fbAtk = (tr, loss, extra) => `<b>${esc(atkName(X, tr.atk))} : −${D(loss)} ${UN()}</b>${extra ? ` <span>${extra}</span>` : ""}`;
   function answer(ci, btn) {
     if (!X || X.picked != null || X.done) return;
     const q = cur(), tr = turn(), ok = ci === q.a; X.picked = ci;
@@ -373,7 +379,7 @@
       later(() => {
         shake(A); shake(me, "hurt"); const fl = u.$("#btFlash"); if (fl) shake(fl, "red");
         if (tr.atk === "charge" || mult > 1) fly(A, "bx-crack", `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 50 L20 8 M50 50 L88 18 M50 50 L92 70 M50 50 L30 96 M50 50 L4 60 M35 28 L22 30 M70 30 L78 40 M70 62 L82 58 M40 72 L30 76"/></svg>`, 1800);
-        const [mx, my] = center(u.$("#bxMano") || me); spawn(A, "bx-loss", `−${loss} bar`, mx, my - 30);
+        const [mx, my] = center(u.$("#bxMano") || me); spawn(A, "bx-loss", `−${D(loss)} ${UN()}`, mx, my - 30);
         if (X.healed && boss) { const [bx, by] = center(boss); spawn(A, "bx-heal", `+${X.healed} PV`, bx, by - 40); SND.heal(); boss.classList.remove("bx-regen"); void boss.offsetWidth; boss.classList.add("bx-regen"); }
         hud(); if (X.air <= 0) lose();
       }, 560);
@@ -419,14 +425,14 @@
     if (c.x) {
       tr.bad++; tr.trap = (tr.trap || []).concat(c.k); btn.classList.add("bx-trap"); btn.disabled = true;
       const loss = Math.round(12 * X.cfg.hurt); X.air = Math.max(0, X.air - loss); fx.sfx.bad(); shake(btn, "shake");
-      if (A) { const [mx, my] = center(u.$("#bxMano") || A); spawn(A, "bx-loss", `−${loss} bar · ${AA.L("geste piège", "trap action")}`, mx, my - 30); shake(A); }
+      if (A) { const [mx, my] = center(u.$("#bxMano") || A); spawn(A, "bx-loss", `−${D(loss)} ${UN()} · ${AA.L("geste piège", "trap action")}`, mx, my - 30); shake(A); }
       air(); if (X.air <= 0) return procEnd(false, -3);
       return;
     }
     if (c.g !== tr.gi) {
       tr.bad++; tr.early = tr.early || {}; tr.early[c.s] = (tr.early[c.s] || 0) + 1; const loss = Math.round(6 * X.cfg.hurt); X.air = Math.max(0, X.air - loss); fx.sfx.bad(); shake(btn, "shake");
       btn.classList.add("bx-early"); setTimeout(() => btn.classList.remove("bx-early"), 700);
-      if (A) { const [mx, my] = center(u.$("#bxMano") || A); spawn(A, "bx-loss", `−${loss} bar · ${AA.L("pas encore", "not yet")}`, mx, my - 30); }
+      if (A) { const [mx, my] = center(u.$("#bxMano") || A); spawn(A, "bx-loss", `−${D(loss)} ${UN()} · ${AA.L("pas encore", "not yet")}`, mx, my - 30); }
       air(); if (X.air <= 0) return procEnd(false, -3);
       return;
     }
@@ -452,7 +458,7 @@
       void r;
     } else {
       const loss = hurtMe(tr, 1, code);
-      fb.innerHTML = `<p class="callout warn bt-fb">${fbAtk(tr, loss, code === -3 ? AA.L("Panne d'air !", "Out of air!") : code === -2 ? AA.L("Trop lent !", "Too slow!") : AA.L("Procédure abandonnée.", "Procedure abandoned."))}<span><b>${AA.L("Les bons gestes :", "The right actions:")}</b></span>${order}<span class="small">${esc(p.e)}</span></p>`;
+      fb.innerHTML = `<p class="callout warn bt-fb">${fbAtk(tr, loss, code === -3 ? (apn() ? AA.L("Plus de souffle !", "Out of breath!") : AA.L("Panne d'air !", "Out of air!")) : code === -2 ? AA.L("Trop lent !", "Too slow!") : AA.L("Procédure abandonnée.", "Procedure abandoned."))}<span><b>${AA.L("Les bons gestes :", "The right actions:")}</b></span>${order}<span class="small">${esc(p.e)}</span></p>`;
     }
     after(okAll);
   }
@@ -491,7 +497,7 @@
     if (!X || X.done) return;
     const A = u.$("#btA"), me = u.$("#btMe"), boss = u.$("#btBoss");
     if (me) me.classList.add("ko"); if (boss) boss.classList.add("laugh");
-    if (A) { fly(A, "bx-empty", `<b>${AA.L("Panne d'air", "Out of air")}</b><span>${AA.L("Manomètre à 0 bar", "Gauge at 0 bar")}</span>`, 2000); SND.empty(); }
+    if (A) { fly(A, "bx-empty", apn() ? `<b>${AA.L("Plus de souffle", "Out of breath")}</b><span>${AA.L("Jauge à 0 %", "Gauge at 0%")}</span>` : `<b>${AA.L("Panne d'air", "Out of air")}</b><span>${AA.L("Manomètre à 0 bar", "Gauge at 0 bar")}</span>`, 2000); SND.empty(); }
     end(false);
   }
   const RANKS = ["C", "B", "A", "S"];
@@ -528,13 +534,13 @@
       const wr = tr.ord.filter(ci => ci !== q.a); const off = u.pick(wr);
       tr.off = off; if (tr.atk === "trouble") tr.clear = tr.ord.slice(); X.items.lamp--; SND.lamp();
       const ch = u.$("#bxCh"); if (ch) { ch.innerHTML = choicesHtml(); }
-      lamp.innerHTML = `${AA.icon("bulb")} ${AA.L("Lampe", "Torch")} <b class="mono">×${X.items.lamp}</b>`; lamp.disabled = true; bindQ();
+      lamp.innerHTML = `${AA.icon("bulb")} ${apn() ? AA.L("Conseil", "Tip") : AA.L("Lampe", "Torch")} <b class="mono">×${X.items.lamp}</b>`; lamp.disabled = true; bindQ();
       const A = u.$("#btA"); if (A) fly(A, "bx-fx lamp", "<i></i>", 1000);
     };
     const octo = u.$("#bxOcto"); if (octo) octo.onclick = () => {
       if (!X.items.octo || X.picked != null) return; X.items.octo--; const g = Math.min(50, X.cfg.air - X.air); X.air += g; SND.octo();
-      octo.innerHTML = `${AA.icon("users")} Octopus <b class="mono">×0</b>`; octo.disabled = true; air();
-      const A = u.$("#btA"), m = u.$("#bxMano"); if (A && m) { const [x, y] = center(m); spawn(A, "bx-gain", `+${Math.round(g)} bar`, x, y - 30); fly(A, "bx-fx octo", "<i></i>", 1100); }
+      octo.innerHTML = `${AA.icon("users")} ${apn() ? AA.L("Récupération", "Recovery") : "Octopus"} <b class="mono">×0</b>`; octo.disabled = true; air();
+      const A = u.$("#btA"), m = u.$("#bxMano"); if (A && m) { const [x, y] = center(m); spawn(A, "bx-gain", `+${D(g)} ${UN()}`, x, y - 30); fly(A, "bx-fx octo", "<i></i>", 1100); }
     };
   }
   document.addEventListener("keydown", e => {
@@ -550,11 +556,12 @@
     const kinds = ["trouble", cfg.narc ? "narcose" : "", "courant", "souffle", (C.procs || []).some(p => p.world === def.wid) ? "proc" : "", cfg.charge ? "charge" : "", "last"].filter(Boolean);
     return `<div class="bx-brief"><div class="row between"><p class="eyebrow">${AA.L("Briefing du combat", "Fight briefing")}</p>${stars(diff)}</div>
       <ol class="bx-phases">${[1, 2, 3].map(p => { const P = (f.phases || [])[p - 1] || { n: AA.L("Phase ", "Phase ") + p, d: "" }; return `<li><span class="mono">${p}</span><b>${esc(P.n)}</b><small>${esc(P.d)}</small></li>`; }).join("")}</ol>
-      <div class="bx-res-row"><span class="chip">${AA.icon("tank")} ${AA.L("Air", "Air")} ${cfg.air} bar</span><span class="chip">${AA.icon("timer")} ${AA.L("Chrono", "Timer")} ${cfg.time} s</span><span class="chip">${AA.icon("bulb")} ${AA.L("Lampe", "Torch")} ×2</span><span class="chip">${AA.icon("users")} Octopus ×1</span>${cfg.shield ? `<span class="chip">${AA.icon("shield")} ${AA.L("Carapace", "Shell")}</span>` : ""}</div>
-      <p class="small">${AA.L("Ton air baisse pendant que tu réfléchis (plus vite au fond) et à chaque attaque encaissée. Manomètre à zéro : défaite. Le boss annonce ses attaques : apprends à les lire.", "Your air goes down while you think (faster at depth) and with every attack you take. Gauge at zero: defeat. The boss announces its attacks: learn to read them.")}</p>
+      <div class="bx-res-row"><span class="chip">${AA.icon(apn(def) ? "lungs" : "tank")} ${apn(def) ? AA.L("Souffle", "Breath") + " 100 %" : AA.L("Air", "Air") + " " + cfg.air + " bar"}</span><span class="chip">${AA.icon("timer")} ${AA.L("Chrono", "Timer")} ${cfg.time} s</span><span class="chip">${AA.icon("bulb")} ${apn(def) ? AA.L("Conseil", "Tip") : AA.L("Lampe", "Torch")} ×2</span><span class="chip">${AA.icon("users")} ${apn(def) ? AA.L("Récupération", "Recovery") : "Octopus"} ×1</span>${cfg.shield ? `<span class="chip">${AA.icon("shield")} ${AA.L("Carapace", "Shell")}</span>` : ""}</div>
+      <p class="small">${apn(def) ? AA.L("Ton souffle baisse pendant que tu réfléchis (plus vite au fond) et à chaque attaque encaissée. Jauge à zéro : défaite, ton binôme te ramène en surface. Le boss annonce ses attaques : apprends à les lire.", "Your breath goes down while you think (faster at depth) and with every attack you take. Gauge at zero: defeat, your buddy brings you up. The boss announces its attacks: learn to read them.") : AA.L("Ton air baisse pendant que tu réfléchis (plus vite au fond) et à chaque attaque encaissée. Manomètre à zéro : défaite. Le boss annonce ses attaques : apprends à les lire.", "Your air goes down while you think (faster at depth) and with every attack you take. Gauge at zero: defeat. The boss announces its attacks: learn to read them.")}</p>
       <div class="bx-atks">${kinds.map(k => `<span class="bx-atkc" style="--ac:${ATK[k].col}">${AA.icon(ATK[k].ic)}<b>${esc((f.names || {})[k] || ATK[k].n)}</b><small>${esc(ATK[k].d)}</small></span>`).join("")}</div></div>`;
   };
   const introHtml = def => {
+    introDef = def;
     const s = store(), rec = s.boss[def.id], mods = C.inWorld(def.wid);
     const locked = !G.bossOpen(def.wid), left = GM.toRead(def.wid);
     return `<div class="bt-intro k-boss bx-intro" style="--glow:${def.glow || "#FF4D6D"}">
@@ -579,14 +586,14 @@
       <p class="muted">${X.won ? esc(d.win || "") : esc(X.fight.lose || t("gm.lostS"))}</p>
       <div class="row center bt-stats"><span class="chip">${t("gm.accuracy", { p: pct })}</span><span class="chip gold">+${X.xp} XP</span>${X.bonus ? `<span class="chip ok">${t("gm.xpWon", { n: X.bonus })}</span>` : ""}</div>
       <div class="bx-stat-grid">
-        <span><b class="mono">${Math.round(X.air)}</b><small>${AA.L("bar restants", "bar left")}</small></span>
+        <span><b class="mono">${D(X.air)}</b><small>${apn() ? AA.L("% de souffle restant", "% breath left") : AA.L("bar restants", "bar left")}</small></span>
         <span><b class="mono">${X.maxCombo}</b><small>${AA.L("combo max", "max combo")}</small></span>
         <span><b class="mono">${X.st.crits}</b><small>${AA.L("coups critiques", "critical hits")}</small></span>
         ${murk ? `<span><b class="mono">${X.st.dodged}/${murk}</b><small>${AA.L("eaux troubles traversées", "murky waters crossed")}</small></span>` : ""}
         ${X.st.procs ? `<span><b class="mono">${X.st.procOk}/${X.st.procs}</b><small>${AA.L("urgences gérées", "emergencies handled")}</small></span>` : ""}
         ${X.st.slow ? `<span><b class="mono">${X.st.slow}</b><small>${AA.L("trop lent", "too slow")}</small></span>` : ""}
       </div>
-      ${X.won ? `<p class="small muted">${X.rank === "S" ? AA.L("Rang S : précision et gestion de l'air dignes d'un moniteur.", "Rank S: accuracy and air management worthy of an instructor.") : AA.L("Rang S : 90 % de bonnes réponses et au moins 45 % d'air à l'arrivée.", "Rank S: 90% correct answers and at least 45% air at the end.")}</p>` : `<p class="small muted">${AA.L("Conseil : lis l'attaque annoncée, ne réponds pas à l'aveugle dans l'eau trouble, garde la lampe pour les questions qui te bloquent et l'octopus pour la phase 3.", "Tip: read the announced attack, don't answer blind in murky water, keep the torch for the questions that stump you and the octopus for phase 3.")}</p>`}
+      ${X.won ? `<p class="small muted">${X.rank === "S" ? apn() ? AA.L("Rang S : précision et gestion du souffle dignes d'un moniteur d'apnée.", "Rank S: accuracy and breath management worthy of a freediving instructor.") : AA.L("Rang S : précision et gestion de l'air dignes d'un moniteur.", "Rank S: accuracy and air management worthy of an instructor.") : apn() ? AA.L("Rang S : 90 % de bonnes réponses et au moins 45 % de souffle à l'arrivée.", "Rank S: 90% correct answers and at least 45% breath at the end.") : AA.L("Rang S : 90 % de bonnes réponses et au moins 45 % d'air à l'arrivée.", "Rank S: 90% correct answers and at least 45% air at the end.")}</p>` : `<p class="small muted">${apn() ? AA.L("Conseil : lis l'attaque annoncée, ne réponds pas à l'aveugle dans l'eau trouble, garde le conseil pour les questions qui te bloquent et la récupération pour la phase 3.", "Tip: read the announced attack, don't answer blind in murky water, keep the tip for the questions that stump you and the recovery for phase 3.") : AA.L("Conseil : lis l'attaque annoncée, ne réponds pas à l'aveugle dans l'eau trouble, garde la lampe pour les questions qui te bloquent et l'octopus pour la phase 3.", "Tip: read the announced attack, don't answer blind in murky water, keep the torch for the questions that stump you and the octopus for phase 3.")}</p>`}
       <div class="stack"><button class="btn block" id="btAgain">${AA.icon("refresh")} ${t("gm.again")}</button>
       ${gaps[0] ? `<button class="btn ghost block" data-tufix="${gaps[0]}">${AA.icon("buoy")} ${t("gm.fixGap")}</button>` : ""}
       <a class="btn ghost block" href="#/${d.back}">${AA.icon("map")} ${t("gm.backMap")}</a><a class="btn ghost block" href="#/jeux/${d.wid}">${AA.icon("swords")} ${t("gm.backHub")}</a></div></section>
