@@ -69,3 +69,5 @@ mark{color:var(--ink)}
 
 /* Écran d'ordinateur dans un cours : chiffres clairs sur fond noir dans tous les thèmes. */
 .prose .situ-lcd b,.prose .situ-lcd b.kw,.situ-lcd b.kw{color:#b8ffd9!important;background:none!important}
+/* Pastille neutre dans une étape du parcours : « .spot .info span » la rendait grise (4,25:1 en thème Abysse) */
+.spot .info span.chip:not(.ok):not(.warn):not(.gold):not(.pri):not(.bad){color:var(--ink-2)}
