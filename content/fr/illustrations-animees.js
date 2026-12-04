@@ -210,7 +210,7 @@
   }
   /* Rattachement aux cours (à la fin de l'Essentiel). */
   const add = (id, title, d) => C.extend(id, { essentiel: `<h3>${title}</h3><div data-diagram="${d}"></div>` });
-  add("n1-signes", "Les signes, en mouvement", "signes-anim");
+  add("n1-signes", "Les signes en images", "signes-anim");
   add("d-materiel", "Le détendeur et ses flexibles", "eq-detendeur");
   add("materiel", "Le détendeur et ses flexibles", "eq-detendeur");
   add("materiel", "Le gilet stabilisateur", "eq-gilet");

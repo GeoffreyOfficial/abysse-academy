@@ -1866,32 +1866,8 @@ a.tu-mod.pg-unread:hover{border-color:var(--primary)}
 .sg-how{font-size:var(--fs-sm);color:var(--ink);line-height:1.45;text-wrap:pretty}
 .sg-ans{font-size:var(--fs-sm);font-weight:600;color:var(--primary);line-height:1.4;text-wrap:balance;padding:6px 12px;border-radius:999px;background:var(--primary-soft)}
 .sg-grid-fig svg g{transform-box:view-box}
-.sg-wob{animation:sgWob 1.3s ease-in-out infinite alternate}
-.sg-up{animation:sgUp 1.6s ease-in-out infinite}
-.sg-down{animation:sgDown 1.6s ease-in-out infinite}
-.sg-pulse{animation:sgPulse 1.8s ease-in-out infinite}
-.sg-slide{animation:sgSlide 1.5s ease-in-out infinite alternate}
-.sg-press{animation:sgPress 1.6s ease-in-out infinite}
-.sg-push{animation:sgPulse 1.4s ease-in-out infinite}
-.sg-level{animation:sgLevel 2.4s ease-in-out infinite alternate}
-.sg-pant{animation:sgPant .55s ease-in-out infinite alternate}
-.sg-dash{animation:sgDash 1.2s linear infinite}
-.sg-bub{animation:sgBub 3.2s ease-in infinite}
-.sg-wave{animation:sgWave 3s ease-in-out infinite alternate}
-@keyframes sgWob{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
-@keyframes sgUp{0%,100%{transform:translateY(7px)}50%{transform:translateY(-7px)}}
-@keyframes sgDown{0%,100%{transform:translateY(-6px)}50%{transform:translateY(8px)}}
-@keyframes sgPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-@keyframes sgSlide{from{transform:translateX(18px)}to{transform:translateX(-14px)}}
-@keyframes sgPress{0%,100%{transform:translateX(6px)}50%{transform:translateX(0)}}
-@keyframes sgLevel{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
-@keyframes sgPant{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
-@keyframes sgDash{to{stroke-dashoffset:-16}}
-@keyframes sgBub{0%{transform:translateY(8px);opacity:0}30%{opacity:1}100%{transform:translateY(-16px);opacity:0}}
-@keyframes sgWave{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+/* Signes : images fixes, aucune animation (les gestes doivent se lire sans mouvement) */
 @media (prefers-reduced-motion:reduce){.sg-grid-fig *{animation:none!important}}
-.sg-tap{animation:sgTapHead 1s ease-in-out infinite}
-@keyframes sgTapHead{0%,100%{transform:translateY(-6px)}45%{transform:translateY(2px)}}
 
 /* css/carte-jeux.css */
 /* =====================================================================
@@ -5151,7 +5127,7 @@ AA.content.trans("n1-signes", {
 <tr><td>Flat hand, palm down, still</td><td>"Stay here" (same depth)</td><td>"OK"</td></tr>
 <tr><td>Open hand moving up and down fast in front of the chest</td><td>"Out of breath"</td><td>Stop, help</td></tr></table></div>
 <div class="callout trap"><span class="eyebrow">Thumb up</span>It does <b>not</b> mean "OK" underwater: it means <b>"let's ascend"</b>. It is the most common confusion among beginners.</div>
-<p>At the surface, the big "OK" signal is made with the arm in a circle above the head; an arm waving signals <b>distress</b>.</p><h3>The signals, in motion</h3><div data-diagram="signes-anim"></div>{{situ:n1-situ-signes}}`,
+<p>At the surface, the big "OK" signal is made with the arm in a circle above the head; an arm waving signals <b>distress</b>.</p><h3>The signals in pictures</h3><div data-diagram="signes-anim"></div>{{situ:n1-situ-signes}}`,
   approfondir: `<h3>Signalling well</h3><p>A signal is made <b>slowly</b>, <b>in front of the other diver's mask</b>, and you wait for the answer. At night or in murky water, you light your hand with the torch. If the other diver does not answer, move closer and start again: a signal with no answer has not been understood.</p>
     <div class="callout ex"><span class="eyebrow">Example</span>Your guide signals "OK?". You are cold. You do not answer "OK" to please them: you signal "not OK", then cross your arms and shiver. They decide to cut the dive short. That is exactly what you should have done.</div>
     <div class="callout trap"><span class="eyebrow">Trap</span>Confusing "thumb up" with "OK". Underwater, a raised thumb means "let's ascend".</div>
@@ -13582,7 +13558,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.52.3";
+  AA.VERSION = "2.52.4";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -37338,7 +37314,7 @@ Object.assign(AA.content.help, {
   }
   /* Rattachement aux cours (à la fin de l'Essentiel). */
   const add = (id, title, d) => C.extend(id, { essentiel: `<h3>${title}</h3><div data-diagram="${d}"></div>` });
-  add("n1-signes", "Les signes, en mouvement", "signes-anim");
+  add("n1-signes", "Les signes en images", "signes-anim");
   add("d-materiel", "Le détendeur et ses flexibles", "eq-detendeur");
   add("materiel", "Le détendeur et ses flexibles", "eq-detendeur");
   add("materiel", "Le gilet stabilisateur", "eq-gilet");
