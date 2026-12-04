@@ -158,7 +158,7 @@
 .bx-tools .btn{min-width:0}
 .bx-tools b{font-size:11px;opacity:.8}
 .bt-c.bx-mud{position:relative;overflow:hidden;border-color:rgba(201,162,107,.45)}
-.bt-c.bx-mud .grow{visibility:hidden;max-height:1.45em;overflow:hidden;user-select:none}
+.bt-c.bx-mud .grow{visibility:hidden;max-height:1.45em;overflow:hidden;-webkit-user-select:none;user-select:none}
 .bt-c.bx-mud::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(3px 3px at 18% 30%,rgba(255,235,200,.55),transparent),radial-gradient(2px 2px at 62% 70%,rgba(255,235,200,.5),transparent),radial-gradient(2px 2px at 84% 25%,rgba(255,235,200,.45),transparent),radial-gradient(120% 140% at 50% 50%,rgba(122,92,52,.9),rgba(70,50,26,.96));background-size:90px 60px,70px 50px,110px 70px,100% 100%;animation:bxMud 6s linear infinite}
 .bt-c.bx-mud::before{content:"Eau trouble…";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;font-size:12px;font-weight:700;letter-spacing:.04em;color:rgba(255,236,205,.8);pointer-events:none;white-space:nowrap}
 @keyframes bxMud{to{background-position:90px -60px,-70px 50px,110px -70px,0 0}}

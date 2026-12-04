@@ -8,10 +8,17 @@
   
   /* ---------- Son (synthétisé, aucun fichier) ---------- */
   let ac = null;
+  /* 2.45.1 : Safari iPhone démarre (et remet après un appel, une mise en veille ou un changement d'application)
+     le contexte audio en « suspended » ou « interrupted » : sans resume() donné pendant un geste, plus aucun
+     son jusqu'au prochain lancement. On le réveille à chaque son et au premier toucher. */
+  const wake = () => { try { if (ac && ac.state !== "running" && ac.resume) { const p = ac.resume(); if (p && p.catch) p.catch(() => {}); } } catch (e) {} };
+  ["pointerdown", "touchend", "keydown"].forEach(ev => addEventListener(ev, () => { if (AA.S && AA.S.profile && AA.S.profile.sound) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} wake(); } }, { passive: true, capture: true }));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
   function tone(seq) {
     if (!AA.S.profile.sound) return;
     try {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      wake();
       const t0 = ac.currentTime;
       seq.forEach(([f, d, st, type, vol]) => {
         const o = ac.createOscillator(), g = ac.createGain();
@@ -24,7 +31,7 @@
     } catch (e) {}
   }
   /* Accès au synthé pour les sons d'ambiance (js/views/ambiance-sons.js). */
-  fx.audio = () => { if (!AA.S.profile.sound) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); return ac; } catch (e) { return null; } };
+  fx.audio = () => { if (!AA.S.profile.sound) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); wake(); return ac; } catch (e) { return null; } };
   fx.sfx = {
     ok: () => tone([[660, .12, 0], [990, .18, .09]]),
     bad: () => tone([[200, .26, 0, "triangle"], [150, .3, .12, "triangle"]]),

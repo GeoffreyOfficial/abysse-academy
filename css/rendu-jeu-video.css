@@ -160,7 +160,7 @@
 .aw-asc[data-z="fast"] #awAV{color:#FFD166}.aw-asc[data-z="bad"] #awAV{color:#FF7A90;animation:awBlink .4s steps(2) infinite}
 .aw-asc[data-z="bad"]{box-shadow:0 0 0 2px #FF3B5C,0 0 24px rgba(255,59,92,.4)}
 .aw-asc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.aw-asc-btns .btn{min-height:56px;touch-action:none;user-select:none;-webkit-user-select:none}
+.aw-asc-btns .btn{min-height:56px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-user-select:none}
 .aw-asc-btns .btn.on{transform:scale(.96);filter:brightness(1.2)}
 .aw-asc .muted{color:rgba(200,230,240,.7)!important;margin:0}
 .aw-resum{margin:6px 0;padding-left:1.1em}.aw-resteps{margin:4px 0 8px;padding-left:1.3em}

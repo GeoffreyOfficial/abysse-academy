@@ -68,7 +68,7 @@
       <div class="tank-light" aria-hidden="true"></div>${plankton}
       ${got.length ? "" : `<p class="tank-empty">${t("aqua.empty")}</p>`}
       <div class="aq-floor" aria-hidden="true"></div>${decs}${fishes}${glow}<div class="aq-food" id="food"></div>
-      <button class="aq-fs iconbtn" id="aqfs" aria-label="${t("aq2.full")}">${AA.icon("expand")}</button></div>`;
+      ${document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen ? `<button class="aq-fs iconbtn" id="aqfs" aria-label="${t("aq2.full")}">${AA.icon("expand")}</button>` : ""}</div>`;
   }
 
   AA.view("aquarium", {
@@ -138,7 +138,7 @@
         tank.classList.add("fed"); fx.sfx.ok(); setTimeout(() => { tank.classList.remove("fed"); food.innerHTML = ""; }, 4200);
         if (S.fedOn !== u.today() && got.length) { S.fedOn = u.today(); G.addXp(5, u.$("#aqfeed")); save(); fx.toast(t("aq2.fedT"), t("aq2.fedS"), "fish"); const fb = u.$("#aqfeed"); fb.classList.add("ghost"); fb.lastChild.textContent = " " + t("aq2.feed"); }
       };
-      const fs = u.$("#aqfs"); if (fs) fs.onclick = () => { const tk = u.$("#tank"); if (document.fullscreenElement) document.exitFullscreen(); else if (tk.requestFullscreen) tk.requestFullscreen().catch(() => {}); };
+      const fs = u.$("#aqfs"); if (fs) fs.onclick = () => { const tk = u.$("#tank"); if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else if (tk.requestFullscreen) tk.requestFullscreen().catch(() => {}); else if (tk.webkitRequestFullscreen) tk.webkitRequestFullscreen(); };
 
       /* Mode décorer : glisser pour déplacer, outils pour la taille, le sens et masquer. */
       if (edit) {

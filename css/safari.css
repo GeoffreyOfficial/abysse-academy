@@ -1,0 +1,24 @@
+/* =====================================================================
+   Abysse Academy · ajustements Safari / iPhone (2.45.1)
+   Chargé en dernier : ne fait que compléter les règles existantes.
+   ===================================================================== */
+/* Zone tactile : pas de flash gris d'iOS au toucher (l'appli a ses propres états « appuyé »). */
+a,button,label,summary,[role="button"],.choice,.tile,.node,.tab,.chip{-webkit-tap-highlight-color:transparent}
+/* Barre d'adresse de Safari : 100vh est la hauteur « barre repliée », donc trop grande quand elle est visible
+   (le bas d'une fenêtre ou d'un écran était masqué). dvh suit la barre ; les anciens navigateurs gardent vh. */
+@supports (height:100dvh){
+  .shell{min-height:100dvh}
+  .onb{min-height:calc(100dvh - 140px)}
+  .sheet{max-height:88dvh}
+  .tour-card{max-height:calc(100dvh - 24px)}
+  .dcalc{max-height:calc(100dvh - 24px)}
+  .fau-big img{max-height:min(68dvh,640px)}
+  @media not all and (min-width:1024px){@media not all and (min-width:700px) and (max-height:520px){
+    body:not(.immersive) .dcalc{max-height:calc(100dvh - var(--tabbar-h) - env(safe-area-inset-bottom,0px) - 20px)}}}
+}
+/* Flou d'arrière-plan : iOS 17 et avant ne connaissent que la version préfixée. */
+.aw-hud>div{-webkit-backdrop-filter:blur(6px)}
+.sim-pause{-webkit-backdrop-filter:blur(3px)}
+.sx-goal,.sx-ff{-webkit-backdrop-filter:blur(3px)}
+
+.tank:-webkit-full-screen{height:100dvh!important;border-radius:0}

@@ -65,7 +65,14 @@
     });
     const id = (best || list[list.length - 1]).id; cache.q[key] = id; return id;
   };
-  T.qsOf = nid => C.questions.filter(q => T.notionOf(q) === nid);
+  /* 2.45.1 : index notion → questions construit une seule fois (avant, chaque appel parcourait toutes les
+     questions : la carte et l'écran Tuteur perdaient plus de 300 ms sur un téléphone moyen). Copie rendue :
+     les appelants trient le résultat. */
+  let qIdx = null, qIdxN = -1, qIdxA = null;
+  T.qsOf = nid => {
+    if (!qIdx || qIdxN !== C.questions.length || qIdxA !== C.questions) { qIdx = {}; qIdxN = C.questions.length; qIdxA = C.questions; C.questions.forEach(q => { const k = T.notionOf(q); if (k) (qIdx[k] || (qIdx[k] = [])).push(q); }); }
+    return (qIdx[nid] || []).slice();
+  };
   T.tabOf = n => {
     const m = C.byId[n.mid]; if (!n.hl) return "essentiel";
     const h = norm(n.hl).split(/\s+/).filter(x => x.length > 2), has = s => h.some(x => norm(s).includes(x));

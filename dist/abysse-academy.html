@@ -529,6 +529,9 @@ html:not(.ready) .shell{opacity:0}
 .maj-bandeau .medal{width:34px;height:34px;flex:0 0 auto} .maj-bandeau .medal svg{width:18px;height:18px}
 .maj-bandeau .maj-txt{flex:1 1 150px;min-width:0} .maj-bandeau b{display:block;color:var(--gold);font:700 var(--fs-md) var(--font-display)} .maj-bandeau .maj-txt span{font-size:var(--fs-sm);color:var(--ink-2)}
 
+/* 2.45.1 : décors animés hors de l'écran en pause (js/ui/offscreen.js) */
+.aa-off,.aa-off::before,.aa-off::after,.aa-off *,.aa-off *::before,.aa-off *::after{animation-play-state:paused!important}
+
 /* css/mise-en-page-adaptative.css */
 /* =====================================================================
    Abysse Academy 1.1 · nouveaux composants et mise en page adaptative
@@ -2870,7 +2873,7 @@ html.dc-on #view{margin-bottom:var(--dc-h,0px)}
 .sx-ttl{font-size:var(--fs-lg);min-width:0;overflow-wrap:anywhere}
 .sx-pbtn{margin-left:auto}
 .sx-pbtn[aria-pressed="true"]{color:var(--gold)}
-.sx-stage{position:relative;height:clamp(220px,calc(100svh - 250px),680px);height:clamp(220px,calc(100dvh - 250px),680px);margin-top:var(--sp-2);border-radius:var(--r-lg);overflow:hidden;background:#12507f;box-shadow:0 10px 30px rgba(0,0,0,.25);touch-action:none;user-select:none;-webkit-user-select:none}
+.sx-stage{position:relative;height:clamp(220px,calc(100svh - 250px),680px);height:clamp(220px,calc(100dvh - 250px),680px);margin-top:var(--sp-2);border-radius:var(--r-lg);overflow:hidden;background:#12507f;box-shadow:0 10px 30px rgba(0,0,0,.25);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-user-select:none}
 .sx-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* Ordinateur de plongée (bracelet) : écran LCD, aucune couleur d'alerte.
@@ -2900,7 +2903,7 @@ html.dc-on #view{margin-bottom:var(--dc-h,0px)}
 .sx-lungs{display:grid;grid-template-rows:1fr 1fr;gap:6px;min-width:0}.sx-lungs .sx-btn{min-height:46px;padding:4px 6px;grid-auto-flow:column;gap:6px;border-radius:14px}.sx-lungs .sx-btn svg{width:18px;height:18px}.sx-lungs .sx-ico{font-size:15px;line-height:1}
 .sx-gs{display:block;margin-top:2px;color:#cfeaf3;white-space:nowrap}
 .sx-tip{display:flex;gap:6px;align-items:flex-start;text-align:left}.sx-tip svg{flex:none;width:18px;height:18px;margin-top:2px}.sx-help{margin-top:0}
-.sx-btn{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:68px;padding:8px 6px;border-radius:18px;border:1px solid var(--line);background:var(--surface-2,var(--surface));color:var(--ink);font:inherit;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .08s,background .15s}
+.sx-btn{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:68px;padding:8px 6px;border-radius:18px;border:1px solid var(--line);background:var(--surface-2,var(--surface));color:var(--ink);font:inherit;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .08s,background .15s}
 .sx-btn b{font-size:var(--fs-sm);white-space:nowrap}.sx-btn svg{width:22px;height:22px}
 .sx-ico{font-size:1.25rem;line-height:1}
 .sx-btn.inf{background:color-mix(in srgb,var(--primary) 22%,var(--surface))}.sx-btn.pur{background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
@@ -3394,7 +3397,7 @@ html.in-session .sx-stage{height:clamp(220px,calc(100dvh - 210px),700px)}
 .aw-asc[data-z="fast"] #awAV{color:#FFD166}.aw-asc[data-z="bad"] #awAV{color:#FF7A90;animation:awBlink .4s steps(2) infinite}
 .aw-asc[data-z="bad"]{box-shadow:0 0 0 2px #FF3B5C,0 0 24px rgba(255,59,92,.4)}
 .aw-asc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.aw-asc-btns .btn{min-height:56px;touch-action:none;user-select:none;-webkit-user-select:none}
+.aw-asc-btns .btn{min-height:56px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-user-select:none}
 .aw-asc-btns .btn.on{transform:scale(.96);filter:brightness(1.2)}
 .aw-asc .muted{color:rgba(200,230,240,.7)!important;margin:0}
 .aw-resum{margin:6px 0;padding-left:1.1em}.aw-resteps{margin:4px 0 8px;padding-left:1.3em}
@@ -3714,7 +3717,7 @@ html.reduce-motion .x3-snow{opacity:.25}
 .bx-tools .btn{min-width:0}
 .bx-tools b{font-size:11px;opacity:.8}
 .bt-c.bx-mud{position:relative;overflow:hidden;border-color:rgba(201,162,107,.45)}
-.bt-c.bx-mud .grow{visibility:hidden;max-height:1.45em;overflow:hidden;user-select:none}
+.bt-c.bx-mud .grow{visibility:hidden;max-height:1.45em;overflow:hidden;-webkit-user-select:none;user-select:none}
 .bt-c.bx-mud::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(3px 3px at 18% 30%,rgba(255,235,200,.55),transparent),radial-gradient(2px 2px at 62% 70%,rgba(255,235,200,.5),transparent),radial-gradient(2px 2px at 84% 25%,rgba(255,235,200,.45),transparent),radial-gradient(120% 140% at 50% 50%,rgba(122,92,52,.9),rgba(70,50,26,.96));background-size:90px 60px,70px 50px,110px 70px,100% 100%;animation:bxMud 6s linear infinite}
 .bt-c.bx-mud::before{content:"Eau trouble…";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;font-size:12px;font-weight:700;letter-spacing:.04em;color:rgba(255,236,205,.8);pointer-events:none;white-space:nowrap}
 @keyframes bxMud{to{background-position:90px -60px,-70px 50px,110px -70px,0 0}}
@@ -4183,7 +4186,7 @@ button.nb-refbtn:hover>span{text-decoration:underline}
 /* =====================================================================
    Abysse Academy 2.17 · mise en scène des aventures (js/views/mise-en-scene.js)
    ===================================================================== */
-.dir{position:relative;display:block;height:clamp(210px,min(64vw,54vh),440px);margin:0 calc(-1*var(--sp-5)) var(--sp-1);overflow:hidden;background:#06233C;isolation:isolate;border-radius:var(--r-xl) var(--r-xl) 0 0;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.dir{position:relative;display:block;height:clamp(210px,min(64vw,54vh),440px);margin:0 calc(-1*var(--sp-5)) var(--sp-1);overflow:hidden;background:#06233C;isolation:isolate;border-radius:var(--r-xl) var(--r-xl) 0 0;-webkit-user-select:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .dir.end{border-radius:var(--r-lg);margin:0 0 var(--sp-3)}
 .dir-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .story-scene.has-dir .ep-lurk{display:none}
@@ -4712,6 +4715,32 @@ mark{color:var(--ink)}
 
 /* Écran d'ordinateur dans un cours : chiffres clairs sur fond noir dans tous les thèmes. */
 .prose .situ-lcd b,.prose .situ-lcd b.kw,.situ-lcd b.kw{color:#b8ffd9!important;background:none!important}
+
+/* css/safari.css */
+/* =====================================================================
+   Abysse Academy · ajustements Safari / iPhone (2.45.1)
+   Chargé en dernier : ne fait que compléter les règles existantes.
+   ===================================================================== */
+/* Zone tactile : pas de flash gris d'iOS au toucher (l'appli a ses propres états « appuyé »). */
+a,button,label,summary,[role="button"],.choice,.tile,.node,.tab,.chip{-webkit-tap-highlight-color:transparent}
+/* Barre d'adresse de Safari : 100vh est la hauteur « barre repliée », donc trop grande quand elle est visible
+   (le bas d'une fenêtre ou d'un écran était masqué). dvh suit la barre ; les anciens navigateurs gardent vh. */
+@supports (height:100dvh){
+  .shell{min-height:100dvh}
+  .onb{min-height:calc(100dvh - 140px)}
+  .sheet{max-height:88dvh}
+  .tour-card{max-height:calc(100dvh - 24px)}
+  .dcalc{max-height:calc(100dvh - 24px)}
+  .fau-big img{max-height:min(68dvh,640px)}
+  @media not all and (min-width:1024px){@media not all and (min-width:700px) and (max-height:520px){
+    body:not(.immersive) .dcalc{max-height:calc(100dvh - var(--tabbar-h) - env(safe-area-inset-bottom,0px) - 20px)}}}
+}
+/* Flou d'arrière-plan : iOS 17 et avant ne connaissent que la version préfixée. */
+.aw-hud>div{-webkit-backdrop-filter:blur(6px)}
+.sim-pause{-webkit-backdrop-filter:blur(3px)}
+.sx-goal,.sx-ff{-webkit-backdrop-filter:blur(3px)}
+
+.tank:-webkit-full-screen{height:100dvh!important;border-radius:0}
 
 </style>
 </head>
@@ -13398,7 +13427,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.45.0";
+  AA.VERSION = "2.45.1";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -14495,10 +14524,17 @@ AA.content.mixEN = (id, q, ch, e) => {
   
   /* ---------- Son (synthétisé, aucun fichier) ---------- */
   let ac = null;
+  /* 2.45.1 : Safari iPhone démarre (et remet après un appel, une mise en veille ou un changement d'application)
+     le contexte audio en « suspended » ou « interrupted » : sans resume() donné pendant un geste, plus aucun
+     son jusqu'au prochain lancement. On le réveille à chaque son et au premier toucher. */
+  const wake = () => { try { if (ac && ac.state !== "running" && ac.resume) { const p = ac.resume(); if (p && p.catch) p.catch(() => {}); } } catch (e) {} };
+  ["pointerdown", "touchend", "keydown"].forEach(ev => addEventListener(ev, () => { if (AA.S && AA.S.profile && AA.S.profile.sound) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} wake(); } }, { passive: true, capture: true }));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
   function tone(seq) {
     if (!AA.S.profile.sound) return;
     try {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      wake();
       const t0 = ac.currentTime;
       seq.forEach(([f, d, st, type, vol]) => {
         const o = ac.createOscillator(), g = ac.createGain();
@@ -14511,7 +14547,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     } catch (e) {}
   }
   /* Accès au synthé pour les sons d'ambiance (js/views/ambiance-sons.js). */
-  fx.audio = () => { if (!AA.S.profile.sound) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); return ac; } catch (e) { return null; } };
+  fx.audio = () => { if (!AA.S.profile.sound) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); wake(); return ac; } catch (e) { return null; } };
   fx.sfx = {
     ok: () => tone([[660, .12, 0], [990, .18, .09]]),
     bad: () => tone([[200, .26, 0, "triangle"], [150, .3, .12, "triangle"]]),
@@ -14575,7 +14611,7 @@ AA.content.mixEN = (id, q, ch, e) => {
   "use strict";
   const AA = window.AA, u = AA.u;
   const sc = (AA.scene = { depth: 0, target: 0 });
-  let cv, cx, wrap, rays, tint, W = 0, H = 0, D = 1, running = false, last = 0;
+  let cv, cx, wrap, rays, tint, W = 0, H = 0, D = 1, running = false, last = 0, gap = 30, cost = 0;
   let bubbles = [], fish = [], snow = [], glow = [], pal = null, palT = 0;
 
   const reduced = () => AA.a11y ? AA.a11y.reduced() : matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -14659,8 +14695,8 @@ AA.content.mixEN = (id, q, ch, e) => {
     /* Fond d'ambiance dessiné à ~30 images/s (largement suffisant pour des bulles) ;
        pleine cadence seulement pendant un éclat de réussite. */
     const burst = bubbles.some(b => !b.amb);
-    if (!burst && t - last < 30) { requestAnimationFrame(frame); return; }
-    const dt = Math.min(64, t - last); last = t;
+    if (!burst && t - last < gap) { requestAnimationFrame(frame); return; }
+    const dt = Math.min(64, t - last), w0 = performance.now(); last = t;
     if (!pal || t - palT > 1500) { pal = palette(); palT = t; }
     if (Math.abs(sc.depth - sc.target) > .05) { sc.depth += (sc.target - sc.depth) * Math.min(1, dt / 600); sc.apply(); }
     const RM = reduced(), on = enabled();
@@ -14697,6 +14733,10 @@ AA.content.mixEN = (id, q, ch, e) => {
     const nAmb = on ? 10 + Math.round(sc.depth / 6) : 8;
     while (!RM && bubbles.filter(b => b.amb).length < nAmb) bubbles.push(bubble(false));
     if (RM && !bubbles.some(b => !b.amb) && Math.abs(sc.depth - sc.target) <= .05) { running = false; return; }
+    /* 2.45.1 : si le dessin du fond coûte trop cher (téléphone modeste), il passe de ~33 à 20 images/s ;
+       il revient à ~33 quand le coût redevient faible. Les éclats de réussite restent à pleine cadence. */
+    cost = cost * .9 + (performance.now() - w0) * .1;
+    if (gap < 40 && cost > 6) gap = 50; else if (gap > 40 && cost < 3) gap = 30;
     requestAnimationFrame(frame);
   }
 
@@ -15283,6 +15323,32 @@ AA.content.mixEN = (id, q, ch, e) => {
     R.render("same"); window.scrollTo(0, 0);
   });
   R.start = () => { addEventListener("hashchange", onHash); direction(); R.render("tab"); };
+})();
+
+/* js/ui/offscreen.js */
+/* =====================================================================
+   Abysse Academy · animations en pause hors de l'écran (2.45.1)
+   Les décors animés (faune de la carte, créatures de l'aquarium, schémas
+   et mises en situation d'un cours) tournent en boucle même quand ils sont
+   très loin sous l'écran. Sur un téléphone, 60 animations infinies sur une
+   longue carte coûtaient plus que tout le reste de l'écran. Un observateur
+   d'intersection pose la classe .aa-off sur ces blocs quand ils sont hors de
+   vue ; le CSS (base.css) met alors leurs animations en pause. Rien ne change
+   à l'écran : une animation hors cadre n'est pas visible.
+   AA.offscreen.watch(racine) est appelé après chaque dessin d'écran.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA;
+  const SEL = ".aq-card,.fz,.node,.dir,.diagram,.aw-stage";
+  const O = (AA.offscreen = {});
+  let io = null;
+  if (!("IntersectionObserver" in window)) { O.watch = () => {}; return; }
+  const get = () => io || (io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("aa-off", !e.isIntersecting)), { rootMargin: "80px 0px" }));
+  O.watch = root => { try { (root || document).querySelectorAll(SEL).forEach(el => { if (!el.__aaOff) { el.__aaOff = 1; get().observe(el); } }); } catch (e) { /* facultatif */ } };
+  /* Les éléments retirés de la page sont relâchés par l'observateur (références faibles côté navigateur). */
+  const R = AA.router, r0 = R && R.render;
+  if (r0) R.render = function () { const out = r0.apply(this, arguments); requestAnimationFrame(() => O.watch(document.getElementById("view"))); return out; };
 })();
 
 /* js/ui/ui.js */
@@ -17449,7 +17515,7 @@ AA.content.mixEN = (id, q, ch, e) => {
       <div class="tank-light" aria-hidden="true"></div>${plankton}
       ${got.length ? "" : `<p class="tank-empty">${t("aqua.empty")}</p>`}
       <div class="aq-floor" aria-hidden="true"></div>${decs}${fishes}${glow}<div class="aq-food" id="food"></div>
-      <button class="aq-fs iconbtn" id="aqfs" aria-label="${t("aq2.full")}">${AA.icon("expand")}</button></div>`;
+      ${document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen ? `<button class="aq-fs iconbtn" id="aqfs" aria-label="${t("aq2.full")}">${AA.icon("expand")}</button>` : ""}</div>`;
   }
 
   AA.view("aquarium", {
@@ -17519,7 +17585,7 @@ AA.content.mixEN = (id, q, ch, e) => {
         tank.classList.add("fed"); fx.sfx.ok(); setTimeout(() => { tank.classList.remove("fed"); food.innerHTML = ""; }, 4200);
         if (S.fedOn !== u.today() && got.length) { S.fedOn = u.today(); G.addXp(5, u.$("#aqfeed")); save(); fx.toast(t("aq2.fedT"), t("aq2.fedS"), "fish"); const fb = u.$("#aqfeed"); fb.classList.add("ghost"); fb.lastChild.textContent = " " + t("aq2.feed"); }
       };
-      const fs = u.$("#aqfs"); if (fs) fs.onclick = () => { const tk = u.$("#tank"); if (document.fullscreenElement) document.exitFullscreen(); else if (tk.requestFullscreen) tk.requestFullscreen().catch(() => {}); };
+      const fs = u.$("#aqfs"); if (fs) fs.onclick = () => { const tk = u.$("#tank"); if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else if (tk.requestFullscreen) tk.requestFullscreen().catch(() => {}); else if (tk.webkitRequestFullscreen) tk.webkitRequestFullscreen(); };
 
       /* Mode décorer : glisser pour déplacer, outils pour la taille, le sens et masquer. */
       if (edit) {
@@ -20122,7 +20188,14 @@ AA.content.mixEN = (id, q, ch, e) => {
     });
     const id = (best || list[list.length - 1]).id; cache.q[key] = id; return id;
   };
-  T.qsOf = nid => C.questions.filter(q => T.notionOf(q) === nid);
+  /* 2.45.1 : index notion → questions construit une seule fois (avant, chaque appel parcourait toutes les
+     questions : la carte et l'écran Tuteur perdaient plus de 300 ms sur un téléphone moyen). Copie rendue :
+     les appelants trient le résultat. */
+  let qIdx = null, qIdxN = -1, qIdxA = null;
+  T.qsOf = nid => {
+    if (!qIdx || qIdxN !== C.questions.length || qIdxA !== C.questions) { qIdx = {}; qIdxN = C.questions.length; qIdxA = C.questions; C.questions.forEach(q => { const k = T.notionOf(q); if (k) (qIdx[k] || (qIdx[k] = [])).push(q); }); }
+    return (qIdx[nid] || []).slice();
+  };
   T.tabOf = n => {
     const m = C.byId[n.mid]; if (!n.hl) return "essentiel";
     const h = norm(n.hl).split(/\s+/).filter(x => x.length > 2), has = s => h.some(x => norm(s).includes(x));

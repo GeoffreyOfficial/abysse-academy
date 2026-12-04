@@ -29,7 +29,7 @@
 .sx-ttl{font-size:var(--fs-lg);min-width:0;overflow-wrap:anywhere}
 .sx-pbtn{margin-left:auto}
 .sx-pbtn[aria-pressed="true"]{color:var(--gold)}
-.sx-stage{position:relative;height:clamp(220px,calc(100svh - 250px),680px);height:clamp(220px,calc(100dvh - 250px),680px);margin-top:var(--sp-2);border-radius:var(--r-lg);overflow:hidden;background:#12507f;box-shadow:0 10px 30px rgba(0,0,0,.25);touch-action:none;user-select:none;-webkit-user-select:none}
+.sx-stage{position:relative;height:clamp(220px,calc(100svh - 250px),680px);height:clamp(220px,calc(100dvh - 250px),680px);margin-top:var(--sp-2);border-radius:var(--r-lg);overflow:hidden;background:#12507f;box-shadow:0 10px 30px rgba(0,0,0,.25);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-user-select:none}
 .sx-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* Ordinateur de plongée (bracelet) : écran LCD, aucune couleur d'alerte.
@@ -59,7 +59,7 @@
 .sx-lungs{display:grid;grid-template-rows:1fr 1fr;gap:6px;min-width:0}.sx-lungs .sx-btn{min-height:46px;padding:4px 6px;grid-auto-flow:column;gap:6px;border-radius:14px}.sx-lungs .sx-btn svg{width:18px;height:18px}.sx-lungs .sx-ico{font-size:15px;line-height:1}
 .sx-gs{display:block;margin-top:2px;color:#cfeaf3;white-space:nowrap}
 .sx-tip{display:flex;gap:6px;align-items:flex-start;text-align:left}.sx-tip svg{flex:none;width:18px;height:18px;margin-top:2px}.sx-help{margin-top:0}
-.sx-btn{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:68px;padding:8px 6px;border-radius:18px;border:1px solid var(--line);background:var(--surface-2,var(--surface));color:var(--ink);font:inherit;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .08s,background .15s}
+.sx-btn{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:68px;padding:8px 6px;border-radius:18px;border:1px solid var(--line);background:var(--surface-2,var(--surface));color:var(--ink);font:inherit;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .08s,background .15s}
 .sx-btn b{font-size:var(--fs-sm);white-space:nowrap}.sx-btn svg{width:22px;height:22px}
 .sx-ico{font-size:1.25rem;line-height:1}
 .sx-btn.inf{background:color-mix(in srgb,var(--primary) 22%,var(--surface))}.sx-btn.pur{background:color-mix(in srgb,var(--accent) 16%,var(--surface))}

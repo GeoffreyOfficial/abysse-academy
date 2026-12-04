@@ -11,7 +11,7 @@
   "use strict";
   const AA = window.AA, u = AA.u;
   const sc = (AA.scene = { depth: 0, target: 0 });
-  let cv, cx, wrap, rays, tint, W = 0, H = 0, D = 1, running = false, last = 0;
+  let cv, cx, wrap, rays, tint, W = 0, H = 0, D = 1, running = false, last = 0, gap = 30, cost = 0;
   let bubbles = [], fish = [], snow = [], glow = [], pal = null, palT = 0;
 
   const reduced = () => AA.a11y ? AA.a11y.reduced() : matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -95,8 +95,8 @@
     /* Fond d'ambiance dessiné à ~30 images/s (largement suffisant pour des bulles) ;
        pleine cadence seulement pendant un éclat de réussite. */
     const burst = bubbles.some(b => !b.amb);
-    if (!burst && t - last < 30) { requestAnimationFrame(frame); return; }
-    const dt = Math.min(64, t - last); last = t;
+    if (!burst && t - last < gap) { requestAnimationFrame(frame); return; }
+    const dt = Math.min(64, t - last), w0 = performance.now(); last = t;
     if (!pal || t - palT > 1500) { pal = palette(); palT = t; }
     if (Math.abs(sc.depth - sc.target) > .05) { sc.depth += (sc.target - sc.depth) * Math.min(1, dt / 600); sc.apply(); }
     const RM = reduced(), on = enabled();
@@ -133,6 +133,10 @@
     const nAmb = on ? 10 + Math.round(sc.depth / 6) : 8;
     while (!RM && bubbles.filter(b => b.amb).length < nAmb) bubbles.push(bubble(false));
     if (RM && !bubbles.some(b => !b.amb) && Math.abs(sc.depth - sc.target) <= .05) { running = false; return; }
+    /* 2.45.1 : si le dessin du fond coûte trop cher (téléphone modeste), il passe de ~33 à 20 images/s ;
+       il revient à ~33 quand le coût redevient faible. Les éclats de réussite restent à pleine cadence. */
+    cost = cost * .9 + (performance.now() - w0) * .1;
+    if (gap < 40 && cost > 6) gap = 50; else if (gap > 40 && cost < 3) gap = 30;
     requestAnimationFrame(frame);
   }
 
