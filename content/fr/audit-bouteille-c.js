@@ -204,7 +204,7 @@
     Q("Quelle question donne le plus d’informations utiles sur un possible ADD ?", "« Quels signes, et depuis quelle heure ? »", ["« As-tu bien mangé ce matin, avant de plonger ? »", "« Quel est le nom de ton club et de ton moniteur ? »", "« Préfères-tu boire du chaud ou du froid ? »"], "L’heure et la nature des premiers signes orientent la décision médicale. Le reste est secondaire."),
     Q("Peau pâle, sueurs froides, pouls rapide et faible, victime agitée. Ces signes évoquent…", "un état de choc : allonger, O₂, couvrir, alerter", ["un coup de soleil : mettre à l’ombre et laisser boire", "une simple fatigue : attendre au calme pendant une heure", "un mal de mer : ouvrir les hublots de la cabine"], "Ces signes témoignent d’une circulation défaillante. Même si la victime « va bien », l’état peut se dégrader."),
     Q("Quel test neurologique simple peut-on faire avec la victime allongée ?", "Serrer tes mains, bouger les pieds, dire ce qu’elle sent", ["La faire marcher en ligne droite sur le pont du bateau", "Lui faire tenir debout les yeux fermés quelques secondes", "Lui demander de courir sur place un instant"], "On teste en position allongée, pour ne pas risquer une chute. Une faiblesse ou une insensibilité d’un membre est un signe grave."),
-    Q("Deux victimes : un plongeur conscient avec douleur à l’épaule, un autre inconscient qui respire. Qui prend-on en premier si tu es seul ?", "L’inconscient qui respire : PLS, O₂, alerte", ["Le conscient, car il peut te dire ce qui s’est passé", "Aucun des deux : tu attends les renforts sans agir", "Le plus lourd, pour le sortir plus vite de l’eau"], "On traite d’abord celui dont la vie est le plus menacée. L’alerte permet d’obtenir de l’aide pour le deuxième."),
+    Q("Deux victimes : un plongeur conscient avec douleur à l’épaule, un autre inconscient qui respire. Qui prend-on en premier si tu es seul ?", "Le plus menacé, sans connaissance : PLS, O₂, alerte", ["Le conscient, car il peut te dire ce qui s’est passé", "Aucun des deux : tu attends les renforts sans agir", "Le plus lourd, pour le sortir plus vite de l’eau"], "On traite d’abord celui dont la vie est le plus menacée. L’alerte permet d’obtenir de l’aide pour le deuxième."),
     Q("Un plongeur est soupçonné d’ADD. Doit-on attendre la fin du bilan complet pour donner l’oxygène ?", "Non : l’O₂ part dès le premier signe suspect", ["Oui, sinon on masque les signes pour le médecin", "Oui, si le bilan dure moins d’une minute", "Non, on le donne quand la victime le demande"], "L’oxygène ne cache rien et son retard est dangereux : il est donné au plus tôt, le bilan continue sous O₂."),
     Q("Quelles informations sur la victime sont à transmettre en plus des signes et de la plongée ?", "Ses traitements, allergies et antécédents", ["Sa pointure et sa taille de combinaison de plongée", "Le nombre total de plongées inscrites à son carnet", "La couleur de son équipement et de son bloc"], "Le médecin doit connaître les traitements et allergies pour choisir les soins."),
     Q("« Pour que la victime soit plus à l’aise, je l’ai fait tenir debout pendant le bilan. » Où est l’erreur ?", "Avec des signes graves, elle doit être allongée", ["Il faut la faire tenir debout encore plus longtemps", "Le bilan ne se fait pas sur le pont du bateau", "La position debout masque les signes d’ADD au médecin"], "Allongée, la circulation est mieux assurée et le risque de chute disparaît. On adapte ensuite la position à l’état."),
@@ -304,4 +304,197 @@
     Q("Un plongeur avec des signes d’ADD veut « se recompresser » en redescendant à l’eau. Pourquoi est-ce une mauvaise idée ?", "Risques d’hypothermie et de noyade : c’est médical", ["Parce que l’opération est trop longue à organiser", "Parce que la victime n’a plus de bloc utilisable", "Parce que l’eau abîme la combinaison de la victime"], "La recompression se fait en caisson médical, avec oxygène et surveillance. Dans l’eau, les risques dépassent les bénéfices."),
     Q("Un plongeur refuse que tu alertes malgré ses fourmillements. Tu respectes son refus ?", "Non : DP prévenu, alerte faite, il ne conduit pas", ["Oui : c’est son droit absolu, il ne faut rien faire", "Oui, mais tu notes son refus pour t’en protéger", "Non : tu lui fais boire beaucoup d’eau salée"], "Un blessé en déni n’est pas en état de juger. Prévenir le DP, alerter et garder un œil sur lui est la conduite attendue.")
   ] });
+
+  /* =================== MONDE NITROX =================== */
+
+  /* ---- nx-base ---- */
+  C.enrich("nx-base", {
+    approfondir: `<h3>L’air et le nitrox : de quoi parle-t-on ?</h3>
+      <p>L’air contient environ 21 % d’oxygène et 79 % d’azote (on arrondit : il reste un peu d’argon). Un « nitrox » est tout mélange azote-oxygène dont l’oxygène dépasse 21 %. On l’écrit <strong>Nitrox 32</strong>, <strong>EAN32</strong> ou « 32 % », et en calcul <strong>FO₂ = 0,32</strong>, <strong>FN₂ = 0,68</strong>.</p>
+      <h3>Dalton en une ligne</h3>
+      <p>La pression partielle d’un gaz est sa fraction multipliée par la pression absolue : <strong>Pp = P abs × fraction</strong>. À 25 m (3,5 bar) avec un nitrox 36 % : Pp N₂ = 3,5 × 0,64 = <strong>2,24 bar</strong> (à l’air : 3,5 × 0,79 = 2,77 bar). Moins d’azote respiré, c’est tout l’intérêt.</p>
+      <h3>Trois idées reçues à corriger</h3>
+      <ul><li><strong>« On peut plonger plus profond »</strong> : faux. L’oxygène limite la profondeur, la MOD baisse quand le % monte.</li>
+      <li><strong>« La narcose disparaît »</strong> : non. L’oxygène est lui aussi narcotique. Pour la narcose, on raisonne sur la profondeur <em>réelle</em>, pas sur l’EAD.</li>
+      <li><strong>« On consomme moins »</strong> : non. La consommation dépend de l’effort et de la profondeur, pas du mélange.</li></ul>
+      <h3>Comment planifier</h3>
+      <ul><li><strong>Ordinateur nitrox</strong> : on règle le pourcentage, il calcule déco et Pp O₂ ;</li>
+      <li><strong>tables nitrox</strong> dédiées, ou <strong>tables air à l’EAD</strong> (profondeur équivalente air, arrondie vers le haut) ;</li>
+      <li>lire une table air à la profondeur <em>réelle</em> reste possible : c’est plus prudent, mais on ne profite pas du nitrox.</li></ul>
+      <h3>Quand est-il utile ?</h3>
+      <p>Surtout pour des plongées de 15 à 35 m, souvent répétées, où l’azote est le facteur limitant. À 45 m, un nitrox 32 % n’est pas utilisable : sa MOD est dépassée. L’azote résiduel d’une plongée nitrox se compte aussi pour la suivante, même au retour à l’air : l’ordinateur suit l’azote, quel que soit le mélange.</p>
+      ${chk("Dans le cursus fédéral, le nitrox « simple » couvre en général les mélanges jusqu’à 40 % d’O₂ ; les mélanges plus riches relèvent du nitrox confirmé. Vérifie la limite exacte, les Pp O₂ retenues et les prérogatives avec ton moniteur.")}`,
+    memo: [["Dalton", "Pp = P abs × fraction du gaz."], ["EAD", "Pour lire une table air. Pas pour la narcose."], ["Consommation", "Inchangée par le mélange."]],
+    moniteur: ["Faire calculer à chaque stagiaire la Pp N₂ de l’air et d’un nitrox 32 % à 30 m avant de parler de MOD : le gain d’azote devient concret.", "Provoquer l’erreur « avec le nitrox, je descends plus bas » pour la corriger collectivement."]
+  });
+  C.extend("nx-base", { quiz: [
+    Q("Un plongeur dit : « Au nitrox 36, j’irai à 40 m : moins d’azote, donc moins de narcose. » Où est l’erreur ?", "La MOD du 36 % est plus faible, la narcose demeure", ["Rien à corriger : le nitrox permet de descendre plus bas", "Il faut juste ajouter un palier de principe à 6 m", "Il suffit d’abaisser la Pp O₂ max sur l’ordinateur"], "À 1,4 bar, un nitrox 36 % a une MOD d’environ 28 m ; à 1,6 bar, environ 34 m. À 40 m, la Pp O₂ dépasse la limite, et l’oxygène reste narcotique."),
+    Q("Pp N₂ d’un nitrox 36 % à 25 m ?", "≈ 2,24 bar", ["≈ 1,26 bar", "≈ 2,77 bar", "≈ 3,50 bar"], "P abs = 3,5 bar ; FN₂ = 0,64 ; 3,5 × 0,64 = 2,24 bar, contre 2,77 bar à l’air."),
+    Q("Nitrox 32 %, plongée prévue à 45 m. Que peut-on dire ?", "Mélange inadapté : sa MOD est dépassée", ["Il convient : l’azote réduit compense la profondeur", "Il convient à condition de limiter la durée du fond", "Il convient avec un ordinateur réglé sur l’air"], "La MOD du 32 % est d’environ 33 m à 1,4 bar. À 45 m, la Pp O₂ approche 1,76 bar : danger neurologique."),
+    Q("Tu lis une table air à la profondeur réelle pour une plongée au nitrox 32 %. Conséquence ?", "Plus prudent, mais sans profiter du nitrox", ["Plongée plus risquée : la table air sous-évalue l’azote", "Plongée impossible : une table air ne s’utilise pas ici", "Plongée équivalente : le mélange n’a aucun effet sur la déco"], "L’azote respiré est plus faible que prévu par la table air : la marge augmente. On perd seulement l’avantage du nitrox."),
+    Q("Nitrox 40 %, Pp O₂ max 1,4 bar. MOD environ ?", "25 m", ["35 m", "30 m", "21 m"], "1,4 ÷ 0,40 = 3,5 bar ; moins 1 bar = 2,5 ; × 10 = 25 m."),
+    Q("Pour utiliser directement un mélange nitrox sans calcul d’EAD, il faut…", "un ordinateur à mélange réglable ou des tables dédiées", ["un ordinateur réglé sur l’air, plus prudent", "des tables air lues à la profondeur maximale", "un profondimètre gradué en EAD"], "L’ordinateur nitrox intègre FO₂ et Pp O₂. Sinon, il faut des tables dédiées ou la méthode EAD."),
+    Q("Pourquoi l’EAD ne sert-elle pas à estimer la narcose ?", "L’oxygène est narcotique aussi : la profondeur réelle compte", ["Parce que l’EAD n’est calculée qu’en surface", "Parce que la narcose dépend surtout de la température", "Parce que l’EAD ne concerne que le mélange de fond"], "L’EAD compare les pressions d’azote pour la décompression. La narcose dépend de tous les gaz respirés à la profondeur réelle."),
+    Q("Plongée nitrox le matin, plongée à l’air l’après-midi. L’azote résiduel du matin…", "reste compté : l’ordinateur suit l’azote, quel que soit le gaz", ["disparaît car l’air de l’après-midi est un autre gaz", "n’existe pas, car le nitrox contient moins d’azote", "compte si l’intervalle dépasse deux heures"], "L’azote dissous ne disparaît pas parce qu’on change de bloc. L’ordinateur doit être remis sur le bon mélange."),
+    Q("« Avec le nitrox, je consomme moins d’air. » Cette affirmation est…", "fausse : la consommation dépend de l’effort et de la profondeur", ["vraie : un gaz plus riche en oxygène incite à moins respirer", "vraie : le nitrox s’épuise plus lentement dans le bloc", "vraie à partir de 30 m de profondeur"], "On respire le même volume pour un effort donné. L’avantage du nitrox porte sur l’azote, pas sur la consommation.")
+  ] });
+
+  /* ---- nx-securite ---- */
+  C.enrich("nx-securite", {
+    approfondir: `<h3>Une check-list simple avant chaque plongée</h3>
+      <ol><li><strong>Analyser</strong> le bloc soi-même ;</li><li><strong>étiqueter</strong> : % d’O₂, MOD, date, nom, et signer le registre ;</li><li><strong>régler l’ordinateur</strong> (mélange et Pp O₂ max) ;</li><li><strong>annoncer</strong> sa MOD à ses équipiers et la comparer avec le plan de plongée.</li></ol>
+      <h3>Deux réglages faux, deux dangers différents</h3>
+      <ul><li><strong>Ordinateur sur 32 % alors que le bloc est à 36 %</strong> : il croit respirer moins d’oxygène que la réalité, l’alarme de Pp O₂ vient <em>trop tard</em>. Danger : l’oxygène.</li>
+      <li><strong>Ordinateur sur 36 % alors que le bloc est à 32 %</strong> : il croit respirer moins d’azote que la réalité, les paliers sont <em>trop courts</em>. Danger : l’ADD.</li></ul>
+      <h3>Dans la palanquée</h3>
+      <p>La profondeur de la palanquée respecte la <strong>MOD la plus faible</strong> parmi les mélanges emportés. Chaque plongeur contrôle <em>sa</em> MOD et <em>son</em> ordinateur.</p>
+      <h3>Choisir sa Pp O₂ max</h3>
+      <p>On retient en général 1,4 bar au fond pour garder une marge ; les valeurs plus hautes sont réservées à des usages précis (paliers, cursus supérieurs). Un mélange « à peu près 32 » n’existe pas : on <strong>mesure</strong> et on calcule avec la mesure.</p>
+      ${ex("Plongée prévue à 28 m (3,8 bar), Pp O₂ max 1,4. Meilleur mélange : 1,4 ÷ 3,8 = 0,368, soit 36 %. Sa MOD : 1,4 ÷ 0,36 = 3,89 bar, soit 28,9 m, arrondie à <strong>28 m</strong>. On est pile à la limite : un 32 % (MOD 33 m) donne plus de marge.")}
+      ${chk("La Pp O₂ max au fond et en décompression, le seuil de compatibilité oxygène du matériel et les règles de marquage varient selon la structure et le cursus : à confirmer avec ton moniteur.")}`,
+    memo: [["Ordi trop bas en O₂", "Alarme O₂ trop tardive."], ["Ordi trop haut en O₂", "Paliers trop courts."], ["Palanquée", "MOD la plus faible."]]
+  });
+  C.extend("nx-securite", { quiz: [
+    Q("Quel est le bon ordre avant une plongée au nitrox ?", "Analyser, étiqueter, régler l’ordinateur, annoncer sa MOD", ["Régler l’ordinateur, analyser, étiqueter, annoncer sa MOD", "Étiqueter, régler l’ordinateur, annoncer sa MOD, analyser", "Annoncer sa MOD, régler l’ordinateur, analyser, étiqueter"], "On règle l’ordinateur avec la valeur mesurée : l’analyse vient donc avant. L’annonce de la MOD à l’équipier clôt la préparation."),
+    Q("Une étiquette indique « 36 % · MOD 29 m (Pp 1,4) ». Quelle est l’erreur ?", "29 m dépasse le calcul (28,9 m) : arrondir à 28 m", ["Il faut écrire la Pp O₂ en mètres, pas en bar", "Le pourcentage doit être noté en fraction décimale", "La MOD ne figure pas sur une étiquette"], "On arrondit toujours la MOD vers le bas : 1,4 ÷ 0,36 = 3,89 bar, soit 28,9 m, donc 28 m."),
+    Q("Pour descendre à 28 m en gardant 1,4 bar de Pp O₂ au maximum, quel nitrox gonfler ?", "36 %", ["40 %", "32 %", "38 %"], "1,4 ÷ 3,8 bar = 0,368 : on arrondit vers le bas, 36 %. Sa MOD est 28 m : on est à la limite."),
+    Q("Réglage de l’ordinateur : 32 %. Contenu réel du bloc : 36 %. Quel est le danger principal ?", "L’alarme de Pp O₂ se déclenche trop tard", ["Les paliers sont trop longs, la plongée est gâchée", "L’ordinateur refuse de démarrer la plongée", "La consommation est supérieure à ce qu’il affiche"], "Il croit respirer moins d’oxygène qu’en réalité : la MOD réelle (28 m) est plus faible que celle qu’il surveille (33 m)."),
+    Q("À l’inverse, l’ordinateur est réglé sur 36 % alors que le bloc contient 32 %. Danger principal ?", "Il sous-estime l’azote : paliers trop courts", ["Il surestime la Pp O₂ et coupe la plongée trop tôt", "Il double la consommation affichée du bloc", "Aucun : un réglage trop riche reste plus prudent"], "Il croit respirer 64 % d’azote alors que c’est 68 % : la déco est sous-évaluée. Un réglage trop riche n’est pas prudent côté azote."),
+    Q("Pourquoi retient-on 1,4 bar plutôt que 1,6 bar de Pp O₂ au fond ?", "Pour garder une marge contre la toxicité de l’O₂", ["Parce que 1,6 bar détruit les détendeurs en peu de temps", "Parce que 1,4 bar est imposé par le fabricant du bloc", "Parce que la narcose disparaît sous 1,4 bar"], "Plus la Pp O₂ est basse, plus la marge est grande. Les valeurs hautes sont réservées à des cas précis."),
+    Q("Ton bloc est étiqueté « 32 % · MOD 33 m ». Ta plongée prévue va à 35 m. Que fais-tu ?", "Changer le plan : rester au-dessus de 33 m ou changer de mélange", ["Tu plonges : 2 m de dépassement ne comptent pas", "Tu règles l’ordinateur sur 28 % pour gagner de la marge", "Tu plonges, mais en descendant très lentement"], "La MOD est une limite, pas une moyenne. On adapte le plan, pas l’ordinateur."),
+    Q("Le gonfleur te dit : « C’est du nitrox, à peu près 32 %. » Que fais-tu ?", "Mesurer toi-même, puis calculer avec ta mesure", ["Tu règles l’ordinateur sur 32 %, c’est assez proche", "Tu retires 2 % du chiffre annoncé par prudence", "Tu demandes à ton équipier de confirmer sa propre analyse"], "L’« à peu près » n’a pas sa place : la mesure personnelle fixe la MOD et les réglages."),
+    Q("Pourquoi noter la date sur l’étiquette d’analyse ?", "Elle prouve que l’analyse est récente, le bloc a pu être regonflé", ["Elle indique la date de validité légale du bloc", "Elle sert à calculer l’âge du mélange pour la déco", "Elle remplace la signature du plongeur"], "Un bloc peut avoir été vidé et regonflé depuis une ancienne analyse : la date limite le risque de se tromper de mélange.")
+  ] });
+
+  /* ---- nx-pratique ---- */
+  C.enrich("nx-pratique", {
+    approfondir: `<h3>L’analyseur, instrument fragile</h3>
+      <p>Le plus souvent, l’analyseur contient une <strong>cellule galvanique</strong> qui s’use avec le temps et l’exposition à l’oxygène. Une cellule fatiguée donne des valeurs fausses : si, après calibrage, l’appareil ne revient pas à 20,9 % à l’air, il faut le faire vérifier ou remplacer la cellule avant toute utilisation.</p>
+      <h3>Une lecture fiable</h3>
+      <ul><li>Calibrage à l’air, à l’abri des courants d’air et des vapeurs ;</li>
+      <li>débit lent et constant sur le capteur ;</li>
+      <li>on lit quand la valeur est <strong>stable</strong> ;</li>
+      <li>le capteur retrouve l’air libre avant d’être rangé.</li></ul>
+      <h3>Changer de bloc, c’est tout refaire</h3>
+      <p>Entre deux plongées, tu changes de bloc : nouvelle analyse, nouvelle étiquette, <strong>nouveau réglage</strong> de l’ordinateur. On ne « complète » pas un bloc nitrox à l’air pour le remplir : le pourcentage change, il faut le réanalyser.</p>
+      <h3>Tracer</h3>
+      <p>Le carnet de plongée note le mélange, la MOD et la profondeur atteinte : c’est la mémoire de ton exposition à l’oxygène. Une étiquette effacée par l’eau de mer se refait après une nouvelle analyse.</p>
+      ${ex("L’analyseur lit 29 % sur ton bloc. Avec Pp O₂ max 1,4 bar : 1,4 ÷ 0,29 = 4,83 bar ; (4,83 − 1) × 10 = 38,3 m, arrondi à <strong>38 m</strong>. Tu écris 29 %, pas 32 % comme commandé.")}
+      ${chk("Fréquence de calibrage, durée de vie de la cellule, règles de gonflage et de marquage dépendent de ton club et de la réglementation : demande-les à ton moniteur.")}`,
+    memo: [["Cellule", "Usée si l’air ne donne plus 20,9 %."], ["Nouveau bloc", "Nouvelle analyse, étiquette, réglage."], ["Compléter à l’air", "Change le %, on réanalyse."]]
+  });
+  C.extend("nx-pratique", { quiz: [
+    Q("Après calibrage, l’analyseur n’affiche pas 20,9 % à l’air libre. Que fais-tu ?", "Tu ne l’utilises pas : cellule à vérifier", ["Tu mesures quand même et tu retranches l’écart", "Tu le laisses se réchauffer une heure en plein soleil", "Tu analyses plus vite, avec un débit plus fort"], "Une cellule usée donne de fausses valeurs : l’écart n’est pas constant. L’appareil est mis de côté."),
+    Q("À quel moment lit-on la valeur de l’analyseur ?", "Quand l’affichage est stable, débit lent et constant", ["Dès les premières secondes, la valeur monte vite", "Après un coup de robinet fort pour purger le capteur", "Quand l’appareil sonne, sans regarder l’écran"], "La valeur se stabilise après quelques instants. Lire trop tôt, c’est lire une valeur transitoire."),
+    Q("À quoi sert la Pp O₂ max réglée dans l’ordinateur ?", "À déclencher l’alarme quand la Pp O₂ atteint cette valeur", ["À ajuster la durée de la plongée dans l’eau", "À fixer la pression maximale de gonflage du bloc", "À remplacer le réglage du pourcentage d’O₂"], "L’ordinateur compare sa Pp O₂ calculée à la valeur retenue et alerte : mélange et Pp O₂ max sont deux réglages distincts."),
+    Q("Ton analyse donne 29 % d’O₂. Pour une Pp O₂ max de 1,4 bar, quelle MOD notes-tu sur l’étiquette ?", "38 m", ["43 m", "33 m", "48 m"], "1,4 ÷ 0,29 = 4,83 bar ; moins 1 = 3,83 ; × 10 = 38,3 m, arrondi à 38 m."),
+    Q("Entre deux plongées, tu passes d’un bloc à 32 % à un bloc à 36 %. Que fais-tu ?", "Nouvelle analyse, étiquette et réglage sur 36 %", ["Tu gardes les réglages du matin pour gagner du temps", "Tu changes le pourcentage seulement", "Tu règles sur 34 %, la moyenne des deux"], "Chaque bloc a son mélange : analyse, étiquette et réglage se refont à chaque changement."),
+    Q("Un bloc nitrox est « complété » avec de l’air pour le remplir. Conséquence ?", "Le pourcentage baisse : on réanalyse", ["Aucune : le mélange reste le même", "Le pourcentage monte un peu, par compression", "Le bloc devient impropre à la plongée"], "Ajouter de l’air dilue l’oxygène : l’ancien chiffre n’est plus vrai et la MOD change."),
+    Q("Pourquoi noter le mélange et la MOD dans ton carnet de plongée ?", "C’est la trace de ton exposition à l’O₂ et à l’azote", ["C’est obligatoire pour l’assurance du club uniquement", "Cela sert à prouver ta consommation d’air du jour", "Cela remplace l’étiquette collée sur le bloc"], "Mélange et profondeur permettent de suivre l’exposition cumulée, utile pour la suite des plongées."),
+    Q("L’étiquette de ton bloc est effacée par l’eau de mer. Que fais-tu ?", "Refaire l’analyse et réétiqueter", ["Tu écris le pourcentage d’après ta mémoire", "Tu plonges comme à l’air, par prudence", "Tu demandes au gonfleur ce qu’il avait écrit"], "Sans étiquette, rien ne prouve le contenu : on mesure de nouveau, on marque, on signe."),
+    Q("Pourquoi le débit de gaz vers le capteur doit-il rester lent et constant ?", "Un flux variable fausse la lecture", ["Pour ne pas givrer le robinet du bloc", "Pour que le capteur chauffe plus vite", "Pour faire durer le mélange du bloc"], "La cellule réagit aussi à la pression du flux : un débit instable donne une valeur instable.")
+  ] });
+
+  /* ---- nx-calculs ---- */
+  C.enrich("nx-calculs", {
+    approfondir: `<h3>Les formules, côte à côte</h3>
+      <div class="tbl"><table><thead><tr><th>Je cherche</th><th>Formule</th><th>Arrondi</th></tr></thead><tbody>
+      <tr><td>Pp d’un gaz</td><td>P abs × fraction</td><td>au centième</td></tr>
+      <tr><td>MOD</td><td>(Pp max ÷ FO₂ − 1) × 10</td><td>vers le bas</td></tr>
+      <tr><td>Meilleur mélange</td><td>Pp max ÷ P abs prévue</td><td>vers le bas</td></tr>
+      <tr><td>EAD</td><td>(P abs × FN₂ ÷ 0,79 − 1) × 10</td><td>vers le haut</td></tr></tbody></table></div>
+      <h3>Pp O₂ à toute profondeur</h3>
+      <p>La pression absolue est (profondeur ÷ 10) + 1. À l’air, la Pp O₂ vaut 1,4 bar vers 56 m et 1,6 bar vers 66 m ; au nitrox 32 %, elle atteint 1,6 bar à 40 m. Plus le mélange est riche, plus ces profondeurs reculent vers la surface.</p>
+      <h3>Calculer à l’envers</h3>
+      <p>L’ordinateur affiche une Pp O₂ de 1,3 bar à 30 m (4 bar) : FO₂ = 1,3 ÷ 4 = 0,325, soit environ 32 %. Cette lecture à l’envers permet de contrôler un réglage douteux.</p>
+      <h3>Les erreurs les plus fréquentes</h3>
+      <ul><li><strong>Oublier de retirer 1 bar</strong> avant de multiplier par 10 (MOD trop grande).</li>
+      <li><strong>Confondre FO₂ et FN₂</strong> : 0,32 pour l’oxygène, 0,68 pour l’azote.</li>
+      <li><strong>Arrondir dans le mauvais sens</strong> : MOD et meilleur mélange vers le bas, EAD vers le haut.</li>
+      <li><strong>Garder une valeur « de mémoire »</strong> : on calcule avec la valeur mesurée du bloc.</li></ul>
+      ${ex("Nitrox 50 % à 18 m (2,8 bar) : Pp O₂ = 2,8 × 0,50 = <strong>1,4 bar</strong>. C’est aussi la MOD de ce mélange à 1,4 bar : (1,4 ÷ 0,5 − 1) × 10 = 18 m.", "Exemple chiffré")}`,
+    memo: [["Pabs", "Profondeur ÷ 10 + 1."], ["À l’envers", "FO₂ = Pp ÷ Pabs."], ["Arrondi", "MOD et mélange vers le bas, EAD vers le haut."]]
+  });
+  C.extend("nx-calculs", { quiz: [
+    Q("Avec un nitrox 28 % et une Pp O₂ max de 1,4 bar, jusqu’à quelle profondeur descendre au plus ?", "40 m", ["50 m", "34 m", "28 m"], "1,4 ÷ 0,28 = 5 bar ; moins 1 = 4 ; × 10 = 40 m."),
+    Q("Ton bloc est à 34 % d’O₂ et ta limite à 1,4 bar. Quelle profondeur maximale annonces-tu ?", "31 m", ["41 m", "36 m", "27 m"], "1,4 ÷ 0,34 = 4,12 bar ; moins 1 = 3,12 ; × 10 = 31,2 m, arrondi à 31 m."),
+    Q("Tu veux plonger à 35 m en respectant 1,4 bar de Pp O₂. Quel mélange demandes-tu au gonfleur ?", "31 %", ["35 %", "28 %", "40 %"], "P abs = 4,5 bar ; 1,4 ÷ 4,5 = 0,311 : on arrondit vers le bas, 31 %."),
+    Q("Pour 28 m avec une limite de 1,6 bar, quel est le nitrox le plus riche utilisable ?", "42 %", ["36 %", "32 %", "45 %"], "P abs = 3,8 bar ; 1,6 ÷ 3,8 = 0,421 : on arrondit vers le bas, 42 %."),
+    Q("Côté décompression, 25 m avec ce mélange 32 % reviennent à une plongée à l’air à quelle profondeur ?", "20 m", ["25 m", "15 m", "29 m"], "P abs 3,5 bar ; 3,5 × 0,68 ÷ 0,79 ≈ 3,01 bar ; moins 1 = 2,01 ; × 10 ≈ 20 m."),
+    Q("Tu respires un nitrox 32 % à 38 m. Quelle Pp O₂ subis-tu ?", "≈ 1,54 bar", ["≈ 1,22 bar", "≈ 1,82 bar", "≈ 1,28 bar"], "P abs = 4,8 bar ; 4,8 × 0,32 = 1,54 bar : au-dessus de 1,4 bar, juste sous 1,6."),
+    Q("Un élève écrit : « nitrox 32 %, 1,4 bar : 1,4 ÷ 0,32 = 4,375 bar, donc 43 m ». Où est l’erreur ?", "Il n’a pas retiré 1 bar avant de multiplier par 10", ["Il aurait dû diviser par 0,68, la fraction d’azote", "Il aurait dû multiplier par 4 et non par 10", "Il a arrondi vers le bas alors qu’il fallait monter"], "(4,375 − 1) × 10 = 33,75 m. Oublier de retirer 1 bar donne une MOD de 10 m trop profonde."),
+    Q("Un élève calcule l’azote respiré à 20 m avec un nitrox 32 % : « 3 bar × 0,32 ». Où est l’erreur ?", "Il a pris la part d’O₂ ; l’azote prend 0,68", ["La Pp N₂ se calcule avec la loi de Mariotte", "Il faut diviser par P abs, pas multiplier", "L’azote vaut 0,79 dans tous les mélanges"], "FN₂ = 1 − FO₂ = 0,68. Confondre les deux fractions fausse tous les calculs d’azote."),
+    Q("L’ordinateur indique 1,3 bar de Pp O₂ à 30 m. Quel mélange est réglé, environ ?", "32 %", ["28 %", "36 %", "40 %"], "P abs 4 bar ; FO₂ = 1,3 ÷ 4 = 0,325, soit environ 32 %. Le calcul à l’envers contrôle le réglage."),
+    Q("Quelle Pp O₂ respire-t-on avec un nitrox 32 % au fond d’une plongée à 40 m ?", "1,6 bar", ["1,28 bar", "1,12 bar", "2,0 bar"], "P abs 5 bar ; 5 × 0,32 = 1,6 bar : la limite haute, très au-delà de la MOD à 1,4 bar."),
+    Q("En déco, tu respires un nitrox 50 % à 18 m. Quelle est la Pp O₂ ?", "1,4 bar", ["1,0 bar", "1,8 bar", "0,9 bar"], "P abs 2,8 bar ; 2,8 × 0,50 = 1,4 bar. Le mélange est donc à sa MOD à 1,4 bar.")
+  ] });
+
+  /* ---- nx-toxo ---- */
+  C.enrich("nx-toxo", {
+    approfondir: `<h3>Les signes précurseurs, en un mot-clé</h3>
+      <p>On les retient par le mot <strong>VENTIDC</strong> : <strong>V</strong>ision (tunnel, flou), <strong>E</strong>ars (bourdonnements), <strong>N</strong>ausées, <strong>T</strong>remblements ou <strong>T</strong>ics (lèvres, visage), <strong>I</strong>rritabilité, <strong>D</strong>izziness (vertiges), <strong>C</strong>onvulsions. Aucun n’est garanti avant la crise : elle peut arriver sans prévenir.</p>
+      <h3>Plus la Pp O₂ monte, moins on tient</h3>
+      <p>La durée d’exposition tolérée diminue quand la Pp O₂ augmente. L’ordinateur suit une <strong>« horloge » d’exposition</strong> (souvent exprimée en % d’une limite). Si elle approche de 100 %, on remonte, on termine la plongée, et on ne replonge pas avant retour à un niveau bas.</p>
+      <h3>Surface, évacuation : pas le même risque</h3>
+      <p>L’oxygène pur au masque à 15 L/min, <em>en surface</em>, correspond à une Pp O₂ d’environ 1 bar : aucun risque neurologique pour la durée d’une évacuation. Le danger vient de la combinaison <strong>pression + durée</strong> : à 6 m, l’oxygène pur atteint 1,6 bar.</p>
+      <h3>Reconnaître une toxicité pulmonaire</h3>
+      <p>Après plusieurs jours de plongées intenses au nitrox : brûlure thoracique, toux sèche à l’inspiration profonde, gêne respiratoire. Elle vient de la <strong>dose cumulée</strong> et peut survenir même sans jamais dépasser la MOD : on se repose et on demande un avis médical.</p>
+      <h3>Face à une convulsion sous l’eau</h3>
+      <p>L’équipier tient la victime, garde le détendeur en place si possible, la remonte à vitesse contrôlée sans lui boucher les voies aériennes (elle expire en remontant), puis déclenche les secours. Après une crise : plongée terminée, avis médical.</p>
+      ${ex("Nitrox 40 % à 34 m (4,4 bar) : Pp O₂ = 4,4 × 0,40 = <strong>1,76 bar</strong>. C’est au-delà de 1,6 bar : la MOD de ce mélange à 1,6 bar est de 30 m. Cette plongée n’était pas permise.", "Exemple chiffré")}
+      ${chk("Les limites d’exposition (horloge SNC), les Pp O₂ retenues et la conduite exacte devant une crise sont fixées par le cursus : confirme-les avec ton moniteur.")}`,
+    memo: [["VENTIDC", "Vision, oreilles, nausées, tics, irritabilité, vertiges, convulsions."], ["Surface", "O₂ pur à 1 bar : sans risque neurologique le temps d’une évacuation."], ["Pulmonaire", "Dose cumulée, même sans dépasser la MOD."]]
+  });
+  C.extend("nx-toxo", { quiz: [
+    Q("Lequel de ces signes n’est PAS un signe précurseur typique d’une toxicité neurologique de l’oxygène ?", "Des démangeaisons avec marbrures de la peau", ["Une vision qui se rétrécit en tunnel", "Des bourdonnements dans les oreilles", "Des tics des lèvres ou du visage"], "Les marbrures et démangeaisons relèvent plutôt d’un ADD cutané. Vision, oreilles, nausées, tics, irritabilité et vertiges forment la liste des signes d’alerte."),
+    Q("Un équipier convulse à 25 m et perd son détendeur. Que fais-tu ?", "Le tenir, remettre l’embout si possible, remonter à vitesse contrôlée", ["Le lâcher pour remonter chercher du renfort", "Le remonter le plus vite possible en lui serrant la bouche", "Attendre au fond la fin de la crise sans le toucher"], "On garde la victime et ses voies aériennes ouvertes pendant une remontée contrôlée. On ne bloque pas sa respiration et on ne l’abandonne pas."),
+    Q("Un plongeur a eu une crise convulsive à la fin de sa plongée, puis va bien. Reprend-il une plongée l’après-midi ?", "Non : plongée terminée pour la journée, avis médical", ["Oui, s’il choisit un mélange plus pauvre en O₂", "Oui, à condition de rester au-dessus de 10 m", "Oui, s’il a dormi une heure entre les deux plongées"], "Une crise est un événement médical. Même complètement rétabli, le plongeur arrête de plonger et consulte."),
+    Q("Une victime d’ADD respire de l’oxygène pur à 15 L/min sur le bateau pendant l’évacuation. Risque neurologique de l’O₂ ?", "Pas de risque : la Pp O₂ en surface reste voisine de 1 bar", ["Risque élevé : l’O₂ pur est toxique à toute pression", "Risque réel au-delà de dix minutes d’utilisation", "Risque élevé chez une victime qui respire lentement"], "En surface, l’O₂ pur correspond à environ 1 bar : sans danger neurologique pour la durée d’une évacuation. À 6 m, il atteindrait 1,6 bar."),
+    Q("Après quatre jours de plongées nitrox intenses, un plongeur ressent une brûlure thoracique et tousse en inspirant profondément, sans jamais avoir dépassé sa MOD. À quoi penser ?", "À une toxicité pulmonaire par dose cumulée : repos, avis médical", ["À un ADD articulaire : retour à l’eau pour se recompresser", "À une crise neurologique de l’oxygène : plonger plus profond", "À une simple allergie au caoutchouc de l’embout"], "La toxicité pulmonaire dépend de la dose cumulée, pas d’un dépassement de MOD. Elle se traite par l’arrêt de l’exposition et un avis médical."),
+    Q("L’ordinateur affiche « O₂ 85 % » en milieu de plongée. Que fais-tu ?", "Tu remontes et termines la plongée, sans replonger de sitôt", ["Tu poursuis tranquillement : il reste 15 % de marge", "Tu changes le mélange réglé sur l’ordinateur", "Tu descends pour finir le parcours prévu"], "L’horloge approche de sa limite : on arrête, et on laisse l’exposition redescendre avant de replonger."),
+    Q("Plus la Pp O₂ de la plongée est élevée, la durée d’exposition tolérée…", "diminue, et la marge de sécurité avec elle", ["augmente, car le corps s’habitue vite à l’oxygène", "reste identique, seule la profondeur compte", "double pour chaque 0,1 bar de Pp O₂ de plus"], "La toxicité dépend du niveau et de la durée : à Pp O₂ haute, la durée tolérée est courte."),
+    Q("Nitrox 40 % à 34 m. Quelle est la Pp O₂, et que faut-il en conclure ?", "≈ 1,76 bar : au-delà de 1,6 bar, plongée inadaptée", ["≈ 1,36 bar : dans la limite, plongée valide", "≈ 1,40 bar : à la limite, plongée possible", "≈ 2,10 bar : toujours acceptable sur courte durée"], "4,4 bar × 0,40 = 1,76 bar. La MOD de ce mélange à 1,6 bar est de 30 m : la plongée n’est pas permise."),
+    Q("Quelle toxicité peut survenir même si la MOD n’est jamais dépassée ?", "La toxicité pulmonaire, par dose cumulée", ["La toxicité neurologique, par la narcose", "La narcose à l’azote, par la profondeur", "L’ADD cutané, par le froid"], "Paul Bert dépend du niveau de Pp O₂, Lorrain Smith de la dose cumulée : on peut accumuler une dose sans jamais franchir la MOD.")
+  ] });
+
+  /* ---- nx-confirme ---- */
+  C.enrich("nx-confirme", {
+    approfondir: `<h3>Les MOD des gaz de décompression</h3>
+      <p>Avec une Pp O₂ de 1,6 bar en décompression : un <strong>nitrox 50 %</strong> a une MOD d’environ <strong>22 m</strong> ; un <strong>nitrox 80 %</strong> d’environ <strong>10 m</strong> ; l’<strong>oxygène pur</strong> de <strong>6 m</strong> (Pp O₂ = 1,6 bar). Un gaz riche se respire donc seulement quand on est remonté <em>au-dessus</em> de sa MOD.</p>
+      ${ex("À 12 m (2,2 bar), le nitrox 80 % donne 2,2 × 0,80 = <strong>1,76 bar</strong> de Pp O₂ : trop haut, on n’y passe pas. Sur l’oxygène pur à 6 m, une vague qui t’emmène à 9 m donne 1,9 bar : on remonte aussitôt ou on repasse sur le gaz de fond.")}
+      <h3>Marquer aussi le détendeur</h3>
+      <p>Chaque détendeur de déco porte le <strong>mélange et la MOD</strong>, pour ne pas le saisir par erreur à grande profondeur. Le bloc relais est étiqueté de la même façon : « Nitrox 50 · MOD 22 m ».</p>
+      <h3>Planifier le gaz de déco</h3>
+      <ul><li>On emporte la quantité nécessaire à la <strong>durée des paliers prévue, avec marge</strong> pour un retard ou un problème ;</li>
+      <li>l’ordinateur multigaz ne doit connaître que les gaz <strong>réellement emportés</strong> : un gaz déclaré mais absent fausse la déco ;</li>
+      <li>le gaz de déco est analysé comme le gaz de fond, par le plongeur.</li></ul>
+      <h3>Que faire si le gaz de déco manque ?</h3>
+      <p>Perte ou panne du gaz de déco : on repasse sur le <strong>gaz de fond</strong>, l’ordinateur recalcule des paliers plus longs, et on prévient l’équipier. On ne force pas sur un gaz douteux.</p>
+      ${chk("Pp O₂ maximale de décompression, mélanges autorisés, procédures de perte de gaz et prérogatives du nitrox confirmé : elles sont fixées par la fédération et ton cursus. Confirme-les avec ton moniteur avant d’appliquer ces exemples.")}`,
+    memo: [["MOD déco", "Nitrox 50 : ≈ 22 m ; nitrox 80 : ≈ 10 m ; O₂ pur : 6 m (à 1,6 bar)."], ["Détendeur", "Marqué avec le mélange et la MOD."], ["Gaz perdu", "Repasser sur le gaz de fond."]]
+  });
+  C.extend("nx-confirme", { quiz: [
+    Q("Gaz de déco à 50 % d’O₂ : jusqu’à quelle profondeur le respirer, avec 1,6 bar de Pp O₂ maximale ?", "≈ 22 m", ["≈ 32 m", "≈ 18 m", "≈ 12 m"], "1,6 ÷ 0,50 = 3,2 bar ; moins 1 = 2,2 ; × 10 = 22 m."),
+    Q("À partir de quelle profondeur peut-on respirer un nitrox 80 % avec une Pp O₂ max de 1,6 bar ?", "À partir de 10 m, en remontant", ["À partir de 20 m, en remontant", "À partir de 6 m, en remontant", "À toute profondeur sous 40 m"], "1,6 ÷ 0,80 = 2 bar ; moins 1 = 1 ; × 10 = 10 m. Plus profond, la Pp O₂ dépasse la limite."),
+    Q("Quelle est la Pp O₂ de l’oxygène pur à 6 m ?", "1,6 bar", ["1,0 bar", "1,3 bar", "2,0 bar"], "À 6 m, P abs = 1,6 bar ; × 1,00 = 1,6 bar : la limite haute de décompression."),
+    Q("Tu respires un nitrox 80 % à 12 m par erreur. Quelle est la Pp O₂, et quel risque ?", "≈ 1,76 bar : risque de crise hyperoxique", ["≈ 0,96 bar : aucun risque particulier", "≈ 1,20 bar : risque de narcose", "≈ 2,2 bar : risque d’ADD immédiat"], "2,2 bar × 0,80 = 1,76 bar : au-dessus de la limite. Une crise neurologique devient possible."),
+    Q("En perdant ton gaz de déco, tu fais quoi ?", "Je repasse sur le gaz de fond et prolonge les paliers", ["Je remonte à la surface sans palier", "Je respire le gaz de mon équipier sans prévenir", "Je continue le palier en respirant à vide"], "On revient au gaz de fond : l’ordinateur rallonge les paliers. On prévient l’équipier et on suit le plan de secours."),
+    Q("Pourquoi marque-t-on aussi le détendeur de décompression avec le mélange et la MOD ?", "Pour ne pas le prendre par erreur à grande profondeur", ["Pour que le gonfleur le reconnaisse plus vite", "Pour distinguer le détendeur du bloc d’air", "Pour calculer sa consommation à part"], "Un gaz de déco se respire sous sa MOD : le marquage évite de le saisir en profondeur, où il est toxique."),
+    Q("Un ordinateur multigaz connaît trois gaz, mais tu n’en as emporté que deux. Conséquence ?", "La déco peut être fausse : il prévoit un gaz que tu n’as pas", ["Rien : il ignore automatiquement le gaz absent", "L’ordinateur est plus prudent, c’est donc sans danger", "Il choisit tout seul le gaz le plus riche en O₂"], "Seuls les gaz réellement emportés doivent être déclarés : sinon la déco repose sur un gaz que tu ne peux pas respirer."),
+    Q("Comment dimensionne-t-on le gaz de décompression à emporter ?", "Durée des paliers prévue, avec marge pour un retard", ["Un bloc plein, quelle que soit la plongée", "La moitié du gaz de fond, par règle générale", "Une quantité fixe qui ne dépend pas du plan"], "On calcule le besoin d’après la déco prévue, avec une marge pour les aléas. Un bloc « au hasard » n’a pas de sens."),
+    Q("Tu respires de l’O₂ pur au palier à 6 m. Une vague t’entraîne à 9 m. Que fais-tu ?", "Je remonte aussitôt vers 6 m ou je repasse sur le gaz de fond", ["Je reste là : 3 m de plus n’ont pas d’importance", "Je descends encore pour stabiliser mon palier", "Je coupe l’alarme et je termine tout le palier"], "À 9 m, la Pp O₂ de l’oxygène pur atteint 1,9 bar : au-dessus de la limite. On corrige tout de suite.")
+  ] });
+
+  /* ---- Flashcards ---- */
+  C.addCards([
+    { id: "ac-o2-1", m: "r-o2", f: "Pression minimale d’une bouteille d’O₂ pour une évacuation ?", b: "Débit × durée ÷ volume. Ex. : 15 L/min × 45 min ÷ 5 L = 135 bar." },
+    { id: "ac-o2-2", m: "r-o2", f: "Pourquoi ouvrir lentement le robinet d’O₂ ?", b: "Un choc de gaz échauffe le détendeur : un résidu gras peut s’enflammer." },
+    { id: "ac-rcp-1", m: "r-rcp", f: "Qualité des compressions chez l’adulte ?", b: "Centre de la poitrine, plan dur, 5 à 6 cm, 100 à 120/min, relâcher complètement. À valider en formation." },
+    { id: "ac-sortie-1", m: "r-sortie", f: "Sauveteur épuisé ou courant fort : que faire ?", b: "Se laisser dériver et faire venir le bateau. Lutter fait deux victimes." },
+    { id: "ac-nxs-1", m: "nx-securite", f: "Ordinateur réglé sur 36 % pour un bloc à 32 % : danger ?", b: "Il sous-estime l’azote : paliers trop courts, risque d’ADD." },
+    { id: "ac-nxs-2", m: "nx-securite", f: "Ordinateur réglé sur 32 % pour un bloc à 36 % : danger ?", b: "L’alarme de Pp O₂ vient trop tard : la vraie MOD est plus faible." },
+    { id: "ac-nxc-1", m: "nx-calculs", f: "Trois erreurs classiques de calcul au nitrox ?", b: "Oublier de retirer 1 bar ; confondre FO₂ et FN₂ ; arrondir dans le mauvais sens." },
+    { id: "ac-nxt-1", m: "nx-toxo", f: "Paul Bert ou Lorrain Smith ?", b: "Paul Bert : neurologique, Pp O₂ haute. Lorrain Smith : pulmonaire, dose cumulée." },
+    { id: "ac-nxcf-1", m: "nx-confirme", f: "MOD des gaz de déco à 1,6 bar de Pp O₂ ?", b: "Nitrox 50 : ≈ 22 m ; nitrox 80 : ≈ 10 m ; O₂ pur : 6 m. À valider avec ton moniteur." }
+  ]);
 })();
