@@ -275,3 +275,5 @@ a.tu-mod.pg-unread:hover{border-color:var(--primary)}
 .tu-qrow.lock{color:var(--muted);opacity:.7}
 .tu-qrow.lock svg{color:var(--muted)}
 .tu-qrow:hover{color:var(--primary)}
+.inl-ol{margin:6px 0 0;padding-left:1.4em}
+.inl-ol li{margin:6px 0;padding-left:2px}

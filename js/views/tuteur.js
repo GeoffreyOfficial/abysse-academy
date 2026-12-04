@@ -649,6 +649,19 @@
     u.$$(".ml-row[href^='#/lesson/']", el).forEach(a => { const g = u.$(".grow", a); if (g) g.insertAdjacentHTML("beforeend", T.chip(a.getAttribute("href").split("/")[2])); });
   });
 
+  /* Rendu commun : « 1. … 2. … 3. … » écrit en ligne dans un paragraphe ou un encadré devient une vraie liste numérotée. */
+  AA.listify = root => {
+    root.querySelectorAll(".callout, p, li").forEach(el => {
+      if (el.querySelector("ol,ul,li,p,div,.callout") || el.closest(".inl-ol")) return;
+      const h = el.innerHTML, m = /(^|<\/span>|\s)1\.\s+(?=\S)/.exec(h); if (!m) return;
+      const start = m.index + m[1].length, marks = [[1, start, start + m[0].length - m[1].length]];
+      for (let k = 2; k < 9; k++) { const r = new RegExp("[\\s>]" + k + "\\.\\s+(?=[^\\s\\d])", "g"); r.lastIndex = marks[marks.length - 1][2]; const x = r.exec(h); if (!x) break; const a = x.index + (x[0][0] === ">" ? 1 : 0); marks.push([k, a, x.index + x[0].length]); }
+      if (marks.length < 2) return;
+      const items = marks.map((mk, i) => h.slice(mk[2], i + 1 < marks.length ? marks[i + 1][1] : h.length).trim());
+      if (items.some(x => !x || x.replace(/<[^>]+>/g, "").trim().length < 3)) return;
+      el.innerHTML = h.slice(0, start) + `<ol class="inl-ol">${items.map(x => `<li>${x}</li>`).join("")}</ol>`;
+    });
+  };
   /* Cours : statut, prérequis, « J'ai lu ce cours », notions, notes personnelles. */
   T.readCard = mid => { const r = (S().read[mid] || {}).e;
     return r ? `<section class="card tu-read done" id="tuRead"><div class="tu-read-h"><span class="medal">${AA.icon("check")}</span><div class="grow"><b>${t("tu.readDone", { d: esc(u.fmtDate(r)) })}</b><p class="small muted" style="margin:2px 0 0">${t("tu.readDoneS")}</p></div></div>
@@ -656,6 +669,7 @@
       : `<section class="card tu-read" id="tuRead"><b class="h4">${t("tu.readT")}</b><p class="small muted" style="margin:4px 0 var(--sp-3)">${t("tu.readS")}</p><button class="btn block" data-turead="${mid}">${AA.icon("check")} ${t("tu.readBtn")} <span class="chip gold">+5 XP</span></button></section>`; };
   wrap("lesson", (el, [id, tab0]) => {
     const m = C.byId[id]; if (!m) return;
+    try { AA.listify(el); } catch (e) { console.error(e); }
     const s = S(), isR = T.isRead(id), club = !!s.profile.club, tab = u.$(".lesson-tabs [aria-pressed=true]", el), cur = tab ? tab.dataset.tab : tab0;
     const hero = u.$(".lesson-hero", el), first = hero && u.$(".row .chip", hero);
     if (first) first.outerHTML = `<button class="chip tu-stbtn" data-help="maitrise">${T.chip(id)}</button>`;
