@@ -122,10 +122,15 @@
     : q.type === "multi" && Array.isArray(q.opts) ? (q.ok || []).map(i => q.opts[i]).join(" + ") : (q.c || [])[q.a];
   /* cible : { type: "lesson", m, tab } ou { type: "question", q, given, mode } (given = réponse donnée, en texte brut) */
   AA.report = target => {
-    const isQ = target.type === "question", KINDS = isQ ? KINDS_Q : KINDS_L;
+    const isQ = target.type === "question" || target.type === "step", KINDS = isQ ? KINDS_Q : KINDS_L;
     const o = { kind: "wrong" };
     let label = "", ref = "", text = "", world = "", gen = "", extra = {};
-    if (isQ) {
+    if (target.type === "step") {
+      const m = C.byId[target.m] || null; world = m ? m.world : target.world || ""; ref = target.ref; label = target.label || t("rep.onS", { s: "" });
+      text = target.text || "";
+      extra = { qid: "", q: target.qtext || "", given: target.given || "", correct: target.correct || "", course: m ? m.title : "", mod: target.m || "", mode: target.mode || "", lang: lang() };
+      if (target.file) extra.fileHint = target.file;
+    } else if (isQ) {
       const q = target.q, m = C.byId[q.m]; world = m ? m.world : ""; gen = q.gen || "";
       ref = q.gen ? "gen:" + q.gen : q.id; label = t("rep.onQ", { m: m ? m.title : "" });
       const good = correctOf(q);
@@ -145,7 +150,7 @@
       u.$$("#repbody [data-rk]").forEach(b => b.onclick = () => { o.note = u.$("#repn").value; o.kind = b.dataset.rk; u.$("#repbody").innerHTML = body(); wire(); });
       u.$("#repok").onclick = () => {
         const S = AA.S; S.reports = S.reports || [];
-        const r = Object.assign({ id: Date.now().toString(36), d: u.today(), v: AA.VERSION, kind: o.kind, type: target.type, ref, world, file: fileOf(world, gen), label, text, note: u.$("#repn").value.trim(), status: "new" }, extra);
+        const r = Object.assign({ id: Date.now().toString(36), d: u.today(), v: AA.VERSION, kind: o.kind, type: target.type, ref, world, file: extra.fileHint || fileOf(world, gen), label, text, note: u.$("#repn").value.trim(), status: "new" }, extra);
         S.reports.push(r); AA.store.save(); fx().sfx.up();
         u.$("#repbody").innerHTML = `<div class="rep-done center" role="status"><div class="rep-done-ic">${AA.icon("check")}</div><h3>${t("rep.okT")}</h3><p class="muted">${t("rep.okQ")}</p>
           <button class="btn block" id="repnow">${AA.icon("share")} ${t("rep.sendNow")}</button>

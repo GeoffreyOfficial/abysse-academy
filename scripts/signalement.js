@@ -26,14 +26,32 @@ else {
   const j = JSON.parse(m ? m[1] : raw);
   reports = j.reports || j;
 }
+const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith(".js") ? [path.join(d, e.name)] : []);
+const SRC = walk(path.join(ROOT, "content/fr")).concat(walk(path.join(ROOT, "js/views")));
+const grep = needle => { if (!needle) return ""; const hits = SRC.filter(f => fs.readFileSync(f, "utf8").includes(needle)); return hits.map(f => path.relative(ROOT, f)).join(", "); };
 let missing = 0;
 reports.forEach((r, i) => {
-  const id = r.qid || (r.type === "question" ? r.ref : "");
+  const ref = String(r.ref || ""), id = r.qid || (r.type === "question" ? ref : "");
+  const sm = ref.match(/^story:([^:]+):(.+)$/), cm = ref.match(/^scen:([^:]+):(\d+)$/);
   const q = id && C.qById[id];
   console.log(`\n#${i + 1} [${r.kind}] ${r.label || ""}  (v${r.v || "?"}, ${r.lang || "?"}${r.mode ? ", " + r.mode : ""})`);
   if (r.note) console.log("  Remarque : " + r.note);
   if (r.given) console.log("  Réponse donnée : " + r.given);
-  if (q) {
+  if (sm) {
+    const st = C.storyById[sm[1]], n = st && st.nodes[sm[2]];
+    console.log(st ? "  Aventure " + st.id + " « " + st.title + " », scène " + sm[2] + (n ? "\n  " + (n.q || n.text || "") : " (scène introuvable)") : "  ⚠ aventure introuvable : " + sm[1]);
+    if (n && n.choices) n.choices.forEach(c => console.log("   " + (c.ok ? "✓" : "·") + " " + c.t + "  → " + c.e));
+    if (st) console.log("  Fichier : " + grep('id: "' + st.id + '"'));
+  } else if (cm) {
+    const sc = C.scenById[cm[1]], stp = sc && sc.steps[+cm[2]];
+    console.log(sc ? "  Scénario " + sc.id + " « " + sc.title + " », étape " + (+cm[2] + 1) + (stp ? "\n  " + stp.q : "") : "  ⚠ scénario introuvable : " + cm[1]);
+    if (stp) stp.c.forEach(o => console.log("   " + (o[1] ? "✓" : "·") + " " + o[0]));
+    if (sc) console.log("  Fichier : " + grep('id: "' + sc.id + '"'));
+  } else if (ref.startsWith("screen:") || (r.type === "step" && r.qtext)) {
+    const needle = (r.qtext || r.text || "").slice(0, 45);
+    console.log("  Écran " + ref + (r.given ? " · réponse donnée : " + r.given : "") + "\n  " + String(r.text || "").slice(0, 400));
+    const where = grep(needle); console.log(where ? "  Trouvé dans : " + where : "  ⚠ texte introuvable dans le contenu (généré ?)");
+  } else if (q) {
     console.log("  Question " + q.id + " (cours " + q.m + ", monde " + q.world + ")\n  " + q.q);
     (q.c || q.opts || []).forEach((c, k) => console.log("   " + (k === q.a ? "✓" : "·") + " " + c));
     if (q.steps) console.log("   ordre : " + q.steps.map(g => Array.isArray(g) ? g.join(" + ") : g).join(" → "));

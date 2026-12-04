@@ -24,7 +24,7 @@ var AA_FILES = {
     // Écrans (un fichier par écran ou par fonction ; les derniers complètent ou remplacent les premiers)
     "js/views/home.js", "js/views/learn.js", "js/views/quiz.js", "js/views/train.js", "js/views/lab.js",
     "js/views/profile.js", "js/views/aquarium.js", "js/views/aventures.js", "js/views/recherche-base.js",
-    "js/views/mistakes.js", "js/views/backup.js", "js/views/path.js", "js/views/help.js", "js/views/cursus.js",
+    "js/views/mistakes.js", "js/views/backup.js", "js/views/path.js", "js/views/help.js", "js/views/signaler-partout.js", "js/views/cursus.js",
     "js/views/revisions-carnet.js", "js/views/examens-fiches-oral.js", "js/views/briefing-defis-duels.js",
     "js/views/tuteur.js", "js/views/recherche.js", "js/views/carte-gardiens-boss.js", "js/views/bossfight.js",
     "js/views/serie-club.js", "js/views/espace-jeux-visite.js", "js/views/reprise-session.js",

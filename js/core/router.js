@@ -69,6 +69,7 @@
     /* Simple mise à jour de l'écran (choix, bascule, filtre) : pas d'animation d'entrée rejouée, sinon l'écran « flashe » à chaque clic. */
     if (R.still) el.dataset.still = "1";
     v.render(el, args);
+    if (AA.afterRender) try { AA.afterRender(name, args, el, v); } catch (e) { /* facultatif */ }
     if (AA.scene) AA.scene.set(typeof v.depth === "function" ? v.depth(args) : v.depth != null ? v.depth : 5);
     AA.ui.hud();
     requestAnimationFrame(() => { window.scrollTo(0, (v.keepScroll && R.scroll[location.hash]) || 0); });

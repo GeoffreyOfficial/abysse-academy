@@ -178,7 +178,8 @@
       const showQod = (i, b, fresh) => {
         const ok = i === qod.a;
         u.$$("#qod .choice").forEach(x => { x.disabled = true; const k = +x.dataset.qi; if (k === qod.a) { x.classList.add("good"); u.$(".mk", x).innerHTML = AA.icon("check"); } else if (k === i) { x.classList.add("wrong"); u.$(".mk", x).innerHTML = AA.icon("x"); } });
-        u.$("#qodx").innerHTML = `<div class="feedback ${ok ? "ok" : "bad"}"><h4>${ok ? t("home.qodOk") : t("quiz.bad")}</h4><p>${u.esc(qod.e)}</p><a class="small" href="#/lesson/${qod.m}">${t("result.toLesson", { title: u.esc(C.moduleTitle(qod.m)) })}</a></div>`;
+        u.$("#qodx").innerHTML = `<div class="feedback ${ok ? "ok" : "bad"}"><h4>${ok ? t("home.qodOk") : t("quiz.bad")}</h4><p>${u.esc(qod.e)}</p><a class="small" href="#/lesson/${qod.m}">${t("result.toLesson", { title: u.esc(C.moduleTitle(qod.m)) })}</a><div class="row" style="justify-content:flex-end">${AA.reportBtn('id="qodrep"')}</div></div>`;
+        { const rb = u.$("#qodrep"); if (rb) rb.onclick = () => AA.report({ type: "question", q: qod, mode: "qod", given: qod.c[i] }); }
         if (!fresh) { u.$("#qod").classList.add("answered"); return; }
         S.qodAns = { d: u.today(), id: qod.id, pick: i, ok };
         G.record(qod, ok);
