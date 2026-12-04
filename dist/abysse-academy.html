@@ -14361,6 +14361,8 @@ AA.content.over("procs", {
     const m = C.byId[id]; if (!m) return;
     for (const k of ["title", "sub", "essentiel", "approfondir", "memo", "moniteur"]) if (x[k] != null) m[k] = x[k];
     if (x.essentiel != null) m.tr = true;
+    if (m.frAdd) for (const k of ["essentiel", "approfondir"]) if (x[k] != null && m.frAdd[k]) m[k] += m.frAdd[k];
+    if (m.frAdd) for (const k of ["memo", "moniteur"]) if (x[k] != null && m.frAdd[k].length) m[k] = m[k].concat(m.frAdd[k]);
     /* {{situ:ID}} : emplacement de la mise en situation animée (intertitre et schéma), comme dans le cours français */
     for (const k of ["essentiel", "approfondir"]) if (m[k] && m[k].includes("{{situ:")) m[k] = m[k].replace(/\{\{situ:([\w-]+)\}\}/g, (_, sid) => situBlock(sid));
     const applyQ = () => (x.quiz || []).forEach((t, i) => { if (t && m.quiz[i]) Object.assign(m.quiz[i], Array.isArray(t) ? { q: t[0], c: t[1], e: t[2] } : t); });
@@ -14409,6 +14411,17 @@ AA.content.over("procs", {
     if (x.moniteur) m.moniteur.push(...x.moniteur);
     if (x.quiz) m.quiz.push(...x.quiz);
     if (x.gen) m.gen = (m.gen || []).concat(x.gen);
+  };
+  /* 2.58 : comme extend, mais le texte ajouté (essentiel, approfondir, memo, moniteur) survit à une traduction du cours :
+     en anglais il reste en français à la suite du texte traduit, jusqu'à sa traduction (évite de casser tests/i18n-content). */
+  C.enrich = (id, x) => {
+    const m = C.byId[id]; if (!m) return;
+    const a = m.frAdd = m.frAdd || { essentiel: "", approfondir: "", memo: [], moniteur: [] };
+    if (x.essentiel) a.essentiel += x.essentiel;
+    if (x.approfondir) a.approfondir += x.approfondir;
+    if (x.memo) a.memo.push(...x.memo);
+    if (x.moniteur) a.moniteur.push(...x.moniteur);
+    C.extend(id, x);
   };
   /* Flashcards : [{id, m (module), f (recto), b (verso)}] */
   C.addCards = list => C.cards.push(...list);
