@@ -53,7 +53,7 @@
     const anc = ancHtml(mid, !compact);
     if (compact) return out.replace(/<\/span>$/, anc + "</span>");
     out = out.replace('</div><p class="small muted"', anc + '</div><p class="small muted"');
-    if (stepsDone(mid)) { const A = T.anchor(mid); out = out.replace(t("st3.h.done"), t("an.done", { p: A.pct, s: A.solid, n: A.tot }) + " " + hint(mid, A)); }
+    if (stepsDone(mid)) { const A = T.anchor(mid); out = out.replace(t("st3.h.done"), t("an.done", { p: A.pct, s: A.solid, n: A.tot }) + " " + hint(mid, A) + " " + t("an.why", { s: A.solid, n: A.tot })); }
     return out;
   };
   /* Statut : « 3 étapes faites · à ancrer » plutôt que « Lu · en cours ». */

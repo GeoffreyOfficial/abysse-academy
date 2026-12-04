@@ -790,6 +790,18 @@ AA.i18n.add("en", {
 /* 2.11: readable mastery, level completed before the boss, error hunt */
 AA.i18n.add("en", {
   "an.step": "Anchor {s}/{n}", "an.title": "Anchor this topic: a short quiz on your still-fragile notions", "an.titleAll": "All notions are solid: see the diagnostic",
+  "an.why": "Anchor {s}/{n}: {s} solid notion(s) out of {n}. A notion becomes solid once you got it right on 3 different days, in 2 formats, with at least 5 answers and 80% correct: one quiz is not enough, come back over several days.",
+  "an.r.t": "Anchoring: {n}", "an.r.solid": "Solid notion.", "an.r.todo": "To make it solid, you still need:",
+  "an.r.mod": "This topic: {s} solid notion(s) out of {n}.",
+  "an.r.read": "Re-read the lesson and tap “I read this lesson”.",
+  "an.r.n": "Answers: {v} of at least {of}.",
+  "an.r.acc": "Correct on the last 10 answers: {v}% (80% needed).",
+  "an.r.last": "Get 3 questions right in a row.",
+  "an.r.days": "Different days with a correct answer: {v} of {of}. Come back tomorrow, one more day counts.",
+  "an.r.fmt": "Different formats got right: {v} of {of}. Try typing, true or false or a fight.",
+  "an.r.fresh": "To review: more than 30 days without practice.",
+  "an.r.cert": "Level already earned.",
+  "an.r.run": "Get 3 questions right in a row to confirm.",
   "an.chip": "3 steps done · to anchor", "an.pct": "Mastery {p}% · {s}/{n} solid notions",
   "an.done": "All 3 steps are done: the guardian is beaten. Mastery ({p}%, {s}/{n} solid notions) is now earned over time.",
   "an.h.all": "All the notions are solid: an occasional revision is enough.",

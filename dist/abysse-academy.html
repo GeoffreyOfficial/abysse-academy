@@ -1859,6 +1859,7 @@ a.tu-mod.pg-unread:hover{border-color:var(--primary)}
 .tu-qrow:hover{color:var(--primary)}
 .inl-ol{margin:6px 0 0;padding-left:1.4em}
 .inl-ol li{margin:6px 0;padding-left:2px}
+.tu-anc-l{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:var(--fs-sm,.9rem)}
 
 /* css/carte-jeux.css */
 /* =====================================================================
@@ -13532,7 +13533,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.48.8";
+  AA.VERSION = "2.48.9";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -20396,6 +20397,7 @@ AA.content.mixEN = (id, q, ch, e) => {
   const N_CL = { new: "", weak: "warn", mid: "pri", ok: "ok", master: "gold", gap: "warn", acq: "ok" };
   const nChip = nid => { const st = T.nState(nid); return `<span class="chip xs ${N_CL[st]}">${t("tu.n." + st)}</span>`; };
   const pct = x => Math.round((x || 0) * 100);
+  const RULE_N = 5, RULE_ACC = .8; /* mêmes seuils que T.RULE (maitrise.js) */
   const barCol = x => x >= .85 ? "var(--gold)" : x >= .65 ? "var(--ok)" : x >= .45 ? "var(--primary)" : "var(--accent)";
 
   /* ---------- Parcours ---------- */
@@ -20552,6 +20554,13 @@ AA.content.mixEN = (id, q, ch, e) => {
       if (ex && ex.score >= 15 && c.full && !s.examOk[w]) { s.examOk[w] = u.today(); c.xp += T.XP.examPass; G.addXp(T.XP.examPass); out += `<p class="callout ok">${t("tu.examPassXp", { n: T.XP.examPass })}</p>`; }
       else if (c.answers.length >= Math.min(20, c.items.length) && s.examDay !== u.today()) { s.examDay = u.today(); c.xp += T.XP.examDay; G.addXp(T.XP.examDay); }
       AA.store.save(); G.checkBadges();
+    }
+    /* Ancrage : ce qui manque encore à la notion travaillée, en clair (une série ne suffit pas : il faut des jours et des formats différents). */
+    if (c.mode === "drill" && c.notion && T.proof && T.notion(c.notion)) {
+      const pr = T.proof(c.notion), nn = T.notion(c.notion), I = T.modInfo(nn.mid), lines = pr.todo.map(x => t("an.r." + x.k, { v: x.v == null ? 0 : x.v, of: x.of || "", n: RULE_N, a: Math.round(RULE_ACC * 100) }));
+      out += `<section class="card soft tu-res tu-anc"><p class="eyebrow">${AA.icon("target")} ${t("an.r.t", { n: esc(nn.t) })}</p>
+        ${pr.solid ? `<p class="small"><b>${AA.icon("check")} ${t("an.r.solid")}</b></p>` : `<p class="small muted" style="margin:0 0 var(--sp-2)">${t("an.r.todo")}</p><ul class="tu-anc-l">${lines.map(l => `<li>${l}</li>`).join("")}</ul>`}
+        <p class="xs muted" style="margin:var(--sp-3) 0 0">${t("an.r.mod", { s: I.solid, n: I.tot })}</p></section>`;
     }
     /* Notions gagnées pendant la série : la progression se voit tout de suite. */
     const won = Object.keys(c._ns0 || {}).filter(nid => !["ok", "master"].includes(c._ns0[nid]) && ["ok", "master"].includes(T.nState(nid)));
@@ -25373,7 +25382,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     const anc = ancHtml(mid, !compact);
     if (compact) return out.replace(/<\/span>$/, anc + "</span>");
     out = out.replace('</div><p class="small muted"', anc + '</div><p class="small muted"');
-    if (stepsDone(mid)) { const A = T.anchor(mid); out = out.replace(t("st3.h.done"), t("an.done", { p: A.pct, s: A.solid, n: A.tot }) + " " + hint(mid, A)); }
+    if (stepsDone(mid)) { const A = T.anchor(mid); out = out.replace(t("st3.h.done"), t("an.done", { p: A.pct, s: A.solid, n: A.tot }) + " " + hint(mid, A) + " " + t("an.why", { s: A.solid, n: A.tot })); }
     return out;
   };
   /* Statut : « 3 étapes faites · à ancrer » plutôt que « Lu · en cours ». */
@@ -30123,6 +30132,18 @@ AA.i18n.add("fr", {
 
 /* 2.11 : maîtrise lisible, niveau bouclé avant le boss, chasse aux erreurs */
 AA.i18n.add("fr", {
+  "an.why": "Ancrer {s}/{n} : {s} notion(s) solide(s) sur {n}. Une notion devient solide quand tu l’as réussie sur 3 jours différents, dans 2 formats, avec au moins 5 réponses et 80 % de bonnes : un quiz ne suffit donc pas, reviens sur plusieurs jours.",
+  "an.r.t": "Ancrage : {n}", "an.r.solid": "Notion solide.", "an.r.todo": "Pour qu’elle devienne solide, il reste :",
+  "an.r.mod": "Ce thème : {s} notion(s) solide(s) sur {n}.",
+  "an.r.read": "Relire le cours et toucher « J’ai lu ce cours ».",
+  "an.r.n": "Réponses : {v} sur {of} au minimum.",
+  "an.r.acc": "Réussite sur les 10 dernières réponses : {v} % (80 % demandés).",
+  "an.r.last": "Réussir 3 questions d’affilée.",
+  "an.r.days": "Jours différents réussis : {v} sur {of}. Reviens demain, un jour de plus compte.",
+  "an.r.fmt": "Formats différents réussis : {v} sur {of}. Essaie la saisie, le vrai ou faux ou un combat.",
+  "an.r.fresh": "À revoir : plus de 30 jours sans pratique.",
+  "an.r.cert": "Niveau déjà obtenu.",
+  "an.r.run": "Réussir 3 questions d’affilée pour confirmer.",
   "an.step": "Ancrer {s}/{n}", "an.title": "Ancrer ce thème : un court quiz sur tes notions encore fragiles", "an.titleAll": "Toutes les notions sont solides : voir le diagnostic",
   "an.chip": "3 étapes faites · à ancrer", "an.pct": "Maîtrise {p} % · {s}/{n} notions solides",
   "an.done": "Les 3 étapes sont faites : le gardien est vaincu. La maîtrise ({p} %, {s}/{n} notions solides) se gagne maintenant dans le temps.",
@@ -31081,6 +31102,18 @@ AA.i18n.add("en", {
 /* 2.11: readable mastery, level completed before the boss, error hunt */
 AA.i18n.add("en", {
   "an.step": "Anchor {s}/{n}", "an.title": "Anchor this topic: a short quiz on your still-fragile notions", "an.titleAll": "All notions are solid: see the diagnostic",
+  "an.why": "Anchor {s}/{n}: {s} solid notion(s) out of {n}. A notion becomes solid once you got it right on 3 different days, in 2 formats, with at least 5 answers and 80% correct: one quiz is not enough, come back over several days.",
+  "an.r.t": "Anchoring: {n}", "an.r.solid": "Solid notion.", "an.r.todo": "To make it solid, you still need:",
+  "an.r.mod": "This topic: {s} solid notion(s) out of {n}.",
+  "an.r.read": "Re-read the lesson and tap “I read this lesson”.",
+  "an.r.n": "Answers: {v} of at least {of}.",
+  "an.r.acc": "Correct on the last 10 answers: {v}% (80% needed).",
+  "an.r.last": "Get 3 questions right in a row.",
+  "an.r.days": "Different days with a correct answer: {v} of {of}. Come back tomorrow, one more day counts.",
+  "an.r.fmt": "Different formats got right: {v} of {of}. Try typing, true or false or a fight.",
+  "an.r.fresh": "To review: more than 30 days without practice.",
+  "an.r.cert": "Level already earned.",
+  "an.r.run": "Get 3 questions right in a row to confirm.",
   "an.chip": "3 steps done · to anchor", "an.pct": "Mastery {p}% · {s}/{n} solid notions",
   "an.done": "All 3 steps are done: the guardian is beaten. Mastery ({p}%, {s}/{n} solid notions) is now earned over time.",
   "an.h.all": "All the notions are solid: an occasional revision is enough.",

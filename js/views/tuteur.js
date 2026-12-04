@@ -127,6 +127,7 @@
   const N_CL = { new: "", weak: "warn", mid: "pri", ok: "ok", master: "gold", gap: "warn", acq: "ok" };
   const nChip = nid => { const st = T.nState(nid); return `<span class="chip xs ${N_CL[st]}">${t("tu.n." + st)}</span>`; };
   const pct = x => Math.round((x || 0) * 100);
+  const RULE_N = 5, RULE_ACC = .8; /* mêmes seuils que T.RULE (maitrise.js) */
   const barCol = x => x >= .85 ? "var(--gold)" : x >= .65 ? "var(--ok)" : x >= .45 ? "var(--primary)" : "var(--accent)";
 
   /* ---------- Parcours ---------- */
@@ -283,6 +284,13 @@
       if (ex && ex.score >= 15 && c.full && !s.examOk[w]) { s.examOk[w] = u.today(); c.xp += T.XP.examPass; G.addXp(T.XP.examPass); out += `<p class="callout ok">${t("tu.examPassXp", { n: T.XP.examPass })}</p>`; }
       else if (c.answers.length >= Math.min(20, c.items.length) && s.examDay !== u.today()) { s.examDay = u.today(); c.xp += T.XP.examDay; G.addXp(T.XP.examDay); }
       AA.store.save(); G.checkBadges();
+    }
+    /* Ancrage : ce qui manque encore à la notion travaillée, en clair (une série ne suffit pas : il faut des jours et des formats différents). */
+    if (c.mode === "drill" && c.notion && T.proof && T.notion(c.notion)) {
+      const pr = T.proof(c.notion), nn = T.notion(c.notion), I = T.modInfo(nn.mid), lines = pr.todo.map(x => t("an.r." + x.k, { v: x.v == null ? 0 : x.v, of: x.of || "", n: RULE_N, a: Math.round(RULE_ACC * 100) }));
+      out += `<section class="card soft tu-res tu-anc"><p class="eyebrow">${AA.icon("target")} ${t("an.r.t", { n: esc(nn.t) })}</p>
+        ${pr.solid ? `<p class="small"><b>${AA.icon("check")} ${t("an.r.solid")}</b></p>` : `<p class="small muted" style="margin:0 0 var(--sp-2)">${t("an.r.todo")}</p><ul class="tu-anc-l">${lines.map(l => `<li>${l}</li>`).join("")}</ul>`}
+        <p class="xs muted" style="margin:var(--sp-3) 0 0">${t("an.r.mod", { s: I.solid, n: I.tot })}</p></section>`;
     }
     /* Notions gagnées pendant la série : la progression se voit tout de suite. */
     const won = Object.keys(c._ns0 || {}).filter(nid => !["ok", "master"].includes(c._ns0[nid]) && ["ok", "master"].includes(T.nState(nid)));

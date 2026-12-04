@@ -786,6 +786,18 @@ AA.i18n.add("fr", {
 
 /* 2.11 : maîtrise lisible, niveau bouclé avant le boss, chasse aux erreurs */
 AA.i18n.add("fr", {
+  "an.why": "Ancrer {s}/{n} : {s} notion(s) solide(s) sur {n}. Une notion devient solide quand tu l’as réussie sur 3 jours différents, dans 2 formats, avec au moins 5 réponses et 80 % de bonnes : un quiz ne suffit donc pas, reviens sur plusieurs jours.",
+  "an.r.t": "Ancrage : {n}", "an.r.solid": "Notion solide.", "an.r.todo": "Pour qu’elle devienne solide, il reste :",
+  "an.r.mod": "Ce thème : {s} notion(s) solide(s) sur {n}.",
+  "an.r.read": "Relire le cours et toucher « J’ai lu ce cours ».",
+  "an.r.n": "Réponses : {v} sur {of} au minimum.",
+  "an.r.acc": "Réussite sur les 10 dernières réponses : {v} % (80 % demandés).",
+  "an.r.last": "Réussir 3 questions d’affilée.",
+  "an.r.days": "Jours différents réussis : {v} sur {of}. Reviens demain, un jour de plus compte.",
+  "an.r.fmt": "Formats différents réussis : {v} sur {of}. Essaie la saisie, le vrai ou faux ou un combat.",
+  "an.r.fresh": "À revoir : plus de 30 jours sans pratique.",
+  "an.r.cert": "Niveau déjà obtenu.",
+  "an.r.run": "Réussir 3 questions d’affilée pour confirmer.",
   "an.step": "Ancrer {s}/{n}", "an.title": "Ancrer ce thème : un court quiz sur tes notions encore fragiles", "an.titleAll": "Toutes les notions sont solides : voir le diagnostic",
   "an.chip": "3 étapes faites · à ancrer", "an.pct": "Maîtrise {p} % · {s}/{n} notions solides",
   "an.done": "Les 3 étapes sont faites : le gardien est vaincu. La maîtrise ({p} %, {s}/{n} notions solides) se gagne maintenant dans le temps.",
