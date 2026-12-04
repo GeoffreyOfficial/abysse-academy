@@ -15941,7 +15941,7 @@ AA.content.mixEN = (id, q, ch, e) => {
   const AA = window.AA, u = AA.u, t = AA.t, G = AA.game, C = AA.content, fx = AA.fx;
 
   /* ---------- Premier lancement (2.40.0 : 5 écrans de réglages, rien d'obligatoire à comprendre) ---------- */
-  AA.view("welcome", {
+  const Welcome = AA.view("welcome", {
     immersive: true, depth: 0,
     guard: () => !AA.S.profile.onboarded, fallback: "home",
     render(el) {
@@ -15995,17 +15995,19 @@ AA.content.mixEN = (id, q, ch, e) => {
       const nextLang = AA.LANGS[(AA.LANGS.findIndex(l => l.id === AA.i18n.lang) + 1) % AA.LANGS.length];
       const flag = AA.LANGS.length > 1 && id !== "lang" ? `<button class="onb-flag" id="oflag" lang="${nextLang.id}" aria-label="${u.esc(nextLang.name)}" title="${u.esc(nextLang.name)}"><span class="fl" aria-hidden="true">${nextLang.short}</span> ${u.esc(nextLang.name)}</button>` : "";
       el.innerHTML = `<section class="onb">${flag}${h}${o.step ? `<button class="linkbtn" id="oback">${t("nav.back")}</button>` : ""}</section>`;
+      /* Un choix (niveau, objectif, rythme, thème) ne change que cet écran : on le redessine sur place, sans nouvel écran ni animation d'entrée (pas de flash). */
+      const again = () => { const y = window.scrollY; Welcome.render(el); window.scrollTo(0, y); };
       const save = () => { const n = u.$("#oname"); if (n) o.name = n.value.trim(); const e = u.$("#oexam"); if (e) o.exam = e.value; const pl = u.$("#oplace"); if (pl) o.place = pl.checked; };
       /* Langue : changer recharge l'appli (les contenus se chargent à part) ; garder la langue affichée suffit à continuer. */
       const switchLang = l => { save(); try { sessionStorage.setItem("aa.onb", JSON.stringify(o)); } catch (e) { /* ignoré */ } AA.i18n.choose(l); };
       u.$$("[data-lang]", el).forEach(b => b.onclick = () => { fx.sfx.tap(); if (b.dataset.lang !== AA.i18n.lang) switchLang(b.dataset.lang); });
       const of = u.$("#oflag"); if (of) of.onclick = () => { fx.sfx.tap(); switchLang(nextLang.id); };
-      u.$$("[data-lv]", el).forEach(b => b.onclick = () => { o.lv = b.dataset.lv; fx.sfx.tap(); AA.router.refresh(); });
-      AA.pathView.wireExtras(o, () => AA.router.refresh());
-      u.$$("[data-dives]", el).forEach(b => b.onclick = () => { o.dives = +b.dataset.dives; fx.sfx.tap(); AA.router.refresh(); });
-      u.$$("[data-goal]", el).forEach(b => b.onclick = () => { save(); o.goal = b.dataset.goal; fx.sfx.tap(); AA.router.refresh(); });
-      u.$$("[data-daily]", el).forEach(b => b.onclick = () => { o.daily = +b.dataset.daily; fx.sfx.tap(); AA.router.refresh(); });
-      u.$$("[data-theme]", el).forEach(b => b.onclick = () => { o.theme = b.dataset.theme; AA.S.profile.theme = o.theme; AA.ui.applyTheme(); fx.sfx.tap(); AA.router.refresh(); });
+      u.$$("[data-lv]", el).forEach(b => b.onclick = () => { o.lv = b.dataset.lv; fx.sfx.tap(); again(); });
+      AA.pathView.wireExtras(o, again);
+      u.$$("[data-dives]", el).forEach(b => b.onclick = () => { o.dives = +b.dataset.dives; fx.sfx.tap(); again(); });
+      u.$$("[data-goal]", el).forEach(b => b.onclick = () => { save(); o.goal = b.dataset.goal; fx.sfx.tap(); again(); });
+      u.$$("[data-daily]", el).forEach(b => b.onclick = () => { o.daily = +b.dataset.daily; fx.sfx.tap(); again(); });
+      u.$$("[data-theme]", el).forEach(b => b.onclick = () => { o.theme = b.dataset.theme; AA.S.profile.theme = o.theme; AA.ui.applyTheme(); fx.sfx.tap(); again(); });
       const ob = u.$("#oback"); if (ob) ob.onclick = () => { save(); o.step--; AA.router.refresh(); };
       const n = u.$("#oname"); if (n) { n.focus(); n.onkeydown = e => { if (e.key === "Enter") u.$("#onext").click(); }; }
       u.$("#onext").onclick = () => {

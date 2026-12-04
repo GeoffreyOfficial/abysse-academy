@@ -37,6 +37,14 @@ let fails = 0; const ok = (c, m) => { if (c) console.log("  ✓ " + m); else { f
     await p.waitForSelector(".onb-langs");
     ok(true, "retour jusqu'à l'écran de langue possible");
     await p.click('[data-lang="fr"]'); await p.waitForSelector(".onb-langs");
+    /* choix de niveau : même conteneur, pas de nouvel écran (pas de flash) */
+    await p.click("#onext"); await p.click("#onext"); await p.fill("#oname", "Zoé"); await p.click("#onext");
+    await p.waitForSelector("[data-lv]");
+    await p.evaluate(() => { window.__v = document.getElementById("view"); window.__h = location.hash; });
+    const lvs = await p.$$("[data-lv]");
+    for (const b of lvs.slice(0, 3)) { await p.evaluate(() => 0); await (await p.$$("[data-lv]"))[lvs.indexOf(b)].click(); }
+    ok(await p.evaluate(() => window.__v === document.getElementById("view")), "choix de niveau : l'écran n'est pas reconstruit");
+    ok(await p.evaluate(() => document.querySelectorAll("[data-lv][aria-pressed=true]").length === 1), "un seul niveau sélectionné");
     ok(await p.evaluate(() => AA.i18n.lang) === "fr", "retour en français");
   } finally { await b.close(); server.close(); }
   ok(!errs.length, "aucune erreur JS " + errs.join("|"));
