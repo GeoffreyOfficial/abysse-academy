@@ -28,6 +28,13 @@ HEAD = """<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Abysse Academy</title>
 <meta name="description" content="Apprendre la plongée en jouant : cours, quiz, révisions espacées. N2, PA20, RIFAP, initiateur.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abysse Academy">
+<meta property="og:title" content="Abysse Academy : apprendre la plongée en jouant">
+<meta property="og:description" content="Cours, quiz, révisions espacées, aventures et combats de boss. N2, PA20, RIFAP, initiateur, apnée. Gratuit, hors ligne, sans compte.">
+<meta property="og:image" content="https://geoffreyofficial.github.io/abysse-academy/store/graphique/presentation-1024x500-fr.png">
+<meta property="og:url" content="https://geoffreyofficial.github.io/abysse-academy/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050E1A">
 <meta name="color-scheme" content="dark light">
 <meta name="apple-mobile-web-app-capable" content="yes">
