@@ -95,6 +95,8 @@ js = js.replace("window.AA={BUNDLED:true};\n", "window.AA={BUNDLED:true};\n" + l
 # Photos de faune et flore (2.25) : incluses dans la version un seul fichier.
 fau = {p.stem: "data:image/webp;base64," + base64.b64encode(p.read_bytes()).decode() for p in sorted((ROOT / "assets/faune").glob("*.webp"))}
 if fau: js = js.replace("window.AA={BUNDLED:true};\n", "window.AA={BUNDLED:true};\n/* assets/faune */\nwindow.AA.FAUNE_IMG=" + json.dumps(fau, separators=(",", ":")) + ";\n", 1)
+sig = {p.stem: "data:image/webp;base64," + base64.b64encode(p.read_bytes()).decode() for p in sorted((ROOT / "assets/signes").glob("*.webp"))}
+if sig: js = js.replace("window.AA={BUNDLED:true};\n", "window.AA={BUNDLED:true};\n/* assets/signes */\nwindow.AA.SIGNES_IMG=" + json.dumps(sig, separators=(",", ":")) + ";\n", 1)
 single = HEAD.format(links="", styles=f"<style>\n{css}</style>", scripts=f"<script>\n{js}\n</script>")
 p = write("dist/abysse-academy.html", single)
 # 4. dist/artifact.html : même contenu, sans squelette (la page claude.ai fournit doctype, head, body)

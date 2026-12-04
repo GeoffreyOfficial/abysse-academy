@@ -56,6 +56,21 @@ Licences : [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (attributio
 Les licences exactes sont celles indiquées par iNaturalist pour chaque photo ;
 la colonne « Source » permet de les revérifier.
 
+
+## Dessins des signes de plongée (dossier `assets/signes/`)
+
+Dessins de Pbsouthwood publiés sur [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Dive_hand_signals)
+sous licence [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).
+Ils ont été redimensionnés (560 px) et convertis en WebP ; aucune autre modification.
+L'attribution s'affiche aussi sous chaque image dans l'appli. La licence est celle
+des dessins (partage dans les mêmes conditions), pas du reste de l'appli.
+
+| Signe | Fichier source | Auteur | Licence |
+|---|---|---|---|
+| « Ça va » | [Dive hand signal OK 1.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_OK_1.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « On descend » | [Dive hand signal Descend.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Descend.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Réserve » | [Dive hand signal Reserve.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Reserve.png) | Pbsouthwood | CC BY-SA 3.0 |
+
 ## 2. Polices de caractères (dossier `assets/fonts/`)
 
 Polices auto-hébergées, sous licence [SIL Open Font License 1.1](LICENSES/OFL-1.1.txt)

@@ -279,3 +279,7 @@ a.tu-mod.pg-unread:hover{border-color:var(--primary)}
 .sg-grid-fig svg g{transform-box:view-box}
 /* Signes : images fixes, aucune animation (les gestes doivent se lire sans mouvement) */
 @media (prefers-reduced-motion:reduce){.sg-grid-fig *{animation:none!important}}
+.diagram .sg-card .sg-photo{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:14px;background:#aedde9;object-fit:cover}
+.sg-card.open .sg-photo{max-width:min(100%,320px)}
+.sg-cred{font-size:var(--fs-xs);color:var(--muted);line-height:1.4}
+.sg-cred a{color:inherit;text-decoration:underline}

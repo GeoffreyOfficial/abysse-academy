@@ -105,8 +105,11 @@
   };
   const arrow = (d, cls) => `<path class="${cls || ""}" d="${d}" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7" opacity=".95"/>`;
   const head3 = d => `<path d="${d}" fill="none" stroke="#ffd166" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const card = (id, label, meaning, how, ans, svg) => `<div class="sg-card" id="sgc-${id}" role="button" tabindex="0" aria-expanded="false">${scene(svg, { label: label + " : " + meaning, surface: id === "surface" })}
-    <span class="sg-t">${esc(meaning).replace(/«\s/, "«" + NB).replace(/\s»/, NB + "»")}</span><span class="sg-more"><span class="sg-how">${esc(how)}</span><span class="sg-ans">→ ${esc(ans)}</span></span></div>`;
+  /* Images officielles libres (Wikimedia Commons, Pbsouthwood, CC BY-SA 3.0) : dossier assets/signes/, voir THIRD-PARTY.md. */
+  const OFF = { ok: "OK_1", descend: "Descend", reserve: "Reserve" };
+  const sgImg = id => (AA.SIGNES_IMG && AA.SIGNES_IMG[id]) || "assets/signes/" + id + ".webp";
+  const card = (id, label, meaning, how, ans, svg) => `<div class="sg-card" id="sgc-${id}" role="button" tabindex="0" aria-expanded="false">${OFF[id] ? `<img class="sg-photo" src="${sgImg(id)}" width="560" height="560" alt="${esc(label + " : " + meaning)}" loading="lazy" decoding="async">` : scene(svg, { label: label + " : " + meaning, surface: id === "surface" })}
+    <span class="sg-t">${esc(meaning).replace(/«\s/, "«" + NB).replace(/\s»/, NB + "»")}</span><span class="sg-more"><span class="sg-how">${esc(how)}</span><span class="sg-ans">→ ${esc(ans)}</span>${OFF[id] ? `<span class="sg-cred">Dessin : <a href="https://commons.wikimedia.org/wiki/File:Dive_hand_signal_${OFF[id]}.png" target="_blank" rel="noopener">Pbsouthwood</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>, Wikimedia Commons</span>` : ""}</span></div>`;
   const SHL = [56, 126], SR = [144, 126], HS = .68;
 
   C.addDiagrams({
