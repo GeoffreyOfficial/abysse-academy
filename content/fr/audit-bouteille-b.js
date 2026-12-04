@@ -160,4 +160,225 @@
     ["Tu plonges en lac avec un ordinateur réglé sur eau de mer. Ta profondeur réelle est…", "Un peu supérieure à l’affichage (≈ 3 %)", [["Inférieure à celle qu’affiche l’appareil", "L’eau douce est moins dense : pour une même pression, tu es plus profond."], ["Rigoureusement égale à l’affichage", "Il y a un petit écart."], ["Supérieure de 20 % à l’affichage", "L’écart est de l’ordre de 3 %."]], "Il mesure la pression ; règle eau douce/eau de mer."],
     ["En mode « gauge » (profondimètre), ton ordinateur…", "Ne calcule plus la décompression : simple profondimètre", [["Calcule avec un modèle de décompression plus prudent", "Aucun calcul de ce type n’est fait en mode gauge."], ["Ajoute automatiquement 3 min de palier à chaque plongée", "Rien n’est ajouté."], ["Ne mémorise que ta consommation d’air et ta durée", "Il ne gère pas l’air."]], "Mode gauge : tu gères la décompression avec des tables."]
   ]);
+  /* ---------- Schémas ---------- */
+  const D = C.dgb;
+  C.addDiagrams({
+    /* Pression absolue en mer : barres, et part de la hausse à chaque palier de 10 m. */
+    "b-pression-rapport": () => {
+      const P = [1, 2, 3, 4, 5], lab = ["", "+100 % : ×2", "+50 % : ×1,5", "+33 % : ×1,33", "+25 % : ×1,25"];
+      const rows = P.map((p, i) => { const y = 12 + i * 38;
+        return `<g class="an-step" style="--i:${i}"><text x="6" y="${y + 20}" class="d-strong">${i * 10} m</text>
+        <rect x="56" y="${y}" width="${p * 64}" height="28" rx="8" class="${i === 1 ? "d-gold" : "d-pri"}"/>
+        <text x="${p * 64 + 64}" y="${y + 19}" class="d-strong">${p} bar</text>
+        ${lab[i] ? `<text x="64" y="${y + 19}" class="t-on">${lab[i]}</text>` : ""}</g>`; }).join("");
+      return `<figure class="diagram anim"><svg viewBox="0 0 440 210" style="min-width:0" role="img" aria-label="Pression absolue de 0 à 40 m et hausse relative à chaque palier de 10 m">${rows}</svg><figcaption>Chaque tranche de 10 m ajoute 1 bar, mais de moins en moins en proportion : c’est entre 0 et 10 m que la pression double, donc que les volumes d’air varient le plus.</figcaption></figure>`;
+    },
+    /* Un litre d'air de surface descend : son volume fond (Mariotte). */
+    "b-mariotte-bulle": () => {
+      const pts = [[0, 1, "1 L"], [10, 2, "0,5 L"], [20, 3, "0,33 L"], [30, 4, "0,25 L"], [40, 5, "0,2 L"]];
+      const body = pts.map(([d, p, v], i) => { const cx = 48 + i * 86, r = (32 / Math.sqrt(p)).toFixed(1);
+        return `<g class="an-step" style="--i:${i}"><circle cx="${cx}" cy="58" r="${r}" class="${i === 0 ? "d-pri" : "d-acc"}" fill-opacity=".85"/>
+        <text x="${cx}" y="62" class="t-on" text-anchor="middle">${v}</text>
+        <text x="${cx}" y="112" class="d-strong" text-anchor="middle">${d} m</text><text x="${cx}" y="128" class="d-text" text-anchor="middle">${p} bar</text></g>`; }).join("");
+      return `<figure class="diagram anim"><svg viewBox="0 0 440 140" style="min-width:0" role="img" aria-label="Volume d’un litre d’air de surface selon la profondeur">${body}</svg><figcaption>Un litre d’air pris en surface : 0,5 L à 10 m, 0,33 L à 20 m, 0,25 L à 30 m. Dans l’autre sens, tout litre d’air du gilet double entre 10 m et la surface.</figcaption></figure>`;
+    },
+    "b-archi-instable": () => D.flow([
+      ["Tu descends de quelques mètres", "Sans corriger, la pression augmente."],
+      ["L’air se comprime", "Gilet, combinaison et poumons perdent du volume (Mariotte)."],
+      ["La poussée diminue", "Moins de volume déplacé, donc moins de poussée (Archimède)."],
+      ["Tu deviens plus lourd", "Tu descends plus vite : la boucle s’emballe. À la remontée, c’est le même mécanisme en sens inverse."],
+      ["Ta parade : les petites touches", "On corrige tôt, d’un peu d’air ou d’un peu de purge, avant que ça parte."]
+    ], "L’équilibre sous l’eau est instable : sans correction, l’écart s’amplifie."),
+    "b-deco-successive": () => D.flow([
+      ["Lettre de sortie de la 1re plongée", "Prise sur la table, d’après la profondeur et la durée."],
+      ["Intervalle en surface", "De 15 min à 12 h : plongée successive. Moins de 15 min : consécutive. Plus de 12 h : plongée simple."],
+      ["Azote résiduel", "Lettre + intervalle : ce qu’il reste d’azote dans ton corps."],
+      ["Majoration", "Azote résiduel + profondeur de la 2e plongée : des minutes à ajouter."],
+      ["Durée fictive, puis paliers", "Durée réelle + majoration, lue à la profondeur de la 2e plongée."]
+    ], "Plongée successive avec la table : toujours dans cet ordre. Aucune valeur n’est donnée ici : utilise la table officielle."),
+    "b-pa20-demitour": () => D.flow([
+      ["Chacun annonce son air de départ", "Exemple : A 200 bar, B 170 bar. Réserve de 50 bar pour tous."],
+      ["On calcule sur le plus bas", "B : 170 − 50 = 120 bar utilisables ; la moitié, 60 bar, se consomme avant le demi-tour."],
+      ["Pression de demi-tour", "170 − 60 = 110 bar. C’est B qui l’annonce : tout le monde fait demi-tour à ce moment-là."],
+      ["On rentre avec la réserve intacte", "Le retour, les paliers et l’imprévu se font sur l’air restant."]
+    ], "Demi-tour d’une palanquée autonome : c’est le plongeur qui a le moins d’air qui fixe la pression.")
+  });
+
+  /* ---------- Cours : compléments (C.enrich : le texte survit à la traduction) ---------- */
+  const chk = t => `<div class="callout check"><span class="eyebrow">À faire valider avec ton moniteur</span>${t}</div>`;
+  const ex = (t, b) => `<div class="callout ex"><span class="eyebrow">${t}</span>${b}</div>`;
+  const trap = b => `<div class="callout trap"><span class="eyebrow">Piège d’examen</span>${b}</div>`;
+
+  C.enrich("pression", {
+    approfondir: `<h3>Lire le rapport de pression d’un coup d’œil</h3>
+      <figure data-diagram="b-pression-rapport"></figure>
+      <h3>Dans les deux sens : de la profondeur à la pression, et inversement</h3>
+      <p>Retire toujours l’atmosphère avant de convertir en mètres : <b>profondeur (m) = (P abs − 1) × 10</b> en mer.</p>
+      ${ex("Exemple chiffré · à l’envers", "Le capteur de ton ordinateur mesure 4,5 bar au total. P hydro = 4,5 − 1 = 3,5 bar, soit <b>35 m</b>. Et 5,7 bar au total correspondent à 4,7 bar d’eau, donc 47 m.")}
+      <h3>Ce que respire vraiment ton détendeur</h3>
+      <p>Le 2e étage délivre l’air à la <b>pression ambiante</b> : à 20 m en mer, tu inspires de l’air à <b>3 bar absolus</b>, quelle que soit la pression (haute ou moyenne) en amont. C’est pour cela que ton corps reçoit trois fois plus de molécules à chaque inspiration.</p>
+      ${trap("Pour doubler la pression subie à 10 m (2 bar), il faut atteindre 4 bar, soit 30 m. Le double de la profondeur n’est pas le double de la pression.")}`,
+    memo: [["Aller-retour", "Profondeur → pression : P abs = 1 + prof/10. Pression → profondeur : (P abs − 1) × 10."]]
+  });
+
+  C.enrich("mariotte", {
+    approfondir: `<h3>Un litre d’air qui descend</h3>
+      <figure data-diagram="b-mariotte-bulle"></figure>
+      <h3>Trois chiffres à savoir refaire de tête</h3>
+      <ul><li>Un masque de 200 mL d’air en surface n’en contient plus que <b>50 mL à 30 m</b> (÷ 4) : c’est le placage de masque, d’où le souffle par le nez.</li>
+      <li>Tu inspires 6 L à 10 m et tu remontes en bloquant : <b>12 L</b> en surface, bien plus que tes poumons ne peuvent contenir. C’est la surpression pulmonaire, et elle se produit même sur quelques mètres.</li>
+      <li>Deux plongeurs de 20 L/min qui se partagent un bloc à 20 m consomment 2 × 20 × 3 = <b>120 L/min</b>.</li></ul>
+      ${ex("Exemple chiffré · le palier", "Palier de 5 min à 3 m (pression absolue 1,3 bar), consommation de surface 20 L/min : 20 × 1,3 = 26 L/min, soit <b>130 L</b> pour le palier. Faible, mais pas nul : la réserve est là pour ça.")}
+      ${ex("Exemple chiffré · pression restante", "Bloc de 15 L gonflé à 180 bar, 2 250 L consommés : 2 250 ÷ 15 = 150 bar consommés, il reste <b>30 bar</b>. Ne confonds pas pression consommée et pression restante.")}`,
+    memo: [["Consommation", "À effort égal, conso au fond = conso de surface × pression absolue. Le partage d’air double encore le débit."]]
+  });
+
+  C.enrich("archimede", {
+    approfondir: `<h3>L’équilibre est instable</h3>
+      <figure data-diagram="b-archi-instable"></figure>
+      <p>C’est pourquoi on gonfle et on purge le gilet <b>par petites touches</b>, et pourquoi la combinaison ou le gilet de quelques litres suffisent à te faire monter ou descendre.</p>
+      <h3>Ce qui change la poussée, et ce qui ne la change pas</h3>
+      <ul><li>Un <b>solide rigide</b> (un bloc plein, une ancre) déplace le même volume à toute profondeur : sa poussée ne change pas.</li>
+      <li>Seuls les <b>gaz</b> (poumons, gilet, néoprène) changent de volume avec la pression, donc de poussée.</li>
+      <li>3 L d’air ajoutés au gilet déplacent 3 L d’eau de mer : <b>≈ 3 kg</b> de poussée en plus, même si l’air ne pèse presque rien.</li></ul>
+      ${ex("Exemple chiffré · eau douce", "Plongeur de 80 kg pour 82 L. En lac : 82 − 80 = <b>2 kg</b> de lest. En mer : 82 × 1,03 = 84,5, donc ≈ 4,5 kg.")}
+      <h3>Tester son lestage</h3>
+      <p>En surface, bloc proche de la réserve (≈ 50 bar), gilet vide, poumons à mi-volume : tu dois flotter les <b>yeux au niveau de l’eau</b>. Si tu coules, tu es sur-lesté ; si tu émerges jusqu’aux épaules, tu es sous-lesté et tu auras du mal à tenir ton palier.</p>`,
+    memo: [["Instabilité", "Plus profond : l’air se comprime, la poussée baisse, tu t’alourdis, donc tu descends plus. Petites touches !"]]
+  });
+
+  C.enrich("dalton", {
+    approfondir: `<h3>Les pressions partielles de l’air, de 0 à 60 m</h3>
+      <div class="tbl"><table><thead><tr><th>Profondeur</th><th>P abs</th><th>Pp O₂ (21 %)</th><th>Pp N₂ (79 %)</th></tr></thead><tbody>
+      <tr><td>0 m</td><td>1 bar</td><td>0,21 bar</td><td>0,79 bar</td></tr>
+      <tr><td>20 m</td><td>3 bar</td><td>0,63 bar</td><td>2,4 bar</td></tr>
+      <tr><td>30 m</td><td>4 bar</td><td>0,84 bar</td><td>3,2 bar</td></tr>
+      <tr><td>40 m</td><td>5 bar</td><td>1,05 bar</td><td>3,95 bar</td></tr>
+      <tr><td>60 m</td><td>7 bar</td><td>1,47 bar</td><td>5,5 bar</td></tr></tbody></table></div>
+      <p>À 60 m la Pp O₂ reste sous 1,6 bar : ce n’est pas l’oxygène qui te limite, c’est la narcose. L’hyperoxie à l’air n’apparaît que vers 66 m.</p>
+      ${ex("Exemple chiffré · air appauvri", "Un air à 10 % d’O₂ donne, en surface, Pp O₂ = 1 × 0,10 = <b>0,1 bar</b> : sous le seuil d’hypoxie (≈ 0,17 bar). La loi de Dalton marche dans les deux sens : un air riche est toxique en profondeur, un air pauvre l’est même en surface.")}
+      ${ex("Exemple chiffré · tissu de période 10 min", "Après 1, 2, 3, 4 périodes (10, 20, 30, 40 min) : 50 %, 75 %, <b>87,5 %</b>, 93,75 % de chargement. Un tissu saturé n’absorbe plus rien : rester plus longtemps n’ajoute pas d’azote, mais rendra la désaturation plus longue.")}
+      ${trap("Le pourcentage d’un gaz dans l’air ne change jamais avec la profondeur (21 % / 79 %). Ce qui est multiplié, c’est la pression partielle.")}`,
+    memo: [["Deux toxicités de l’O₂", "Paul Bert : Pp élevée, court terme, nerveux. Lorrain Smith : durée, poumons."]]
+  });
+
+  C.enrich("physio", {
+    approfondir: `<h3>Respirer efficacement</h3>
+      <p>À chaque inspiration, une partie de l’air reste dans les voies aériennes (trachée, bronches) : c’est l’<b>espace mort</b>, qui n’échange rien avec le sang. Respirer par petites inspirations rapides renouvelle surtout cet air-là, pas celui des alvéoles. Mieux vaut respirer <b>ample et lent</b>, avec une expiration complète.</p>
+      <h3>Pourquoi l’on a envie d’uriner en plongée</h3>
+      <p>L’immersion repousse du sang vers le thorax : le corps élimine de l’eau (<b>diurèse d’immersion</b>). Résultat : une déshydratation possible, un des facteurs de l’ADD. On boit de l’eau avant et après la plongée.</p>
+      <h3>Le filtre pulmonaire</h3>
+      <p>Les petites bulles formées après la plongée circulent dans les veines et sont normalement <b>arrêtées dans les capillaires des poumons</b>, puis évacuées à l’expiration. Un foramen ovale perméable permet à certaines de contourner ce filtre.</p>
+      <h3>Après une expiration maximale</h3>
+      <p>Il reste toujours environ 1 à 1,5 L d’air : le volume résiduel. Le tympan, à la descente, est <b>repoussé vers l’oreille moyenne</b> tant qu’on n’a pas fait passer d’air par la trompe d’Eustache.</p>
+      ${trap("Valsalva fort à la remontée : jamais. Si un vertige apparaît à la remontée, on s’arrête, on se stabilise et on redescend un peu si besoin.")}`,
+    memo: [["Espace mort", "Respirer ample et lent : l’air frais doit atteindre les alvéoles."]]
+  });
+
+  C.enrich("accidents", {
+    approfondir: `<h3>L’œdème pulmonaire d’immersion</h3>
+      <p>Eau froide, effort, parfois chez un plongeur d’âge mûr ou hypertendu : essoufflement inhabituel, toux, <b>crachats mousseux ou rosés</b>, oppression. Du liquide passe dans les alvéoles. On met le plongeur hors de l’eau, assis, sous <b>oxygène</b>, et on alerte. C’est un accident de l’immersion (froid, effort), pas de la décompression, même si la conduite à tenir est la même au début.</p>
+      <h3>Ce qui aide ou aggrave après la plongée</h3>
+      <ul><li><b>Aide</b> : se reposer, boire de l’eau, rester au calme, surveiller son état.</li>
+      <li><b>Aggrave</b> : effort intense, apnée profonde, avion ou montagne trop tôt, alcool (déshydratation).</li></ul>
+      <h3>Pourquoi l’oxygène pur</h3>
+      <p>Il remplace l’azote de l’air par de l’oxygène : le gradient d’élimination de l’azote augmente et les tissus sont mieux oxygénés. Il ne dissout pas les bulles d’un coup et ne remplace pas le caisson, d’où l’alerte immédiate.</p>
+      <h3>Douleur dentaire, sinus, sang au nez</h3>
+      <p>Une dent qui fait mal à la remontée trahit souvent une bulle d’air sous un plombage ou une carie. Un front douloureux avec du sang au nez évoque les <b>sinus</b>. Une narcose, elle, est un accident toxique (Dalton), l’ADD un accident biophysique (Henry) et les barotraumatismes des accidents mécaniques (Mariotte).</p>
+      <h3>Un plongeur qui grelotte</h3>
+      <p>On le sort du vent, on le sèche, on le couvre, on lui donne une boisson chaude et sucrée, sans alcool. On évite la friction énergique et la douche brûlante.</p>
+      ${chk("Le protocole de ton club (oxygène, boisson, surveillance) et l’aspirine éventuelle.")}`,
+    memo: [["Trois familles", "Mécanique (Mariotte), toxique (Dalton), biophysique (Henry)."]]
+  });
+
+  C.enrich("deco", {
+    approfondir: `<h3>Plongée successive, étape par étape</h3>
+      <figure data-diagram="b-deco-successive"></figure>
+      <h3>Lire la durée et la profondeur sans se tromper</h3>
+      <ul><li><b>Durée de plongée</b> : de la surface au départ du fond, sans les paliers. Exemple : départ de la surface à 10 h 00, départ du fond à 10 h 32 : <b>32 min</b>.</li>
+      <li><b>Profondeur exacte</b> : si tu es à 20 m exactement, tu lis la ligne 20 m ; on ne monte à la ligne suivante que si la profondeur est dépassée. Jamais d’interpolation.</li>
+      <li><b>Plus l’intervalle en surface est long</b>, plus l’azote résiduel et la majoration diminuent. Au-delà de 12 h, c’est une plongée simple.</li></ul>
+      ${ex("Exemple fictif · DTR", "Fond → 6 m : 2 min ; palier 6 m : 2 min ; 6 → 3 m : 0,5 min ; palier 3 m : 5 min ; 3 m → surface : 0,5 min. DTR = 2 + 2 + 0,5 + 5 + 0,5 = <b>10 min</b>. Valeurs inventées pour la méthode : utilise ta table officielle.")}
+      <h3>Pourquoi 6 m/min près de la surface</h3>
+      <p>Entre 10 m et la surface la pression est divisée par 2 : c’est le plus fort changement relatif, donc la remontée la plus douce.</p>
+      <h3>Palier de sécurité</h3>
+      <p>Même sans palier imposé, on s’arrête quelques minutes vers 3 à 5 m. C’est une marge, pas une obligation de table.</p>
+      ${chk("La procédure de remontée rapide quand tu es en surface depuis plus de 3 minutes (pas de réimmersion, prévenir le DP, surveillance, pas de nouvelle plongée) : à confirmer sur la table et les consignes de ton club.")}`,
+    memo: [["Durée de plongée", "Surface → départ du fond. Les paliers ne comptent pas."]]
+  });
+
+  C.enrich("materiel", {
+    approfondir: `<h3>Marquages et contrôles du bloc</h3>
+      <p>La <b>pression d’épreuve</b> gravée sur l’ogive est supérieure à la pression de service : c’est la pression du test, pas celle du remplissage. Un bloc dont la date de requalification ou de TIV est dépassée ne se gonfle pas et ne s’utilise pas tant qu’il n’est pas contrôlé.</p>
+      <h3>Petites pannes, bons réflexes</h3>
+      <ul><li><b>Gilet qui gonfle sans arrêt</b> : on débranche le flexible de l’inflateur et on purge ; on ne bloque pas sa respiration.</li>
+      <li><b>Purger le gilet à la remontée</b> : tête vers le haut, inflateur levé, car l’air monte vers le point le plus haut.</li>
+      <li><b>Rinçage</b> : on n’appuie pas sur le bouton du 2e étage tant que le détendeur n’est pas sous pression, sinon l’eau entre dans le circuit.</li>
+      <li><b>Eau très froide</b> : on évite de faire respirer longuement le détendeur hors de l’eau, car la détente d’un air sec refroidit déjà le mécanisme.</li></ul>
+      <h3>L’octopus et le lest</h3>
+      <p>L’octopus se place dans le triangle <b>menton-poitrine</b>, visible. Le lest se largue <b>d’une main</b>, sans qu’une autre sangle gêne. La combinaison humide isole grâce aux bulles de gaz du néoprène et à la fine couche d’eau qu’elle retient, mais le néoprène s’écrase en profondeur.</p>
+      ${chk("Fréquences de TIV et de requalification, matériel d’autonomie exigé par ton club.")}`,
+    memo: [["Octopus", "Dans le triangle menton-poitrine. Lest largable d’une main."]]
+  });
+
+  C.enrich("regles", {
+    approfondir: `<h3>Qui décide, qui peut arrêter</h3>
+      <ul><li>Le <b>DP</b> a le dernier mot : s’il annule la sortie ou change tes paramètres, tu t’y tiens, même si tu te sens prêt.</li>
+      <li>Tout membre d’une palanquée autonome peut interrompre la plongée à tout moment ; toute la palanquée remonte.</li>
+      <li>Le N2 plonge en <b>palanquée</b>, jamais seul : en autonomie PA20, la limite est 20 m ; plus profond, il faut un guide.</li></ul>
+      <h3>La fiche de sécurité, à quoi ça sert</h3>
+      <p>Elle note les palanquées, leurs paramètres et les <b>heures d’immersion et de sortie</b> pour savoir qui est à l’eau et déclencher les secours en cas de retard.</p>
+      <h3>Papiers, assurance, santé</h3>
+      <ul><li>La licence apporte une assurance de <b>responsabilité civile</b> (les dommages causés aux autres) ; une assurance individuelle accident complémentaire est conseillée pour tes propres blessures.</li>
+      <li>Le brevet de N2 est acquis ; la licence et le certificat médical se renouvellent.</li>
+      <li>Nouveau médicament, maladie, fatigue : on demande l’avis d’un médecin avant de plonger.</li>
+      <li>Si une consigne de ton club est plus stricte que le minimum réglementaire, on applique la plus stricte.</li></ul>
+      ${chk("Profondeurs d’autonomie et d’encadré, durée de validité du certificat médical, matériel exigé : texte en vigueur cette saison.")}`,
+    memo: [["Règle d’or", "On applique la règle la plus stricte entre le texte, la FFESSM et le club."]]
+  });
+
+  C.enrich("pa20", {
+    approfondir: `<h3>Calculer le demi-tour à plusieurs</h3>
+      <figure data-diagram="b-pa20-demitour"></figure>
+      <h3>S’orienter : le cap retour</h3>
+      <p>Le cap du retour est le cap de l’aller <b>± 180°</b>. Aller au 300°, retour au 300 − 180 = <b>120°</b>. Aller au 90°, retour au 270°.</p>
+      <h3>Consommer à deux</h3>
+      ${ex("Exemple chiffré · l’air à deux", "Bloc de 12 L, deux plongeurs de 20 L/min à une pression moyenne de 2,5 bar : 2 × 20 × 2,5 = 100 L/min, soit 100 ÷ 12 ≈ <b>8,3 bar par minute</b>. Un plongeur seul n’en consommerait que ≈ 4,2.")}
+      ${ex("Exemple chiffré · consommation d’un binôme", "Ton binôme respire 30 L/min en surface : à 20 m il consomme 30 × 3 = 90 L/min. Avec 1 800 L utilisables, il tient 1 800 ÷ 90 = <b>20 min</b>.")}
+      <h3>Quelques décisions de palanquée</h3>
+      <ul><li><b>Perdu ton binôme, en surface sans le voir</b> : tu gonfles le gilet, tu te signales au bateau, tu attends en surface, tu ne redescends pas.</li>
+      <li><b>Un équipier a froid</b>, même avec beaucoup d’air : la plongée s’arrête, le premier critère atteint décide.</li>
+      <li><b>Un binôme veut dépasser la limite du DP</b> : tu refuses, la limite du DP prime.</li>
+      <li><b>Parachute de palier</b> : on est stabilisé, dévidoir libre, sans s’y attacher.</li></ul>`,
+    memo: [["Demi-tour", "On calcule sur le plongeur qui a le moins d’air : (départ − réserve) ÷ 2."]]
+  });
+
+  C.enrich("environnement", {
+    approfondir: `<h3>Thermocline, marée, houle : décider avec la météo</h3>
+      <ul><li><b>Thermocline</b> : en la traversant, la température chute brusquement. Le froid fait consommer plus d’air et favorise l’essoufflement : tu surveilles ton manomètre et ton binôme.</li>
+      <li><b>Étale</b> : sur un site à courant, on plonge à l’étale (pleine ou basse mer), quand le courant est minimal.</li>
+      <li><b>Coefficient</b> : un coefficient élevé (par exemple 105) annonce un grand marnage et des courants plus forts.</li>
+      <li><b>Houle et orientation</b> : à vent et houle égaux, on choisit le site abrité plutôt que le site exposé.</li></ul>
+      ${ex("Exemple chiffré · douzièmes", "Marnage de 9 m. Après 2 h de marée montante : (1 + 2) ÷ 12 × 9 = <b>2,25 m</b>. La mer ne monte pas de 1/3 en 2 h : la 3e heure est la plus rapide.")}
+      <h3>Pourquoi l’eau refroidit plus que l’air</h3>
+      <p>L’eau évacue la chaleur du corps bien plus vite que l’air à la même température : on se refroidit même dans une eau « bonne ».</p>
+      <h3>Piqûres de méduse</h3>
+      <p>On rince à l’eau de mer sans frotter, on retire les filaments sans les frotter, on ne se sert pas d’eau douce, et on demande un avis médical si la douleur ou la réaction persiste.</p>
+      ${chk("Le geste de premiers secours après une piqûre de méduse, adapté à la faune de ta région.")}`,
+    memo: [["Étale", "Courant minimal autour de la pleine et de la basse mer : le bon moment pour plonger sur un site à courant."]]
+  });
+
+  C.enrich("n2-ordi", {
+    approfondir: `<h3>Les mots de l’écran qui piègent</h3>
+      <ul><li><b>Plafond</b> (ceiling) : la profondeur au-dessus de laquelle tu ne dois pas remonter tant que le palier n’est pas fini. À 4 m avec un plafond à 6 m, tu redescends à 6 m.</li>
+      <li><b>Mode gauge</b> : l’ordinateur ne calcule plus la décompression, c’est un profondimètre-chronomètre. Tu gères alors avec des tables.</li>
+      <li><b>Eau douce ou eau de mer</b> : il mesure une pression. En lac avec un réglage « eau de mer », il affiche une profondeur un peu plus faible que la réelle (≈ 3 %).</li>
+      <li><b>Altitude</b> : si tu oublies le mode altitude, il sous-estime la décompression à faire.</li></ul>
+      <h3>Avant et pendant plusieurs jours</h3>
+      <ul><li>Batterie faible au briefing : tu recharges ou tu changes, sinon moyen de secours et DP prévenu ; éteint, il perd la mémoire de ton azote.</li>
+      <li>Plusieurs jours de plongées profondes : on augmente la prudence (facteur de prudence, profondeur moindre, jour de repos).</li>
+      <li>Les ordinateurs demandent souvent une remontée plus lente que 17 m/min : leur modèle est plus prudent. On suit le sien.</li>
+      <li>On fait la partie profonde en premier : un profil descendant limite l’azote absorbé.</li></ul>`,
+    memo: [["Plafond", "Profondeur sous laquelle on reste tant que le palier n’est pas fini."]]
+  });
 })();
