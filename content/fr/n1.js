@@ -17,7 +17,7 @@ AA.content.module({
 <tr><td>Main à plat, paume vers le bas, immobile</td><td>« On reste ici » (même profondeur)</td><td>« Ça va »</td></tr>
 <tr><td>Main ouverte qui monte et descend vite devant la poitrine</td><td>« Essoufflé »</td><td>On s’arrête, on aide</td></tr></table></div>
 <div class="callout trap"><span class="eyebrow">Le pouce vers le haut</span>Il ne veut <b>pas</b> dire « ça va » sous l’eau : il veut dire <b>« on remonte »</b>. C’est la confusion la plus fréquente des débutants.</div>
-<p>En surface, le grand signe « ça va » se fait avec le bras en rond au-dessus de la tête ; le bras qui s’agite signale une <b>détresse</b>.</p>`,
+<p>En surface, le grand signe « ça va » se fait avec les deux bras en rond au-dessus de la tête (un seul bras, la main sur la tête, si l’autre est occupé) ; le bras qui s’agite signale une <b>détresse</b>.</p>`,
   memo: [["Ça va", "Pouce et index en rond."], ["Pouce en haut", "On remonte (pas « ça va » !)."], ["Main sur la gorge", "Plus d’air."], ["Main qui oscille", "Ça ne va pas : montrer où."]],
   moniteur: ["Quels signes utilise-t-on au club pour « réserve » et « essoufflé » ?"],
   quiz: [

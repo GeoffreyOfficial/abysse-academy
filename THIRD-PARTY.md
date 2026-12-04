@@ -2,7 +2,7 @@
 
 Abysse Academy est une œuvre originale de Geoffrey (tous droits réservés, voir
 `LICENSE`). Ce fichier liste ce qui vient d'ailleurs et sous quelle licence.
-Dernière vérification : 1er décembre 2026.
+Dernière vérification : 4 décembre 2026.
 
 ## 1. Photos de faune et de flore (dossier `assets/faune/`)
 
@@ -70,6 +70,12 @@ des dessins (partage dans les mêmes conditions), pas du reste de l'appli.
 | « Ça va » | [Dive hand signal OK 1.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_OK_1.png) | Pbsouthwood | CC BY-SA 3.0 |
 | « On descend » | [Dive hand signal Descend.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Descend.png) | Pbsouthwood | CC BY-SA 3.0 |
 | « Réserve » | [Dive hand signal Reserve.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Reserve.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Ça ne va pas » | [Dive hand signal Not Right.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Not_Right.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « On remonte » | [Dive hand signal Ascend.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Ascend.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Je n’ai plus d’air » | [Dive hand signal Emergency Out of air.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Emergency_Out_of_air.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Stop » | [Dive hand signal Stop.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Stop.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « On reste ici » | [Dive hand signal Level out.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Level_out.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Ça va » en surface | [Dive hand signal OK surface 1.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_OK_surface_1.png) | Pbsouthwood | CC BY-SA 3.0 |
 
 ## 2. Polices de caractères (dossier `assets/fonts/`)
 

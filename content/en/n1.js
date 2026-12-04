@@ -14,7 +14,7 @@ AA.content.trans("n1-signes", {
 <tr><td>Flat hand, palm down, still</td><td>"Stay here" (same depth)</td><td>"OK"</td></tr>
 <tr><td>Open hand moving up and down fast in front of the chest</td><td>"Out of breath"</td><td>Stop, help</td></tr></table></div>
 <div class="callout trap"><span class="eyebrow">Thumb up</span>It does <b>not</b> mean "OK" underwater: it means <b>"let's ascend"</b>. It is the most common confusion among beginners.</div>
-<p>At the surface, the big "OK" signal is made with the arm in a circle above the head; an arm waving signals <b>distress</b>.</p><h3>The signals in pictures</h3><div data-diagram="signes-anim"></div>{{situ:n1-situ-signes}}`,
+<p>At the surface, the big "OK" signal is made with both arms in a circle above the head (a single arm, hand on the head, if the other is busy); an arm waving signals <b>distress</b>.</p><h3>The signals in pictures</h3><div data-diagram="signes-anim"></div>{{situ:n1-situ-signes}}`,
   approfondir: `<h3>Signalling well</h3><p>A signal is made <b>slowly</b>, <b>in front of the other diver's mask</b>, and you wait for the answer. At night or in murky water, you light your hand with the torch. If the other diver does not answer, move closer and start again: a signal with no answer has not been understood.</p>
     <div class="callout ex"><span class="eyebrow">Example</span>Your guide signals "OK?". You are cold. You do not answer "OK" to please them: you signal "not OK", then cross your arms and shiver. They decide to cut the dive short. That is exactly what you should have done.</div>
     <div class="callout trap"><span class="eyebrow">Trap</span>Confusing "thumb up" with "OK". Underwater, a raised thumb means "let's ascend".</div>
