@@ -1,0 +1,23 @@
+/* Abysse Academy 2.57.1 · APNÉE · questions à plusieurs réponses et croisées pour les 6 thèmes ajoutés par l'audit.
+   Contenu issu de sources publiques : À FAIRE VALIDER par un moniteur d'apnée. */
+(function () {
+  "use strict";
+  const C = AA.content; if (!C.addMix) return;
+  const M = (m, n, q, opts, ok, e) => ({ id: "mu-" + m + "-" + n, m, type: "multi", q, opts, ok, e });
+  const X = (id, mods, q, opts, ok, e) => ({ id: "x-" + id, mods, type: "multi", q, opts, ok, e });
+  const Y = (id, mods, q, c, e) => ({ id: "x-" + id, mods, q, c, a: 0, e });
+  C.addMix([
+    M("ap-reglement", 1, "Quels moyens permettent d’alerter les secours en mer ?", ["Le 112", "Le 196 (CROSS)", "La VHF canal 16", "Un message à un ami le soir"], [0, 1, 2], "112, 196 et VHF 16 joignent les secours ; un message différé ne suffit pas."),
+    M("ap-vivant", 1, "Quels gestes respectent le milieu marin ?", ["Observer sans toucher", "Rester neutre au-dessus de l’herbier", "Ne pas nourrir les animaux", "S’appuyer sur le corail pour souffler"], [0, 1, 2], "On regarde sans toucher, sans nourrir et sans s’appuyer sur le fond."),
+    M("ap-disciplines", 1, "Quelles disciplines mesurent une distance ou une profondeur ?", ["DYN", "DNF", "CWT", "STA"], [0, 1, 2], "DYN et DNF mesurent la distance, CWT la profondeur ; STA mesure la durée."),
+    M("ap-prepa", 1, "Quels gestes préparent bien une séance ?", ["Un échauffement doux", "Une ventilation calme par le ventre", "Un repos d’au moins deux fois l’apnée", "Une hyperventilation maximale"], [0, 1, 2], "Échauffement, ventilation calme et repos suffisants ; jamais d’hyperventilation."),
+    M("ap-gaz", 1, "Quels énoncés sont vrais sur l’oxygène et la remontée ?", ["La pression partielle d’O₂ chute à la remontée", "Le risque de syncope est fort près de la surface", "L’hyperventilation coupe l’alarme du CO₂", "L’hyperventilation ajoute beaucoup d’oxygène"], [0, 1, 2], "La remontée baisse la pression partielle ; l’hyperventilation n’ajoute pas d’oxygène."),
+    M("ap-bouteille", 1, "Quelles consignes limitent le risque de décompression ?", ["Attendre avant une apnée profonde après la bouteille", "Allonger l’intervalle de surface", "Demander l’avis du responsable avant l’avion", "Enchaîner bouteille puis apnée profonde dans l’heure"], [0, 1, 2], "Délai, intervalle long et avis du responsable ; pas d’enchaînement immédiat."),
+    Y("ap-gaz-hypo", ["ap-gaz", "ap-hypo"], "Pourquoi l’hyperventilation est-elle trompeuse avant une apnée ?", ["Elle retarde l’envie de respirer alors que l’oxygène reste bas", "Elle fait chuter le CO₂ et augmente l’oxygène du sang", "Elle remplace la ventilation calme avant l’eau", "Elle supprime tout risque de syncope"], "Le CO₂ baisse, l’alarme est coupée, mais l’oxygène n’augmente presque pas."),
+    Y("ap-bouteille-profondeur", ["ap-bouteille", "ap-profondeur"], "Quelle séquence est la plus risquée un même jour ?", ["Bouteille à 25 m puis apnée profonde rapprochée", "Une apnée modérée puis une plongée bouteille tranquille", "Deux apnées modérées espacées de longs repos", "Un échauffement puis une apnée facile"], "L’azote dissous après la bouteille augmente le risque d’accident de décompression."),
+    Y("ap-prepa-sta", ["ap-prepa", "ap-sta"], "Pourquoi respecte-t-on au moins deux fois la durée de l’apnée en repos ?", ["Pour laisser le CO₂ s’éliminer entre deux apnées", "Pour réchauffer la combinaison avant la suivante", "Pour vérifier le lest de la ceinture", "Pour changer de binôme à chaque série"], "Un repos trop court cumule le CO₂ et les contractions arrivent plus tôt."),
+    Y("ap-reglement-secours", ["ap-reglement", "ap-secours-a1"], "Que contient d’abord un message d’alerte en mer ?", ["La position, l’état de la victime et les gestes faits", "Le nom du club et son numéro de licence annuelle", "La marque de la combinaison portée par le blessé", "L’heure de la dernière séance du club voisin"], "Sans position et état de la victime, les secours perdent du temps."),
+    Y("ap-vivant-milieu", ["ap-vivant", "ap-milieu"], "Quel geste protège à la fois l’apnéiste et l’herbier ?", ["Rester neutre au-dessus du fond sans le toucher", "S’appuyer sur le fond pour souffler un peu", "Poser le lest sur l’herbier en descendant", "Poursuivre un poisson pour le regarder"], "Un bon lestage évite de racler le fond et d’être blessé par oursins ou rascasses."),
+    Y("ap-disciplines-signes", ["ap-disciplines", "ap-signes"], "Quel est le rôle commun du signe OK et du protocole de surface ?", ["Détecter vite une LMC ou une syncope", "Chronométrer l’apnée de chaque binôme", "Choisir la discipline de la séance", "Remplacer la surveillance du binôme"], "Le signe clair et la parole montrent que l’apnéiste va bien.")
+  ]);
+})();
