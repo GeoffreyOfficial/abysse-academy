@@ -1890,6 +1890,8 @@ a.tu-mod.pg-unread:hover{border-color:var(--primary)}
 @keyframes sgBub{0%{transform:translateY(8px);opacity:0}30%{opacity:1}100%{transform:translateY(-16px);opacity:0}}
 @keyframes sgWave{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
 @media (prefers-reduced-motion:reduce){.sg-grid-fig *{animation:none!important}}
+.sg-tap{animation:sgTapHead 1s ease-in-out infinite}
+@keyframes sgTapHead{0%,100%{transform:translateY(-6px)}45%{transform:translateY(2px)}}
 
 /* css/carte-jeux.css */
 /* =====================================================================
@@ -5139,7 +5141,7 @@ AA.content.trans("n1-signes", {
 <tr><td>Thumb up</td><td>"Let's ascend"</td><td>Same signal, then ascend together</td></tr>
 <tr><td>Thumb down</td><td>"Let's descend"</td><td>"OK" signal</td></tr>
 <tr><td>Flat hand, palm down, cutting across the throat</td><td>"I am out of air"</td><td>Give your backup regulator</td></tr>
-<tr><td>Closed fist held in front of the chest</td><td>"I am on reserve"</td><td>Ascend</td></tr>
+<tr><td>Closed fist on the head</td><td>"I am on reserve"</td><td>Ascend</td></tr>
 <tr><td>Open hand, palm facing forward</td><td>"Stop"</td><td>Stop and look at the guide</td></tr>
 <tr><td>Flat hand, palm down, still</td><td>"Stay here" (same depth)</td><td>"OK"</td></tr>
 <tr><td>Open hand moving up and down fast in front of the chest</td><td>"Out of breath"</td><td>Stop, help</td></tr></table></div>
@@ -5158,7 +5160,7 @@ AA.content.trans("n1-signes", {
     ["A hand cutting across the throat means…", ["I am tired", "I am out of air", "It is cold", "Let's stop"], "It is the \"out of air\" signal. The answer: give your backup regulator straight away."],
     ["At the surface, a diver waves an arm. That means…", ["Everything is fine", "Distress, someone must come and help", "They are saying hello", "They are cold"], "A waving arm at the surface is a distress signal. The big circle above the head means \"OK\"."],
     ["How do you make a signal properly underwater?", ["Fast, behind your back", "Clearly visible in front of the other diver's mask, then wait for the answer", "Only by tapping on the cylinder", "By shouting into the regulator"], "A signal must be seen and understood. You always wait for the answer to be sure."],
-    ["The \"reserve\" signal is made…", ["With a closed fist held in front of the chest", "Thumb down", "Hand on the head", "Two fingers in a V"], "It warns that the air reserve has been reached: the dive group organises the ascent. (The exact signal can vary: check at your club.)"],
+    ["The \"reserve\" signal is made…", ["With a closed fist on the head", "Thumb down", "Flat hand on the chest", "Two fingers in a V"], "It warns that the air reserve has been reached: the dive group organises the ascent. (The exact signal can vary: check at your club.)"],
     ["A flat hand, palm down, held still: it is…", ["\"Stop, stay at this depth\"", "\"Let's descend fast\"", "\"Out of air\"", "\"OK\""], "It is the hold-your-level signal: you stay at this depth."],
     ["Your guide shows two fingers placed on their palm. What are they asking?", ["Whether you are cold and want to end the dive", "Your pressure or air status, depending on the signal agreed at the briefing", "That you come next to them, as a buddy pair", "To show your computer to check the depth"], "Pressure signals vary from club to club. We go over them at the briefing: that is where the exact meaning is agreed."],
     ["Why do we repeat the signals at the briefing before each dive?", ["Because the signals change with the sea and the season", "Because the law requires reciting them before entering the water", "To be sure everyone understands each other underwater, even between clubs", "To check that everyone speaks French well before diving"], "There are variants. Going over them together avoids misunderstandings at depth."],
@@ -9409,7 +9411,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 
   S("n1-panne", "“I'm on reserve”", "Supervised N1 dive · 18 m · your guide watches everyone's air", null, [
     ["The guide asks for your air", "They show you the “how much?” signal. You read <b>100 bar</b> and show it with your fingers.", null, [["Your pressure gauge"]]],
-    ["50 bar: you tell them", "The needle reaches the red mark. You give the <b>“reserve”</b> signal (closed fist in front of the chest). The guide signals “let's ascend”.", null, [["Your pressure gauge"]]],
+    ["50 bar: you tell them", "The needle reaches the red mark. You give the <b>“reserve”</b> signal (closed fist on the head). The guide signals “let's ascend”.", null, [["Your pressure gauge"]]],
     ["Safety stop", "3 minutes at 5 m, all together.", null, [["Your pressure gauge"]]],
     ["Surface with air to spare", "You reach the surface with 35 bar. The reserve served what it is meant for: ascending calmly.", null, [["Your pressure gauge"]]]
   ], ["You look at your gauge <b>often</b> and answer the guide.", "Reserve reached: tell the guide right away.", "No air: signal with a <b>flat hand across the throat</b>, the guide gives you their backup regulator."], null);
@@ -10324,7 +10326,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     1: ["Open flat hand, rocking from side to side.", "Something is wrong"],
     2: ["Closed fist, thumb pointing up.", "Let's ascend"],
     3: ["Closed fist, thumb pointing down.", "Let's descend"],
-    4: ["Closed fist, shown in front of the mask.", "I am on reserve"],
+    4: ["Closed fist placed on the head.", "I am on reserve"],
     5: ["Flat edge of the hand passing across the throat.", "I'm out of air"],
     6: ["Flat hand moving up and down in front of the chest.", "I'm out of breath"],
     7: ["Arms crossed, hands rubbing the upper arms.", "I'm cold"],
@@ -12956,8 +12958,8 @@ AA.content.mixEN = (id, q, ch, e) => {
     ["Main à plat, paume vers le bas, qui passe d’un côté à l’autre en travers de la gorge.", "Flat hand, palm down, slicing from side to side across the throat."],
     ["→ Donner son détendeur de secours", "→ Give your backup regulator"],
     ["« Je suis sur la réserve »", "“I'm on reserve”"],
-    ["Poing fermé sur la poitrine", "Closed fist on the chest"],
-    ["Poing fermé (pas ouvert), posé devant la poitrine, au centre. Les doigts restent serrés.", "Closed fist (not open), held in front of the centre of the chest. Fingers stay tight."],
+    ["Poing fermé sur la tête", "Closed fist on the head"],
+    ["Poing fermé posé sur le sommet de la tête (pas sur la poitrine).", "Closed fist placed on top of the head (not on the chest)."],
     ["→ On remonte, en gardant cette marge", "→ We ascend, keeping that margin"],
     ["« Stop »", "“Stop”"],
     ["Main ouverte, paume en avant", "Open hand, palm forward"],
@@ -13575,7 +13577,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.52.0";
+  AA.VERSION = "2.52.1";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -30185,11 +30187,11 @@ AA.i18n.add("fr", {
   "ex.t.scen": "Scénarios d’accident",
   "ex.t.sim": "Simulateur de plongée",
   "ex.t.pc": "Mode ordinateur",
-  "ex.sub.procs": "Les bons gestes d’urgence · {n} / {tot} travaillées",
+  "ex.sub.procs": "Les bons gestes d’urgence · {n}\u00A0/\u00A0{tot} travaillées",
   "ex.sub.briefAuto": "Entre binômes : objectif, profondeur, air, signes, remontée",
   "ex.sub.briefGp": "Comme un guide : choisir, ordonner, répondre",
   "ex.sub.succ": "La méthode pas à pas, avec des cas",
-  "ex.sub.scen": "Les bons gestes, étape par étape · {n} / {tot}",
+  "ex.sub.scen": "Les bons gestes, étape par étape · {n}\u00A0/\u00A0{tot}",
   "ex.sub.sim": "Descends, remonte, gère l’air et les paliers",
   "ex.sub.pc": "Lis l’écran d’un ordinateur et décide",
   "ex.done.procs": "Toutes les procédures travaillées",
@@ -31180,11 +31182,11 @@ AA.i18n.add("en", {
   "ex.t.scen": "Accident scenarios",
   "ex.t.sim": "Dive simulator",
   "ex.t.pc": "Dive computer mode",
-  "ex.sub.procs": "The right emergency actions · {n} / {tot} practised",
+  "ex.sub.procs": "The right emergency actions · {n}\u00A0/\u00A0{tot} practised",
   "ex.sub.briefAuto": "Between buddies: goal, depth, air, signals, ascent",
   "ex.sub.briefGp": "Like a guide: choose, order, answer",
   "ex.sub.succ": "The method step by step, with cases",
-  "ex.sub.scen": "The right actions, step by step · {n} / {tot}",
+  "ex.sub.scen": "The right actions, step by step · {n}\u00A0/\u00A0{tot}",
   "ex.sub.sim": "Go down, come up, manage air and stops",
   "ex.sub.pc": "Read a computer screen and decide",
   "ex.done.procs": "All procedures practised",
@@ -32613,7 +32615,7 @@ AA.content.module({
 <tr><td>Pouce vers le haut</td><td>« On remonte »</td><td>Même signe, puis on remonte ensemble</td></tr>
 <tr><td>Pouce vers le bas</td><td>« On descend »</td><td>Signe « ça va »</td></tr>
 <tr><td>Main à plat, paume vers le bas, qui passe en travers de la gorge</td><td>« Je n’ai plus d’air »</td><td>On donne son détendeur de secours</td></tr>
-<tr><td>Poing fermé posé devant la poitrine</td><td>« Je suis sur la réserve »</td><td>On remonte</td></tr>
+<tr><td>Poing fermé posé sur la tête</td><td>« Je suis sur la réserve »</td><td>On remonte</td></tr>
 <tr><td>Main ouverte, paume en avant</td><td>« Stop »</td><td>On s’arrête et on regarde le guide</td></tr>
 <tr><td>Main à plat, paume vers le bas, immobile</td><td>« On reste ici » (même profondeur)</td><td>« Ça va »</td></tr>
 <tr><td>Main ouverte qui monte et descend vite devant la poitrine</td><td>« Essoufflé »</td><td>On s’arrête, on aide</td></tr></table></div>
@@ -32628,7 +32630,7 @@ AA.content.module({
     { q: "Main en tranchant passée sur la gorge, cela signifie…", c: ["Je suis fatigué", "Je n’ai plus d’air", "Il fait froid", "On s’arrête"], a: 1, e: "C’est le signe « panne d’air ». La réponse : donner son détendeur de secours tout de suite." },
     { q: "En surface, un plongeur agite le bras. Cela veut dire…", c: ["Tout va bien", "Détresse, il faut venir l’aider", "Il dit bonjour", "Il a froid"], a: 1, e: "Le bras qui s’agite en surface est un signal de détresse. Le grand rond au-dessus de la tête veut dire « ça va »." },
     { q: "Comment bien faire un signe sous l’eau ?", c: ["Vite, dans son dos", "Bien visible devant le masque de l’autre, puis attendre la réponse", "En tapant sur la bouteille seulement", "En criant dans le détendeur"], a: 1, e: "Un signe doit être vu et compris. On attend toujours la réponse pour être sûr." },
-    { q: "Le signe « réserve » se fait…", c: ["Poing fermé posé devant la poitrine", "Pouce vers le bas", "Main sur la tête", "Deux doigts en V"], a: 0, e: "Il prévient que la réserve d’air est atteinte : la palanquée organise la remontée. (Le signe exact peut varier : vérifie au club.)" },
+    { q: "Le signe « réserve » se fait…", c: ["Poing fermé posé sur la tête", "Pouce vers le bas", "Main à plat sur la poitrine", "Deux doigts en V"], a: 0, e: "Il prévient que la réserve d’air est atteinte : la palanquée organise la remontée. (Le signe exact peut varier : vérifie au club.)" },
     { q: "Main à plat, paume vers le bas, qui reste immobile : c’est…", c: ["« Stop, on reste à cette profondeur »", "« On descend vite »", "« Plus d’air »", "« Ça va »"], a: 0, e: "C’est le signe de stabilisation : on reste à ce niveau." }
   ]
 });
@@ -37161,7 +37163,7 @@ Object.assign(AA.content.help, {
       ${card("monte", "Pouce vers le haut", "« On remonte »", "Poing fermé, pouce dressé vers le haut. Pas un « ça va » : sous l’eau, c’est « on remonte ».", "Même signe, puis on remonte ensemble", diver(`<g class="sg-up">${arm(aOk) + handAt(40, 120, 0, .95, hThumbUp)}</g>` + head3("M16 70l9-12 9 12M25 58v22")))}
       ${card("descend", "Pouce vers le bas", "« On descend »", "Poing fermé devant la poitrine, pouce tendu vers le bas.", "Signe « ça va »", diver(`<g class="sg-down">${arm("M60 122L30 164L52 146") + handAt(52, 150, 180, .9, hThumbUp, "", "")}</g>` + head3("M16 128l9 12 9-12M25 140v-22")))}
       ${card("air", "Main à plat qui passe devant la gorge", "« Je n’ai plus d’air »", "Main à plat, paume vers le bas, qui passe d’un côté à l’autre en travers de la gorge.", "Donner son détendeur de secours", diver(`${arm("M142 122L174 168L134 112")}<g class="sg-slide">${handAt(132, 108, -90, .95, hFlat(), "", "")}</g>` + arrow("M142 128H66", "sg-dash") + head3("M70 122l-8 6 8 6")))}
-      ${card("reserve", "Poing fermé sur la poitrine", "« Je suis sur la réserve »", "Poing fermé (pas ouvert), posé devant la poitrine, au centre. Les doigts restent serrés.", "On remonte, en gardant cette marge", diver(`${arm("M142 122L172 172L124 168")}<g class="sg-press">${handAt(112, 166, -80, .95, hFist, "", "")}</g>`))}
+      ${card("reserve", "Poing fermé sur la tête", "« Je suis sur la réserve »", "Poing fermé posé sur le sommet de la tête (pas sur la poitrine).", "On remonte, en gardant cette marge", diver(`${arm("M142 120L178 84L134 26")}<g class="sg-tap">${handAt(126, 28, -100, .85, hFist, "", "")}</g>`))}
       ${card("stop", "Main ouverte, paume en avant", "« Stop »", "Main ouverte, doigts serrés et paume en avant, bras levé : on s’arrête tout de suite.", "On s’arrête et on regarde le guide", diver(`${arm("M140 122L174 160L160 110")}<g class="sg-push" style="transform-origin:160px 90px">${handAt(160, 112, 0, .95, hFlat())}</g>`))}
       ${card("niveau", "Main à plat, paume vers le bas", "« On reste ici »", "Main à plat, paume vers le bas, qui reste à l’horizontale et ne bouge presque pas : on garde cette profondeur.", "Signe « ça va »", diver(`<path d="M12 152H188" stroke="#ffd166" stroke-width="2" stroke-dasharray="5 6" opacity=".7"/>${arm("M140 122L174 168L152 152")}<g class="sg-level">${handAt(150, 152, -90, .95, hFlat(), "", "")}</g>`))}
       ${card("essouffle", "Main ouverte qui s’agite devant la poitrine", "« Je suis essoufflé »", "Main ouverte, doigts écartés, qui monte et descend vite devant la poitrine.", "On s’arrête, on aide", diver(`${arm("M60 122L30 168L62 152")}<g class="sg-pant">${handAt(64, 154, 40, .9, hFlat(true), "", "")}</g>` + head3("M96 122v26M90 128l6-7 6 7M90 142l6 7 6-7")))}
@@ -40450,7 +40452,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
 "Après avoir tapé sur sa bouteille, sans attendre"
 ],
 "n1-signes-6": [
-"Poing fermé posé devant la poitrine",
+"Poing fermé posé sur la tête",
 "Main en tranchant sur la gorge",
 "Pouce vers le bas",
 "Main à plat qui oscille"
@@ -43458,7 +43460,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
     ["Main ouverte à plat, qui oscille de droite à gauche.", "Quelque chose ne va pas"],
     ["Poing fermé, pouce tendu vers le haut.", "On remonte"],
     ["Poing fermé, pouce tendu vers le bas.", "On descend"],
-    ["Poing fermé, montré devant le masque.", "Je suis sur la réserve"],
+    ["Poing fermé posé sur la tête.", "Je suis sur la réserve"],
     ["Tranchant de la main qui passe devant la gorge.", "Je n’ai plus d’air"],
     ["Main à plat qui monte et descend devant la poitrine.", "Je suis essoufflé"],
     ["Bras croisés, les mains frottent le haut des bras.", "J’ai froid"],
@@ -46160,7 +46162,7 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
     ctx: "Plongée encadrée N1 · 18 m · ton guide surveille l’air de chacun", team: 3,
     steps: [
       { t: 15, d: 18, h: "Le guide demande ton air", p: "Il te montre le signe « combien ? ». Tu lis <b>100 bar</b> et tu le montres avec les doigts.", hud: [air(100)] },
-      { t: 24, d: 16, h: "50 bar : tu préviens", p: "L’aiguille arrive au repère rouge. Tu fais le signe <b>« réserve »</b> (poing fermé devant la poitrine). Le guide fait « on remonte ».", mood: "warn", hud: [air(50)] },
+      { t: 24, d: 16, h: "50 bar : tu préviens", p: "L’aiguille arrive au repère rouge. Tu fais le signe <b>« réserve »</b> (poing fermé sur la tête). Le guide fait « on remonte ».", mood: "warn", hud: [air(50)] },
       { t: 28, d: 5, h: "Palier de sécurité", p: "3 minutes à 5 m, tous ensemble.", hud: [air(40)] },
       { t: 31, d: 0, h: "Surface avec de l’air", p: "Tu arrives en surface avec 35 bar. La réserve a servi à ce qu’elle doit servir : remonter sereinement.", mood: "ok", hud: [air(35)] }
     ],

@@ -301,3 +301,5 @@ a.tu-mod.pg-unread:hover{border-color:var(--primary)}
 @keyframes sgBub{0%{transform:translateY(8px);opacity:0}30%{opacity:1}100%{transform:translateY(-16px);opacity:0}}
 @keyframes sgWave{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
 @media (prefers-reduced-motion:reduce){.sg-grid-fig *{animation:none!important}}
+.sg-tap{animation:sgTapHead 1s ease-in-out infinite}
+@keyframes sgTapHead{0%,100%{transform:translateY(-6px)}45%{transform:translateY(2px)}}

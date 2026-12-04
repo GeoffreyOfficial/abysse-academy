@@ -9,7 +9,7 @@ AA.content.trans("n1-signes", {
 <tr><td>Thumb up</td><td>"Let's ascend"</td><td>Same signal, then ascend together</td></tr>
 <tr><td>Thumb down</td><td>"Let's descend"</td><td>"OK" signal</td></tr>
 <tr><td>Flat hand, palm down, cutting across the throat</td><td>"I am out of air"</td><td>Give your backup regulator</td></tr>
-<tr><td>Closed fist held in front of the chest</td><td>"I am on reserve"</td><td>Ascend</td></tr>
+<tr><td>Closed fist on the head</td><td>"I am on reserve"</td><td>Ascend</td></tr>
 <tr><td>Open hand, palm facing forward</td><td>"Stop"</td><td>Stop and look at the guide</td></tr>
 <tr><td>Flat hand, palm down, still</td><td>"Stay here" (same depth)</td><td>"OK"</td></tr>
 <tr><td>Open hand moving up and down fast in front of the chest</td><td>"Out of breath"</td><td>Stop, help</td></tr></table></div>
@@ -28,7 +28,7 @@ AA.content.trans("n1-signes", {
     ["A hand cutting across the throat means…", ["I am tired", "I am out of air", "It is cold", "Let's stop"], "It is the \"out of air\" signal. The answer: give your backup regulator straight away."],
     ["At the surface, a diver waves an arm. That means…", ["Everything is fine", "Distress, someone must come and help", "They are saying hello", "They are cold"], "A waving arm at the surface is a distress signal. The big circle above the head means \"OK\"."],
     ["How do you make a signal properly underwater?", ["Fast, behind your back", "Clearly visible in front of the other diver's mask, then wait for the answer", "Only by tapping on the cylinder", "By shouting into the regulator"], "A signal must be seen and understood. You always wait for the answer to be sure."],
-    ["The \"reserve\" signal is made…", ["With a closed fist held in front of the chest", "Thumb down", "Hand on the head", "Two fingers in a V"], "It warns that the air reserve has been reached: the dive group organises the ascent. (The exact signal can vary: check at your club.)"],
+    ["The \"reserve\" signal is made…", ["With a closed fist on the head", "Thumb down", "Flat hand on the chest", "Two fingers in a V"], "It warns that the air reserve has been reached: the dive group organises the ascent. (The exact signal can vary: check at your club.)"],
     ["A flat hand, palm down, held still: it is…", ["\"Stop, stay at this depth\"", "\"Let's descend fast\"", "\"Out of air\"", "\"OK\""], "It is the hold-your-level signal: you stay at this depth."],
     ["Your guide shows two fingers placed on their palm. What are they asking?", ["Whether you are cold and want to end the dive", "Your pressure or air status, depending on the signal agreed at the briefing", "That you come next to them, as a buddy pair", "To show your computer to check the depth"], "Pressure signals vary from club to club. We go over them at the briefing: that is where the exact meaning is agreed."],
     ["Why do we repeat the signals at the briefing before each dive?", ["Because the signals change with the sea and the season", "Because the law requires reciting them before entering the water", "To be sure everyone understands each other underwater, even between clubs", "To check that everyone speaks French well before diving"], "There are variants. Going over them together avoids misunderstandings at depth."],

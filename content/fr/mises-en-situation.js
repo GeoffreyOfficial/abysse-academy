@@ -59,7 +59,7 @@
     ["Main ouverte à plat, qui oscille de droite à gauche.", "Quelque chose ne va pas"],
     ["Poing fermé, pouce tendu vers le haut.", "On remonte"],
     ["Poing fermé, pouce tendu vers le bas.", "On descend"],
-    ["Poing fermé, montré devant le masque.", "Je suis sur la réserve"],
+    ["Poing fermé posé sur la tête.", "Je suis sur la réserve"],
     ["Tranchant de la main qui passe devant la gorge.", "Je n’ai plus d’air"],
     ["Main à plat qui monte et descend devant la poitrine.", "Je suis essoufflé"],
     ["Bras croisés, les mains frottent le haut des bras.", "J’ai froid"],

@@ -144,7 +144,7 @@
     1: ["Open flat hand, rocking from side to side.", "Something is wrong"],
     2: ["Closed fist, thumb pointing up.", "Let's ascend"],
     3: ["Closed fist, thumb pointing down.", "Let's descend"],
-    4: ["Closed fist, shown in front of the mask.", "I am on reserve"],
+    4: ["Closed fist placed on the head.", "I am on reserve"],
     5: ["Flat edge of the hand passing across the throat.", "I'm out of air"],
     6: ["Flat hand moving up and down in front of the chest.", "I'm out of breath"],
     7: ["Arms crossed, hands rubbing the upper arms.", "I'm cold"],
