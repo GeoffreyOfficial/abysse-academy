@@ -471,6 +471,37 @@
     }
   });
 
+  /* Progrès : bloc « Examens blancs » (dernier score, meilleur score, graphique daté, derniers essais). */
+  const EX_GOAL = 15;
+  const shortDate = d => { try { return new Date(d + "T12:00:00").toLocaleDateString(AA.i18n.locale, { day: "numeric", month: "short" }); } catch (e) { return d || ""; } };
+  const examChart = ex => {
+    const W = 360, H = 170, L = 30, R = 14, T0 = 14, B = 34, n = ex.length;
+    const X = i => L + (W - L - R) * (n === 1 ? .5 : i / (n - 1)), Y = v => T0 + (H - T0 - B) * (1 - v / 20);
+    const grid = [0, 10, 20].map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="s-line"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" class="d-text">${v}</text>`).join("");
+    const goal = `<line x1="${L}" x2="${W - R}" y1="${Y(EX_GOAL)}" y2="${Y(EX_GOAL)}" class="s-ok" stroke-dasharray="4 4"/>`;
+    const line = n > 1 ? `<polyline fill="none" class="s-acc" stroke-width="2.5" points="${ex.map((e, i) => X(i) + "," + Y(e.score)).join(" ")}"/>` : "";
+    const step = Math.ceil(n / 5);
+    const dots = ex.map((e, i) => { const last = i === n - 1, lab = last || i % step === 0, x = X(i), y = Y(e.score);
+      const anchor = x < L + 14 ? "start" : x > W - R - 14 ? "end" : "middle";
+      return `<circle cx="${x}" cy="${y}" r="${last ? 6 : 4}" class="${last ? "d-gold" : "d-acc"}"/>`
+        + (lab ? `<text x="${x}" y="${y + (y < T0 + 16 ? 18 : -10)}" text-anchor="${anchor}" class="d-strong">${u.num(e.score, 1)}</text><text x="${x}" y="${H - 12}" text-anchor="${anchor}" class="d-text">${esc(shortDate(e.date))}</text>` : ""); }).join("");
+    return `<svg class="pe-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("prof.examChart")}">${grid}${goal}${line}${dots}</svg>`;
+  };
+  const examBlock = wid => {
+    const s = S(), all = (s.exams || []).filter(e => (e.world || "n2") === wid), W = C.worldById[wid];
+    const go = `<a class="btn block pe-go" href="#/examen/${wid}">${AA.icon("exam")} ${t("pe.go")}</a>`;
+    const head = `<div class="section-title"><h3>${t("tu.examsT")}</h3></div><p class="small muted" style="margin-top:0">${t("pe.intro", { n: EX_GOAL })}</p>`;
+    if (!all.length) return `${head}<section class="card pe-empty"><p style="margin:0 0 var(--sp-3)"><b>${t("pe.noneT", { w: esc(W.short) })}</b></p><p class="small muted" style="margin:0 0 var(--sp-3)">${t("pe.noneS")}</p>${go}</section>`;
+    const last = all[all.length - 1], best = Math.max(...all.map(e => e.score)), verdict = sc => sc >= EX_GOAL ? `<span class="chip ok">${AA.icon("check")} ${t("pe.ok")}</span>` : `<span class="chip warn">${t("pe.more", { n: u.num(EX_GOAL - sc, 1) })}</span>`;
+    const recent = all.slice(-12);
+    return `${head}<section class="card pe-card">
+      <div class="pe-scores"><div class="pe-sc"><span class="xs muted">${t("pe.last")}</span><b class="pe-big">${u.num(last.score, 1)}<small> / 20</small></b>${verdict(last.score)}</div>
+        <div class="pe-sc"><span class="xs muted">${t("pe.best")}</span><b class="pe-big">${u.num(best, 1)}<small> / 20</small></b>${all.length > 1 ? verdict(best) : ""}</div></div>
+      ${examChart(recent)}<p class="xs muted pe-leg"><i class="pe-dash"></i> ${t("pe.goalLine", { n: EX_GOAL })}</p>
+      <h4 class="pe-h">${t("pe.tries")}</h4>
+      <ul class="pe-list">${all.slice(-5).reverse().map(e => `<li><span>${esc(u.fmtDate(e.date))}</span><span class="xs muted">${t(e.full ? "pe.full" : "pe.quick")}</span><b>${u.num(e.score, 1)} / 20</b>${e.score >= EX_GOAL ? AA.icon("check") : '<i class="pe-sp"></i>'}</li>`).join("")}</ul>
+      ${go}</section>`;
+  };
   /* ---------- Progrès : le verdict d'abord, le détail replié ---------- */
   const notionRows = m => { const I = T.modInfo(m.id);
     return `<div class="tu-notions">${I.ns.map(n => { const mm = T.mastery(n.id), has = T.qsOf(n.id).length;
@@ -500,7 +531,7 @@
           const chip = T.chip(m.id).replace(t("an.chip"), t("pg.st.anchor")).replace(t("tu.st.placed"), t("pg.st.placed"));
           return r ? `<details class="card tu-mod"><summary class="pg-sum"><b class="pg-t">${esc(m.title)}</b><span class="pg-st">${chip}</span><span class="pg-meter">${ui.bar(I.mastery, barCol(I.mastery))}<span class="pg-pct small">${pct(I.mastery)} %</span></span></summary>${notionRows(m)}<a class="small" href="#/lesson/${m.id}">${t("tu.reread")} : ${esc(m.title)}</a></details>`
             : `<section class="card tu-mod pg-unread"><a class="pg-t" href="#/lesson/${m.id}"><b>${esc(m.title)}</b></a><span class="pg-st">${chip}</span></section>`; }).join("")}</div>
-        <div class="section-title"><h3>${t("tu.examsT")}</h3><a class="small" href="#/examen/${wid}">${t("exm.histBtn")}</a></div><section class="card">${AA.profile.spark()}</section>
+        ${examBlock(wid)}
         <details class="card tu-troph" style="margin-top:var(--sp-5)"><summary><b>${t("pg.figsT")}</b> <span class="muted small">${t("tu.trophies")} ${got} / ${C.badges.length}</span></summary>
         <div class="stats" style="margin-top:var(--sp-3)"><div class="stat"><b>${s.xp}</b><span>XP</span></div><div class="stat"><b>${G.streak()}</b><span>${t("prof.streak")}</span></div>
           <div class="stat"><b>${tot[0] ? pct(tot[1] / tot[0]) + " %" : "—"}</b><span>${t("prof.acc", { n: tot[0] })}</span></div><div class="stat"><b>${s.exams.length ? u.num(Math.max(...s.exams.map(e => e.score)), 1) : "—"}</b><span>${t("prof.bestExam")}</span></div></div>

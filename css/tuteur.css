@@ -237,3 +237,23 @@ details.tu-mod[open]>summary.pg-sum{margin-bottom:var(--sp-3)}
 details.tu-mod>a{display:inline-block;margin-top:var(--sp-3)}
 .tu-nbtn{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 @media (max-width:560px){.tu-nrow{grid-template-columns:minmax(0,1fr)}.tu-nbtn{justify-content:flex-start}}
+
+/* Progrès : examens blancs */
+.pe-scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
+.pe-sc{display:grid;gap:6px;justify-items:start;align-content:start;min-width:0}
+.pe-sc .chip{white-space:normal;text-align:left}
+.pe-big{font-size:1.9rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.pe-big small{font-size:.9rem;font-weight:600;color:var(--muted)}
+.pe-chart{display:block;width:100%;height:auto;margin:var(--sp-4) 0 var(--sp-2)}
+.pe-chart .pe-goal{font:600 11px var(--font-mono)}
+.pe-h{margin:var(--sp-3) 0 var(--sp-2);font-size:var(--fs-sm,.9rem)}
+.pe-list{list-style:none;margin:0 0 var(--sp-4);padding:0;display:grid}
+.pe-list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto 20px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line-soft)}
+.pe-list li:first-child{border-top:0}
+.pe-list li b{font-variant-numeric:tabular-nums}
+.pe-list li svg{width:18px;height:18px;color:var(--ok)}
+.pe-sp{display:block;width:18px}
+.pe-go{margin-top:var(--sp-2)}
+.pe-go,.pe-go:hover{text-decoration:none}
+.pe-leg{display:flex;align-items:center;gap:8px;margin:0 0 var(--sp-3)}
+.pe-dash{display:inline-block;width:22px;border-top:2px dashed var(--ok)}
