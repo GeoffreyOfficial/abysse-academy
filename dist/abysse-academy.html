@@ -13533,7 +13533,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.48.9";
+  AA.VERSION = "2.48.10";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -22681,7 +22681,7 @@ AA.content.mixEN = (id, q, ch, e) => {
   wrap("home", el => {
     const side = u.$(".col-side", el); if (!side || u.$(".gx-home", el)) return;
     const d = daily();
-    side.insertAdjacentHTML("beforeend", `<a class="card gx-home" href="#/jeux"><span class="medal">${AA.icon("swords")}</span><span class="grow"><b>${t("gx.homeT")}</b>
+    side.insertAdjacentHTML("beforeend", `<a class="card gx-home" href="#/quests"><span class="medal">${AA.icon("sun")}</span><span class="grow"><b>${t("gx.homeT")}</b>
       <span class="xs muted">${t("gx.homeS", { dq: d.dq, dqn: d.dqn, wk: d.wk, wkn: d.wkn })}${d.ev ? " · " + esc(d.ev.title) : ""}</span></span>${AA.icon("next")}</a>`);
   });
 
@@ -31653,7 +31653,7 @@ AA.i18n.add("en", {
   "gx.aquaS": "Each species is earned by a feat. Decorate it, feed your fish.",
   "gx.aquaN": "{n} / {t} species",
   "gx.tileS": "Quests, challenges, events, guardians, bosses, mini-games, adventures, aquarium",
-  "gx.homeT": "Today’s games",
+  "gx.homeT": "Today’s quests",
   "gx.homeS": "Quests {dq}/{dqn} · challenges {wk}/{wkn}",
   "tour.step": "Tour {i} / {n}",
   "tour.skipAll": "Skip the tour",
@@ -37099,7 +37099,7 @@ Object.assign(AA.content.help, {
     "gx.story": "Aventures", "gx.storyS": "Une plongée racontée : à toi de prendre les bonnes décisions.", "gx.storyN": "{n} / {t} terminées",
     "gx.aqua": "Aquarium", "gx.aquaS": "Chaque espèce se gagne par un exploit. Décore-le, nourris tes poissons.", "gx.aquaN": "{n} / {t} espèces",
     "gx.tileS": "Quêtes, défis, événements, gardiens, boss, mini-jeux, aventures, aquarium",
-    "gx.homeT": "Jeux du jour", "gx.homeS": "Quêtes {dq}/{dqn} · défis {wk}/{wkn}",
+    "gx.homeT": "Quêtes du jour", "gx.homeS": "Quêtes {dq}/{dqn} · défis {wk}/{wkn}",
 
     "tour.step": "Visite {i} / {n}", "tour.skipAll": "Passer la visite", "tour.close": "Fermer", "run.quiz": "Ta série en cours", "run.eyebrow": "À reprendre", "run.where": "{i} / {n} questions faites. Tu reprends à la suivante.", "run.go": "Reprendre", "run.drop": "Abandonner",
     "run.dropQ": "Abandonner cette série ? Tes réponses déjà données restent comptées dans tes révisions.", "run.dropYes": "Abandonner",

@@ -372,7 +372,7 @@ AA.i18n.add("en", {
   "gx.aquaS": "Each species is earned by a feat. Decorate it, feed your fish.",
   "gx.aquaN": "{n} / {t} species",
   "gx.tileS": "Quests, challenges, events, guardians, bosses, mini-games, adventures, aquarium",
-  "gx.homeT": "Today’s games",
+  "gx.homeT": "Today’s quests",
   "gx.homeS": "Quests {dq}/{dqn} · challenges {wk}/{wkn}",
   "tour.step": "Tour {i} / {n}",
   "tour.skipAll": "Skip the tour",

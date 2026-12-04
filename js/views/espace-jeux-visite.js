@@ -62,7 +62,7 @@
   wrap("home", el => {
     const side = u.$(".col-side", el); if (!side || u.$(".gx-home", el)) return;
     const d = daily();
-    side.insertAdjacentHTML("beforeend", `<a class="card gx-home" href="#/jeux"><span class="medal">${AA.icon("swords")}</span><span class="grow"><b>${t("gx.homeT")}</b>
+    side.insertAdjacentHTML("beforeend", `<a class="card gx-home" href="#/quests"><span class="medal">${AA.icon("sun")}</span><span class="grow"><b>${t("gx.homeT")}</b>
       <span class="xs muted">${t("gx.homeS", { dq: d.dq, dqn: d.dqn, wk: d.wk, wkn: d.wkn })}${d.ev ? " · " + esc(d.ev.title) : ""}</span></span>${AA.icon("next")}</a>`);
   });
 

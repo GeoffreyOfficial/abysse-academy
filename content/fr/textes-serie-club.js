@@ -58,7 +58,7 @@
     "gx.story": "Aventures", "gx.storyS": "Une plongée racontée : à toi de prendre les bonnes décisions.", "gx.storyN": "{n} / {t} terminées",
     "gx.aqua": "Aquarium", "gx.aquaS": "Chaque espèce se gagne par un exploit. Décore-le, nourris tes poissons.", "gx.aquaN": "{n} / {t} espèces",
     "gx.tileS": "Quêtes, défis, événements, gardiens, boss, mini-jeux, aventures, aquarium",
-    "gx.homeT": "Jeux du jour", "gx.homeS": "Quêtes {dq}/{dqn} · défis {wk}/{wkn}",
+    "gx.homeT": "Quêtes du jour", "gx.homeS": "Quêtes {dq}/{dqn} · défis {wk}/{wkn}",
 
     "tour.step": "Visite {i} / {n}", "tour.skipAll": "Passer la visite", "tour.close": "Fermer", "run.quiz": "Ta série en cours", "run.eyebrow": "À reprendre", "run.where": "{i} / {n} questions faites. Tu reprends à la suivante.", "run.go": "Reprendre", "run.drop": "Abandonner",
     "run.dropQ": "Abandonner cette série ? Tes réponses déjà données restent comptées dans tes révisions.", "run.dropYes": "Abandonner",
