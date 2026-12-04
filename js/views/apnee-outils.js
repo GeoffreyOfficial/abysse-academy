@@ -25,6 +25,7 @@
   AA.view("apnee-outils", {
     tab: "train", depth: 2,
     render(el) {
+      if (AA.exos && AA.exos.mark) ["ap-a2", "ap-a3", "ap-a4"].forEach(w => AA.exos.mark("apxOutils", w));
       const st = { best: 120, mm: 5, kg: 70, sea: true, kind: "co2", run: null };
       el.innerHTML = `${ui.head(L("Outils d’apnée", "Freediving tools"), "train")}
         <div class="callout trap"><span class="eyebrow">${L("Sécurité", "Safety")}</span>${L("Les tables se font <b>à sec</b>, assis ou allongé, <b>avec quelqu’un</b> qui surveille. Jamais dans l’eau seul, jamais en conduisant. Contenu à faire valider par ton moniteur d’apnée.", "Tables are done <b>on dry land</b>, sitting or lying, <b>with someone watching</b>. Never alone in the water, never while driving. To be validated by your freediving instructor.")}</div>

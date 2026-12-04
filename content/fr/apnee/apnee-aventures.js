@@ -233,7 +233,7 @@
   C.addStory({
     id: "ap-syncope-bord", world: "ap-rifaa", role: "Secouriste d’apnée (RIFAA)", roleK: "aprifaa", site: "mer", icon: "buoy", xp: 130,
     title: "Syncope au pied de la ligne", sub: "Un apnéiste remonte inerte : sortir, dégager, BTT, ventiler, alerter. Chaque geste compte.",
-    unlock: null, start: "r1", cast: { leo: "Léo, apnéiste qui plonge", ines: "Inès, ta coéquipière secouriste" },
+    unlock: null, start: "r1", stage: { z: "surf" }, cast: { leo: "Léo, apnéiste qui plonge", ines: "Inès, ta coéquipière secouriste" },
     nodes: {
       r1: { depth: 0, scene: "Zone de ligne, 11 h. Un bateau-support, une bouée, mer calme. Tu surveilles Léo depuis la bouée.", who: "ines", text: "Léo remonte de 15 m. Il arrive en surface… et il s’affaisse, le visage dans l’eau.", q: "Quelle est ta première action ?",
         st: { ev: { k: "limp", who: "leo" } },
@@ -263,7 +263,7 @@
           X("« Aidez-nous ! » et c’est tout.", "Un message trop court n’aide pas les secours. Qui, où, quoi, état, gestes déjà faits.", "ap-rifaa-bilan"),
           X("La couleur du bateau et le nom du moniteur.", "Ces détails ne sont pas essentiels. Position, nature de l’accident, état de la victime : voilà l’essentiel.", "ap-rifaa-bilan"),
           O("Qui appelle, où nous sommes, ce qui s’est passé, l’état de Léo, les gestes faits.", "Qui, où, quoi, état, gestes faits : c’est un message complet. En mer, VHF canal 16 ou 196.", "ap-rifaa-bilan", "r6") ] },
-      r6: { depth: 0, scene: "À bord, Léo est sous oxygène, couvert. Il respire normalement.", who: "leo", text: "Je suis bien, je pourrais replonger.", q: "Que lui réponds-tu ?",
+      r6: { depth: 0, st: { z: "deck" }, scene: "À bord, Léo est sous oxygène, couvert. Il respire normalement.", who: "leo", text: "Je suis bien, je pourrais replonger.", q: "Que lui réponds-tu ?",
         choices: [
           O("Non : on te garde au chaud, sous oxygène, en observation et on suit les consignes des secours.", "Après une syncope en apnée, des complications peuvent apparaître plus tard. On ne reprend pas l’eau le même jour sans avis médical.", "ap-rifaa-bilan", "end"),
           X("D’accord, mais seulement pour une petite plongée à 5 m.", "Même courte, une nouvelle apnée est exclue. Une syncope exige repos et avis médical.", "ap-rifaa-bilan"),
