@@ -113,3 +113,18 @@
 .opt .cx-tag.q-you,.opt .cx-tag.q-right{display:flex;margin-top:6px}
 .rv b.cx-n{display:grid;margin-bottom:0}.rv .cx-c .cx-t,.rv .cx-l .cx-t{font-weight:400}
 ol.cx-live,ol.cx-rows{padding-left:0!important;margin-left:0!important}
+
+/* 2.48.7 · ordre : une liste verticale (bon ordre + ta place), lisible à 360 px */
+.cx-ord .cx-r{grid-template-columns:28px minmax(0,1fr)}
+.cx-ord.compact .cx-r{grid-template-columns:24px minmax(0,1fr)}
+.cx-ord .cx-c{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:8px}
+.cx-ord .cx-c .cx-t{flex:1 1 12em}
+.cx-ord .cx-c .cx-tag{margin-top:0;align-self:center}
+.cx-ord .cx-r.ok .cx-c{border-color:color-mix(in srgb,var(--ok) 55%,var(--line));background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.cx-ord .cx-r.bad .cx-n{background:var(--gold);color:var(--gold-ink)}
+.cx-ord .cx-r.bad .cx-c{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
+.cx-ord .cx-r.bad .cx-c.miss{border-color:var(--accent);border-style:dashed}
+.cx-hd2{margin:2px 0 6px;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ok)}
+.cx-hd2 span{display:inline-flex;align-items:center;gap:5px}.cx-hd2 svg{width:13px;height:13px}
+.cx-why{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:.85rem;font-weight:600}
+.cx-why svg{width:14px;height:14px;color:var(--gold);flex:0 0 auto}

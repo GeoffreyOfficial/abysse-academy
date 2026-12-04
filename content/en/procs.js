@@ -8,13 +8,13 @@
     p.c = [steps.map(s => (Array.isArray(s) ? s.join(" + ") : s)).join(" → "), "A different sequence"];
   };
   P("proc-dec-oreille", "Earache on the way down", "During your intro dive, at 3 m, your ear hurts and the pain is getting worse. Put the right actions in order.",
-    ["Signal “not OK” to the instructor, pointing at the ear", "Stop descending", "Ascend one metre with the instructor", "Equalise gently (light Valsalva, swallow)", "Resume the descent slowly, equalising often"],
+    ["Stop descending", "Signal “not OK” to the instructor, pointing at the ear", "Ascend one metre with the instructor", "Equalise gently (light Valsalva, swallow)", "Resume the descent slowly, equalising often"],
     ["Blow very hard into the pinched nose until it clears", "Keep descending: the pain goes away by itself", "Ascend alone to the surface without telling anyone", "Take out the regulator to explain the problem"],
-    "You warn, you stop, you ascend a little to relieve it, then you equalise gently. Forcing can damage the eardrum; if the pain persists, you end the dive.");
+    "As soon as it hurts, you first stop descending: carrying on would make it worse. Then you warn the instructor, ascend a little with them to relieve it, then equalise gently. Forcing can damage the eardrum; if the pain persists, you end the dive.");
   P("proc-dec-eau", "Water in the regulator", "During your intro dive, you swallow a little water and feel like coughing. Put the right actions in order.",
-    ["Keep the regulator in your mouth", "Cough into the regulator", "Press the purge button to clear the water", "Resume slow, deep breathing", "Signal “OK” to the instructor when it has passed"],
-    ["Take out the regulator to cough more easily", "Hold your breath so you stop swallowing water", "Ascend alone, kicking fast", "Take off your mask to blow your nose"],
-    "You can cough into the regulator: it stays in your mouth. The purge clears the water, then you resume calm breathing and reassure the instructor.");
+    [["Keep the regulator in your mouth", "Stay calm, without ascending or panicking"], "Cough into the regulator", "Resume slow, deep breathing", "Signal “OK” to the instructor when it has passed"],
+    ["Take out the regulator to cough more easily", "Hold your breath so you stop swallowing water", "Ascend alone, kicking fast", "Take off your mask to blow your nose", "Press the purge button to clear the water"],
+    "You can cough into the regulator: it stays in your mouth. No purge button here: with the regulator in your mouth it sends more water and makes you cough more. Once the cough has passed, you resume slow, deep breathing, then reassure the instructor.");
   P("proc-n1-air", "Out of air with your instructor", "At 15 m, you can't breathe any more: your gauge is almost at zero. Your instructor is next to you. Put the right actions in order.",
     ["Give the instructor the “I'm out of air” signal", "Take the backup source they present to you", "Breathe calmly on this source", "Hold on to them (strap or arm), face to face", "Ascend with them at the speed they set, without letting go of the mouthpiece", "At the surface, inflate your BCD and stay with them"],
     ["Ascend alone as fast as possible", "Inflate your BCD on the bottom to ascend faster", "Take another diver's regulator without warning them", "Hold your breath during the ascent", "Let go of your regulator before you have the other source in hand"],

@@ -4511,6 +4511,21 @@ button.nb-refbtn:hover>span{text-decoration:underline}
 .rv b.cx-n{display:grid;margin-bottom:0}.rv .cx-c .cx-t,.rv .cx-l .cx-t{font-weight:400}
 ol.cx-live,ol.cx-rows{padding-left:0!important;margin-left:0!important}
 
+/* 2.48.7 · ordre : une liste verticale (bon ordre + ta place), lisible à 360 px */
+.cx-ord .cx-r{grid-template-columns:28px minmax(0,1fr)}
+.cx-ord.compact .cx-r{grid-template-columns:24px minmax(0,1fr)}
+.cx-ord .cx-c{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:8px}
+.cx-ord .cx-c .cx-t{flex:1 1 12em}
+.cx-ord .cx-c .cx-tag{margin-top:0;align-self:center}
+.cx-ord .cx-r.ok .cx-c{border-color:color-mix(in srgb,var(--ok) 55%,var(--line));background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.cx-ord .cx-r.bad .cx-n{background:var(--gold);color:var(--gold-ink)}
+.cx-ord .cx-r.bad .cx-c{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
+.cx-ord .cx-r.bad .cx-c.miss{border-color:var(--accent);border-style:dashed}
+.cx-hd2{margin:2px 0 6px;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ok)}
+.cx-hd2 span{display:inline-flex;align-items:center;gap:5px}.cx-hd2 svg{width:13px;height:13px}
+.cx-why{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:.85rem;font-weight:600}
+.cx-why svg{width:14px;height:14px;color:var(--gold);flex:0 0 auto}
+
 /* css/faune.css */
 /* =====================================================================
    Abysse Academy 2.25 · faune et flore en photo (js/views/faune.js)
@@ -10342,13 +10357,13 @@ AA.content.mixEN = (id, q, ch, e) => {
     p.c = [steps.map(s => (Array.isArray(s) ? s.join(" + ") : s)).join(" → "), "A different sequence"];
   };
   P("proc-dec-oreille", "Earache on the way down", "During your intro dive, at 3 m, your ear hurts and the pain is getting worse. Put the right actions in order.",
-    ["Signal “not OK” to the instructor, pointing at the ear", "Stop descending", "Ascend one metre with the instructor", "Equalise gently (light Valsalva, swallow)", "Resume the descent slowly, equalising often"],
+    ["Stop descending", "Signal “not OK” to the instructor, pointing at the ear", "Ascend one metre with the instructor", "Equalise gently (light Valsalva, swallow)", "Resume the descent slowly, equalising often"],
     ["Blow very hard into the pinched nose until it clears", "Keep descending: the pain goes away by itself", "Ascend alone to the surface without telling anyone", "Take out the regulator to explain the problem"],
-    "You warn, you stop, you ascend a little to relieve it, then you equalise gently. Forcing can damage the eardrum; if the pain persists, you end the dive.");
+    "As soon as it hurts, you first stop descending: carrying on would make it worse. Then you warn the instructor, ascend a little with them to relieve it, then equalise gently. Forcing can damage the eardrum; if the pain persists, you end the dive.");
   P("proc-dec-eau", "Water in the regulator", "During your intro dive, you swallow a little water and feel like coughing. Put the right actions in order.",
-    ["Keep the regulator in your mouth", "Cough into the regulator", "Press the purge button to clear the water", "Resume slow, deep breathing", "Signal “OK” to the instructor when it has passed"],
-    ["Take out the regulator to cough more easily", "Hold your breath so you stop swallowing water", "Ascend alone, kicking fast", "Take off your mask to blow your nose"],
-    "You can cough into the regulator: it stays in your mouth. The purge clears the water, then you resume calm breathing and reassure the instructor.");
+    [["Keep the regulator in your mouth", "Stay calm, without ascending or panicking"], "Cough into the regulator", "Resume slow, deep breathing", "Signal “OK” to the instructor when it has passed"],
+    ["Take out the regulator to cough more easily", "Hold your breath so you stop swallowing water", "Ascend alone, kicking fast", "Take off your mask to blow your nose", "Press the purge button to clear the water"],
+    "You can cough into the regulator: it stays in your mouth. No purge button here: with the regulator in your mouth it sends more water and makes you cough more. Once the cough has passed, you resume slow, deep breathing, then reassure the instructor.");
   P("proc-n1-air", "Out of air with your instructor", "At 15 m, you can't breathe any more: your gauge is almost at zero. Your instructor is next to you. Put the right actions in order.",
     ["Give the instructor the “I'm out of air” signal", "Take the backup source they present to you", "Breathe calmly on this source", "Hold on to them (strap or arm), face to face", "Ascend with them at the speed they set, without letting go of the mouthpiece", "At the surface, inflate your BCD and stay with them"],
     ["Ascend alone as fast as possible", "Inflate your BCD on the bottom to ascend faster", "Take another diver's regulator without warning them", "Hold your breath during the ascent", "Let go of your regulator before you have the other source in hand"],
@@ -13506,7 +13521,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.48.7";
+  AA.VERSION = "2.48.8";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -28285,7 +28300,7 @@ AA.content.mixEN = (id, q, ch, e) => {
         else if (!range.has(you)) { row.yt = ["trap", t("cx.trap")]; traps++; }
         else {
           const j = seq.findIndex((x, i) => i !== k && inR(x, k) && inR(you, i) && x !== right[i]);
-          if (j >= 0) { row.yt = ["swap", t("cx.swap", { n: j + 1 })]; if (j > k) swaps++; }
+          if (j >= 0) { row.yt = ["swap", t("cx.swap", { n: j + 1 })]; row.j = j; if (j > k) swaps++; }
           else { row.yt = ["move", t("cx.move", { n: lab(you) })]; moved++; }
         }
         if (ans != null) { const i = seq.indexOf(ans); if (i < 0) { row.at = ["miss", t("cx.miss")]; missing++; } else row.at = ["at", t("cx.at", { n: i + 1 })]; }
@@ -28301,16 +28316,20 @@ AA.content.mixEN = (id, q, ch, e) => {
     opts = opts || {}; const D = orderDiag(steps, seq);
     const head = D.ok ? `<div class="cx-sum ok" role="status"><span class="cx-chip ok">${AA.icon("check")}${t("cx.allOk")}</span></div>`
       : sum([["ok", D.good, "check", "cx.sOk"], ["swap", D.swaps, "transfer", "cx.sSwap"], ["move", D.moved, "layers", "cx.sMove"], ["trap", D.traps, "x", "cx.sTrap"], ["miss", D.missing, "doubt", "cx.sMiss"]]);
-    const rows = D.rows.map(r => {
+    /* 2.48.7 : une seule liste verticale = le BON ordre ; à droite, la place où tu avais mis chaque étape. */
+    const good = D.rows.filter(r => r.ans != null), extra = D.rows.filter(r => r.yt && r.yt[0] === "trap");
+    const rows = good.map(r => {
       const fr = r.free ? `<em class="cx-tag free">${t("cx.free")}</em>` : "";
-      if (r.ok) return `<li class="cx-r ok ${r.free ? "free" : ""}"><b class="cx-n">${r.k + 1}</b><div class="cx-c both">${AA.icon("check")}<span>${sr("cx.okRow")}${esc(r.you)}${fr}</span></div></li>`;
-      return `<li class="cx-r bad ${r.free ? "free" : ""}"><b class="cx-n">${r.k + 1}</b>
-        <div class="cx-c you ${r.yt ? r.yt[0] : ""}">${sr("cx.you")}${r.you != null ? `<span class="cx-t">${esc(r.you)}</span>` : ""}${tag(r.yt)}</div>
-        <div class="cx-c ans ${r.at ? r.at[0] : "none"}">${sr("cx.right")}${r.ans != null ? `<span class="cx-t">${esc(r.ans)}</span>${fr}` : `<span class="cx-t muted">${t("cx.over")}</span>`}${tag(r.at)}</div></li>`;
+      if (r.ok) return `<li class="cx-r ok ${r.free ? "free" : ""}"><b class="cx-n">${AA.icon("check")}</b><div class="cx-c"><span class="cx-t">${esc(r.ans)}${fr}</span></div></li>`;
+      const w = r.at && r.at[0] === "miss" ? `<em class="cx-tag miss">${AA.icon("doubt")}${t("cx.miss")}</em>` : `<em class="cx-tag swap">${AA.icon("transfer")}${t("cx.mine", { n: (D.rows.findIndex(x => x.you === r.ans) + 1) })}</em>`;
+      return `<li class="cx-r bad ${r.free ? "free" : ""}"><b class="cx-n">${r.k + 1}</b><div class="cx-c ans ${r.at ? r.at[0] : ""}"><span class="cx-t">${esc(r.ans)}${fr}</span>${w}</div></li>`;
     }).join("");
-    return `<div class="cx-ord ${opts.compact ? "compact" : ""}">${head}
-      ${D.ok ? "" : `<div class="cx-hd" aria-hidden="true"><span>${t("cx.n")}</span><span>${AA.icon("user")}${t("cx.you")}</span><span>${AA.icon("check")}${t("cx.right")}</span></div>`}
-      <ol class="cx-rows ${D.ok ? "allok" : ""}">${rows}</ol></div>`;
+    const pairs = D.rows.filter(r => r.j != null && r.j > r.k).map(r => `n°${r.k + 1} ↔ n°${r.j + 1}`);
+    const why = !D.ok && pairs.length && !D.traps && !D.missing && pairs.length <= 2 ? `<p class="cx-why">${AA.icon("transfer")}${t("cx.why", { p: pairs.join(", ") })}</p>` : "";
+    const ex = extra.length ? `<div class="cx-traps"><b>${AA.icon("x")} ${t("cx.extra", { n: extra.length })}</b>${extra.map(r => `<span class="cx-trapit">${esc(r.you)}</span>`).join("")}</div>` : "";
+    return `<div class="cx-ord ${opts.compact ? "compact" : ""}">${head}${why}
+      ${D.ok ? "" : `<p class="cx-hd2"><span>${AA.icon("check")} ${t("cx.goodOrder")}</span></p>`}
+      <ol class="cx-rows ${D.ok ? "allok" : ""}">${rows}</ol>${ex}</div>`;
   }
 
   /* ---------- Enchaînement en direct ----------
@@ -30148,6 +30167,7 @@ AA.i18n.add("fr", {
     "cx.sMove": { one: "{n} mal placé", other: "{n} mal placés" }, "cx.sTrap": { one: "{n} piège", other: "{n} pièges" },
     "cx.sMiss": { one: "{n} oublié", other: "{n} oubliés" },
     "cx.allOk": "Tout est dans le bon ordre.",
+    "cx.mine": "toi : n°{n}", "cx.why": "Étapes inversées : {p}.", "cx.extra": { one: "Geste en trop dans ta réponse :", other: "Gestes en trop dans ta réponse :" }, "cx.goodOrder": "Bon ordre (ta place en jaune)",
     "cx.liveT": "Le bon enchaînement et ton parcours",
     "cx.lDone": "fait", "cx.lEarly": { one: "touché trop tôt", other: "touché trop tôt ×{n}" }, "cx.lStop": "tu en étais là", "cx.lTodo": "pas atteint",
     "cx.lTraps": { one: "Piège touché :", other: "Pièges touchés :" },
@@ -31104,6 +31124,7 @@ AA.i18n.add("en", {
   "cx.sMove": { one: "{n} misplaced", other: "{n} misplaced" }, "cx.sTrap": { one: "{n} trap", other: "{n} traps" },
   "cx.sMiss": { one: "{n} missed", other: "{n} missed" },
   "cx.allOk": "Everything is in the right order.",
+  "cx.mine": "you: no. {n}", "cx.why": "Swapped steps: {p}.", "cx.extra": { one: "Extra action in your answer:", other: "Extra actions in your answer:" }, "cx.goodOrder": "Correct order (your spot in yellow)",
   "cx.liveT": "The right sequence and your run",
   "cx.lDone": "done", "cx.lEarly": { one: "tapped too early", other: "tapped too early ×{n}" }, "cx.lStop": "you stopped here", "cx.lTodo": "not reached",
   "cx.lTraps": { one: "Trap tapped:", other: "Traps tapped:" },
@@ -42766,14 +42787,14 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
     /* ---------- Découverte ---------- */
     { id: "proc-dec-oreille", m: "d-oreilles", title: "Mal à l’oreille à la descente",
       q: "Pendant ton baptême, à 3 m, ton oreille te fait mal et la douleur augmente. Remets les bons gestes dans l’ordre.",
-      steps: ["Faire signe « ça ne va pas » au moniteur en montrant l’oreille", "Arrêter de descendre", "Remonter d’un mètre avec le moniteur", "Équilibrer doucement (Valsalva léger, déglutir)", "Reprendre la descente lentement en équilibrant souvent"],
+      steps: ["Arrêter de descendre", "Faire signe « ça ne va pas » au moniteur en montrant l’oreille", "Remonter d’un mètre avec le moniteur", "Équilibrer doucement (Valsalva léger, déglutir)", "Reprendre la descente lentement en équilibrant souvent"],
       extra: ["Souffler très fort dans le nez pinché jusqu’à ce que ça passe", "Continuer la descente : la douleur part toute seule", "Remonter seul à la surface sans prévenir", "Retirer le détendeur pour expliquer le problème"],
-      e: "On prévient, on s’arrête, on remonte un peu pour soulager, puis on équilibre en douceur. Forcer peut abîmer le tympan ; si la douleur persiste, on arrête la plongée." },
+      e: "Dès que ça fait mal, on s’arrête d’abord de descendre : continuer aggraverait la douleur. Ensuite on prévient le moniteur, on remonte un peu avec lui pour soulager, puis on équilibre en douceur. Forcer peut abîmer le tympan ; si la douleur persiste, on arrête la plongée." },
     { id: "proc-dec-eau", m: "d-materiel", title: "De l’eau dans le détendeur",
       q: "Pendant ton baptême, tu avales un peu d’eau et tu as envie de tousser. Remets les bons gestes dans l’ordre.",
-      steps: ["Garder le détendeur en bouche", "Tousser dans le détendeur", "Appuyer sur le bouton de purge pour chasser l’eau", "Reprendre une respiration lente et ample", "Faire signe « OK » au moniteur quand c’est passé"],
-      extra: ["Retirer le détendeur pour tousser plus facilement", "Bloquer sa respiration pour ne plus avaler d’eau", "Remonter seul en palmant vite", "Retirer le masque pour se moucher"],
-      e: "On peut tousser dans le détendeur : il reste en bouche. La purge chasse l’eau, puis on reprend une respiration calme et on rassure le moniteur." },
+      steps: [["Garder le détendeur en bouche", "Rester calme, sans remonter ni paniquer"], "Tousser dans le détendeur", "Reprendre une respiration lente et ample", "Faire signe « OK » au moniteur quand c’est passé"],
+      extra: ["Retirer le détendeur pour tousser plus facilement", "Bloquer sa respiration pour ne plus avaler d’eau", "Remonter seul en palmant vite", "Retirer le masque pour se moucher", "Appuyer sur le bouton de purge pour chasser l’eau"],
+      e: "On peut tousser dans le détendeur : il reste en bouche. Surtout pas de bouton de purge ici : avec le détendeur en bouche, il envoie encore de l’eau et fait tousser davantage. Une fois la toux passée, on reprend une respiration lente et ample, puis on rassure le moniteur." },
 
     /* ---------- N1 ---------- */
     { id: "proc-n1-air", m: "n1-secu", title: "Panne d’air avec ton moniteur",

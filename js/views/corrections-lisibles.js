@@ -50,7 +50,7 @@
         else if (!range.has(you)) { row.yt = ["trap", t("cx.trap")]; traps++; }
         else {
           const j = seq.findIndex((x, i) => i !== k && inR(x, k) && inR(you, i) && x !== right[i]);
-          if (j >= 0) { row.yt = ["swap", t("cx.swap", { n: j + 1 })]; if (j > k) swaps++; }
+          if (j >= 0) { row.yt = ["swap", t("cx.swap", { n: j + 1 })]; row.j = j; if (j > k) swaps++; }
           else { row.yt = ["move", t("cx.move", { n: lab(you) })]; moved++; }
         }
         if (ans != null) { const i = seq.indexOf(ans); if (i < 0) { row.at = ["miss", t("cx.miss")]; missing++; } else row.at = ["at", t("cx.at", { n: i + 1 })]; }
@@ -66,16 +66,20 @@
     opts = opts || {}; const D = orderDiag(steps, seq);
     const head = D.ok ? `<div class="cx-sum ok" role="status"><span class="cx-chip ok">${AA.icon("check")}${t("cx.allOk")}</span></div>`
       : sum([["ok", D.good, "check", "cx.sOk"], ["swap", D.swaps, "transfer", "cx.sSwap"], ["move", D.moved, "layers", "cx.sMove"], ["trap", D.traps, "x", "cx.sTrap"], ["miss", D.missing, "doubt", "cx.sMiss"]]);
-    const rows = D.rows.map(r => {
+    /* 2.48.7 : une seule liste verticale = le BON ordre ; à droite, la place où tu avais mis chaque étape. */
+    const good = D.rows.filter(r => r.ans != null), extra = D.rows.filter(r => r.yt && r.yt[0] === "trap");
+    const rows = good.map(r => {
       const fr = r.free ? `<em class="cx-tag free">${t("cx.free")}</em>` : "";
-      if (r.ok) return `<li class="cx-r ok ${r.free ? "free" : ""}"><b class="cx-n">${r.k + 1}</b><div class="cx-c both">${AA.icon("check")}<span>${sr("cx.okRow")}${esc(r.you)}${fr}</span></div></li>`;
-      return `<li class="cx-r bad ${r.free ? "free" : ""}"><b class="cx-n">${r.k + 1}</b>
-        <div class="cx-c you ${r.yt ? r.yt[0] : ""}">${sr("cx.you")}${r.you != null ? `<span class="cx-t">${esc(r.you)}</span>` : ""}${tag(r.yt)}</div>
-        <div class="cx-c ans ${r.at ? r.at[0] : "none"}">${sr("cx.right")}${r.ans != null ? `<span class="cx-t">${esc(r.ans)}</span>${fr}` : `<span class="cx-t muted">${t("cx.over")}</span>`}${tag(r.at)}</div></li>`;
+      if (r.ok) return `<li class="cx-r ok ${r.free ? "free" : ""}"><b class="cx-n">${AA.icon("check")}</b><div class="cx-c"><span class="cx-t">${esc(r.ans)}${fr}</span></div></li>`;
+      const w = r.at && r.at[0] === "miss" ? `<em class="cx-tag miss">${AA.icon("doubt")}${t("cx.miss")}</em>` : `<em class="cx-tag swap">${AA.icon("transfer")}${t("cx.mine", { n: (D.rows.findIndex(x => x.you === r.ans) + 1) })}</em>`;
+      return `<li class="cx-r bad ${r.free ? "free" : ""}"><b class="cx-n">${r.k + 1}</b><div class="cx-c ans ${r.at ? r.at[0] : ""}"><span class="cx-t">${esc(r.ans)}${fr}</span>${w}</div></li>`;
     }).join("");
-    return `<div class="cx-ord ${opts.compact ? "compact" : ""}">${head}
-      ${D.ok ? "" : `<div class="cx-hd" aria-hidden="true"><span>${t("cx.n")}</span><span>${AA.icon("user")}${t("cx.you")}</span><span>${AA.icon("check")}${t("cx.right")}</span></div>`}
-      <ol class="cx-rows ${D.ok ? "allok" : ""}">${rows}</ol></div>`;
+    const pairs = D.rows.filter(r => r.j != null && r.j > r.k).map(r => `n°${r.k + 1} ↔ n°${r.j + 1}`);
+    const why = !D.ok && pairs.length && !D.traps && !D.missing && pairs.length <= 2 ? `<p class="cx-why">${AA.icon("transfer")}${t("cx.why", { p: pairs.join(", ") })}</p>` : "";
+    const ex = extra.length ? `<div class="cx-traps"><b>${AA.icon("x")} ${t("cx.extra", { n: extra.length })}</b>${extra.map(r => `<span class="cx-trapit">${esc(r.you)}</span>`).join("")}</div>` : "";
+    return `<div class="cx-ord ${opts.compact ? "compact" : ""}">${head}${why}
+      ${D.ok ? "" : `<p class="cx-hd2"><span>${AA.icon("check")} ${t("cx.goodOrder")}</span></p>`}
+      <ol class="cx-rows ${D.ok ? "allok" : ""}">${rows}</ol>${ex}</div>`;
   }
 
   /* ---------- Enchaînement en direct ----------

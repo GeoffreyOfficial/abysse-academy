@@ -15,14 +15,14 @@
     /* ---------- Découverte ---------- */
     { id: "proc-dec-oreille", m: "d-oreilles", title: "Mal à l’oreille à la descente",
       q: "Pendant ton baptême, à 3 m, ton oreille te fait mal et la douleur augmente. Remets les bons gestes dans l’ordre.",
-      steps: ["Faire signe « ça ne va pas » au moniteur en montrant l’oreille", "Arrêter de descendre", "Remonter d’un mètre avec le moniteur", "Équilibrer doucement (Valsalva léger, déglutir)", "Reprendre la descente lentement en équilibrant souvent"],
+      steps: ["Arrêter de descendre", "Faire signe « ça ne va pas » au moniteur en montrant l’oreille", "Remonter d’un mètre avec le moniteur", "Équilibrer doucement (Valsalva léger, déglutir)", "Reprendre la descente lentement en équilibrant souvent"],
       extra: ["Souffler très fort dans le nez pinché jusqu’à ce que ça passe", "Continuer la descente : la douleur part toute seule", "Remonter seul à la surface sans prévenir", "Retirer le détendeur pour expliquer le problème"],
-      e: "On prévient, on s’arrête, on remonte un peu pour soulager, puis on équilibre en douceur. Forcer peut abîmer le tympan ; si la douleur persiste, on arrête la plongée." },
+      e: "Dès que ça fait mal, on s’arrête d’abord de descendre : continuer aggraverait la douleur. Ensuite on prévient le moniteur, on remonte un peu avec lui pour soulager, puis on équilibre en douceur. Forcer peut abîmer le tympan ; si la douleur persiste, on arrête la plongée." },
     { id: "proc-dec-eau", m: "d-materiel", title: "De l’eau dans le détendeur",
       q: "Pendant ton baptême, tu avales un peu d’eau et tu as envie de tousser. Remets les bons gestes dans l’ordre.",
-      steps: ["Garder le détendeur en bouche", "Tousser dans le détendeur", "Appuyer sur le bouton de purge pour chasser l’eau", "Reprendre une respiration lente et ample", "Faire signe « OK » au moniteur quand c’est passé"],
-      extra: ["Retirer le détendeur pour tousser plus facilement", "Bloquer sa respiration pour ne plus avaler d’eau", "Remonter seul en palmant vite", "Retirer le masque pour se moucher"],
-      e: "On peut tousser dans le détendeur : il reste en bouche. La purge chasse l’eau, puis on reprend une respiration calme et on rassure le moniteur." },
+      steps: [["Garder le détendeur en bouche", "Rester calme, sans remonter ni paniquer"], "Tousser dans le détendeur", "Reprendre une respiration lente et ample", "Faire signe « OK » au moniteur quand c’est passé"],
+      extra: ["Retirer le détendeur pour tousser plus facilement", "Bloquer sa respiration pour ne plus avaler d’eau", "Remonter seul en palmant vite", "Retirer le masque pour se moucher", "Appuyer sur le bouton de purge pour chasser l’eau"],
+      e: "On peut tousser dans le détendeur : il reste en bouche. Surtout pas de bouton de purge ici : avec le détendeur en bouche, il envoie encore de l’eau et fait tousser davantage. Une fois la toux passée, on reprend une respiration lente et ample, puis on rassure le moniteur." },
 
     /* ---------- N1 ---------- */
     { id: "proc-n1-air", m: "n1-secu", title: "Panne d’air avec ton moniteur",

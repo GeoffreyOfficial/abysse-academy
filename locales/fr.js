@@ -852,6 +852,7 @@ AA.i18n.add("fr", {
     "cx.sMove": { one: "{n} mal placé", other: "{n} mal placés" }, "cx.sTrap": { one: "{n} piège", other: "{n} pièges" },
     "cx.sMiss": { one: "{n} oublié", other: "{n} oubliés" },
     "cx.allOk": "Tout est dans le bon ordre.",
+    "cx.mine": "toi : n°{n}", "cx.why": "Étapes inversées : {p}.", "cx.extra": { one: "Geste en trop dans ta réponse :", other: "Gestes en trop dans ta réponse :" }, "cx.goodOrder": "Bon ordre (ta place en jaune)",
     "cx.liveT": "Le bon enchaînement et ton parcours",
     "cx.lDone": "fait", "cx.lEarly": { one: "touché trop tôt", other: "touché trop tôt ×{n}" }, "cx.lStop": "tu en étais là", "cx.lTodo": "pas atteint",
     "cx.lTraps": { one: "Piège touché :", other: "Pièges touchés :" },

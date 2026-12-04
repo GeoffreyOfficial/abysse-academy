@@ -855,6 +855,7 @@ AA.i18n.add("en", {
   "cx.sMove": { one: "{n} misplaced", other: "{n} misplaced" }, "cx.sTrap": { one: "{n} trap", other: "{n} traps" },
   "cx.sMiss": { one: "{n} missed", other: "{n} missed" },
   "cx.allOk": "Everything is in the right order.",
+  "cx.mine": "you: no. {n}", "cx.why": "Swapped steps: {p}.", "cx.extra": { one: "Extra action in your answer:", other: "Extra actions in your answer:" }, "cx.goodOrder": "Correct order (your spot in yellow)",
   "cx.liveT": "The right sequence and your run",
   "cx.lDone": "done", "cx.lEarly": { one: "tapped too early", other: "tapped too early ×{n}" }, "cx.lStop": "you stopped here", "cx.lTodo": "not reached",
   "cx.lTraps": { one: "Trap tapped:", other: "Traps tapped:" },
