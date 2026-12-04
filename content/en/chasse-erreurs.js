@@ -153,7 +153,21 @@
     10: ["At the surface, both arms arched over the head, hands touching.", "All is well at the surface"],
     11: ["At the surface, arm stretched out and waving up and down.", "Distress: come and get me"],
     12: ["At night, the torch makes a slow circle.", "All is well (at night)"],
-    13: ["At night, the torch waves quickly from left to right.", "Problem (at night)"]
+    13: ["At night, the torch waves quickly from left to right.", "Problem (at night)"],
+    14: ["Flat hand, palm down, moving gently up and down.", "Slow down, relax"],
+    15: ["Shrug, hands open palms up.", "I don't know"],
+    16: ["One or two fingers of one hand placed on the palm of the other.", "How much air do you have left?"],
+    17: ["Thumb and index moving apart and together, as if pinching a bubble.", "There is an air leak"],
+    18: ["The hand opens, fingers spread, then closes into a fist.", "I have a cramp"],
+    19: ["Flat hand, fingers together and slightly curved, back of the hand visible.", "I'm entangled"],
+    20: ["Index and middle fingers opening and closing like scissors.", "Cut the line"],
+    21: ["Arm stretched towards the danger, fist closed.", "Danger over there"],
+    22: ["Thumb stuck out to the side, hand swinging from left to right.", "Which way?"],
+    23: ["Raised index finger drawing a horizontal circle.", "Turn around"],
+    24: ["Both index fingers extended, side by side, parallel.", "Stay with your buddy"],
+    25: ["Both hands clasped together, fingers interlaced.", "Let's stay in contact"],
+    26: ["One hand flat and horizontal, the other a fist with the thumb up beneath it.", "Ascend to the stop"],
+    27: ["Closed fist with one finger extended horizontally.", "Safety stop"]
   };
-  if (G.signs && G.signs.length === 14) for (const i in sg) G.signs[i] = sg[i];
+  if (G.signs && G.signs.length === 28) for (const i in sg) G.signs[i] = sg[i];
 })();

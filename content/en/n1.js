@@ -14,7 +14,19 @@ AA.content.trans("n1-signes", {
 <tr><td>Flat hand, palm down, still</td><td>"Stay here" (same depth)</td><td>"OK"</td></tr>
 <tr><td>Open hand moving up and down fast in front of the chest</td><td>"Out of breath"</td><td>Stop, help</td></tr></table></div>
 <div class="callout trap"><span class="eyebrow">Thumb up</span>It does <b>not</b> mean "OK" underwater: it means <b>"let's ascend"</b>. It is the most common confusion among beginners.</div>
-<p>At the surface, the big "OK" signal is made with both arms in a circle above the head (a single arm, hand on the head, if the other is busy); an arm waving signals <b>distress</b>.</p><h3>The signals in pictures</h3><div data-diagram="signes-anim"></div>{{situ:n1-situ-signes}}`,
+<p>At the surface, the big "OK" signal is made with both arms in a circle above the head (a single arm, hand on the head, if the other is busy); an arm waving signals <b>distress</b>.</p>
+<p><b>Other official signals</b> (details and pictures in the cards below):</p>
+<div class="tbl"><table><tr><th>Signal</th><th>Meaning</th></tr>
+<tr><td>Flat hand moving gently up and down</td><td>"Slow down, relax"</td></tr>
+<tr><td>Shrug, hands open</td><td>"I don't know"</td></tr>
+<tr><td>Fingers placed on the palm of the other hand</td><td>"How much air do you have?"</td></tr>
+<tr><td>Thumb and index finger moving apart then together</td><td>"Air leak"</td></tr>
+<tr><td>Two fingers like scissors</td><td>"Cut it" (entangled)</td></tr>
+<tr><td>Arm out, closed fist</td><td>"Danger over there"</td></tr>
+<tr><td>Raised index finger turning</td><td>"Turn around"</td></tr>
+<tr><td>Two index fingers side by side</td><td>"Stay with your buddy"</td></tr>
+<tr><td>Flat hand above a raised thumb</td><td>"Ascend to the stop"</td></tr></table></div>
+<p class="small muted">Signals can vary from one club to another: have yours validated by your instructor.</p><h3>The signals in pictures</h3><div data-diagram="signes-anim"></div>{{situ:n1-situ-signes}}`,
   approfondir: `<h3>Signalling well</h3><p>A signal is made <b>slowly</b>, <b>in front of the other diver's mask</b>, and you wait for the answer. At night or in murky water, you light your hand with the torch. If the other diver does not answer, move closer and start again: a signal with no answer has not been understood.</p>
     <div class="callout ex"><span class="eyebrow">Example</span>Your guide signals "OK?". You are cold. You do not answer "OK" to please them: you signal "not OK", then cross your arms and shiver. They decide to cut the dive short. That is exactly what you should have done.</div>
     <div class="callout trap"><span class="eyebrow">Trap</span>Confusing "thumb up" with "OK". Underwater, a raised thumb means "let's ascend".</div>
@@ -33,7 +45,11 @@ AA.content.trans("n1-signes", {
     ["Your guide shows two fingers placed on their palm. What are they asking?", ["Whether you are cold and want to end the dive", "Your pressure or air status, depending on the signal agreed at the briefing", "That you come next to them, as a buddy pair", "To show your computer to check the depth"], "Pressure signals vary from club to club. We go over them at the briefing: that is where the exact meaning is agreed."],
     ["Why do we repeat the signals at the briefing before each dive?", ["Because the signals change with the sea and the season", "Because the law requires reciting them before entering the water", "To be sure everyone understands each other underwater, even between clubs", "To check that everyone speaks French well before diving"], "There are variants. Going over them together avoids misunderstandings at depth."],
     ["Your buddy crosses their arms and rubs their shoulders. They mean…", ["\"I am cold\"", "\"I am out of breath\"", "\"Stop, we stay here\"", "\"Look, an animal\""], "Crossed arms, hands rubbing the shoulders: the cold signal. We take it seriously."],
-    ["You are out of breath. Which signal do you make?", ["Thumb up, so that everyone ascends right away", "The open hand beating in front of the chest", "The hand cutting across the throat", "The thumb-index circle, to reassure the guide"], "Hand beating in front of the chest: out of breath. The guide stops the effort. A raised thumb would mean \"let's ascend\"."]
+    ["You are out of breath. Which signal do you make?", ["Thumb up, so that everyone ascends right away", "The open hand beating in front of the chest", "The hand cutting across the throat", "The thumb-index circle, to reassure the guide"], "Hand beating in front of the chest: out of breath. The guide stops the effort. A raised thumb would mean \"let's ascend\"."],
+    ["A diver makes a closed fist with the arm stretched out in front. That is…", ["\"Danger over there\"", "\"I am on reserve\"", "\"OK\"", "\"Let's descend\""], "The arm stretched towards the danger warns the dive group: you move away and warn the guide."],
+    ["Two fingers opening and closing like scissors mean…", ["\"Cut it\" (a line, a net)", "\"I am on reserve\"", "\"Let's ascend\"", "\"Stay with your buddy\""], "It is the \"cut it\" signal, useful when someone is entangled in a line."],
+    ["A raised index finger drawing a horizontal circle means…", ["\"Turn around\"", "\"Stop\"", "\"Out of air\"", "\"Safety stop\""], "The turning index finger: you turn around together."],
+    ["A diver puts one or two fingers on the palm of their other hand. They are asking…", ["Your air pressure", "Whether you are cold", "To ascend", "To slow down"], "\"How much air do you have?\": you answer with your fingers (100, 50 bar…)."]
   ]
 });
 

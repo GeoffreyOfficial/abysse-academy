@@ -41,7 +41,7 @@
       { t: 2, d: 8, h: "« Ça va ? » « Ça va. »", p: "Le guide fait le rond avec pouce et index. Tu réponds <b>par le même signe</b>. Pas de réponse = le guide vient voir.", mood: "ok" },
       { t: 10, d: 15, h: "« Combien d’air ? »", p: "Il tapote son manomètre. Tu montres <b>120 bar</b> avec les doigts.", hud: [air(120)] },
       { t: 16, d: 15, h: "« Ça ne va pas »", p: "Zoé a froid. Elle fait la main à plat qui oscille, puis montre ses bras qui frissonnent. Le guide fait « on remonte ».", mood: "warn" },
-      { t: 20, d: 5, h: "« Stop, on reste ici »", p: "Main à plat, paume vers le bas : palier de sécurité. Tout le monde se stabilise face au guide.", mood: "ok" },
+      { t: 20, d: 5, h: "« Palier de sécurité »", p: "Signe du palier (poing, un doigt tendu) : on s’arrête à la profondeur annoncée. Tout le monde se stabilise face au guide.", mood: "ok" },
       { t: 24, d: 0, h: "En surface : « tout va bien »", p: "Bras en rond au-dessus de la tête pour le bateau. Ou bras qui s’agite si quelqu’un a besoin d’aide." }
     ],
     retenir: ["On répond toujours à un signe, par le même signe.", "« Ça ne va pas » + montrer où : le guide adapte.", "Réserve et panne d’air ont leurs signes : on les connaît par cœur."]

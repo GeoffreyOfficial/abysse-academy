@@ -68,7 +68,21 @@
     ["En surface, les deux bras en arc au-dessus de la tête, mains qui se touchent.", "Tout va bien en surface"],
     ["En surface, bras tendu qui s’agite de haut en bas.", "Détresse : venez me chercher"],
     ["De nuit, la lampe décrit un cercle lent.", "Tout va bien (de nuit)"],
-    ["De nuit, la lampe s’agite vite de gauche à droite.", "Problème (de nuit)"]
+    ["De nuit, la lampe s’agite vite de gauche à droite.", "Problème (de nuit)"],
+    ["Main à plat, paume vers le bas, qui monte et descend doucement.", "Ralentis, détends-toi"],
+    ["Haussement d’épaules, mains ouvertes paumes vers le haut.", "Je ne sais pas"],
+    ["Un ou deux doigts d’une main posés sur la paume de l’autre.", "Combien d’air te reste-t-il ?"],
+    ["Pouce et index qui s’écartent puis se rapprochent, comme pour pincer une bulle.", "Il y a une fuite d’air"],
+    ["La main s’ouvre, doigts écartés, puis se referme en poing.", "J’ai une crampe"],
+    ["Main à plat, doigts serrés et légèrement incurvés, dos de la main visible.", "Je suis emmêlé"],
+    ["Index et majeur qui s’ouvrent et se ferment comme des ciseaux.", "Il faut couper la ligne"],
+    ["Bras tendu vers le danger, poing fermé.", "Danger là-bas"],
+    ["Pouce tendu sur le côté, main qui se balance de gauche à droite.", "Quelle direction ?"],
+    ["Index levé qui dessine un cercle horizontal.", "Demi-tour"],
+    ["Les deux index tendus, côte à côte, parallèles.", "Reste avec ton binôme"],
+    ["Les deux mains serrées l’une dans l’autre, doigts croisés.", "Restons en contact"],
+    ["Une main à plat à l’horizontale, l’autre en poing pouce levé en dessous.", "Remonte jusqu’au palier"],
+    ["Poing fermé dont un doigt est tendu à l’horizontale.", "Palier de sécurité"]
   ];
   G.signsModule = "n1-signes";
 

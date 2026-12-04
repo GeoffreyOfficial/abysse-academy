@@ -60,7 +60,7 @@ la colonne « Source » permet de les revérifier.
 ## Dessins des signes de plongée (dossier `assets/signes/`)
 
 Dessins de Pbsouthwood publiés sur [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Dive_hand_signals)
-sous licence [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).
+sous licence [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr) (CC BY-SA 4.0 pour « Remonte jusqu’au palier »).
 Ils ont été redimensionnés (560 px) et convertis en WebP ; aucune autre modification.
 L'attribution s'affiche aussi sous chaque image dans l'appli. La licence est celle
 des dessins (partage dans les mêmes conditions), pas du reste de l'appli.
@@ -76,6 +76,20 @@ des dessins (partage dans les mêmes conditions), pas du reste de l'appli.
 | « Stop » | [Dive hand signal Stop.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Stop.png) | Pbsouthwood | CC BY-SA 3.0 |
 | « On reste ici » | [Dive hand signal Level out.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Level_out.png) | Pbsouthwood | CC BY-SA 3.0 |
 | « Ça va » en surface | [Dive hand signal OK surface 1.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_OK_surface_1.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Ralentis » | [Dive hand signal Slow down.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Slow_down.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Je ne sais pas » | [Dive hand signal Dont know 1.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Dont_know_1.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Quelle pression d’air ? » | [Dive hand signal Pressure.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Pressure.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Fuite d’air » | [Dive hand signal Bubbles.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Bubbles.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Crampe » | [Dive hand signal Cramps.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Cramps.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Je suis emmêlé » | [Dive hand signal Entangled.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Entangled.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Il faut couper » | [Dive hand signal Cut.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Cut.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Danger là-bas » | [Dive hand signal Danger there.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Danger_there.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Quelle direction ? » | [Dive hand signal Which Way.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Which_Way.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Demi-tour » | [Dive hand signal Turn Around.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Turn_Around.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Reste avec ton binôme » | [Dive hand signal Buddy up.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Buddy_up.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Restons en contact » | [Dive hand signal Hold on to each other.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Hold_on_to_each_other.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Remonte jusqu’au palier » | [Dive hand signal Ascend to stop.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Ascend_to_stop.png) | Pbsouthwood | CC BY-SA 4.0 |
+| « Palier de sécurité » | [Dive hand signal Safety stop.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Safety_stop.png) | Pbsouthwood | CC BY-SA 3.0 |
 
 ## 2. Polices de caractères (dossier `assets/fonts/`)
 

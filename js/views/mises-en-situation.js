@@ -205,7 +205,7 @@
   let SG = null;
   const SG_N = 10, SG_T = 12;
   /* Dessins libres (Pbsouthwood, CC BY-SA 3.0) pour les signes qui en ont : indice du signe → image. */
-  const SGIMG = { 0: "ok", 1: "pasok", 2: "monte", 3: "descend", 4: "reserve", 5: "air", 9: "niveau", 10: "surface" };
+  const SGIMG = { 0: "ok", 1: "pasok", 2: "monte", 3: "descend", 4: "reserve", 5: "air", 9: "niveau", 10: "surface", 14: "slow", 15: "dontknow", 16: "pressure", 17: "bubbles", 18: "cramps", 19: "entangled", 20: "cut", 21: "danger", 22: "way", 23: "turn", 24: "buddy", 25: "hold", 26: "aps", 27: "safety" };
   const sgNew = () => { const L = C.games29.signs, order = u.shuffle(L.map((_, i) => i)).slice(0, SG_N);
     return { rounds: order.map((i, k) => { const rev = k % 3 === 2, wrong = u.shuffle(L.map((_, j) => j).filter(j => j !== i)).slice(0, 3), opts = u.shuffle([i].concat(wrong));
       return { i, rev, opts }; }), k: 0, good: 0, mist: [], phase: "ready", left: SG_T }; };

@@ -17,7 +17,19 @@ AA.content.module({
 <tr><td>Main à plat, paume vers le bas, immobile</td><td>« On reste ici » (même profondeur)</td><td>« Ça va »</td></tr>
 <tr><td>Main ouverte qui monte et descend vite devant la poitrine</td><td>« Essoufflé »</td><td>On s’arrête, on aide</td></tr></table></div>
 <div class="callout trap"><span class="eyebrow">Le pouce vers le haut</span>Il ne veut <b>pas</b> dire « ça va » sous l’eau : il veut dire <b>« on remonte »</b>. C’est la confusion la plus fréquente des débutants.</div>
-<p>En surface, le grand signe « ça va » se fait avec les deux bras en rond au-dessus de la tête (un seul bras, la main sur la tête, si l’autre est occupé) ; le bras qui s’agite signale une <b>détresse</b>.</p>`,
+<p>En surface, le grand signe « ça va » se fait avec les deux bras en rond au-dessus de la tête (un seul bras, la main sur la tête, si l’autre est occupé) ; le bras qui s’agite signale une <b>détresse</b>.</p>
+<p><b>Autres signes officiels</b> (détail et dessins dans les cartes ci-dessous) :</p>
+<div class="tbl"><table><tr><th>Signe</th><th>Sens</th></tr>
+<tr><td>Main à plat qui monte et descend doucement</td><td>« Ralentis, détends-toi »</td></tr>
+<tr><td>Haussement d’épaules, mains ouvertes</td><td>« Je ne sais pas »</td></tr>
+<tr><td>Doigts posés sur la paume de l’autre main</td><td>« Quelle pression d’air ? »</td></tr>
+<tr><td>Pouce et index qui s’écartent puis se rapprochent</td><td>« Fuite d’air »</td></tr>
+<tr><td>Deux doigts en ciseaux</td><td>« Il faut couper » (emmêlé)</td></tr>
+<tr><td>Bras tendu, poing fermé</td><td>« Danger là-bas »</td></tr>
+<tr><td>Index levé qui tourne</td><td>« Demi-tour »</td></tr>
+<tr><td>Deux index côte à côte</td><td>« Reste avec ton binôme »</td></tr>
+<tr><td>Main à plat au-dessus d’un pouce levé</td><td>« Remonte jusqu’au palier »</td></tr></table></div>
+<p class="small muted">Les signes peuvent varier d’un club à l’autre : fais valider les tiens par ton moniteur.</p>`,
   memo: [["Ça va", "Pouce et index en rond."], ["Pouce en haut", "On remonte (pas « ça va » !)."], ["Main sur la gorge", "Plus d’air."], ["Main qui oscille", "Ça ne va pas : montrer où."]],
   moniteur: ["Quels signes utilise-t-on au club pour « réserve » et « essoufflé » ?"],
   quiz: [
@@ -28,7 +40,11 @@ AA.content.module({
     { q: "En surface, un plongeur agite le bras. Cela veut dire…", c: ["Tout va bien", "Détresse, il faut venir l’aider", "Il dit bonjour", "Il a froid"], a: 1, e: "Le bras qui s’agite en surface est un signal de détresse. Le grand rond au-dessus de la tête veut dire « ça va »." },
     { q: "Comment bien faire un signe sous l’eau ?", c: ["Vite, dans son dos", "Bien visible devant le masque de l’autre, puis attendre la réponse", "En tapant sur la bouteille seulement", "En criant dans le détendeur"], a: 1, e: "Un signe doit être vu et compris. On attend toujours la réponse pour être sûr." },
     { q: "Le signe « réserve » se fait…", c: ["Poing fermé posé sur la tête", "Pouce vers le bas", "Main à plat sur la poitrine", "Deux doigts en V"], a: 0, e: "Il prévient que la réserve d’air est atteinte : la palanquée organise la remontée. (Le signe exact peut varier : vérifie au club.)" },
-    { q: "Main à plat, paume vers le bas, qui reste immobile : c’est…", c: ["« Stop, on reste à cette profondeur »", "« On descend vite »", "« Plus d’air »", "« Ça va »"], a: 0, e: "C’est le signe de stabilisation : on reste à ce niveau." }
+    { q: "Main à plat, paume vers le bas, qui reste immobile : c’est…", c: ["« Stop, on reste à cette profondeur »", "« On descend vite »", "« Plus d’air »", "« Ça va »"], a: 0, e: "C’est le signe de stabilisation : on reste à ce niveau." },
+    { q: "Un plongeur fait un poing fermé, bras tendu devant lui. C’est…", c: ["« Danger là-bas »", "« Je suis sur la réserve »", "« Ça va »", "« On descend »"], a: 0, e: "Le bras tendu dans la direction du danger prévient la palanquée : on s’écarte et on prévient le guide." },
+    { q: "Deux doigts qui s’ouvrent et se ferment comme des ciseaux, cela veut dire…", c: ["« Il faut couper » (un fil, un filet)", "« Je suis sur la réserve »", "« On remonte »", "« Reste avec ton binôme »"], a: 0, e: "C’est le signe « il faut couper », utile quand quelqu’un est emmêlé dans une ligne." },
+    { q: "Un index levé qui dessine un cercle horizontal signifie…", c: ["« Demi-tour »", "« Stop »", "« Plus d’air »", "« Palier de sécurité »"], a: 0, e: "L’index qui tourne : on fait demi-tour ensemble." },
+    { q: "Un plongeur pose un ou deux doigts sur la paume de son autre main. Il demande…", c: ["Ta pression d’air", "Si tu as froid", "De remonter", "De ralentir"], a: 0, e: "« Quelle pression d’air ? » : on répond avec les doigts (100, 50 bar…)." }
   ]
 });
 

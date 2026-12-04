@@ -283,3 +283,4 @@ a.tu-mod.pg-unread:hover{border-color:var(--primary)}
 .sg-card.open .sg-photo{max-width:min(100%,320px)}
 .sg-cred{font-size:var(--fs-xs);color:var(--muted);line-height:1.4}
 .sg-cred a{color:inherit;text-decoration:underline}
+.sg-grp{grid-column:1/-1;margin:var(--sp-3) 0 0;font-size:var(--fs-md,1rem);color:var(--primary);text-wrap:balance}.sg-grid>.sg-grp:first-child{margin-top:0}

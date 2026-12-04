@@ -58,7 +58,7 @@
     ["“OK?” “OK.”", "The guide makes the ring with thumb and index finger. You answer <b>with the same signal</b>. No answer = the guide comes to check."],
     ["“How much air?”", "They tap their pressure gauge. You show <b>120 bar</b> with your fingers.", null, [["Your pressure gauge"]]],
     ["“Not OK”", "Zoé is cold. She makes the flat hand rocking, then shows her arms shivering. The guide signals “let's ascend”."],
-    ["“Stop, we stay here”", "Flat hand, palm down: safety stop. Everyone stabilises facing the guide."],
+    ["“Safety stop”", "Safety stop signal (fist, one finger out): you stop at the announced depth. Everyone stabilises facing the guide."],
     ["At the surface: “all is well”", "Arm in a circle above the head for the boat. Or a waving arm if someone needs help."]
   ], ["You always answer a signal, with the same signal.", "“Not OK” + showing where: the guide adapts.", "Reserve and out of air have their own signals: know them by heart."], null);
 

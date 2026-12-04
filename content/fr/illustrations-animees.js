@@ -10,120 +10,49 @@
   "use strict";
   const AA = window.AA, C = AA.content;
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  const SK = "#F2C7A0", SL = "#8A5A3C", SUIT = "#1F3242";
 
-  /* ---------- Signes de plongée : plongeur de face, geste exact (2.53) ----------
-     Mains tracées en courbes (paume, quatre doigts effilés, pouce à part) : un contour
-     d'ensemble sans traits intérieurs, puis plis, ongles et ombres par-dessus.
-     Origine de chaque main = poignet, doigts vers le haut. */
+  /* ---------- Signes de plongée : dessins libres (2.53) ----------
+     Dessins de Pbsouthwood (Wikimedia Commons, CC BY-SA 3.0 ; « Ascend to stop » en 4.0), stockés dans
+     assets/signes/ pour le hors ligne : voir THIRD-PARTY.md. Ni mouvement ni dessin maison. */
   const NB = " ";
-  const OL = "#7a4a2e", SKH = "#f9dcc0", SKD = "#d9a07a";
-  const HK = "#0f1d29", MASK = "#0a1117", GLASS = "#c4ecf8", SUIT2 = "#2a4c66", BCD = "#1d8db1", BCD2 = "#0e607e", REG = "#27323b", OCT = "#f2c230";
-  const rad = a => a * Math.PI / 180, f1 = n => Math.round(n * 10) / 10;
-  /* Doigt effilé : base (cx, by), longueur L, largeurs base/pointe, angle (0 = vers le haut) ; renvoie aussi le bout. */
-  const fing = (cx, by, L, wb, wt, ang) => {
-    const r = wt / 2, bow = wb * .06;
-    return { d: `<path d="M${f1(cx - wb / 2)} ${by}Q${f1(cx - wb / 2 - bow)} ${f1(by - L / 2)} ${f1(cx - r)} ${f1(by - L + r)}A${r} ${r} 0 0 1 ${f1(cx + r)} ${f1(by - L + r)}Q${f1(cx + wb / 2 + bow)} ${f1(by - L / 2)} ${f1(cx + wb / 2)} ${by}Z" transform="rotate(${ang} ${cx} ${by})"/>`,
-      end: [cx + L * Math.sin(rad(ang)), by - L * Math.cos(rad(ang))], cx, by, L, ang };
-  };
-  const PALM = "M-16 8C-21 -4-24 -18-23 -32C-23 -37-19 -39-15 -39L15 -39C19 -39 23 -37 23 -32C24 -18 21 -4 16 8C8 12-8 12-16 8Z";
-  const drawHand = (shapes, extra) => `<g fill="none" stroke="${OL}" stroke-width="5.2" stroke-linejoin="round">${shapes}</g><g fill="${SK}">${shapes}</g>${extra || ""}`;
-  const crease = d => `<path d="${d}" fill="none" stroke="${SKD}" stroke-width="1.6" stroke-linecap="round"/>`;
-  /* Les quatre doigts : angles d'éventail, côté dos (ongles) ou paume (plis). */
-  const FD = [[-17, 46, 10.5, 8.6], [-5.7, 52, 11.2, 9], [5.7, 48, 10.6, 8.6], [17, 38, 9.4, 7.6]];
-  const fourFingers = (fan, back, upTo) => {
-    let sh = "", ex = "";
-    FD.forEach(([cx, L, wb, wt], i) => {
-      const a = fan ? (i - 1.5) * fan : [-2, 0, 2, 4][i], g = fing(cx, -34, L, wb, wt, a); sh += g.d;
-      const t = (k, w) => `<g transform="rotate(${a} ${cx} -34)">`;
-      if (back) ex += `${t()}<path d="M${f1(cx - wt / 2 + 1.4)} ${f1(-34 - L + wt + 5)}Q${cx} ${f1(-34 - L + 1.2)} ${f1(cx + wt / 2 - 1.4)} ${f1(-34 - L + wt + 5)}Z" fill="${SKH}" stroke="${SKD}" stroke-width="1"/></g>`;
-      else ex += `${t()}${crease(`M${f1(cx - wb / 2 + 2)} ${f1(-34 - L * .42)}h${f1(wb - 4)}M${f1(cx - wt / 2 + 1.5)} ${f1(-34 - L * .72)}h${f1(wt - 3)}`)}</g>`;
-    });
-    return [sh, ex];
-  };
-  const thumbShape = (bx, by, a1, a2, side) => { const t1 = fing(bx, by, 26, 15, 12.5, a1), t2 = fing(t1.end[0], t1.end[1], 22, 12.5, 10.6, a2); return [t1.d + t2.d, t2]; };
-  /* Main ouverte, doigts serrés (ou en éventail), vue côté paume ou côté dos. */
-  const hOpen = (o) => {
-    o = o || {}; const [fs, fe] = fourFingers(o.fan || 0, o.back), [ts] = thumbShape(-17, -6, o.back ? -36 : -52, o.back ? -22 : -34);
-    const th = o.back ? "" : crease("M-14 -12Q-4 -6 8 -16M-10 -24Q-2 -20 6 -26");
-    return drawHand(fs + ts + `<path d="${PALM}"/>`, fe + th + (o.back ? `<path d="M-17 -38q4 3 7 0M-6 -38q4 3 7 0M5 -38q4 3 7 0M15 -38q3 2 5 0" fill="none" stroke="${SKD}" stroke-width="1.4"/>` : ""));
-  };
-  /* Poing vu de face (dos de la main) : quatre phalanges, pouce replié, ou levé. */
-  const FIST = "M-17 8C-22 -4-25 -20-24 -34C-24 -42-18 -48-10 -48C-5 -51 3 -51 8 -48C16 -49 24 -43 24 -34C25 -20 22 -4 17 8C8 12-8 12-17 8Z";
-  const hFist = (thumb) => {
-    let sh = `<path d="${FIST}"/>`, ex = "";
-    [[-16, -34], [-5.5, -37], [5.5, -37], [16, -33]].forEach(([x, y]) => { ex += `<path d="M${x - 5} ${y}C${x - 5} ${y - 9} ${x + 5} ${y - 9} ${x + 5} ${y}" fill="none" stroke="${SKD}" stroke-width="1.4"/><path d="M${x} ${y + 2}V${y + 18}" stroke="${SKD}" stroke-width="1.5" stroke-linecap="round"/>`; });
-    ex += crease("M-20 -10Q0 -3 20 -10");
-    if (thumb === "up") { const t1 = fing(-12, -26, 44, 20, 17, -6), t2 = fing(t1.end[0], t1.end[1], 20, 17, 14.5, 4); sh = t1.d + t2.d + sh;
-      ex += `<path d="M${f1(t2.end[0] - 3)} ${f1(t2.end[1] + 8)}Q${f1(t2.end[0])} ${f1(t2.end[1] + 3)} ${f1(t2.end[0] + 3)} ${f1(t2.end[1] + 8)}Z" fill="${SKH}" stroke="${SKD}" stroke-width="1" transform="translate(0 0)"/>`; }
-    else { const t = fing(-24, -10, 30, 15, 12.5, 62); sh += t.d; }
-    return drawHand(sh, ex);
-  };
-  const hOk = () => {
-    const [fs, fe] = [FD.slice(1).map(([cx, L, wb, wt], i) => fing(cx + 1, -34, L + 4, wb, wt, [4, 10, 18][i])).map(g => g.d).join(""), ""];
-    const ring = `<circle cx="-23" cy="-52" r="12.5" fill="none" stroke="${OL}" stroke-width="15.5"/><circle cx="-23" cy="-52" r="12.5" fill="none" stroke="${SK}" stroke-width="10.5"/>`;
-    const link = fing(-15, -34, 22, 11, 9.5, -40).d + fing(-17, -8, 26, 14, 11.5, -58).d;
-    return `<g fill="none" stroke="${OL}" stroke-width="5.2" stroke-linejoin="round">${fs}${link}</g><g fill="${SK}">${fs}${link}</g>${ring}<g fill="${SK}" stroke="${OL}" stroke-width="5.2" stroke-linejoin="round"><path d="${PALM}"/></g><path d="${PALM}" fill="${SK}"/>${crease("M-8 -12Q2 -6 12 -14")}<circle cx="-23" cy="-52" r="12.5" fill="none" stroke="${SK}" stroke-width="10.5"/><circle cx="-23" cy="-52" r="5.2" fill="#1d6f95"/>`;
-  };
-  const handAt = (x, y, rot, scl, inner, cls, st) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${scl})"><g class="${cls || ""}" style="${st || ""}">${inner}</g></g>`;
-  /* Bras : épaule → coude → poignet, manche néoprène et manchette. */
-  const arm = (S, E, W) => {
-    const seg = (a, b, w, c) => `<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
-    const dx = W[0] - E[0], dy = W[1] - E[1], n = Math.hypot(dx, dy), u = [dx / n, dy / n], c0 = [W[0] - u[0] * 10, W[1] - u[1] * 10];
-    return seg(S, E, 32, HK) + seg(E, W, 27, HK) + seg(S, E, 27, SUIT2) + seg(E, W, 22, SUIT2) +
-      `<path d="M${f1(S[0])} ${f1(S[1])}L${E[0]} ${E[1]}" stroke="#3f6a88" stroke-width="5" stroke-linecap="round" opacity=".55" transform="translate(-5 -3)"/>` +
-      ""
-  };
-  const diver = (arms, o) => {
-    o = o || {};
-    return `<rect x="118" y="78" width="24" height="64" rx="11" fill="#98a7b2"/><rect x="125" y="68" width="10" height="14" rx="3" fill="#c9a24a"/>
-    <path d="M24 232C26 170 30 138 52 120C66 110 80 108 90 108L110 108C120 108 134 110 148 120C170 138 174 170 176 232Z" fill="${SUIT2}"/>
-    <path d="M88 96h24v18q-12 8-24 0z" fill="${HK}"/>
-    <path d="M62 116C74 108 86 108 90 110L90 232H44C42 190 44 140 62 116Z" fill="${BCD}" stroke="${BCD2}" stroke-width="2.5"/><path d="M138 116C126 108 114 108 110 110L110 232H156C158 190 156 140 138 116Z" fill="${BCD}" stroke="${BCD2}" stroke-width="2.5"/>
-    <path d="M66 120C74 114 82 114 88 116M134 120C126 114 118 114 112 116" stroke="#7fe0f4" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
-    <rect x="52" y="172" width="34" height="34" rx="9" fill="${BCD2}" opacity=".85"/><rect x="114" y="172" width="34" height="34" rx="9" fill="${BCD2}" opacity=".85"/>
-    <path d="M88 152h24" stroke="#0a2230" stroke-width="5" stroke-linecap="round"/><rect x="95" y="147" width="10" height="10" rx="2.5" fill="#e8eef2"/>
-    <path d="M92 92C66 100 58 110 60 134" fill="none" stroke="${REG}" stroke-width="5" stroke-linecap="round"/><rect x="52" y="128" width="16" height="22" rx="6" fill="#16232e"/><circle cx="57" cy="136" r="3" fill="#4cc3ff"/><circle cx="63" cy="143" r="3" fill="#ff6b5b"/>
-    <path d="M108 92C130 98 138 118 134 152" fill="none" stroke="${OCT}" stroke-width="5" stroke-linecap="round"/><circle cx="134" cy="158" r="9" fill="${OCT}" stroke="#8a6a00" stroke-width="2"/>
-    <ellipse cx="100" cy="60" rx="30" ry="31" fill="${HK}"/>
-    <path d="M80 52C80 40 120 40 120 52L121 70C121 84 112 90 100 90C88 90 79 84 79 70Z" fill="${SK}" stroke="${SKD}" stroke-width="1.2"/>
-    <path d="M76 52C76 36 124 36 124 52L123 56C112 50 88 50 77 56Z" fill="${HK}"/>
-    <path d="M78 51C78 47 122 47 122 51L121 68C121 74 116 76 112 76L106 76C103 71 97 71 94 76L88 76C84 76 79 74 79 68Z" fill="${GLASS}" stroke="${MASK}" stroke-width="4.5" stroke-linejoin="round"/>
-    <ellipse cx="90" cy="62" rx="2.6" ry="3" fill="#2b2118"/><ellipse cx="110" cy="62" rx="2.6" ry="3" fill="#2b2118"/>
-    <path d="M83 55q6-3 12-2" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".8"/>
-    <rect x="90" y="78" width="20" height="10" rx="5" fill="${REG}"/><circle cx="100" cy="83" r="3" fill="#0b1218"/>${o.bubbles === false ? "" : `<g class="sg-bub"><circle cx="114" cy="72" r="3" fill="#fff" opacity=".6"/><circle cx="122" cy="54" r="2" fill="#fff" opacity=".5"/><circle cx="128" cy="36" r="3.5" fill="#fff" opacity=".4"/></g>`}
-    ${arms}`;
-  };
-  let SGN = 0;
-  const scene = (inner, o) => {
-    const id = "sgw" + (SGN++); o = o || {};
-    return `<svg viewBox="0 8 200 204" role="img" aria-label="${esc(o.label)}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.surface ? "#7fc4e8" : "#2a7ea5"}"/><stop offset="1" stop-color="#0b2740"/></linearGradient>
-      <clipPath id="${id}c"><rect y="8" width="200" height="204" rx="18"/></clipPath></defs>
-      <g clip-path="url(#${id}c)"><rect y="8" width="200" height="204" fill="url(#${id})"/>
-      <path d="M30 0L70 232M90 0L120 232M150 0l16 232" stroke="#fff" stroke-width="14" opacity=".05"/>
-      ${inner}${o.surface ? `<path class="sg-wave" d="M-20 172q15-8 30 0t30 0 30 0 30 0 30 0 30 0 30 0V232H-20z" fill="#2a7ea5" opacity=".55"/>` : ""}</g></svg>`;
-  };
-  const arrow = (d, cls) => `<path class="${cls || ""}" d="${d}" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7" opacity=".95"/>`;
-  const head3 = d => `<path d="${d}" fill="none" stroke="#ffd166" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
-  /* Images officielles libres (Wikimedia Commons, Pbsouthwood, CC BY-SA 3.0) : dossier assets/signes/, voir THIRD-PARTY.md. */
-  const OFF = { ok: "OK_1", pasok: "Not_Right", monte: "Ascend", descend: "Descend", air: "Emergency_Out_of_air", reserve: "Reserve", stop: "Stop", niveau: "Level_out", surface: "OK_surface_1" };
+  const OFF = { ok: "OK_1", pasok: "Not_Right", monte: "Ascend", descend: "Descend", air: "Emergency_Out_of_air", reserve: "Reserve", stop: "Stop", niveau: "Level_out", surface: "OK_surface_1",
+    slow: "Slow_down", dontknow: "Dont_know_1", pressure: "Pressure", bubbles: "Bubbles", cramps: "Cramps", entangled: "Entangled", cut: "Cut", danger: "Danger_there",
+    way: "Which_Way", turn: "Turn_Around", buddy: "Buddy_up", hold: "Hold_on_to_each_other", aps: "Ascend_to_stop", safety: "Safety_stop" };
+  const LIC4 = { aps: 1 };
   const sgImg = id => (AA.SIGNES_IMG && AA.SIGNES_IMG[id]) || "assets/signes/" + id + ".webp";
-  const card = (id, label, meaning, how, ans, svg) => `<div class="sg-card" id="sgc-${id}" role="button" tabindex="0" aria-expanded="false">${OFF[id] ? `<img class="sg-photo" src="${sgImg(id)}" width="560" height="560" alt="${esc(label + " : " + meaning)}" loading="lazy" decoding="async">` : scene(svg, { label: label + " : " + meaning, surface: id === "surface" })}
-    <span class="sg-t">${esc(meaning).replace(/«\s/, "«" + NB).replace(/\s»/, NB + "»")}</span><span class="sg-more"><span class="sg-how">${esc(how)}</span><span class="sg-ans">→ ${esc(ans)}</span>${OFF[id] ? `<span class="sg-cred">Dessin : <a href="https://commons.wikimedia.org/wiki/File:Dive_hand_signal_${OFF[id]}.png" target="_blank" rel="noopener">Pbsouthwood</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>, Wikimedia Commons</span>` : ""}</span></div>`;
-  const SHL = [56, 126], SR = [144, 126], HS = .68;
+  const card = (id, label, meaning, how, ans) => `<div class="sg-card" id="sgc-${id}" role="button" tabindex="0" aria-expanded="false"><img class="sg-photo" src="${sgImg(id)}" width="560" height="560" alt="${esc(label + " : " + meaning)}" loading="lazy" decoding="async">
+    <span class="sg-t">${esc(meaning).replace(/«\s/, "«" + NB).replace(/\s»/, NB + "»")}</span><span class="sg-more"><span class="sg-how">${esc(how)}</span><span class="sg-ans">→ ${esc(ans)}</span><span class="sg-cred">Dessin : <a href="https://commons.wikimedia.org/wiki/File:Dive_hand_signal_${OFF[id]}.png" target="_blank" rel="noopener">Pbsouthwood</a>, <a href="https://creativecommons.org/licenses/by-sa/${LIC4[id] ? "4.0" : "3.0"}/deed.fr" target="_blank" rel="noopener">CC BY-SA ${LIC4[id] ? "4.0" : "3.0"}</a>, Wikimedia Commons</span></span></div>`;
+  const grp = t => `<h4 class="sg-grp">${esc(t)}</h4>`;
 
   C.addDiagrams({
     "signes-anim": () => `<figure class="diagram tu-art sg-grid-fig"><div class="sg-grid">
-      ${card("ok", "Pouce et index en rond", "« Ça va »", "Pouce et index forment un rond, les trois autres doigts sont dressés.", "Même signe", diver(arm(SHL, [34, 164], [42, 122]) + handAt(42, 122, 0, HS, hOk(), "sg-pulse", "transform-origin:0px -30px")))}
-      ${card("pasok", "Main à plat qui bascule", "« Ça ne va pas »", "Main à plat, à l’horizontale devant la poitrine, qui bascule d’un côté puis de l’autre.", "On montre où (oreille, masque…)", diver(arm(SHL, [30, 166], [66, 154]) + handAt(68, 154, 90, HS, hOpen({ back: 1 }), "sg-wob", "transform-origin:0px -20px") + head3("M92 128q12-10 26 0M108 124l10 4-11 5")))}
-      ${card("monte", "Pouce vers le haut", "« On remonte »", "Poing fermé, pouce dressé vers le haut. Pas un « ça va » : sous l’eau, c’est « on remonte ».", "Même signe, puis on remonte ensemble", diver(`<g class="sg-up">${arm(SHL, [34, 164], [42, 122]) + handAt(42, 122, 0, HS, hFist("up"))}</g>` + head3("M12 44l10-13 10 13M22 31v28")))}
-      ${card("descend", "Pouce vers le bas", "« On descend »", "Poing fermé devant la poitrine, pouce tendu vers le bas.", "Signe « ça va »", diver(`<g class="sg-down">${arm(SHL, [30, 160], [54, 138]) + handAt(56, 140, 180, HS, hFist("up"))}</g>` + head3("M14 150l10 13 10-13M24 163v-28")))}
-      ${card("air", "Main à plat qui passe devant la gorge", "« Je n’ai plus d’air »", "Main à plat, paume vers le bas, qui passe d’un côté à l’autre en travers de la gorge.", "Donner son détendeur de secours", diver(`${arm(SR, [170, 166], [138, 124])}<g class="sg-slide">${handAt(134, 122, -90, HS, hOpen({ back: 1 }))}</g>` + arrow("M146 138H62", "sg-dash") + head3("M68 132l-9 6 9 6")))}
-      ${card("reserve", "Poing fermé sur la tête", "« Je suis sur la réserve »", "Poing fermé posé sur le sommet de la tête (pas sur la poitrine).", "On remonte, en gardant cette marge", diver(`${arm(SR, [184, 82], [116, 50])}<g class="sg-tap">${handAt(112, 48, -8, HS, hFist())}</g>`))}
-      ${card("stop", "Main ouverte, paume en avant", "« Stop »", "Main ouverte, doigts serrés et paume en avant, bras levé : on s’arrête tout de suite.", "On s’arrête et on regarde le guide", diver(`${arm(SR, [172, 160], [158, 122])}<g class="sg-push" style="transform-origin:160px 100px">${handAt(160, 124, 0, HS, hOpen())}</g>`))}
-      ${card("niveau", "Main à plat, paume vers le bas", "« On reste ici »", "Main à plat, paume vers le bas, qui reste à l’horizontale et ne bouge presque pas : on garde cette profondeur.", "Signe « ça va »", diver(`<path d="M12 156H188" stroke="#ffd166" stroke-width="2" stroke-dasharray="5 6" opacity=".7"/>${arm(SR, [170, 172], [148, 156])}<g class="sg-level">${handAt(148, 156, -90, HS, hOpen({ back: 1 }))}</g>`))}
-      ${card("surface", "Bras arqués au-dessus de la tête", "« Ça va » (en surface)", "En surface : les deux bras arqués au-dessus de la tête, mains qui se touchent (un seul bras arqué, la main sur la tête, si l’autre est occupé). Un bras qui s’agite, lui, signale une détresse.", "Le bateau te voit", diver(`${arm(SR, [178, 92], [142, 44])}${handAt(136, 40, -100, HS, hOpen({ back: 1 }))}`, { bubbles: false }))}
-      </div><figcaption>Les signes de base. Touche un signe pour le voir en grand. Un signe se fait lentement, devant le masque de l’autre, et appelle toujours une réponse. Attention : sous l’eau, le pouce levé veut dire « on remonte », pas « ça va ». Les signes peuvent varier d’un club à l’autre : fais valider les tiens par ton moniteur.</figcaption></figure>`,
+      ${grp("Les bases")}
+      ${card("ok", "Pouce et index en rond", "« Ça va »", "Pouce et index forment un rond, les trois autres doigts sont dressés.", "Même signe")}
+      ${card("pasok", "Main à plat qui bascule", "« Ça ne va pas »", "Main à plat, à l’horizontale devant la poitrine, qui bascule d’un côté puis de l’autre.", "On montre où (oreille, masque…)")}
+      ${card("monte", "Pouce vers le haut", "« On remonte »", "Poing fermé, pouce dressé vers le haut. Pas un « ça va » : sous l’eau, c’est « on remonte ».", "Même signe, puis on remonte ensemble")}
+      ${card("descend", "Pouce vers le bas", "« On descend »", "Poing fermé devant la poitrine, pouce tendu vers le bas.", "Signe « ça va »")}
+      ${card("stop", "Main ouverte, paume en avant", "« Stop »", "Main ouverte, doigts serrés et paume en avant, bras levé : on s’arrête tout de suite.", "On s’arrête et on regarde le guide")}
+      ${card("niveau", "Main à plat, paume vers le bas", "« On reste ici »", "Main à plat, paume vers le bas, qui reste à l’horizontale et ne bouge presque pas : on garde cette profondeur.", "Signe « ça va »")}
+      ${card("slow", "Main à plat qui monte et descend", "« Ralentis, détends-toi »", "Main à plat, paume vers le bas, qui monte et descend doucement.", "On ralentit et on respire calmement")}
+      ${card("dontknow", "Haussement d’épaules", "« Je ne sais pas »", "Les deux mains ouvertes, paumes vers le haut, avec un haussement d’épaules.", "On se rapproche et on recommence autrement")}
+      ${card("surface", "Bras arqués au-dessus de la tête", "« Ça va » (en surface)", "En surface : les deux bras arqués au-dessus de la tête, mains qui se touchent (un seul bras arqué, la main sur la tête, si l’autre est occupé). Un bras qui s’agite, lui, signale une détresse.", "Le bateau te voit")}
+      ${grp("Air et problèmes")}
+      ${card("air", "Main à plat qui passe devant la gorge", "« Je n’ai plus d’air »", "Main à plat, paume vers le bas, qui passe d’un côté à l’autre en travers de la gorge.", "Donner son détendeur de secours")}
+      ${card("reserve", "Poing fermé sur la tête", "« Je suis sur la réserve »", "Poing fermé posé sur le sommet de la tête (pas sur la poitrine).", "On remonte, en gardant cette marge")}
+      ${card("pressure", "Doigts sur la paume", "« Quelle pression d’air ? »", "Un ou deux doigts d’une main se posent sur la paume de l’autre.", "On répond avec les doigts (100, 50 bar…)")}
+      ${card("bubbles", "Pouce et index qui se rapprochent", "« Fuite d’air »", "Le pouce et l’index s’écartent puis se rapprochent, comme pour pincer une petite bulle.", "On cherche d’où vient la fuite, on remonte si besoin")}
+      ${card("cramps", "Main qui se ferme en poing", "« Crampe »", "La main s’ouvre, doigts écartés, puis se referme en poing, plusieurs fois.", "On s’arrête, on aide à étirer doucement")}
+      ${card("entangled", "Main à plat, doigts serrés", "« Je suis emmêlé »", "Main à plat, doigts serrés et légèrement incurvés, dos de la main visible (d’après l’image officielle).", "On s’approche, on garde son calme, on dégage sans tirer")}
+      ${card("cut", "Deux doigts en ciseaux", "« Il faut couper »", "L’index et le majeur s’ouvrent et se ferment comme des ciseaux.", "On sort son coupe-fil ou son couteau")}
+      ${card("danger", "Bras tendu, poing fermé", "« Danger là-bas »", "Bras tendu dans la direction du danger, poing fermé.", "On s’écarte et on prévient le guide")}
+      ${grp("Direction et binôme")}
+      ${card("way", "Pouce sur le côté qui balance", "« Quelle direction ? »", "Pouce tendu sur le côté, la main se balance de gauche à droite.", "On montre la direction à suivre")}
+      ${card("turn", "Index levé qui tourne", "« Demi-tour »", "Index levé qui dessine un cercle horizontal.", "On fait demi-tour ensemble")}
+      ${card("buddy", "Deux index côte à côte", "« Reste avec ton binôme »", "Les deux index tendus, l’un contre l’autre, parallèles.", "On se rapproche de son binôme")}
+      ${card("hold", "Mains serrées l’une dans l’autre", "« Restons en contact »", "Les deux mains se serrent l’une dans l’autre, doigts croisés.", "On reste en contact (courant, eau trouble)")}
+      ${card("aps", "Main à plat au-dessus d’un pouce levé", "« Remonte jusqu’au palier »", "Une main à plat à l’horizontale (le palier), l’autre en poing pouce levé en dessous (on remonte).", "On remonte jusqu’au palier, puis on s’arrête")}
+      ${card("safety", "Poing, un doigt tendu", "« Palier de sécurité »", "Poing fermé dont un doigt reste tendu à l’horizontale (d’après l’image officielle).", "On s’arrête au palier (profondeur et durée données au briefing)")}
+      </div><figcaption>Les signes officiels, par thème. Touche un signe pour le voir en grand. Un signe se fait lentement, devant le masque de l’autre, et appelle toujours une réponse. Attention : sous l’eau, le pouce levé veut dire « on remonte », pas « ça va ». Les signes peuvent varier d’un club à l’autre : fais valider les tiens par ton moniteur.</figcaption></figure>`,
 
     "eq-detendeur": () => {
       const items = [
