@@ -897,6 +897,21 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
           return out;
         });
         ok(ce.shown && ce.code && ce.kind === "config", "Drive : l’échec de connexion s’affiche avec son code d’erreur");
+        /* 2.46.1 : autorisation Drive directe (plugin DriveAuth) : jeton obtenu sans connexion Credential Manager ; un échec garde les deux erreurs. */
+        const da = await p.evaluate(async () => {
+          const s0 = AA.sync.possible, c0 = AA.sync.clientId, SLold = window.Capacitor, n0 = AA.native, f0 = window.fetch;
+          AA.native = true; AA.sync.possible = () => true; AA.sync.clientId = () => "test"; AA.sync.disconnect();
+          let sl = 0; const SL = { initialize: async () => {}, login: async () => { sl++; throw new Error("reauth"); } };
+          window.fetch = async () => new Response(JSON.stringify({ files: [] }), { status: 200 });
+          window.Capacitor = { Plugins: { SocialLogin: SL, DriveAuth: { authorize: async o => ({ accessToken: "tok-" + o.scopes.length + (o.silent ? "s" : "i") }) } } };
+          const ok1 = await AA.sync.now(true), out = { ok1, noSL: sl === 0, tok: AA.sync.tokenOk() };
+          AA.sync.disconnect();
+          window.Capacitor = { Plugins: { SocialLogin: SL, DriveAuth: { authorize: async () => { const e = new Error("boom"); e.code = "10"; throw e; } } } };
+          await AA.sync.now(true); const e2 = AA.sync.status().err; out.both = /drive: \[10\] boom \| login: /.test(e2) && sl === 1;
+          AA.sync.disconnect(); AA.sync.possible = s0; AA.sync.clientId = c0; AA.native = n0; window.Capacitor = SLold; window.fetch = f0;
+          return out;
+        });
+        ok(da.ok1 && da.noSL && da.tok && da.both, "Drive Android : autorisation directe d’abord, ancienne voie en secours, deux erreurs gardées");
         /* 2.42.0 : sauvegarde fiable entre le site (PWA) et l'appli Play : fichier Drive illisible jamais écrasé, copie avant fusion, rien ne se perd, connexion native Android, plus d'invite d'installation dans l'appli. */
         const sv = await p.evaluate(async () => {
           const out = {}, c0 = AA.sync.clientId, f0 = window.fetch, g0 = window.google, nat0 = AA.native, cap0 = window.Capacitor;

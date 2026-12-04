@@ -15,6 +15,7 @@ public class MainActivity extends BridgeActivity implements ModifiedMainActivity
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(DriveAuthPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }
@@ -22,6 +23,7 @@ public class MainActivity extends BridgeActivity implements ModifiedMainActivity
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == DriveAuthPlugin.REQ) { DriveAuthPlugin.onResult(this, resultCode, data); return; }
         if (requestCode >= GoogleProvider.REQUEST_AUTHORIZE_GOOGLE_MIN && requestCode < GoogleProvider.REQUEST_AUTHORIZE_GOOGLE_MAX) {
             PluginHandle handle = getBridge().getPlugin("SocialLogin");
             if (handle == null) return;

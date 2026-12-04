@@ -13427,7 +13427,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.46.0";
+  AA.VERSION = "2.46.1";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -15583,7 +15583,23 @@ AA.content.mixEN = (id, q, ch, e) => {
   const nativeMsg = e => { if (!e) return "?"; const m = String(e.message || e.errorMessage || e).replace(/\s+/g, " ").trim(); return (e.code ? "[" + e.code + "] " : "") + m.slice(0, 260); };
   const within = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
   const nativeToken = interactive => within(nativeTokenRaw(interactive), interactive ? 120e3 : 20e3);
+  /* 2.46.1 : autorisation Drive directe (plugin DriveAuth, Google Play Services) en premier : pas de connexion « Credential Manager »,
+     donc plus de « [16] Account reauth failed ». Si elle échoue (sauf fenêtre fermée), on retente l'ancienne voie, et les deux erreurs s'affichent. */
+  const nativeDA = () => AA.native && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.DriveAuth;
   const nativeTokenRaw = async interactive => {
+    const DA = nativeDA();
+    if (!DA) return nativeTokenSL(interactive);
+    try {
+      const r = await DA.authorize({ scopes: [SCOPE], silent: !interactive });
+      if (!r || !r.accessToken) throw new Error("vide");
+      st.token = r.accessToken; st.exp = Date.now() + 55 * 60e3; st.linked = true; ls.set(st); return st.token;
+    } catch (e) {
+      const m = nativeMsg(e);
+      if (/CANCELLED|NEEDS_CONSENT/.test(String(e && e.code) + m)) throw new Error(/NEEDS_CONSENT/.test(String(e && e.code) + m) ? "auth" : "drive: " + m + " (cancel)");
+      try { return await nativeTokenSL(interactive); } catch (e2) { throw new Error("drive: " + m + " | " + (e2 && e2.message || e2)); }
+    }
+  };
+  const nativeTokenSL = async interactive => {
     const SL = nativeSL(); if (!SL) throw new Error("plugin");
     /* Chaque étape nomme son échec (init / login) et garde le code du plugin : ils s'affichent à l'écran (2.43.1). */
     const step = (name, p) => Promise.resolve(p).catch(e => { throw new Error(name + ": " + nativeMsg(e)); });
@@ -15706,7 +15722,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     const e = st.err || "";
     if (/network|gis|abort|failed to fetch|unable to resolve|timed out|unreachable/i.test(e) && !/^(init|login): .*(credential|developer|oauth)/i.test(e)) return "network";
     if (/reauth|\[16\]|no credential|not configured|developer|28444|\[10\]/i.test(e)) return "config";
-    if (/user cancel|cancell?ed|\[?12501\]?|popup|access_denied|consent|interaction|activity|closed/i.test(e)) return "cancel";
+    if (/\(cancel\)|fermée ou refusée|user cancel|cancell?ed|\[?12501\]?|popup|access_denied|consent|interaction|activity|closed/i.test(e)) return "cancel";
     if (/timeout/i.test(e)) return "timeout";
     if (/no credential|not configured|developer|28444|\[10\]|reauth|\[16\]|oauth|noaccess|invalid.*client|unauthorized|not set up|sha-?1|webclientid|unknown|config|plugin|^init:/i.test(e)) return "config";
     return "other";
