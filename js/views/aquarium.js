@@ -109,7 +109,7 @@
           <div class="seg aq-tabs" role="tablist">${tabs.map(([id, ic, l]) => `<button role="tab" data-tab="${id}" aria-selected="${tab === id}" aria-pressed="${tab === id}">${AA.icon(ic)} <span>${l}</span></button>`).join("")}</div>
           <div class="stack" style="margin-top:var(--sp-3)">${panel}</div>
         </div></div>
-        <div class="section-title"><h3>${t("aqua.collection")}</h3><span class="xs muted">${t("aqua.tap")}</span></div>
+        <div class="section-title"><h3>${t("aqua.collection")}</h3><span class="xs muted sec-note">${t("aqua.tap")}</span></div>
         <div class="aq-grid">${C.creatures.map(f => { const ok = !!S.aqua[f.id]; return `<button class="aq-card ${ok ? "" : "off"}" data-f="${f.id}">${AA.creature(f.shape, ok ? f.c : ["var(--surface-3)", "var(--surface-3)", "var(--surface-3)"])}<b>${ok ? u.esc(nameOf(f)) : "?"}</b><span>${ok ? t("aqua.since", { d: S.aqua[f.id] }) : u.esc(f.how)}</span></button>`; }).join("")}</div>`;
 
       const save = () => AA.store.save();

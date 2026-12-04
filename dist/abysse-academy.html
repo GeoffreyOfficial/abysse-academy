@@ -4531,6 +4531,12 @@ ol.cx-live,ol.cx-rows{padding-left:0!important;margin-left:0!important}
 .cx-why{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:.85rem;font-weight:600}
 .cx-why svg{width:14px;height:14px;color:var(--gold);flex:0 0 auto}
 
+/* 2.48.8 · en-têtes de section : titre jamais coupé en plein mot, sous-texte en dessous */
+.section-title{flex-wrap:wrap;row-gap:2px}
+body .section-title>h3{flex:0 1 auto;max-width:100%;overflow-wrap:break-word;word-break:normal;hyphens:manual}
+.section-title>h3+.sec-note{flex:1 1 100%;order:2;margin:0;font-size:.82rem;line-height:1.35;color:var(--muted)}
+.section-title:has(>h3+.sec-note){margin-bottom:var(--sp-4)}
+
 /* css/faune.css */
 /* =====================================================================
    Abysse Academy 2.25 · faune et flore en photo (js/views/faune.js)
@@ -16954,7 +16960,7 @@ AA.content.mixEN = (id, q, ch, e) => {
       <div class="stack"><button class="btn block" id="again">${AA.icon("refresh")} ${t(c.mode === "module" ? "result.redive" : "result.again")}</button>
       ${m ? `<a class="btn ghost block" href="#/lesson/${m.id}">${AA.icon("book")} ${t("result.reread")}</a>` : ""}
       <a class="btn ghost block" href="#/${c.mode === "module" ? "map/" + (m ? m.world : "") : c.back || "home"}">${t("result.continue")}</a></div></section>
-      ${c.answers.length ? `<div class="section-title"><h3>${t("result.review")}</h3><span class="muted small">${t("result.reviewHint")}</span></div>
+      ${c.answers.length ? `<div class="section-title"><h3>${t("result.review")}</h3><span class="muted small sec-note">${t("result.reviewHint")}</span></div>
       <div class="review">${c.answers.filter(a => !a.card).map(a => `<div class="rv ${a.ok ? "ok" : ""}"><b>${u.esc(a.q.q)}</b>
         ${Q.rvBody ? Q.rvBody(a) : `<span class="small">${a.ok ? t("result.yours") + " " + Q.yours(a) + " ✓" : (a.picked < 0 ? t("quiz.dkYours") : t("result.yours") + " " + Q.yours(a)) + "<br>" + t("quiz.answer") + " <b>" + u.esc(a.q.c[a.q.a]) + "</b>"}</span>`}
         <p class="small muted" style="margin:6px 0 0">${u.esc(a.q.e)}</p>${!a.ok && a.q.m && C.byId[a.q.m] ? `<div class="row rv-acts"><a class="small" href="#/lesson/${a.q.m}">${t("result.toLesson", { title: u.esc(C.byId[a.q.m].title) })}</a>${C.qById[a.q.id] && !a.q.steps ? `<button class="btn ghost sm" data-expq="${a.q.id}" data-pk="${a.picked}">${AA.icon("play")} ${t("exp.btn")}</button>` : ""}</div>` : ""}</div>`).join("")}</div>` : ""}`;
@@ -17450,7 +17456,7 @@ AA.content.mixEN = (id, q, ch, e) => {
           ${ui.tile("backup", "save", "var(--ok)", t("bk.title"), AA.sync.linked() ? t("bk.driveOn") : t("prof.backupS"))}
         </div>
         ${weak.length ? `<div class="section-title"><h3>${t("prof.weak")}</h3></div><div class="row">${weak.map(w => `<a class="btn ghost sm" href="#/lesson/${w.m.id}">${u.esc(w.m.title)} · ${Math.round(w.a * 100)} %</a>`).join("")}</div>` : ""}
-        <div class="section-title"><h3>${t("prof.byModule")}</h3><span class="xs muted">${t("prof.byModuleS")}</span></div>
+        <div class="section-title"><h3>${t("prof.byModule")}</h3><span class="xs muted sec-note">${t("prof.byModuleS")}</span></div>
         <section class="card pm-grid">${C.worlds.filter(w => !w.soon).map(w => `<div class="pm-world"><p class="eyebrow" style="margin:var(--sp-3) 0 0;color:var(${w.color})">${u.esc(w.short)}</p>` + C.inWorld(w.id).map(m => { const ms = G.mastery(m.id), a = G.moduleAcc(m.id); return `<a class="trow" href="#/lesson/${m.id}"><b>${u.esc(m.title)}</b>${ui.bar(ms, ms >= .8 ? "var(--ok)" : ms >= .5 ? "var(--gold)" : "var(--accent)")}<span>${a == null ? "—" : Math.round(a * 100) + " %"}</span></a>`; }).join("") + `</div>`).join("")}</section>
         <div class="section-title"><h3>${t("prof.exams")}</h3></div><section class="card">${P.spark()}</section>
         <div class="section-title"><h3>${t("mode.flash")}</h3></div><section class="card"><div class="boxes">${G.boxes().map((n, i) => `<div><b>${n}</b>${i === 0 ? t("flash.new") : t("flash.box", { n: i })}</div>`).join("")}</div></section>
@@ -17691,7 +17697,7 @@ AA.content.mixEN = (id, q, ch, e) => {
           <div class="seg aq-tabs" role="tablist">${tabs.map(([id, ic, l]) => `<button role="tab" data-tab="${id}" aria-selected="${tab === id}" aria-pressed="${tab === id}">${AA.icon(ic)} <span>${l}</span></button>`).join("")}</div>
           <div class="stack" style="margin-top:var(--sp-3)">${panel}</div>
         </div></div>
-        <div class="section-title"><h3>${t("aqua.collection")}</h3><span class="xs muted">${t("aqua.tap")}</span></div>
+        <div class="section-title"><h3>${t("aqua.collection")}</h3><span class="xs muted sec-note">${t("aqua.tap")}</span></div>
         <div class="aq-grid">${C.creatures.map(f => { const ok = !!S.aqua[f.id]; return `<button class="aq-card ${ok ? "" : "off"}" data-f="${f.id}">${AA.creature(f.shape, ok ? f.c : ["var(--surface-3)", "var(--surface-3)", "var(--surface-3)"])}<b>${ok ? u.esc(nameOf(f)) : "?"}</b><span>${ok ? t("aqua.since", { d: S.aqua[f.id] }) : u.esc(f.how)}</span></button>`; }).join("")}</div>`;
 
       const save = () => AA.store.save();
@@ -18976,7 +18982,7 @@ AA.content.mixEN = (id, q, ch, e) => {
           <div><p class="eyebrow">${t("path.dives")}</p>${PV.divesSeg(pr.dives)}<p class="xs muted" style="margin:6px 0 0">${t(P().expert() ? "path.expertOn" : "path.expertOff")}</p></div>
           <div><p class="eyebrow">${t("path.goal")}</p><div class="seg" role="group">${ws.map(w => `<button data-goal="${w.id}" aria-pressed="${goal === w.id}">${u.esc(w.short)}</button>`).join("")}</div></div>
         </section>
-        <div class="section-title"><h3>${t("path.worlds")}</h3><span class="xs muted">${t("path.worldsS")}</span></div>
+        <div class="section-title"><h3>${t("path.worlds")}</h3><span class="xs muted sec-note">${t("path.worldsS")}</span></div>
         <div class="pworlds">${ws.map(card).join("")}</div>
         <p class="small muted center" style="margin-top:var(--sp-5)">${t("path.free")}</p>`;
 

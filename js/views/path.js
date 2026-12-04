@@ -51,7 +51,7 @@
           <div><p class="eyebrow">${t("path.dives")}</p>${PV.divesSeg(pr.dives)}<p class="xs muted" style="margin:6px 0 0">${t(P().expert() ? "path.expertOn" : "path.expertOff")}</p></div>
           <div><p class="eyebrow">${t("path.goal")}</p><div class="seg" role="group">${ws.map(w => `<button data-goal="${w.id}" aria-pressed="${goal === w.id}">${u.esc(w.short)}</button>`).join("")}</div></div>
         </section>
-        <div class="section-title"><h3>${t("path.worlds")}</h3><span class="xs muted">${t("path.worldsS")}</span></div>
+        <div class="section-title"><h3>${t("path.worlds")}</h3><span class="xs muted sec-note">${t("path.worldsS")}</span></div>
         <div class="pworlds">${ws.map(card).join("")}</div>
         <p class="small muted center" style="margin-top:var(--sp-5)">${t("path.free")}</p>`;
 
