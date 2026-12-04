@@ -5,7 +5,8 @@
    cours, carte, quêtes…), et à l'accueil seulement si l'origine est inconnue.
    Un seul mécanisme :
    - AA.router.origin(secours) : l'écran précédent de l'historique de l'appli ;
-   - Q.start le mémorise au lancement (c.back) et le garde pour « Rejouer ».
+   - Q.start le mémorise au lancement (c.back) et le garde pour « Rejouer » ;
+   - toute flèche retour d'écran (.pagehead a.closebtn) suit le même principe.
    Les adresses qui lancent elles-mêmes une série (examen/…/full, club/d/…,
    succ/go…) ne servent jamais d'origine : on y reviendrait en boucle.
    ===================================================================== */
@@ -26,11 +27,14 @@
     const h = clean(prev);
     return R.plainRoute(h) && h.split("/")[0] !== cur ? h : fallback;
   };
-  /* Aventure ouverte (story/<id>) : la flèche retour ramène à l'écran d'origine, à la liste des aventures sinon. */
+  /* Flèche retour d'un écran : revient à l'écran d'où l'on venait (Progrès → Diagnostic → retour = Progrès),
+     et garde le lien prévu quand l'origine est inconnue, identique, ou lance elle-même une série. */
   document.addEventListener("click", e => {
-    const a = e.target.closest && e.target.closest('#view .pagehead a.closebtn[href="#/story"]'); if (!a) return;
-    const p = clean(location.hash).split("/"); if (p[0] !== "story" || !p[1]) return;
-    const o = R.origin("story"); if (o === "story") return;
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest("#view .pagehead a.closebtn[href^='#/']"); if (!a || a.id === "sxBack") return;
+    const o = R.origin(null); if (!o) return;
+    const href = clean(a.getAttribute("href"));
+    if (o === href) return;
     e.preventDefault(); R.go(o);
   });
   const start0 = Q.start;

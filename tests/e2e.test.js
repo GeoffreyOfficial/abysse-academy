@@ -835,6 +835,11 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
           ok(await p.evaluate(() => AA.router.name === "quests"), "aventure ouverte depuis les Quêtes : la flèche retour revient aux Quêtes");
           await go("#/progres"); await go("#/boss/" + await p.evaluate(() => AA.game.goalWorld()));
           ok(await p.evaluate(() => !!document.querySelector('a.btn.ghost[href="#/progres"]')), "boss ouvert depuis Progrès : « Fuir » revient à Progrès"); }
+        { const go = async h => { await p.evaluate(h => { location.hash = h; }, h); await p.waitForTimeout(450); };
+          for (const [from, to, label] of [["progres", "diagnostic", "Progrès → Diagnostic"], ["home", "diagnostic", "Accueil → Diagnostic"], ["quests", "calc", "Quêtes → Calculatrice"], ["jeux", "sim", "Jeux → Simulateur d’air"], ["train", "reviser", "Entraîner → Réviser"], ["progres", "mistakes", "Progrès → Pièges à éviter"]]) {
+            await go("#/" + from); await go("#/" + to); const b = await p.$("#view .pagehead a.closebtn"); if (!b) { ok(false, label + " : flèche retour introuvable"); continue; }
+            await b.click(); await p.waitForTimeout(450);
+            ok(await p.evaluate(f => AA.router.name === f, from), label + " : la flèche retour revient à l’écran d’origine"); } }
         { const lbl = async (r, sel) => { await p.goto(URL + "#/" + r); await p.waitForSelector(sel, { state: "attached", timeout: 5000 }); return p.evaluate(s => document.querySelector(s).textContent, sel); };
           const a = await lbl("train", ".gm-entry"), h = await lbl("home", ".gx-home");
           ok(!/récupérer/i.test(a + h) && !(await p.$(".gx-claim")) && await p.evaluate(() => AA.game.claimable() === 0), "carte Jeux : plus de « récompenses à récupérer » (l’XP est créditée toute seule, 2.38.0)"); }
