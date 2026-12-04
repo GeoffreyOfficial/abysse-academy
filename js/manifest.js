@@ -34,7 +34,7 @@ var AA_FILES = {
     "js/views/questions-variees.js", "js/views/combats-epiques.js", "js/views/maitrise-lisible-boss.js", "js/views/aventure-du-jour.js",
     "js/views/simulateur-plongee.js", "js/views/rangs-situations.js", "js/views/rendu-jeu-video.js",
     "js/views/formules-sigles-notes.js", "js/views/quiz-varies.js", "js/views/plongee-par-cours.js", "js/views/mise-en-scene.js",
-    "js/views/corrections-lisibles.js", "js/views/faune.js", "js/views/about.js", "js/views/parcours.js", "js/views/etat-cours.js", "js/views/niveaux-debutant.js", "js/views/xp-directe.js", "js/views/exercices-parcours.js", "js/views/etapes-parcours.js", "js/views/mode-simple.js", "js/views/entrainer-regroupe.js", "js/views/retour-origine.js", "js/views/disciplines.js",
+    "js/views/corrections-lisibles.js", "js/views/faune.js", "js/views/about.js", "js/views/parcours.js", "js/views/etat-cours.js", "js/views/niveaux-debutant.js", "js/views/xp-directe.js", "js/views/exercices-parcours.js", "js/views/etapes-parcours.js", "js/views/mode-simple.js", "js/views/entrainer-regroupe.js", "js/views/retour-origine.js", "js/views/disciplines.js", "js/views/apnee-outils.js",
     // Textes de l'interface
     "locales/fr.js", "locales/en.js", "locales/en-jeux.js", "locales/disciplines.js",
     // Contenus (mondes, cours, questions, aventures, jeux) : toujours chargés avant app.js
