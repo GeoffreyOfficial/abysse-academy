@@ -38,8 +38,15 @@
   const ancHtml = (mid, big) => {
     const A = T.anchor(mid); if (!A.tot) return "";
     const lab = `<span class="tu3-n">${AA.icon(A.all ? "check" : "target")}</span><span class="tu3-l">${t("an.step", { s: A.solid, n: A.tot })}</span>`;
-    return `<i class="tu3-j"></i>${big ? `<a class="tu3a ${A.all ? "done" : ""}" href="#/diagnostic" title="${esc(t("an.title"))}">${lab}</a>` : `<span class="tu3a ${A.all ? "done" : ""}">${lab}</span>`}`;
+    return `<i class="tu3-j"></i>${big ? (A.all ? `<a class="tu3a done" href="#/diagnostic" title="${esc(t("an.titleAll"))}">${lab}</a>` : `<button type="button" class="tu3a" data-tuanchor="${mid}" title="${esc(t("an.title"))}">${lab}</button>`) : `<span class="tu3a ${A.all ? "done" : ""}">${lab}</span>`}`;
   };
+  /* Ancrer : court quiz sur les notions encore fragiles du thème, la plus faible d'abord. */
+  T.anchorDrill = mid => {
+    const ns = T.modInfo(mid).ns.filter(n => !T.solid(n.id) && T.qsOf(n.id).length).sort((a, b) => (T.mastery(a.id) ?? 0) - (T.mastery(b.id) ?? 0));
+    if (!ns.length) return AA.router.go("diagnostic");
+    T.drill(ns[0].id);
+  };
+  document.addEventListener("click", e => { const b = e.target.closest("[data-tuanchor]"); if (b) { e.preventDefault(); AA.fx.sfx.tap(); T.anchorDrill(b.dataset.tuanchor); } });
   const sh0 = T.stepsHtml;
   T.stepsHtml = (mid, compact) => {
     let out = sh0(mid, compact); if (!out || !C.byId[mid]) return out;

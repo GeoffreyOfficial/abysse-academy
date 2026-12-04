@@ -1835,6 +1835,24 @@ details.tu-mod>a{display:inline-block;margin-top:var(--sp-3)}
 .pe-leg{display:flex;align-items:center;gap:8px;margin:0 0 var(--sp-3)}
 .pe-dash{display:inline-block;width:22px;border-top:2px dashed var(--ok)}
 
+/* Progrès : action par cours, carte « À lire » cliquable */
+a.tu-mod.pg-unread{color:inherit;text-decoration:none}
+a.tu-mod.pg-unread:hover{border-color:var(--primary)}
+.pg-act{margin:0 0 var(--sp-3)}
+/* Entraîner : Quiz par cours, liste compacte */
+.tu-quizlist{display:grid;gap:var(--sp-2)}
+.tu-qg{border:1px solid var(--line-soft);border-radius:var(--r-md);background:var(--surface);padding:0 var(--sp-3)}
+.tu-qg>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:var(--sp-3) 0;cursor:pointer;list-style:none;font:inherit}
+.tu-qg>summary::-webkit-details-marker{display:none}
+.tu-qg>summary b{font-weight:600}
+.tu-qrows{display:grid;padding-bottom:var(--sp-2)}
+.tu-qrow{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:center;text-align:left;width:100%;padding:9px 2px;border:0;border-top:1px solid var(--line-soft);background:none;color:var(--ink);font:inherit;font-size:var(--fs-sm,.9rem);text-decoration:none;cursor:pointer}
+.tu-qrow svg{width:16px;height:16px;color:var(--primary)}
+.tu-qrow span{overflow-wrap:break-word;min-width:0}
+.tu-qrow.lock{color:var(--muted);opacity:.7}
+.tu-qrow.lock svg{color:var(--muted)}
+.tu-qrow:hover{color:var(--primary)}
+
 /* css/carte-jeux.css */
 /* =====================================================================
    Abysse Academy 2.2 · carte, gardiens, boss final, mini-jeux
@@ -13486,7 +13504,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.48.4";
+  AA.VERSION = "2.48.5";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -20732,8 +20750,11 @@ AA.content.mixEN = (id, q, ch, e) => {
         ${worldChips(wid, "pw")}
         <div class="tu-mods">${WI.l.map(m => { const I = T.modInfo(m.id), r = T.isRead(m.id);
           const chip = T.chip(m.id).replace(t("an.chip"), t("pg.st.anchor")).replace(t("tu.st.placed"), t("pg.st.placed"));
-          return r ? `<details class="card tu-mod"><summary class="pg-sum"><b class="pg-t">${esc(m.title)}</b><span class="pg-st">${chip}</span><span class="pg-meter">${ui.bar(I.mastery, barCol(I.mastery))}<span class="pg-pct small">${pct(I.mastery)} %</span></span></summary>${notionRows(m)}<a class="small" href="#/lesson/${m.id}">${t("tu.reread")} : ${esc(m.title)}</a></details>`
-            : `<section class="card tu-mod pg-unread"><a class="pg-t" href="#/lesson/${m.id}"><b>${esc(m.title)}</b></a><span class="pg-st">${chip}</span></section>`; }).join("")}</div>
+          const gp = gaps.find(g => g.n.mid === m.id), act = !r ? "" : chip.includes("st-anchor") ? `<button class="btn sm pg-act" data-tuanchor="${m.id}">${AA.icon("target")} ${t("pg.act.anchor")}</button>`
+            : gp ? `<button class="btn sm pg-act" data-tufix="${gp.id}">${AA.icon("buoy")} ${t("pg.act.gap")}</button>`
+            : `<button class="btn sm pg-act" data-tuquiz="${m.id}">${AA.icon("play")} ${t("pg.act.quiz")}</button>`;
+          return r ? `<details class="card tu-mod"><summary class="pg-sum"><b class="pg-t">${esc(m.title)}</b><span class="pg-st">${chip}</span><span class="pg-meter">${ui.bar(I.mastery, barCol(I.mastery))}<span class="pg-pct small">${pct(I.mastery)} %</span></span></summary>${act}${notionRows(m)}<a class="small" href="#/lesson/${m.id}">${t("tu.reread")} : ${esc(m.title)}</a></details>`
+            : `<a class="card tu-mod pg-unread" href="#/lesson/${m.id}"><span class="pg-t"><b>${esc(m.title)}</b></span><span class="pg-st">${chip}</span></a>`; }).join("")}</div>
         ${examBlock(wid)}
         <details class="card tu-troph" style="margin-top:var(--sp-5)"><summary><b>${t("pg.figsT")}</b> <span class="muted small">${t("tu.trophies")} ${got} / ${C.badges.length}</span></summary>
         <div class="stats" style="margin-top:var(--sp-3)"><div class="stat"><b>${s.xp}</b><span>XP</span></div><div class="stat"><b>${G.streak()}</b><span>${t("prof.streak")}</span></div>
@@ -20744,6 +20765,16 @@ AA.content.mixEN = (id, q, ch, e) => {
     }
   });
 
+  /* Entraîner : « Quiz par cours », liste compacte par niveau (lus en clair, à lire estompés avec cadenas). */
+  const quizGroups = (goal, read) => {
+    const ws = C.worlds.filter(w => !w.soon && C.inWorld(w.id).length), ids = new Set(read.map(m => m.id));
+    if (!read.length) return `<p class="small muted" style="margin:0">${t("tu.noneRead")}</p>`;
+    ws.sort((a, b) => (b.id === goal) - (a.id === goal));
+    return ws.map(w => { const l = C.inWorld(w.id), n = l.filter(m => ids.has(m.id)).length;
+      return `<details class="tu-qg"${w.id === goal ? " open" : ""}><summary><b>${esc(w.short)}</b><span class="xs muted">${t("qz.count", { n, tot: l.length })}</span></summary>
+        <div class="tu-qrows">${l.map(m => ids.has(m.id) ? `<button type="button" class="tu-qrow" data-tuquiz="${m.id}">${AA.icon("play")}<span>${esc(m.title)}</span></button>`
+          : `<a class="tu-qrow lock" href="#/lesson/${m.id}">${AA.icon("lock")}<span>${esc(m.title)}</span></a>`).join("")}</div></details>`; }).join("");
+  };
   /* ---------- Entraîner ---------- */
   AA.view("train", {
     tab: "train",
@@ -20767,7 +20798,7 @@ AA.content.mixEN = (id, q, ch, e) => {
           ${C.procs && C.procs.length ? ui.tile("procs", "buoy", "var(--bad)", t("pr.title"), t("pr.tileS"), [t("pr.count", { n: C.procs.filter(p => (s.procs || {})[p.id]).length, tot: C.procs.length }), "warn"]) : ""}
         </div>
         <div class="section-title"><h3>${t("tu.byCourseT")}</h3></div><p class="small muted" style="margin-top:0">${t("tu.byCourseS")}</p>
-        <div class="tu-quizlist">${goalRead.concat(other).map(m => `<button class="chip tu-qchip" data-tuquiz="${m.id}">${AA.icon("play")} ${esc(m.title)}</button>`).join("") || `<span class="small muted">${t("tu.noneRead")}</span>`}</div>
+        <div class="tu-quizlist">${quizGroups(wid, read)}</div>
         <div class="section-title"><h3>${t("tu.epreuves")}</h3></div>
         <div class="tiles">
           ${ui.tile("examfull", "exam", "var(--accent)", t("mode.examFull"), t("train.examFullS") + " · " + esc(C.worldById[Q.examWorld()].short), best != null ? [t("home.best", { s: u.num(best, 1) }), "gold"] : null)}
@@ -25265,8 +25296,15 @@ AA.content.mixEN = (id, q, ch, e) => {
   const ancHtml = (mid, big) => {
     const A = T.anchor(mid); if (!A.tot) return "";
     const lab = `<span class="tu3-n">${AA.icon(A.all ? "check" : "target")}</span><span class="tu3-l">${t("an.step", { s: A.solid, n: A.tot })}</span>`;
-    return `<i class="tu3-j"></i>${big ? `<a class="tu3a ${A.all ? "done" : ""}" href="#/diagnostic" title="${esc(t("an.title"))}">${lab}</a>` : `<span class="tu3a ${A.all ? "done" : ""}">${lab}</span>`}`;
+    return `<i class="tu3-j"></i>${big ? (A.all ? `<a class="tu3a done" href="#/diagnostic" title="${esc(t("an.titleAll"))}">${lab}</a>` : `<button type="button" class="tu3a" data-tuanchor="${mid}" title="${esc(t("an.title"))}">${lab}</button>`) : `<span class="tu3a ${A.all ? "done" : ""}">${lab}</span>`}`;
   };
+  /* Ancrer : court quiz sur les notions encore fragiles du thème, la plus faible d'abord. */
+  T.anchorDrill = mid => {
+    const ns = T.modInfo(mid).ns.filter(n => !T.solid(n.id) && T.qsOf(n.id).length).sort((a, b) => (T.mastery(a.id) ?? 0) - (T.mastery(b.id) ?? 0));
+    if (!ns.length) return AA.router.go("diagnostic");
+    T.drill(ns[0].id);
+  };
+  document.addEventListener("click", e => { const b = e.target.closest("[data-tuanchor]"); if (b) { e.preventDefault(); AA.fx.sfx.tap(); T.anchorDrill(b.dataset.tuanchor); } });
   const sh0 = T.stepsHtml;
   T.stepsHtml = (mid, compact) => {
     let out = sh0(mid, compact); if (!out || !C.byId[mid]) return out;
@@ -30019,7 +30057,7 @@ AA.i18n.add("fr", {
 
 /* 2.11 : maîtrise lisible, niveau bouclé avant le boss, chasse aux erreurs */
 AA.i18n.add("fr", {
-  "an.step": "Ancrer {s}/{n}", "an.title": "Notions solides de ce thème : voir le diagnostic",
+  "an.step": "Ancrer {s}/{n}", "an.title": "Ancrer ce thème : un court quiz sur tes notions encore fragiles", "an.titleAll": "Toutes les notions sont solides : voir le diagnostic",
   "an.chip": "3 étapes faites · à ancrer", "an.pct": "Maîtrise {p} % · {s}/{n} notions solides",
   "an.done": "Les 3 étapes sont faites : le gardien est vaincu. La maîtrise ({p} %, {s}/{n} notions solides) se gagne maintenant dans le temps.",
   "an.h.all": "Toutes les notions sont solides : une révision de temps en temps suffit.",
@@ -30975,7 +31013,7 @@ AA.i18n.add("en", {
 
 /* 2.11: readable mastery, level completed before the boss, error hunt */
 AA.i18n.add("en", {
-  "an.step": "Anchor {s}/{n}", "an.title": "Solid notions in this topic: see the diagnosis",
+  "an.step": "Anchor {s}/{n}", "an.title": "Anchor this topic: a short quiz on your still-fragile notions", "an.titleAll": "All notions are solid: see the diagnostic",
   "an.chip": "3 steps done · to anchor", "an.pct": "Mastery {p}% · {s}/{n} solid notions",
   "an.done": "All 3 steps are done: the guardian is beaten. Mastery ({p}%, {s}/{n} solid notions) is now earned over time.",
   "an.h.all": "All the notions are solid: an occasional revision is enough.",
@@ -31285,6 +31323,10 @@ AA.i18n.add("en", {
   "pe.goalLine": "Goal: {n}/20",
   "pe.noneT": "No {w} mock exam yet",
   "pe.noneS": "After your first exam, you will see your score, your best result and how your marks change here.",
+  "pg.act.anchor": "Anchor this lesson",
+  "pg.act.gap": "Fill the gap",
+  "pg.act.quiz": "Practise this lesson",
+  "qz.count": "{n} / {tot} lessons read",
   "pg.figsT": "Figures and trophies",
   "tu.progT": "Progress",
   "tu.progS": "What you master, notion by notion, and what is left to work on.",
@@ -36592,6 +36634,10 @@ Object.assign(AA.content.help, {
     "pe.goalLine": "Objectif : {n}/20",
     "pe.noneT": "Aucun examen blanc {w} pour l’instant",
     "pe.noneS": "Après ton premier examen, tu verras ici ton score, ton meilleur résultat et l’évolution de tes notes.",
+    "pg.act.anchor": "Ancrer ce cours",
+    "pg.act.gap": "Combler la lacune",
+    "pg.act.quiz": "S’entraîner sur ce cours",
+    "qz.count": "{n} / {tot} cours lus",
     "pg.figsT": "Chiffres et trophées",
     "tu.progT": "Progrès",
     "tu.progS": "Ce que tu maîtrises, notion par notion, et ce qu’il reste à travailler.",

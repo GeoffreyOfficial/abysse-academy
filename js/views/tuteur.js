@@ -529,8 +529,11 @@
         ${worldChips(wid, "pw")}
         <div class="tu-mods">${WI.l.map(m => { const I = T.modInfo(m.id), r = T.isRead(m.id);
           const chip = T.chip(m.id).replace(t("an.chip"), t("pg.st.anchor")).replace(t("tu.st.placed"), t("pg.st.placed"));
-          return r ? `<details class="card tu-mod"><summary class="pg-sum"><b class="pg-t">${esc(m.title)}</b><span class="pg-st">${chip}</span><span class="pg-meter">${ui.bar(I.mastery, barCol(I.mastery))}<span class="pg-pct small">${pct(I.mastery)} %</span></span></summary>${notionRows(m)}<a class="small" href="#/lesson/${m.id}">${t("tu.reread")} : ${esc(m.title)}</a></details>`
-            : `<section class="card tu-mod pg-unread"><a class="pg-t" href="#/lesson/${m.id}"><b>${esc(m.title)}</b></a><span class="pg-st">${chip}</span></section>`; }).join("")}</div>
+          const gp = gaps.find(g => g.n.mid === m.id), act = !r ? "" : chip.includes("st-anchor") ? `<button class="btn sm pg-act" data-tuanchor="${m.id}">${AA.icon("target")} ${t("pg.act.anchor")}</button>`
+            : gp ? `<button class="btn sm pg-act" data-tufix="${gp.id}">${AA.icon("buoy")} ${t("pg.act.gap")}</button>`
+            : `<button class="btn sm pg-act" data-tuquiz="${m.id}">${AA.icon("play")} ${t("pg.act.quiz")}</button>`;
+          return r ? `<details class="card tu-mod"><summary class="pg-sum"><b class="pg-t">${esc(m.title)}</b><span class="pg-st">${chip}</span><span class="pg-meter">${ui.bar(I.mastery, barCol(I.mastery))}<span class="pg-pct small">${pct(I.mastery)} %</span></span></summary>${act}${notionRows(m)}<a class="small" href="#/lesson/${m.id}">${t("tu.reread")} : ${esc(m.title)}</a></details>`
+            : `<a class="card tu-mod pg-unread" href="#/lesson/${m.id}"><span class="pg-t"><b>${esc(m.title)}</b></span><span class="pg-st">${chip}</span></a>`; }).join("")}</div>
         ${examBlock(wid)}
         <details class="card tu-troph" style="margin-top:var(--sp-5)"><summary><b>${t("pg.figsT")}</b> <span class="muted small">${t("tu.trophies")} ${got} / ${C.badges.length}</span></summary>
         <div class="stats" style="margin-top:var(--sp-3)"><div class="stat"><b>${s.xp}</b><span>XP</span></div><div class="stat"><b>${G.streak()}</b><span>${t("prof.streak")}</span></div>
@@ -541,6 +544,16 @@
     }
   });
 
+  /* Entraîner : « Quiz par cours », liste compacte par niveau (lus en clair, à lire estompés avec cadenas). */
+  const quizGroups = (goal, read) => {
+    const ws = C.worlds.filter(w => !w.soon && C.inWorld(w.id).length), ids = new Set(read.map(m => m.id));
+    if (!read.length) return `<p class="small muted" style="margin:0">${t("tu.noneRead")}</p>`;
+    ws.sort((a, b) => (b.id === goal) - (a.id === goal));
+    return ws.map(w => { const l = C.inWorld(w.id), n = l.filter(m => ids.has(m.id)).length;
+      return `<details class="tu-qg"${w.id === goal ? " open" : ""}><summary><b>${esc(w.short)}</b><span class="xs muted">${t("qz.count", { n, tot: l.length })}</span></summary>
+        <div class="tu-qrows">${l.map(m => ids.has(m.id) ? `<button type="button" class="tu-qrow" data-tuquiz="${m.id}">${AA.icon("play")}<span>${esc(m.title)}</span></button>`
+          : `<a class="tu-qrow lock" href="#/lesson/${m.id}">${AA.icon("lock")}<span>${esc(m.title)}</span></a>`).join("")}</div></details>`; }).join("");
+  };
   /* ---------- Entraîner ---------- */
   AA.view("train", {
     tab: "train",
@@ -564,7 +577,7 @@
           ${C.procs && C.procs.length ? ui.tile("procs", "buoy", "var(--bad)", t("pr.title"), t("pr.tileS"), [t("pr.count", { n: C.procs.filter(p => (s.procs || {})[p.id]).length, tot: C.procs.length }), "warn"]) : ""}
         </div>
         <div class="section-title"><h3>${t("tu.byCourseT")}</h3></div><p class="small muted" style="margin-top:0">${t("tu.byCourseS")}</p>
-        <div class="tu-quizlist">${goalRead.concat(other).map(m => `<button class="chip tu-qchip" data-tuquiz="${m.id}">${AA.icon("play")} ${esc(m.title)}</button>`).join("") || `<span class="small muted">${t("tu.noneRead")}</span>`}</div>
+        <div class="tu-quizlist">${quizGroups(wid, read)}</div>
         <div class="section-title"><h3>${t("tu.epreuves")}</h3></div>
         <div class="tiles">
           ${ui.tile("examfull", "exam", "var(--accent)", t("mode.examFull"), t("train.examFullS") + " · " + esc(C.worldById[Q.examWorld()].short), best != null ? [t("home.best", { s: u.num(best, 1) }), "gold"] : null)}

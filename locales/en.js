@@ -789,7 +789,7 @@ AA.i18n.add("en", {
 
 /* 2.11: readable mastery, level completed before the boss, error hunt */
 AA.i18n.add("en", {
-  "an.step": "Anchor {s}/{n}", "an.title": "Solid notions in this topic: see the diagnosis",
+  "an.step": "Anchor {s}/{n}", "an.title": "Anchor this topic: a short quiz on your still-fragile notions", "an.titleAll": "All notions are solid: see the diagnostic",
   "an.chip": "3 steps done · to anchor", "an.pct": "Mastery {p}% · {s}/{n} solid notions",
   "an.done": "All 3 steps are done: the guardian is beaten. Mastery ({p}%, {s}/{n} solid notions) is now earned over time.",
   "an.h.all": "All the notions are solid: an occasional revision is enough.",
