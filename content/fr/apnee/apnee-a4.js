@@ -24,7 +24,7 @@ ${S}`,
       { q: "Le volume des poumons à 40 m est…", c: ["la moitié", "divisé par cinq", "inchangé", "multiplié par deux"], a: 1, e: "Pression multipliée par 5, volume divisé par 5 (loi de Mariotte)." },
       { q: "La narcose à l’azote en apnée…", c: ["est impossible", "peut apparaître en profondeur", "ne concerne que la bouteille", "est une maladie du froid"], a: 1, e: "Elle peut apparaître en apnée profonde et dégrader le jugement." },
       { q: "Des apnées profondes répétées sans repos peuvent donner…", c: ["un accident de décompression", "un gain de souffle", "une meilleure flottabilité", "un simple vertige sans suite"], a: 0, e: "On parle de taravana : un accident de décompression." },
-      { q: "Pour progresser en profondeur, on…", c: ["va par petits paliers avec une équipe de sécurité", "va le plus profond possible dès la première fois", "plonge seul de nuit", "copie le record d’un ami"], a: 0, e: "Progression par paliers, avec sécurité.", lvl: 2 },
+      { q: "Pour progresser vers 40 m, on…", c: ["va par petits paliers avec une équipe de sécurité", "va le plus profond possible dès la première fois", "plonge seul de nuit", "copie le record d’un ami"], a: 0, e: "Progression par paliers, avec sécurité.", lvl: 2 },
       { q: "Que fait le blood shift ?", c: ["Il pousse le sang des membres vers le thorax", "Il change la couleur du sang en profondeur", "Il fait perdre du sang", "Il chauffe les jambes"], a: 0, e: "Le sang est concentré vers le thorax pour compenser la compression.", lvl: 2 }
     ]
   });

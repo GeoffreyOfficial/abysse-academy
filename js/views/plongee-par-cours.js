@@ -12,6 +12,8 @@
   const esc = s => u.esc(s), fr = n => AA.i18n.lang === "fr" ? String(Math.round(n * 10) / 10).replace(".", ",") : String(Math.round(n * 10) / 10);
   const W = 360, H = 200, SURF = 36, X0 = 72, X1 = 338, YB = 186;
 
+  /* Apnée : pas de bouteille, un tuba, une bouée et sa ligne (le module appartient à un monde « ap- »). */
+  const isApn = def => { const m = AA.content.byId[def.m]; return !!(m && /^ap-/.test(m.world)); };
   function geom(def) {
     const steps = def.steps, maxD = Math.max(...steps.map(s => s.d || 0), ...(def.marks || []).map(k => k.d || 0));
     const dmax = Math.max(10, Math.ceil((maxD + (maxD > 20 ? 6 : 3)) / (maxD > 20 ? 10 : 5)) * (maxD > 20 ? 10 : 5));
@@ -25,11 +27,11 @@
     return { dmax, tmax, timed, X, Y, pts, flat };
   }
   /* Petit plongeur vu de profil, tête à droite. */
-  const diver = (dx, dy, k, cls) => `<g transform="translate(${dx} ${dy}) scale(${k})" class="${cls || ""}">
-      <rect x="-13" y="-10" width="19" height="6" rx="3" class="d-gold"/>
+  const diver = (dx, dy, k, cls, apn) => `<g transform="translate(${dx} ${dy}) scale(${k})" class="${cls || ""}">
+      ${apn ? "" : `<rect x="-13" y="-10" width="19" height="6" rx="3" class="d-gold"/>`}
       <ellipse cx="0" cy="0" rx="14" ry="5.5" class="situ-suit"/>
       <circle cx="15" cy="-1.5" r="4.6" class="situ-suit"/><rect x="16" y="-4" width="5" height="3.6" rx="1.2" class="d-pri"/>
-      <path d="M-13 -1 L-27 -7 L-25 4 Z" class="situ-fin"/></g>`;
+      <path d="M-13 -1 L-27 -7 L-25 4 Z" class="situ-fin"/>${apn ? `<path d="M17 -5 q3 -7 6 -11" class="situ-snork"/>` : ""}</g>`;
 
   /* Situation entièrement en surface (secourisme, briefing) : une frise du temps à la place de la mer. */
   function timeline(def, g) {
@@ -48,11 +50,14 @@
     const step = dmax > 30 ? 10 : 5, ticks = [];
     for (let d = 0; d <= dmax; d += step) ticks.push(`<line x1="${X0 - 6}" x2="${X1 + 8}" y1="${Y(d)}" y2="${Y(d)}" class="situ-grid"/><text x="4" y="${Y(d) + 3.5}" class="situ-tick">${d ? d + " m" : "0"}</text>`);
     const marks = (def.marks || []).map(k => `<line x1="${X0 - 6}" x2="${X1 + 8}" y1="${Y(k.d)}" y2="${Y(k.d)}" class="situ-mark ${k.cls || ""}"/><text x="${X1 + 6}" y="${Y(k.d) - 4}" class="situ-mlab ${k.cls || ""}" text-anchor="end">${esc(k.l)}</text>`).join("");
-    const boat = def.shore ? `<path d="M0 ${SURF + 2} L0 14 Q14 6 26 16 Q36 10 42 ${SURF + 2} Z" class="situ-rock"/>`
+    const apn = isApn(def);
+    const boat = apn ? `<g class="situ-buoy"><ellipse cx="46" cy="${SURF - 2}" rx="9" ry="5" class="situ-hull"/><path d="M46 ${SURF - 7} v-12 h8 l-2 3 l2 3 h-8" class="situ-alpha"/></g>
+        <line x1="46" y1="${SURF + 3}" x2="46" y2="${YB - 14}" class="situ-line"/><rect x="42" y="${YB - 16}" width="8" height="6" rx="2" class="situ-rock"/>`
+      : def.shore ? `<path d="M0 ${SURF + 2} L0 14 Q14 6 26 16 Q36 10 42 ${SURF + 2} Z" class="situ-rock"/>`
       : `<g class="situ-boat"><path d="M8 ${SURF - 2} L52 ${SURF - 2} L46 ${SURF + 5} L14 ${SURF + 5} Z" class="situ-hull"/><rect x="20" y="${SURF - 9}" width="14" height="7" rx="2" class="situ-cab"/>
         <line x1="40" y1="${SURF - 2}" x2="40" y2="${SURF - 22}" class="situ-mast"/><path d="M40 ${SURF - 22} h9 l-3 4 l3 4 h-9 z" class="situ-alpha"/><path d="M40 ${SURF - 22} h4 v8 h-4 z" class="situ-alpha-w"/></g>`;
     const team = Math.max(1, Math.min(4, def.team || 2)), offs = [[0, 0], [-24, 9], [-20, -11], [-42, 2]];
-    const divers = offs.slice(0, team).map(([x, y], i) => diver(x * 1.25, y * 1.25, i ? 1.05 : 1.3, i ? "situ-buddy" : "situ-me")).join("");
+    const divers = offs.slice(0, team).map(([x, y], i) => diver(x * 1.25, y * 1.25, i ? 1.05 : 1.3, i ? "situ-buddy" : "situ-me", apn)).join("");
     const [x0, y0] = pts[0];
     return `<svg class="situ-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(def.title)} : ${AA.L("profil de la plongée", "dive profile")}">
       <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="situ-s1"/><stop offset="1" class="situ-s2"/></linearGradient></defs>
@@ -63,7 +68,7 @@
       ${ticks.join("")}${marks}${boat}
       <polyline points="${x0},${y0}" class="situ-trace"/>
       <g class="situ-move" style="transform:translate(${x0}px,${y0}px)"><g class="situ-tilt">${divers}
-        <g class="situ-bubs">${[0, 1, 2, 3].map(i => `<circle cx="${17 + i % 2 * 3}" cy="-8" r="${1.4 + i % 3}" class="situ-bub" style="--i:${i}"/>`).join("")}</g></g></g>
+        <g class="situ-bubs">${(apn ? [0] : [0, 1, 2, 3]).map(i => `<circle cx="${17 + i % 2 * 3}" cy="-8" r="${1.4 + i % 3}" class="situ-bub" style="--i:${i}"/>`).join("")}</g></g></g>
     </svg>`;
   }
 

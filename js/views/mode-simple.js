@@ -90,7 +90,7 @@
     if (tail.length) { const d = mk(); d.className = "ms-adv card"; d.querySelector("b").textContent = t("ms.advMore"); tail[0].before(d); tail.forEach(x => d.appendChild(x)); }
     const a = AA.router.parse().args[0], e = a && v.querySelector("#" + a), d = e && e.closest("details"); if (d) d.open = true;
   };
-  const MORE_ON = ["train", "jeux", "profile", "settings"];
+  const MORE_ON = ["train", "jeux"]; /* 2.55.1 : plus dans Profil ni Réglages, la carte Simple/Complet y est déjà */
 
   let busy = false;
   const filter = () => {
