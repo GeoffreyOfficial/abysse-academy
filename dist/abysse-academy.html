@@ -4963,6 +4963,13 @@ html[data-aa-univers="apnee"] .gm-tile[href="#/scen"],
 html[data-aa-univers="apnee"] .gm-tile[href="#/incident"],
 html[data-aa-univers="apnee"] .gm-tile[href="#/chasse"] { display: none !important; }
 
+/* css/pourquoi-faux.css */
+.why-you{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:var(--r-sm,10px);padding:10px 12px;margin:8px 0;overflow-wrap:anywhere}
+.why-h{display:flex;gap:8px;align-items:flex-start;font-size:var(--fs-sm)} .why-h svg{flex:none;margin-top:2px} .why-you p{margin:6px 0 0;font-size:var(--fs-sm)}
+.why-others{margin:8px 0;font-size:var(--fs-sm);overflow-wrap:anywhere} .why-others summary{cursor:pointer;font-weight:600;padding:6px 0}
+.why-others ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.why-others li{display:grid;gap:2px;border-left:3px solid var(--line,#456);padding-left:10px} .why-others li span{color:var(--ink-2)}
+
 /* css/safari.css */
 /* =====================================================================
    Abysse Academy · ajustements Safari / iPhone (2.45.1)
@@ -13918,7 +13925,7 @@ AA.content.over("procs", {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.56.1";
+  AA.VERSION = "2.56.2";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -17407,6 +17414,7 @@ AA.content.over("procs", {
         ${answered ? `<div class="feedback ${okNow ? "ok" : "bad"}" role="status"><h4>${okNow ? u.pick(AA.i18n.raw("quiz.okList")) : c.picked === -1 ? t("quiz.dkT") : t("quiz.bad")}</h4>
           ${Q.context ? Q.context(q, !okNow) : ""}
           ${isMul ? (okNow || AA.fix ? "" : `<p><b>${t("mx.right")}</b></p><ul class="mx-ok">${q.ok.map(i => `<li>${u.esc(q.opts[i])}</li>`).join("")}</ul>`) : isOrd ? (() => { const r = Q.procCheck(q, it.seq); return `<p class="small"><b>${t("ord.score", { g: r.good, n: r.n })}</b></p>${okNow || AA.fix ? "" : `<p><b>${t("ord.right")}</b></p><ol class="ord-ok">${q.steps.map(g => `<li>${Array.isArray(g) ? g.map(u.esc).join(" <i>+</i> ") + ` <span class="chip">${t("ord.free")}</span>` : u.esc(g)}</li>`).join("")}</ol>${(q.extra || []).some(x => it.seq.includes(x)) ? `<p class="small"><b>${t("ord.extraT")}</b> ${(q.extra || []).filter(x => it.seq.includes(x)).map(u.esc).join(" · ")}</p>` : ""}`}`; })() : okNow ? "" : `<p><b>${t("quiz.answer")}</b> ${u.esc(q.c[q.a])}</p>`}<p>${u.esc(q.e)}</p>
+          ${AA.whyWrong ? AA.whyWrong.html(q, c.picked, okNow) : ""}
           ${c.doubt && okNow ? `<p class="small muted">${t("quiz.doubtNote")}</p>` : ""}
           ${okNow || isOrd || isMul || !C.byId[q.m] ? "" : `<button class="btn exp-btn block" id="qexp">${AA.icon("play")} ${t("exp.btn")}<span class="xs">${t("exp.btnS")}</span></button>`}${Q.explain(q, okNow)}<div class="row" style="justify-content:flex-end">${AA.reportBtn('id="qrep"')}</div></div>
           <div class="qactions"><button class="btn block" id="nextq">${isEnd(c) ? t("quiz.seeResult") : t("quiz.next")} ${AA.icon("next")}</button></div>` : ""}
@@ -30580,6 +30588,39 @@ AA.content.over("procs", {
   });
 })();
 
+/* js/views/pourquoi-faux.js */
+/* =====================================================================
+   Abysse Academy 2.56 · « Pourquoi cette réponse est fausse »
+   Les questions ont un texte court par mauvaise réponse dans
+   AA.content.why[id] = {indice du choix dans q.c : texte}.
+   Après une erreur : on explique d'abord CE QUE tu as choisi, puis (replié)
+   pourquoi chacune des autres est fausse. Après une bonne réponse : le
+   même détail replié, pour comprendre les pièges. Sans texte : rien
+   ne change. Les textes sont en français : masqués en anglais.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, u = AA.u, t = AA.t, esc = u.esc;
+  const W = AA.whyWrong = {};
+  W.of = q => {
+    if (!q || q.type || !q.id || !q.c || AA.i18n.lang !== "fr") return null;
+    const o = (AA.content.why || {})[q.id]; if (!o) return null;
+    const w = q.c.map((_, i) => (i === q.a ? "" : o[i] || ""));
+    return w.some(Boolean) ? w : null;
+  };
+  /* picked : index dans q.c du choix fait (-1 = « je ne sais pas », null/undefined = inconnu) */
+  W.html = (q, picked, okNow) => {
+    const w = W.of(q); if (!w) return "";
+    const li = i => `<li><b>${esc(q.c[i])}</b><span>${esc(w[i])}</span></li>`;
+    const others = q.c.map((_, i) => i).filter(i => i !== q.a && i !== picked && w[i]);
+    const yours = !okNow && picked >= 0 && picked !== q.a && w[picked]
+      ? `<div class="why-you" role="note"><div class="why-h">${AA.icon("x")}<b>${t("why.you", { a: esc(q.c[picked]) })}</b></div><p>${esc(w[picked])}</p></div>` : "";
+    const list = others.length
+      ? `<details class="why-others" ${!okNow && !yours ? "open" : ""}><summary>${AA.icon("info")} ${t(yours ? "why.others" : "why.all")}</summary><ul>${others.map(li).join("")}</ul></details>` : "";
+    return yours + list;
+  };
+})();
+
 /* locales/fr.js */
 /* =====================================================================
    Abysse Academy · textes de l'interface en français
@@ -30982,6 +31023,7 @@ AA.i18n.add("fr", {
 });
 
 AA.i18n.add("fr", {
+  "why.you": "Pourquoi « {a} » est faux", "why.others": "Pourquoi les autres réponses sont fausses", "why.all": "Pourquoi chaque réponse est fausse",
   "ex.steps": "Comprendre pas à pas", "ex.trap": "Piège classique", "ex.fix": "Le réflexe :", "ex.review": "Revoir le cours : {title}",
   "ex.course": "Cours", "ex.memo": "À retenir", "ex.essential": "L’essentiel", "ex.backQuiz": "Revenir à la question",
   "ex.fullLesson": "Ouvrir le cours complet", "ex.fullLessonS": "Le cours complet quitte la série en cours."
@@ -31988,6 +32030,7 @@ AA.i18n.add("en", {
 });
 
 AA.i18n.add("en", {
+  "why.you": "Why “{a}” is wrong", "why.others": "Why the other answers are wrong", "why.all": "Why each answer is wrong",
   "ex.steps": "Understand step by step", "ex.trap": "Classic trap", "ex.fix": "The reflex:", "ex.review": "Review the lesson: {title}",
   "ex.course": "Lesson", "ex.memo": "Key points", "ex.essential": "The essentials", "ex.backQuiz": "Back to the question",
   "ex.fullLesson": "Open the full lesson", "ex.fullLessonS": "The full lesson leaves the current series."
@@ -44960,6 +45003,283 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
     return r;
   };
   C.audit291 = { CH: Object.keys(CH), RW: Object.keys(RW) };
+})();
+
+/* content/fr/pourquoi-faux-n2.js */
+/* =====================================================================
+   Abysse Academy 2.56 · pourquoi chaque mauvaise réponse est fausse (N2)
+   AA.content.why[idQuestion] = { indice du choix dans q.c : explication courte }.
+   Une phrase, centrée sur l'erreur de raisonnement qui mène à ce choix.
+   Les indices suivent l'ordre final de q.c (après les audits). Pas de texte
+   pour la bonne réponse. Contenus « À faire valider » auprès de ton moniteur.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const W = (AA.content.why = AA.content.why || {});
+  Object.assign(W, {
+"pression-0": {0:"Tu as compté seulement l’eau (30 ÷ 10) : il manque le 1 bar de l’atmosphère.",2:"3,1 bar mélange la profondeur et le 1 bar de l’air ; on divise 30 m par 10, pas par 9,7.",3:"30 est la profondeur en mètres, pas une pression en bar : 10 m d’eau = 1 bar."},
+"pression-1": {1:"De 10 à 20 m on passe de 2 à 3 bar : +50 %, moins que le doublement de la surface à 10 m.",2:"De 20 à 30 m : 3 à 4 bar, soit +33 %. Le rapport diminue en descendant.",3:"De 30 à 40 m : 4 à 5 bar, seulement +25 %. C’est la tranche où le rapport est le plus faible."},
+"pression-2": {1:"Une pression absolue est mesurée à partir du vide : le manomètre du bloc, lui, part de la pression ambiante.",2:"La pression partielle concerne un gaz d’un mélange (Dalton), pas la pression lue sur le bloc.",3:"La pression hydrostatique est celle de l’eau au-dessus de toi, pas celle du gaz dans le bloc."},
+"pression-3": {0:"Tu as arrondi l’atmosphère à 1 bar, mais en altitude elle vaut ≈ 0,85 bar.",2:"2,15 = 0,15 + 2 : tu as retranché l’atmosphère au lieu de l’ajouter.",3:"2,7 ne correspond à aucun calcul : P abs = P atm du lieu + 2 bar d’eau."},
+"pression-4": {0:"3,5 bar est la pression absolue (eau + atmosphère), pas la pression hydrostatique demandée.",2:"25 est la profondeur en m ; on divise par 10 pour obtenir des bar.",3:"1,25 vient d’une division par 20 : l’eau de mer ajoute 1 bar tous les 10 m, donc 25 ÷ 10."},
+"pression-5": {0:"Tu as divisé la pression par 0,1 sans retirer l’atmosphère : 3,5 bar absolus = 2,5 bar d’eau.",1:"30 m donne 4 bar absolus ; 3,5 bar correspondent à 2,5 bar d’eau, soit 25 m.",3:"20 m donne 3 bar absolus, pas 3,5."},
+"pression-6": {1:"0,8 bar est la pression vers 2 000 m d’altitude, pas au niveau de la mer.",2:"10 bar est la pression à 90 m ; l’atmosphère au niveau de la mer vaut ≈ 1 bar.",3:"La pression atmosphérique n’est jamais nulle : on vit sous le poids de l’air."},
+"pression-7": {0:"Plus on monte, moins il y a d’air au-dessus de nous : la pression baisse.",2:"Elle change bien : ≈ 0,8 bar vers 2 000 m.",3:"Le froid n’augmente pas la pression ; c’est la hauteur d’air qui compte, et elle diminue."},
+"pression-8": {0:"×1,5 serait de 1 à 1,5 bar (5 m) ; à 10 m on est à 2 bar.",2:"×10 confond le facteur avec la profondeur ; la pression passe de 1 à 2 bar.",3:"×3 correspond à 20 m (3 bar), pas à 10 m."},
+"pression-9": {0:"C’est l’inverse : l’eau douce est moins dense, donc moins lourde.",2:"Pas tout à fait : la mer est un peu plus dense (≈ 1,03).",3:"Le froid change très peu la densité ; la différence vient du sel, présent en mer."},
+"pression-10": {0:"101 bar viendrait d’une division par 10 manquante : 1 013 hPa = 1,013 bar.",2:"10 bar = 10 000 hPa, soit la pression à 90 m, pas 1 013 hPa.",3:"0,1 bar = 100 hPa : trop faible d’un facteur 10."},
+"pression-11": {0:"÷2 est le rapport de 10 m à la surface (2 bar → 1 bar), pas de 40 m à 30 m.",1:"÷1,5 correspond à 20 m → 10 m (3 → 2 bar).",2:"÷4 reviendrait à passer de 4 bar à 1 bar ; ici on va de 5 bar à 4 bar."},
+"pression-12": {0:"1,5 ne tient pas compte de l’atmosphère plus faible du lac : on divise (0,8+1,5) par 0,8.",1:"3,5 additionne 2 bar + 1,5 : on doit diviser la pression au fond par celle de la surface.",3:"2,5 est le rapport à 15 m en mer (2,5/1) ; en altitude l’atmosphère est plus faible, le rapport grimpe."},
+"pression-13": {1:"×1,5 serait de 1 à 1,5 bar (5 m).",2:"×10 confond rapport et profondeur : le rapport est 2/1.",3:"La pression change : 1 bar de plus en 10 m."},
+"pression-14": {1:"Ce n’est pas la vitesse d’augmentation en bar (1 bar tous les 10 m partout) mais le rapport qui est le plus fort.",2:"C’est l’inverse : la pression absolue y est la plus faible de la plongée.",3:"La densité de l’eau est la même : seule compte la variation relative de pression."},
+"pression-15": {1:"×2 est le rapport de 0 à 10 m ; à 30–40 m on passe de 4 à 5 bar.",2:"4/3 est le rapport entre 20 m et 30 m (3 et 4 bar) ; de 30 à 40 m c’est 5/4.",3:"10 est une profondeur relative ; le rapport 5/4 vaut 1,25."},
+"mariotte-0": {0:"12 L est le double ; de 3 bar à 1 bar le volume triple.",2:"24 L serait quadruple, soit un départ à 30 m (4 bar).",3:"2 L viendrait d’une division : en remontant la pression baisse, le volume augmente."},
+"mariotte-1": {0:"200 L serait 1 L × 200 bar : il faut multiplier par la capacité du bloc.",1:"1 200 L correspond à 6 L × 200 bar ; le bloc fait 12 L.",3:"2 600 L ajouterait 200 L à 2 400 L sans raison : 12 × 200."},
+"mariotte-2": {0:"60 L/min = 20 × 3 : c’est la consommation à 20 m ; à 30 m la pression absolue est 4 bar.",2:"600 est 20 × 30 : on multiplie par la pression absolue (4 bar), pas par la profondeur.",3:"26 est 20 + 30/5 : la consommation se multiplie par la pression, elle ne s’additionne pas."},
+"mariotte-3": {1:"56 min oublie la réserve ou la profondeur : on déduit 50 bar, et à 20 m on consomme ×3.",2:"50 min ne correspond à aucun calcul : (200 − 50) × 15 ÷ (20 × 3).",3:"112 min correspond à 2 250 L ÷ 20 L/min, soit une consommation de surface, pas à 20 m."},
+"mariotte-4": {0:"Le CO₂ vient de l’effort, pas de l’apnée à la remontée : le vrai danger est mécanique.",2:"L’azote concerne l’accident de désaturation, pas la surpression pulmonaire.",3:"La pression extérieure baisse alors que celle de l’air bloqué reste : les poumons se gonflent, ils ne s’écrasent pas."},
+"mariotte-5": {0:"Le volume change : la pression est divisée par 2 entre 30 et 10 m.",2:"3 L serait un départ à 40 m ; de 4 à 2 bar le volume double.",3:"4 L viendrait d’une remontée jusqu’à la surface (4 → 1 bar) ; ici on s’arrête à 10 m."},
+"mariotte-6": {0:"Elle ne diminue pas : en descendant, la pression augmente, donc le volume du gaz diminue.",2:"Les solides ne se compriment pas : elle ne les concerne pas.",3:"Mariotte ne parle pas de lumière mais de pression et de volume des gaz."},
+"mariotte-7": {0:"Moins de pression = plus de volume : l’air augmente en remontant.",2:"Le volume ne reste pas identique : la pression baisse, le gaz se dilate.",3:"×3 est le volume entre 20 m et la surface ; de 10 m (2 bar) à 1 bar il double."},
+"mariotte-8": {0:"De 40 à 30 m le volume est ×1,25 seulement.",1:"De 30 à 20 m : ×1,33.",2:"De 20 à 10 m : ×1,5. Le plus gros rapport est entre 10 m et la surface (×2)."},
+"mariotte-9": {1:"150 bar resterait si tu avais consommé 600 L ; 1 200 L ÷ 12 = 100 bar consommés.",2:"50 bar resterait après 1 800 L consommés.",3:"80 bar viendrait d’un mauvais calcul : 1 200 ÷ 12 = 100 bar consommés."},
+"mariotte-10": {1:"La pression baisse quand le gaz refroidit : à volume constant P/T reste fixe.",2:"75 bar viendrait d’une température en °C : il faut convertir en kelvins.",3:"215 bar supposerait un échauffement ; ici l’eau est plus froide, la pression baisse."},
+"mariotte-11": {0:"12 L est la capacité du bloc, pas l’air détendu : on multiplie par la pression.",2:"200 est la pression : on la multiplie par le volume du bloc.",3:"1 200 L correspond à 12 × 100, pas à 200 bar."},
+"mariotte-12": {0:"Le froid n’est pas la cause : c’est la densité de l’air qui augmente avec la pression.",1:"Le détendeur délivre autant d’air ; le travail respiratoire augmente à cause de la densité du gaz.",2:"L’azote dissous n’a pas d’effet sur les muscles en effort : c’est la densité du gaz."},
+"mariotte-13": {1:"2 400 L est le contenu total ; il faut retirer la réserve de 50 bar.",2:"600 L = 50 bar × 12 : c’est la réserve, pas le disponible.",3:"150 est la pression utilisable en bar, pas un volume : × 12 L."},
+"mariotte-14": {1:"60 min doublerait l’autonomie : 1 800 L ÷ 60 L/min = 30 min.",2:"18 min viendrait de 1 800 ÷ 100 : on divise par la consommation de 60 L/min.",3:"45 min correspond à 1 800 L ÷ 40 L/min, pas à 60."},
+"mariotte-15": {1:"Chauffer fait monter la pression, pas descendre.",2:"À volume constant (bloc rigide), la pression suit la température.",3:"L’air ne peut pas se dilater dans un bloc rigide : la pression augmente à la place."},
+"archimede-0": {0:"Le poids de l’objet n’est pas la poussée : l’objet flotte seulement si la poussée dépasse son poids.",2:"Ce qui compte est le liquide déplacé, pas celui qui est au-dessus.",3:"La densité du liquide est déjà dans le poids du volume déplacé, pas de multiplication par la masse de l’objet."},
+"archimede-1": {1:"Poids apparent = 30 − 20 = +10 kg : positif, il coule.",2:"On soustrait la poussée au poids, on ne les additionne pas.",3:"La poussée (20 kg) est inférieure au poids (30 kg) : il n’est pas équilibré."},
+"archimede-2": {0:"2 kg ne couvre pas la poussée de 94,8 kg : il manque 4,8 kg environ.",2:"9 kg serait trop : poussée 94,8 kg, poids 90 kg, écart ≈ 5 kg.",3:"Sans lest, le plongeur flotte : sa poussée est plus grande que son poids."},
+"archimede-3": {0:"L’eau douce porte moins : il faut moins de lest, pas plus.",2:"La densité change : 1 en lac contre 1,03 en mer.",3:"Le lestage dépend de la densité de l’eau autant que du bloc."},
+"archimede-4": {0:"Sous la pression, la combinaison se comprime : elle porte moins, pas plus.",2:"Le néoprène perd du volume avec la profondeur : la flottabilité diminue.",3:"Comprimée, elle perd du volume : la poussée baisse, tu es plus lourd."},
+"archimede-5": {0:"300 g est trop peu : 2 250 L d’air pèsent ≈ 2,9 kg.",1:"1 kg est trop peu : 2 250 L × 1,3 g/L ≈ 3 kg.",3:"10 kg est trop : l’air pèse ≈ 1,3 g par litre."},
+"archimede-6": {0:"10 L correspond au volume de l’ancre ; il faut compenser son poids apparent (≈ 30 kg).",2:"40 L oublie la poussée de l’ancre : 40 − 10,3.",3:"50 L additionne poids et volume ; on soustrait la poussée."},
+"archimede-7": {0:"Gonfler le gilet te fait flotter et remonter.",2:"Palmer tête en bas dépense de l’énergie et ne règle pas la flottabilité.",3:"Inspirer à fond augmente ton volume : tu flottes davantage."},
+"archimede-8": {0:"Un poids apparent nul ne coule pas : poids et poussée s’égalisent.",1:"Flotter en surface = poids apparent négatif.",3:"Il peut être lesté : c’est justement ce lestage qui l’équilibre."},
+"archimede-9": {0:"Le parachute ne s’alourdit pas : c’est le volume d’air qui augmente.",2:"L’eau garde la même densité : c’est l’air qui se dilate (Mariotte).",3:"Ce n’est pas le courant mais l’expansion de l’air qui accélère la montée."},
+"archimede-10": {0:"0,97 est la densité de l’eau chaude ; la mer pèse un peu plus que 1 kg/L.",1:"1 kg/L est la densité de l’eau douce.",3:"1,3 est la masse d’un litre d’air en grammes, pas l’eau de mer."},
+"archimede-11": {0:"15 kg est le poids de 15 L d’eau, pas de l’air consommé.",1:"1,5 kg serait pour 1 150 L ; la masse d’air consommé est ≈ 2,9 kg.",3:"0,3 kg est trop faible : 2 250 L × 1,3 g/L."},
+"archimede-12": {1:"La densité de l’eau ne change pas avec la profondeur.",2:"Le bloc ne s’alourdit pas : il s’allège en se vidant.",3:"L’air du gilet diminue de volume en profondeur : il ne se dilate pas."},
+"archimede-13": {0:"Le lestage dépend de la densité de l’eau, pas de la profondeur.",2:"L’eau douce porte moins : il faut moins de lest.",3:"La densité passe de 1,03 à 1 : le lestage change."},
+"archimede-14": {1:"L’air inspiré gonfle tes poumons : tu flottes plus, tu ne descends pas.",2:"L’air du bloc entre dans tes poumons et augmente ton volume.",3:"Ce n’est pas la pression dans les poumons qui change ta flottabilité mais ton volume."},
+"archimede-15": {1:"Ça ne sert pas à économiser l’air mais à contrôler ta flottabilité.",2:"Le givrage du direct system n’a rien à voir avec les petites touches.",3:"Un gilet ne subit pas de barotraumatisme ; il peut s’emballer."},
+"x-n2-4": {1:"Le bloc ne s’alourdit pas : il s’allège. Palmer vers le haut gaspille de l’énergie.",2:"L’eau reste de même densité ; ne lâche pas ton lest, c’est ton équipement qui se comprime.",3:"Les poumons ne se vident pas : c’est l’air de ta combinaison et de ton gilet qui diminue."},
+"x-n2-16": {1:"Le volume change : la pression est divisée par 3 en remontant.",2:"×2 serait 10 m ; à 20 m (3 bar) le volume triple.",3:"×4 serait un départ à 30 m (4 bar)."},
+"dalton-0": {0:"0,84 bar est la PpO₂ à 30 m (4 bar) ; à 40 m, P abs = 5 bar, donc 5 × 0,21 = 1,05 bar.",2:"1,6 bar est le seuil de toxicité, atteint vers 66 m, pas à 40 m.",3:"3,95 bar est la Pp N₂ (5 × 0,79), pas celle de l’oxygène."},
+"dalton-1": {0:"À 40 m la PpO₂ n’est que de 1,05 bar.",1:"À 56 m elle vaut ≈ 1,4 bar, pas encore 1,6.",3:"À 76 m elle dépasserait 1,8 bar ; 1,6 ÷ 0,21 = 7,6 bar absolus, soit 66 m."},
+"dalton-2": {0:"2,37 bar est 3 × 0,79 : tu as pris la pression à 20 m au lieu de 4 bar à 30 m.",2:"3,95 bar est la Pp N₂ à 40 m (5 × 0,79).",3:"0,84 bar est la Pp O₂ à 30 m (4 × 0,21), pas celle de l’azote."},
+"dalton-3": {0:"La quantité dissoute dépend de la pression du gaz, pas de son volume.",1:"La température modifie la solubilité mais ce n’est pas ce que dit la loi de Henry.",3:"Ce n’est pas au carré : c’est proportionnel à la pression partielle."},
+"dalton-4": {0:"En remontant la pression baisse : les tissus ont plus d’azote que l’ambiant, ils sont sursaturés.",1:"Ils ne sont pas à l’équilibre : l’azote est en train de ressortir.",3:"Ils contiennent encore de l’azote dissous : ils ne sont pas vides."},
+"dalton-5": {0:"0,1 % est l’effet en surface ; à 40 m (5 bar) l’effet est multiplié par 5.",1:"0,4 % correspond à ×4, soit 30 m ; à 40 m c’est ×5.",3:"1 % serait ×10, soit 90 m."},
+"dalton-6": {1:"Le froid ne fait pas la narcose ; il peut l’aggraver, mais la cause est la Pp N₂.",2:"La Pp O₂ augmente aussi avec la profondeur ; elle n’explique pas la narcose.",3:"Le CO₂ ne disparaît pas ; il aggrave la narcose."},
+"dalton-7": {0:"50/50 est faux : l’air est surtout de l’azote.",2:"C’est inversé : 21 % d’oxygène, 79 % d’azote.",3:"32/68 est la composition d’un nitrox 32, pas de l’air."},
+"dalton-8": {0:"La température de l’eau n’intervient pas dans la loi de Dalton.",2:"Le volume du bloc n’entre pas dans Pp = P abs × proportion.",3:"Il faut la pression absolue, pas la pression relative."},
+"dalton-9": {0:"L’oxygène sous pression provoque l’hyperoxie (effet Paul Bert), pas la narcose.",1:"Le CO₂ aggrave la narcose mais n’en est pas la cause principale.",3:"Le froid et l’obscurité aggravent, ils ne la déclenchent pas."},
+"dalton-10": {0:"L’oxygène est consommé par le corps ; il ne s’accumule pas.",2:"L’hélium n’est pas dans l’air respiré.",3:"Le CO₂ est évacué à chaque expiration."},
+"dalton-11": {0:"50 % est le résultat après 1 période seulement.",1:"On n’atteint jamais 100 % en un temps fini : on s’en approche.",2:"25 % est le reste à saturer après 2 périodes, pas le chemin parcouru."},
+"dalton-12": {0:"À 30 m la PpO₂ n’est que de 0,84 bar.",1:"À 90 m elle serait ≈ 2,1 bar.",3:"À 40 m elle vaut 1,05 bar."},
+"dalton-13": {1:"Lorrain Smith est l’effet pulmonaire (exposition longue).",2:"Haldane décrit la saturation des tissus, pas la toxicité de l’oxygène.",3:"Henry concerne la dissolution des gaz, pas la toxicité nerveuse."},
+"dalton-14": {1:"La narcose dépend de la Pp N₂ et de chacun ; elle peut déjà gêner plus tôt.",2:"L’ordinateur ne coupe aucun gaz : il calcule seulement.",3:"L’azote se dissout dès la surface et à toute pression."},
+"dalton-15": {0:"0,42 bar est la PpO₂ à 10 m (2 × 0,21).",2:"0,84 bar est la PpO₂ à 30 m (4 × 0,21).",3:"3 bar est la pression absolue à 20 m, pas la Pp O₂."},
+"physio-0": {0:"La trachée conduit l’air, sans échanges gazeux.",1:"Les bronches conduisent l’air jusqu’aux alvéoles, sans échanges.",3:"Le cœur pompe le sang ; l’échange se fait dans les alvéoles."},
+"physio-1": {0:"La baisse d’O₂ intervient tard ; c’est surtout le CO₂ qui commande.",2:"La pression de l’eau ne commande pas la respiration.",3:"La fatigue peut accélérer le rythme mais ce n’est pas le déclencheur principal."},
+"physio-2": {0:"Elle ne relie pas l’oreille externe, fermée par le tympan.",2:"L’oreille interne est séparée du cerveau ; ce n’est pas son rôle.",3:"Elle n’a aucun lien avec le masque ni les sinus."},
+"physio-3": {0:"Attendre la douleur, c’est déjà risquer le barotraumatisme.",2:"Tous les 5 m est trop espacé : on équilibre tôt et souvent.",3:"Au fond, c’est trop tard : la pression a déjà augmenté."},
+"physio-4": {0:"Expirer est au contraire le bon réflexe à la remontée.",2:"Purger le gilet est recommandé pour contrôler la remontée.",3:"Déglutir n’est pas dangereux ; c’est un geste normal."},
+"physio-5": {0:"Le cœur droit envoie le sang pauvre en O₂ vers les poumons, pas le sang oxygéné.",2:"Le sang oxygéné arrive au cœur gauche, pas au droit.",3:"Il passe d’abord par le cœur gauche avant les artères."},
+"physio-6": {0:"Le FOP est une communication entre deux cavités du cœur, sans lien avec les oreilles.",2:"Le FOP n’a aucun lien avec la narcose.",3:"Il n’augmente pas la consommation d’air."},
+"physio-7": {0:"Le plasma en transporte très peu ; c’est l’hémoglobine qui fait le gros du travail.",2:"Les globules blancs défendent l’organisme, ils ne transportent pas l’O₂.",3:"La myoglobine est dans les muscles, pas dans le sang."},
+"physio-8": {0:"La narcose vient de l’azote, pas du CO.",2:"Le CO ne bloque pas l’élimination de l’azote.",3:"Il ne stimule pas la respiration : on ne ressent rien, c’est là le danger."},
+"physio-9": {1:"L’équilibrage des pressions est le rôle de l’oreille moyenne et de la trompe.",2:"La transmission du son vers le tympan est faite par l’oreille externe.",3:"L’oreille interne s’occupe aussi de l’équilibre."},
+"physio-10": {0:"Les sinus ne sont pas reliés à l’oreille moyenne mais aux fosses nasales.",2:"Ils sont remplis d’air, pas de liquide.",3:"Ce sont des cavités, pas des conduits vers la gorge."},
+"physio-11": {0:"L’hyperventilation n’augmente pas le manque d’O₂ ressenti : elle retarde le signal.",2:"Le signal change : le CO₂ est abaissé, il arrive plus tard.",3:"On ne stocke pas d’O₂ en hyperventilant : on baisse le CO₂."},
+"physio-12": {0:"Le tympan ne change pas ; c’est le passage de la trompe qui se bouche.",2:"Le nez n’intervient pas dans l’air du détendeur.",3:"L’oreille interne n’est pas concernée par le rhume."},
+"physio-13": {0:"Le FOP n’influence pas l’essoufflement.",1:"Le placage de masque est mécanique, sans lien avec le FOP.",3:"La narcose est liée à la Pp N₂."},
+"physio-14": {1:"Une expiration longue n’augmente pas l’O₂ entrant ; elle évacue le CO₂.",2:"L’air du bloc n’est pas réchauffé par ton expiration.",3:"La pression de l’eau ne change pas avec ta respiration."},
+"physio-15": {0:"L’oreille moyenne fait mal près de l’oreille, pas au-dessus des yeux.",2:"Les poumons ne causent pas de douleur frontale.",3:"L’estomac n’a rien à voir avec une douleur au-dessus des yeux."},
+"accidents-0": {0:"La narcose touche l’esprit, pas le thorax.",2:"Le placage de masque concerne les yeux et le visage.",3:"L’essoufflement ne cause pas de crachats sanglants."},
+"accidents-1": {0:"Fourmillements et fatigue peuvent être des signes d’ADD : ne pas attendre.",1:"Jamais de recompression dans l’eau, c’est dangereux.",3:"Attendre une heure fait perdre un temps précieux."},
+"accidents-2": {0:"Boire ne remplace pas l’oxygène à haut débit.",2:"Jambes surélevées n’est plus recommandé ; priorité à l’O₂.",3:"Le réchauffer vient après l’oxygène."},
+"accidents-3": {1:"Descendre aggrave la narcose : la Pp N₂ augmente.",2:"Le Valsalva concerne les oreilles, pas la narcose.",3:"Ralentir la respiration ne règle pas la Pp N₂ : il faut remonter."},
+"accidents-4": {0:"Remonter vite risque la surpression pulmonaire et ne règle pas le CO₂.",2:"Inspirer à fond aggrave l’essoufflement.",3:"Passer sur l’octopus n’apporte rien : le problème est le CO₂ accumulé."},
+"accidents-5": {1:"Le froid favorise bien l’ADD : vaisseaux resserrés.",2:"Un effort à la remontée favorise les bulles.",3:"Un profil en yoyo favorise les bulles."},
+"accidents-6": {0:"Serrer la sangle augmente le placage au lieu de le prévenir.",2:"Le Valsalva concerne les oreilles, pas le masque.",3:"Équilibrer les oreilles ne compense pas la pression dans le masque."},
+"accidents-7": {1:"Le 17 est la police : il ne coordonne pas les secours en mer.",2:"Le canal 72 est un canal de plaisanciers, pas une urgence.",3:"Le 18 ne coordonne pas les secours en mer ; le CROSS le fait."},
+"accidents-8": {0:"Même avec tous les paliers, le risque n’est pas nul.",2:"Un ADD n’est pas réservé à plus de 40 m.",3:"Une remontée rapide augmente le risque, mais ce n’est pas la seule cause."},
+"accidents-9": {0:"Un coup de soleil ne marbre pas la peau après une plongée.",2:"Une allergie au néoprène n’explique pas les marbrures.",3:"Une piqûre de méduse est locale."},
+"accidents-10": {0:"Prendre l’avion tout de suite favorise les bulles.",2:"7 jours est excessif : le délai dépend de tes plongées.",3:"1 h est trop court : il faut souvent 12 à 24 h."},
+"accidents-11": {0:"Cela n’élimine pas l’azote : cela favorise les bulles.",2:"Cela a un effet : il augmente le risque.",3:"Même à faible profondeur, ce n’est pas conseillé."},
+"accidents-12": {1:"Un détendeur mal entretenu ne produit pas de CO.",2:"Respirer vite ne produit pas de CO.",3:"L’effort n’en produit pas : le CO est dans l’air gonflé."},
+"accidents-13": {1:"L’accident mécanique est le barotraumatisme, lié aux volumes.",2:"L’accident toxique est lié à des gaz comme l’O₂ ou le CO.",3:"Le CO₂ cause l’essoufflement, pas les bulles."},
+"accidents-14": {0:"La douche chaude ne règle pas un ADD.",2:"Ce n’est pas le sel : c’est possiblement un ADD.",3:"Un antihistaminique ne soigne pas un ADD."},
+"accidents-15": {0:"Descendre sans équilibrer cause un barotraumatisme d’oreille.",1:"Respirer vite ne bloque pas l’expiration.",2:"L’eau froide ne cause pas de surpression pulmonaire."},
+"accidents-16": {1:"Le placage de masque est à la descente.",2:"Le barotraumatisme de l’oreille moyenne survient à la descente.",3:"Le placage d’une combinaison étanche survient à la descente."},
+"accidents-17": {1:"L’azote ne se transforme pas en bulles d’oxygène.",2:"Le froid ne fait pas remonter plus vite.",3:"Le froid ne change pas la Pp N₂."},
+"x-n2-1": {1:"Le volume ne diminue pas en remontant : il augmente.",2:"La cage thoracique ne protège pas du volume qui se dilate.",3:"L’air double de volume : le danger est réel."},
+"x-n2-2": {1:"La proportion ne change pas ; c’est la pression partielle qui augmente.",2:"L’oxygène ne disparaît pas.",3:"Le CO₂ ne se transforme pas en azote."},
+"x-n2-9": {1:"L’ADD vient de bulles d’azote, pas d’un thorax douloureux après une remontée bloquée.",2:"L’essoufflement ne cause pas de crachats sanglants.",3:"Une oreille qui saigne ne donne pas ces signes thoraciques."},
+"x-n2-11": {1:"La pression ne monte pas brutalement : c’est le volume qui varie le plus.",2:"Le courant n’est pas toujours plus fort en surface.",3:"L’ordinateur affiche la profondeur partout."},
+"x-n2-13": {1:"L’oxygène devient toxique par sa pression partielle, pas à cause du froid.",2:"L’azote ne neutralise pas l’oxygène.",3:"Le détendeur ne filtre aucun gaz."},
+"deco-0": {0:"6 m/min est la vitesse entre les paliers et vers la surface, pas du fond au 1er palier.",1:"10 m/min n’est pas la vitesse MN90 : 15 à 17 m/min jusqu’au 1er palier.",3:"20 à 25 m/min est trop rapide : risque de bulles."},
+"deco-1": {1:"15 m/min est la vitesse du fond au 1er palier.",2:"20 m/min est trop rapide pour finir la remontée.",3:"1 m/min est beaucoup trop lent : la vitesse est 6 m/min."},
+"deco-2": {0:"22 m serait moins profond que ta plongée : on ne prend jamais la ligne en dessous.",1:"On n’arrondit pas : la table n’a pas de ligne 23 m, on prend la profondeur supérieure.",3:"20 m est moins profond que 23 m : dangereux."},
+"deco-3": {0:"La sortie de l’eau n’est pas le repère : le temps de remontée n’est pas compté.",2:"On compte jusqu’au début de la remontée, pas jusqu’au 1er palier.",3:"On compte aussi la descente : de l’immersion au début de la remontée."},
+"deco-4": {0:"Deux plongées si proches ne sont pas indépendantes : l’azote n’a pas pu s’éliminer.",1:"Moins de 15 min : c’est consécutif, pas successif.",3:"On ne double pas les paliers : on additionne les durées à la profondeur maxi."},
+"deco-5": {1:"La majoration ne s’ajoute pas à la profondeur mais à la durée.",2:"Elle n’est pas ajoutée aux paliers : elle sert à les lire.",3:"L’intervalle de surface sert à la déterminer, il n’est pas modifié."},
+"deco-6": {0:"L’expérience ne compte pas : on suit l’appareil le plus pénalisant.",1:"Le moins de paliers est le moins prudent.",3:"On ne fait pas de moyenne."},
+"deco-7": {1:"Ce n’est pas un problème de charge de batterie.",2:"Les ordinateurs ne se brouillent pas ; ils ne partagent pas leurs données.",3:"Le réglage nitrox n’est pas la raison."},
+"deco-8": {0:"Les paliers ne servent pas aux oreilles.",2:"Ils ne servent pas à vider le CO₂.",3:"L’oxygène n’a pas à se dissoudre : c’est l’azote qu’on élimine."},
+"deco-9": {0:"3 s est trop court : 3 m ÷ 6 m/min.",2:"1 min irait à 3 m/min.",3:"3 min irait à 1 m/min."},
+"deco-10": {0:"20 s est trop court : 17 m ÷ 15 m/min dure un peu plus d’une minute.",2:"3 min serait à 6 m/min.",3:"5 min est trop long : ce serait à 3 m/min."},
+"deco-11": {0:"La table n’est pas prioritaire : on suit le plus pénalisant.",2:"Remonter sans palier est dangereux.",3:"On ne moyenne pas."},
+"deco-12": {0:"En altitude, la pression de surface est plus faible : les valeurs changent.",2:"Ajouter 3 min ne corrige pas ce calcul.",3:"20 m ne dispense pas de l’adaptation : la pression de surface reste plus basse."},
+"deco-13": {0:"16 compartiments est le modèle Bühlmann.",1:"3 est trop peu pour la MN90.",3:"5 est trop peu."},
+"deco-14": {1:"50/95 tolère plus de sursaturation : moins prudent.",2:"Ils ne sont pas identiques : les valeurs basses sont plus prudentes.",3:"Ça ne dépend pas seulement de la profondeur : les chiffres plus bas sont plus prudents."},
+"deco-15": {0:"20 m est moins profond que 31 m : dangereux.",2:"On retient la profondeur maximale, pas celle où l’on est resté.",3:"On ne fait pas de moyenne."},
+"deco-16": {1:"Moins de 15 min est consécutif, pas successif.",2:"Toute 2e plongée n’est pas successive : il faut qu’il reste de l’azote.",3:"Les paliers obligatoires ne définissent pas le caractère successif."},
+"deco-17": {1:"Il ne remet pas à zéro après 10 min.",2:"Il ne met pas de majoration fixe : il calcule ton azote résiduel.",3:"Il ne se base pas sur la plongée la plus profonde mais sur ta saturation."},
+"deco-18": {1:"Avec très peu d’intervalle, il n’y a pas de majoration : c’est une seule plongée.",2:"Elles ne sont pas indépendantes : l’azote reste.",3:"Ce n’est pas successif : c’est consécutif."},
+"deco-19": {1:"En cabine la pression baisse, elle ne monte pas.",2:"Ce n’est pas le manque d’oxygène : c’est la baisse de pression.",3:"Le froid en altitude n’est pas en cause."},
+"deco-20": {1:"En altitude, la pression de surface change : la profondeur seule ne suffit pas.",2:"Le lestage est autre chose que la désaturation.",3:"Le froid n’autorise pas des paliers plus courts."},
+"deco-21": {1:"On ne redescend pas au premier palier prévu mais à mi-profondeur.",2:"On ne retourne pas à la profondeur maximale.",3:"On ne va pas directement à 3 m."},
+"deco-22": {1:"10 min est trop long : la limite est 3 min.",2:"30 min est trop long.",3:"Ça compte : au-delà de 3 min, on ne redescend pas."},
+"deco-23": {1:"Un signe d’accident interdit toute réimmersion.",2:"Pas de réimmersion non plus à 3 m.",3:"Il faut agir tout de suite : oxygène et alerte."},
+"deco-24": {1:"22 m et 25 min sont inférieurs : dangereux.",2:"La durée 27 min doit passer à 30 min.",3:"La profondeur 23 m doit passer à 25 m."},
+"materiel-0": {0:"La pression ambiante est donnée par le 2e étage.",2:"Le manomètre est un autre élément.",3:"Il ne descend pas à 1 bar : il délivre une moyenne pression."},
+"materiel-1": {0:"Le bloc contient 200 bar ; le 2e étage ne les délivre pas.",1:"La moyenne pression est celle du 1er étage.",3:"La pression ambiante change avec la profondeur."},
+"materiel-2": {0:"Respirer au coin de l’embout ne règle pas le débit.",2:"Taper ne débloque pas la glace.",3:"Purger refroidit encore et aggrave le givrage."},
+"materiel-3": {0:"Un bloc vide n’est pas plus ni moins prêt ; la raison est la corrosion.",2:"Les robinets ne dépendent pas de la pression résiduelle.",3:"L’eau n’écrase pas un bloc rigide."},
+"materiel-4": {0:"Il faut rincer à l’eau douce, pas à l’eau de mer.",2:"Appuyer sur la purge fait entrer de l’eau.",3:"Le savon et l’eau chaude abîment les joints."},
+"materiel-5": {0:"Le manomètre est un autre instrument.",2:"Il ne gonfle pas le parachute en priorité.",3:"Il n’alimente pas le direct system."},
+"materiel-6": {1:"La moyenne pression alimente les 2es étages et le direct system.",2:"Le 2e étage est en aval.",3:"Le direct system n’a pas de manomètre."},
+"materiel-7": {0:"La haute pression est trop forte pour le direct system.",2:"La pression ambiante ne suffit pas à gonfler.",3:"On ne gonfle pas le gilet à l’oxygène."},
+"materiel-8": {1:"Le DIN n’est pas réservé au Nitrox.",2:"Il supporte plus de pression que l’étrier.",3:"C’est l’étrier qui se serre avec une vis."},
+"materiel-9": {0:"Il ne sert pas à remonter vite.",2:"Il ne remplace pas le gilet.",3:"Il ne stabilise pas la descente."},
+"materiel-10": {0:"C’est le cas d’un 1er étage non compensé.",1:"La moyenne pression ne suit pas la pression du bloc.",2:"La pression ambiante concerne le 2e étage."},
+"materiel-11": {0:"Un bloc plein ne fait pas givrer.",1:"Ce n’est pas la moyenne pression qui est en cause.",3:"L’eau salée ne gèle pas à ces températures."},
+"materiel-12": {1:"Il s’allège en se vidant.",2:"Il ne reste pas neutre : il remonte.",3:"Il coule moins qu’un bloc acier."},
+"materiel-13": {1:"Le capuchon ne protège pas le flexible.",2:"Le manomètre n’est pas concerné.",3:"Il ne sert pas à sécher."},
+"materiel-14": {1:"Il ne faut pas vérifier seulement le manomètre.",2:"Le quart de tour est un geste à ouvrir le robinet.",3:"Sans regarder le mano, tu ne sais pas ta pression."},
+"materiel-15": {1:"Le robinet ouvert laisse entrer l’humidité.",2:"Le soleil fait monter la pression.",3:"Un bloc vide se corrode."},
+"regles-0": {0:"PE20 et PA12 sont les aptitudes du N1.",2:"PE60 et PA40 correspondent au N3 / N4.",3:"PA40 seul est celui du N3."},
+"regles-1": {0:"Deux est trop peu : la palanquée autonome peut avoir 3.",2:"Quatre dépasse le maximum.",3:"Cinq dépasse le maximum."},
+"regles-2": {0:"Ce n’est pas le guide mais le DP.",2:"Le président ne fixe pas les paramètres d’une plongée.",3:"Le pilote ne fixe pas les paramètres."},
+"regles-3": {0:"Au-delà de 20 m, le N2 n’est plus autonome.",2:"Un ordinateur ne remplace pas un guide.",3:"Ce n’est pas interdit : il faut un guide."},
+"regles-4": {0:"40 m est la limite des plongeurs encadrés, pas la maximale autorisée.",1:"50 m ne correspond à aucune limite réglementaire.",3:"66 m est la limite physiologique à 1,6 bar, pas la règle."},
+"regles-5": {0:"Le pavillon Alpha ne signale pas une panne.",2:"Il ne signale pas une zone de baignade.",3:"Il ne signale pas un homme à la mer."},
+"regles-6": {0:"Le DP n’est pas dans l’eau avec chaque palanquée.",2:"Être joignable ne suffit pas : il est présent.",3:"Il n’est pas facultatif."},
+"regles-7": {0:"Elle ne choisit pas seule.",2:"Le pilote ne fixe pas les paramètres.",3:"L’ordinateur ne les fixe pas."},
+"regles-8": {0:"Le N2 est autonome seulement jusqu’à 20 m.",2:"Le N1 n’est pas autonome.",3:"Il faut un brevet."},
+"regles-9": {1:"L’individuelle accident est conseillée mais pas incluse.",2:"La licence ne prête pas de matériel.",3:"Le certificat médical est un document à part."},
+"regles-10": {0:"L’espace côtier n’existe pas dans la classification.",2:"L’espace proche est 0–6 m.",3:"L’espace lointain est 0–60 m."},
+"regles-11": {0:"Le guide ne compose pas la palanquée.",1:"Le président ne le fait pas.",2:"Le pilote ne le fait pas."},
+"regles-12": {0:"La FFESSM complète seulement le Code du sport.",1:"Le règlement du port ne règle pas la plongée.",3:"Le Code de l’environnement concerne un autre domaine."},
+"regles-13": {1:"Il faut aussi de l’oxygène et un moyen d’alerte.",2:"Le défibrillateur n’est pas systématiquement exigé.",3:"L’oxygène seul ne suffit pas."},
+"regles-14": {0:"Une carte de niveau seule ne suffit pas.",2:"L’ordinateur ne prouve pas l’aptitude.",3:"Ni l’identité ni le permis bateau ne remplacent les documents."},
+"regles-15": {0:"Le nombre de plongées ne donne pas la qualification.",1:"Le N2 n’encadre pas en mer.",3:"L’ancienneté ne donne pas la qualification."},
+"regles-16": {1:"L’ordinateur n’est pas seulement conseillé.",2:"Un seul détendeur ne suffit pas.",3:"Le gilet n’est pas facultatif."},
+"regles-17": {1:"Chaque plongeur n’en est pas responsable.",2:"Le pilote ne tient pas la fiche.",3:"Ce n’est pas le plus expérimenté : c’est le DP."},
+"x-n2-7": {1:"L’effort ne prive pas le corps d’oxygène.",2:"Le froid n’est pas le sujet ici.",3:"Il n’augmente pas la pression dans les poumons."},
+"x-n2-8": {1:"Le CO ne se transforme pas en CO₂.",2:"Le CO agit dès la surface.",3:"Le détendeur n’a pas de filtre à CO."},
+"x-n2-10": {1:"Autonome ne signifie pas décider seul.",2:"Plus profond ne règle pas le courant.",3:"Se séparer est dangereux."},
+"pa20-0": {0:"Le carnet ne donne aucune autorité : c’est le DP qui fixe les paramètres.",2:"La palanquée respecte les paramètres, elle ne les fixe pas.",3:"L’ordinateur ne fixe pas la plongée : il se conforme aux consignes du DP."},
+"pa20-1": {1:"Surveillance ou pas, une palanquée autonome ne dépasse jamais 3 plongeurs.",2:"Rester à moins de 12 m ne change pas la règle des 3.",3:"Sans DP sur le site, il n’y a pas de plongée du tout."},
+"pa20-2": {0:"Le plongeur qui a le plus d’air n’est pas le plus limité.",2:"Une moyenne ne protège pas celui qui a le moins d’air.",3:"L’expérience ne change pas l’air restant de chacun."},
+"pa20-3": {0:"Remonter tout de suite à 15 m/min sans chercher est précipité.",2:"Descendre augmente le risque et n’améliore pas la recherche.",3:"Attendre jusqu’à la mi-pression est trop long et dangereux."},
+"pa20-4": {0:"Poursuivre seul est interdit en autonomie.",2:"Rester jusqu’à la réserve met en danger sans aider.",3:"Remonter vite sans palier favorise la surpression et l’ADD."},
+"pa20-5": {0:"La vérification est croisée : chacun contrôle aussi celui de l’autre.",2:"On vérifie tout le monde, pas seulement le plus débutant.",3:"On vérifie aussi le détendeur avant de s’immerger."},
+"pa20-6": {0:"La mi-pression n’est pas la réserve : elle sert à décider du demi-tour.",2:"Elle n’annonce pas les paliers.",3:"Elle n’est pas pour la fiche du DP."},
+"pa20-7": {0:"Ranger son matériel ne suffit pas : il faut rendre compte au DP.",2:"Le carnet seul ne suffit pas : le DP doit savoir que tu es sorti.",3:"C’est à la palanquée d’aller voir le DP."},
+"pa20-8": {1:"Un ADD apparaît plutôt après la plongée.",2:"L’hypoglycémie n’est pas la première hypothèse à 20 m.",3:"Un mauvais lest ne donne pas un air distrait."},
+"pa20-9": {0:"Le DP fixe un maximum : on ne le dépasse pas.",2:"Rester plus longtemps, même par sécurité, ne respecte pas les consignes.",3:"Avoir de l’air ne donne pas le droit de rester."},
+"pa20-10": {1:"100 bar serait pour une réserve de 100 bar.",2:"150 bar est la quantité utilisable, pas la pression de demi-tour.",3:"75 bar est la consommation à mi-air, pas la pression de demi-tour."},
+"pa20-11": {0:"Le vent n’est pas le courant.",2:"Partir avec le courant rend le retour difficile.",3:"Se mettre en travers fatigue sans raison."},
+"pa20-12": {0:"Une boussole verticale ne marche pas bien.",1:"Sur le côté, la lecture est fausse.",2:"Inclinée, l’aiguille frotte."},
+"pa20-13": {1:"Continuer seul est interdit.",2:"Il faut chercher brièvement avant de remonter.",3:"Attendre jusqu’à la réserve est dangereux."},
+"pa20-14": {1:"Le courant change et n’indique pas le bateau.",2:"Les bulles d’autres palanquées ne mènent pas au bateau.",3:"Remonter pour regarder rompt la plongée."},
+"pa20-15": {0:"40 % aurait été atteint vers 140 bar.",1:"50 % serait atteint à 125 bar.",3:"60 % serait atteint à 110 bar."},
+"pa20-16": {1:"Remonter tout de suite est dangereux sans air.",2:"Comparer les manomètres fait perdre un temps précieux.",3:"Gonfler le gilet provoque une remontée incontrôlée."},
+"environnement-0": {1:"La posidonie n’est pas la cause d’une dérive.",2:"La posidonie n’est pas urticante.",3:"Ce n’est pas pour cacher des épaves."},
+"environnement-1": {0:"La glace n’annule pas le venin.",2:"Le vinaigre sert contre les méduses.",3:"Un garrot est interdit."},
+"environnement-2": {0:"Le bleu est celui qui reste le plus longtemps.",1:"Le vert reste visible plus profond.",3:"Le jaune disparaît après le rouge et l’orange."},
+"environnement-3": {0:"C’est l’inverse : plus gros et plus proche.",2:"Il y a une déformation due à la réfraction.",3:"Il paraît plus proche, pas plus loin."},
+"environnement-4": {0:"Le son n’a pas de direction repérable.",2:"On ne peut pas estimer la distance.",3:"On ne sait pas s’il est au-dessus ou en dessous."},
+"environnement-5": {0:"Ce n’est pas un courant.",2:"Ce n’est pas l’eau douce rencontrant la mer.",3:"Ce n’est pas une remontée d’eau profonde."},
+"environnement-6": {0:"Se tenir aux rochers les abîme.",2:"Nager près du fond soulève le sédiment.",3:"Les gants incitent à toucher."},
+"environnement-7": {0:"Nourrir les poissons n’attire pas particulièrement les requins.",2:"C’est déconseillé partout, pas seulement dans les réserves.",3:"Le risque principal n’est pas la morsure mais le déséquilibre."},
+"environnement-8": {0:"La marée n’est pas forte en Méditerranée.",2:"Elle est faible, pas inexistante.",3:"Elle est plus forte en Bretagne."},
+"environnement-9": {0:"Jeter l’ancre dans l’herbier le détruit.",2:"Ancrer au milieu de l’herbier le détruit aussi.",3:"On amarre à une bouée plutôt qu’à la roche la plus proche."},
+"environnement-10": {0:"Le rouge est absorbé dès les premiers mètres.",2:"Le sang n’est pas bleu clair.",3:"Le sang ne devient pas orange fluo."},
+"environnement-11": {0:"4,5 m serait après 4 h.",1:"6 m est le marnage total sur 6 h.",3:"1 m est trop peu : en 3 h il monte la moitié du marnage, soit 3 m."},
+"environnement-12": {0:"Ils ne réchauffent pas l’eau.",2:"Ils ne filtrent pas les méduses.",3:"Ils n’empêchent pas les courants."},
+"environnement-13": {0:"Il est plus loin, pas plus près.",2:"Il n’est pas exactement à 1 m : l’image est déformée.",3:"Il n’est pas deux fois plus loin."},
+"environnement-14": {1:"La narcose ne dépend pas de la proximité du fond.",2:"Ce n’est pas une question d’oreilles.",3:"Ce n’est pas pour être vu."},
+"environnement-15": {0:"Même naturelle, la nourriture change le comportement.",2:"Les poissons mangent en journée.",3:"Cela les attire plutôt qu’elle ne les fait fuir."},
+"environnement-16": {1:"Force 6 n’est pas une brise légère.",2:"Force 6 n’est pas modérée.",3:"Ce n’est pas la tempête."},
+"n2-ordi-0": {0:"NDL parle d’azote, pas d’air.",2:"Ce n’est pas un palier à faire.",3:"Ce n’est pas une limite de profondeur."},
+"n2-ordi-1": {0:"On ne fait pas de moyenne.",1:"La palanquée reste groupée.",3:"Ce n’est pas le plus récent qui décide : c’est le plus pénalisant."},
+"n2-ordi-2": {1:"Accélérer aggrave le risque.",2:"Redescendre de 10 m est inutile.",3:"L’alarme n’est pas réglée large."},
+"n2-ordi-3": {0:"Régler sur air donnerait un NDL plus court mais faux sur l’oxygène.",2:"Régler sur 40 % est faux.",3:"Le réglage a de l’importance."},
+"n2-ordi-4": {0:"Ce n’est pas un problème de langue.",2:"La batterie n’est pas la raison.",3:"La loi n’interdit pas explicitement."},
+"n2-ordi-5": {0:"Ce n’est pas obligatoire, l’ordinateur ne se bloque pas.",2:"Ce n’est pas une alarme de batterie.",3:"Ce n’est pas une limite de profondeur."},
+"n2-ordi-6": {0:"Il n’est pas réglé moins prudemment.",2:"Il prend bien en compte la profondeur maximale.",3:"Les tables ne comptent pas le temps de surface avant la plongée."},
+"n2-ordi-7": {0:"Le mélange ne règle pas la fatigue.",1:"L’altitude n’est pas le bon réglage.",3:"L’ordinateur ne mesure pas ta fatigue."},
+"n2-ordi-8": {0:"Continuer sans ordinateur est dangereux.",2:"Remonter seul est dangereux.",3:"Le secouer ne le relance pas."},
+"n2-ordi-9": {0:"Le profil le plus profond d’abord est conseillé.",2:"Un profil constant n’est pas le plus risqué.",3:"Un palier plus long réduit le risque."},
+"n2-ordi-10": {0:"Ce n’est pas un délai de replongée.",2:"Ce n’est pas la batterie.",3:"Ce n’est pas le temps total de plongée."},
+"n2-ordi-11": {0:"La batterie n’a pas de rapport.",2:"Il n’y a pas de mode surface à 6 m.",3:"Ce n’est pas ton autonomie."},
+"n2-ordi-12": {0:"3 m de plus ne restent pas dans la marge.",2:"Le NDL ne fixe pas la profondeur.",3:"Il ne faut pas attendre une alarme."},
+"n2-ordi-13": {0:"Le réinitialiser est dangereux.",1:"Redescendre sans prévenir est interdit.",3:"Emprunter un autre ordinateur est faux."},
+"n2-ordi-14": {1:"La température n’est pas la raison.",2:"Le capteur n’a pas de rapport.",3:"L’heure n’est pas la raison."},
+"n2-ordi-15": {0:"L’ordinateur ne connaît pas ton air.",2:"Le partage d’air n’est pas une planification.",3:"On ne fait pas de moyenne."},
+"x-n2-3": {1:"L’eau froide n’explique pas l’azote.",2:"La batterie n’a rien à voir.",3:"On ne parle pas d’oxygène à éliminer."},
+"x-n2-5": {1:"Les 40 min sont un maximum, pas un objectif.",2:"La palanquée reste groupée.",3:"Redescendre n’annule pas un palier."},
+"x-n2-6": {1:"45 min suppose 40 L/min ; à 20 m on multiplie par 3 (pression absolue), ce qui donne 60 L/min.",2:"20 min serait pour 90 L/min.",3:"60 min serait à 30 L/min."},
+"x-n2-12": {1:"Même profil ne donne pas d’ordinateur.",2:"Remonter seul est dangereux.",3:"Sans ordinateur on termine."}
+  });
+})();
+
+/* content/fr/audit-doublons-256.js */
+/* =====================================================================
+   Abysse Academy 2.56 · audit des doublons de questions
+   Questions qui répétaient presque mot pour mot une autre (même réponse,
+   autre niveau ou même niveau) : réécrites pour tester un AUTRE point du
+   même sujet. L'identifiant, le nombre de choix et l'indice de la bonne
+   réponse ne bougent pas (progression et traduction anglaise intactes).
+   Mesure : node tests/quiz-metrics.js. Contenus « À faire valider ».
+   ===================================================================== */
+(function () {
+  "use strict";
+  const C = AA.content;
+  const RW = {
+    "n3-physique-13": { q: "Du lac à la mer, avec le même équipement, ton lest doit…", c: ["diminuer un peu", "augmenter un peu", "rester identique", "dépendre surtout de la profondeur"], a: 1, e: "L’eau de mer est plus dense (1,03 contre 1) : elle porte davantage, il faut un peu plus de lest pour descendre." },
+    "n3-physio-12": { q: "Pourquoi les échanges gazeux sont-ils si efficaces dans les alvéoles ?", c: ["Leur paroi épaisse protège le sang", "Leur paroi très fine et leur énorme surface laissent passer les gaz", "Elles stockent l’air pour la plongée suivante", "Elles filtrent l’azote avant le sang"], a: 1, e: "Paroi très fine, grande surface au contact des capillaires : l’O₂ passe dans le sang, le CO₂ en sort." },
+    "n3-materiel-12": { q: "Ton manomètre indique 50 bar à 20 m. Pour estimer l’air restant en litres, il te faut aussi connaître…", c: ["la température de l’eau", "la capacité du bloc, en litres", "la taille de ton gilet", "la marque de ton détendeur"], a: 1, e: "Volume d’air = pression × capacité : 50 bar dans 15 L = 750 L, dans 12 L = 600 L." },
+    "n4-orga-0": { q: "Un guide veut augmenter la profondeur prévue pour sa palanquée. Il…", c: ["demande l’accord du directeur de plongée", "décide seul, c’est lui le responsable", "se met d’accord avec ses plongeurs", "suit l’ordinateur du plus expérimenté"], a: 0, e: "Le DP fixe les paramètres de chaque palanquée : le guide les respecte et ne les modifie pas à la hausse sans son accord." },
+    "n3-cadre-1": { q: "La météo se dégrade avant la mise à l’eau. Qui décide d’annuler ou de modifier la plongée ?", c: ["Le directeur de plongée", "Le plongeur le plus expérimenté", "Le pilote, seul", "Chaque plongeur autonome, selon son envie"], a: 0, e: "Le DP organise la plongée et peut la modifier ou l’annuler selon les conditions, avec les informations du pilote." },
+    "n3-physique-8": { q: "À 25 m, un objet rouge te paraît gris-brun. Que fais-tu pour retrouver ses vraies couleurs ?", c: ["Tu retires ton masque", "Tu mets une combinaison plus foncée", "Tu l’éclaires avec une lampe", "Tu attends que tes yeux s’habituent"], a: 2, e: "À courte distance, la lampe apporte toutes les couleurs, y compris le rouge que l’eau a absorbé." },
+    "n4-milieu-0": { q: "Marnage de 6 m. De combien la mer monte-t-elle pendant la 2ᵉ heure ?", c: ["0,5 m", "1 m", "1,5 m", "3 m"], a: 1, e: "Règle des douzièmes : 1/12 la 1ʳᵉ heure, 2/12 la 2ᵉ, 3/12 la 3ᵉ. 6 m × 2/12 = 1 m." },
+    "n3-gaz-3": { q: "À l’air, à quelle profondeur environ atteint-on une PpO₂ de 1,4 bar ?", c: ["≈ 47 m", "≈ 52 m", "≈ 57 m", "≈ 66 m"], a: 2, e: "1,4 ÷ 0,21 ≈ 6,7 bar absolus, soit ≈ 57 m (on retire 1 bar d’air, puis × 10)." },
+    "x-n2-13": { q: "Pourquoi un plongeur à l’air ne craint-il pas la toxicité de l’oxygène dans la zone des 40 m ?", c: ["La PpO₂ y reste sous 1,6 bar (≈ 1,05 bar à 40 m)", "L’oxygène n’est toxique qu’en eau froide", "L’azote neutralise l’oxygène en profondeur", "Le détendeur filtre une partie de l’oxygène"], a: 0, e: "À 40 m, P abs = 5 bar : PpO₂ = 5 × 0,21 ≈ 1,05 bar, loin du seuil de 1,6 bar (atteint vers 66 m)." },
+    "n4-modeles-1": { q: "Dans le modèle MN90, quelle est la période du compartiment le plus lent ?", c: ["5 min", "30 min", "120 min", "240 min"], a: 2, e: "Les 12 compartiments de la MN90 ont des périodes de 5 à 120 min ; les plus lents gouvernent les plongées longues et répétées." },
+    "n4-modeles-6": { q: "Un ordinateur réglé sur des facteurs de gradient bas (30/85) plutôt que 100/100 impose…", c: ["des paliers plus courts", "un premier palier plus profond et des paliers plus longs", "aucun changement de paliers", "un temps sans palier plus long"], a: 1, e: "Des valeurs basses tolèrent moins de sursaturation : le premier palier arrive plus profond et les paliers durent plus longtemps." },
+    "n3-physique-10": { q: "Pourquoi plus d’azote se dissout-il dans les tissus à 30 m qu’en surface ?", c: ["Les tissus sont plus chauds au fond", "La pression partielle de l’azote respiré est plus élevée", "Le sang circule plus vite au fond", "Le volume du bloc diminue"], a: 1, e: "Henry : la quantité dissoute est proportionnelle à la pression partielle ; à 30 m la Pp N₂ vaut 4 fois celle de la surface." },
+    "n4-accidents-2": { q: "Quels signes peuvent alerter d’une intoxication au CO après la plongée ?", c: ["Des démangeaisons de la peau", "Maux de tête, nausées et malaise", "Une douleur à l’oreille", "Des vertiges uniquement en surface"], a: 1, e: "Le CO prive les tissus d’oxygène : maux de tête, nausées, malaise, parfois perte de connaissance. Oxygène pur et alerte." },
+    "n3-accidents-5": { q: "Pourquoi ne pas se contenter de surveiller un ADD cutané (marbrures, démangeaisons) ?", c: ["Il peut précéder une forme plus grave : oxygène et avis médical", "Il est toujours bénin et passe seul", "Une douche chaude le soigne", "Il justifie de redescendre faire un palier"], a: 0, e: "Même d’apparence bénin, il peut annoncer un accident neurologique : oxygène, alerte, avis médical." },
+    "n3-deco-5": { q: "Plus l’intervalle de surface est long, plus la majoration de la 2ᵉ plongée…", c: ["augmente", "diminue, jusqu’à disparaître au-delà de 12 h", "reste identique", "dépend seulement de la profondeur de la 1ʳᵉ"], a: 1, e: "L’azote résiduel s’élimine avec le temps : la majoration baisse puis devient nulle après 12 h d’intervalle." },
+    "ap-sta-4": { q: "Pourquoi le repos entre deux apnées statiques doit-il être long ?", c: ["Pour évacuer le CO₂ accumulé et récupérer", "Pour réchauffer l’eau autour du corps", "Pour que le moniteur ait le temps de noter", "Pour que le chronomètre se remette à zéro"], a: 0, e: "Le CO₂ s’est accumulé et l’O₂ est entamé : sans repos suffisant, l’envie de respirer arrive tôt et le risque de syncope grimpe." },
+    "e2-exmer-11": { q: "En mer, un élève panique pendant un exercice et veut remonter. Ton premier réflexe ?", c: ["le retenir calmement, le rassurer et le ramener doucement", "le laisser filer et le rejoindre en surface", "le laisser seul quelques secondes pour qu’il se calme", "remonter plus vite que lui pour l’attendre en surface"], a: 0, e: "On garde le contact, on le calme et on le ramène doucement : jamais de remontée libre ni rapide." },
+    "n4-air-2": { q: "Bloc de 15 L, 20 L/min en surface, à 30 m. Environ combien de bar par minute ?", c: ["≈ 1,3 bar/min", "≈ 4 bar/min", "≈ 5,3 bar/min", "≈ 8 bar/min"], a: 2, e: "20 L/min × 4 bar = 80 L/min au fond ; 80 ÷ 15 ≈ 5,3 bar par minute." }
+  };
+  const b0 = C.build;
+  C.build = () => {
+    const r = b0();
+    Object.keys(RW).forEach(id => { const q = C.qById[id], w = RW[id]; if (q && q.a === w.a && q.c.length === w.c.length) { q.q = w.q; q.c = w.c.slice(); q.e = w.e; q.rw = 256; } });
+    return r;
+  };
+  C.audit256 = Object.keys(RW);
 })();
 
 /* content/fr/simulateur-missions.js */
