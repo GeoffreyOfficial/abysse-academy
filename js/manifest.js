@@ -31,7 +31,7 @@ var AA_FILES = {
     "js/views/explique-moi.js", "js/views/themes-cours-premium.js", "js/views/examen-blanc-complet.js",
     "js/views/ambiance-sons.js", "js/views/maitrise.js", "js/views/aquarium-vivant.js",
     "js/views/hors-ligne-parcours.js", "js/views/confort-brevet-blanc.js", "js/views/mises-en-situation.js",
-    "js/views/questions-variees.js", "js/views/combats-epiques.js", "js/views/maitrise-lisible-boss.js",
+    "js/views/questions-variees.js", "js/views/combats-epiques.js", "js/views/maitrise-lisible-boss.js", "js/views/aventure-du-jour.js",
     "js/views/simulateur-plongee.js", "js/views/rangs-situations.js", "js/views/rendu-jeu-video.js",
     "js/views/formules-sigles-notes.js", "js/views/quiz-varies.js", "js/views/plongee-par-cours.js", "js/views/mise-en-scene.js",
     "js/views/corrections-lisibles.js", "js/views/faune.js", "js/views/about.js", "js/views/parcours.js", "js/views/etat-cours.js", "js/views/niveaux-debutant.js", "js/views/xp-directe.js", "js/views/exercices-parcours.js", "js/views/etapes-parcours.js", "js/views/mode-simple.js", "js/views/entrainer-regroupe.js", "js/views/retour-origine.js",

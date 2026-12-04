@@ -805,7 +805,7 @@ AA.i18n.add("fr", {
   "ep.win": "VICTOIRE", "ep.winS": "{n} s’incline devant ton savoir.", "ep.ko": "K.O.", "ep.koS": "Remonte, révise, et reviens plus fort.",
   "ep.lockT": "Aventure obligatoire", "ep.lockS": "Pour affronter ce boss, vis d’abord l’aventure « {t} » : c’est elle qui te mène jusqu’à lui.", "ep.lockRead": "Il te reste aussi {n} cours à lire.",
   "ep.chap": "Scène {n}", "ep.questTag": "Quête du boss · {n} t’attend au bout",
-  "ep.adv": "Ton aventure", "ep.advBoss": "Quête du boss", "ep.advBossS": "Vis cette aventure pour pouvoir défier {n}.", "ep.advGo": "Partir à l’aventure", "ep.advResume": "Reprendre l’aventure",
+  "ad.eyebrow": "Aventure du jour", "ad.min": "{n} min", "ad.from": "Pour mettre en pratique « {c} ».", "ad.practice": "Mets ça en pratique", "ep.adv": "Ton aventure", "ep.advBoss": "Quête du boss", "ep.advBossS": "Vis cette aventure pour pouvoir défier {n}.", "ep.advGo": "Partir à l’aventure", "ep.advResume": "Reprendre l’aventure",
   "ep.advsT": "Aventures du niveau", "ep.advsAll": "Toutes les aventures", "ep.questOf": "Quête obligatoire avant le boss", "ep.done": "terminée", "ep.inProgress": "en cours", "ep.notYet": "à vivre",
   "ep.curAdv": "{n} aventure(s) de ce niveau"
 });

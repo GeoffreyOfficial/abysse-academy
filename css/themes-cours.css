@@ -632,3 +632,6 @@ html.dc-on #view{margin-bottom:var(--dc-h,0px)}
 .ch-okl{margin-top:var(--sp-3)}.ch-okl summary{cursor:pointer}
 @media (max-width:340px){.g29-intro{grid-template-columns:minmax(0,1fr)}}
 .gl-card b,.gl-card span{overflow-wrap:anywhere;hyphens:auto}
+.ad-line{display:flex;align-items:center;gap:var(--sp-3);margin-top:var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid color-mix(in srgb,var(--primary) 40%,var(--line));border-radius:var(--r-md,14px);background:var(--surface);color:var(--text,inherit);text-decoration:none}
+.ad-line .small.muted{color:inherit;opacity:.85}
+.ad-line .grow{display:flex;flex-direction:column;min-width:0}.ad-line svg{width:20px;height:20px;flex:none;color:var(--primary)}

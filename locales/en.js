@@ -808,7 +808,7 @@ AA.i18n.add("en", {
   "ep.win": "VICTORY", "ep.winS": "{n} bows before your knowledge.", "ep.ko": "K.O.", "ep.koS": "Surface, revise, and come back stronger.",
   "ep.lockT": "Mandatory adventure", "ep.lockS": "To face this boss, first live the adventure “{t}”: it is what leads you to it.", "ep.lockRead": "You also still have {n} lesson(s) to read.",
   "ep.chap": "Scene {n}", "ep.questTag": "Boss quest · {n} awaits you at the end",
-  "ep.adv": "Your adventure", "ep.advBoss": "Boss quest", "ep.advBossS": "Live this adventure to be able to challenge {n}.", "ep.advGo": "Set off on the adventure", "ep.advResume": "Resume the adventure",
+  "ad.eyebrow": "Adventure of the day", "ad.min": "{n} min", "ad.from": "To put “{c}” into practice.", "ad.practice": "Put it into practice", "ep.adv": "Your adventure", "ep.advBoss": "Boss quest", "ep.advBossS": "Live this adventure to be able to challenge {n}.", "ep.advGo": "Set off on the adventure", "ep.advResume": "Resume the adventure",
   "ep.advsT": "Level adventures", "ep.advsAll": "All adventures", "ep.questOf": "Mandatory quest before the boss", "ep.done": "completed", "ep.inProgress": "in progress", "ep.notYet": "to live",
   "ep.curAdv": "{n} adventure(s) at this level"
 });
