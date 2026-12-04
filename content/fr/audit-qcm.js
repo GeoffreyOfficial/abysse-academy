@@ -706,7 +706,7 @@
 "Après avoir tapé sur sa bouteille, sans attendre"
 ],
 "n1-signes-6": [
-"Poing fermé qui s’ouvre et se ferme",
+"Poing fermé posé devant la poitrine",
 "Main en tranchant sur la gorge",
 "Pouce vers le bas",
 "Main à plat qui oscille"

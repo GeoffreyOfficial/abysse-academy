@@ -12,36 +12,76 @@
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const SK = "#F2C7A0", SL = "#8A5A3C", SUIT = "#1F3242";
 
-  /* ---------- Main stylisée (boîte 100 × 110, poignet en bas) ---------- */
-  const finger = (i, up) => { const x = 28 + i * 11, y = up ? 12 + [6, 0, 3, 10][i] : 42; return `<rect x="${x}" y="${y}" width="10" height="${up ? 52 - y + 8 : 16}" rx="5" fill="${SK}" stroke="${SL}" stroke-width="1.6"/>`; };
-  const palm = `<rect x="26" y="48" width="46" height="42" rx="12" fill="${SK}" stroke="${SL}" stroke-width="1.6"/>`;
-  const sleeve = `<rect x="32" y="86" width="34" height="22" rx="4" fill="${SUIT}"/>`;
-  const thumbSide = `<rect x="8" y="52" width="26" height="10" rx="5" fill="${SK}" stroke="${SL}" stroke-width="1.6" transform="rotate(-28 30 57)"/>`;
-  const thumbUp = `<rect x="15" y="16" width="11" height="44" rx="5.5" fill="${SK}" stroke="${SL}" stroke-width="1.6"/>`;
-  const thumbAcross = `<rect x="24" y="56" width="34" height="10" rx="5" fill="${SK}" stroke="${SL}" stroke-width="1.6"/>`;
-  const flat = () => sleeve + [0, 1, 2, 3].map(i => finger(i, true)).join("") + palm + thumbSide;
-  const fist = thumb => sleeve + palm + [0, 1, 2, 3].map(i => finger(i, false)).join("") + (thumb === "up" ? thumbUp : thumbAcross);
-  const okHand = () => sleeve + [1, 2, 3].map(i => finger(i, true)).join("") + palm +
-    `<circle cx="24" cy="40" r="11" fill="none" stroke="${SL}" stroke-width="10"/><circle cx="24" cy="40" r="11" fill="none" stroke="${SK}" stroke-width="7"/>`;
-  const head = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="17" fill="${SUIT}"/><rect x="${cx - 13}" y="${cy - 8}" width="26" height="12" rx="5" fill="#9fd8e8" stroke="#0d1b26" stroke-width="2"/>`;
-  const sign = (svg, name, meaning, answer) => `<div class="sg-card"><svg viewBox="0 0 120 120" role="img" aria-label="${esc(name)} : ${esc(meaning)}">${svg}</svg>
-    <b>${esc(meaning)}</b><span class="sg-how">${esc(name)}</span><span class="sg-ans">→ ${esc(answer)}</span></div>`;
-  const at = (x, y, s, inner, cls) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls || ""}">${inner}</g></g>`;
+  /* ---------- Signes de plongée : plongeur de face, geste exact (2.50) ----------
+     Chaque carte : un plongeur (masque, détendeur, gilet) dont le bras et la main
+     font le geste ; la main est dessinée à part (origine = poignet, doigts vers le haut). */
+  const NB = " ";
+  const HK = "#0f1d29", MASK = "#0a1117", GLASS = "#c4ecf8", SUIT2 = "#26475f", BCD = "#1d8db1", BCD2 = "#0e607e", REG = "#27323b", OCT = "#f2c230";
+  const hs = `fill="${SK}" stroke="${SL}" stroke-width="1.5" stroke-linejoin="round"`;
+  /* Mains */
+  const fingersUp = (n, spread) => [0, 1, 2, 3].map(i => {
+    const h = [24, 29, 26, 19][i], x = -14 + i * 7, a = spread ? (i - 1.5) * 15 : 0;
+    return `<rect x="${x}" y="${-h - 34}" width="7" height="${h + 8}" rx="3.5" ${hs} transform="rotate(${a} ${x + 3.5} -30)"/>`;
+  }).join("");
+  const palmR = `<rect x="-14.5" y="-34" width="29" height="36" rx="10" ${hs}/>`;
+  const hFlat = spread => `${fingersUp(4, spread)}${palmR}<rect x="-31" y="-26" width="21" height="9.5" rx="4.7" ${hs} transform="rotate(-32 -13 -14)"/>
+    <path d="M-7 -34v-4M0 -34v-4M7 -34v-4" stroke="${SL}" stroke-width="1" opacity=".6"/>`;
+  const fistBody = `<rect x="-15" y="-32" width="30" height="34" rx="10" ${hs}/>${[0, 1, 2, 3].map(i => `<rect x="${-13 + i * 6.8}" y="-30" width="6.8" height="22" rx="3.4" ${hs}/>`).join("")}`;
+  const hFist = `${fistBody}<rect x="-17" y="-17" width="26" height="9" rx="4.5" ${hs} transform="rotate(-8 -4 -12)"/>`;
+  const hThumbUp = `<rect x="-14" y="-62" width="11" height="40" rx="5.5" ${hs}/>${fistBody.replace(/y="-30" width="6.8" height="22"/g, 'y="-24" width="6.8" height="20"')}`;
+  const hOk = `${[1, 2, 3].map(i => `<rect x="${-14 + i * 7.5 - 2}" y="${-[0, 60, 57, 49][i] - 2}" width="7" height="${[0, 60, 57, 49][i] - 24}" rx="3.5" ${hs}/>`).join("")}${palmR}
+    <circle cx="-8" cy="-43" r="11.5" fill="none" stroke="${SL}" stroke-width="9.5"/><circle cx="-8" cy="-43" r="11.5" fill="none" stroke="${SK}" stroke-width="6.5"/>`;
+  const handAt = (x, y, rot, scl, inner, cls, st) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${scl * 1.3})"><g class="${cls || ""}" style="${st || ""}">${inner}</g></g>`;
+  /* Plongeur de face */
+  let SGN = 0;
+  const arm = d => `<path d="${d}" fill="none" stroke="${HK}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${SUIT2}" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const diver = (arms, o) => {
+    o = o || {};
+    return `<rect x="116" y="76" width="24" height="64" rx="11" fill="#98a7b2"/><rect x="123" y="66" width="10" height="14" rx="3" fill="#c9a24a"/>
+    <path d="M36 232V146q0-34 30-40h68q30 6 30 40v86z" fill="${SUIT2}"/>
+    <rect x="86" y="84" width="28" height="30" rx="8" fill="${HK}"/>
+    <path d="M60 110q8-6 26-4l4 8-2 118H48l-2-84q0-28 14-38z" fill="${BCD}" stroke="${BCD2}" stroke-width="2.5"/><path d="M140 110q-8-6-26-4l-4 8 2 118h42l2-84q0-28-14-38z" fill="${BCD}" stroke="${BCD2}" stroke-width="2.5"/>
+    <path d="M62 116q6-4 18-3M138 116q-6-4-18-3" stroke="#7fe0f4" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
+    <rect x="52" y="168" width="34" height="34" rx="7" fill="${BCD2}" opacity=".85"/><rect x="114" y="168" width="34" height="34" rx="7" fill="${BCD2}" opacity=".85"/>
+    <path d="M88 150h24" stroke="#0a2230" stroke-width="5" stroke-linecap="round"/><rect x="95" y="145" width="10" height="10" rx="2" fill="#e8eef2"/>
+    <path d="M92 90C66 98 58 108 60 132" fill="none" stroke="${REG}" stroke-width="5" stroke-linecap="round"/><rect x="52" y="126" width="16" height="22" rx="5" fill="#16232e"/><circle cx="57" cy="134" r="3" fill="#4cc3ff"/><circle cx="63" cy="141" r="3" fill="#ff6b5b"/>
+    <path d="M108 90C130 96 138 116 134 150" fill="none" stroke="${OCT}" stroke-width="5" stroke-linecap="round"/><circle cx="134" cy="156" r="9" fill="${OCT}" stroke="#8a6a00" stroke-width="2"/>
+    <circle cx="100" cy="58" r="29" fill="${HK}"/>
+    <ellipse cx="100" cy="64" rx="19.5" ry="21.5" fill="${SK}" stroke="${SL}" stroke-width="1.2"/>
+    <path d="M78 53q22-6 44 0l1 3q-23-5-46 0z" fill="${HK}" opacity=".35"/>
+    <rect x="77" y="49" width="46" height="26" rx="11" fill="${GLASS}" stroke="${MASK}" stroke-width="4.5"/>
+    <path d="M97 60q3 4 6 0" stroke="${MASK}" stroke-width="2" fill="none"/><ellipse cx="90" cy="61" rx="2.6" ry="3" fill="#2b2118"/><ellipse cx="110" cy="61" rx="2.6" ry="3" fill="#2b2118"/>
+    <path d="M82 54q6-3 12-2" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".75"/>
+    <rect x="91" y="76" width="18" height="10" rx="5" fill="${REG}"/><circle cx="100" cy="81" r="3" fill="#0b1218"/>${o.bubbles === false ? "" : `<g class="sg-bub"><circle cx="112" cy="70" r="3" fill="#fff" opacity=".6"/><circle cx="120" cy="52" r="2" fill="#fff" opacity=".5"/><circle cx="126" cy="34" r="3.5" fill="#fff" opacity=".4"/></g>`}
+    ${arms}`;
+  };
+  const scene = (inner, o) => {
+    const id = "sgw" + (SGN++); o = o || {};
+    return `<svg viewBox="0 8 200 204" role="img" aria-label="${esc(o.label)}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.surface ? "#7fc4e8" : "#2a7ea5"}"/><stop offset="1" stop-color="#0b2740"/></linearGradient>
+      <clipPath id="${id}c"><rect width="200" height="232" rx="18"/></clipPath></defs>
+      <g clip-path="url(#${id}c)"><rect width="200" height="232" fill="url(#${id})"/>
+      <path d="M30 0L70 232M90 0L120 232M150 0l16 232" stroke="#fff" stroke-width="14" opacity=".05"/>
+      ${inner}${o.surface ? `<path class="sg-wave" d="M-20 172q15-8 30 0t30 0 30 0 30 0 30 0 30 0 30 0V232H-20z" fill="#2a7ea5" opacity=".55"/>` : ""}</g></svg>`;
+  };
+  const arrow = (d, cls) => `<path class="${cls || ""}" d="${d}" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7" opacity=".95"/>`;
+  const head3 = (d) => `<path d="${d}" fill="none" stroke="#ffd166" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const card = (id, label, meaning, how, ans, svg) => `<div class="sg-card" id="sgc-${id}" role="button" tabindex="0" aria-expanded="false">${scene(svg, { label: label + " : " + meaning, surface: id === "surface" })}
+    <span class="sg-t">${esc(meaning).replace(/«\s/, "«" + NB).replace(/\s»/, NB + "»")}</span><span class="sg-more"><span class="sg-how">${esc(how)}</span><span class="sg-ans">→ ${esc(ans)}</span></span></div>`;
+  const aOk = "M60 122L28 164L40 120", aL = "M60 122L30 166L66 154", aR = "M140 122L172 166L130 108";
 
   C.addDiagrams({
     "signes-anim": () => `<figure class="diagram tu-art sg-grid-fig"><div class="sg-grid">
-      ${sign(at(10, 5, 1, okHand(), "sg-pulse"), "Pouce et index en rond", "« Ça va »", "Même signe")}
-      ${sign(at(10, 5, 1, flat(), "sg-wob"), "Main à plat qui oscille", "« Ça ne va pas »", "On montre où (oreille, masque…)")}
-      ${sign(at(10, 5, 1, fist("up"), "sg-up"), "Pouce vers le haut", "« On remonte »", "Même signe, on remonte ensemble")}
-      ${sign(`<g transform="rotate(180 60 60)">${at(10, 5, 1, fist("up"), "sg-up")}</g>`, "Pouce vers le bas", "« On descend »", "Signe « ça va »")}
-      ${sign(`${head(60, 26)}<rect x="50" y="42" width="20" height="14" fill="${SK}"/><path d="M22 120c0-30 18-62 38-62s38 32 38 62z" fill="${SUIT}"/>
-        <g class="sg-slide"><g transform="translate(96 40) rotate(90) scale(.42)">${flat()}</g></g>`, "Main tranchant sur la gorge", "« Je n’ai plus d’air »", "Donner son détendeur de secours")}
-      ${sign(`<g class="sg-a">${at(10, 5, 1, fist("across"))}</g><g class="sg-b">${at(10, 5, 1, flat())}</g>`, "Poing qui s’ouvre et se ferme devant la poitrine", "« Je suis sur la réserve »", "On remonte")}
-      ${sign(`<g class="sg-push"><g transform="translate(6 100) rotate(-90) scale(.9)">${flat()}</g></g><path d="M0 112h120" stroke="var(--line)" stroke-dasharray="4 4"/>`, "Main à plat, paume vers le bas", "« Stop, on reste ici »", "Signe « ça va »")}
-      ${sign(`<path d="M18 120c0-34 18-70 42-70s42 36 42 70z" fill="${SUIT}"/>${head(60, 30)}<g class="sg-tap"><g transform="translate(46 62) scale(.4)">${fist("across")}</g></g>`, "Poing tapé sur la poitrine", "« Je suis essoufflé »", "On s’arrête, on aide")}
-      ${sign(`<path class="sg-wave" d="M0 84q15-8 30 0t30 0 30 0 30 0V120H0z" fill="var(--primary)" opacity=".35"/>${head(60, 66)}
-        <path d="M44 70C30 40 50 22 60 46" stroke="${SUIT}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M76 70C90 40 70 22 60 46" stroke="${SUIT}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="60" cy="44" r="5" fill="${SK}"/>`, "En surface : bras en rond au-dessus de la tête", "« Ça va » (en surface)", "Le bateau te voit")}
-      </div><figcaption>Les signes de base, animés. Un signe se fait lentement, devant le masque de l’autre, et appelle toujours une réponse. Attention : sous l’eau, le pouce levé veut dire « on remonte », pas « ça va ».</figcaption></figure>`,
+      ${card("ok", "Pouce et index en rond", "« Ça va »", "Pouce et index forment un rond, les trois autres doigts sont dressés.", "Même signe", diver(arm(aOk) + handAt(40, 120, 0, .95, hOk, "sg-pulse", "transform-origin:0px -30px")))}
+      ${card("pasok", "Main à plat qui bascule", "« Ça ne va pas »", "Main à plat, à l’horizontale devant la poitrine, qui bascule d’un côté puis de l’autre.", "On montre où (oreille, masque…)", diver(arm(aL) + handAt(66, 154, 90, .95, hFlat(), "sg-wob", "transform-origin:0px -16px") + head3("M90 122q10-9 22 0M104 118l8 4-9 4")))}
+      ${card("monte", "Pouce vers le haut", "« On remonte »", "Poing fermé, pouce dressé vers le haut. Pas un « ça va » : sous l’eau, c’est « on remonte ».", "Même signe, puis on remonte ensemble", diver(`<g class="sg-up">${arm(aOk) + handAt(40, 120, 0, .95, hThumbUp)}</g>` + head3("M16 70l9-12 9 12M25 58v22")))}
+      ${card("descend", "Pouce vers le bas", "« On descend »", "Poing fermé devant la poitrine, pouce tendu vers le bas.", "Signe « ça va »", diver(`<g class="sg-down">${arm("M60 122L30 164L52 146") + handAt(52, 150, 180, .9, hThumbUp, "", "")}</g>` + head3("M16 128l9 12 9-12M25 140v-22")))}
+      ${card("air", "Main à plat qui passe devant la gorge", "« Je n’ai plus d’air »", "Main à plat, paume vers le bas, qui passe d’un côté à l’autre en travers de la gorge.", "Donner son détendeur de secours", diver(`${arm("M142 122L174 168L134 112")}<g class="sg-slide">${handAt(132, 108, -90, .95, hFlat(), "", "")}</g>` + arrow("M142 128H66", "sg-dash") + head3("M70 122l-8 6 8 6")))}
+      ${card("reserve", "Poing fermé sur la poitrine", "« Je suis sur la réserve »", "Poing fermé (pas ouvert), posé devant la poitrine, au centre. Les doigts restent serrés.", "On remonte, en gardant cette marge", diver(`${arm("M142 122L172 172L124 168")}<g class="sg-press">${handAt(112, 166, -80, .95, hFist, "", "")}</g>`))}
+      ${card("stop", "Main ouverte, paume en avant", "« Stop »", "Main ouverte, doigts serrés et paume en avant, bras levé : on s’arrête tout de suite.", "On s’arrête et on regarde le guide", diver(`${arm("M140 122L174 160L160 110")}<g class="sg-push" style="transform-origin:160px 90px">${handAt(160, 112, 0, .95, hFlat())}</g>`))}
+      ${card("niveau", "Main à plat, paume vers le bas", "« On reste ici »", "Main à plat, paume vers le bas, qui reste à l’horizontale et ne bouge presque pas : on garde cette profondeur.", "Signe « ça va »", diver(`<path d="M12 152H188" stroke="#ffd166" stroke-width="2" stroke-dasharray="5 6" opacity=".7"/>${arm("M140 122L174 168L152 152")}<g class="sg-level">${handAt(150, 152, -90, .95, hFlat(), "", "")}</g>`))}
+      ${card("essouffle", "Main ouverte qui s’agite devant la poitrine", "« Je suis essoufflé »", "Main ouverte, doigts écartés, qui monte et descend vite devant la poitrine.", "On s’arrête, on aide", diver(`${arm("M60 122L30 168L62 152")}<g class="sg-pant">${handAt(64, 154, 40, .9, hFlat(true), "", "")}</g>` + head3("M96 122v26M90 128l6-7 6 7M90 142l6 7 6-7")))}
+      ${card("surface", "Bras arqué au-dessus de la tête", "« Ça va » (en surface)", "En surface : un bras arqué au-dessus de la tête, la main posée dessus. Un bras qui s’agite, lui, signale une détresse.", "Le bateau te voit", diver(`${arm("M140 120L178 88L134 30")}${handAt(132, 31, -100, .8, hFlat(), "", "")}`, { bubbles: false }))}
+      </div><figcaption>Les signes de base. Touche un signe pour le voir en grand. Un signe se fait lentement, devant le masque de l’autre, et appelle toujours une réponse. Attention : sous l’eau, le pouce levé veut dire « on remonte », pas « ça va ». Les signes peuvent varier d’un club à l’autre : fais valider les tiens par ton moniteur.</figcaption></figure>`,
 
     "eq-detendeur": () => {
       const items = [
@@ -120,6 +160,14 @@
     return `<text x="${x}" y="${y}" class="d-text">${L.map((l, i) => `<tspan x="${x}" dy="${i ? 15 : 0}">${esc(l)}</tspan>`).join("")}</text>`;
   }
 
+  /* Un signe touché s'agrandit (un seul à la fois). */
+  if (typeof document !== "undefined" && !window.__sgBound) {
+    window.__sgBound = 1;
+    const tog = c => { const o = c.classList.contains("open"); document.querySelectorAll(".sg-card.open").forEach(x => { x.classList.remove("open"); x.setAttribute("aria-expanded", "false"); });
+      if (!o) { c.classList.add("open"); c.setAttribute("aria-expanded", "true"); setTimeout(() => c.scrollIntoView({ block: "nearest", behavior: "smooth" }), 30); } };
+    document.addEventListener("click", e => { const c = e.target.closest && e.target.closest(".sg-card"); if (c) tog(c); });
+    document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("sg-card")) { e.preventDefault(); tog(e.target); } });
+  }
   /* Rattachement aux cours (à la fin de l'Essentiel). */
   const add = (id, title, d) => C.extend(id, { essentiel: `<h3>${title}</h3><div data-diagram="${d}"></div>` });
   add("n1-signes", "Les signes, en mouvement", "signes-anim");

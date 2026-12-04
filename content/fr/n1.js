@@ -11,10 +11,11 @@ AA.content.module({
 <tr><td>Main à plat qui oscille</td><td>« Ça ne va pas »</td><td>On montre où (oreille, masque…)</td></tr>
 <tr><td>Pouce vers le haut</td><td>« On remonte »</td><td>Même signe, puis on remonte ensemble</td></tr>
 <tr><td>Pouce vers le bas</td><td>« On descend »</td><td>Signe « ça va »</td></tr>
-<tr><td>Main tranchant sur la gorge</td><td>« Je n’ai plus d’air »</td><td>On donne son détendeur de secours</td></tr>
-<tr><td>Poing fermé ouvert-fermé devant la poitrine</td><td>« Je suis sur la réserve »</td><td>On remonte</td></tr>
-<tr><td>Main à plat, paume vers le bas</td><td>« Stop, on reste à cette profondeur »</td><td>« Ça va »</td></tr>
-<tr><td>Poing tapé sur la poitrine / mains qui s’agitent</td><td>« Essoufflé »</td><td>On s’arrête, on aide</td></tr></table></div>
+<tr><td>Main à plat, paume vers le bas, qui passe en travers de la gorge</td><td>« Je n’ai plus d’air »</td><td>On donne son détendeur de secours</td></tr>
+<tr><td>Poing fermé posé devant la poitrine</td><td>« Je suis sur la réserve »</td><td>On remonte</td></tr>
+<tr><td>Main ouverte, paume en avant</td><td>« Stop »</td><td>On s’arrête et on regarde le guide</td></tr>
+<tr><td>Main à plat, paume vers le bas, immobile</td><td>« On reste ici » (même profondeur)</td><td>« Ça va »</td></tr>
+<tr><td>Main ouverte qui monte et descend vite devant la poitrine</td><td>« Essoufflé »</td><td>On s’arrête, on aide</td></tr></table></div>
 <div class="callout trap"><span class="eyebrow">Le pouce vers le haut</span>Il ne veut <b>pas</b> dire « ça va » sous l’eau : il veut dire <b>« on remonte »</b>. C’est la confusion la plus fréquente des débutants.</div>
 <p>En surface, le grand signe « ça va » se fait avec le bras en rond au-dessus de la tête ; le bras qui s’agite signale une <b>détresse</b>.</p>`,
   memo: [["Ça va", "Pouce et index en rond."], ["Pouce en haut", "On remonte (pas « ça va » !)."], ["Main sur la gorge", "Plus d’air."], ["Main qui oscille", "Ça ne va pas : montrer où."]],
@@ -26,7 +27,7 @@ AA.content.module({
     { q: "Main en tranchant passée sur la gorge, cela signifie…", c: ["Je suis fatigué", "Je n’ai plus d’air", "Il fait froid", "On s’arrête"], a: 1, e: "C’est le signe « panne d’air ». La réponse : donner son détendeur de secours tout de suite." },
     { q: "En surface, un plongeur agite le bras. Cela veut dire…", c: ["Tout va bien", "Détresse, il faut venir l’aider", "Il dit bonjour", "Il a froid"], a: 1, e: "Le bras qui s’agite en surface est un signal de détresse. Le grand rond au-dessus de la tête veut dire « ça va »." },
     { q: "Comment bien faire un signe sous l’eau ?", c: ["Vite, dans son dos", "Bien visible devant le masque de l’autre, puis attendre la réponse", "En tapant sur la bouteille seulement", "En criant dans le détendeur"], a: 1, e: "Un signe doit être vu et compris. On attend toujours la réponse pour être sûr." },
-    { q: "Le signe « réserve » se fait…", c: ["Poing fermé qui s’ouvre et se ferme devant la poitrine", "Pouce vers le bas", "Main sur la tête", "Deux doigts en V"], a: 0, e: "Il prévient que la réserve d’air est atteinte : la palanquée organise la remontée. (Le signe exact peut varier : vérifie au club.)" },
+    { q: "Le signe « réserve » se fait…", c: ["Poing fermé posé devant la poitrine", "Pouce vers le bas", "Main sur la tête", "Deux doigts en V"], a: 0, e: "Il prévient que la réserve d’air est atteinte : la palanquée organise la remontée. (Le signe exact peut varier : vérifie au club.)" },
     { q: "Main à plat, paume vers le bas, qui reste immobile : c’est…", c: ["« Stop, on reste à cette profondeur »", "« On descend vite »", "« Plus d’air »", "« Ça va »"], a: 0, e: "C’est le signe de stabilisation : on reste à ce niveau." }
   ]
 });

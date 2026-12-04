@@ -48,7 +48,7 @@
 
   S("n1-panne", "“I'm on reserve”", "Supervised N1 dive · 18 m · your guide watches everyone's air", null, [
     ["The guide asks for your air", "They show you the “how much?” signal. You read <b>100 bar</b> and show it with your fingers.", null, [["Your pressure gauge"]]],
-    ["50 bar: you tell them", "The needle reaches the red mark. You give the <b>“reserve”</b> signal (fist opening and closing). The guide signals “let's ascend”.", null, [["Your pressure gauge"]]],
+    ["50 bar: you tell them", "The needle reaches the red mark. You give the <b>“reserve”</b> signal (closed fist in front of the chest). The guide signals “let's ascend”.", null, [["Your pressure gauge"]]],
     ["Safety stop", "3 minutes at 5 m, all together.", null, [["Your pressure gauge"]]],
     ["Surface with air to spare", "You reach the surface with 35 bar. The reserve served what it is meant for: ascending calmly.", null, [["Your pressure gauge"]]]
   ], ["You look at your gauge <b>often</b> and answer the guide.", "Reserve reached: tell the guide right away.", "No air: signal with a <b>flat hand across the throat</b>, the guide gives you their backup regulator."], null);

@@ -39,11 +39,11 @@
     ctx: "Plongée encadrée N1 · 18 m · ton guide surveille l’air de chacun", team: 3,
     steps: [
       { t: 15, d: 18, h: "Le guide demande ton air", p: "Il te montre le signe « combien ? ». Tu lis <b>100 bar</b> et tu le montres avec les doigts.", hud: [air(100)] },
-      { t: 24, d: 16, h: "50 bar : tu préviens", p: "L’aiguille arrive au repère rouge. Tu fais le signe <b>« réserve »</b> (poing qui s’ouvre et se ferme). Le guide fait « on remonte ».", mood: "warn", hud: [air(50)] },
+      { t: 24, d: 16, h: "50 bar : tu préviens", p: "L’aiguille arrive au repère rouge. Tu fais le signe <b>« réserve »</b> (poing fermé devant la poitrine). Le guide fait « on remonte ».", mood: "warn", hud: [air(50)] },
       { t: 28, d: 5, h: "Palier de sécurité", p: "3 minutes à 5 m, tous ensemble.", hud: [air(40)] },
       { t: 31, d: 0, h: "Surface avec de l’air", p: "Tu arrives en surface avec 35 bar. La réserve a servi à ce qu’elle doit servir : remonter sereinement.", mood: "ok", hud: [air(35)] }
     ],
-    retenir: ["On regarde son manomètre <b>souvent</b> et on répond au guide.", "Réserve atteinte : on prévient le guide tout de suite.", "Plus d’air : signe <b>main en tranchant sur la gorge</b>, le guide te donne son détendeur de secours."]
+    retenir: ["On regarde son manomètre <b>souvent</b> et on répond au guide.", "Réserve atteinte : on prévient le guide tout de suite.", "Plus d’air : signe <b>main à plat qui passe en travers de la gorge</b>, le guide te donne son détendeur de secours."]
   });
 
   /* ---------- RIFAP ---------- */

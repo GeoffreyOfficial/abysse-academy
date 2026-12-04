@@ -100,32 +100,14 @@
 .tu-exnote{margin:var(--sp-2) 0 var(--sp-3)}
 /* Illustrations 2.0 : signes, matériel, faune */
 .tu-art{max-width:100%}
-.sg-grid,.fa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--sp-3)}
-.sg-card,.fa-card{display:grid;gap:4px;justify-items:center;text-align:center;padding:var(--sp-3);border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--line-soft)}
-.diagram .sg-card svg,.diagram .fa-card svg{min-width:0;width:100%;max-width:130px;height:auto;overflow:visible}
-.sg-card b,.fa-card b{font-size:var(--fs-sm)}
-.sg-how{font-size:var(--fs-xs);color:var(--muted)}
-.sg-ans{font-size:var(--fs-xs);color:var(--primary)}
+.fa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--sp-3)}
+.fa-card{display:grid;gap:4px;justify-items:center;text-align:center;padding:var(--sp-3);border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--line-soft)}
+.diagram .fa-card svg{min-width:0;width:100%;max-width:130px;height:auto;overflow:visible}
+.fa-card b{font-size:var(--fs-sm)}
 .fa-card .fa-art{width:100%;max-width:140px;height:auto}
 .fa-card span{font-size:var(--fs-xs);color:var(--muted)}
 .fa-card .chip{font-style:normal}
 .sg-grid g,.tu-art g{transform-box:view-box}
-.sg-wob{transform-origin:60px 105px;animation:sgWob 1.1s ease-in-out infinite alternate}
-.sg-up{animation:sgUp 1.6s ease-in-out infinite}
-.sg-pulse{transform-origin:60px 60px;animation:sgPulse 1.8s ease-in-out infinite}
-.sg-slide{animation:sgSlide 1s ease-in-out infinite alternate}
-.sg-a{animation:sgA 1.4s steps(1) infinite}
-.sg-b{animation:sgA 1.4s steps(1) infinite reverse;opacity:0}
-.sg-push{animation:sgPush 1.2s ease-in-out infinite alternate}
-.sg-tap{animation:sgTap .5s ease-in-out infinite alternate}
-.sg-wave{animation:sgSlide 2.4s ease-in-out infinite alternate}
-@keyframes sgWob{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
-@keyframes sgUp{0%,100%{transform:translateY(8px)}50%{transform:translateY(-6px)}}
-@keyframes sgPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-@keyframes sgSlide{from{transform:translateX(-14px)}to{transform:translateX(10px)}}
-@keyframes sgA{0%{opacity:1}50%{opacity:0}}
-@keyframes sgPush{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
-@keyframes sgTap{from{transform:translateX(0)}to{transform:translateX(-6px)}}
 .eq-flow{animation:eqFlow 1.2s linear infinite}
 @keyframes eqFlow{to{stroke-dashoffset:-30}}
 .eq-gneedle{transform-origin:130px 130px;animation:eqNeedle 7s ease-in-out infinite}
@@ -135,7 +117,6 @@
 .fa-leaf{transform-origin:center bottom;animation:faLeaf 3s ease-in-out infinite alternate}
 @keyframes faLeaf{from{transform:skewX(-4deg)}to{transform:skewX(4deg)}}
 html.reduce-motion .tu-art *{animation:none!important}
-html.reduce-motion .sg-b{opacity:0}
 @media (max-width:360px){
   .tu-step-a{grid-template-columns:36px minmax(0,1fr);padding:var(--sp-2)}
   .tu-step-a>svg{display:none}
@@ -278,3 +259,45 @@ a.tu-mod.pg-unread:hover{border-color:var(--primary)}
 .inl-ol{margin:6px 0 0;padding-left:1.4em}
 .inl-ol li{margin:6px 0;padding-left:2px}
 .tu-anc-l{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:var(--fs-sm,.9rem)}
+
+/* Signes de plongée (2.50) : cartes à deux colonnes, la carte touchée s'agrandit */
+.sg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
+@media (min-width:760px){.sg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.sg-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.sg-card{display:grid;gap:var(--sp-2);justify-items:center;align-content:start;text-align:center;padding:var(--sp-2);border-radius:var(--r-lg);background:var(--surface-2);border:1px solid var(--line-soft);cursor:pointer;min-width:0;transition:border-color .15s,transform .15s}
+@media (hover:hover){.sg-card:hover{border-color:var(--primary);transform:translateY(-2px)}}
+.sg-card:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.diagram .sg-card svg{display:block;width:100%;max-width:100%;height:auto;min-width:0;border-radius:14px}
+.sg-t{font-size:var(--fs-sm);line-height:1.25;text-wrap:balance;overflow-wrap:normal;hyphens:none;padding:0 2px 4px}
+.sg-more{display:none;gap:6px;justify-items:center;text-align:center;padding:0 var(--sp-2) var(--sp-2);max-width:34rem}
+.sg-card.open{grid-column:1/-1;border-color:var(--primary);background:var(--surface)}
+.sg-card.open svg{max-width:min(100%,320px)}
+.sg-card.open .sg-t{font-size:var(--fs-lg,1.15rem)}
+.sg-card.open .sg-more{display:grid}
+.sg-how{font-size:var(--fs-sm);color:var(--ink);line-height:1.45;text-wrap:pretty}
+.sg-ans{font-size:var(--fs-sm);font-weight:600;color:var(--primary);line-height:1.4;text-wrap:balance;padding:6px 12px;border-radius:999px;background:var(--primary-soft)}
+.sg-grid-fig svg g{transform-box:view-box}
+.sg-wob{animation:sgWob 1.3s ease-in-out infinite alternate}
+.sg-up{animation:sgUp 1.6s ease-in-out infinite}
+.sg-down{animation:sgDown 1.6s ease-in-out infinite}
+.sg-pulse{animation:sgPulse 1.8s ease-in-out infinite}
+.sg-slide{animation:sgSlide 1.5s ease-in-out infinite alternate}
+.sg-press{animation:sgPress 1.6s ease-in-out infinite}
+.sg-push{animation:sgPulse 1.4s ease-in-out infinite}
+.sg-level{animation:sgLevel 2.4s ease-in-out infinite alternate}
+.sg-pant{animation:sgPant .55s ease-in-out infinite alternate}
+.sg-dash{animation:sgDash 1.2s linear infinite}
+.sg-bub{animation:sgBub 3.2s ease-in infinite}
+.sg-wave{animation:sgWave 3s ease-in-out infinite alternate}
+@keyframes sgWob{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes sgUp{0%,100%{transform:translateY(7px)}50%{transform:translateY(-7px)}}
+@keyframes sgDown{0%,100%{transform:translateY(-6px)}50%{transform:translateY(8px)}}
+@keyframes sgPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes sgSlide{from{transform:translateX(18px)}to{transform:translateX(-14px)}}
+@keyframes sgPress{0%,100%{transform:translateX(6px)}50%{transform:translateX(0)}}
+@keyframes sgLevel{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+@keyframes sgPant{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
+@keyframes sgDash{to{stroke-dashoffset:-16}}
+@keyframes sgBub{0%{transform:translateY(8px);opacity:0}30%{opacity:1}100%{transform:translateY(-16px);opacity:0}}
+@keyframes sgWave{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@media (prefers-reduced-motion:reduce){.sg-grid-fig *{animation:none!important}}
