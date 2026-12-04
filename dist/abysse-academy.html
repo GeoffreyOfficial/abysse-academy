@@ -13440,7 +13440,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.47.0";
+  AA.VERSION = "2.47.1";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -18726,8 +18726,13 @@ AA.content.mixEN = (id, q, ch, e) => {
         <section class="card"><div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal ok">${AA.icon("save")}</span><div class="grow"><h3>${t("bk.autoT")}</h3><p class="small muted" style="margin:2px 0 0">${t("bk.autoS", { when: ago(S.savedAt) })}</p></div></div>
           <p class="xs muted" id="persist"></p></section>
 
-        <section class="card" style="margin-top:var(--sp-4)" id="drive"><div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal">${AA.icon("transfer")}</span><div class="grow"><h3>${t("bk.driveT")}</h3><p class="small muted" style="margin:2px 0 0">${t("bk.driveS")}</p></div></div>
-          <div id="drivebox" style="margin-top:var(--sp-3)"></div></section>
+        ${AA.native ? `<section class="card" style="margin-top:var(--sp-4)" id="androidbk"><div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal ok">${AA.icon("shield")}</span><div class="grow"><h3>${t("bk.andT")}</h3><p class="small muted" style="margin:2px 0 0">${t("bk.andS")}</p></div></div>
+          <ul class="small" style="margin:var(--sp-3) 0 0;padding-left:1.2em"><li>${t("bk.and1")}</li><li>${t("bk.and2")}</li><li>${t("bk.and3")}</li></ul>
+          <p class="xs muted" style="margin-bottom:0">${t("bk.andLimit")}</p></section>` : ""}
+
+        <section class="card" style="margin-top:var(--sp-4)" id="drive">${AA.native ? `<details id="drivedet"><summary class="row" style="gap:var(--sp-3);flex-wrap:nowrap;cursor:pointer"><span class="medal">${AA.icon("transfer")}</span><span class="grow"><b>${t("bk.driveAltT")}</b><span class="small muted" style="display:block">${t("bk.driveAltS")}</span></span></summary><div id="drivebox" style="margin-top:var(--sp-3)"></div></details>`
+          : `<div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal">${AA.icon("transfer")}</span><div class="grow"><h3>${t("bk.driveT")}</h3><p class="small muted" style="margin:2px 0 0">${t("bk.driveS")}</p></div></div>
+          <div id="drivebox" style="margin-top:var(--sp-3)"></div>`}</section>
 
         <section class="card" style="margin-top:var(--sp-4)"><h3>${t("bk.sendT")}</h3><p class="small muted">${t("bk.sendS")}</p>
           <div class="stack"><button class="btn block" id="sendfile">${AA.icon("share")} ${t("bk.sendFile")}</button>
@@ -18764,7 +18769,7 @@ AA.content.mixEN = (id, q, ch, e) => {
         const of = u.$("#doff"); if (of) of.onclick = () => ui.confirm(t("bk.driveOffQ"), t("bk.driveOff"), () => { AA.sync.disconnect(); drive(); });
         u.$("#cid").onchange = e => { AA.sync.setClientId(e.target.value); drive(); };
       };
-      drive(); if (!AA.backup.wired) { AA.backup.wired = true; AA.sync.on(() => { if (AA.router.name === "backup") AA.backup.redraw && AA.backup.redraw(); }); }
+      drive(); { const dd = u.$("#drivedet"); if (dd && (AA.sync.status().linked || AA.sync.status().err)) dd.open = true; } if (!AA.backup.wired) { AA.backup.wired = true; AA.sync.on(() => { if (AA.router.name === "backup") AA.backup.redraw && AA.backup.redraw(); }); }
       AA.backup.redraw = drive;
 
       /* Envoyer */
@@ -29358,8 +29363,12 @@ AA.i18n.add("fr", {
   "bk.merge": "Fusionner (recommandé)", "bk.mergeS": "Garde le meilleur des deux : rien n’est perdu.", "bk.replace": "Remplacer par la version importée",
   "bk.reading": "Lecture du lien…", "bk.badLink": "Ce lien est incomplet ou abîmé. Demande-le à nouveau.",
   "bk.snapT": "Copies de secours", "bk.snapS": "Une copie par jour (5 jours), plus une copie juste avant chaque fusion avec le Drive, import, restauration ou réinitialisation. Gardées sur cet appareil.", "bk.noSnap": "La première copie sera faite aujourd’hui.",
-  "set.installedPlay": "Appli du Play Store installée", "set.installedOther": "Appli du Play Store déjà installée", "set.installPlayS": "Tu utilises l’appli du Play Store : elle marche sans connexion. Pour ne rien perdre, connecte Google Drive dans Sauvegarde : le même fichier sert au site web, tu peux donc utiliser les deux.",
+  "set.installedPlay": "Appli du Play Store installée", "set.installedOther": "Appli du Play Store déjà installée", "set.installPlayS": "Tu utilises l’appli du Play Store : elle marche sans connexion. Ta progression est sauvegardée automatiquement par Android (Drive de ton compte Google) ; tu peux aussi la partager avec le site web via Google Drive, dans Sauvegarde.",
   "bk.snap_reset": "Avant réinitialisation", "bk.snap_sync": "Avant synchro Drive", "bk.snap_restore": "Avant restauration", "bk.snap_import": "Avant import",
+  "bk.andT": "Sauvegarde Android intégrée", "bk.andS": "Ta progression est sauvegardée automatiquement par Android dans le Drive de ton compte Google. Rien à connecter.",
+  "bk.and1": "Android sauvegarde l’appli tout seul, environ une fois par jour, quand le téléphone est branché, inactif et en Wi-Fi.", "bk.and2": "Si tu réinstalles l’appli ou changes de téléphone (même compte Google), ta progression revient à l’installation.", "bk.and3": "Vérifie que c’est activé : Réglages Android > Google > Sauvegarde.",
+  "bk.andLimit": "Limites : la restauration n’a lieu qu’à l’installation, pas sur demande, et il faut parfois attendre un jour avant la première sauvegarde. Avant de changer de téléphone ou de désinstaller, fais aussi un fichier de sauvegarde (Envoyer ci-dessous), c’est ton filet de sécurité.",
+  "bk.driveAltT": "Partager avec le site ou l’ordinateur", "bk.driveAltS": "Facultatif : Google Drive, pour retrouver ta progression sur le site web ou un autre appareil.",
   "bk.errT": "La connexion à Google a échoué", "bk.errCode": "Code d’erreur", "bk.err_cancel": "La fenêtre Google a été fermée ou refusée. Touche « Connecter » et accepte l’accès à ton Drive.", "bk.err_timeout": "Google n’a pas répondu à temps. Réessaie ; si ça recommence, redémarre l’appli.", "bk.err_network": "Pas de connexion à Internet. Réessaie quand tu es en ligne.", "bk.err_config": "Google refuse la connexion de cette appli (compte non reconnu ou appli non autorisée côté Google Cloud). Ta progression reste sur le téléphone. Envoie-moi le code ci-dessous.", "bk.err_other": "Une erreur inattendue est survenue. Envoie-moi le code ci-dessous.", "bk.err_format": "Le fichier du Drive est illisible. Rien n’a été écrasé. Exporte ta sauvegarde à la main (Envoyer) en attendant.",
   "bk.errFormat": "Le fichier du Drive est illisible. Rien n’a été écrasé. Exporte ta sauvegarde à la main (Envoyer) en attendant.", "bk.errConfig": "Google refuse la connexion depuis cette appli. Ta progression reste sur le téléphone ; utilise l’export en fichier en attendant.",
   "bk.restore": "Restaurer", "bk.restoreQ": "Revenir à cette copie ? La progression actuelle sera remplacée.",
@@ -30307,8 +30316,12 @@ AA.i18n.add("en", {
   "bk.merge": "Merge (recommended)", "bk.mergeS": "Keeps the best of both: nothing is lost.", "bk.replace": "Replace with the imported version",
   "bk.reading": "Reading the link…", "bk.badLink": "This link is incomplete or damaged. Ask for it again.",
   "bk.snapT": "Safety copies", "bk.snapS": "One copy a day (5 days), plus a copy right before each Drive merge, import, restore or reset. Kept on this device.", "bk.noSnap": "The first copy will be made today.",
-  "set.installedPlay": "Play Store app installed", "set.installedOther": "Play Store app already installed", "set.installPlayS": "You are using the Play Store app: it works offline. To lose nothing, connect Google Drive in Backup: the same file serves the website, so you can use both.",
+  "set.installedPlay": "Play Store app installed", "set.installedOther": "Play Store app already installed", "set.installPlayS": "You are using the Play Store app: it works offline. Your progress is backed up automatically by Android (your Google account’s Drive); you can also share it with the website through Google Drive, in Backup.",
   "bk.snap_reset": "Before reset", "bk.snap_sync": "Before Drive sync", "bk.snap_restore": "Before restore", "bk.snap_import": "Before import",
+  "bk.andT": "Built-in Android backup", "bk.andS": "Your progress is backed up automatically by Android to your Google account’s Drive. Nothing to connect.",
+  "bk.and1": "Android backs the app up on its own, about once a day, when the phone is charging, idle and on Wi-Fi.", "bk.and2": "If you reinstall the app or change phone (same Google account), your progress comes back at install time.", "bk.and3": "Check it is on: Android Settings > Google > Backup.",
+  "bk.andLimit": "Limits: restoring only happens at install, not on demand, and the first backup can take a day. Before changing phone or uninstalling, also make a backup file (Send below): it is your safety net.",
+  "bk.driveAltT": "Share with the website or a computer", "bk.driveAltS": "Optional: Google Drive, to find your progress on the website or another device.",
   "bk.errT": "Google sign-in failed", "bk.errCode": "Error code", "bk.err_cancel": "The Google window was closed or refused. Tap “Connect” and allow access to your Drive.", "bk.err_timeout": "Google did not answer in time. Try again; if it keeps happening, restart the app.", "bk.err_network": "No Internet connection. Try again when you are online.", "bk.err_config": "Google does not recognise this app or finds no usable account. Check that a Google account is added on the phone, then send me the code below.", "bk.err_other": "An unexpected error occurred. Send me the code below.", "bk.err_format": "The Drive file is unreadable. Nothing was overwritten. Export your backup by hand (Send) meanwhile.",
   "bk.errFormat": "The Drive file is unreadable. Nothing was overwritten. Export your backup by hand (Send) meanwhile.", "bk.errConfig": "Google refuses the sign-in from this app. Your progress stays on the phone; use the file export meanwhile.",
   "bk.restore": "Restore", "bk.restoreQ": "Go back to this copy? Your current progress will be replaced.",

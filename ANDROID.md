@@ -102,6 +102,9 @@ npx cap open android     # ouvre Android Studio
 - **Sauvegarde/partage de fichiers** : dans l'appli Android, le bouton ouvre la feuille de partage d'Android (Drive, mail…).
 
 
+## Sauvegarde automatique Android (2.47.1)
+Dans l'appli du Play Store, la sauvegarde principale est l'**Auto Backup** d'Android (`allowBackup`, `res/xml/data_extraction_rules.xml` pour Android 12+, `backup_rules.xml` pour Android 6 à 11) : il copie vers le Drive du compte Google le dossier `app_webview/` (localStorage + IndexedDB, donc la progression), caches exclus. Limites : 25 Mo max, environ une fois par jour (téléphone branché, inactif, Wi-Fi), restauration seulement à l'installation, et l'utilisateur doit avoir la sauvegarde Google activée. Non testable sans appareil : pour vérifier, `adb shell bmgr backupnow com.geoffreyofficial.abysseacademy`, puis désinstaller/réinstaller. La connexion Google Drive reste disponible mais repliée (partage avec le site/PC) ; le site et la PWA ne montrent que Drive. L'export en fichier reste le filet de sécurité.
+
 ## Sauvegarde Google Drive dans l'appli Android (2.42.0)
 L'appli du Play Store et le site (PWA) partagent **le même fichier Drive** `abysse-academy-sauvegarde.json` (droit `drive.file`, même format, fusion « le plus avancé gagne »). Dans l'appli Android, la connexion passe par Google Credential Manager (la fenêtre web de Google est refusée dans une WebView). Il faut une fois, dans **le même projet Google Cloud** que l'identifiant web (`846329946315-…`, voir `js/core/ns.js`) :
 

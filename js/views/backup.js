@@ -33,8 +33,13 @@
         <section class="card"><div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal ok">${AA.icon("save")}</span><div class="grow"><h3>${t("bk.autoT")}</h3><p class="small muted" style="margin:2px 0 0">${t("bk.autoS", { when: ago(S.savedAt) })}</p></div></div>
           <p class="xs muted" id="persist"></p></section>
 
-        <section class="card" style="margin-top:var(--sp-4)" id="drive"><div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal">${AA.icon("transfer")}</span><div class="grow"><h3>${t("bk.driveT")}</h3><p class="small muted" style="margin:2px 0 0">${t("bk.driveS")}</p></div></div>
-          <div id="drivebox" style="margin-top:var(--sp-3)"></div></section>
+        ${AA.native ? `<section class="card" style="margin-top:var(--sp-4)" id="androidbk"><div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal ok">${AA.icon("shield")}</span><div class="grow"><h3>${t("bk.andT")}</h3><p class="small muted" style="margin:2px 0 0">${t("bk.andS")}</p></div></div>
+          <ul class="small" style="margin:var(--sp-3) 0 0;padding-left:1.2em"><li>${t("bk.and1")}</li><li>${t("bk.and2")}</li><li>${t("bk.and3")}</li></ul>
+          <p class="xs muted" style="margin-bottom:0">${t("bk.andLimit")}</p></section>` : ""}
+
+        <section class="card" style="margin-top:var(--sp-4)" id="drive">${AA.native ? `<details id="drivedet"><summary class="row" style="gap:var(--sp-3);flex-wrap:nowrap;cursor:pointer"><span class="medal">${AA.icon("transfer")}</span><span class="grow"><b>${t("bk.driveAltT")}</b><span class="small muted" style="display:block">${t("bk.driveAltS")}</span></span></summary><div id="drivebox" style="margin-top:var(--sp-3)"></div></details>`
+          : `<div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal">${AA.icon("transfer")}</span><div class="grow"><h3>${t("bk.driveT")}</h3><p class="small muted" style="margin:2px 0 0">${t("bk.driveS")}</p></div></div>
+          <div id="drivebox" style="margin-top:var(--sp-3)"></div>`}</section>
 
         <section class="card" style="margin-top:var(--sp-4)"><h3>${t("bk.sendT")}</h3><p class="small muted">${t("bk.sendS")}</p>
           <div class="stack"><button class="btn block" id="sendfile">${AA.icon("share")} ${t("bk.sendFile")}</button>
@@ -71,7 +76,7 @@
         const of = u.$("#doff"); if (of) of.onclick = () => ui.confirm(t("bk.driveOffQ"), t("bk.driveOff"), () => { AA.sync.disconnect(); drive(); });
         u.$("#cid").onchange = e => { AA.sync.setClientId(e.target.value); drive(); };
       };
-      drive(); if (!AA.backup.wired) { AA.backup.wired = true; AA.sync.on(() => { if (AA.router.name === "backup") AA.backup.redraw && AA.backup.redraw(); }); }
+      drive(); { const dd = u.$("#drivedet"); if (dd && (AA.sync.status().linked || AA.sync.status().err)) dd.open = true; } if (!AA.backup.wired) { AA.backup.wired = true; AA.sync.on(() => { if (AA.router.name === "backup") AA.backup.redraw && AA.backup.redraw(); }); }
       AA.backup.redraw = drive;
 
       /* Envoyer */

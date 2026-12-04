@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sauvegarde automatique Android 6 à 11 : même contenu que data_extraction_rules.xml. -->
+<full-backup-content>
+    <include domain="root" path="app_webview"/>
+    <include domain="sharedpref" path="."/>
+    <exclude domain="root" path="app_webview/Default/Cache"/>
+    <exclude domain="root" path="app_webview/Default/Code Cache"/>
+    <exclude domain="root" path="app_webview/Default/GPUCache"/>
+    <exclude domain="root" path="app_webview/Default/DawnCache"/>
+    <exclude domain="root" path="app_webview/Default/Service Worker/CacheStorage"/>
+    <exclude domain="root" path="app_webview/Default/Service Worker/ScriptCache"/>
+    <exclude domain="root" path="app_webview/GrShaderCache"/>
+    <exclude domain="root" path="app_webview/ShaderCache"/>
+</full-backup-content>

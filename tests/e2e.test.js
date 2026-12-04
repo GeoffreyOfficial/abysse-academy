@@ -897,6 +897,19 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
           return out;
         });
         ok(ce.shown && ce.code && ce.kind === "config", "Drive : l’échec de connexion s’affiche avec son code d’erreur");
+        /* 2.47.1 : sauvegarde intégrée Android (Auto Backup) mise en avant dans l'appli Play ; Drive replié ; sur le site, Drive comme avant. */
+        const ab = await p.evaluate(async () => {
+          const n0 = AA.native, out = {}, wait = async f => { for (let i = 0; i < 30 && !f(); i++) await new Promise(r => setTimeout(r, 100)); };
+          AA.S.profile.onboarded = true;
+          AA.native = true; AA.router.go("backup", {}, true); await wait(() => document.querySelector("#drivebox"));
+          out.card = !!document.querySelector("#androidbk"); out.det = !!document.querySelector("#drivedet") && !document.querySelector("#drivedet").open; out.sendFile = !!document.querySelector("#sendfile");
+          AA.native = false; AA.router.go("home", {}, true); AA.router.go("backup", {}, true); await wait(() => document.querySelector("#drivebox"));
+          out.webCard = !!document.querySelector("#androidbk"); out.webDet = !!document.querySelector("#drivedet");
+          AA.native = n0; return out;
+        });
+        ok(ab.card && ab.det && ab.sendFile && !ab.webCard && !ab.webDet, "Sauvegarde : sur Android, carte « Sauvegarde intégrée » + Drive replié ; sur le site, Drive seul comme avant");
+        const man = fs.readFileSync(path.join(ROOT, "android/app/src/main/AndroidManifest.xml"), "utf8"), dxr = fs.readFileSync(path.join(ROOT, "android/app/src/main/res/xml/data_extraction_rules.xml"), "utf8");
+        ok(/allowBackup="true"/.test(man) && /dataExtractionRules="@xml\/data_extraction_rules"/.test(man) && /fullBackupContent="@xml\/backup_rules"/.test(man) && /<cloud-backup>[\s\S]*include domain="root" path="app_webview"/.test(dxr), "Android : Auto Backup activé, règles incluant la WebView (progression)");
         /* 2.46.1 : autorisation Drive directe (plugin DriveAuth) : jeton obtenu sans connexion Credential Manager ; un échec garde les deux erreurs. */
         const da = await p.evaluate(async () => {
           const s0 = AA.sync.possible, c0 = AA.sync.clientId, SLold = window.Capacitor, n0 = AA.native, f0 = window.fetch;
