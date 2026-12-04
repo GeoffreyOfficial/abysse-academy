@@ -380,11 +380,31 @@
     } else if (X.air <= 0) lose();
     return loss;
   }
+  /* Cinématique (2.54) : après chaque réponse, la scène passe en plein écran
+     environ 1,5 s (touche pour fermer), puis la question revient. Sautée si
+     l'écran est trop petit, en « réduire les animations », hors ambiance
+     Complète, sur ordinateur (scène déjà grande) et dans les tests auto. */
+  const cineOK = () => innerWidth < 1100 && innerHeight >= 560 && innerHeight > innerWidth * 0.9 && !reduced() && full() && (!navigator.webdriver || window.AA_CINE);
+  function cine(ok) {
+    const A = u.$("#btA"); if (!A || A.classList.contains("bx-cine") || !cineOK()) return;
+    const tr = turn(), a = ATK[tr.atk], fbB = u.$("#btFb b"), cap = ok ? (fbB ? fbB.textContent : t("gm.hit")) : atkName(X, tr.atk) + " !";
+    const ph = document.createElement("div"); ph.className = "bx-cine-ph"; ph.style.height = A.offsetHeight + "px"; A.before(ph);
+    const c = document.createElement("div"); c.className = "bx-cine-cap"; c.style.setProperty("--ac", ok ? "#46e6a0" : a.col); c.setAttribute("aria-hidden", "true");
+    c.innerHTML = `<b>${esc(cap)}</b><small>${AA.L("Touche pour continuer", "Tap to continue")}</small>`;
+    A.append(c); A.classList.add("bx-cine");
+    let tm;
+    const end = () => { clearTimeout(tm); A.removeEventListener("click", end); document.removeEventListener("keydown", key, true); c.remove(); A.classList.remove("bx-cine"); ph.remove(); };
+    const key = e => { if (e.key === "Escape") end(); };
+    A.addEventListener("click", end); document.addEventListener("keydown", key, true);
+    tm = setTimeout(end, 1500);
+    X.cineEnd = end;
+  }
   function after(ok) {
     if (!X.done && X.hp > 0 && X.air > 0) {
       const fb = u.$("#btFb"); if (!fb) return;
       fb.insertAdjacentHTML("beforeend", `<button class="btn block" id="btNext">${t("gm.next")} ${AA.icon("next")}</button>`);
       const nb = u.$("#btNext"); nb.onclick = next; nb.focus({ preventScroll: true });
+      cine(ok);
       if (innerWidth < 1100) later(() => { if (nb.isConnected) nb.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" }); }, 750);
       if (ok) later(() => { if (X && X.picked != null && !X.done && u.$("#btNext")) next(); }, 2600);
     }
@@ -438,14 +458,14 @@
   }
 
   function next() {
-    if (!X || X.done) return; clearT();
+    if (!X || X.done) return; clearT(); if (X.cineEnd) { X.cineEnd(); X.cineEnd = null; }
     hud(); checkPhase();
     if (X.hp <= 0) return win();
     if (X.air <= 0) return lose();
     X.i++; X.picked = null; makeTurn(X); X.left = turn().time; X.grace = (X.grace > 0 ? X.grace : 0) + 1100;
     const box = u.$("#btQbox"); if (!box) return AA.router.refresh();
     box.innerHTML = qPanel(); bindQ(); telegraph();
-    if (innerWidth < 1100 && u.$("#btA")) window.scrollTo({ top: Math.max(0, u.$("#btA").offsetTop - 60), behavior: reduced() ? "auto" : "smooth" });
+    if (innerWidth < 1100 && u.$("#btA")) window.scrollTo({ top: Math.max(0, (u.$("#btQbox") || u.$("#btA")).getBoundingClientRect().top + scrollY - u.$("#btA").offsetHeight - 12), behavior: reduced() ? "auto" : "smooth" });
   }
   function checkPhase() {
     const k = X.hp / X.def.hp, ph = k <= 1 / 3 ? 3 : k <= 2 / 3 ? 2 : 1;
@@ -582,6 +602,7 @@
       if (X.hp <= 0 || X.air <= 0) { end(X.hp <= 0); return render(el, def); }
       if (X.picked != null) { X.i++; X.picked = null; makeTurn(X); X.left = turn().time; X.grace = 900; }
       el.innerHTML = `<div class="bt-wrap fight bx-wrap">${arena(def)}<div class="bt-qbox" id="btQbox">${qPanel()}</div></div>`;
+      if (innerWidth < 1100 && !X.shown) { X.shown = 1; const top = () => window.scrollTo(0, 0); top(); requestAnimationFrame(top); setTimeout(top, 160); }
       hud(); markDepth(); bindQ(); ticking();
       if (X.fresh) { X.fresh = false; const A = u.$("#btA", el); if (A && !reduced()) { A.classList.add("enter"); setTimeout(() => A.classList.remove("enter"), 1400); } fx.sfx.alarm(); fx.buzz && fx.buzz([80, 60, 80]); setTimeout(() => { if (X && !X.done && X.i === 0) telegraph(); }, reduced() ? 300 : 2300); }
       else { X.grace = Math.max(X.grace, 700); telegraph(); }

@@ -750,6 +750,34 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(!!(await p.$(".bt-res.lost")) && /zéro|air/i.test(await p.textContent(".bt-res.lost")), "boss : air épuisé = défaite expliquée");
         await ctx.close(); }
     }],
+    ["Boss sur téléphone : scène visible et cinématique (2.54)", async () => {
+      for (const [w, h] of [[360, 640], [390, 844], [412, 915], [320, 568], [844, 390]]) {
+        const { ctx, p } = await newPage(b, w, h, true); await ctx.addInitScript(() => { window.AA_CINE = 1; }); await p.goto(URL); await seed(p);
+        await p.evaluate(() => { const S = AA.S; S.unlockAll = true; AA.content.inWorld("n2").forEach(m => { S.read[m.id] = { e: AA.u.today(), x: 1 }; }); S.story["boss-n2"] = { done: AA.u.today(), node: "q1" }; AA.store.save(true); });
+        await p.goto(URL + "#/boss/n2"); await p.waitForSelector("#btGo"); await p.click("#btGo"); await p.waitForSelector("#bxMano");
+        await p.evaluate(() => { AA.games.bossFight().grace = 1e9; });
+        const vis = () => p.evaluate(() => { const a = document.querySelector("#btA").getBoundingClientRect(); return a.top >= -1 && a.bottom > 60 && a.top < innerHeight / 2 && a.bottom <= innerHeight; });
+        ok(await vis(), `${w}x${h} : la scène du boss est visible pendant la question`);
+        await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await p.waitForTimeout(200);
+        ok(await vis(), `${w}x${h} : et le reste en bas de page (scène collée)`);
+        ok(await p.evaluate(() => { const c = document.querySelector(".bt-c"), a = document.querySelector("#btA").getBoundingClientRect(); return !!c && c.getBoundingClientRect().bottom > a.bottom; }), `${w}x${h} : les réponses restent accessibles sous la scène`);
+        await p.evaluate(() => { const X = AA.games.bossFight(), q = X.qs[X.i]; [...document.querySelectorAll(".bt-c")].find(x => +x.dataset.ci === q.a)?.click(); });
+        const cine = await p.waitForFunction(() => document.querySelector("#btA.bx-cine"), null, { timeout: 900 }).then(() => true, () => false);
+        const full = h >= 560 && h > w * 0.9;
+        ok(cine === full, `${w}x${h} : cinématique ${full ? "lancée" : "sautée (écran trop petit)"}`);
+        if (cine) { ok(await p.evaluate(() => { const r = document.querySelector("#btA").getBoundingClientRect(); return r.width >= innerWidth - 1 && r.height >= innerHeight - 1; }), `${w}x${h} : cinématique plein écran`);
+          await p.mouse.click(Math.round(w / 2), Math.round(h / 2));
+          ok(await p.waitForFunction(() => !document.querySelector(".bx-cine") && !document.querySelector(".bx-cine-ph"), null, { timeout: 1000 }).then(() => true, () => false), `${w}x${h} : un toucher ferme la cinématique`); }
+        ok(await p.waitForSelector("#btNext", { timeout: 3000 }).then(() => true, () => false), `${w}x${h} : « Suivant » disponible après la cinématique`);
+        await ctx.close(); }
+      { const { ctx, p } = await newPage(b, 390, 844, true); await ctx.addInitScript(() => { window.AA_CINE = 1; }); await p.goto(URL); await seed(p); await p.emulateMedia({ reducedMotion: "reduce" });
+        await p.evaluate(() => { const S = AA.S; S.unlockAll = true; AA.content.inWorld("n2").forEach(m => { S.read[m.id] = { e: AA.u.today(), x: 1 }; }); S.story["boss-n2"] = { done: AA.u.today(), node: "q1" }; AA.store.save(true); document.documentElement.classList.add("reduce-motion"); });
+        await p.goto(URL + "#/boss/n2"); await p.waitForSelector("#btGo"); await p.click("#btGo"); await p.waitForSelector("#bxMano");
+        await p.evaluate(() => { const X = AA.games.bossFight(); X.grace = 1e9; const q = X.qs[X.i]; [...document.querySelectorAll(".bt-c")].find(x => +x.dataset.ci === q.a)?.click(); });
+        await p.waitForSelector("#btNext", { timeout: 3000 });
+        ok(!(await p.$(".bx-cine")), "réduire les animations : pas de cinématique, le combat reste jouable");
+        await ctx.close(); }
+    }],
     ["Combats et aventures épiques (2.10)", async () => {
       { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
         await p.evaluate(() => { AA.S.unlockAll = false; delete AA.S.story["boss-n2"]; AA.store.save(true); });
