@@ -121,9 +121,10 @@
   const correctOf = q => q.type === "order" && Array.isArray(q.steps) ? q.steps.map(g => Array.isArray(g) ? g.join(" + ") : g).join(" → ")
     : q.type === "multi" && Array.isArray(q.opts) ? (q.ok || []).map(i => q.opts[i]).join(" + ") : (q.c || [])[q.a];
   /* cible : { type: "lesson", m, tab } ou { type: "question", q, given, mode } (given = réponse donnée, en texte brut) */
-  AA.report = target => {
+  AA.report = (target, opt) => {
+    opt = opt || {};
     const isQ = target.type === "question" || target.type === "step", KINDS = isQ ? KINDS_Q : KINDS_L;
-    const o = { kind: "wrong" };
+    const o = { kind: opt.kind || "wrong", note: opt.note || "" };
     let label = "", ref = "", text = "", world = "", gen = "", extra = {};
     if (target.type === "step") {
       const m = C.byId[target.m] || null; world = m ? m.world : target.world || ""; ref = target.ref; label = target.label || t("rep.onS", { s: "" });
@@ -138,9 +139,9 @@
       extra = { qid: q.gen ? "" : q.id || "", q: q.q, given: target.given == null ? "" : String(target.given), correct: String(good == null ? "" : good), course: m ? m.title : "", mod: q.m || "", mode: target.mode || "", lang: lang() };
     } else {
       const m = C.byId[target.m]; world = m.world; ref = m.id + (target.tab ? "/" + target.tab : ""); label = t("rep.onL", { m: m.title, tab: t("lesson.tab." + (target.tab || "essentiel")) });
-      text = m.title; extra = { course: m.title, mod: m.id, lang: lang() };
+      text = m.title; extra = { course: m.title, mod: m.id, lang: lang(), quote: target.quote || "", sec: target.sec || "" };
     }
-    const body = () => `<p class="eyebrow">${t("rep.title")}</p><h3>${u.esc(label)}</h3>
+    const body = () => `<p class="eyebrow">${t("rep.title")}</p><h3>${u.esc(label)}</h3>${target.quote ? `<blockquote class="rep-quote"><span class="xs muted">${t("rep.quote")}${target.sec ? " · " + u.esc(target.sec) : ""}</span><br>${u.esc(target.quote.slice(0, 300))}</blockquote>` : ""}
       <p class="small muted" style="margin:0">${t("rep.why")}</p>
       <div class="chips-wrap rep-kinds">${KINDS.map(k => `<button class="chip ${o.kind === k ? "on" : ""}" data-rk="${k}" aria-pressed="${o.kind === k}">${t("rep.k." + k)}</button>`).join("")}</div>
       <div class="field"><label for="repn">${t("rep.noteQ")}</label><textarea class="input" id="repn" rows="3" maxlength="1500" placeholder="${t("rep.notePh")}">${u.esc(o.note || "")}</textarea></div>
@@ -151,7 +152,8 @@
       u.$("#repok").onclick = () => {
         const S = AA.S; S.reports = S.reports || [];
         const r = Object.assign({ id: Date.now().toString(36), d: u.today(), v: AA.VERSION, kind: o.kind, type: target.type, ref, world, file: extra.fileHint || fileOf(world, gen), label, text, note: u.$("#repn").value.trim(), status: "new" }, extra);
-        S.reports.push(r); AA.store.save(); fx().sfx.up();
+        r.h = hashOf(r); if (opt.replace) S.reports = S.reports.filter(x => x.id !== opt.replace);
+        S.reports.push(r); AA.store.save(); fx().sfx.up(); if (opt.replace) AA.router.refresh();
         u.$("#repbody").innerHTML = `<div class="rep-done center" role="status"><div class="rep-done-ic">${AA.icon("check")}</div><h3>${t("rep.okT")}</h3><p class="muted">${t("rep.okQ")}</p>
           <button class="btn block" id="repnow">${AA.icon("share")} ${t("rep.sendNow")}</button>
           <button class="btn ghost block" id="replater">${t("rep.later")}</button><p class="small" id="repmsg2" role="status"></p></div>`;
@@ -165,6 +167,47 @@
 
   const pending = () => (AA.S.reports || []).filter(r => r.status !== "sent");
   const handledIn = r => r.qid && AA.REPORT.handled && AA.REPORT.handled[r.qid];
+  /* Contenu actuel de la partie signalée (pour détecter qu'elle a changé depuis le signalement). */
+  const hs = x => { let h = 5381; for (let i = 0; i < x.length; i++) h = ((h << 5) + h + x.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  const currentOf = r => {
+    const ref = String(r.ref || ""), sm = ref.match(/^story:([^:]+):(.+)$/), cm = ref.match(/^scen:([^:]+):(\d+)$/);
+    if (r.qid) return C.qById[r.qid];
+    if (sm) { const st = C.storyById[sm[1]]; return st && st.nodes[sm[2]]; }
+    if (cm) { const sc = C.scenById[cm[1]]; return sc && sc.steps[+cm[2]]; }
+    if (r.type === "lesson") { const m = C.byId[r.mod || ref.split("/")[0]]; if (!m) return null; const c = Object.assign({}, m); delete c.quiz; return c; }
+    return null;
+  };
+  const hashOf = r => { try { const c = currentOf(r); return c ? hs(JSON.stringify(c)) : ""; } catch (e) { return ""; } };
+  const changed = r => !!r.h && !!hashOf(r) && hashOf(r) !== r.h;
+  AA.reportsChanged = () => (AA.S.reports || []).filter(changed);
+  const targetOf = r => {
+    if (r.qid && C.qById[r.qid]) return { type: "question", q: C.qById[r.qid], mode: r.mode, given: r.given };
+    if (r.type === "lesson") { const p = String(r.ref).split("/"); if (C.byId[p[0]]) return { type: "lesson", m: p[0], tab: p[1], quote: r.quote, sec: r.sec }; }
+    return null;
+  };
+  const curHtml = r => { const q = r.qid && C.qById[r.qid]; return q ? `<details class="small"><summary>${t("rep.cur")}</summary><p style="margin:4px 0">${u.esc(q.q)}</p>${(q.c || []).map((c, i) => `<div>${i === q.a ? "✓" : "·"} ${u.esc(c)}</div>`).join("")}<p class="muted" style="margin:4px 0">${u.esc(q.e || "")}</p></details>` : ""; };
+  /* Cours : sélectionner un passage (sélection native, même sur plusieurs écrans) → bouton « Signaler ce passage ». */
+  AA.reportSelection = (body, mid, tab) => {
+    let btn = null, last = null;
+    const hide = () => { if (btn) { btn.remove(); btn = null; } };
+    const nrm = x => String(x || "").replace(/\s+/g, " ").trim();
+    const secOf = n => { const e = n && (n.nodeType === 1 ? n : n.parentElement); let best = ""; if (!e) return best; Array.from(body.querySelectorAll("h2,h3")).forEach(h => { if (h.contains(e) || (h.compareDocumentPosition(e) & 4)) best = nrm(h.textContent); }); return best.slice(0, 80); };
+    const onSel = () => {
+      if (!body.isConnected) { document.removeEventListener("selectionchange", onSel); hide(); return; }
+      const g = window.getSelection(), q = g && !g.isCollapsed ? nrm(g.toString()) : "";
+      if (q.length < 8 || !body.contains(g.anchorNode)) { hide(); return; }
+      last = { quote: q.slice(0, 300), sec: secOf(g.anchorNode) };
+      if (!btn) {
+        btn = document.createElement("button"); btn.className = "btn rep-sel"; btn.innerHTML = AA.icon("flag") + " " + t("rep.selBtn");
+        btn.addEventListener("pointerdown", e => e.preventDefault());
+        btn.onclick = () => { const l = last; hide(); try { window.getSelection().removeAllRanges(); } catch (e) {} AA.report({ type: "lesson", m: mid, tab, quote: l.quote, sec: l.sec }); };
+        document.body.appendChild(btn);
+      }
+    };
+    document.addEventListener("selectionchange", onSel);
+  };
+  const checkChanged = () => { const l = (AA.S.reports || []).filter(r => !r.upd && changed(r)); if (!l.length) return; l.forEach(r => { r.upd = true; }); AA.store.save(); fx().toast(t("rep.updT"), t("rep.updS", { n: l.length }), "flag", () => AA.router.go("reports")); };
+  setTimeout(checkChanged, 5000);
   /* Version allégée d'un signalement : juste de quoi retrouver la question (scripts/signalement.js lit « ref » / « qid »).
      Le texte de l'écran (200 car. max) n'est joint que si la référence seule ne suffit pas (écran, question générée). */
   const compact = r => {
@@ -174,6 +217,7 @@
     if (r.given) c.given = String(r.given).slice(0, 200);
     if (r.lang) c.lang = r.lang;
     if (r.mode) c.mode = r.mode;
+    if (r.quote) { c.quote = String(r.quote).slice(0, 300); if (r.sec) c.sec = String(r.sec).slice(0, 80); }
     if (!r.qid && r.type !== "lesson" && r.text) c.text = String(r.text).slice(0, 200);
     return c;
   };
@@ -211,13 +255,13 @@
     tab: "profile", depth: 3,
     render(el) {
       const S = AA.S, list = S.reports || [], todo = pending();
-      const stat = r => handledIn(r) ? `<span class="chip good">${t("rep.st.fixed", { v: handledIn(r) })}</span>` : r.status === "sent" ? `<span class="chip">${t("rep.st.sent")}</span>` : `<span class="chip warn">${t("rep.st.new")}</span>`;
+      const stat = r => changed(r) ? `<span class="chip warn">${t("rep.upd")}</span>` : handledIn(r) ? `<span class="chip good">${t("rep.st.fixed", { v: handledIn(r) })}</span>` : r.status === "sent" ? `<span class="chip">${t("rep.st.sent")}</span>` : `<span class="chip warn">${t("rep.st.new")}</span>`;
       el.innerHTML = `${ui.head(t("rep.list"), "profile", AA.helpBtn("reports"))}
         <p class="muted">${t("rep.listS")}</p>
         ${list.length ? `<div class="row" style="margin:var(--sp-3) 0">${todo.length ? `<button class="btn" id="repsend">${AA.icon("share")} ${t("rep.sendN", { n: todo.length })}</button>` : ""}<button class="btn ghost" id="repx">${AA.icon("download")} ${t("rep.export")}</button><button class="btn ghost" id="repc">${AA.icon("note")} ${t("rep.copy")}</button></div><p class="small" id="repmsg" role="status"></p>
         <div class="stack">${list.slice().reverse().map(r => `<section class="card rep-item"><div class="row between"><span class="chip">${t("rep.k." + r.kind)}</span><span class="xs muted">${u.fmtDate ? u.fmtDate(r.d) : r.d}</span></div>
-          <b>${u.esc(r.label)}</b>${r.note ? `<p class="small" style="margin:0">${u.esc(r.note)}</p>` : ""}<p class="xs muted mono" style="margin:0">${u.esc(r.ref)}</p>
-          <div class="row between">${stat(r)}<span class="row">${r.type === "lesson" ? `<a class="btn ghost sm" href="#/lesson/${u.esc(r.ref)}">${t("rep.open")}</a>` : ""}<button class="btn ghost sm danger" data-rdel="${r.id}">${t("rep.del")}</button></span></div></section>`).join("")}</div>
+          <b>${u.esc(r.label)}</b>${r.note ? `<p class="small" style="margin:0">${u.esc(r.note)}</p>` : ""}${r.quote ? `<blockquote class="rep-quote">${u.esc(r.quote)}</blockquote>` : ""}<p class="xs muted mono" style="margin:0">${u.esc(r.ref)}</p>${curHtml(r)}
+          <div class="row between">${stat(r)}<span class="row">${r.type === "lesson" ? `<a class="btn ghost sm" href="#/lesson/${u.esc(r.ref)}">${t("rep.open")}</a>` : ""}${targetOf(r) ? `<button class="btn ghost sm" data-rupd="${r.id}">${t("rep.edit")}</button>` : ""}<button class="btn ghost sm danger" data-rdel="${r.id}">${t("rep.del")}</button></span></div></section>`).join("")}</div>
         <button class="btn ghost block" id="repall" style="margin-top:var(--sp-4)">${t("rep.clear")}</button>`
         : ui.empty("flag", t("rep.noneT"), t("rep.noneS"))}`;
       const msg = s => { const m = u.$("#repmsg"); if (m) m.textContent = s; };
@@ -227,6 +271,7 @@
         const txt = "Signalements Abysse Academy\n\n" + exportText(list);
         try { await navigator.clipboard.writeText(txt); msg(t("rep.copiedOk")); } catch (e) { msg(t("club.copyFail")); }
       };
+      u.$$("[data-rupd]", el).forEach(b => b.onclick = () => { const r = list.find(x => x.id === b.dataset.rupd), tg = r && targetOf(r); if (tg) AA.report(tg, { kind: r.kind, note: r.note, replace: r.id }); });
       u.$$("[data-rdel]", el).forEach(b => b.onclick = () => { S.reports = list.filter(r => r.id !== b.dataset.rdel); AA.store.save(); AA.router.refresh(); });
       const all = u.$("#repall"); if (all) all.onclick = () => ui.confirm(t("rep.clearQ"), t("rep.clear"), () => { S.reports = []; AA.store.save(); AA.router.refresh(); });
     }

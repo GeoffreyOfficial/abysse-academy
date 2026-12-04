@@ -102,6 +102,7 @@
     const hs = u.$$(".prose h3", body);
     u.$$("[data-toc]", el).forEach(b => b.onclick = () => { const h = hs[+b.dataset.toc]; if (h) h.scrollIntoView({ behavior: AA.a11y.reduced() ? "auto" : "smooth", block: "start" }); });
     u.$$("[data-rep]", el).forEach(b => b.onclick = () => AA.report({ type: "lesson", m: m.id, tab: b.dataset.rep }));
+    { const rb = u.$("[data-rep]", el); if (AA.reportSelection) AA.reportSelection(body, m.id, rb ? rb.dataset.rep : "essentiel"); }
     if (!AA.a11y.reduced() && "IntersectionObserver" in window) {
       const items = u.$$(".prose > *, .diagram, .memo > div, .example-card", body);
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });

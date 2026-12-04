@@ -467,7 +467,7 @@ AA.i18n.add("fr", {
   "rep.btn": "Signaler", "rep.title": "Signaler un problème", "rep.onQ": "Une question · {m}", "rep.onL": "{m} · {tab}",
   "rep.k.wrong": "C’est faux", "rep.k.unclear": "Pas clair", "rep.k.source": "Source à vérifier", "rep.k.typo": "Faute ou coquille", "rep.k.idea": "Idée",
   "rep.noteQ": "Explique en quelques mots (facultatif)", "rep.notePh": "Ex. : mon moniteur dit plutôt… / je ne comprends pas pourquoi…",
-  "rep.sentAuto": "Envoyé automatiquement, merci !", "rep.queued": "Pas de réseau : ton signalement partira tout seul dès que tu seras connecté.", "rep.send": "Enregistrer le signalement", "rep.where": "Gardé sur ton téléphone. Tu l’envoies quand tu veux depuis Profil › Mes signalements.",
+  "rep.updT": "Une partie signalée a changé", "rep.updS": "{n} signalement(s) à relire : la partie concernée a été mise à jour.", "rep.upd": "Mis à jour", "rep.selBtn": "Signaler ce passage", "rep.quote": "Passage", "rep.edit": "Modifier", "rep.cur": "Voir la version actuelle", "rep.sentAuto": "Envoyé automatiquement, merci !", "rep.queued": "Pas de réseau : ton signalement partira tout seul dès que tu seras connecté.", "rep.send": "Enregistrer le signalement", "rep.where": "Gardé sur ton téléphone. Tu l’envoies quand tu veux depuis Profil › Mes signalements.",
   "rep.okT": "Merci, c’est noté !", "rep.okS": "{n} signalement(s) en attente. Touche ici pour les envoyer.",
   "rep.list": "Mes signalements", "rep.listS": "Exporte le fichier et envoie-le : chaque signalement indique le texte exact à corriger, puis la mise à jour arrive dans l’appli.",
   "rep.export": "Exporter le fichier", "rep.copy": "Copier ou partager", "rep.open": "Ouvrir le cours", "rep.del": "Supprimer", "rep.clear": "Tout effacer",

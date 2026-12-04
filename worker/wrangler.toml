@@ -1,8 +1,13 @@
 name = "abysse-signalements"
-main = "index.js"
+main = "index.mjs"
 compatibility_date = "2026-12-01"
 
 [vars]
 REPO = "geoffreyofficial/abysse-academy"
 # Origines autorisées : PWA GitHub Pages + application Android (Capacitor).
+LIMIT_PER_HOUR = "40"
 ORIGINS = "https://geoffreyofficial.github.io,https://localhost,capacitor://localhost"
+
+[[kv_namespaces]]
+binding = "REPORTS"
+id = "À_REMPLIR_apres_wrangler_kv_namespace_create"

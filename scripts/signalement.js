@@ -19,6 +19,13 @@ vm.runInContext("AA.content.build()", sb);
 const C = sb.AA.content;
 const args = process.argv.slice(2);
 let reports = [];
+if (args[0] === "--issues") {   /* Synthèse : issues ouvertes « signalement », les plus signalées d'abord (nécessite gh). */
+  const out = require("child_process").execFileSync("gh", ["api", "-X", "GET", "repos/geoffreyofficial/abysse-academy/issues", "-f", "labels=signalement", "-f", "state=open", "-f", "per_page=100", "--paginate", "--jq", ".[] | [.number, .title, .labels[].name] | @json"], { encoding: "utf8" });
+  const rows = out.split("\n").filter(Boolean).map(l => JSON.parse(l)).map(a => ({ n: a[0], title: a[1], c: +((a[1].match(/\((\d+)\)$/) || [])[1] || 1), kinds: a.slice(2).filter(x => x.startsWith("motif:")).map(x => x.slice(6)) })).sort((x, y) => y.c - x.c);
+  console.log(rows.length + " élément(s) signalé(s), " + rows.reduce((s, r) => s + r.c, 0) + " signalement(s)\n");
+  rows.forEach(r => console.log("#" + r.n + "  ×" + r.c + "  " + r.title.replace(/\s*\(\d+\)$/, "") + "  " + r.kinds.join(",")));
+  process.exit(0);
+}
 if (args[0] === "--id") reports = args.slice(1).map(id => ({ qid: id, ref: id, kind: "?" }));
 else {
   const raw = fs.readFileSync(args[0] || 0, "utf8");

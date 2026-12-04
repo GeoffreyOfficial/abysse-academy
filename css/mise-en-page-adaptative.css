@@ -568,6 +568,8 @@ button.dq,a.dq{width:100%;border:0;background:none;color:inherit;font:inherit;te
 /* Signalements, sources, validation */
 .rep-btn{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-sm);color:var(--muted)} .rep-btn svg{width:15px;height:15px}
 .rep-btn:hover{color:var(--accent)}
+.rep-sel{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--safe-b,0px) + 84px);z-index:90;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.rep-quote{margin:var(--sp-2) 0;padding:6px 10px;border-left:3px solid var(--accent);font-size:var(--fs-sm);overflow-wrap:anywhere}
 .chips-wrap{display:flex;flex-wrap:wrap;gap:6px} .chip.on{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
 .rep-item{display:grid;gap:6px}
 details.sources{margin-top:var(--sp-5);padding:10px 14px;border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--line-soft)}

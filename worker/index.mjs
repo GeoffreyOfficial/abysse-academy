@@ -1,0 +1,59 @@
+/* Cloudflare Worker : reçoit les signalements de l'appli et les range dans GitHub, UNE issue par question/cours/écran.
+   Un nouveau signalement sur un élément déjà signalé s'ajoute en commentaire de l'issue existante (compteur « (N) » dans le titre,
+   issue rouverte si elle avait été fermée). Étiquettes : signalement, motif:<kind>, type:<type>.
+   Secrets : GITHUB_TOKEN (fine-grained, Issues lecture/écriture sur le seul dépôt). KV : REPORTS (correspondance élément → issue,
+   anti-doublon, limite de débit). Variables : REPO, ORIGINS, LIMIT_PER_HOUR (défaut 40). */
+const MAX_REPORTS = 20, MAX_BODY = 40000;
+const clip = (v, n) => String(v == null ? "" : v).slice(0, n);
+/* Neutralise les @mentions et les blocs de code pour qu'un signalement ne notifie personne. */
+const safe = s => s.replace(/@/g, "@​").replace(/```/g, "'''");
+
+const bodyOf = r => safe(["- Motif : " + clip(r.kind, 20), "- Référence : `" + clip(r.qid || r.ref, 80) + "` (" + clip(r.type, 12) + ")",
+  "- Version : " + clip(r.v, 12) + ", langue " + clip(r.lang, 4) + (r.mode ? ", mode " + clip(r.mode, 20) : "") + ", le " + clip(r.d, 10),
+  r.given ? "- Réponse donnée : " + clip(r.given, 200) : "", r.sec ? "- Section : " + clip(r.sec, 80) : "", r.quote ? "- Passage :\n> " + clip(r.quote, 300).replace(/\n/g, "\n> ") : "",
+  r.note ? "- Remarque : " + clip(r.note, 1500) : "", r.text ? "\n> " + clip(r.text, 200).replace(/\n/g, "\n> ") : ""].filter(Boolean).join("\n"));
+
+export default {
+  async fetch(req, env) {
+    const origin = req.headers.get("Origin") || "";
+    const allowed = (env.ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean);
+    const cors = { "Access-Control-Allow-Origin": allowed.includes(origin) ? origin : (allowed[0] || ""), "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Vary": "Origin" };
+    const out = (code, msg) => new Response(msg, { status: code, headers: cors });
+    if (req.method === "OPTIONS") return out(204, null);
+    if (req.method !== "POST") return out(405, "POST only");
+    if (allowed.length && !allowed.includes(origin)) return out(403, "origin");
+    const raw = await req.text();
+    if (raw.length > MAX_BODY) return out(413, "too large");
+    let j; try { j = JSON.parse(raw); } catch (e) { return out(400, "json"); }
+    if (!j || j.app !== "abysse-academy" || !Array.isArray(j.reports) || !j.reports.length) return out(400, "format");
+    const list = j.reports.slice(0, MAX_REPORTS);
+    /* Limite de débit : N signalements par heure et par adresse (compteur en KV). */
+    const ip = req.headers.get("CF-Connecting-IP") || "?", bucket = Math.floor(Date.now() / 3600000), rk = "rl:" + ip + ":" + bucket;
+    const used = parseInt(await env.REPORTS.get(rk) || "0", 10), limit = parseInt(env.LIMIT_PER_HOUR || "40", 10);
+    if (used + list.length > limit) return out(429, "rate");
+    await env.REPORTS.put(rk, String(used + list.length), { expirationTtl: 7200 });
+    const gh = (path, method, body) => fetch("https://api.github.com/repos/" + env.REPO + path, {
+      method, headers: { Authorization: "Bearer " + env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "abysse-signalements", "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    for (const r of list) {
+      const id = clip(r.qid || r.ref, 80), kind = clip(r.kind, 20), rid = clip(r.id, 40);
+      if (!id || !rid) continue;
+      if (await env.REPORTS.get("seen:" + rid)) continue;               /* renvoi du même signalement : ignoré */
+      const key = "el:" + id, known = await env.REPORTS.get(key);
+      let issue = known ? JSON.parse(known) : null, res;
+      if (issue) {
+        res = await gh("/issues/" + issue.n + "/comments", "POST", { body: bodyOf(r) });
+        if (!res.ok) return out(502, "github " + res.status);
+        issue.c++;
+        res = await gh("/issues/" + issue.n, "PATCH", { state: "open", title: safe("[" + clip(r.type, 12) + "] " + id + " (" + issue.c + ")") });
+        if (!res.ok) return out(502, "github " + res.status);
+      } else {
+        res = await gh("/issues", "POST", { title: safe("[" + clip(r.type, 12) + "] " + id + " (1)"), body: bodyOf(r), labels: ["signalement", "motif:" + kind, "type:" + clip(r.type, 12)] });
+        if (!res.ok) return out(502, "github " + res.status);
+        issue = { n: (await res.json()).number, c: 1 };
+      }
+      await env.REPORTS.put(key, JSON.stringify(issue));
+      await env.REPORTS.put("seen:" + rid, "1", { expirationTtl: 604800 });
+    }
+    return out(200, "ok");
+  }
+};
