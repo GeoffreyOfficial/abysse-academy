@@ -5,7 +5,7 @@
     perfect: ["Flawless", "100 % on a topic"], combo5: ["Combo ×5", "5 correct answers in a row"], combo10: ["Combo ×10", "10 correct answers in a row"],
     half: ["Mid-depth", "5 N2 courses passed at 50 % or more"], bottom: ["Touched the bottom", "All N2 courses passed at 50 % or more"],
     gold: ["Golden Abyss", "All N2 courses passed at 100 %"], exam: ["Ready for the written exam", "15/20 on a mock exam"],
-    examfull: ["Full test", "Finish a full exam"], apnee: ["Breath-hold diver", "8 correct answers in the breath-hold challenge"],
+    examfull: ["Full test", "Finish a full exam"], apnee: ["Sprinter", "8 correct answers in the 60-second challenge"],
     rescue: ["Rescuer", "Rescue 10 mistakes"], daily: ["Ritual", "Finish a daily dive"], daily5: ["Pro routine", "5 daily dives"],
     flash: ["Elephant memory", "Review 50 flashcards"], scen: ["Good reflex", "Pass all the scenarios"], sim: ["Clean dive", "Simulator: a dive with no alert"],
     table: ["My table", "Enter 5 lines of your table"], duel: ["Duellist", "Play a duel"], pa20: ["Autonomous", "“Diving autonomously (PA20)” course passed at 80 %"],

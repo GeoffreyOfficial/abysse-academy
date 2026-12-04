@@ -215,6 +215,10 @@
     /* 2.16 : notes fusionnées une par une ; la plus récente (t) gagne, suppressions comprises. */
     r.nb = Object.assign({}, o.nb || {}); Object.entries(n.nb || {}).forEach(([id, v]) => { const x = r.nb[id]; if (!x || (v && (v.t || 0) >= (x.t || 0))) r.nb[id] = v; });
     r.nbMig = max(o.nbMig, n.nbMig);
+    /* 2.55 : disciplines étudiées (réunion des deux copies) et niveau de chacune. */
+    const ua = (o.univers || {}).actifs || ["bouteille"], ub = (n.univers || {}).actifs || ["bouteille"];
+    r.univers = { actifs: Array.from(new Set(ua.concat(ub))), courant: (n.univers || {}).courant || "bouteille" };
+    r.profile = Object.assign({}, r.profile, { lvs: Object.assign({}, (o.profile || {}).lvs || {}, (n.profile || {}).lvs || {}) });
     return migrate(r);
   };
 

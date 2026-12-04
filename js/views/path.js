@@ -11,7 +11,7 @@
   const P = () => AA.path;
   const MODES = ["learn", "review", "skip"];
   const MODE_IC = { learn: "book", review: "refresh", skip: "next" };
-  const LV_IC = { none: "sparkle", bapteme: "wave", n1: "hand", n2: "dive", n3: "compass", n4: "users", e1: "teach", e2: "trophy" };
+  const LV_IC = { none: "sparkle", bapteme: "wave", n1: "hand", n2: "dive", n3: "compass", n4: "users", e1: "teach", e2: "trophy", "a-none": "sparkle", "a-init": "wave", a1: "lungs", a2: "dive", a3: "compass", a4: "trophy" };
   const worldsWithContent = () => C.worlds.filter(w => !w.soon && C.inWorld(w.id).length);
 
   /* Choix du niveau : cartes, avec RIFAP / Nitrox en plus. Utilisé à l'accueil et ici. */
@@ -19,8 +19,9 @@
   /* 1.6 : 8 tranches plus précises ; une ancienne valeur (20…) tombe dans sa tranche. */
   const DVN = ["path.dvN0", "path.dvN1", "path.dvN2", "path.dvN3", "path.dvN4", "path.dvN5", "path.dvN6", "path.dvN7"], DVS = ["path.dvS0", "path.dvS1", "path.dvS2", "path.dvS3", "path.dvS4", "path.dvS5", "path.dvS6", "path.dvS7"];
   PV.divesSeg = cur => { const D = P().DIVES, sel = D.filter(n => n <= (cur || 0)).pop() || 0;
-    return `<div class="divegrid" role="group" aria-label="${t("path.dives")}">${D.map((n, i) => `<button class="divebtn" data-dives="${n}" aria-pressed="${sel === n}"><b>${t(DVN[i])}</b><span class="xs">${t(DVS[i])}</span></button>`).join("")}</div>
-      <p class="xs muted divehint">${AA.icon("info")} ${t("path.divesHint")}</p>`; };
+    const ap = P().univers === "apnee";
+    return `<div class="divegrid" role="group" aria-label="${t(ap ? "un.dives" : "path.dives")}">${D.map((n, i) => `<button class="divebtn" data-dives="${n}" aria-pressed="${sel === n}"><b>${t(DVN[i])}</b><span class="xs">${t(DVS[i])}</span></button>`).join("")}</div>
+      <p class="xs muted divehint">${AA.icon("info")} ${t(ap ? "un.divesHint" : "path.divesHint")}</p>`; };
   PV.modeSeg = (wid, cur) => `<div class="seg pmode" role="group" aria-label="${t("path.modeQ")}">${MODES.map(m => `<button data-mode="${m}" data-w="${wid}" aria-pressed="${cur === m}">${AA.icon(MODE_IC[m])} ${t("path.m." + m)}</button>`).join("")}</div>`;
 
   AA.view("parcours", {
@@ -79,7 +80,7 @@
   };
   /* Changer de niveau déclaré : les mondes couverts passent en révision (jamais l'inverse). */
   PV.levelSheet = () => {
-    const S = AA.S, o = { lv: S.profile.level || "none", rifap: !!(S.certs || {}).rifap, nitrox: !!(S.certs || {}).nitrox };
+    const S = AA.S, o = { lv: S.profile.level || "none", rifap: !!(S.certs || {})[P().rescueWorld()], nitrox: !!(S.certs || {}).nitrox };
     const body = () => `<p class="eyebrow">${t("path.level")}</p><h3>${t("onb.levelQ")}</h3>${AA.levelGuide ? AA.levelGuide.button("lv") : ""}${PV.levelCards(o.lv)}${PV.extras(o)}
       <button class="btn block" id="lvok" style="margin-top:var(--sp-4)">${t("path.apply")}</button><p class="xs muted center">${t("path.applyS")}</p>`;
     const close = ui.sheet(`<div id="lvbody" class="stack">${body()}</div>`, t("path.level"));
@@ -90,7 +91,8 @@
     };
     wire();
   };
-  PV.extras = o => `<p class="eyebrow" style="margin-top:var(--sp-3)">${t("onb.extraQ")}</p>
+  PV.extras = o => P().univers === "apnee" ? `<p class="eyebrow" style="margin-top:var(--sp-3)">${t("onb.extraQ")}</p>
+    <label class="setting"><span class="grow"><b>RIFAA</b><span>${t("un.rifaaS")}</span></span><span class="switch"><input type="checkbox" data-x="rifap" ${o.rifap ? "checked" : ""}><i></i></span></label>` : `<p class="eyebrow" style="margin-top:var(--sp-3)">${t("onb.extraQ")}</p>
     <label class="setting"><span class="grow"><b>RIFAP</b><span>${t("onb.rifapS")}</span></span><span class="switch"><input type="checkbox" data-x="rifap" ${o.rifap ? "checked" : ""}><i></i></span></label>
     <label class="setting"><span class="grow"><b>Nitrox</b><span>${t("onb.nitroxS")}</span></span><span class="switch"><input type="checkbox" data-x="nitrox" ${o.nitrox ? "checked" : ""}><i></i></span></label>`;
   PV.wireExtras = (o, again) => u.$$("[data-x]").forEach(i => i.onchange = () => { o[i.dataset.x] = i.checked; if (again) again(); });

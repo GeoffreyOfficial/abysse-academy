@@ -16,37 +16,64 @@
   const S = () => AA.S;
   const P = (AA.path = {});
 
-  /* Niveaux déclarables et mondes qu'ils couvrent. */
-  P.LEVELS = [
-    { id: "none", worlds: [], goal: "decouverte" },
-    { id: "bapteme", worlds: ["decouverte"], goal: "n1" },
-    { id: "n1", worlds: ["decouverte", "n1"], goal: "n2" },
-    { id: "n2", worlds: ["decouverte", "n1", "n2"], goal: "n3" },
-    { id: "n3", worlds: ["decouverte", "n1", "n2", "n3"], goal: "n4" },
-    { id: "n4", worlds: ["decouverte", "n1", "n2", "n3", "n4"], goal: "e2" },
-    { id: "e1", worlds: ["decouverte", "n1", "n2", "rifap", "e1"], goal: "n3" },
-    { id: "e2", worlds: ["decouverte", "n1", "n2", "rifap", "n3", "e1", "n4", "e2"], goal: "e2" }
-  ];
+  /* Niveaux déclarables et mondes qu'ils couvrent, par discipline (2.55 : bouteille et apnée).
+     P.LEVELS et P.MAIN sont des tableaux vivants : P.use(discipline) les remplit en place. */
+  const SETS = {
+    bouteille: {
+      levels: [
+        { id: "none", worlds: [], goal: "decouverte" },
+        { id: "bapteme", worlds: ["decouverte"], goal: "n1" },
+        { id: "n1", worlds: ["decouverte", "n1"], goal: "n2" },
+        { id: "n2", worlds: ["decouverte", "n1", "n2"], goal: "n3" },
+        { id: "n3", worlds: ["decouverte", "n1", "n2", "n3"], goal: "n4" },
+        { id: "n4", worlds: ["decouverte", "n1", "n2", "n3", "n4"], goal: "e2" },
+        { id: "e1", worlds: ["decouverte", "n1", "n2", "rifap", "e1"], goal: "n3" },
+        { id: "e2", worlds: ["decouverte", "n1", "n2", "rifap", "n3", "e1", "n4", "e2"], goal: "e2" }
+      ],
+      main: ["decouverte", "n1", "n2", "rifap", "n3", "e1", "n4", "e2"], goal: "n2"
+    },
+    apnee: {
+      levels: [
+        { id: "a-none", worlds: [], goal: "ap-init" },
+        { id: "a-init", worlds: ["ap-init"], goal: "ap-a1" },
+        { id: "a1", worlds: ["ap-init", "ap-a1"], goal: "ap-a2" },
+        { id: "a2", worlds: ["ap-init", "ap-a1", "ap-a2"], goal: "ap-a3" },
+        { id: "a3", worlds: ["ap-init", "ap-a1", "ap-a2", "ap-a3"], goal: "ap-a4" },
+        { id: "a4", worlds: ["ap-init", "ap-a1", "ap-a2", "ap-a3", "ap-a4"], goal: "ap-a4" }
+      ],
+      main: ["ap-init", "ap-a1", "ap-a2", "ap-rifaa", "ap-a3", "ap-a4"], goal: "ap-a1"
+    }
+  };
+  P.SETS = SETS;
+  P.LEVELS = SETS.bouteille.levels.slice();
+  /* Monde de secours de la discipline : RIFAP (bouteille) ou RIFAA (apnée). */
+  P.rescueWorld = () => (P.univers === "apnee" ? "ap-rifaa" : "rifap");
+  /* Remplit P.LEVELS et P.MAIN en place pour la discipline donnée. */
+  P.use = id => {
+    const x = SETS[id] || SETS.bouteille;
+    P.LEVELS.splice(0, P.LEVELS.length, ...x.levels); P.MAIN.splice(0, P.MAIN.length, ...x.main);
+    P.defaultGoal = x.goal; P.univers = SETS[id] ? id : "bouteille";
+  };
   P.DIVES = [0, 1, 10, 25, 50, 100, 250, 500]; /* 1.6 : borne basse de chaque tranche (plongées en milieu naturel) */
   P.level = () => P.LEVELS.find(l => l.id === S().profile.level) || null;
   P.mode = wid => (S().path || {})[wid] || "learn";
   P.certified = wid => !!(S().certs || {})[wid];
   P.active = wid => P.mode(wid) !== "skip";
   /* Expérience : un plongeur confirmé reçoit plus de questions « Approfondir ». */
-  P.expert = () => { const p = S().profile, lv = P.level(); return (p.dives || 0) >= 100 || (lv && ["n3", "n4", "e1", "e2"].includes(lv.id)); };
+  P.expert = () => { const p = S().profile, lv = P.level(); return (p.dives || 0) >= 100 || (lv && ["n3", "n4", "e1", "e2", "a3", "a4"].includes(lv.id)); };
   P.rank = () => { const lv = P.level(); return lv ? P.LEVELS.indexOf(lv) : 0; };
 
   /* Applique un niveau déclaré : mondes couverts en révision (ou passés), objectif conseillé. */
   P.applyLevel = (id, opts = {}) => {
     const s = S(), lv = P.LEVELS.find(l => l.id === id) || P.LEVELS[0];
     s.profile.level = lv.id; s.certs = s.certs || {}; s.path = s.path || {};
-    const extra = (opts.rifap ? ["rifap"] : []).concat(opts.nitrox ? ["nitrox"] : []);
+    const extra = (opts.rifap ? [P.rescueWorld()] : []).concat(opts.nitrox && P.univers === "bouteille" ? ["nitrox"] : []);
     lv.worlds.concat(extra).forEach(w => { if (!s.certs[w]) s.certs[w] = u.today(); if (!s.path[w] || s.path[w] === "learn") s.path[w] = opts.skipKnown ? "skip" : "review"; });
     if (!opts.keepGoal) s.profile.goal = P.suggestGoal();
   };
   /* Objectif conseillé : le premier monde de la ligne principale non obtenu. */
-  P.MAIN = ["decouverte", "n1", "n2", "rifap", "n3", "e1", "n4", "e2"];
-  P.suggestGoal = () => P.MAIN.find(w => !P.certified(w) && P.mode(w) !== "skip") || "e2";
+  P.MAIN = SETS.bouteille.main.slice(); P.defaultGoal = "n2"; P.univers = "bouteille";
+  P.suggestGoal = () => P.MAIN.find(w => !P.certified(w) && P.mode(w) !== "skip") || P.MAIN[P.MAIN.length - 1];
   P.setMode = (wid, mode) => { const s = S(); s.path = s.path || {}; s.path[wid] = mode; if (mode !== "skip" && s.profile.goal === wid && P.certified(wid)) s.profile.goal = P.suggestGoal(); };
   P.certify = (wid, mode) => { const s = S(); s.certs = s.certs || {}; s.certs[wid] = u.today(); P.setMode(wid, mode || "review"); if (s.profile.goal === wid) s.profile.goal = P.suggestGoal(); };
   P.uncertify = wid => { const s = S(); if (s.certs) delete s.certs[wid]; if (P.mode(wid) !== "learn") s.path[wid] = "learn"; };
@@ -55,9 +82,9 @@
   /* Modes conseillés pour un niveau, sans rien écrire (accueil). */
   P.defaults = (id, opts = {}) => {
     const lv = P.LEVELS.find(l => l.id === id) || P.LEVELS[0];
-    const cov = lv.worlds.concat(opts.rifap ? ["rifap"] : [], opts.nitrox ? ["nitrox"] : []);
+    const cov = lv.worlds.concat(opts.rifap ? [P.rescueWorld()] : [], opts.nitrox && P.univers === "bouteille" ? ["nitrox"] : []);
     const modes = {}; C.worlds.forEach(w => { modes[w.id] = cov.includes(w.id) ? (opts.skipKnown ? "skip" : "review") : "learn"; });
-    const goal = !cov.includes(lv.goal) ? lv.goal : P.MAIN.find(w => !cov.includes(w)) || "e2";
+    const goal = !cov.includes(lv.goal) ? lv.goal : P.MAIN.find(w => !cov.includes(w)) || P.MAIN[P.MAIN.length - 1];
     return { modes, cov, goal };
   };
   /* Une ligne qui résume le parcours (profil, tuile). */

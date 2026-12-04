@@ -8,7 +8,8 @@ const clip = (v, n) => String(v == null ? "" : v).slice(0, n);
 /* Neutralise les @mentions et les blocs de code pour qu'un signalement ne notifie personne. */
 const safe = s => s.replace(/@/g, "@​").replace(/```/g, "'''");
 
-const bodyOf = r => safe(["- Motif : " + clip(r.kind, 20), "- Référence : `" + clip(r.qid || r.ref, 80) + "` (" + clip(r.type, 12) + ")",
+const univOf = r => (r.univers === "apnee" ? "apnee" : "bouteille");
+const bodyOf = r => safe(["- Discipline : " + (univOf(r) === "apnee" ? "apnée" : "plongée bouteille"), "- Motif : " + clip(r.kind, 20), "- Référence : `" + clip(r.qid || r.ref, 80) + "` (" + clip(r.type, 12) + ")",
   "- Version : " + clip(r.v, 12) + ", langue " + clip(r.lang, 4) + (r.mode ? ", mode " + clip(r.mode, 20) : "") + ", le " + clip(r.d, 10),
   r.given ? "- Réponse donnée : " + clip(r.given, 200) : "", r.sec ? "- Section : " + clip(r.sec, 80) : "", r.quote ? "- Passage :\n> " + clip(r.quote, 300).replace(/\n/g, "\n> ") : "",
   r.note ? "- Remarque : " + clip(r.note, 1500) : "", r.text ? "\n> " + clip(r.text, 200).replace(/\n/g, "\n> ") : ""].filter(Boolean).join("\n"));
@@ -47,7 +48,7 @@ export default {
         res = await gh("/issues/" + issue.n, "PATCH", { state: "open", title: safe("[" + clip(r.type, 12) + "] " + id + " (" + issue.c + ")") });
         if (!res.ok) return out(502, "github " + res.status);
       } else {
-        res = await gh("/issues", "POST", { title: safe("[" + clip(r.type, 12) + "] " + id + " (1)"), body: bodyOf(r), labels: ["signalement", "motif:" + kind, "type:" + clip(r.type, 12)] });
+        res = await gh("/issues", "POST", { title: safe("[" + clip(r.type, 12) + "] " + id + " (1)"), body: bodyOf(r), labels: ["signalement", "motif:" + kind, "type:" + clip(r.type, 12), "discipline:" + univOf(r)] });
         if (!res.ok) return out(502, "github " + res.status);
         issue = { n: (await res.json()).number, c: 1 };
       }

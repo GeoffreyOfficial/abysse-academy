@@ -10,6 +10,7 @@
   ui.applyTheme = () => {
     const p = AA.S.profile, th = AA.THEMES.find(x => x.id === p.theme) || AA.THEMES[0];
     document.documentElement.dataset.aaTheme = th.id;
+    if (AA.univers) document.documentElement.dataset.aaUnivers = AA.univers.current();
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = th.meta;
   };
 

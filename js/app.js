@@ -29,12 +29,13 @@
     if (AA.S.profile.lang !== lang.id) { AA.S.profile.lang = lang.id; }
     AA.content.build();
     AA.content.retrans();
+    AA.univers.start();
     AA.ui.applyTheme();
     AA.a11y.apply();
     AA.fx.initBubbles();
     AA.router.start();
     AA.game.checkBadges();
-    AA.store.loadAsync().then(changed => { AA.S.profile.lang = AA.i18n.lang; if (changed) { AA.ui.applyTheme(); AA.a11y.apply(); AA.router.refresh(); } AA.sync.init(); });
+    AA.store.loadAsync().then(changed => { AA.S.profile.lang = AA.i18n.lang; if (changed) { AA.univers.resync(); AA.ui.applyTheme(); AA.a11y.apply(); AA.router.refresh(); } AA.sync.init(); });
     AA.pwa.init();
     AA.maj && AA.maj.init();
     /* Indicateur hors ligne discret. */

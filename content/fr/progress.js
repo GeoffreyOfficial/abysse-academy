@@ -14,7 +14,7 @@ AA.content.addBadges([
   { id: "gold", icon: "star", name: "Abysse dorée", desc: "Tous les cours N2 réussis à 100 %", test: { k: "worldStars", w: "n2", min: 3, n: "all" } },
   { id: "exam", icon: "exam", name: "Prêt pour l’écrit", desc: "15/20 à un examen blanc", test: { k: "exam", min: 15 } },
   { id: "examfull", icon: "timer", name: "Épreuve complète", desc: "Finir un examen complet", test: { k: "exam", full: true } },
-  { id: "apnee", icon: "timer", name: "Apnéiste", desc: "8 bonnes réponses au défi apnée", test: { k: "apnee", n: 8 } },
+  { id: "apnee", icon: "timer", name: "Sprinter", desc: "8 bonnes réponses au défi 60 s", test: { k: "apnee", n: 8 } },
   { id: "rescue", icon: "buoy", name: "Sauveteur", desc: "Repêcher 10 erreurs", test: { k: "rescued", n: 10 } },
   { id: "daily", icon: "sun", name: "Rituel", desc: "Finir une plongée du jour", test: { k: "daily", n: 1 } },
   { id: "daily5", icon: "sun", name: "Routine de pro", desc: "5 plongées du jour", test: { k: "daily", n: 5 } },
@@ -67,7 +67,7 @@ AA.content.addDailyQuests([
   { id: "ok15", t: "Donner 15 bonnes réponses", test: { k: "day", f: "ok", n: 15 } },
   { id: "flash10", t: "Réviser 10 flashcards", test: { k: "day", f: "flash", n: 10 } },
   { id: "scen", t: "Jouer un scénario d’accident", test: { k: "day", f: "scen", n: 1 } },
-  { id: "apnee5", t: "Défi apnée : 5 bonnes réponses", test: { k: "day", f: "apnee", n: 5 } },
+  { id: "apnee5", t: "Défi 60 s : 5 bonnes réponses", test: { k: "day", f: "apnee", n: 5 } },
   { id: "read", t: "Lire ou relire un cours", test: { k: "day", f: "read", n: 1 } },
   { id: "keep", t: "Réviser un thème « À réviser » ou ton plus ancien", test: { k: "keepToday" } }
 ]);

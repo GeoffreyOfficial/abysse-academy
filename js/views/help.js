@@ -115,7 +115,8 @@
   const KINDS_L = ["wrong", "unclear", "source", "typo", "idea", "other"];
   /* Fichier(s) à corriger : le cours de base, et son complément « deep-* » (1.5) s'il existe. */
   const DEEP = { n3: "deep-n3", n4: "deep-n4", e2: "deep-n4", nitrox: "deep-n4", rifap: "deep-rifap-e1", e1: "deep-rifap-e1", n1: "deep-rifap-e1", decouverte: "deep-rifap-e1" };
-  const fileOf = (world, gen) => gen ? "content/fr/generators*.js ou deep-*.js (générateur " + gen + ")" : "content/fr/" + ({ nitrox: "n4", e2: "n4" }[world] || world) + ".js" + (DEEP[world] ? " + content/fr/" + DEEP[world] + ".js" : "");
+  const APN = { "ap-init": "apnee-init", "ap-a1": "apnee-a1", "ap-a2": "apnee-a2", "ap-rifaa": "apnee-rifaa", "ap-a3": "apnee-a3", "ap-a4": "apnee-a4" };
+  const fileOf = (world, gen) => APN[world] ? "content/fr/apnee/" + APN[world] + ".js" + (gen ? " (générateur " + gen + ")" : "") : gen ? "content/fr/generators*.js ou deep-*.js (générateur " + gen + ")" : "content/fr/" + ({ nitrox: "n4", e2: "n4" }[world] || world) + ".js" + (DEEP[world] ? " + content/fr/" + DEEP[world] + ".js" : "");
   const lang = () => (AA.i18n && AA.i18n.lang) || "fr";
   /* Bonne réponse en texte, quel que soit le type de question. */
   const correctOf = q => q.type === "order" && Array.isArray(q.steps) ? q.steps.map(g => Array.isArray(g) ? g.join(" + ") : g).join(" → ")
@@ -151,7 +152,7 @@
       u.$$("#repbody [data-rk]").forEach(b => b.onclick = () => { o.note = u.$("#repn").value; o.kind = b.dataset.rk; u.$("#repbody").innerHTML = body(); wire(); });
       u.$("#repok").onclick = () => {
         const S = AA.S; S.reports = S.reports || [];
-        const r = Object.assign({ id: Date.now().toString(36), d: u.today(), v: AA.VERSION, kind: o.kind, type: target.type, ref, world, file: extra.fileHint || fileOf(world, gen), label, text, note: u.$("#repn").value.trim(), status: "new" }, extra);
+        const r = Object.assign({ id: Date.now().toString(36), d: u.today(), v: AA.VERSION, kind: o.kind, type: target.type, ref, world, file: extra.fileHint || fileOf(world, gen), label, text, note: u.$("#repn").value.trim(), status: "new", univers: (world && AA.univers) ? AA.univers.ofWorld(world) : (AA.univers ? AA.univers.current() : "bouteille") }, extra);
         r.h = hashOf(r); if (opt.replace) S.reports = S.reports.filter(x => x.id !== opt.replace);
         S.reports.push(r); AA.store.save(); fx().sfx.up(); if (opt.replace) AA.router.refresh();
         u.$("#repbody").innerHTML = `<div class="rep-done center" role="status"><div class="rep-done-ic">${AA.icon("check")}</div><h3>${t("rep.okT")}</h3><p class="muted">${t("rep.okQ")}</p>
@@ -213,6 +214,7 @@
   const compact = r => {
     const c = { id: r.id, d: r.d, v: r.v, kind: r.kind, type: r.type, ref: r.ref };
     if (r.qid) c.qid = r.qid;
+    if (r.univers && r.univers !== "bouteille") c.univers = r.univers;
     if (r.note) c.note = r.note;
     if (r.given) c.given = String(r.given).slice(0, 200);
     if (r.lang) c.lang = r.lang;

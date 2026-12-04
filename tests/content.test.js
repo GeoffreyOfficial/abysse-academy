@@ -444,7 +444,7 @@ used.forEach(k => ok(AA.i18n.raw(k) != null, `texte « ${k} » manquant dans loc
 /* 2.43.4 : le texte « Pour aller plus loin » de l'onglet Approfondir parle du bon niveau (FR et EN). */
 section("Introduction de l’Approfondir selon le niveau");
 {
-  const LV = { decouverte: /Découverte|Discovery/, n1: /\bN1\b/, n2: /\bN2\b/, rifap: /RIFAP/, nitrox: /Nitrox/, n3: /\bN3\b/, e1: /\bE1\b/, n4: /\bN4\b/, e2: /\bE2\b/ };
+  const LV = { decouverte: /Découverte|Discovery/, n1: /\bN1\b/, n2: /\bN2\b/, rifap: /RIFAP/, nitrox: /Nitrox/, n3: /\bN3\b/, e1: /\bE1\b/, n4: /\bN4\b/, e2: /\bE2\b/, "ap-init": /Initiation|Initiation/, "ap-a1": /\bA1\b/, "ap-a2": /\bA2\b/, "ap-rifaa": /RIFAA/, "ap-a3": /\bA3\b/, "ap-a4": /\bA4\b/ };
   const SELF = { decouverte: 0, n1: 1, n2: 2, n3: 3, n4: 4 };
   const lang0 = AA.i18n.lang;
   ["fr", "en"].forEach(lg => {

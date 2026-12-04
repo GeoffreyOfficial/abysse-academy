@@ -4885,6 +4885,67 @@ mark{color:var(--ink)}
 /* Pastille neutre dans une étape du parcours : « .spot .info span » la rendait grise (4,25:1 en thème Abysse) */
 .spot .info span.chip:not(.ok):not(.warn):not(.gold):not(.pri):not(.bad){color:var(--ink-2)}
 
+/* css/univers.css */
+/* =====================================================================
+   Abysse Academy · disciplines (2.55)
+   L'apnée garde la structure et les jetons de chaque thème ; elle change
+   la couleur principale (azur) et la lumière du fond. Les couleurs de
+   monde réutilisent celles déjà vérifiées (contrastes) de chaque thème.
+   ===================================================================== */
+[data-aa-univers="apnee"][data-aa-theme="abysse"]{--primary:#8DBBFF;--primary-ink:#06203F;--primary-soft:rgba(141,187,255,.16);--glow:0 0 24px rgba(141,187,255,.25);--bg-grad:radial-gradient(120% 60% at 50% -10%,#123F6B 0%,#0A2748 38%,#050E1A 78%)}
+[data-aa-univers="apnee"][data-aa-theme="corail"]{--primary:#9CC3FF;--primary-ink:#06203F;--primary-soft:rgba(156,195,255,.16);--glow:0 0 24px rgba(156,195,255,.25)}
+[data-aa-univers="apnee"][data-aa-theme="minuit"]{--primary:#9BBBFF;--primary-ink:#06121A;--primary-soft:rgba(155,187,255,.14)}
+[data-aa-univers="apnee"][data-aa-theme="contraste"]{--primary:#7FB5FF;--primary-ink:#000;--primary-soft:rgba(127,181,255,.2)}
+[data-aa-univers="apnee"][data-aa-theme="lagon"]{--primary:#1A55C7;--primary-ink:#fff;--primary-soft:rgba(26,85,199,.1);--glow:0 0 20px rgba(26,85,199,.16)}
+[data-aa-univers="apnee"][data-aa-theme="nacre"]{--primary:#234FA0;--primary-ink:#fff;--primary-soft:rgba(35,79,160,.1)}
+
+/* ---------- En-tête : icône de la discipline en cours + menu ---------- */
+#topbar .pill.uni{padding:0;width:34px;justify-content:center;color:var(--primary);border-color:color-mix(in srgb,var(--primary) 55%,var(--line))}
+#topbar .pill.uni svg{width:18px;height:18px}
+#topbar .pill.uni[aria-expanded="true"]{background:var(--primary-soft)}
+@media (max-width:380px){
+  #topbar .pill.net:not(.off){display:none}
+  #topbar .pill{padding:0 8px;gap:4px}
+  #topbar .pill.uni{padding:0}
+}
+.uni-menu{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 54px);right:10px;left:auto;width:min(310px,calc(100vw - 20px));background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:8px;display:grid;gap:4px}
+.uni-menu .uni-item,.uni-menu .uni-more{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px;border-radius:var(--r-md);background:transparent;border:1px solid transparent;color:var(--ink);font:inherit;cursor:pointer;text-decoration:none}
+.uni-menu .uni-item .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);flex:none}
+.uni-menu .uni-item[data-u="bouteille"] .ic{background:rgba(62,230,216,.14);color:var(--world-n2)}
+.uni-menu .uni-item[data-u="apnee"] .ic{background:rgba(141,187,255,.16);color:var(--world-n3)}
+.uni-menu .uni-item[aria-current="true"]{border-color:var(--primary);background:var(--primary-soft)}
+.uni-menu .uni-item b{display:block}
+.uni-menu .uni-item span.sub{display:block;font-size:var(--fs-xs);color:var(--muted)}
+.uni-menu .uni-more{color:var(--ink-2);font-size:var(--fs-sm);border-top:1px solid var(--line-soft);border-radius:0 0 var(--r-md) var(--r-md);margin-top:2px}
+.uni-menu .uni-item:focus-visible,.uni-menu .uni-more:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.uni-menu .tick{margin-left:auto;color:var(--primary)}
+
+/* ---------- Profil : Mes disciplines ---------- */
+.uni-card{display:grid;gap:var(--sp-3);margin-top:var(--sp-4)}
+.uni-card h3{margin:0}
+.uni-row{display:grid;gap:var(--sp-2);padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-2)}
+.uni-row.cur{border-color:var(--primary);background:var(--primary-soft)}
+.uni-row.off{opacity:.92}
+.uni-row .top{display:flex;align-items:center;gap:var(--sp-3)}
+.uni-row .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+.uni-row[data-u="bouteille"] .ic{background:rgba(62,230,216,.14);color:var(--world-n2)}
+.uni-row[data-u="apnee"] .ic{background:rgba(141,187,255,.16);color:var(--world-n3)}
+.uni-row .acts{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.uni-new{display:grid;gap:var(--sp-2);margin-top:var(--sp-4);border-color:var(--primary)}
+.uni-new .row{align-items:center}
+
+/* ---------- Premier lancement : choix des disciplines ---------- */
+.choicecards.unicards button[data-uni="apnee"] .ic{color:var(--world-n3)}
+
+/* ---------- Transition : petit plongeon ---------- */
+.uni-wipe{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#123F6B,#071C34);transform:translateY(100%);animation:uniIn .3s var(--ease) forwards}
+.uni-wipe[data-u="bouteille"]{background:linear-gradient(180deg,#0E3A57,#050E1A)}
+.uni-wipe.out{animation:uniOut .45s var(--ease) forwards}
+.uni-wipe i{position:absolute;bottom:-20px;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.6);animation:uniUp 1s ease-out forwards}
+.uni-wipe i:nth-child(1){left:18%} .uni-wipe i:nth-child(2){left:36%;animation-delay:.05s;width:9px;height:9px} .uni-wipe i:nth-child(3){left:55%;animation-delay:.1s} .uni-wipe i:nth-child(4){left:72%;animation-delay:.03s;width:10px;height:10px} .uni-wipe i:nth-child(5){left:86%;animation-delay:.08s}
+@keyframes uniIn{to{transform:translateY(0)}} @keyframes uniOut{from{transform:translateY(0)}to{transform:translateY(-100%)}} @keyframes uniUp{to{transform:translateY(-110vh)}}
+@media (prefers-reduced-motion:reduce){.uni-wipe{display:none}}
+
 /* css/safari.css */
 /* =====================================================================
    Abysse Academy · ajustements Safari / iPhone (2.45.1)
@@ -9127,7 +9188,7 @@ AA.content.trans("e2-incidents", {
   });
   O("dailyQuests", {
     daily: { t: "Finish today's dive" }, ans20: { t: "Answer 20 questions" }, ok15: { t: "Give 15 correct answers" }, flash10: { t: "Review 10 flashcards" },
-    scen: { t: "Play an accident scenario" }, apnee5: { t: "Breath-hold challenge: 5 correct answers" }, read: { t: "Read or re-read a course" },
+    scen: { t: "Play an accident scenario" }, apnee5: { t: "60-second challenge: 5 correct answers" }, read: { t: "Read or re-read a course" },
     keep: { t: "Review a “To review” topic or your oldest one" }, "dq-five": { t: "Do a “5 minutes” session" }
   });
 })();
@@ -9245,7 +9306,7 @@ AA.content.trans("e2-incidents", {
     perfect: ["Flawless", "100 % on a topic"], combo5: ["Combo ×5", "5 correct answers in a row"], combo10: ["Combo ×10", "10 correct answers in a row"],
     half: ["Mid-depth", "5 N2 courses passed at 50 % or more"], bottom: ["Touched the bottom", "All N2 courses passed at 50 % or more"],
     gold: ["Golden Abyss", "All N2 courses passed at 100 %"], exam: ["Ready for the written exam", "15/20 on a mock exam"],
-    examfull: ["Full test", "Finish a full exam"], apnee: ["Breath-hold diver", "8 correct answers in the breath-hold challenge"],
+    examfull: ["Full test", "Finish a full exam"], apnee: ["Sprinter", "8 correct answers in the 60-second challenge"],
     rescue: ["Rescuer", "Rescue 10 mistakes"], daily: ["Ritual", "Finish a daily dive"], daily5: ["Pro routine", "5 daily dives"],
     flash: ["Elephant memory", "Review 50 flashcards"], scen: ["Good reflex", "Pass all the scenarios"], sim: ["Clean dive", "Simulator: a dive with no alert"],
     table: ["My table", "Enter 5 lines of your table"], duel: ["Duellist", "Play a duel"], pa20: ["Autonomous", "“Diving autonomously (PA20)” course passed at 80 %"],
@@ -10605,7 +10666,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     exam: { t: "The mock exam", goL: "Quick exam", html: `<p>A timed test <b>with no correction during the test</b>, like the real day, on the world you are aiming for. At the end you get a mark out of 20 and a breakdown by theme.</p><p>The exact format of your exam must be confirmed with your instructor.</p>` },
     doubt: { t: "Doubts", goL: "Practise", html: `<p>During a quiz, tap <b>“I'm not sure”</b> (or long-press an answer) when you are not certain. Even if you answer correctly, the question will come back: a lucky right answer is not knowledge.</p>` },
     calcs: { t: "The calculation room", goL: "Practise", html: `<p>Calculations <b>drawn at random</b> every time (pressures, volumes, air autonomy, partial pressures…): never the same numbers twice. Each correction explains the method step by step.</p>` },
-    apnee: { t: "The breath-hold challenge", goL: "Take the challenge", html: `<p>60 seconds to answer as many questions correctly as you can. Each mistake costs you 5 seconds of air.</p>` },
+    apnee: { t: "The 60-second challenge", goL: "Take the challenge", html: `<p>60 seconds to answer as many questions correctly as you can. Each mistake costs you 5 seconds of air.</p>` },
     duel: { t: "The duel", goL: "Start a duel", html: `<p>Two players on the same phone answer the same questions in turn. Perfect between students at the club.</p>` },
     pc: { t: "Dive computer mode", goL: "Open", html: `<p>Dive computer screens to read: depth, time, stop, alarms. You have to say what to do.</p>` },
     scen: { t: "Accident scenarios", goL: "Open", html: `<p>A realistic situation (breathlessness, out of air, feeling unwell…): you choose the right actions, in the right order.</p>` },
@@ -13739,7 +13800,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.54.2";
+  AA.VERSION = "2.55.0";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -14086,6 +14147,10 @@ AA.content.mixEN = (id, q, ch, e) => {
     /* 2.16 : notes fusionnées une par une ; la plus récente (t) gagne, suppressions comprises. */
     r.nb = Object.assign({}, o.nb || {}); Object.entries(n.nb || {}).forEach(([id, v]) => { const x = r.nb[id]; if (!x || (v && (v.t || 0) >= (x.t || 0))) r.nb[id] = v; });
     r.nbMig = max(o.nbMig, n.nbMig);
+    /* 2.55 : disciplines étudiées (réunion des deux copies) et niveau de chacune. */
+    const ua = (o.univers || {}).actifs || ["bouteille"], ub = (n.univers || {}).actifs || ["bouteille"];
+    r.univers = { actifs: Array.from(new Set(ua.concat(ub))), courant: (n.univers || {}).courant || "bouteille" };
+    r.profile = Object.assign({}, r.profile, { lvs: Object.assign({}, (o.profile || {}).lvs || {}, (n.profile || {}).lvs || {}) });
     return migrate(r);
   };
 
@@ -15382,7 +15447,7 @@ AA.content.mixEN = (id, q, ch, e) => {
   };
 
   /* ---------- Sélections ---------- */
-  G.goalWorld = () => { const g = S().profile.goal; return C.worldById[g] && !C.worldById[g].soon ? g : (AA.path ? AA.path.suggestGoal() : "n2"); };
+  G.goalWorld = () => { const g = S().profile.goal; return C.worldById[g] && !C.worldById[g].soon && (!AA.univers || AA.univers.ofWorld(g) === AA.univers.current()) ? g : (AA.path ? AA.path.suggestGoal() : "n2"); };
   G.nextModule = () => {
     const order = [G.goalWorld()].concat(C.worlds.map(w => w.id).filter(id => id !== G.goalWorld()));
     for (const wid of order) { const m = C.inWorld(wid).find(x => G.inPlay(x) && G.stars(x.id) < 1 && !(S().placed || {})[x.id]); if (m) return m; }
@@ -15453,37 +15518,64 @@ AA.content.mixEN = (id, q, ch, e) => {
   const S = () => AA.S;
   const P = (AA.path = {});
 
-  /* Niveaux déclarables et mondes qu'ils couvrent. */
-  P.LEVELS = [
-    { id: "none", worlds: [], goal: "decouverte" },
-    { id: "bapteme", worlds: ["decouverte"], goal: "n1" },
-    { id: "n1", worlds: ["decouverte", "n1"], goal: "n2" },
-    { id: "n2", worlds: ["decouverte", "n1", "n2"], goal: "n3" },
-    { id: "n3", worlds: ["decouverte", "n1", "n2", "n3"], goal: "n4" },
-    { id: "n4", worlds: ["decouverte", "n1", "n2", "n3", "n4"], goal: "e2" },
-    { id: "e1", worlds: ["decouverte", "n1", "n2", "rifap", "e1"], goal: "n3" },
-    { id: "e2", worlds: ["decouverte", "n1", "n2", "rifap", "n3", "e1", "n4", "e2"], goal: "e2" }
-  ];
+  /* Niveaux déclarables et mondes qu'ils couvrent, par discipline (2.55 : bouteille et apnée).
+     P.LEVELS et P.MAIN sont des tableaux vivants : P.use(discipline) les remplit en place. */
+  const SETS = {
+    bouteille: {
+      levels: [
+        { id: "none", worlds: [], goal: "decouverte" },
+        { id: "bapteme", worlds: ["decouverte"], goal: "n1" },
+        { id: "n1", worlds: ["decouverte", "n1"], goal: "n2" },
+        { id: "n2", worlds: ["decouverte", "n1", "n2"], goal: "n3" },
+        { id: "n3", worlds: ["decouverte", "n1", "n2", "n3"], goal: "n4" },
+        { id: "n4", worlds: ["decouverte", "n1", "n2", "n3", "n4"], goal: "e2" },
+        { id: "e1", worlds: ["decouverte", "n1", "n2", "rifap", "e1"], goal: "n3" },
+        { id: "e2", worlds: ["decouverte", "n1", "n2", "rifap", "n3", "e1", "n4", "e2"], goal: "e2" }
+      ],
+      main: ["decouverte", "n1", "n2", "rifap", "n3", "e1", "n4", "e2"], goal: "n2"
+    },
+    apnee: {
+      levels: [
+        { id: "a-none", worlds: [], goal: "ap-init" },
+        { id: "a-init", worlds: ["ap-init"], goal: "ap-a1" },
+        { id: "a1", worlds: ["ap-init", "ap-a1"], goal: "ap-a2" },
+        { id: "a2", worlds: ["ap-init", "ap-a1", "ap-a2"], goal: "ap-a3" },
+        { id: "a3", worlds: ["ap-init", "ap-a1", "ap-a2", "ap-a3"], goal: "ap-a4" },
+        { id: "a4", worlds: ["ap-init", "ap-a1", "ap-a2", "ap-a3", "ap-a4"], goal: "ap-a4" }
+      ],
+      main: ["ap-init", "ap-a1", "ap-a2", "ap-rifaa", "ap-a3", "ap-a4"], goal: "ap-a1"
+    }
+  };
+  P.SETS = SETS;
+  P.LEVELS = SETS.bouteille.levels.slice();
+  /* Monde de secours de la discipline : RIFAP (bouteille) ou RIFAA (apnée). */
+  P.rescueWorld = () => (P.univers === "apnee" ? "ap-rifaa" : "rifap");
+  /* Remplit P.LEVELS et P.MAIN en place pour la discipline donnée. */
+  P.use = id => {
+    const x = SETS[id] || SETS.bouteille;
+    P.LEVELS.splice(0, P.LEVELS.length, ...x.levels); P.MAIN.splice(0, P.MAIN.length, ...x.main);
+    P.defaultGoal = x.goal; P.univers = SETS[id] ? id : "bouteille";
+  };
   P.DIVES = [0, 1, 10, 25, 50, 100, 250, 500]; /* 1.6 : borne basse de chaque tranche (plongées en milieu naturel) */
   P.level = () => P.LEVELS.find(l => l.id === S().profile.level) || null;
   P.mode = wid => (S().path || {})[wid] || "learn";
   P.certified = wid => !!(S().certs || {})[wid];
   P.active = wid => P.mode(wid) !== "skip";
   /* Expérience : un plongeur confirmé reçoit plus de questions « Approfondir ». */
-  P.expert = () => { const p = S().profile, lv = P.level(); return (p.dives || 0) >= 100 || (lv && ["n3", "n4", "e1", "e2"].includes(lv.id)); };
+  P.expert = () => { const p = S().profile, lv = P.level(); return (p.dives || 0) >= 100 || (lv && ["n3", "n4", "e1", "e2", "a3", "a4"].includes(lv.id)); };
   P.rank = () => { const lv = P.level(); return lv ? P.LEVELS.indexOf(lv) : 0; };
 
   /* Applique un niveau déclaré : mondes couverts en révision (ou passés), objectif conseillé. */
   P.applyLevel = (id, opts = {}) => {
     const s = S(), lv = P.LEVELS.find(l => l.id === id) || P.LEVELS[0];
     s.profile.level = lv.id; s.certs = s.certs || {}; s.path = s.path || {};
-    const extra = (opts.rifap ? ["rifap"] : []).concat(opts.nitrox ? ["nitrox"] : []);
+    const extra = (opts.rifap ? [P.rescueWorld()] : []).concat(opts.nitrox && P.univers === "bouteille" ? ["nitrox"] : []);
     lv.worlds.concat(extra).forEach(w => { if (!s.certs[w]) s.certs[w] = u.today(); if (!s.path[w] || s.path[w] === "learn") s.path[w] = opts.skipKnown ? "skip" : "review"; });
     if (!opts.keepGoal) s.profile.goal = P.suggestGoal();
   };
   /* Objectif conseillé : le premier monde de la ligne principale non obtenu. */
-  P.MAIN = ["decouverte", "n1", "n2", "rifap", "n3", "e1", "n4", "e2"];
-  P.suggestGoal = () => P.MAIN.find(w => !P.certified(w) && P.mode(w) !== "skip") || "e2";
+  P.MAIN = SETS.bouteille.main.slice(); P.defaultGoal = "n2"; P.univers = "bouteille";
+  P.suggestGoal = () => P.MAIN.find(w => !P.certified(w) && P.mode(w) !== "skip") || P.MAIN[P.MAIN.length - 1];
   P.setMode = (wid, mode) => { const s = S(); s.path = s.path || {}; s.path[wid] = mode; if (mode !== "skip" && s.profile.goal === wid && P.certified(wid)) s.profile.goal = P.suggestGoal(); };
   P.certify = (wid, mode) => { const s = S(); s.certs = s.certs || {}; s.certs[wid] = u.today(); P.setMode(wid, mode || "review"); if (s.profile.goal === wid) s.profile.goal = P.suggestGoal(); };
   P.uncertify = wid => { const s = S(); if (s.certs) delete s.certs[wid]; if (P.mode(wid) !== "learn") s.path[wid] = "learn"; };
@@ -15492,9 +15584,9 @@ AA.content.mixEN = (id, q, ch, e) => {
   /* Modes conseillés pour un niveau, sans rien écrire (accueil). */
   P.defaults = (id, opts = {}) => {
     const lv = P.LEVELS.find(l => l.id === id) || P.LEVELS[0];
-    const cov = lv.worlds.concat(opts.rifap ? ["rifap"] : [], opts.nitrox ? ["nitrox"] : []);
+    const cov = lv.worlds.concat(opts.rifap ? [P.rescueWorld()] : [], opts.nitrox && P.univers === "bouteille" ? ["nitrox"] : []);
     const modes = {}; C.worlds.forEach(w => { modes[w.id] = cov.includes(w.id) ? (opts.skipKnown ? "skip" : "review") : "learn"; });
-    const goal = !cov.includes(lv.goal) ? lv.goal : P.MAIN.find(w => !cov.includes(w)) || "e2";
+    const goal = !cov.includes(lv.goal) ? lv.goal : P.MAIN.find(w => !cov.includes(w)) || P.MAIN[P.MAIN.length - 1];
     return { modes, cov, goal };
   };
   /* Une ligne qui résume le parcours (profil, tuile). */
@@ -15538,6 +15630,147 @@ AA.content.mixEN = (id, q, ch, e) => {
     res.mods.forEach(({ m, r }) => { if (r.n && r.ok === r.n) s.placed[m.id] = u.today(); });
     s.placeDone[c.world] = { d: u.today(), pct: res.pct };
     if (mode) P.setMode(c.world, mode);
+  };
+})();
+
+/* js/core/univers.js */
+/* =====================================================================
+   Abysse Academy · disciplines (2.55 : plongée bouteille et apnée)
+   Une appli, deux disciplines qui ne se mélangent jamais :
+   - S.univers = { actifs: ["bouteille", "apnee"], courant: "apnee" }
+   - chaque monde porte univers:"apnee" (sinon « bouteille ») ; modules,
+     questions, cartes, glossaire, aventures… en héritent par leur monde ;
+   - C.worlds, C.modules, C.questions… ne contiennent que la discipline
+     en cours (tableaux remplis EN PLACE par U.apply) : tout l'existant
+     lit donc, sans le savoir, la bonne discipline. C.full garde tout ;
+   - niveau, objectif, expérience, date d'examen : un jeu de valeurs par
+     discipline (profile.lvs), les champs profile.level… sont ceux de la
+     discipline en cours. Le reste (certs, path, boss, qsrs…) est déjà
+     par monde, module ou question : aucune collision possible.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, u = AA.u, C = AA.content;
+  const U = (AA.univers = {});
+  U.IDS = ["bouteille", "apnee"];
+  U.ICON = { bouteille: "tank", apnee: "wave" };
+  const SLOT = ["level", "goal", "dives", "examDate", "placeAsk"];
+  const SLOT_DEF = { bouteille: {}, apnee: { level: "", goal: "ap-a1", dives: 0, examDate: "", placeAsk: false } };
+  const S = () => AA.S;
+
+  /* ---------- état ---------- */
+  U.state = () => {
+    const s = S(); let x = s.univers;
+    if (!x || typeof x !== "object" || !Array.isArray(x.actifs)) x = s.univers = { actifs: ["bouteille"], courant: "bouteille" };
+    x.actifs = U.IDS.filter(i => x.actifs.includes(i)); if (!x.actifs.length) x.actifs = ["bouteille"];
+    if (!x.actifs.includes(x.courant)) x.courant = x.actifs[0];
+    return x;
+  };
+  U.current = () => U.state().courant;
+  U.actifs = () => U.state().actifs.slice();
+  U.has = id => U.state().actifs.includes(id);
+  U.multi = () => U.state().actifs.length > 1;
+  U.name = id => AA.t("un." + id);
+  U.ofWorld = id => ((C.worldById || {})[id] || {}).univers || "bouteille";
+  U.ofModule = id => { const m = C.byId[id]; return m ? U.ofWorld(m.world) : "bouteille"; };
+
+  /* ---------- valeurs par discipline ---------- */
+  U.saveSlot = () => {
+    const p = S().profile, cur = U.current(); p.lvs = p.lvs && typeof p.lvs === "object" ? p.lvs : {};
+    const o = {}; SLOT.forEach(k => (o[k] = p[k])); p.lvs[cur] = o;
+  };
+  const loadSlot = id => {
+    const p = S().profile, o = (p.lvs || {})[id] || SLOT_DEF[id] || {};
+    SLOT.forEach(k => { if (o[k] !== undefined) p[k] = o[k]; else if (SLOT_DEF[id] && SLOT_DEF[id][k] !== undefined) p[k] = SLOT_DEF[id][k]; });
+  };
+  /* La sauvegarde peut être remplacée en entier (Drive, import, restauration) : on le voit à l'objet. */
+  AA.store.onSave(() => {
+    try { if (U._s && U._s !== AA.S && C.full) U.resync(); U._s = AA.S; U.saveSlot(); } catch (e) { /* ignoré */ }
+  });
+
+  /* ---------- filtrage du contenu (en place) ---------- */
+  const LISTS = ["worlds", "modules", "cards", "glossary", "stories", "pitfalls", "scenarios", "computer", "procs", "badges", "chapters", "dailyQuests", "situs"];
+  const uOf = {
+    worlds: w => w.univers || "bouteille",
+    modules: m => U.ofWorld(m.world),
+    cards: c => (c.univers || U.ofModule(c.m)),
+    glossary: g => g.univers || (g.m ? U.ofModule(g.m) : "bouteille"),
+    stories: s => s.univers || U.ofWorld(s.world),
+    pitfalls: p => p.univers || U.ofModule(Array.isArray(p.m) ? p.m[0] : p.m),
+    scenarios: s => s.univers || (s.m ? U.ofModule(s.m) : s.world ? U.ofWorld(s.world) : "bouteille"),
+    computer: c => c.univers || "bouteille",
+    procs: p => p.univers || (p.world ? U.ofWorld(p.world) : p.m ? U.ofModule(p.m) : "bouteille"),
+    badges: b => b.univers || "bouteille",
+    chapters: c => c.univers || "bouteille",
+    dailyQuests: q => q.univers || "bouteille",
+    situs: s => s.univers || U.ofModule(s.m)
+  };
+  /* Photographie complète, une fois le contenu construit (après C.build). */
+  U.snapshot = () => {
+    const f = (C.full = C.full || {});
+    LISTS.forEach(k => { if (Array.isArray(C[k])) f[k] = (f[k] && f[k].built === C[k]) ? f[k] : Object.assign(C[k].slice(), { built: C[k] }); });
+    f.questions = C.questions.slice(); f.qBuilt = C.questions;
+    return f;
+  };
+  U.of = (kind, item) => (uOf[kind] ? uOf[kind](item) : "bouteille");
+  U.apply = () => {
+    const cur = U.current();
+    if (!C.full) { U.snapshot(); }
+    /* C.build a pu recréer C.questions : on repart alors de la liste complète construite. */
+    const fq = C.full.questions;
+    LISTS.forEach(k => { const full = C.full[k]; if (!full) return; const live = C[k]; const keep = full.filter(x => uOf[k](x) === cur); live.splice(0, live.length, ...keep); });
+    const qs = fq.filter(q => U.ofModule(q.m) === cur || (q.world && U.ofWorld(q.world) === cur));
+    if (C.questions === C.full.qBuilt || !Array.isArray(C.questions)) C.questions = qs; else C.questions.splice(0, C.questions.length, ...qs);
+    C.full.qBuilt = C.questions;
+    if (AA.path && AA.path.use) AA.path.use(cur);
+    document.documentElement.dataset.aaUnivers = cur;
+  };
+  /* Début : à appeler une fois après C.build et C.retrans. */
+  U.start = () => { U.snapshot(); loadSlotIfNeeded(); U.apply(); };
+  const loadSlotIfNeeded = () => { const p = S().profile; p.lvs = p.lvs || {}; if (U.current() !== "bouteille" && p.lvs[U.current()] && p.level !== p.lvs[U.current()].level) loadSlot(U.current()); };
+  /* La sauvegarde a été remplacée (IndexedDB plus récent, Drive, import, restauration) : on se remet d'aplomb. */
+  U.resync = () => { loadSlotIfNeeded(); U.apply(); };
+
+  /* ---------- changer de discipline ---------- */
+  U.add = id => { if (!U.IDS.includes(id)) return; const st = U.state(); if (!st.actifs.includes(id)) { st.actifs = U.IDS.filter(i => st.actifs.includes(i) || i === id); AA.store.save(); } };
+  U.use = id => {
+    if (!U.IDS.includes(id)) return false;
+    U.add(id); const st = U.state(); if (st.courant === id) { U.apply(); return true; }
+    U.saveSlot(); st.courant = id; loadSlot(id); U.apply(); AA.store.save(true);
+    return true;
+  };
+  U.remove = id => {
+    const st = U.state(); if (st.actifs.length < 2 || !st.actifs.includes(id)) return false;
+    if (st.courant === id) U.use(st.actifs.find(i => i !== id));
+    st.actifs = st.actifs.filter(i => i !== id); AA.store.save(); return true;
+  };
+  /* Bascule animée (petit plongeon) puis retour à l'accueil de la discipline. */
+  U.switchTo = (id, to) => {
+    if (id === U.current()) { AA.router.go(to || "home", {}, true); return; }
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const run = () => { U.use(id); AA.ui.applyTheme(); AA.router.go(to || "home", {}, true); AA.ui.hud && AA.ui.hud(); };
+    if (reduce) return run();
+    const w = document.createElement("div"); w.className = "uni-wipe"; w.dataset.u = id; w.setAttribute("aria-hidden", "true");
+    w.innerHTML = '<i></i><i></i><i></i><i></i><i></i>'; document.body.appendChild(w);
+    setTimeout(run, 280); setTimeout(() => w.classList.add("out"), 330); setTimeout(() => w.remove(), 800);
+  };
+  /* Déclare le niveau d'une discipline (la en cours ou une autre) sans la changer : mondes couverts en révision, objectif conseillé. */
+  U.setLevel = (id, levelId, opts) => {
+    opts = opts || {};
+    const set = AA.path.SETS[id]; if (!set) return;
+    const lv = set.levels.find(l => l.id === levelId) || set.levels[0], s = S(); s.certs = s.certs || {}; s.path = s.path || {};
+    const cov = lv.worlds.concat(opts.rifaa && id === "apnee" ? ["ap-rifaa"] : []);
+    cov.forEach(w => { if (!s.certs[w]) s.certs[w] = u.today(); if (!s.path[w] || s.path[w] === "learn") s.path[w] = opts.skipKnown ? "skip" : "review"; });
+    const goal = set.main.find(w => !s.certs[w] && s.path[w] !== "skip") || set.main[set.main.length - 1];
+    if (id === U.current()) { s.profile.level = lv.id; s.profile.goal = goal; }
+    else { s.profile.lvs = s.profile.lvs || {}; const sl = s.profile.lvs[id] = Object.assign({}, SLOT_DEF[id], s.profile.lvs[id] || {}); sl.level = lv.id; sl.goal = goal; }
+    AA.store.save();
+  };
+  /* Niveau d'une discipline, sans la changer : libellé court. */
+  U.levelLabel = id => {
+    const p = S().profile, cur = U.current() === id, v = cur ? p.level : ((p.lvs || {})[id] || {}).level;
+    const set = AA.path.SETS[id].levels, lv = set.find(l => l.id === v) || set[0];
+    return AA.t("lv." + lv.id);
   };
 })();
 
@@ -15680,6 +15913,7 @@ AA.content.mixEN = (id, q, ch, e) => {
   ui.applyTheme = () => {
     const p = AA.S.profile, th = AA.THEMES.find(x => x.id === p.theme) || AA.THEMES[0];
     document.documentElement.dataset.aaTheme = th.id;
+    if (AA.univers) document.documentElement.dataset.aaUnivers = AA.univers.current();
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = th.meta;
   };
 
@@ -16167,11 +16401,11 @@ AA.content.mixEN = (id, q, ch, e) => {
       const S = AA.S, P = S.profile;
       /* Changer de langue recharge l'appli : l'état saisi est gardé le temps du rechargement (sessionStorage). */
       if (!AA.ctx.onb) { try { const sv = sessionStorage.getItem("aa.onb"); if (sv) { sessionStorage.setItem("aa.onb", ""); AA.ctx.onb = JSON.parse(sv); } } catch (e) { /* ignoré */ } }
-      const o = AA.ctx.onb || (AA.ctx.onb = { step: 0, name: P.name, goal: "", daily: P.dailyGoal, theme: P.theme, exam: P.examDate, lv: P.level || "none", rifap: false, nitrox: false, dives: P.dives || 0, place: true, modes: null, key: "" });
+      const o = AA.ctx.onb || (AA.ctx.onb = { step: 0, name: P.name, goal: "", daily: P.dailyGoal, theme: P.theme, exam: P.examDate, lv: P.level || "none", rifap: false, nitrox: false, dives: P.dives || 0, place: true, modes: null, key: "", unis: AA.univers.actifs(), lv2: "a-none" });
       /* Écrans : la langue n'est demandée qu'une fois (sinon elle est déjà choisie), puis présentation, prénom, niveau, parcours, rythme. */
       if (o.askLang == null) o.askLang = AA.LANGS.length > 1 && !AA.i18n.stored() && !P.langSet;
       const askLang = o.askLang;
-      const ids = [...(askLang ? ["lang"] : []), "intro", "name", "level", "path", "daily"], id = ids[Math.min(o.step, ids.length - 1)], last = ids.length - 1;
+      const ids = [...(askLang ? ["lang"] : []), "intro", "name", "disc", "level", "path", ...(o.unis.length > 1 ? ["level2"] : []), "daily"], id = ids[Math.min(o.step, ids.length - 1)], last = ids.length - 1;
       const q = ids.indexOf("name"), qn = ids.length - q, qi = ids.indexOf(id) - q + 1;
       const dots = `<div class="dots" aria-hidden="true">${ids.map((_, i) => `<i class="${i === o.step ? "on" : ""}"></i>`).join("")}</div>`;
       const nav = (label, extra) => `<div class="stack">${dots}<button class="btn block" id="onext">${label} ${AA.icon("next")}</button>${extra || ""}</div>`;
@@ -16195,10 +16429,19 @@ AA.content.mixEN = (id, q, ch, e) => {
       } else if (id === "name") {
         h = `<div>${eyebrow}<h1>${t("onb.nameQ")}</h1><p class="muted">${t("onb.nameS")}</p></div>
           <div class="field"><label for="oname" class="sr">${t("onb.nameQ")}</label><input class="input center" id="oname" maxlength="24" autocomplete="given-name" placeholder="${t("onb.namePh")}" value="${u.esc(o.name)}"></div>${nav(t("common.next"))}`;
+      } else if (id === "disc") {
+        h = `<div>${eyebrow}<h1>${t("un.onbQ")}</h1><p class="muted">${t("un.onbS")}</p></div>
+          <div class="choicecards unicards" role="group" aria-label="${t("un.onbQ")}">${AA.univers.IDS.map(i => `<button data-uni="${i}" aria-pressed="${o.unis.includes(i)}"><span class="ic">${AA.icon(AA.univers.ICON[i])}</span><span><b>${t("un." + i)}</b><span>${t("un.s." + i)}</span></span></button>`).join("")}</div>
+          <p class="small muted center">${t("un.onbSep")}</p>${nav(t("common.next"))}`;
+      } else if (id === "level2") {
+        const L2 = PA.SETS.apnee.levels;
+        h = `<div>${eyebrow}<h1>${t("un.lv2Q")}</h1><p class="muted">${t("un.lv2S")}</p></div>
+          <div class="choicecards lvcards">${L2.map(l => `<button data-lv2="${l.id}" aria-pressed="${o.lv2 === l.id}"><span class="ic">${AA.icon(({ "a-none": "sparkle", "a-init": "wave", a1: "lungs", a2: "dive", a3: "compass", a4: "trophy" })[l.id])}</span><span><b>${t("lv." + l.id)}</b><span>${t("lv.s." + l.id)}</span></span></button>`).join("")}</div>
+          <label class="setting"><span class="grow"><b>RIFAA</b><span>${t("un.rifaaS")}</span></span><span class="switch"><input type="checkbox" id="orf2" ${o.rf2 ? "checked" : ""}><i></i></span></label>${nav(t("common.next"))}`;
       } else if (id === "level") {
         h = `<div>${eyebrow}<h1>${t("onb.levelQ")}</h1><p class="muted">${t("onb.levelS")}</p>${AA.levelGuide.button()}</div>
           ${PV.levelCards(o.lv)}<div class="card soft stack" style="gap:0;text-align:left">${PV.extras(o)}</div>
-          <div><h2 class="h3" style="margin:0 0 4px">${t("onb.divesQ")}</h2><p class="muted small" style="margin:0 0 8px">${t("onb.divesS")}</p>${PV.divesSeg(o.dives)}</div>${nav(t("common.next"))}`;
+          <div><h2 class="h3" style="margin:0 0 4px">${t(PA.univers === "apnee" ? "un.divesQ" : "onb.divesQ")}</h2><p class="muted small" style="margin:0 0 8px">${t(PA.univers === "apnee" ? "un.divesS" : "onb.divesS")}</p>${PV.divesSeg(o.dives)}</div>${nav(t("common.next"))}`;
       } else if (id === "path") {
         const ws = C.worlds.filter(w => !w.soon && C.inWorld(w.id).length);
         h = `<div>${eyebrow}<h1>${t("onb.pathQ")}</h1><p class="muted">${t("onb.path2S")}</p></div>
@@ -16216,12 +16459,14 @@ AA.content.mixEN = (id, q, ch, e) => {
       el.innerHTML = `<section class="onb">${flag}${h}${o.step ? `<button class="linkbtn" id="oback">${t("nav.back")}</button>` : ""}</section>`;
       /* Un choix (niveau, objectif, rythme, thème) ne change que cet écran : on le redessine sur place, sans nouvel écran ni animation d'entrée (pas de flash). */
       const again = () => { const y = window.scrollY; Welcome.render(el); window.scrollTo(0, y); };
-      const save = () => { const n = u.$("#oname"); if (n) o.name = n.value.trim(); const e = u.$("#oexam"); if (e) o.exam = e.value; const pl = u.$("#oplace"); if (pl) o.place = pl.checked; };
+      const save = () => { const r2 = u.$("#orf2"); if (r2) o.rf2 = r2.checked; const n = u.$("#oname"); if (n) o.name = n.value.trim(); const e = u.$("#oexam"); if (e) o.exam = e.value; const pl = u.$("#oplace"); if (pl) o.place = pl.checked; };
       /* Langue : changer recharge l'appli (les contenus se chargent à part) ; garder la langue affichée suffit à continuer. */
       const switchLang = l => { save(); try { sessionStorage.setItem("aa.onb", JSON.stringify(o)); } catch (e) { /* ignoré */ } AA.i18n.choose(l); };
       u.$$("[data-lang]", el).forEach(b => b.onclick = () => { fx.sfx.tap(); if (b.dataset.lang !== AA.i18n.lang) switchLang(b.dataset.lang); });
       const of = u.$("#oflag"); if (of) of.onclick = () => { fx.sfx.tap(); switchLang(nextLang.id); };
       u.$$("[data-lv]", el).forEach(b => b.onclick = () => { o.lv = b.dataset.lv; fx.sfx.tap(); again(); });
+      u.$$("[data-lv2]", el).forEach(b => b.onclick = () => { o.lv2 = b.dataset.lv2; fx.sfx.tap(); again(); });
+      u.$$("[data-uni]", el).forEach(b => b.onclick = () => { const i = b.dataset.uni, has = o.unis.includes(i); if (has && o.unis.length < 2) return; o.unis = AA.univers.IDS.filter(x => (x === i ? !has : o.unis.includes(x))); fx.sfx.tap(); again(); });
       AA.pathView.wireExtras(o, again);
       u.$$("[data-dives]", el).forEach(b => b.onclick = () => { o.dives = +b.dataset.dives; fx.sfx.tap(); again(); });
       u.$$("[data-goal]", el).forEach(b => b.onclick = () => { save(); o.goal = b.dataset.goal; fx.sfx.tap(); again(); });
@@ -16232,6 +16477,12 @@ AA.content.mixEN = (id, q, ch, e) => {
       u.$("#onext").onclick = () => {
         save(); fx.sfx.tap();
         if (id === "lang") AA.i18n.choose(AA.i18n.lang, false);
+        if (id === "disc") {
+          /* La première discipline choisie est celle de l'accueil : ses niveaux et ses mondes servent aux écrans suivants. */
+          const st = AA.univers.state(), first = o.unis[0], changed = st.courant !== first;
+          st.actifs = o.unis.slice(); st.courant = first; AA.univers.apply(); AA.ui.applyTheme();
+          if (changed) { o.lv = AA.path.LEVELS[0].id; o.key = ""; o.dives = 0; }
+        }
         if (o.step < last) { o.step++; AA.router.refresh(); return; }
         finish();
       };
@@ -16241,6 +16492,7 @@ AA.content.mixEN = (id, q, ch, e) => {
         Object.assign(S2.profile, { name: o.name, goal: o.goal, dailyGoal: o.daily, theme: o.theme, examDate: o.exam, level: o.lv, dives: o.dives, placeAsk: !!o.place, onboarded: true, uiMode: "simple" });
         /* La sauvegarde (Google Drive ou fichier) n'est plus demandée au départ : la carte de l'accueil la propose dans 2 jours. */
         S2.profile.driveNag = u.addDays(2); S2.profile.driveNagN = 1;
+        if (o.unis.length > 1) AA.univers.setLevel(o.unis[1], o.lv2, { rifaa: !!o.rf2 });
         AA.store.save(true); fx.sfx.up(); fx.burst(innerWidth / 2, innerHeight / 2, 50, "rgba(62,230,216,.8)");
         AA.router.go("home", {}, true);
       };
@@ -19153,7 +19405,7 @@ AA.content.mixEN = (id, q, ch, e) => {
   const P = () => AA.path;
   const MODES = ["learn", "review", "skip"];
   const MODE_IC = { learn: "book", review: "refresh", skip: "next" };
-  const LV_IC = { none: "sparkle", bapteme: "wave", n1: "hand", n2: "dive", n3: "compass", n4: "users", e1: "teach", e2: "trophy" };
+  const LV_IC = { none: "sparkle", bapteme: "wave", n1: "hand", n2: "dive", n3: "compass", n4: "users", e1: "teach", e2: "trophy", "a-none": "sparkle", "a-init": "wave", a1: "lungs", a2: "dive", a3: "compass", a4: "trophy" };
   const worldsWithContent = () => C.worlds.filter(w => !w.soon && C.inWorld(w.id).length);
 
   /* Choix du niveau : cartes, avec RIFAP / Nitrox en plus. Utilisé à l'accueil et ici. */
@@ -19161,8 +19413,9 @@ AA.content.mixEN = (id, q, ch, e) => {
   /* 1.6 : 8 tranches plus précises ; une ancienne valeur (20…) tombe dans sa tranche. */
   const DVN = ["path.dvN0", "path.dvN1", "path.dvN2", "path.dvN3", "path.dvN4", "path.dvN5", "path.dvN6", "path.dvN7"], DVS = ["path.dvS0", "path.dvS1", "path.dvS2", "path.dvS3", "path.dvS4", "path.dvS5", "path.dvS6", "path.dvS7"];
   PV.divesSeg = cur => { const D = P().DIVES, sel = D.filter(n => n <= (cur || 0)).pop() || 0;
-    return `<div class="divegrid" role="group" aria-label="${t("path.dives")}">${D.map((n, i) => `<button class="divebtn" data-dives="${n}" aria-pressed="${sel === n}"><b>${t(DVN[i])}</b><span class="xs">${t(DVS[i])}</span></button>`).join("")}</div>
-      <p class="xs muted divehint">${AA.icon("info")} ${t("path.divesHint")}</p>`; };
+    const ap = P().univers === "apnee";
+    return `<div class="divegrid" role="group" aria-label="${t(ap ? "un.dives" : "path.dives")}">${D.map((n, i) => `<button class="divebtn" data-dives="${n}" aria-pressed="${sel === n}"><b>${t(DVN[i])}</b><span class="xs">${t(DVS[i])}</span></button>`).join("")}</div>
+      <p class="xs muted divehint">${AA.icon("info")} ${t(ap ? "un.divesHint" : "path.divesHint")}</p>`; };
   PV.modeSeg = (wid, cur) => `<div class="seg pmode" role="group" aria-label="${t("path.modeQ")}">${MODES.map(m => `<button data-mode="${m}" data-w="${wid}" aria-pressed="${cur === m}">${AA.icon(MODE_IC[m])} ${t("path.m." + m)}</button>`).join("")}</div>`;
 
   AA.view("parcours", {
@@ -19221,7 +19474,7 @@ AA.content.mixEN = (id, q, ch, e) => {
   };
   /* Changer de niveau déclaré : les mondes couverts passent en révision (jamais l'inverse). */
   PV.levelSheet = () => {
-    const S = AA.S, o = { lv: S.profile.level || "none", rifap: !!(S.certs || {}).rifap, nitrox: !!(S.certs || {}).nitrox };
+    const S = AA.S, o = { lv: S.profile.level || "none", rifap: !!(S.certs || {})[P().rescueWorld()], nitrox: !!(S.certs || {}).nitrox };
     const body = () => `<p class="eyebrow">${t("path.level")}</p><h3>${t("onb.levelQ")}</h3>${AA.levelGuide ? AA.levelGuide.button("lv") : ""}${PV.levelCards(o.lv)}${PV.extras(o)}
       <button class="btn block" id="lvok" style="margin-top:var(--sp-4)">${t("path.apply")}</button><p class="xs muted center">${t("path.applyS")}</p>`;
     const close = ui.sheet(`<div id="lvbody" class="stack">${body()}</div>`, t("path.level"));
@@ -19232,7 +19485,8 @@ AA.content.mixEN = (id, q, ch, e) => {
     };
     wire();
   };
-  PV.extras = o => `<p class="eyebrow" style="margin-top:var(--sp-3)">${t("onb.extraQ")}</p>
+  PV.extras = o => P().univers === "apnee" ? `<p class="eyebrow" style="margin-top:var(--sp-3)">${t("onb.extraQ")}</p>
+    <label class="setting"><span class="grow"><b>RIFAA</b><span>${t("un.rifaaS")}</span></span><span class="switch"><input type="checkbox" data-x="rifap" ${o.rifap ? "checked" : ""}><i></i></span></label>` : `<p class="eyebrow" style="margin-top:var(--sp-3)">${t("onb.extraQ")}</p>
     <label class="setting"><span class="grow"><b>RIFAP</b><span>${t("onb.rifapS")}</span></span><span class="switch"><input type="checkbox" data-x="rifap" ${o.rifap ? "checked" : ""}><i></i></span></label>
     <label class="setting"><span class="grow"><b>Nitrox</b><span>${t("onb.nitroxS")}</span></span><span class="switch"><input type="checkbox" data-x="nitrox" ${o.nitrox ? "checked" : ""}><i></i></span></label>`;
   PV.wireExtras = (o, again) => u.$$("[data-x]").forEach(i => i.onchange = () => { o[i.dataset.x] = i.checked; if (again) again(); });
@@ -19401,7 +19655,8 @@ AA.content.mixEN = (id, q, ch, e) => {
   const KINDS_L = ["wrong", "unclear", "source", "typo", "idea", "other"];
   /* Fichier(s) à corriger : le cours de base, et son complément « deep-* » (1.5) s'il existe. */
   const DEEP = { n3: "deep-n3", n4: "deep-n4", e2: "deep-n4", nitrox: "deep-n4", rifap: "deep-rifap-e1", e1: "deep-rifap-e1", n1: "deep-rifap-e1", decouverte: "deep-rifap-e1" };
-  const fileOf = (world, gen) => gen ? "content/fr/generators*.js ou deep-*.js (générateur " + gen + ")" : "content/fr/" + ({ nitrox: "n4", e2: "n4" }[world] || world) + ".js" + (DEEP[world] ? " + content/fr/" + DEEP[world] + ".js" : "");
+  const APN = { "ap-init": "apnee-init", "ap-a1": "apnee-a1", "ap-a2": "apnee-a2", "ap-rifaa": "apnee-rifaa", "ap-a3": "apnee-a3", "ap-a4": "apnee-a4" };
+  const fileOf = (world, gen) => APN[world] ? "content/fr/apnee/" + APN[world] + ".js" + (gen ? " (générateur " + gen + ")" : "") : gen ? "content/fr/generators*.js ou deep-*.js (générateur " + gen + ")" : "content/fr/" + ({ nitrox: "n4", e2: "n4" }[world] || world) + ".js" + (DEEP[world] ? " + content/fr/" + DEEP[world] + ".js" : "");
   const lang = () => (AA.i18n && AA.i18n.lang) || "fr";
   /* Bonne réponse en texte, quel que soit le type de question. */
   const correctOf = q => q.type === "order" && Array.isArray(q.steps) ? q.steps.map(g => Array.isArray(g) ? g.join(" + ") : g).join(" → ")
@@ -19437,7 +19692,7 @@ AA.content.mixEN = (id, q, ch, e) => {
       u.$$("#repbody [data-rk]").forEach(b => b.onclick = () => { o.note = u.$("#repn").value; o.kind = b.dataset.rk; u.$("#repbody").innerHTML = body(); wire(); });
       u.$("#repok").onclick = () => {
         const S = AA.S; S.reports = S.reports || [];
-        const r = Object.assign({ id: Date.now().toString(36), d: u.today(), v: AA.VERSION, kind: o.kind, type: target.type, ref, world, file: extra.fileHint || fileOf(world, gen), label, text, note: u.$("#repn").value.trim(), status: "new" }, extra);
+        const r = Object.assign({ id: Date.now().toString(36), d: u.today(), v: AA.VERSION, kind: o.kind, type: target.type, ref, world, file: extra.fileHint || fileOf(world, gen), label, text, note: u.$("#repn").value.trim(), status: "new", univers: (world && AA.univers) ? AA.univers.ofWorld(world) : (AA.univers ? AA.univers.current() : "bouteille") }, extra);
         r.h = hashOf(r); if (opt.replace) S.reports = S.reports.filter(x => x.id !== opt.replace);
         S.reports.push(r); AA.store.save(); fx().sfx.up(); if (opt.replace) AA.router.refresh();
         u.$("#repbody").innerHTML = `<div class="rep-done center" role="status"><div class="rep-done-ic">${AA.icon("check")}</div><h3>${t("rep.okT")}</h3><p class="muted">${t("rep.okQ")}</p>
@@ -19499,6 +19754,7 @@ AA.content.mixEN = (id, q, ch, e) => {
   const compact = r => {
     const c = { id: r.id, d: r.d, v: r.v, kind: r.kind, type: r.type, ref: r.ref };
     if (r.qid) c.qid = r.qid;
+    if (r.univers && r.univers !== "bouteille") c.univers = r.univers;
     if (r.note) c.note = r.note;
     if (r.given) c.given = String(r.given).slice(0, 200);
     if (r.lang) c.lang = r.lang;
@@ -29971,6 +30227,140 @@ AA.content.mixEN = (id, q, ch, e) => {
   };
 })();
 
+/* js/views/disciplines.js */
+/* =====================================================================
+   Abysse Academy · disciplines : icône de l'en-tête + menu, XP court,
+   carte « Mes disciplines » (Profil), carte « Nouveau : l'apnée » (Accueil).
+   Voir js/core/univers.js.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, u = AA.u, t = AA.t, ui = AA.ui, U = AA.univers;
+  const S = () => AA.S;
+
+  /* XP court pour l'en-tête : 980, 1,2k, 33,5k, 123k, 1,2M. */
+  AA.xpShort = n => {
+    n = Math.max(0, Math.round(n || 0));
+    const f = (v, suf) => { let s = (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, ""); if (AA.i18n.lang === "fr") s = s.replace(".", ","); return s + suf; };
+    if (n < 1000) return String(n);
+    if (n < 100000) return f(n / 1000, "k");
+    if (n < 1000000) return Math.round(n / 1000) + "k";
+    return f(n / 1000000, "M");
+  };
+
+  /* ---------- Résumé d'une discipline ---------- */
+  const summary = id => {
+    const cur = U.current() === id, p = S().profile, goalId = cur ? p.goal : ((p.lvs || {})[id] || {}).goal;
+    const w = (AA.content.full.worlds || []).find(x => x.id === goalId);
+    return U.levelLabel(id) + (w ? " · " + t("un.goal", { g: w.short }) : "");
+  };
+
+  /* ---------- Menu contextuel de l'en-tête ---------- */
+  let openMenu = null;
+  const closeMenu = () => {
+    if (!openMenu) return; openMenu.el.remove(); const b = u.$("#uniBtn"); if (b) b.setAttribute("aria-expanded", "false");
+    document.removeEventListener("click", openMenu.out, true); document.removeEventListener("keydown", openMenu.key); removeEventListener("hashchange", closeMenu); openMenu = null;
+  };
+  const showMenu = () => {
+    if (openMenu) return closeMenu();
+    const b = u.$("#uniBtn"); if (!b) return;
+    const d = document.createElement("div"); d.className = "uni-menu"; d.setAttribute("role", "menu"); d.setAttribute("aria-label", t("un.menuT"));
+    d.innerHTML = U.actifs().map(id => `<button class="uni-item" role="menuitemradio" data-u="${id}" aria-checked="${id === U.current()}" aria-current="${id === U.current()}"><span class="ic">${AA.icon(U.ICON[id])}</span><span class="grow"><b>${t("un." + id)}</b><span class="sub">${u.esc(summary(id))}</span></span>${id === U.current() ? `<span class="tick">${AA.icon("check")}</span>` : ""}</button>`).join("")
+      + `<a class="uni-more" role="menuitem" href="#/profile/disciplines">${AA.icon("gear")} ${t("un.manage")}</a>`;
+    document.body.appendChild(d); b.setAttribute("aria-expanded", "true");
+    const out = e => { if (!d.contains(e.target) && !b.contains(e.target)) closeMenu(); }, key = e => { if (e.key === "Escape") { closeMenu(); b.focus(); } };
+    document.addEventListener("click", out, true); document.addEventListener("keydown", key); addEventListener("hashchange", closeMenu);
+    openMenu = { el: d, out, key };
+    u.$$(".uni-item", d).forEach(i => i.onclick = () => { AA.fx.sfx.tap(); const id = i.dataset.u; closeMenu(); if (id !== U.current()) U.switchTo(id); });
+    const first = u.$(".uni-item[aria-current=true]", d) || u.$(".uni-item", d); if (first) first.focus();
+  };
+
+  const hud0 = ui.hud;
+  ui.hud = function () {
+    const r = hud0.apply(this, arguments);
+    const top = document.getElementById("topbar"); if (!top || top.hidden) return r;
+    const xp = top.querySelector('[data-hud="xp"]');
+    if (xp) { const short = AA.xpShort(S().xp); xp.innerHTML = AA.icon("bolt") + short; xp.title = xp.title || ""; }
+    closeMenu();
+    if (U.multi()) {
+      const cur = U.current(), anchor = top.querySelector(".grow");
+      if (anchor && !top.querySelector("#uniBtn")) {
+        anchor.insertAdjacentHTML("afterend", `<button class="pill uni" id="uniBtn" aria-haspopup="menu" aria-expanded="false" title="${u.esc(t("un.cur", { d: t("un." + cur) }))}" aria-label="${u.esc(t("un.cur", { d: t("un." + cur) }))}">${AA.icon(U.ICON[cur])}</button>`);
+        u.$("#uniBtn", top).onclick = () => { AA.fx.sfx.tap(); showMenu(); };
+      }
+    }
+    decorate();
+    return r;
+  };
+
+  /* ---------- Profil : Mes disciplines ---------- */
+  const profileCard = () => {
+    const act = U.actifs(), cur = U.current();
+    const row = id => {
+      const on = act.includes(id), only = on && act.length === 1;
+      return `<div class="uni-row ${on ? "" : "off"} ${on && id === cur ? "cur" : ""}" data-u="${id}">
+        <div class="top"><span class="ic">${AA.icon(U.ICON[id])}</span>
+          <span class="grow"><b>${t("un." + id)}</b><span class="small muted" style="display:block">${on ? u.esc(summary(id)) : t("un.s." + id)}</span></span>
+          <label class="switch" title="${only ? t("un.keepOne") : ""}"><input type="checkbox" data-uni-on="${id}" ${on ? "checked" : ""} ${only ? "disabled" : ""} aria-label="${t("un.study", { d: t("un." + id) })}"><i></i></label></div>
+        ${on ? `<div class="acts">${id === cur ? `<span class="chip pri">${t("un.here")}</span>` : `<button class="btn ghost sm" data-uni-open="${id}">${t("un.open")}</button>`}<button class="btn ghost sm" data-uni-lv="${id}">${AA.icon("edit")} ${t("un.level")}</button></div>` : ""}</div>`;
+    };
+    return `<section class="card uni-card" id="uniCard"><h3>${t("un.title")}</h3><p class="small muted" style="margin:0">${t("un.intro")}</p>${U.IDS.map(row).join("")}</section>`;
+  };
+  const wireProfile = v => {
+    u.$$("[data-uni-on]", v).forEach(i => i.onchange = () => {
+      const id = i.dataset.uniOn; AA.fx.sfx.tap();
+      if (i.checked) { const had = ((S().profile.lvs || {})[id] || {}).level; U.add(id); if (!had) return askLevel(id, true); AA.router.refresh(); }
+      else { U.remove(id); AA.ui.applyTheme(); AA.router.refresh(); }
+      AA.ui.hud();
+    });
+    u.$$("[data-uni-open]", v).forEach(b => b.onclick = () => U.switchTo(b.dataset.uniOpen, "profile"));
+    u.$$("[data-uni-lv]", v).forEach(b => b.onclick = () => askLevel(b.dataset.uniLv));
+  };
+  /* Niveau d'une discipline. Bouteille : le choix complet de « Mon parcours » (RIFAP, Nitrox, plongées). Apnée : une feuille simple, sans quitter l'écran. */
+  const LVIC = { "a-none": "sparkle", "a-init": "wave", a1: "lungs", a2: "dive", a3: "compass", a4: "trophy" };
+  const askLevel = (id, thenOpen) => {
+    if (id === "bouteille") {
+      U.use(id); AA.ui.applyTheme(); AA.router.refresh(); AA.ui.hud();
+      setTimeout(() => { if (AA.pathView) AA.pathView.levelSheet(); }, 60); return;
+    }
+    const L = AA.path.SETS[id].levels, p = S().profile, now = id === U.current() ? p.level : ((p.lvs || {})[id] || {}).level;
+    let sel = L.some(l => l.id === now) ? now : L[0].id, rf = !!(S().certs || {})["ap-rifaa"];
+    const body = () => `<p class="eyebrow">${t("un." + id)}</p><h3>${t("un.lv2Q")}</h3><p class="muted small">${t("un.lv2S")}</p>
+      <div class="choicecards lvcards">${L.map(l => `<button data-ul="${l.id}" aria-pressed="${sel === l.id}"><span class="ic">${AA.icon(LVIC[l.id] || "dive")}</span><span><b>${t("lv." + l.id)}</b><span>${t("lv.s." + l.id)}</span></span></button>`).join("")}</div>
+      <label class="setting"><span class="grow"><b>RIFAA</b><span>${t("un.rifaaS")}</span></span><span class="switch"><input type="checkbox" id="ulrf" ${rf ? "checked" : ""}><i></i></span></label>
+      <button class="btn block" id="ulok" style="margin-top:var(--sp-4)">${t("path.apply")}</button>`;
+    const close = ui.sheet(`<div id="ulbody" class="stack">${body()}</div>`, t("un.lv2Q"));
+    const wire = () => {
+      u.$$("#ulbody [data-ul]").forEach(b => b.onclick = () => { sel = b.dataset.ul; u.$("#ulbody").innerHTML = body(); wire(); });
+      u.$("#ulrf").onchange = e => { rf = e.target.checked; };
+      u.$("#ulok").onclick = () => { U.setLevel(id, sel, { rifaa: rf }); close(); AA.fx.sfx.up(); if (thenOpen) U.switchTo(id); else { AA.router.refresh(); AA.ui.hud(); } };
+    };
+    wire();
+  };
+  AA.askLevel = askLevel;
+
+  /* ---------- Accueil : « Nouveau : l'apnée » (fermable) ---------- */
+  const newCard = () => `<section class="card uni-new" id="uniNew"><p class="eyebrow" style="margin:0">${t("un.newE")}</p><b class="h4">${t("un.newT")}</b><p class="small muted" style="margin:0">${t("un.newS")}</p>
+    <div class="row"><button class="btn sm" id="uniNewGo">${AA.icon("wave")} ${t("un.newGo")}</button><button class="btn ghost sm" id="uniNewNo">${t("un.later")}</button></div></section>`;
+
+  const decorate = () => {
+    const v = document.getElementById("view"); if (!v) return; const name = AA.router.name;
+    if (name === "profile" && !v.querySelector("#uniCard")) {
+      const anchor = v.querySelector("#uiModeCard") || v.querySelector("section.profile");
+      if (anchor) { anchor.insertAdjacentHTML("afterend", profileCard()); wireProfile(v); }
+      if (AA.router.parse().args[0] === "disciplines") { const c = v.querySelector("#uniCard"); if (c) c.scrollIntoView({ block: "start" }); }
+    }
+    if (name === "home" && S().profile.onboarded && !U.has("apnee") && !S().profile.uniNewNo && !v.querySelector("#uniNew")) {
+      const dest = v.querySelector(".tu-hero, .hero, section.card"); if (dest) {
+        dest.insertAdjacentHTML("afterend", newCard());
+        u.$("#uniNewGo", v).onclick = () => { AA.fx.sfx.tap(); S().profile.uniNewNo = 1; U.add("apnee"); askLevel("apnee", true); };
+        u.$("#uniNewNo", v).onclick = () => { AA.fx.sfx.tap(); S().profile.uniNewNo = 1; AA.store.save(); const c = u.$("#uniNew", v); if (c) c.remove(); };
+      }
+    }
+  };
+  AA.disciplinesDecorate = decorate;
+})();
+
 /* locales/fr.js */
 /* =====================================================================
    Abysse Academy · textes de l'interface en français
@@ -30076,7 +30466,7 @@ AA.i18n.add("fr", {
 
   /* Modes */
   "mode.daily": "Plongée du jour", "mode.flash": "Flashcards", "mode.errors": "Questions à rattraper", "mode.stale": "Rappel des acquis", "mode.doubt": "Mes doutes",
-  "mode.calcs": "Salle des calculs", "mode.examFull": "Examen complet", "mode.examQuick": "Examen rapide", "mode.apnee": "Défi apnée", "mode.duel": "Duel", "mode.pc": "Mode ordinateur",
+  "mode.calcs": "Salle des calculs", "mode.examFull": "Examen complet", "mode.examQuick": "Examen rapide", "mode.apnee": "Défi 60 s", "mode.duel": "Duel", "mode.pc": "Mode ordinateur",
 
   /* Résultats */
   "result.done": "{title} · terminé", "result.air0": "Panne d’air, remontée !",
@@ -30170,7 +30560,7 @@ AA.i18n.add("fr", {
   "club.duelS": "Deux plongeurs, un téléphone, les mêmes 8 questions. Le meilleur score gagne, le plus rapide départage.",
   "club.p1": "Joueur 1", "club.p2": "Joueur 2", "club.start": "Lancer le duel",
   "club.shareT": "Défier le club", "club.shareS": "Partage ton score sur le groupe du club.", "club.share": "Partager mon score",
-  "club.shareText": "Abysse Academy : niveau {l} ({rank}), {xp} XP, meilleur examen {best}/20, record apnée {apnee}. Bats-moi !",
+  "club.shareText": "Abysse Academy : niveau {l} ({rank}), {xp} XP, meilleur examen {best}/20, record du défi 60 s {apnee}. Bats-moi !",
   "club.shared": "Partagé.", "club.copied": "Copié, colle-le dans ton groupe.", "club.copyFail": "Copie impossible : sélectionne le texte.",
 
   /* Réglages */
@@ -31080,7 +31470,7 @@ AA.i18n.add("en", {
 
   /* Modes */
   "mode.daily": "Dive of the day", "mode.flash": "Flashcards", "mode.errors": "Questions to catch up", "mode.stale": "Knowledge refresh", "mode.doubt": "My doubts",
-  "mode.calcs": "Calculation room", "mode.examFull": "Full exam", "mode.examQuick": "Quick exam", "mode.apnee": "Freediving challenge", "mode.duel": "Duel", "mode.pc": "Dive computer mode",
+  "mode.calcs": "Calculation room", "mode.examFull": "Full exam", "mode.examQuick": "Quick exam", "mode.apnee": "60-second challenge", "mode.duel": "Duel", "mode.pc": "Dive computer mode",
 
   /* Results */
   "result.done": "{title} · finished", "result.air0": "Out of air, surface!",
@@ -31174,7 +31564,7 @@ AA.i18n.add("en", {
   "club.duelS": "Two divers, one phone, the same 8 questions. The best score wins; the fastest breaks a tie.",
   "club.p1": "Player 1", "club.p2": "Player 2", "club.start": "Start the duel",
   "club.shareT": "Challenge the club", "club.shareS": "Share your score with the club group.", "club.share": "Share my score",
-  "club.shareText": "Abysse Academy: level {l} ({rank}), {xp} XP, best exam {best}/20, freediving record {apnee}. Beat me!",
+  "club.shareText": "Abysse Academy: level {l} ({rank}), {xp} XP, best exam {best}/20, 60-second record {apnee}. Beat me!",
   "club.shared": "Shared.", "club.copied": "Copied, paste it into your group.", "club.copyFail": "Can’t copy: select the text.",
 
   /* Settings */
@@ -32848,6 +33238,74 @@ AA.i18n.add("en", {
   "aw2.unknown": "Still unknown",
   "aw2.rolesN": "{n} adventure(s) finished",
   "aw2.siteN": "{n}/{t}"
+});
+
+/* locales/disciplines.js */
+/* =====================================================================
+   Abysse Academy · textes des disciplines (plongée bouteille et apnée)
+   FR et EN dans le même fichier. Voir js/core/univers.js.
+   ===================================================================== */
+AA.i18n.add("fr", {
+  "lesson.deepIntroS.ap-init": "Ce qui suit dépasse parfois l’Initiation à l’apnée. C’est ce qui t’aidera à comprendre ton souffle, à répondre aux questions pièges et à préparer l’A1.",
+  "lesson.deepIntroS.ap-a1": "Ce qui suit dépasse parfois le programme A1. C’est ce qui t’aidera à comprendre ton corps en apnée, à répondre aux questions pièges et à préparer l’A2.",
+  "lesson.deepIntroS.ap-a2": "Ce qui suit dépasse parfois le programme A2. C’est ce qui t’aidera à comprendre ta flottabilité et ton souffle, à répondre aux questions pièges et à préparer l’A3.",
+  "lesson.deepIntroS.ap-rifaa": "Ce qui suit dépasse parfois le programme RIFAA. C’est ce qui t’aidera à comprendre tes gestes de secours en apnée, à répondre aux questions pièges et à garder les bons réflexes.",
+  "lesson.deepIntroS.ap-a3": "Ce qui suit dépasse parfois le programme A3. C’est ce qui t’aidera à comprendre la profondeur, à répondre aux questions pièges et à préparer l’A4.",
+  "lesson.deepIntroS.ap-a4": "Ce qui suit dépasse parfois le programme A4. C’est ce qui t’aidera à comprendre la grande profondeur, à répondre aux questions pièges et à préparer la suite (initiateur).",
+  "un.bouteille": "Plongée bouteille", "un.apnee": "Apnée",
+  "un.s.bouteille": "N1, N2, RIFAP, Nitrox, N3, E1, N4, E2.", "un.s.apnee": "A1 à A4 : souffle, profondeur, sécurité en apnée.",
+  "un.menuT": "Changer de discipline", "un.manage": "Gérer mes disciplines", "un.cur": "Discipline : {d}. Changer", "un.goal": "objectif {g}",
+  "un.title": "Mes disciplines",
+  "un.intro": "Étudie la plongée bouteille, l’apnée, ou les deux. Chacune a ses cours, ses quiz, son niveau et sa progression : rien n’est mélangé. L’XP et la flamme restent communes.",
+  "un.keepOne": "Garde au moins une discipline",
+  "un.study": "Étudier : {d}", "un.here": "En cours", "un.open": "Ouvrir", "un.level": "Niveau",
+  "un.newE": "Nouveau", "un.newT": "Apprends aussi l’apnée",
+  "un.newS": "Des cours, des quiz et des aventures d’apnée, à part de la plongée bouteille. Tu bascules d’une discipline à l’autre en un appui.",
+  "un.newGo": "Ajouter l’apnée", "un.later": "Plus tard",
+  "un.onbQ": "Que veux-tu étudier ?", "un.onbS": "Coche une discipline, ou les deux. Tu pourras changer à tout moment dans Profil.",
+  "un.onbSep": "Les deux disciplines restent séparées : cours, quiz et progression à part.",
+  "un.lv2Q": "Où en es-tu en apnée ?", "un.lv2S": "Ton niveau actuel en apnée. Tu pourras le changer à tout moment dans Profil › Mes disciplines.",
+  "un.dives": "Mes sorties en apnée", "un.divesQ": "Combien de sorties en apnée ?",
+  "un.divesS": "Environ. Mer, lac ou fosse. Un apnéiste expérimenté reçoit plus vite des questions approfondies.",
+  "un.divesHint": "On compte les sorties d’apnée en milieu naturel ou en fosse, baptême compris. Une estimation suffit.",
+  "un.rifaaS": "Qualification de secours en apnée (réactions et intervention face à un accident d’apnée).",
+  "un.valid": "Contenu d’apnée à faire valider par un moniteur d’apnée",
+  "un.validS": "Ce cours a été rédigé pour l’appli à partir de sources publiques. Fais-le relire par ton moniteur d’apnée avant de t’y fier.",
+  "lv.a-none": "Pas encore de niveau d’apnée", "lv.a-init": "Initiation faite", "lv.a1": "Apnéiste niveau 1 (A1)", "lv.a2": "Apnéiste niveau 2 (A2)", "lv.a3": "Apnéiste niveau 3 (A3)", "lv.a4": "Apnéiste niveau 4 (A4)",
+  "lv.s.a-none": "Je découvre l’apnée : on commence par le début.", "lv.s.a-init": "J’ai fait une séance de découverte, en piscine ou en mer.",
+  "lv.s.a1": "Premier niveau, en binôme, avec un encadrant, à faible profondeur.", "lv.s.a2": "Premier niveau d’autonomie, en binôme, à faible profondeur.",
+  "lv.s.a3": "Autonome en binôme jusqu’à environ 20 m.", "lv.s.a4": "Autonome en binôme jusqu’à environ 40 m ; accès à la formation de cadre."
+});
+AA.i18n.add("en", {
+  "lesson.deepIntroS.ap-init": "What follows sometimes goes beyond the freediving Initiation. It will help you understand your breath, answer trick questions and prepare for A1.",
+  "lesson.deepIntroS.ap-a1": "What follows sometimes goes beyond the A1 programme. It will help you understand your body in freediving, answer trick questions and prepare for A2.",
+  "lesson.deepIntroS.ap-a2": "What follows sometimes goes beyond the A2 programme. It will help you understand your buoyancy and breath, answer trick questions and prepare for A3.",
+  "lesson.deepIntroS.ap-rifaa": "What follows sometimes goes beyond the RIFAA programme. It will help you understand your rescue gestures in freediving, answer trick questions and keep the right reflexes.",
+  "lesson.deepIntroS.ap-a3": "What follows sometimes goes beyond the A3 programme. It will help you understand depth, answer trick questions and prepare for A4.",
+  "lesson.deepIntroS.ap-a4": "What follows sometimes goes beyond the A4 programme. It will help you understand great depth, answer trick questions and prepare for what comes next (instructor).",
+  "un.bouteille": "Scuba diving", "un.apnee": "Freediving",
+  "un.s.bouteille": "N1, N2, RIFAP, Nitrox, N3, E1, N4, E2.", "un.s.apnee": "A1 to A4: breath-hold, depth and safety in freediving.",
+  "un.menuT": "Change discipline", "un.manage": "Manage my disciplines", "un.cur": "Discipline: {d}. Change", "un.goal": "goal {g}",
+  "un.title": "My disciplines",
+  "un.intro": "Study scuba diving, freediving, or both. Each has its own lessons, quizzes, level and progress: nothing is mixed. XP and streak are shared.",
+  "un.keepOne": "Keep at least one discipline",
+  "un.study": "Study: {d}", "un.here": "Current", "un.open": "Open", "un.level": "Level",
+  "un.newE": "New", "un.newT": "Learn freediving too",
+  "un.newS": "Freediving lessons, quizzes and adventures, kept apart from scuba diving. Switch between the two with one tap.",
+  "un.newGo": "Add freediving", "un.later": "Later",
+  "un.onbQ": "What do you want to study?", "un.onbS": "Pick one discipline, or both. You can change this at any time in Profile.",
+  "un.onbSep": "The two disciplines stay separate: lessons, quizzes and progress apart.",
+  "un.lv2Q": "Where are you in freediving?", "un.lv2S": "Your current freediving level. You can change it at any time in Profile › My disciplines.",
+  "un.dives": "My freediving outings", "un.divesQ": "How many freediving outings?",
+  "un.divesS": "Roughly. Sea, lake or pit. An experienced freediver gets in-depth questions sooner.",
+  "un.divesHint": "Count outdoor or pit freediving sessions, including your first try. An estimate is fine.",
+  "un.rifaaS": "Rescue qualification for freediving (reactions and intervention after a freediving accident).",
+  "un.valid": "Freediving content to be checked by a freediving instructor",
+  "un.validS": "This lesson was written for the app from public sources. Have your freediving instructor check it before relying on it.",
+  "lv.a-none": "No freediving level yet", "lv.a-init": "Intro session done", "lv.a1": "Freediver level 1 (A1)", "lv.a2": "Freediver level 2 (A2)", "lv.a3": "Freediver level 3 (A3)", "lv.a4": "Freediver level 4 (A4)",
+  "lv.s.a-none": "I am discovering freediving: let us start at the beginning.", "lv.s.a-init": "I did an intro session, in a pool or at sea.",
+  "lv.s.a1": "First level, with a buddy and an instructor, at shallow depth.", "lv.s.a2": "First level of autonomy, with a buddy, at shallow depth.",
+  "lv.s.a3": "Autonomous with a buddy down to about 20 m.", "lv.s.a4": "Autonomous with a buddy down to about 40 m; access to instructor training."
 });
 
 /* content/fr/worlds.js */
@@ -35199,7 +35657,7 @@ AA.content.addBadges([
   { id: "gold", icon: "star", name: "Abysse dorée", desc: "Tous les cours N2 réussis à 100 %", test: { k: "worldStars", w: "n2", min: 3, n: "all" } },
   { id: "exam", icon: "exam", name: "Prêt pour l’écrit", desc: "15/20 à un examen blanc", test: { k: "exam", min: 15 } },
   { id: "examfull", icon: "timer", name: "Épreuve complète", desc: "Finir un examen complet", test: { k: "exam", full: true } },
-  { id: "apnee", icon: "timer", name: "Apnéiste", desc: "8 bonnes réponses au défi apnée", test: { k: "apnee", n: 8 } },
+  { id: "apnee", icon: "timer", name: "Sprinter", desc: "8 bonnes réponses au défi 60 s", test: { k: "apnee", n: 8 } },
   { id: "rescue", icon: "buoy", name: "Sauveteur", desc: "Repêcher 10 erreurs", test: { k: "rescued", n: 10 } },
   { id: "daily", icon: "sun", name: "Rituel", desc: "Finir une plongée du jour", test: { k: "daily", n: 1 } },
   { id: "daily5", icon: "sun", name: "Routine de pro", desc: "5 plongées du jour", test: { k: "daily", n: 5 } },
@@ -35252,7 +35710,7 @@ AA.content.addDailyQuests([
   { id: "ok15", t: "Donner 15 bonnes réponses", test: { k: "day", f: "ok", n: 15 } },
   { id: "flash10", t: "Réviser 10 flashcards", test: { k: "day", f: "flash", n: 10 } },
   { id: "scen", t: "Jouer un scénario d’accident", test: { k: "day", f: "scen", n: 1 } },
-  { id: "apnee5", t: "Défi apnée : 5 bonnes réponses", test: { k: "day", f: "apnee", n: 5 } },
+  { id: "apnee5", t: "Défi 60 s : 5 bonnes réponses", test: { k: "day", f: "apnee", n: 5 } },
   { id: "read", t: "Lire ou relire un cours", test: { k: "day", f: "read", n: 1 } },
   { id: "keep", t: "Réviser un thème « À réviser » ou ton plus ancien", test: { k: "keepToday" } }
 ]);
@@ -35741,7 +36199,7 @@ AA.content.addPitfalls([
       html: `<p>Pendant un quiz, touche <b>« J’hésite »</b> (ou appuie longuement sur une réponse) quand tu n’es pas sûr. Même si tu réponds juste, la question reviendra : une bonne réponse au hasard n’est pas une connaissance.</p>` },
     calcs: { t: "La salle des calculs", ic: "calc", go: "train", goL: "S’entraîner",
       html: `<p>Des calculs <b>tirés au hasard</b> à chaque fois (pressions, volumes, autonomie, pressions partielles…) : jamais deux fois les mêmes chiffres. Chaque correction explique la méthode pas à pas.</p>` },
-    apnee: { t: "Le défi apnée", ic: "timer", go: "apnee", goL: "Relever le défi",
+    apnee: { t: "Le défi 60 s", ic: "timer", go: "apnee", goL: "Relever le défi",
       html: `<p>60 secondes pour répondre juste au plus de questions possible. Chaque erreur te coûte 5 secondes d’air.</p>` },
     duel: { t: "Le duel", ic: "users", go: "club", goL: "Lancer un duel",
       html: `<p>Deux joueurs sur le même téléphone répondent chacun leur tour aux mêmes questions. Parfait entre élèves au club.</p>` },
@@ -48089,6 +48547,816 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
 ];
 })();
 
+/* content/fr/apnee/apnee-mondes.js */
+/* =====================================================================
+   Abysse Academy 2.55 · APNÉE · mondes, boss, sigles
+   Discipline séparée de la plongée bouteille : chaque monde porte
+   univers:"apnee" (voir js/core/univers.js). Les identifiants commencent
+   par « ap- » : aucune collision possible avec la plongée bouteille.
+   Parcours inspiré du cursus FFESSM (niveaux A1 à A4). Profondeurs,
+   conditions d'accès et programme : À FAIRE VALIDER par un moniteur
+   d'apnée (sources publiques, manuels fédéraux non consultés).
+   ===================================================================== */
+(function () {
+  "use strict";
+  const C = AA.content;
+  C.apnee = {
+    /* Bandeau affiché en tête de chaque cours d'apnée. */
+    valid: `<div class="callout check apn-valid"><span class="eyebrow">À faire valider</span>Cours d’apnée rédigé pour l’appli à partir de sources publiques. <b>Fais-le relire par ton moniteur d’apnée</b> avant de t’y fier : les règles et les profondeurs peuvent varier selon la fédération et le club.</div>`,
+    safe: `<div class="callout trap"><span class="eyebrow">Sécurité</span>On ne s’entraîne <b>jamais à retenir son souffle seul dans l’eau</b>, ni en voiture, ni dans un bain. À sec, assis, avec quelqu’un à côté, c’est le seul cadre pour les exercices de ce cours.</div>`
+  };
+
+  C.world({ id: "ap-init", univers: "apnee", order: 0, short: "Initiation", title: "Initiation · La surface", sub: "Première apnée : détente, souffle, sécurité de base.", icon: "wave", color: "--world-dec", unlock: null, surface: "Surface · 0 m",
+    boss: { name: "La Méduse paisible", depth: "−3 m", creature: "jelly", intro: "Une méduse flotte entre deux eaux. Détente, respiration, sécurité : montre que tu as compris les bases avant ton premier niveau.", win: "La méduse s’écarte doucement. Le monde A1 est ouvert.", n: 10, hp: 7 } });
+  C.world({ id: "ap-a1", univers: "apnee", order: 1, short: "A1", title: "A1 · Le lagon calme", sub: "Premier niveau : réflexe d’immersion, pression, oreilles, binôme.", icon: "lungs", color: "--world-n1", unlock: { world: "ap-init", all: true }, surface: "Lagon · 0 m",
+    boss: { name: "La Tortue de la baie", depth: "−6 m", creature: "turtle", intro: "Une vieille tortue patrouille dans le lagon. Elle te laisse passer si tu connais ton corps, la pression et le protocole de surface.", win: "La tortue te laisse le passage. Le monde A2 est ouvert.", n: 12, hp: 9 } });
+  C.world({ id: "ap-a2", univers: "apnee", order: 2, short: "A2", title: "A2 · Le tombant bleu", sub: "Premier niveau d’autonomie : flottabilité, besoin de respirer, technique.", icon: "dive", color: "--world-n2", unlock: { world: "ap-a1", all: true }, surface: "Tombant · 0 m",
+    boss: { name: "La Raie du tombant", depth: "−10 m", creature: "ray", intro: "Une raie glisse le long du tombant. Lestage, physiologie, technique : elle observe si tu peux plonger en autonomie.", win: "La raie s’éloigne en ondulant. Le monde A3 est ouvert.", n: 16, hp: 12 } });
+  C.world({ id: "ap-rifaa", univers: "apnee", order: 2.5, short: "RIFAA", title: "RIFAA · Les récifs", sub: "Réagir face à un accident d’apnée : syncope, alerte, oxygène.", icon: "buoy", color: "--world-rifap", unlock: { world: "ap-a2", boss: true }, surface: "Récif · 0 m",
+    boss: { name: "La Murène des récifs", depth: "Récif 3", creature: "moray", intro: "La murène guette ceux qui hésitent. Syncope, alerte, oxygène, bilan : montre que tu sais réagir sans perdre une seconde.", win: "La murène retourne dans son trou. Tu sais secourir un apnéiste.", n: 14, hp: 10 } });
+  C.world({ id: "ap-a3", univers: "apnee", order: 3, short: "A3", title: "A3 · Le grand bleu proche", sub: "Jusqu’à environ 20 m : barotraumatismes, entraînement, secours.", icon: "compass", color: "--world-n3", unlock: { world: "ap-a2", boss: true }, surface: "Grand bleu · 0 m",
+    boss: { name: "Le Thon rouge", depth: "−20 m", creature: "fish", intro: "Un thon rouge fuse dans le bleu. Barotraumatismes, entraînement, secours : il ne ralentit pas pour toi.", win: "Le thon repart d’un coup de queue. Le monde A4 est ouvert.", n: 18, hp: 13 } });
+  C.world({ id: "ap-a4", univers: "apnee", order: 4, short: "A4", title: "A4 · Le grand large", sub: "Jusqu’à environ 40 m : physiologie de la profondeur, organisation d’une séance.", icon: "trophy", color: "--world-e2", unlock: { world: "ap-a3", all: true }, surface: "Grand large · 0 m",
+    boss: { name: "Le Géant du grand bleu", depth: "−40 m", creature: "sunfish", intro: "Une silhouette immense monte du bleu profond. Profondeur, planification, sang-froid : montre que tu sais préparer et sécuriser une séance.", win: "Le géant s’enfonce dans le bleu. Tu as terminé le parcours d’apnée.", n: 20, hp: 14 } });
+
+  /* Sigles utilisés dans les questions d'apnée : [sigle, motif, forme développée, la notion en une phrase]. */
+  C.sigles = (C.sigles || []).concat([
+    ["FFESSM", "\\bFFESSM\\b", "Fédération française d’études et de sports sous-marins", "La fédération française qui délivre les brevets de plongée et d’apnée (niveaux A1 à A4 en apnée)."],
+    ["A1 à A4", "\\bA[1-4]\\b", "Niveaux d’apnée 1 à 4 (cursus FFESSM)", "Les quatre niveaux d’apnéiste : A1 (premier niveau, encadré), A2 (premier niveau d’autonomie), A3 (environ 20 m), A4 (environ 40 m)."],
+    ["RIFAA", "\\bRIFAA\\b", "Réactions et intervention face à un accident d’apnée", "La qualification de secours propre à l’apnée : reconnaître une syncope, alerter, ventiler, donner l’oxygène."],
+    ["IE", "\\bIE[12]?\\b", "Initiateur Entraîneur", "Le premier niveau de cadre d’apnée : il encadre et fait progresser les premiers niveaux."],
+    ["LMC", "\\bLMC\\b", "Perte de contrôle moteur (Loss of Motor Control)", "Avant la syncope, les gestes deviennent saccadés : c’est un signal d’alerte, l’apnéiste doit être secouru sans attendre."],
+    ["STA", "\\bSTA\\b", "Apnée statique (Static Apnea)", "L’apnée immobile, le visage dans l’eau, en piscine ou au bord : c’est l’exercice de base du souffle."],
+    ["DYN", "\\bDYN\\b", "Apnée dynamique (Dynamic Apnea)", "Une distance parcourue sous l’eau en apnée, en piscine, avec ou sans palmes."],
+    ["CWT", "\\bCWT\\b", "Poids constant (Constant Weight)", "Une descente le long d’une ligne avec palmes, sans changer de lest en route : la discipline de profondeur la plus courante."],
+    ["BTT", "\\bBTT\\b", "Blow, Tap, Talk (souffler, tapoter, parler)", "Les trois gestes pour réveiller un apnéiste qui a perdu connaissance : souffler sur son visage, tapoter ses joues, lui parler fort."],
+    ["FIM", "\\bFIM\\b", "Immersion libre (Free Immersion)", "Une descente et une remontée en se tirant sur la ligne, sans palmes."]
+  ]);
+  C.siglesOk = (C.siglesOk || []).concat(["MEF", "MEF1", "MEF2", "VRAI", "ET"]);
+
+  /* Combat de boss : trois phases, effets d'attaque communs (voir boss-fights.js). */
+  const B = (C.bossFight = C.bossFight || {});
+  B["ap-init"] = { diff: 1,
+    phases: [{ n: "La mise à l'eau", d: "0 m", say: "Doucement… la précipitation, c'est mon terrain de jeu." }, { n: "La détente", d: "−1 m", say: "Respire. Plus lentement. Encore plus lentement." }, { n: "Le retour", d: "−3 m → surface", say: "Un binôme, un signe, une sortie propre : tu sais ça, toi ?" }],
+    names: { bite: "Frôlement de tentacule", trouble: "Eau laiteuse", courant: "Petit courant", souffle: "Envie de respirer", proc: "Petit souci en surface", last: "Dérive tranquille" },
+    last: "La méduse dérive au large pour reprendre des forces !", lose: "Tu as manqué de souffle : ton binôme te ramène à la surface. La méduse flotte, imperturbable." };
+  B["ap-a1"] = { diff: 2,
+    phases: [{ n: "La descente", d: "0 → −3 m", say: "Tes oreilles, ton masque, ton lest : tout est prêt ?" }, { n: "Le fond du lagon", d: "−6 m", say: "La pression grimpe vite près de la surface. Tu le savais ?" }, { n: "La remontée", d: "−6 m → surface", say: "Un signe, un souffle, une sortie propre : le protocole de surface, c'est maintenant !" }],
+    names: { bite: "Coup de carapace", trouble: "Sable soulevé", courant: "Courant de la baie", souffle: "Envie de respirer", proc: "Incident en surface", last: "Plongée sous le sable" },
+    last: "La tortue s'enfonce dans le sable pour reprendre des forces !", lose: "Ton souffle est épuisé : ton binôme te récupère en surface. La tortue garde la baie." };
+  B["ap-a2"] = { diff: 3,
+    phases: [{ n: "La descente", d: "0 → −6 m", say: "Tu flottes encore. Où bascule ta flottabilité, plongeur ?" }, { n: "Le fond", d: "−10 m", say: "Ton corps réclame de l'air. Ce n'est pas le manque d'oxygène qui parle, tu sais ?" }, { n: "La remontée", d: "−10 m → surface", say: "C'est ici que les apnéistes perdent connaissance. Garde la tête froide." }],
+    names: { bite: "Coup d'aile", trouble: "Nuage de plancton", narcose: "Vertige du bleu", courant: "Courant du tombant", souffle: "Envie de respirer", proc: "Syncope en surface", calc: "Calcul de lestage", charge: "Plongeon de la raie", last: "Glissade au large" },
+    last: "La raie glisse le long du tombant pour reprendre des forces !", lose: "Tu as tenu trop longtemps : ton binôme te ramène et te surveille. La raie reprend sa ronde." };
+  B["ap-rifaa"] = { diff: 3,
+    phases: [{ n: "L'alerte", d: "En surface", say: "Un apnéiste remonte… et ne répond plus. Le vois-tu seulement ?" }, { n: "Les gestes", d: "Au bord", say: "Voies aériennes, ventilation, oxygène : chaque seconde compte !" }, { n: "L'évacuation", d: "Vers les secours", say: "Qui appelles-tu ? Que dis-tu ? Le temps file…" }],
+    names: { bite: "Morsure du récif", trouble: "Cohue au bord", narcose: "Panique", courant: "Clapot qui gêne", souffle: "Stress du sauveteur", proc: "Syncope en surface", calc: "Calcul de débit", charge: "Morsure fatale", last: "Repli dans le corail" },
+    last: "La murène se replie dans le corail pour reprendre des forces !", lose: "Tu as trop hésité : un autre secouriste prend le relais. La murène retourne dans son trou." };
+  B["ap-a3"] = { diff: 3,
+    phases: [{ n: "La descente", d: "0 → −10 m", say: "À chaque mètre, tes poumons se compressent. Tes oreilles suivent ?" }, { n: "Le fond", d: "−20 m", say: "Les poumons ne font plus que le quart de leur volume. Tiens bon." }, { n: "La remontée", d: "−20 m → surface", say: "Le plus dangereux, c'est la fin : les derniers mètres, la surface." }],
+    names: { bite: "Coup de queue", trouble: "Banc de sardines", narcose: "Ivresse du bleu", courant: "Courant du large", souffle: "Envie de respirer", proc: "Syncope à la surface", calc: "Calcul de volume", charge: "Charge du thon", last: "Fuite dans le bleu" },
+    last: "Le thon fuse dans le bleu pour reprendre des forces !", lose: "Ton souffle est à bout : ton binôme te sécurise en surface. Le thon file dans le bleu." };
+  B["ap-a4"] = { diff: 4,
+    phases: [{ n: "Le briefing", d: "Sur le bateau", say: "Météo, courant, ligne, binôme : as-tu tout prévu ?" }, { n: "La descente", d: "−40 m", say: "À 40 mètres, ton corps n'est plus le même. Ton sang afflue vers le cœur…" }, { n: "La remontée", d: "−40 m → surface", say: "Les derniers mètres décident de tout. Un binôme, un signe, une sortie propre." }],
+    names: { bite: "Remous du géant", trouble: "Eau profonde", narcose: "Ivresse des profondeurs", courant: "Courant de la ligne", souffle: "Envie de respirer", proc: "Syncope en surface", calc: "Calcul de volume", charge: "Montée du géant", last: "Retour dans l'abîme" },
+    last: "Le géant replonge dans l'abîme pour reprendre des forces !", lose: "Tu as dépassé ta limite : l'équipe de sécurité te ramène. Le géant garde le grand bleu." };
+
+  /* Outils d'écriture : mise en situation courte [temps, profondeur, titre, texte, humeur]. */
+  C.apnee.situ = (id, m, title, ctx, steps, retenir) => C.situ({ id, m, title, ctx, team: 2,
+    steps: steps.map(([t, d, h, p, mood]) => (mood ? { t, d, h, p, mood } : { t, d, h, p })), retenir });
+})();
+
+/* content/fr/apnee/apnee-init.js */
+/* Abysse Academy 2.55 · APNÉE · Initiation (ap-init)
+   Contenu rédigé à partir de sources publiques : À FAIRE VALIDER par un moniteur d'apnée. */
+(function () {
+  "use strict";
+  const C = AA.content, V = C.apnee.valid, S = C.apnee.safe;
+
+  C.module({
+    id: "ap-decouverte", world: "ap-init", depth: "Surface", icon: "wave",
+    title: "Découvrir l’apnée", sub: "Ce que c’est, ce que ce n’est pas, la règle d’or",
+    essentiel: V + `
+<p>L’<b>apnée</b>, c’est rester sous l’eau <b>en retenant son souffle</b>, sans bouteille. Tu pars avec l’air de tes poumons : la durée, la profondeur et la sécurité dépendent de ton corps, de ta détente et de ton binôme.</p>
+<h3>Deux grandes familles</h3>
+<div class="tbl"><table><tr><th>En piscine</th><th>En mer</th></tr>
+<tr><td>Statique (STA) : immobile, le visage dans l’eau.<br>Dynamique (DYN) : une distance sous l’eau.</td><td>Profondeur (CWT, FIM) : descente et remontée le long d’une ligne.<br>Plaisir, observation, photo, chasse (autre cadre).</td></tr></table></div>
+<h3>La règle d’or</h3>
+<p>On ne pratique <b>jamais seul</b>. Un apnéiste qui perd connaissance sous l’eau ne peut pas se sauver lui-même : son binôme le surveille du début à la fin, et reste prêt à intervenir.</p>
+${S}`,
+    approfondir: `
+<h3>Pourquoi un cursus par niveaux ?</h3>
+<p>Chaque niveau (A1, A2, A3, A4 à la FFESSM) ajoute de la profondeur autorisée, mais surtout de <b>l’autonomie</b> : connaître son corps, savoir surveiller, savoir secourir. Les équivalences avec d’autres organismes (AIDA, PADI, SSI, Molchanovs) existent mais ne sont pas automatiques : demande à ton moniteur.</p>
+<h3>Apnée et plongée bouteille</h3>
+<p>Les deux disciplines se complètent, mais leurs règles s’opposent parfois : en bouteille on ne bloque <b>jamais</b> sa respiration, en apnée on la retient volontairement. C’est pour cela que l’appli sépare les deux parcours.</p>`,
+    memo: [["Apnée", "Retenir son souffle, sans bouteille."], ["Règle d’or", "Jamais seul : un binôme surveille toujours."], ["STA / DYN / CWT", "Statique, dynamique, profondeur avec palmes."]],
+    moniteur: ["Quelles disciplines pratique-t-on dans notre club ?", "Comment organisez-vous la surveillance du binôme ?"],
+    quiz: [
+      { q: "L’apnée, c’est…", c: ["nager sous l’eau en retenant son souffle", "plonger avec une bouteille d’air", "nager en surface avec un tuba", "plonger avec un recycleur"], a: 0, e: "En apnée, on part avec l’air de ses poumons, sans bouteille." },
+      { q: "Quelle règle ne souffre aucune exception ?", c: ["On porte toujours un lest lourd", "On ne pratique jamais seul", "On descend le plus vite possible", "On évite de parler au binôme"], a: 1, e: "Une perte de connaissance sous l’eau est grave : un binôme présent peut intervenir à temps." },
+      { q: "STA désigne…", c: ["la descente le long d’une ligne", "une distance parcourue sous l’eau", "l’apnée statique, immobile", "une table d’entraînement"], a: 2, e: "STA = apnée statique : on reste immobile, le visage dans l’eau." },
+      { q: "DYN désigne…", c: ["l’apnée statique, immobile, le visage dans l’eau", "une distance parcourue sous l’eau en piscine", "la profondeur en mer", "le protocole de surface"], a: 1, e: "DYN = apnée dynamique : on parcourt une distance sous l’eau, avec ou sans palmes." },
+      { q: "Pourquoi sépare-t-on apnée et plongée bouteille dans l’appli ?", c: ["Leurs règles peuvent s’opposer, comme la respiration", "Elles n’ont rien en commun", "Parce que l’une est un sport et l’autre non", "Pour avoir deux fois plus de questions"], a: 0, e: "On ne retient jamais son souffle en bouteille, alors qu’on le fait volontairement en apnée : mélanger les règles est dangereux.", lvl: 2 },
+      { q: "Un niveau supérieur (A1 vers A4) apporte surtout…", c: ["un équipement plus cher", "plus d’autonomie et de responsabilité", "le droit de plonger seul", "une durée d’apnée minimale imposée à tous"], a: 1, e: "Chaque niveau ajoute profondeur, mais surtout autonomie : connaître son corps, surveiller, secourir.", lvl: 2 }
+    ]
+  });
+  C.apnee.situ("ap-situ-decouverte", "ap-decouverte", "Première séance en bassin", "Deux débutants · bassin de 2 m · moniteur au bord", [
+    [0, 0, "Le briefing", "Le moniteur rappelle la règle d’or : on pratique à deux, l’un fait l’apnée, l’autre surveille de près, jamais seul."],
+    [2, 1, "Apnée statique", "Tu fais une apnée statique, le visage dans l’eau, immobile. Ton binôme reste à tes côtés et te regarde sans te quitter des yeux."],
+    [4, 0, "Retour calme", "Tu sors le visage de l’eau, tu respires calmement et tu fais le signe OK à ton binôme avant de changer de rôle.", "ok"]
+  ], ["Jamais seul : un binôme surveille toujours.", "STA : l’apnée statique, immobile.", "Chacun son tour : un fait l’apnée, l’autre surveille."]);
+
+  C.module({
+    id: "ap-respirer", world: "ap-init", depth: "Surface", icon: "lungs",
+    title: "Respirer et se détendre", sub: "Ventilation, détente, premiers temps d’apnée",
+    essentiel: V + `
+<p>En apnée, <b>la détente est ton premier outil</b> : un corps tendu consomme beaucoup d’oxygène. Avant de plonger, on respire calmement et on se relâche.</p>
+<h3>Avant l’apnée</h3>
+<ul><li>Respirer <b>lentement et amplement</b>, en soufflant plus longtemps qu’on n’inspire.</li><li>Se relâcher : épaules, mâchoire, visage, jambes.</li><li>Une dernière inspiration <b>ample mais sans forcer</b>, puis on part.</li></ul>
+<div class="callout trap"><span class="eyebrow">Piège</span>Respirer très vite et très fort plusieurs fois (<b>hyperventilation</b>) fait baisser le CO₂ : l’envie de respirer arrive plus tard, mais le manque d’oxygène, lui, est toujours là. C’est la voie royale vers la syncope.</div>
+<h3>Après l’apnée</h3>
+<p>On sort le visage de l’eau, on reprend des respirations calmes et amples, puis on attend <b>quelques minutes</b> avant la suivante. Plus l’apnée est longue ou profonde, plus la récupération est longue.</p>`,
+    approfondir: `
+<h3>Le rôle du CO₂</h3>
+<p>Ce n’est pas le manque d’oxygène qui te donne envie de respirer, mais l’<b>accumulation de gaz carbonique</b> (CO₂). Premiers signaux : une gêne dans la gorge, puis des contractions du diaphragme. Ils sont désagréables mais, en apnée détendue, ils arrivent bien avant le danger.</p>
+<h3>Pourquoi on évite l’hyperventilation</h3>
+<p>En hyperventilant, on chasse du CO₂ sans apporter plus d’oxygène. Le signal d’alarme est retardé : on peut manquer d’oxygène <b>sans l’avoir senti venir</b>.</p>`,
+    memo: [["Détente", "Corps relâché = moins d’oxygène consommé."], ["Hyperventilation", "Interdite : retarde l’envie de respirer, pas le manque d’O₂."], ["Récupération", "Respirer calmement, puis laisser du temps."]],
+    moniteur: ["Quelle routine de respiration conseilles-tu avant l’apnée ?", "Combien de temps de repos entre deux apnées statiques ?"],
+    quiz: [
+      { q: "Avant une apnée, la bonne respiration est…", c: ["très rapide et très forte", "lente et ample, sans forcer", "bloquée trois fois", "saccadée par petits coups"], a: 1, e: "On respire lentement et amplement, en relâchant le corps." },
+      { q: "L’hyperventilation avant l’apnée est dangereuse car…", c: ["elle retarde l’envie de respirer sans ajouter d’oxygène", "elle refroidit les poumons et ralentit le cœur", "elle augmente la pression", "elle bouche les oreilles"], a: 0, e: "On chasse du CO₂, donc l’alarme arrive tard, alors que l’oxygène baisse toujours." },
+      { q: "Qu’est-ce qui donne l’envie de respirer ?", c: ["Le manque d’oxygène seulement", "Le froid de l’eau", "L’accumulation de CO₂", "La pression sur les oreilles"], a: 2, e: "C’est le CO₂ qui déclenche l’envie de respirer, pas le manque d’oxygène." },
+      { q: "Pour consommer moins d’oxygène pendant l’apnée, on cherche…", c: ["à bouger vite pour aller plus loin", "à tendre les muscles", "à se détendre complètement", "à parler à son binôme"], a: 2, e: "Un corps détendu consomme moins d’oxygène, donc l’apnée dure plus longtemps." },
+      { q: "Après une apnée, on…", c: ["en refait une aussitôt pour gagner du temps", "respire calmement puis se repose avant la suivante", "bloque encore quelques secondes", "sort de l’eau sans rien dire"], a: 1, e: "On reprend des respirations calmes et on laisse un temps de repos suffisant." },
+      { q: "Pourquoi l’envie de respirer arrive-t-elle avant le danger réel ?", c: ["Parce que le corps réagit au CO₂, avant que l’oxygène ne manque", "Parce que les poumons se vident plus vite que le sang", "Parce que l’eau est froide", "Parce qu’on a trop mangé"], a: 0, e: "Le CO₂ monte et déclenche le signal avant que l’oxygène ne devienne critique, sauf si on a hyperventilé.", lvl: 2 }
+    ]
+  });
+  C.apnee.situ("ap-situ-respirer", "ap-respirer", "Une apnée statique qui tourne mal", "Un apnéiste et son binôme · bassin · piscine calme", [
+    [0, 0, "Avant l’apnée", "Léo respire rapidement et très fort plusieurs fois, pour tenir plus longtemps. Sa binôme Inès fronce les sourcils."],
+    [2, 1, "Trop tard", "Léo ne ressent presque aucune envie de respirer : l’hyperventilation a retardé le signal d’alarme du CO₂, mais l’oxygène baisse.", "bad"],
+    [4, 0, "Inès intervient", "Inès voit un geste saccadé et sort Léo du bassin. Elle lui explique ensuite pourquoi on respire calmement et amplement, jamais en hyperventilant.", "warn"]
+  ], ["On respire lentement et amplement avant l’apnée.", "L’hyperventilation retarde l’envie de respirer, pas le manque d’oxygène.", "Le binôme surveille du début à la fin."]);
+
+  C.addCards([
+    { id: "ap-c0", m: "ap-decouverte", f: "Règle d’or de l’apnée ?", b: "Ne jamais pratiquer seul : un binôme surveille toujours." },
+    { id: "ap-c1", m: "ap-respirer", f: "Qui déclenche l’envie de respirer ?", b: "Le CO₂, pas le manque d’oxygène." },
+    { id: "ap-c2", m: "ap-respirer", f: "Pourquoi éviter l’hyperventilation ?", b: "Elle retarde l’envie de respirer sans ajouter d’oxygène : risque de syncope." }
+  ]);
+  C.addGlossary([
+    { id: "ap-apnee", t: "Apnée", d: "Retenir son souffle, sous l’eau, sans bouteille. On ne la pratique jamais seul.", m: "ap-decouverte", art: "lungs" },
+    { id: "ap-hyperv", t: "Hyperventilation", d: "Respirer très vite et très fort avant l’apnée. Interdit : elle baisse le CO₂, retarde l’envie de respirer et masque le manque d’oxygène.", m: "ap-respirer", art: "lungs" },
+    { id: "ap-co2", t: "Gaz carbonique (CO₂)", d: "Gaz produit par le corps. Son accumulation déclenche l’envie de respirer pendant l’apnée.", m: "ap-respirer", art: "o2" }
+  ]);
+
+  C.procs = (C.procs || []).concat([
+    { id: "proc-ap-init-fin", m: "ap-respirer", title: "Fin d’une apnée statique",
+      q: "Tu viens de finir ta première apnée statique, le visage encore dans l’eau. Remets les bons gestes dans l’ordre.",
+      steps: ["Sortir le visage de l’eau", "Reprendre des respirations amples et calmes", "Faire le signe OK à ton binôme", "Dire à voix haute que tout va bien", "Attendre quelques minutes avant la suivante"],
+      extra: ["Replonger tout de suite pour battre ton temps", "Respirer très vite et très fort plusieurs fois", "Bloquer ton souffle encore un moment pour récupérer", "Partir nager seul vers l’autre bout du bassin"],
+      e: "On sort d’abord le visage, on respire calmement, puis on rassure son binôme par le signe OK et la voix. Le repos évite d’enchaîner les apnées trop vite." }
+  ]);
+})();
+
+/* content/fr/apnee/apnee-a1.js */
+/* Abysse Academy 2.55 · APNÉE · A1 (ap-a1)
+   Contenu rédigé à partir de sources publiques : À FAIRE VALIDER par un moniteur d'apnée. */
+(function () {
+  "use strict";
+  const C = AA.content, V = C.apnee.valid, S = C.apnee.safe;
+
+  C.module({
+    id: "ap-reflexe", world: "ap-a1", depth: "−3 m", icon: "heart",
+    title: "Le réflexe d’immersion", sub: "Ce que fait ton corps quand le visage touche l’eau",
+    essentiel: V + `
+<p>Quand ton visage entre dans l’eau, surtout si elle est fraîche, ton corps déclenche le <b>réflexe d’immersion</b>, hérité des mammifères marins. Il t’aide à économiser l’oxygène.</p>
+<h3>Ce qui se passe</h3>
+<ul><li>Le <b>cœur ralentit</b> (bradycardie).</li><li>Les <b>vaisseaux des bras et des jambes se resserrent</b> : le sang va surtout au cœur, au cerveau et aux poumons.</li><li>Plus on est <b>détendu</b>, plus le réflexe est efficace.</li></ul>
+<div class="callout ex"><span class="eyebrow">Astuce</span>Mouiller le visage avant l’apnée prépare le réflexe. Se détendre aide encore davantage.</div>
+<h3>Le sang remonte vers le thorax</h3>
+<p>En profondeur, le sang des membres est poussé vers le thorax pour compenser la compression des poumons : c’est le <b>« blood shift »</b>, vu surtout en A3 et A4.</p>`,
+    approfondir: `
+<h3>Un effet limité</h3>
+<p>Le réflexe est plus net en eau froide et avec le visage immergé. Il ne remplace ni la détente, ni la surveillance : il ne rend personne invulnérable.</p>
+<h3>Et si on a froid ?</h3>
+<p>Le froid trop fort fait trembler et brûle de l’énergie, donc de l’oxygène. On préfère une combinaison adaptée plutôt que de « résister ».</p>`,
+    memo: [["Réflexe d’immersion", "Cœur plus lent, vaisseaux des membres resserrés."], ["Détente", "Plus on est détendu, plus il aide."], ["Blood shift", "Le sang se concentre vers le thorax en profondeur."]],
+    moniteur: ["Comment prépares-tu ton réflexe d’immersion avant une séance ?", "Que fait-on quand un élève grelotte pendant l’apnée ?"],
+    quiz: [
+      { q: "Le réflexe d’immersion se déclenche surtout quand…", c: ["on mouille le visage, surtout dans l’eau fraîche", "on respire très vite et très fort juste avant", "on a mal aux oreilles", "on porte un lest"], a: 0, e: "Le visage immergé, surtout dans l’eau fraîche, déclenche le réflexe." },
+      { q: "Que fait le cœur pendant ce réflexe ?", c: ["Il accélère", "Il ralentit", "Il s’arrête", "Il ne change pas"], a: 1, e: "Le cœur ralentit (bradycardie) pour économiser l’oxygène." },
+      { q: "Les vaisseaux des bras et des jambes…", c: ["s’élargissent", "se resserrent", "se bouchent", "restent identiques"], a: 1, e: "Ils se resserrent : le sang va surtout au cœur, au cerveau et aux poumons." },
+      { q: "Le réflexe fonctionne mieux quand on est…", c: ["très tendu", "détendu", "essoufflé", "ivre"], a: 1, e: "La détente renforce le réflexe et fait économiser l’oxygène." },
+      { q: "Le « blood shift » désigne…", c: ["le sang qui afflue vers le thorax en profondeur", "un changement de couleur de la peau en profondeur", "une perte de sang", "un type de combinaison"], a: 0, e: "En profondeur, le sang des membres est poussé vers le thorax.", lvl: 2 },
+      { q: "Pourquoi une combinaison est-elle préférable à « résister au froid » ?", c: ["Le froid fait trembler et brûle de l’oxygène", "Le froid rend plus léger", "Le froid empêche d’avoir envie de respirer", "Le froid protège des syncopes"], a: 0, e: "Trembler consomme de l’énergie, donc de l’oxygène : on s’équipe.", lvl: 2 }
+    ]
+  });
+  C.apnee.situ("ap-situ-reflexe", "ap-reflexe", "Visage dans l’eau fraîche", "Deux apnéistes · lagon à 22 °C · surveillance en surface", [
+    [0, 0, "Avant la descente", "Camille mouille son visage et se détend. Son binôme Sacha reste à côté, toujours attentif à sa respiration."],
+    [2, 2, "Le réflexe se déclenche", "Dans l’eau fraîche, son cœur ralentit et ses vaisseaux se resserrent : le sang va surtout vers le cœur, le cerveau et les poumons."],
+    [4, 0, "Retour en surface", "Camille respire calmement, fait signe OK et dit que tout va bien, comme le veut le protocole de surface.", "ok"]
+  ], ["Réflexe d’immersion : cœur plus lent, vaisseaux resserrés.", "La détente le renforce.", "Il ne remplace pas la surveillance."]);
+
+  C.module({
+    id: "ap-pression", world: "ap-a1", depth: "−6 m", icon: "gauge",
+    title: "La pression et tes poumons", sub: "Mariotte en apnée : le volume se réduit",
+    essentiel: V + `
+<p>Plus tu descends, plus la <b>pression</b> augmente : 1 bar tous les 10 m en plus de la pression de l’air. Ton volume de gaz diminue (loi de <b>Mariotte</b>).</p>
+<div class="tbl"><table><tr><th>Profondeur</th><th>Pression absolue</th><th>Volume des poumons</th></tr>
+<tr><td>0 m</td><td>1 bar</td><td>100 %</td></tr><tr><td>10 m</td><td>2 bar</td><td>50 %</td></tr><tr><td>30 m</td><td>4 bar</td><td>25 %</td></tr></table></div>
+<p>Les <b>variations les plus fortes sont près de la surface</b> : entre 0 et 10 m, le volume est divisé par deux. C’est là qu’on équilibre le plus souvent.</p>
+<div class="callout trap"><span class="eyebrow">À retenir</span>À la remontée, le volume revient. En apnée, tu remontes avec l’air que tu as emporté : pas de risque de surpression comme en bouteille.</div>`,
+    approfondir: `
+<h3>Les cavités à équilibrer</h3>
+<p>Les poumons suivent la pression. Les <b>oreilles</b>, les <b>sinus</b> et le <b>masque</b> contiennent de l’air qui ne se comprime pas tout seul : il faut y ajouter de l’air (voir le cours sur les oreilles).</p>
+<h3>Flottabilité</h3>
+<p>Plus on descend, plus le volume des poumons diminue, donc plus on devient lourd : la flottabilité change (voir le cours de l’A2).</p>`,
+    memo: [["Pression", "1 bar de plus tous les 10 m."], ["Mariotte", "Volume divisé par 2 à 10 m, par 4 à 30 m."], ["Surface", "Les plus fortes variations sont entre 0 et 10 m."]],
+    moniteur: ["Peux-tu me montrer la compression des poumons avec une bouteille vide ?", "Pourquoi les oreilles font-elles mal d’abord près de la surface ?"],
+    quiz: [
+      { q: "Un apnéiste est à 10 m en mer : quelle pression absolue subit-il ?", c: ["1 bar", "2 bar", "3 bar", "10 bar"], a: 1, e: "1 bar de l’air plus 1 bar de l’eau : 2 bar absolus." },
+      { q: "En passant de la surface à 10 m, l’air de tes poumons prend quel volume ?", c: ["identique", "divisé par deux", "multiplié par deux", "divisé par dix"], a: 1, e: "Loi de Mariotte : pression doublée, volume divisé par deux." },
+      { q: "À 30 m, le volume de tes poumons est…", c: ["la moitié", "le tiers", "le quart", "le dixième"], a: 2, e: "À 30 m, 4 bar absolus : le volume est divisé par quatre." },
+      { q: "Où la variation de volume est-elle la plus forte, en proportion ?", c: ["Entre 0 et 10 m", "Entre 20 et 30 m", "Entre 30 et 40 m", "Elle est constante"], a: 0, e: "Entre 0 et 10 m, la pression double." },
+      { q: "À la remontée, le volume de l’air de tes poumons…", c: ["continue de diminuer jusqu’à la surface", "revient peu à peu à sa valeur de départ", "devient nul", "double"], a: 1, e: "L’air emporté à la descente reprend son volume en remontant." },
+      { q: "Pourquoi une descente fait-elle devenir plus lourd ?", c: ["Le volume des poumons diminue, donc la poussée d’Archimède aussi", "Le lest grossit quand la pression augmente en descente", "L’eau devient plus dense", "Le corps absorbe du plomb"], a: 0, e: "Moins de volume, moins de poussée : on devient plus lourd.", lvl: 2 }
+    ]
+  });
+  C.apnee.situ("ap-situ-pression", "ap-pression", "Descendre à 10 mètres", "Deux apnéistes · mer calme · ligne de descente", [
+    [0, 0, "En surface", "Tu inspires doucement, tes poumons sont pleins. La pression est de 1 bar, le volume est à 100 %."],
+    [3, 10, "À 10 mètres", "La pression est à 2 bar absolus : le volume de tes poumons est divisé par deux. Tu équilibres tes oreilles à temps."],
+    [6, 20, "À 20 mètres", "La pression atteint 3 bar : les poumons ne font plus qu’un tiers de leur volume. Tu te sens plus lourd, tu restes détendu."],
+    [9, 0, "Retour", "En remontant, le volume revient peu à peu à sa valeur de départ. Tu fais le signe OK à ton binôme.", "ok"]
+  ], ["Pression : 1 bar de plus tous les 10 m.", "Volume divisé par 2 à 10 m, par 4 à 30 m.", "Les plus fortes variations sont près de la surface."]);
+
+  C.module({
+    id: "ap-oreilles", world: "ap-a1", depth: "−6 m", icon: "sound",
+    title: "Équilibrer oreilles et masque", sub: "Valsalva, Frenzel, masque : tôt et sans forcer",
+    essentiel: V + `
+<p>Quand la pression augmente, les cavités remplies d’air doivent être <b>équilibrées</b> : oreilles, sinus, masque.</p>
+<h3>Les oreilles</h3>
+<ul><li>On équilibre <b>tôt</b> et <b>souvent</b>, dès les premiers mètres, avant que ça fasse mal.</li><li><b>Valsalva</b> : on pince le nez et on souffle doucement.</li><li><b>Frenzel</b> : on pince le nez et on pousse l’air avec la langue et la gorge (plus utile en apnée).</li></ul>
+<div class="callout trap"><span class="eyebrow">Règle</span>Douleur à l’oreille : <b>on arrête de descendre</b>. On ne force jamais, au risque de percer le tympan.</div>
+<h3>Le masque</h3>
+<p>En descendant, le masque se plaque sur le visage. On <b>souffle un peu d’air par le nez</b> dans le masque pour équilibrer. Un masque à faible volume réduit le problème.</p>`,
+    approfondir: `
+<h3>Pourquoi tôt ?</h3>
+<p>Plus on attend, plus les trompes d’Eustache se verrouillent sous la pression : l’équilibrage devient impossible. À la douleur, on remonte de quelques mètres, on réessaie doucement.</p>
+<h3>Rhume</h3>
+<p>Nez bouché, oreilles bloquées : on ne plonge pas. Insister crée des barotraumatismes.</p>`,
+    memo: [["Tôt et souvent", "Équilibrer avant la douleur."], ["Douleur", "On arrête de descendre, on ne force pas."], ["Masque", "On souffle un peu d’air par le nez dedans."]],
+    moniteur: ["Quelle méthode d’équilibrage me conseilles-tu ?", "Comment tester mes oreilles avant d’aller profond ?"],
+    quiz: [
+      { q: "Quand équilibre-t-on les oreilles ?", c: ["Quand la douleur apparaît", "Tôt et souvent, avant la douleur", "Une seule fois au fond", "Jamais en apnée"], a: 1, e: "On équilibre dès les premiers mètres, avant que la douleur ne s’installe." },
+      { q: "Douleur vive à l’oreille en descente : on…", c: ["descend plus vite", "souffle très fort", "arrête de descendre", "retire le masque"], a: 2, e: "On arrête de descendre : forcer risque de percer le tympan." },
+      { q: "Pour équilibrer le masque, on…", c: ["souffle un peu d’air par le nez dedans", "avale un peu d’eau pour égaliser", "serre plus la sangle", "retient son souffle"], a: 0, e: "On expire un peu d’air par le nez dans le masque." },
+      { q: "Le Valsalva consiste à…", c: ["pincer le nez et souffler doucement", "bâiller très fort en inclinant la tête", "plonger la tête en bas", "tousser"], a: 0, e: "On pince le nez et on souffle doucement pour envoyer de l’air vers l’oreille." },
+      { q: "Avec un rhume bien installé, on…", c: ["plonge doucement", "ne plonge pas", "plonge en profondeur", "plonge sans masque"], a: 1, e: "Nez et trompes bouchés : l’équilibrage est impossible, on renonce." },
+      { q: "Pourquoi le Frenzel est-il plus adapté à l’apnée ?", c: ["Il fonctionne avec peu d’air, même en profondeur", "Il se fait sans pincer le nez, à la surface", "Il se fait sans oreille", "Il remplace le masque"], a: 0, e: "Frenzel utilise la langue et la gorge, donc peu d’air, ce qui aide quand les poumons se compriment.", lvl: 2 }
+    ]
+  });
+  C.apnee.situ("ap-situ-oreilles", "ap-oreilles", "Oreille qui tire à 3 m", "Deux apnéistes · lagon · descente sur ligne", [
+    [0, 1, "Premiers mètres", "Tu équilibres tôt, dès le premier mètre, en pinçant le nez et en soufflant doucement."],
+    [2, 3, "Une douleur", "À 3 m, ton oreille gauche tire et la douleur augmente. Tu arrêtes de descendre sans forcer.", "warn"],
+    [4, 2, "On réessaie", "Tu remontes d’un mètre, tu équilibres doucement. La douleur persiste : tu renonces et tu préviens ton binôme.", "ok"]
+  ], ["Équilibrer tôt et souvent.", "Douleur : on arrête de descendre, on ne force pas.", "Masque : un peu d’air par le nez."]);
+
+  C.module({
+    id: "ap-binome", world: "ap-a1", depth: "−6 m", icon: "users",
+    title: "Le binôme et le protocole de surface", sub: "Surveiller, récupérer, signaler",
+    essentiel: V + `
+<p>En apnée, le binôme est la <b>sécurité n° 1</b>. Un apnéiste plonge, l’autre surveille <b>sans le quitter des yeux</b> pendant toute l’apnée, puis après la remontée.</p>
+<h3>Le protocole de surface</h3>
+<p>À la remontée, l’apnéiste, dès la surface : retire le masque, fait le <b>signe OK</b> et dit <b>« ça va »</b>, puis respire calmement. Son binôme le surveille encore <b>environ 30 secondes</b> : c’est le moment où la syncope est la plus probable.</p>
+<ul><li>Pas de signe OK clair ? Le binôme réagit tout de suite.</li><li>Le temps de repos entre deux apnées est <b>au moins égal à la durée de la précédente</b> (souvent plus), selon le moniteur.</li></ul>
+${S}`,
+    approfondir: `
+<h3>Les rôles</h3>
+<p>Celui qui surveille reste en surface en eau libre, au plus près, et jamais distrait. On change de rôle après chaque apnée.</p>
+<h3>Le signe OK</h3>
+<p>Un « OK » doit être <b>clair et volontaire</b> : un geste mou ou un faux OK doit alerter. En cas de doute, on agit.</p>`,
+    memo: [["Binôme", "Surveille avant, pendant et après l’apnée."], ["Protocole", "Masque retiré, signe OK, « ça va »."], ["30 secondes", "Surveillance après la remontée."]],
+    moniteur: ["Quel est le protocole exact de surface dans notre club ?", "Combien de temps de repos entre deux apnées profondes ?"],
+    quiz: [
+      { q: "Quand le binôme surveille-t-il ?", c: ["Pendant la descente, pas après", "Avant, pendant et après l’apnée", "Au retour", "Quand il y pense"], a: 1, e: "La surveillance couvre toute l’apnée, y compris la phase de récupération." },
+      { q: "Au retour en surface, que fait l’apnéiste ?", c: ["Il replonge aussitôt pour profiter de son souffle", "Il retire le masque, fait le signe OK et dit « ça va »", "Il se met sur le dos sans bouger", "Il rejoint le bateau"], a: 1, e: "C’est le protocole de surface : masque retiré, OK, parole." },
+      { q: "Combien de temps le binôme surveille-t-il encore après la remontée ?", c: ["≈ 5 secondes", "≈ 30 secondes", "≈ 5 minutes", "Pas besoin"], a: 1, e: "Environ 30 secondes : c’est la période à risque pour la syncope." },
+      { q: "Le temps de repos entre deux apnées doit être…", c: ["plus court à chaque apnée pour gagner du temps", "au moins égal à la durée de l’apnée précédente", "nul", "toujours de 10 secondes"], a: 1, e: "On laisse au moins le temps de l’apnée précédente, souvent plus." },
+      { q: "Le binôme ne voit pas le signe OK : il…", c: ["attend un peu", "réagit tout de suite", "plonge à son tour", "regarde ailleurs"], a: 1, e: "Pas de signe OK clair : on réagit immédiatement." },
+      { q: "Pourquoi la syncope est-elle plus probable à la remontée ?", c: ["La pression baisse et l’oxygène dans le sang chute", "L’eau est plus froide près de la surface", "Le lest change", "Le masque se remplit"], a: 0, e: "En remontant, la pression partielle d’oxygène chute d’un coup : la syncope peut survenir en fin de remontée ou juste à la surface.", lvl: 2 }
+    ]
+  });
+  C.apnee.situ("ap-situ-binome", "ap-binome", "Retour de Sacha", "Deux apnéistes · lagon · eau calme", [
+    [0, 5, "En descente", "Sacha descend sur la ligne, Camille le suit des yeux depuis la surface, sans se laisser distraire."],
+    [3, 0, "Retour en surface", "Sacha retire son masque, fait le signe OK et dit « ça va ». Camille se tient à portée de main.", "ok"],
+    [4, 0, "Encore 30 secondes", "Camille continue de surveiller Sacha pendant une trentaine de secondes : c’est la période à risque de syncope.", "warn"]
+  ], ["Binôme : avant, pendant et après.", "Protocole : masque retiré, OK, « ça va ».", "Surveiller encore environ 30 secondes."]);
+
+  C.addCards([
+    { id: "ap-c3", m: "ap-reflexe", f: "Effets du réflexe d’immersion ?", b: "Cœur plus lent, vaisseaux des membres resserrés." },
+    { id: "ap-c4", m: "ap-pression", f: "Volume des poumons à 10 m ?", b: "Divisé par deux (2 bar)." },
+    { id: "ap-c5", m: "ap-oreilles", f: "Douleur à l’oreille en descente ?", b: "On arrête de descendre, on ne force pas." },
+    { id: "ap-c6", m: "ap-binome", f: "Protocole de surface ?", b: "Masque retiré, signe OK, « ça va », surveillance d’environ 30 s." }
+  ]);
+  C.addGlossary([
+    { id: "ap-reflexe", t: "Réflexe d’immersion", d: "Réaction du corps quand le visage touche l’eau : le cœur ralentit et les vaisseaux des membres se resserrent.", m: "ap-reflexe", art: "heart" },
+    { id: "ap-frenzel", t: "Frenzel", d: "Technique d’équilibrage des oreilles : nez pincé, on pousse l’air avec la langue et la gorge. Adaptée à l’apnée.", m: "ap-oreilles", art: "sound" },
+    { id: "ap-protocole", t: "Protocole de surface", d: "Gestes à la remontée : retirer le masque, faire le signe OK, dire « ça va ». Le binôme surveille encore environ 30 secondes.", m: "ap-binome", art: "users" }
+  ]);
+
+  C.procs = (C.procs || []).concat([
+    { id: "proc-ap-oreille", m: "ap-oreilles", title: "Douleur à l’oreille en descente",
+      q: "À 4 m de profondeur, ton oreille te fait très mal pendant la descente. Remets les bons gestes dans l’ordre.",
+      steps: ["Arrêter de descendre", "Remonter de quelques mètres", "Tenter d’équilibrer doucement", "Renoncer si la douleur persiste", "Prévenir ton binôme à la surface"],
+      extra: ["Souffler plus fort pour que ça passe", "Continuer la descente sans rien dire", "Retirer le masque pour respirer", "Refaire une descente tout de suite"],
+      e: "On arrête de descendre dès que la douleur apparaît, puis on remonte pour soulager et on essaie doucement. Forcer peut percer le tympan : si ça ne passe pas, on renonce et on le dit." },
+    { id: "proc-ap-protocole", m: "ap-binome", title: "Le binôme remonte d’une apnée",
+      q: "Ton binôme termine une apnée et fait surface près de toi. Remets le protocole de surveillance dans l’ordre.",
+      steps: ["Le suivre des yeux pendant la remontée", "Te placer à portée de main à sa surface", "Attendre son signe OK et son « ça va »", "Le surveiller encore une trentaine de secondes", "Noter le temps avant l’apnée suivante"],
+      extra: ["Regarder ailleurs dès qu’il a la tête hors de l’eau", "Lui demander de replonger aussitôt", "Partir chercher le bateau dès son retour", "Le laisser seul puisqu’il a répondu"],
+      e: "On garde l’œil sur lui jusqu’au bout : la syncope survient souvent à la surface. Le signe OK clair, puis une trentaine de secondes de surveillance, ferment le protocole." }
+  ]);
+})();
+
+/* content/fr/apnee/apnee-a2.js */
+/* Abysse Academy 2.55 · APNÉE · A2 (ap-a2)
+   Contenu rédigé à partir de sources publiques : À FAIRE VALIDER par un moniteur d'apnée. */
+(function () {
+  "use strict";
+  const C = AA.content, V = C.apnee.valid, S = C.apnee.safe;
+
+  C.module({
+    id: "ap-flotte", world: "ap-a2", depth: "−10 m", icon: "scale",
+    title: "Flottabilité et lestage", sub: "Être léger en surface, neutre vers 10 m",
+    essentiel: V + `
+<p>En apnée, la <b>flottabilité</b> change vite : en descendant, le volume des poumons et de la combinaison diminue, donc on devient plus lourd.</p>
+<h3>Le lestage</h3>
+<ul><li>On se lest pour <b>flotter légèrement en surface</b>, poumons pleins.</li><li>Souvent, on cherche à être <b>neutre vers 10 m</b> : au-delà on tombe sans effort, en-dessous on remonte avec un coup de palme.</li><li>Une combinaison épaisse flotte plus : il faut plus de lest, qui se tasse en profondeur.</li></ul>
+<div class="callout trap"><span class="eyebrow">Sécurité</span>Le lest se porte à la ceinture, avec une boucle qui se <b>largue d’un seul geste</b>, boucle libre devant. On ne le fixe jamais d’une façon qui empêche de le lâcher.</div>
+<h3>Chute libre</h3>
+<p>Quand on devient plus lourd que l’eau, on tombe en <b>chute libre</b> : on n’a plus à palmer, on économise l’oxygène. À la remontée, on doit lutter contre la flottabilité négative jusqu’à la zone neutre.</p>`,
+    approfondir: `
+<h3>Ajuster son lest</h3>
+<p>Le bon lestage dépend de la combinaison, de ton volume pulmonaire et du lieu (eau douce ou mer). On le règle avec le moniteur, par petites touches, plutôt que « au jugé ».</p>
+<h3>Eau douce ou eau de mer ?</h3>
+<p>L’eau salée porte davantage que l’eau douce : il faut <b>plus de lest en mer</b> qu’en lac ou en piscine. À régler à chaque changement de lieu.</p>`,
+    memo: [["Neutre ≈ 10 m", "Un repère de lestage courant, à valider avec ton moniteur."], ["Ceinture", "Se largue d’un geste, boucle libre."], ["Mer", "Plus de lest qu’en eau douce."]],
+    moniteur: ["Quel lestage pour ma combinaison ?", "Comment tester ma flottabilité en surface ?"],
+    quiz: [
+      { q: "En descendant, ta flottabilité…", c: ["augmente", "devient négative peu à peu", "reste identique à toute profondeur", "devient nulle"], a: 1, e: "Les volumes diminuent, donc on devient plus lourd et on tend vers la flottabilité négative." },
+      { q: "Le bon lestage rend, en surface…", c: ["très lourd", "légèrement flottant", "totalement immergé", "instable"], a: 1, e: "On flotte légèrement en surface, poumons pleins." },
+      { q: "Où cherche-t-on souvent à être neutre ?", c: ["En surface", "Vers 10 m", "Au fond", "Après la remontée"], a: 1, e: "Un repère courant : neutre vers 10 m, à valider avec le moniteur." },
+      { q: "La ceinture de lest se…", c: ["verrouille sans pouvoir se larguer", "largue d’un seul geste", "fixe sous le gilet", "ferme avec un nœud"], a: 1, e: "On doit pouvoir larguer le lest d’un seul geste, boucle libre." },
+      { q: "Pourquoi plus de lest en mer qu’en eau douce ?", c: ["L’eau salée porte davantage", "La mer est plus froide", "Il y a plus de vagues", "Les poissons tirent"], a: 0, e: "L’eau de mer est plus dense, donc plus portante : on ajoute du lest.", lvl: 2 },
+      { q: "Une combinaison plus épaisse demande…", c: ["plus de lest", "moins de lest", "aucun lest", "un lest sur la poitrine"], a: 0, e: "Elle flotte davantage : on compense avec plus de lest.", lvl: 2 }
+    ]
+  });
+  C.apnee.situ("ap-situ-flotte", "ap-flotte", "Bien lester en mer", "Deux apnéistes · mer · combinaison de 5 mm", [
+    [0, 0, "Flotter en surface", "Sacha est légèrement flottant en surface, poumons pleins : son lestage est bon pour cette combinaison épaisse."],
+    [3, 10, "Neutre vers 10 m", "À 10 m, Sacha est neutre : il n’a plus besoin de palmer pour descendre, il économise son oxygène."],
+    [6, 12, "Chute libre", "Plus profond, il devient plus lourd et tombe sans effort ; il surveille la ligne et garde le calme."],
+    [9, 0, "Remontée", "À la remontée, il lutte un peu contre le poids jusqu’à la zone neutre, puis flotte vers la surface.", "ok"]
+  ], ["Flottant en surface, neutre vers 10 m.", "Ceinture larguable d’un geste.", "Plus de lest en mer qu’en eau douce."]);
+
+  C.module({
+    id: "ap-hypo", world: "ap-a2", depth: "−10 m", icon: "o2",
+    title: "Le besoin de respirer et la syncope", sub: "CO₂, hypoxie, signes d’alerte",
+    essentiel: V + `
+<p>Deux signaux distincts : le <b>besoin de respirer</b> (CO₂) et le <b>manque d’oxygène</b> (hypoxie). Le premier te prévient, le second ne prévient presque pas.</p>
+<h3>Le besoin de respirer</h3>
+<p>Contractions du diaphragme, gêne dans la gorge : <b>c’est le CO₂</b>. On peut souvent poursuivre un peu, mais il faut penser à la remontée.</p>
+<h3>La syncope hypoxique</h3>
+<p>Quand l’oxygène baisse trop, le cerveau « se coupe » : c’est la <b>syncope</b> (ou « blackout »). Elle survient souvent <b>en fin de remontée ou à la surface</b>, parce que la pression chute et l’oxygène avec.</p>
+<ul><li>Signes avant-coureurs : gestes saccadés (<b>LMC</b>), vue qui se rétrécit, picotements.</li><li>Facteurs : hyperventilation, apnée trop longue, efforts, apnées enchaînées.</li></ul>
+${S}`,
+    approfondir: `
+<h3>Samba et LMC</h3>
+<p>La <b>perte de contrôle moteur (LMC)</b> est une syncope partielle : l’apnéiste « samba », tremble, perd l’équilibre. Il peut reprendre seul, mais doit être surveillé de près : c’est un signal pour réduire le programme.</p>
+<h3>Récupération</h3>
+<p>Après un incident, on arrête la séance et on ne reprend pas avant l’avis d’un médecin si la syncope a duré.</p>`,
+    memo: [["Besoin de respirer", "CO₂ : un avertissement."], ["Syncope", "Hypoxie : sans avertissement, surtout en fin de remontée."], ["LMC", "Gestes saccadés : signal d’alerte."]],
+    moniteur: ["Quels signes précoces surveille-t-on chez un élève ?", "Que fait-on après une LMC ?"],
+    quiz: [
+      { q: "Le besoin de respirer vient surtout…", c: ["du manque d’oxygène", "du CO₂ qui s’accumule", "du froid", "de la pression"], a: 1, e: "C’est le CO₂ qui donne envie de respirer." },
+      { q: "La syncope hypoxique survient souvent…", c: ["au tout début de la descente", "en fin de remontée ou à la surface", "au fond seulement", "pendant le briefing"], a: 1, e: "La pression baisse en remontant, l’oxygène aussi : la syncope guette la fin de remontée." },
+      { q: "LMC signifie…", c: ["Longue Maîtrise du Corps pendant l’apnée", "Loss of Motor Control, perte de contrôle moteur", "Lourde Mise à Chaud", "Limite Maximale de Charge"], a: 1, e: "LMC : gestes saccadés, signal d’une syncope partielle." },
+      { q: "Quel facteur favorise la syncope ?", c: ["La détente", "L’hyperventilation", "Une combinaison moulante", "Une eau calme"], a: 1, e: "L’hyperventilation retarde l’envie de respirer et masque le manque d’oxygène." },
+      { q: "Pourquoi la syncope n’est-elle pas annoncée par le besoin de respirer ?", c: ["Le CO₂ n’a pas encore dépassé son seuil alors que l’oxygène baisse déjà", "L’oxygène sert d’alarme au cerveau, bien avant que le CO₂ ne monte", "Le cœur s’arrête avant", "L’eau étouffe le signal"], a: 0, e: "Si on a hyperventilé, le CO₂ est bas : l’alarme n’arrive pas alors que l’oxygène baisse.", lvl: 2 },
+      { q: "Après une LMC, la bonne décision est de…", c: ["refaire une apnée plus longue le jour même", "arrêter la séance et en parler au moniteur", "cacher l’incident", "plonger plus profond"], a: 1, e: "Une LMC est un avertissement : on s’arrête, on analyse, on informe.", lvl: 2 }
+    ]
+  });
+  C.apnee.situ("ap-situ-hypo", "ap-hypo", "Une remontée à risque", "Deux apnéistes · tombant · surveillance de surface", [
+    [0, 10, "Au fond", "Léo atteint 10 m. L’envie de respirer apparaît sous forme de contractions : c’est le CO₂, un avertissement."],
+    [3, 5, "En remontant", "Plus il remonte, plus la pression baisse et l’oxygène avec : le risque de syncope approche de la surface.", "warn"],
+    [5, 0, "À la surface", "Inès voit ses gestes saccadés (LMC) : elle le soutient aussitôt, lui fait respirer calmement, puis arrête la séance.", "bad"]
+  ], ["Le besoin de respirer vient du CO₂.", "La syncope guette la fin de remontée.", "LMC : on arrête la séance."]);
+
+  C.module({
+    id: "ap-technique", world: "ap-a2", depth: "−10 m", icon: "dive",
+    title: "Technique de descente et de palmage", sub: "Canard, palmage ample, détente",
+    essentiel: V + `
+<p>Une bonne technique économise l’oxygène : mouvements amples et lents, corps allongé, tête dans l’axe.</p>
+<h3>La descente</h3>
+<ul><li><b>Canard</b> : on plie le buste, on lève les jambes en l’air : on s’enfonce d’un coup, sans effort.</li><li>On équilibre les oreilles <b>pendant</b> la descente, sans attendre.</li><li>Puis on se laisse couler, ou on palme doucement, selon la flottabilité.</li></ul>
+<h3>Le palmage</h3>
+<p>Coups <b>amples et lents</b>, depuis les hanches, jambes quasi tendues. Un palmage rapide gaspille l’oxygène.</p>
+<h3>La remontée</h3>
+<p>Remonter <b>face à la surface</b>, bras relâchés, sans sprint. Le regard reste sur la surface et le binôme.</p>`,
+    approfondir: `
+<h3>La ligne</h3>
+<p>En profondeur, la ligne guide et sécurise. On évite de s’y accrocher avec tout le poids : elle est parfois sous tension et sert au binôme.</p>
+<h3>Fin de remontée</h3>
+<p>Les derniers mètres sont les plus critiques : on garde du souffle, on ne force pas, on prépare le protocole de surface.</p>`,
+    memo: [["Canard", "Buste plié, jambes en l’air : on s’enfonce d’un coup."], ["Palmage", "Ample et lent."], ["Remontée", "Face à la surface, sans sprint."]],
+    moniteur: ["Peux-tu corriger mon canard ?", "Comment travailler un palmage plus économe ?"],
+    quiz: [
+      { q: "Le « canard » consiste à…", c: ["plier le buste et lever les jambes pour s’enfoncer", "nager sur le dos en regardant le fond de l’eau", "palmer vite en gardant la tête hors de l’eau", "s’accrocher à la ligne pour descendre à la force des bras"], a: 0, e: "On plie le buste et on lève les jambes : le poids des jambes fait descendre." },
+      { q: "Un bon palmage est…", c: ["rapide et nerveux", "ample et lent", "saccadé", "uniquement avec les genoux"], a: 1, e: "Ample et lent : on gaspille moins d’oxygène." },
+      { q: "On équilibre les oreilles…", c: ["pendant la descente, dès les premiers mètres", "une fois arrivé tout au fond", "pas du tout, le corps s’adapte seul", "à la remontée, quand ça fait mal"], a: 0, e: "On équilibre pendant la descente, avant la douleur." },
+      { q: "À la remontée, on regarde…", c: ["le fond, pour repérer la ligne de descente", "vers la surface, en gardant un œil sur le binôme", "ses pieds", "le manomètre"], a: 1, e: "On remonte face à la surface, détendu." },
+      { q: "Les derniers mètres de la remontée sont…", c: ["les plus critiques", "sans risque", "inutiles", "plus rapides"], a: 0, e: "La pression baisse vite : on y garde du souffle et on se prépare au protocole.", lvl: 2 },
+      { q: "Pourquoi éviter de s’accrocher de tout son poids à la ligne ?", c: ["Elle sert de repère et de sécurité, donc doit rester disponible", "Elle est dangereuse en elle-même pour tous les plongeurs", "Elle casse toujours", "Elle gêne le palmage"], a: 0, e: "La ligne guide et peut servir au binôme : on la tient légèrement.", lvl: 2 }
+    ]
+  });
+  C.apnee.situ("ap-situ-technique", "ap-technique", "Un canard et un palmage économe", "Deux apnéistes · eau calme · ligne de descente", [
+    [0, 0, "Le canard", "Sacha plie le buste, lève les jambes : il s’enfonce d’un coup, sans effort, et équilibre ses oreilles dès les premiers mètres."],
+    [3, 8, "Palmage lent", "Il descend en palmage ample et lent, depuis les hanches, sans gaspiller d’oxygène."],
+    [6, 5, "Face à la surface", "Il remonte face à la surface, bras relâchés, sans sprint, et garde un œil sur son binôme.", "ok"]
+  ], ["Canard, palmage ample et lent.", "Équilibrer pendant la descente.", "Remonter face à la surface, sans sprint."]);
+
+  C.addCards([
+    { id: "ap-c7", m: "ap-flotte", f: "Où vise-t-on la flottabilité neutre ?", b: "Vers 10 m (repère à valider avec ton moniteur)." },
+    { id: "ap-c8", m: "ap-hypo", f: "Qui donne l’envie de respirer ?", b: "Le CO₂. La syncope vient du manque d’oxygène, sans prévenir." },
+    { id: "ap-c9", m: "ap-technique", f: "Palmage économe ?", b: "Ample et lent, depuis les hanches." }
+  ]);
+  C.addGlossary([
+    { id: "ap-lest", t: "Lestage", d: "Poids ajouté à la ceinture pour flotter légèrement en surface et être neutre vers 10 m. La boucle se largue d’un seul geste.", m: "ap-flotte", art: "scale" },
+    { id: "ap-syncope", t: "Syncope hypoxique", alt: ["blackout"], d: "Perte de connaissance par manque d’oxygène, souvent en fin de remontée ou à la surface. Elle prévient peu : le binôme surveille.", m: "ap-hypo", art: "o2" },
+    { id: "ap-lmc", t: "LMC", d: "Perte de contrôle moteur : gestes saccadés, tremblements. Signal d’alerte avant la syncope.", m: "ap-hypo", art: "o2" }
+  ]);
+
+  C.procs = (C.procs || []).concat([
+    { id: "proc-ap-envie", m: "ap-hypo", title: "Envie de respirer à 8 m",
+      q: "À 8 m, une forte envie de respirer te prend avec des contractions. Remets les bons gestes dans l’ordre.",
+      steps: ["Renoncer à continuer la descente", "Faire demi-tour calmement", "Remonter à vitesse tranquille, face à la surface", "Faire le protocole de surface", "Prendre un repos plus long avant la suivante"],
+      extra: ["Accélérer le palmage pour finir plus vite", "Descendre encore pour vérifier ta limite", "Hyperventiler au retour avant de repartir", "Rester au fond pour attendre que ça passe"],
+      e: "Le besoin de respirer est un avertissement : on s’arrête, on remonte tranquillement, puis on applique le protocole de surface et on se repose davantage avant de repartir." }
+  ]);
+})();
+
+/* content/fr/apnee/apnee-rifaa.js */
+/* Abysse Academy 2.55 · APNÉE · RIFAA (ap-rifaa)
+   Réactions et intervention face à un accident d'apnée : équivalent apnée du RIFAP.
+   Gestes de secours : À FAIRE VALIDER par un moniteur d'apnée / formateur secourisme,
+   selon les recommandations en vigueur et ta formation. */
+(function () {
+  "use strict";
+  const C = AA.content, V = C.apnee.valid;
+  const SEC = `<div class="callout check"><span class="eyebrow">Ta formation d’abord</span>Ces gestes suivent les recommandations publiques de secourisme. Ta formation RIFAA et ton moniteur priment : fais-les valider.</div>`;
+
+  C.module({
+    id: "ap-rifaa-syncope", world: "ap-rifaa", depth: "Récif 3", icon: "buoy",
+    title: "Réagir à une syncope en apnée", sub: "Sortir, dégager, BTT, ventiler",
+    essentiel: V + SEC + `
+<p>Une syncope en apnée est une <b>urgence immédiate</b> : la victime est souvent le visage dans l’eau, sans réaction. Chaque seconde compte, mais <b>sans te mettre en danger</b>.</p>
+<h3>Les gestes dans l’ordre</h3>
+<ol><li><b>Sortir le visage de l’eau</b> et maintenir la tête : la bouche et le nez hors de l’eau.</li><li><b>Retirer le masque</b> et dégager le visage.</li><li><b>BTT</b> : souffler (<i>blow</i>) sur le visage, tapoter (<i>tap</i>) les joues, parler (<i>talk</i>) fort pour obtenir une réaction.</li><li>Si pas de reprise rapide : <b>alerter</b> et <b>ventiler</b> (insufflations) jusqu’à la reprise de la respiration.</li><li>Dès que possible, <b>sortir de l’eau</b> et mettre l’oxygène.</li></ol>
+<div class="callout ex"><span class="eyebrow">Souvent</span>Après un BTT et quelques secondes d’air, beaucoup d’apnéistes reprennent conscience. Mais on <b>alerte et on surveille quand même</b>.</div>`,
+    approfondir: `
+<h3>Dans l’eau ou au bord ?</h3>
+<p>Si la victime ne respire pas, on ventile <b>dès que possible</b>, même dans l’eau si on sait le faire en sécurité, sinon on la ramène au bord ou au bateau.</p>
+<h3>Pourquoi ventiler ?</h3>
+<p>Le problème est le <b>manque d’oxygène</b>, pas un arrêt du cœur au départ. Redonner de l’air tôt évite que le cœur ne s’arrête.</p>`,
+    memo: [["BTT", "Blow, Tap, Talk : souffler, tapoter, parler."], ["Voies aériennes", "Visage hors de l’eau, masque retiré."], ["Ventiler", "Si pas de respiration : insufflations, alerter."]],
+    moniteur: ["Quel protocole de ventilation en eau applique-t-on ici ?", "Comment s’entraîne-t-on au BTT ?"],
+    quiz: [
+      { q: "Première action face à une syncope en apnée ?", c: ["Sortir le visage de l’eau", "Attendre le réveil", "Lui retirer le lest en dernier", "Appeler sans bouger"], a: 0, e: "On libère d’abord les voies aériennes : le visage hors de l’eau." },
+      { q: "Que signifie BTT ?", c: ["Blow, Tap, Talk", "Breathe, Test, Time", "Bring, Tow, Tell", "Bag, Tube, Tank"], a: 0, e: "Souffler sur le visage, tapoter les joues, parler fort." },
+      { q: "Pourquoi retire-t-on le masque ?", c: ["Pour dégager le visage et la bouche", "Pour le garder avec soi au retour", "Pour le nettoyer", "Pour l’alléger"], a: 0, e: "On dégage le visage pour vérifier la respiration et ventiler." },
+      { q: "Si la victime ne respire pas malgré le BTT, on…", c: ["attend deux minutes", "alerte et ventile", "la laisse flotter", "lui donne à boire"], a: 1, e: "Sans respiration, on alerte et on ventile sans attendre." },
+      { q: "Pourquoi ventiler tôt ?", c: ["Le manque d’oxygène est la cause : en redonner évite l’arrêt cardiaque", "Pour la réchauffer plus vite qu’avec une couverture de survie", "Pour la réveiller en la secouant", "Pour économiser de l’oxygène"], a: 0, e: "La syncope vient d’un manque d’oxygène : redonner de l’air protège le cœur.", lvl: 2 },
+      { q: "Après une reprise rapide, on…", c: ["laisse l’apnéiste replonger", "alerte quand même et surveille", "ne dit rien", "le rentre à la nage seul"], a: 1, e: "Même après reprise, on alerte et on surveille : des complications peuvent apparaître.", lvl: 2 }
+    ]
+  });
+  C.apnee.situ("ap-situ-rifaa-syncope", "ap-rifaa-syncope", "Un apnéiste inerte à la surface", "Équipe de trois · bouée · mer calme", [
+    [0, 0, "Repérage", "Léo remonte et s’affaisse, le visage dans l’eau, sans réponse. Inès se précipite, sans se mettre en danger."],
+    [1, 0, "Voies aériennes", "Elle sort son visage de l’eau, retire le masque et dégage la bouche et le nez.", "warn"],
+    [2, 0, "BTT", "Elle souffle sur son visage, tapote ses joues et lui parle fort : Léo ouvre les yeux et respire.", "ok"],
+    [4, 0, "Alerte et surveillance", "Inès fait quand même alerter, rejoint le bord et donne l’oxygène, en surveillant sa respiration."]
+  ], ["Visage hors de l’eau, masque retiré.", "BTT : souffler, tapoter, parler.", "Alerter et ventiler si pas de respiration."]);
+
+  C.module({
+    id: "ap-rifaa-bilan", world: "ap-rifaa", depth: "Récif 3", icon: "phone",
+    title: "Alerter, oxygène et bilan", sub: "Message d’alerte, oxygène, surveillance",
+    essentiel: V + SEC + `
+<h3>Alerter</h3>
+<p>Un message d’alerte clair : <b>qui</b> appelle, <b>où</b> (position du bateau ou du site), <b>quoi</b> (syncope en apnée), <b>état</b> de la victime, <b>gestes déjà faits</b>. En mer : <b>VHF canal 16</b> ou <b>196</b> ; sur terre : <b>15</b> ou <b>112</b>.</p>
+<h3>L’oxygène</h3>
+<p>On met l’oxygène <b>dès que possible</b>, même si la victime se sent bien : un manque d’oxygène a duré. On note l’heure de mise en route.</p>
+<h3>Le bilan</h3>
+<ul><li>Répond-elle ? Respire-t-elle normalement ?</li><li>Que s’est-il passé : apnée, profondeur, durée, heure de la syncope.</li><li>La garder <b>au chaud</b>, au calme, <b>demi-assise ou allongée</b> selon son état.</li></ul>`,
+    approfondir: `
+<h3>Pourquoi garder la victime en observation ?</h3>
+<p>Après une syncope en apnée, des complications peuvent apparaître plus tard (poumon, cœur). On ne reprend pas l’eau le même jour sans avis médical.</p>
+<h3>Matériel</h3>
+<p>Le matériel de secours (oxygène, couverture de survie, trousse) doit être accessible et vérifié avant la séance.</p>`,
+    memo: [["Alerte", "Qui, où, quoi, état, gestes faits."], ["Oxygène", "Dès que possible, noter l’heure."], ["Surveillance", "Au chaud, au calme, on ne remet pas à l’eau."]],
+    moniteur: ["Où se trouve le matériel de secours sur ce site ?", "Qui alerte et qui fait le bilan dans l’équipe ?"],
+    quiz: [
+      { q: "En mer, pour alerter, on utilise…", c: ["la VHF canal 16 ou le 196", "une bouteille à la mer", "un message à un ami", "un appel au club le lendemain"], a: 0, e: "En mer : canal 16 de la VHF (CROSS) ou 196." },
+      { q: "Dans un message d’alerte, on précise…", c: ["la couleur du lest", "la position et l’état de la victime", "le palmarès de l’apnéiste", "le nom du moniteur seulement"], a: 1, e: "La position et l’état de la victime sont indispensables aux secours." },
+      { q: "Quand met-on l’oxygène ?", c: ["Dès que possible", "Après l’arrivée à l’hôpital", "Si elle le demande au bord", "Au bout d’une heure d’attente"], a: 0, e: "Dès que possible, même si elle se sent bien." },
+      { q: "Pourquoi noter l’heure où l’oxygène est mis en route pour la victime ?", c: ["Pour guider les secours et le médecin", "Pour remplir le carnet du club", "Pour le planning du club", "Pour décider du prochain horaire"], a: 0, e: "La durée d’oxygénothérapie aide à la suite de la prise en charge." },
+      { q: "Après une syncope en apnée, la victime…", c: ["peut replonger après avoir bu un café chaud", "reste en surveillance et ne replonge pas ce jour-là", "boit de l’alcool pour se remettre", "doit nager pour se réchauffer"], a: 1, e: "On la surveille, au chaud, sans reprise de l’eau sans avis médical.", lvl: 2 },
+      { q: "Quel élément du message d’alerte aide à préparer la prise en charge ?", c: ["Les gestes déjà faits, comme l’oxygène depuis telle heure", "La météo prévue pour le mois prochain à terre", "Le nom du fabricant du masque", "Le lieu du prochain stage"], a: 0, e: "Les gestes déjà faits et leur heure orientent le médecin.", lvl: 2 }
+    ]
+  });
+  C.apnee.situ("ap-situ-rifaa-bilan", "ap-rifaa-bilan", "Alerter après une syncope", "Équipe de trois · bateau · VHF à bord", [
+    [0, 0, "Alerte", "Pendant qu’Inès soigne Léo, Sacha appelle la VHF canal 16 et donne la position, l’état de Léo et les gestes déjà faits."],
+    [3, 0, "Oxygène", "Inès met l’oxygène à Léo, note l’heure et garde le masque en place."],
+    [6, 0, "Surveillance", "Léo est gardé au chaud et au calme, sa respiration est surveillée en attendant les secours.", "ok"]
+  ], ["Alerte : qui, où, quoi, état, gestes faits.", "Oxygène dès que possible, noter l’heure.", "Surveillance au chaud, pas de remise à l’eau."]);
+
+  C.module({
+    id: "ap-rifaa-accidents", world: "ap-rifaa", depth: "Récif 3", icon: "cross",
+    title: "Les autres accidents d’apnée", sub: "Barotraumatisme pulmonaire, œdème, noyade, froid",
+    essentiel: V + SEC + `
+<p>La syncope n’est pas le seul accident. Les secours reconnaissent aussi :</p>
+<div class="tbl"><table><tr><th>Accident</th><th>Signes</th><th>Conduite</th></tr>
+<tr><td>Barotraumatisme pulmonaire</td><td>Toux, crachats rosés, gêne respiratoire après une descente profonde</td><td>Oxygène, alerte, repos</td></tr>
+<tr><td>Œdème pulmonaire d’immersion</td><td>Essoufflement, toux, crachats rosés</td><td>Sortir de l’eau, oxygène, alerte</td></tr>
+<tr><td>Noyade</td><td>Eau inhalée, détresse</td><td>Sortir, ventiler, alerter</td></tr>
+<tr><td>Hypothermie</td><td>Frissons, confusion</td><td>Sortir, réchauffer, surveiller</td></tr></table></div>
+<div class="callout trap"><span class="eyebrow">Règle</span>Un apnéiste qui crache du sang ou a du mal à respirer après une apnée <b>arrête la séance</b> et est évalué par un médecin.</div>`,
+    approfondir: `
+<h3>Accident de désaturation ?</h3>
+<p>Des apnées très profondes et répétées, avec peu de repos, peuvent provoquer un accident de décompression (« taravana »). Signes : vertiges, troubles de la vue ou de la parole. Oxygène et alerte, comme en plongée bouteille.</p>`,
+    memo: [["Crachats rosés", "Arrêt de la séance, oxygène, médecin."], ["Noyade", "Sortir, ventiler, alerter."], ["Froid", "Sortir, réchauffer."]],
+    moniteur: ["Quels signes me font arrêter la séance ?", "Que fait-on après un œdème d’immersion ?"],
+    quiz: [
+      { q: "Tu vois ton binôme tousser et cracher rose après une apnée : tu…", c: ["arrêtes la séance, alertes, oxygène en route", "continue la séance pour s’échauffer encore", "boit de l’eau chaude", "fait une apnée plus courte"], a: 0, e: "Ces signes évoquent une atteinte pulmonaire : arrêt, oxygène, médecin." },
+      { q: "Une hypothermie se traite en…", c: ["sortant de l’eau et en réchauffant", "en replongeant plus profond pour s’échauffer", "faisant une apnée longue", "buvant froid"], a: 0, e: "On sort la victime de l’eau, on la réchauffe et on la surveille." },
+      { q: "Sur une noyade, on…", c: ["sort, ventile et alerte", "attend", "masse le ventre", "lui donne à boire"], a: 0, e: "On sort la victime, on ventile et on alerte." },
+      { q: "Le taravana désigne…", c: ["un accident de décompression en apnée répétée très profonde", "un type de palme longue conçue pour la profondeur", "une combinaison", "une ligne de descente"], a: 0, e: "Des apnées profondes répétées sans repos suffisant peuvent donner un accident de décompression.", lvl: 2 },
+      { q: "Quel signe fait suspecter un problème pulmonaire ?", c: ["Des crachats rosés", "Un masque embué", "Un lest trop léger", "Une ligne emmêlée"], a: 0, e: "Les crachats rosés signalent un saignement pulmonaire.", lvl: 2 },
+      { q: "Avant de reprendre l’eau après un incident pulmonaire, on…", c: ["attend l’avis d’un médecin", "reprend le lendemain sans avis", "fait un test de souffle seul", "plonge plus profond pour vérifier"], a: 0, e: "Un avis médical est nécessaire avant toute reprise." }
+    ]
+  });
+  C.apnee.situ("ap-situ-rifaa-accidents", "ap-rifaa-accidents", "Crachats rosés après une descente", "Deux apnéistes · quai · séance profonde", [
+    [0, 0, "Un signe inquiétant", "Après une descente profonde, Sacha tousse et crache un peu de rose. Inès arrête aussitôt la séance."],
+    [2, 0, "Conduite", "Elle l’installe au calme, met l’oxygène, note l’heure et alerte les secours.", "warn"],
+    [4, 0, "Avis médical", "Sacha est évalué par un médecin avant toute reprise de l’eau : il ne replonge pas ce jour-là.", "ok"]
+  ], ["Crachats rosés : arrêt, oxygène, alerte.", "Noyade : sortir, ventiler, alerter.", "Pas de reprise sans avis médical."]);
+
+  C.addCards([
+    { id: "ap-c10", m: "ap-rifaa-syncope", f: "BTT ?", b: "Blow, Tap, Talk : souffler sur le visage, tapoter, parler fort." },
+    { id: "ap-c11", m: "ap-rifaa-bilan", f: "Message d’alerte ?", b: "Qui, où, quoi, état de la victime, gestes déjà faits." },
+    { id: "ap-c12", m: "ap-rifaa-accidents", f: "Crachats rosés après une apnée ?", b: "Arrêt de la séance, oxygène, alerte, médecin." }
+  ]);
+  C.addGlossary([
+    { id: "ap-btt", t: "BTT", d: "Blow, Tap, Talk : souffler sur le visage, tapoter les joues, parler fort. Premier réflexe face à une syncope en apnée.", m: "ap-rifaa-syncope", art: "buoy" },
+    { id: "ap-rifaa", t: "RIFAA", d: "Réactions et intervention face à un accident d’apnée : la qualification de secours de l’apnée, équivalent du RIFAP en plongée bouteille.", m: "ap-rifaa-syncope", art: "buoy" }
+  ]);
+
+  C.procs = (C.procs || []).concat([
+    { id: "proc-ap-syncope", m: "ap-rifaa-syncope", title: "Syncope à la surface",
+      q: "Un apnéiste remonte et s’affaisse, le visage dans l’eau, sans réaction. Remets les gestes du RIFAA dans l’ordre.",
+      steps: ["Sortir son visage de l’eau", "Retirer le masque et dégager le visage", "Souffler sur le visage, tapoter, parler (BTT)", "Alerter et ventiler s’il ne respire pas", "Mettre l’oxygène dès que possible"],
+      extra: ["Le laisser flotter le temps de chercher de l’aide", "Le secouer fortement par les épaules", "Attendre son réveil sans toucher", "Lui faire boire de l’eau sucrée"],
+      e: "On libère d’abord les voies aériennes, puis on tente le BTT. Sans respiration, on alerte et on ventile, puis on met l’oxygène : le manque d’air est la cause." },
+    { id: "proc-ap-reprise", m: "ap-rifaa-bilan", title: "Après la reprise de conscience",
+      q: "Un apnéiste a repris conscience après une syncope. Remets les gestes dans l’ordre.",
+      steps: ["Le sortir de l’eau", "L’installer au chaud et au calme", "Mettre l’oxygène et noter l’heure", "Alerter malgré l’amélioration", "Surveiller respiration et conscience"],
+      extra: ["Le laisser replonger après quelques minutes", "Le faire marcher pour se réchauffer", "Lui donner un café très chaud", "Le renvoyer seul chez lui en voiture"],
+      e: "Même s’il va mieux, on le sort de l’eau, on le garde au chaud, on met l’oxygène et on alerte : des complications peuvent apparaître. Il ne reprend pas l’eau ce jour-là." }
+  ]);
+})();
+
+/* content/fr/apnee/apnee-a3.js */
+/* Abysse Academy 2.55 · APNÉE · A3 (ap-a3), environ 20 m
+   Contenu rédigé à partir de sources publiques : À FAIRE VALIDER par un moniteur d'apnée. */
+(function () {
+  "use strict";
+  const C = AA.content, V = C.apnee.valid, S = C.apnee.safe;
+
+  C.module({
+    id: "ap-barotraumas", world: "ap-a3", depth: "−20 m", icon: "gauge",
+    title: "Barotraumatismes en apnée", sub: "Oreilles, sinus, masque, poumons",
+    essentiel: V + `
+<p>Un <b>barotraumatisme</b> est une lésion due à une variation de pression sur une cavité d’air. En apnée, il survient surtout à la <b>descente</b> (compression).</p>
+<div class="tbl"><table><tr><th>Où</th><th>Cause</th><th>Prévention</th></tr>
+<tr><td>Oreille moyenne</td><td>Trompe d’Eustache fermée</td><td>Équilibrer tôt, ne pas forcer</td></tr>
+<tr><td>Sinus</td><td>Nez bouché ou rhume</td><td>Ne pas plonger enrhumé</td></tr>
+<tr><td>Masque</td><td>Air non compensé</td><td>Souffler par le nez dedans</td></tr>
+<tr><td>Poumons</td><td>Volume sous le volume résiduel</td><td>Progresser par paliers, garder du souffle</td></tr></table></div>
+<div class="callout trap"><span class="eyebrow">Piège</span>Le <b>« squeeze »</b> pulmonaire arrive quand le thorax est trop comprimé en profondeur : toux, crachats rosés, gêne. L’apnéiste arrête la séance.</div>
+${S}`,
+    approfondir: `
+<h3>Le volume résiduel</h3>
+<p>C’est l’air qui reste dans les poumons après une expiration complète. En profondeur, le volume des poumons s’en rapproche : en dessous, le risque de lésion augmente. Il varie selon les personnes, d’où une progression prudente.</p>
+<h3>Après la bouteille</h3>
+<p>Après une plongée bouteille, on <b>évite l’apnée profonde</b> : l’azote dissous augmente le risque d’accident. Délais à valider avec ton moniteur.</p>`,
+    memo: [["Barotraumatisme", "Lésion due à la pression sur une cavité d’air."], ["Squeeze", "Poumons trop comprimés : arrêt de séance."], ["Après bouteille", "Pas d’apnée profonde."]],
+    moniteur: ["Comment évaluer ma profondeur sans me mettre en danger ?", "Quel délai après une plongée bouteille ?"],
+    quiz: [
+      { q: "Un barotraumatisme en apnée survient surtout…", c: ["à la descente", "au repos en surface", "à la sortie de l’eau", "pendant le briefing"], a: 0, e: "À la descente la pression comprime les cavités d’air." },
+      { q: "Pour éviter un placage du masque, on…", c: ["souffle un peu d’air par le nez dedans", "serre fort la sangle autour de la tête", "retient son souffle", "retire le masque"], a: 0, e: "On compense la pression en soufflant par le nez dans le masque." },
+      { q: "Toux et crachats rosés après une descente profonde évoquent…", c: ["un barotraumatisme pulmonaire", "une simple fatigue musculaire passagère", "un rhume", "un lest trop lourd"], a: 0, e: "Ces signes évoquent une lésion pulmonaire : arrêt, oxygène, médecin." },
+      { q: "Un nez bouché empêche surtout…", c: ["d’équilibrer oreilles et sinus", "de voir le fond", "de se lester", "de tenir la ligne"], a: 0, e: "Nez bouché : on ne peut plus équilibrer oreilles et sinus, d’où le risque de barotraumatismes." },
+      { q: "Ton volume résiduel est…", c: ["l’air qui reste après une expiration complète", "le volume d’air contenu dans un gilet", "la capacité du lest", "un nombre de coups de palme"], a: 0, e: "C’est le volume restant après une expiration complète.", lvl: 2 },
+      { q: "Quel risque l’azote dissous ajoute-t-il juste après une plongée bouteille ?", c: ["Un accident de décompression en apnée profonde", "Une meilleure flottabilité en apnée profonde", "Un masque qui s’embue", "Un lest trop lourd"], a: 0, e: "L’azote dissous augmente le risque d’accident de décompression : on évite l’apnée profonde après la bouteille.", lvl: 2 }
+    ]
+  });
+  C.apnee.situ("ap-situ-barotraumas", "ap-barotraumas", "Une descente trop ambitieuse", "Deux apnéistes · tombant · descente de 20 m", [
+    [0, 5, "Début de descente", "Camille équilibre ses oreilles et souffle un peu d’air par le nez dans le masque : pas de gêne."],
+    [3, 15, "Plus profond", "À 15 m, ses poumons sont très comprimés ; elle sent une gêne dans la poitrine et décide de ne pas insister.", "warn"],
+    [6, 0, "En surface", "Elle tousse un peu rose : Sacha arrête la séance, met l’oxygène et alerte, puis elle voit un médecin.", "bad"]
+  ], ["Barotraumatismes à la descente.", "Crachats rosés : arrêt, oxygène, médecin.", "Pas d’apnée profonde après la bouteille."]);
+
+  C.module({
+    id: "ap-entrainement", world: "ap-a3", depth: "−20 m", icon: "timer",
+    title: "S’entraîner : tables CO₂ et O₂", sub: "À sec, assis, avec quelqu’un",
+    essentiel: V + `
+<p>Pour progresser en apnée, on s’entraîne avec des <b>tables</b>, <b>à sec</b>, assis ou allongé, <b>avec un binôme présent</b>.</p>
+<h3>Table CO₂</h3>
+<p>Le temps de <b>récupération diminue</b> à chaque apnée, l’apnée reste fixe : on s’habitue à une <b>quantité croissante de CO₂</b>.</p>
+<h3>Table O₂</h3>
+<p>Le temps de <b>récupération reste fixe</b>, l’apnée augmente : on s’habitue à un <b>manque d’oxygène</b> croissant. Plus risquée : elle se fait avec un encadrement.</p>
+<div class="callout trap"><span class="eyebrow">Règle</span>On s’entraîne aux tables <b>à sec, jamais seul dans l’eau</b>, ni en conduisant, ni dans un bain.</div>
+${S}`,
+    approfondir: `
+<h3>Progression</h3>
+<p>Des séances courtes, régulières, avec repos : mieux vaut peu et souvent. On note ses sensations, on ne force pas pour battre un chiffre.</p>
+<h3>Après l’entraînement</h3>
+<p>Une apnée à sec est plus sûre qu’en piscine, mais le malaise reste possible : on reste assis, avec quelqu’un.</p>`,
+    memo: [["Table CO₂", "Récupération qui raccourcit."], ["Table O₂", "Apnée qui s’allonge."], ["À sec", "Jamais seul, jamais dans l’eau seul."]],
+    moniteur: ["Quelle table me conseilles-tu pour ma progression ?", "Comment organiser une séance à sec sans risque ?"],
+    quiz: [
+      { q: "Dans une table CO₂, ce qui diminue, c’est…", c: ["la durée de l’apnée", "le temps de récupération", "la température", "la profondeur"], a: 1, e: "Le repos raccourcit, l’apnée reste fixe : le CO₂ s’accumule." },
+      { q: "Dans une table O₂, ce qui augmente, c’est…", c: ["le repos", "la durée de l’apnée", "la taille du lest", "le nombre de binômes"], a: 1, e: "Le repos est fixe et l’apnée s’allonge." },
+      { q: "Où s’entraîne-t-on aux tables ?", c: ["À sec, assis, avec quelqu’un", "Seul dans l’eau du bain tiède", "Au volant", "Seul en piscine"], a: 0, e: "À sec, assis ou allongé, avec un binôme présent." },
+      { q: "Quelle table est la plus risquée ?", c: ["La table CO₂", "La table O₂", "Aucune", "Les deux sont sans risque"], a: 1, e: "La table O₂ habitue au manque d’oxygène : plus risquée, donc encadrée." },
+      { q: "Pour progresser, mieux vaut…", c: ["des séances courtes et régulières", "une seule très longue séance", "battre son record chaque fois", "s’entraîner à jeun seul"], a: 0, e: "Courtes et régulières, avec des repos, sans forcer.", lvl: 2 },
+      { q: "Pourquoi une table CO₂ ne remplace-t-elle pas la surveillance ?", c: ["Le malaise reste possible même à sec", "Elle est interdite par la fédération", "Elle chauffe les poumons", "Elle supprime le CO₂"], a: 0, e: "Même à sec, un malaise est possible : on reste avec quelqu’un.", lvl: 2 }
+    ]
+  });
+  C.apnee.situ("ap-situ-entrainement", "ap-entrainement", "Une table CO₂ à sec", "Deux apnéistes · salle · tapis", [
+    [0, 0, "En place", "Camille s’installe assise, Sacha à côté de elle avec un chronomètre."],
+    [2, 0, "Première apnée", "Elle fait sa première apnée, puis un repos long : la table CO₂ commence avec un repos généreux."],
+    [5, 0, "Repos qui raccourcit", "À chaque série, le repos raccourcit : le CO₂ s’accumule, elle reste détendue et signale tout malaise.", "ok"]
+  ], ["Table CO₂ : repos qui diminue.", "Table O₂ : apnée qui augmente.", "À sec, jamais seul."]);
+
+  C.addCards([
+    { id: "ap-c13", m: "ap-barotraumas", f: "Squeeze pulmonaire ?", b: "Thorax trop comprimé en profondeur : arrêt, oxygène, médecin." },
+    { id: "ap-c14", m: "ap-entrainement", f: "Table CO₂ vs O₂ ?", b: "CO₂ : repos qui diminue. O₂ : apnée qui augmente." }
+  ]);
+  C.addGlossary([
+    { id: "ap-squeeze", t: "Squeeze", d: "Lésion des poumons (ou d’une cavité) par compression trop forte en profondeur. Toux, crachats rosés : on arrête la séance.", m: "ap-barotraumas", art: "gauge" },
+    { id: "ap-table", t: "Table d’entraînement", d: "Série d’apnées à sec avec des temps de repos prévus. CO₂ : repos qui diminue. O₂ : apnée qui augmente.", m: "ap-entrainement", art: "timer" }
+  ]);
+
+  C.procs = (C.procs || []).concat([
+    { id: "proc-ap-squeeze", m: "ap-barotraumas", title: "Toux rosée après une descente",
+      q: "Après une descente à 20 m, ton binôme tousse et crache un peu de rose. Remets les gestes dans l’ordre.",
+      steps: ["Arrêter la séance", "L’installer au calme, demi-assis", "Mettre l’oxygène et noter l’heure", "Alerter les secours", "Surveiller sa respiration jusqu’au relais"],
+      extra: ["Lui faire refaire une descente plus courte", "Le laisser nager pour se détendre", "Lui donner à boire très chaud", "Attendre le lendemain pour décider"],
+      e: "Toux et crachats rosés évoquent une lésion pulmonaire : on arrête la séance, on installe la victime, on met l’oxygène, on alerte et on surveille. Pas de reprise sans avis médical." }
+  ]);
+})();
+
+/* content/fr/apnee/apnee-a4.js */
+/* Abysse Academy 2.55 · APNÉE · A4 (ap-a4), environ 40 m
+   Contenu rédigé à partir de sources publiques : À FAIRE VALIDER par un moniteur d'apnée. */
+(function () {
+  "use strict";
+  const C = AA.content, V = C.apnee.valid, S = C.apnee.safe;
+
+  C.module({
+    id: "ap-profondeur", world: "ap-a4", depth: "−40 m", icon: "dive",
+    title: "La profondeur et ton corps", sub: "Blood shift, narcose, décompression, répétitions",
+    essentiel: V + `
+<p>Vers 40 m, la pression atteint <b>5 bar</b> : le volume des poumons est divisé par cinq. Le corps s’adapte, mais ses limites se rapprochent.</p>
+<ul><li><b>Blood shift</b> : le sang des membres afflue vers le thorax pour compenser.</li><li><b>Narcose à l’azote</b> : l’ivresse des profondeurs peut apparaître, même en apnée, avec des gestes moins précis.</li><li><b>Décompression</b> : des apnées profondes répétées, avec peu de repos, peuvent provoquer un accident (« taravana »).</li></ul>
+<div class="callout trap"><span class="eyebrow">À retenir</span>La profondeur ne s’improvise pas : on y arrive par <b>petits paliers</b>, séance après séance, avec une équipe de sécurité.</div>
+${S}`,
+    approfondir: `
+<h3>Repos entre deux apnées profondes</h3>
+<p>Plus on va profond, plus l’intervalle de surface doit être long. On ne « rattrape » pas une mauvaise récupération.</p>
+<h3>Un seuil individuel</h3>
+<p>Chaque corps réagit différemment : on se fie à ses sensations et à l’avis du moniteur, pas à un chiffre copié.</p>`,
+    memo: [["40 m", "5 bar : volume pulmonaire divisé par 5."], ["Narcose", "Possible en apnée profonde."], ["Répétitions", "Repos long, risque de décompression."]],
+    moniteur: ["Comment progresser par paliers en sécurité ?", "Quel intervalle de surface entre deux apnées profondes ?"],
+    quiz: [
+      { q: "À 40 m, la pression absolue est de…", c: ["2 bar", "3 bar", "5 bar", "10 bar"], a: 2, e: "1 bar d’air plus 4 bar d’eau : 5 bar absolus." },
+      { q: "Le volume des poumons à 40 m est…", c: ["la moitié", "divisé par cinq", "inchangé", "multiplié par deux"], a: 1, e: "Pression multipliée par 5, volume divisé par 5 (loi de Mariotte)." },
+      { q: "La narcose à l’azote en apnée…", c: ["est impossible", "peut apparaître en profondeur", "ne concerne que la bouteille", "est une maladie du froid"], a: 1, e: "Elle peut apparaître en apnée profonde et dégrader le jugement." },
+      { q: "Des apnées profondes répétées sans repos peuvent donner…", c: ["un accident de décompression", "un gain de souffle", "une meilleure flottabilité", "un simple vertige sans suite"], a: 0, e: "On parle de taravana : un accident de décompression." },
+      { q: "Pour progresser en profondeur, on…", c: ["va par petits paliers avec une équipe de sécurité", "va le plus profond possible dès la première fois", "plonge seul de nuit", "copie le record d’un ami"], a: 0, e: "Progression par paliers, avec sécurité.", lvl: 2 },
+      { q: "Que fait le blood shift ?", c: ["Il pousse le sang des membres vers le thorax", "Il change la couleur du sang en profondeur", "Il fait perdre du sang", "Il chauffe les jambes"], a: 0, e: "Le sang est concentré vers le thorax pour compenser la compression.", lvl: 2 }
+    ]
+  });
+  C.apnee.situ("ap-situ-profondeur", "ap-profondeur", "Une descente à 40 m", "Équipe de quatre · ligne lestée · bouée", [
+    [0, 0, "Briefing", "Sacha rappelle le plan : plongée par paliers, binôme de sécurité en place, signal prévu."],
+    [4, 25, "À 25 m", "Camille sent la pression monter et ses poumons se comprimer : elle reste détendue, le blood shift fait son travail."],
+    [6, 40, "À 40 m", "La pression atteint 5 bar : les poumons sont au cinquième de leur volume. Elle ne s’attarde pas.", "warn"],
+    [11, 0, "Remontée", "Elle remonte calmement, fait le protocole de surface devant son équipe et se repose longuement avant la suivante.", "ok"]
+  ], ["40 m : 5 bar, volume divisé par 5.", "Narcose possible en profondeur.", "Repos long entre apnées profondes."]);
+
+  C.module({
+    id: "ap-planif", world: "ap-a4", depth: "−40 m", icon: "plan",
+    title: "Organiser une séance profonde", sub: "Météo, bouée, sécurité, après la bouteille",
+    essentiel: V + `
+<p>Une séance profonde se prépare à l’avance, comme une plongée encadrée.</p>
+<ul><li><b>Météo et courant</b> : on renonce si le courant est fort ou la mer formée.</li><li><b>Bouée et ligne</b> : repère de surface, ligne lestée pour guider la descente.</li><li><b>Sécurité</b> : un apnéiste de sécurité, formé, descend à la rencontre de l’apnéiste à une profondeur convenue.</li><li><b>Médical</b> : en forme, sans rhume, avec le certificat de non contre-indication.</li><li><b>Délais</b> : jamais d’apnée profonde juste après une plongée bouteille (délai à valider avec ton moniteur).</li></ul>
+<div class="callout trap"><span class="eyebrow">Règle</span>Un seul décide : le responsable de séance. En cas de doute, <b>on annule</b>.</div>
+${S}`,
+    approfondir: `
+<h3>Le plan d’urgence</h3>
+<p>Avant de partir : qui alerte, où est l’oxygène, où est l’hôpital le plus proche. Chacun connaît son rôle RIFAA.</p>
+<h3>Le débriefing</h3>
+<p>Après la séance, on note les profondeurs, les temps, les sensations. On ajuste le prochain programme.</p>`,
+    memo: [["Météo", "Courant ou mer formée : on renonce."], ["Sécurité", "Un apnéiste de sécurité formé descend à la rencontre."], ["Après bouteille", "Pas d’apnée profonde."]],
+    moniteur: ["Quel plan d’urgence suivons-nous ?", "Quel délai après une plongée bouteille ?"],
+    quiz: [
+      { q: "Mer formée et courant fort : on…", c: ["renonce ou reporte", "plonge plus profond", "plonge seul", "retire la ligne"], a: 0, e: "En cas de doute sur les conditions, on annule." },
+      { q: "Qui décide d’annuler une séance ?", c: ["Le responsable de séance", "Le plus âgé", "La majorité à main levée", "Le dernier arrivé"], a: 0, e: "Le responsable de séance tranche, en cas de doute on annule." },
+      { q: "Quel est le rôle de ton apnéiste de sécurité ?", c: ["Descendre à la rencontre de l’apnéiste à une profondeur convenue", "Rester sur la plage pour guetter le retour au bateau", "Tenir la ligne sans bouger", "Prendre des photos"], a: 0, e: "Il accueille l’apnéiste en remontée et peut intervenir." },
+      { q: "Après une plongée bouteille, une apnée profonde est…", c: ["à éviter", "conseillée", "obligatoire", "sans importance"], a: 0, e: "L’azote dissous augmente le risque d’accident : on l’évite." },
+      { q: "Que contient un plan d’urgence ?", c: ["Qui alerte, où est l’oxygène, où est l’hôpital", "La liste du matériel à racheter", "Le programme de la prochaine séance", "Les horaires du dîner d’équipe"], a: 0, e: "Qui alerte, où est le matériel de secours, où aller.", lvl: 2 },
+      { q: "À quoi sert le débriefing ?", c: ["À noter profondeurs, temps et sensations pour ajuster la suite", "À désigner le gagnant de la séance en profondeur du jour", "À oublier la séance", "À remplir un carnet de vacances"], a: 0, e: "On apprend de chaque séance pour mieux préparer la suivante.", lvl: 2 }
+    ]
+  });
+  C.apnee.situ("ap-situ-planif", "ap-planif", "Annuler à temps", "Équipe de quatre · bateau · courant annoncé fort", [
+    [0, 0, "Briefing", "Le responsable annonce courant fort et mer formée au site prévu : le plan est revu, la profondeur réduite."],
+    [3, 0, "Doute", "Sur la bouée, le courant tire plus que prévu : le responsable décide d’annuler la descente profonde.", "warn"],
+    [6, 0, "Débriefing", "L’équipe note les conditions et les sensations, et reporte la séance profonde.", "ok"]
+  ], ["Courant fort : on annule.", "Un responsable décide.", "Sécurité formée et plan d’urgence."]);
+
+  C.addCards([
+    { id: "ap-c15", m: "ap-profondeur", f: "Pression et volume à 40 m ?", b: "5 bar, volume des poumons divisé par 5." },
+    { id: "ap-c16", m: "ap-planif", f: "Rôle de l’apnéiste de sécurité ?", b: "Descendre à la rencontre de l’apnéiste, à une profondeur convenue." }
+  ]);
+  C.addGlossary([
+    { id: "ap-taravana", t: "Taravana", d: "Accident de décompression observé chez des plongeurs en apnée répétant des descentes profondes sans repos suffisant.", m: "ap-profondeur", art: "gauge" },
+    { id: "ap-securite", t: "Apnéiste de sécurité", d: "Apnéiste formé qui descend à la rencontre de l’apnéiste en remontée, à une profondeur convenue.", m: "ap-planif", art: "shield" }
+  ]);
+
+  C.procs = (C.procs || []).concat([
+    { id: "proc-ap-retard", m: "ap-planif", title: "Retard de remontée à 30 m",
+      q: "Ton coéquipier est en retard sur son temps de remontée depuis 30 m. Remets les gestes dans l’ordre.",
+      steps: ["Donner l’alerte à l’équipe", "Envoyer l’apnéiste de sécurité le long de la ligne", "Surveiller la ligne et la surface", "Accueillir à la surface avec le protocole", "Appliquer les gestes RIFAA si besoin"],
+      extra: ["Attendre dix minutes de plus avant d’agir", "Plonger seul sans prévenir", "Tirer la ligne de toutes ses forces", "Rentrer au port sans lui"],
+      e: "On alerte l’équipe et on envoie la sécurité sur la ligne, tandis que le reste surveille la surface. À la surface, protocole puis gestes RIFAA si nécessaire." }
+  ]);
+})();
+
+/* content/fr/apnee/apnee-croises.js */
+/* Abysse Academy 2.55 · APNÉE · questions à plusieurs réponses et croisées.
+   Contenu rédigé à partir de sources publiques : À FAIRE VALIDER par un moniteur d'apnée. */
+(function () {
+  "use strict";
+  const C = AA.content; if (!C.addMix) return;
+  const M = (m, n, q, opts, ok, e) => ({ id: "mu-" + m + "-" + n, m, type: "multi", q, opts, ok, e });
+  const X = (id, mods, q, opts, ok, e) => ({ id: "x-" + id, mods, type: "multi", q, opts, ok, e });
+  C.addMix([
+    M("ap-decouverte", 1, "Qu’est-ce qui est vrai en apnée ?", ["On pratique toujours avec un binôme", "On retient son souffle volontairement", "Le binôme surveille du début à la fin", "On peut s’entraîner seul si on est à l’aise", "L’apnée statique se fait en marchant"], [0, 1, 2], "Binôme, souffle retenu et surveillance continue sont les bases ; jamais seul, et le statique est immobile."),
+    M("ap-respirer", 1, "Avant une apnée, qu’est-ce qui est juste ?", ["Respirer lentement et amplement", "Se détendre", "Éviter l’hyperventilation", "Respirer très vite plusieurs fois", "Tendre les muscles"], [0, 1, 2], "Respiration lente, détente, pas d’hyperventilation qui masque le manque d’oxygène."),
+    M("ap-reflexe", 1, "Quels effets du réflexe d’immersion ?", ["Le cœur ralentit", "Les vaisseaux des membres se resserrent", "Le sang va surtout vers cœur, cerveau et poumons", "Le cœur accélère", "Les poumons grossissent"], [0, 1, 2], "Bradycardie et resserrement des vaisseaux des membres envoient le sang vers les organes vitaux."),
+    M("ap-pression", 1, "Qu’est-ce qui est vrai à 10 m en mer ?", ["La pression absolue est de 2 bar", "Le volume des poumons est divisé par deux", "Les variations les plus fortes sont entre 0 et 10 m", "Le volume des poumons est multiplié par deux"], [0, 1, 2], "À 10 m : 2 bar, volume divisé par deux, c’est là que la variation relative est la plus forte."),
+    M("ap-oreilles", 1, "Quels gestes sont justes pour les oreilles ?", ["Équilibrer tôt et souvent", "S’arrêter de descendre en cas de douleur", "Ne pas plonger enrhumé", "Souffler plus fort si ça bloque", "Descendre plus vite pour passer le blocage"], [0, 1, 2], "On équilibre tôt, on s’arrête à la douleur, on évite de plonger enrhumé ; forcer est dangereux."),
+    M("ap-binome", 1, "Au retour en surface, le protocole comprend…", ["Retirer le masque", "Faire le signe OK", "Dire « ça va »", "Plonger tout de suite", "Nager vers le bateau sans prévenir"], [0, 1, 2], "Masque retiré, signe OK et parole, puis surveillance par le binôme."),
+    M("ap-flotte", 1, "Qu’est-ce qui est vrai pour le lestage ?", ["On flotte légèrement en surface", "On cherche souvent la neutralité vers 10 m", "La ceinture se largue d’un geste", "Il en faut moins en mer qu’en eau douce"], [0, 1, 2], "Léger en surface, neutre vers 10 m, ceinture larguable ; en mer il faut plus de lest."),
+    M("ap-hypo", 1, "À propos de la syncope en apnée :", ["Elle vient d’un manque d’oxygène", "Elle survient souvent en fin de remontée", "L’hyperventilation la favorise", "Le besoin de respirer l’annonce toujours", "Elle ne touche jamais les expérimentés"], [0, 1, 2], "Elle est due à l’hypoxie, surtout en fin de remontée, et l’hyperventilation la favorise ; le besoin de respirer ne la prévient pas toujours."),
+    M("ap-technique", 1, "Une bonne technique, c’est…", ["Un palmage ample et lent", "Équilibrer pendant la descente", "Remonter face à la surface", "Palmer vite pour gagner du temps"], [0, 1, 2], "Ample, lent, équilibré, face à la surface."),
+    M("ap-rifaa-syncope", 1, "Face à une syncope, les premiers gestes sont…", ["Sortir le visage de l’eau", "Retirer le masque", "Faire le BTT", "Attendre sans toucher", "Lui faire boire de l’eau"], [0, 1, 2], "Voies aériennes libres, masque retiré, puis BTT ; alerte et ventilation si pas de respiration."),
+    M("ap-rifaa-bilan", 1, "Dans un message d’alerte, on précise…", ["La position", "L’état de la victime", "Les gestes déjà faits", "La marque de la combinaison"], [0, 1, 2], "Position, état et gestes déjà faits sont essentiels aux secours."),
+    M("ap-rifaa-accidents", 1, "Quelles conduites sont justes ?", ["Crachats rosés : arrêt, oxygène, alerte", "Noyade : sortir, ventiler, alerter", "Hypothermie : sortir et réchauffer", "Hypothermie : replonger pour se réchauffer"], [0, 1, 2], "Chaque accident a sa conduite ; replonger ne réchauffe pas."),
+    M("ap-barotraumas", 1, "Quels barotraumatismes menacent à la descente ?", ["Oreille moyenne", "Sinus", "Masque", "Poumons en grande profondeur", "Dents sans lien avec la pression"], [0, 1, 2, 3], "Oreilles, sinus, masque et poumons sont des cavités d’air soumises à la compression."),
+    M("ap-entrainement", 1, "Qu’est-ce qui est juste pour les tables ?", ["On les fait à sec", "On reste avec quelqu’un", "Table CO₂ : le repos diminue", "On les fait seul dans le bain"], [0, 1, 2], "À sec, avec un binôme, et la table CO₂ raccourcit le repos."),
+    M("ap-profondeur", 1, "À 40 m, qu’est-ce qui est vrai ?", ["La pression absolue est de 5 bar", "Le volume pulmonaire est divisé par cinq", "La narcose peut apparaître", "Le risque disparaît"], [0, 1, 2], "5 bar, volume divisé par 5 et narcose possible ; le risque augmente."),
+    M("ap-planif", 1, "Avant une séance profonde, on vérifie…", ["La météo et le courant", "La sécurité et la bouée", "Le plan d’urgence", "Le programme de la semaine suivante"], [0, 1, 2], "Conditions, sécurité et plan d’urgence font partie de la préparation."),
+
+    X("ap-init-1", ["ap-respirer", "ap-decouverte"], "Pourquoi le binôme surveille-t-il même une apnée immobile ?", ["Une syncope peut survenir sans prévenir", "L’hyperventilation masque le manque d’oxygène", "Personne ne peut se secourir seul en cas de perte de connaissance", "Un binôme sert surtout à chronométrer"], [0, 1, 2], "Le manque d’oxygène peut arriver sans signe, surtout après hyperventilation, et seule une aide extérieure intervient."),
+    X("ap-init-2", ["ap-decouverte", "ap-respirer"], "Quelles règles de base valent dès l’Initiation ?", ["Jamais seul", "Pas d’hyperventilation", "Respiration lente avant l’apnée", "Entraînement dans l’eau sans personne"], [0, 1, 2], "Binôme, respiration calme et pas d’hyperventilation, sans exception."),
+    X("ap-init-3", ["ap-decouverte", "ap-respirer"], "Quel comportement est à retenir après une apnée statique ?", ["Respirer calmement", "Faire signe OK", "Se reposer avant la suivante", "Enchaîner aussitôt"], [0, 1, 2], "On respire calmement, on rassure son binôme et on se repose."),
+    X("ap-a1-1", ["ap-pression", "ap-oreilles"], "Pourquoi équilibre-t-on d’abord près de la surface ?", ["Entre 0 et 10 m, la pression double", "Le volume d’air varie le plus vite en proportion", "Les trompes d’Eustache se verrouillent si on attend", "L’eau y est plus froide"], [0, 1, 2], "Les variations relatives sont les plus fortes en surface, et attendre verrouille les trompes."),
+    X("ap-a1-2", ["ap-reflexe", "ap-binome"], "Au retour en surface, que surveille le binôme ?", ["Le signe OK", "La parole « ça va »", "La respiration calme", "Le modèle de la montre"], [0, 1, 2], "OK, parole et respiration sont les signes à observer."),
+    X("ap-a1-3", ["ap-pression", "ap-reflexe", "ap-binome"], "Quelles informations de A1 sont justes ?", ["À 10 m, volume divisé par deux", "Le réflexe ralentit le cœur", "Le binôme surveille environ 30 s après la remontée", "On peut plonger seul si on est détendu"], [0, 1, 2], "Pression, réflexe et surveillance : trois piliers de l’A1."),
+    X("ap-a2-1", ["ap-flotte", "ap-hypo"], "Pourquoi la fin de remontée est-elle délicate ?", ["La pression baisse vite", "L’oxygène dans le sang chute", "La flottabilité devient positive", "L’eau devient plus dense"], [0, 1, 2], "Pression et oxygène chutent, et la flottabilité change vers la surface."),
+    X("ap-a2-2", ["ap-technique", "ap-hypo"], "Une bonne technique réduit le risque de syncope car…", ["Elle économise l’oxygène", "Elle évite les efforts brutaux", "Elle garde le corps détendu", "Elle supprime le CO₂"], [0, 1, 2], "Détente et économie d’oxygène réduisent le risque ; le CO₂ n’est pas supprimé."),
+    X("ap-a2-3", ["ap-flotte", "ap-technique", "ap-hypo"], "Quelles pratiques sont justes en A2 ?", ["Ceinture larguable d’un geste", "Palmage ample et lent", "Arrêter après une LMC", "Hyperventiler avant de repartir"], [0, 1, 2], "Sécurité du lest, technique économe et prudence après une LMC."),
+    X("ap-rifaa-1", ["ap-rifaa-syncope", "ap-rifaa-bilan"], "Après un BTT réussi, que fait-on ?", ["On alerte quand même", "On met l’oxygène", "On surveille", "On laisse replonger"], [0, 1, 2], "Même après reprise, alerte, oxygène et surveillance s’imposent."),
+    X("ap-rifaa-2", ["ap-rifaa-syncope", "ap-rifaa-accidents"], "Quels gestes sont communs à plusieurs accidents ?", ["Sortir de l’eau", "Mettre l’oxygène", "Alerter", "Faire boire de l’alcool"], [0, 1, 2], "Sortir, oxygène, alerte reviennent dans la plupart des conduites."),
+    X("ap-rifaa-3", ["ap-rifaa-bilan", "ap-rifaa-accidents"], "Que note-t-on pour les secours ?", ["L’heure de mise sous oxygène", "Les signes observés", "Les gestes faits", "Le nom du club organisateur"], [0, 1, 2], "Heure, signes et gestes aident le médecin."),
+    X("ap-a3-1", ["ap-barotraumas", "ap-entrainement"], "Quelles précautions valent en A3 ?", ["Ne pas plonger enrhumé", "S’entraîner à sec avec quelqu’un", "Arrêter à la toux rosée", "Forcer l’équilibrage"], [0, 1, 2], "Prudence sur les cavités, entraînement encadré et arrêt au premier signe."),
+    X("ap-a3-2", ["ap-entrainement", "ap-barotraumas"], "Laquelle de ces associations est juste ?", ["Table CO₂ : repos qui diminue", "Table O₂ : apnée qui augmente", "Squeeze : toux, crachats rosés", "Table O₂ : repos qui diminue"], [0, 1, 2], "Chaque table et le squeeze ont leurs signatures propres."),
+    X("ap-a3-3", ["ap-barotraumas", "ap-entrainement"], "Avant d’aller vers 20 m, on…", ["Équilibre tôt", "Progresse par paliers", "S’entraîne à sec", "Saute les échauffements"], [0, 1, 2], "Équilibrage, progression et entraînement à sec."),
+    X("ap-a4-1", ["ap-profondeur", "ap-planif"], "Pourquoi un apnéiste de sécurité est-il utile à 40 m ?", ["Il accueille en remontée", "Il peut intervenir vite", "Il connaît le plan d’urgence", "Il remplace le binôme de surface"], [0, 1, 2], "Il accompagne et sécurise la remontée, sans remplacer les autres."),
+    X("ap-a4-2", ["ap-profondeur", "ap-planif"], "Quelles conditions imposent d’annuler une séance profonde ?", ["Courant fort", "Mer formée", "Doute du responsable", "Un beau soleil"], [0, 1, 2], "Conditions difficiles ou doute : on annule."),
+    X("ap-a4-3", ["ap-planif", "ap-profondeur"], "Quelles règles valent en A4 ?", ["Repos long entre apnées profondes", "Pas d’apnée profonde après la bouteille", "Progression par paliers", "Un record chaque séance"], [0, 1, 2], "Repos, délais et progression, sans course au record.")
+  ]);
+})();
+
 /* js/app.js */
 /* =====================================================================
    Abysse Academy · démarrage
@@ -48121,12 +49389,13 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
     if (AA.S.profile.lang !== lang.id) { AA.S.profile.lang = lang.id; }
     AA.content.build();
     AA.content.retrans();
+    AA.univers.start();
     AA.ui.applyTheme();
     AA.a11y.apply();
     AA.fx.initBubbles();
     AA.router.start();
     AA.game.checkBadges();
-    AA.store.loadAsync().then(changed => { AA.S.profile.lang = AA.i18n.lang; if (changed) { AA.ui.applyTheme(); AA.a11y.apply(); AA.router.refresh(); } AA.sync.init(); });
+    AA.store.loadAsync().then(changed => { AA.S.profile.lang = AA.i18n.lang; if (changed) { AA.univers.resync(); AA.ui.applyTheme(); AA.a11y.apply(); AA.router.refresh(); } AA.sync.init(); });
     AA.pwa.init();
     AA.maj && AA.maj.init();
     /* Indicateur hors ligne discret. */

@@ -33,7 +33,7 @@
     exam: { t: "The mock exam", goL: "Quick exam", html: `<p>A timed test <b>with no correction during the test</b>, like the real day, on the world you are aiming for. At the end you get a mark out of 20 and a breakdown by theme.</p><p>The exact format of your exam must be confirmed with your instructor.</p>` },
     doubt: { t: "Doubts", goL: "Practise", html: `<p>During a quiz, tap <b>“I'm not sure”</b> (or long-press an answer) when you are not certain. Even if you answer correctly, the question will come back: a lucky right answer is not knowledge.</p>` },
     calcs: { t: "The calculation room", goL: "Practise", html: `<p>Calculations <b>drawn at random</b> every time (pressures, volumes, air autonomy, partial pressures…): never the same numbers twice. Each correction explains the method step by step.</p>` },
-    apnee: { t: "The breath-hold challenge", goL: "Take the challenge", html: `<p>60 seconds to answer as many questions correctly as you can. Each mistake costs you 5 seconds of air.</p>` },
+    apnee: { t: "The 60-second challenge", goL: "Take the challenge", html: `<p>60 seconds to answer as many questions correctly as you can. Each mistake costs you 5 seconds of air.</p>` },
     duel: { t: "The duel", goL: "Start a duel", html: `<p>Two players on the same phone answer the same questions in turn. Perfect between students at the club.</p>` },
     pc: { t: "Dive computer mode", goL: "Open", html: `<p>Dive computer screens to read: depth, time, stop, alarms. You have to say what to do.</p>` },
     scen: { t: "Accident scenarios", goL: "Open", html: `<p>A realistic situation (breathlessness, out of air, feeling unwell…): you choose the right actions, in the right order.</p>` },

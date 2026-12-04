@@ -59,7 +59,7 @@ reports.forEach((r, i) => {
     console.log("  Écran " + ref + (r.given ? " · réponse donnée : " + r.given : "") + "\n  " + String(r.text || "").slice(0, 400));
     const where = grep(needle); console.log(where ? "  Trouvé dans : " + where : "  ⚠ texte introuvable dans le contenu (généré ?)");
   } else if (q) {
-    console.log("  Question " + q.id + " (cours " + q.m + ", monde " + q.world + ")\n  " + q.q);
+    console.log("  Discipline : " + (/^ap-/.test(q.world || "") ? "apnée" : "plongée bouteille") + "\n  Question " + q.id + " (cours " + q.m + ", monde " + q.world + ")\n  " + q.q);
     (q.c || q.opts || []).forEach((c, k) => console.log("   " + (k === q.a ? "✓" : "·") + " " + c));
     if (q.steps) console.log("   ordre : " + q.steps.map(g => Array.isArray(g) ? g.join(" + ") : g).join(" → "));
     console.log("  Explication : " + q.e + "\n  Fichier : " + (r.file || r.ref));

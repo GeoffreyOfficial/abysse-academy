@@ -42,7 +42,7 @@
       html: `<p>Pendant un quiz, touche <b>« J’hésite »</b> (ou appuie longuement sur une réponse) quand tu n’es pas sûr. Même si tu réponds juste, la question reviendra : une bonne réponse au hasard n’est pas une connaissance.</p>` },
     calcs: { t: "La salle des calculs", ic: "calc", go: "train", goL: "S’entraîner",
       html: `<p>Des calculs <b>tirés au hasard</b> à chaque fois (pressions, volumes, autonomie, pressions partielles…) : jamais deux fois les mêmes chiffres. Chaque correction explique la méthode pas à pas.</p>` },
-    apnee: { t: "Le défi apnée", ic: "timer", go: "apnee", goL: "Relever le défi",
+    apnee: { t: "Le défi 60 s", ic: "timer", go: "apnee", goL: "Relever le défi",
       html: `<p>60 secondes pour répondre juste au plus de questions possible. Chaque erreur te coûte 5 secondes d’air.</p>` },
     duel: { t: "Le duel", ic: "users", go: "club", goL: "Lancer un duel",
       html: `<p>Deux joueurs sur le même téléphone répondent chacun leur tour aux mêmes questions. Parfait entre élèves au club.</p>` },

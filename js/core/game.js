@@ -244,7 +244,7 @@
   };
 
   /* ---------- Sélections ---------- */
-  G.goalWorld = () => { const g = S().profile.goal; return C.worldById[g] && !C.worldById[g].soon ? g : (AA.path ? AA.path.suggestGoal() : "n2"); };
+  G.goalWorld = () => { const g = S().profile.goal; return C.worldById[g] && !C.worldById[g].soon && (!AA.univers || AA.univers.ofWorld(g) === AA.univers.current()) ? g : (AA.path ? AA.path.suggestGoal() : "n2"); };
   G.nextModule = () => {
     const order = [G.goalWorld()].concat(C.worlds.map(w => w.id).filter(id => id !== G.goalWorld()));
     for (const wid of order) { const m = C.inWorld(wid).find(x => G.inPlay(x) && G.stars(x.id) < 1 && !(S().placed || {})[x.id]); if (m) return m; }

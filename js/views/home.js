@@ -13,11 +13,11 @@
       const S = AA.S, P = S.profile;
       /* Changer de langue recharge l'appli : l'état saisi est gardé le temps du rechargement (sessionStorage). */
       if (!AA.ctx.onb) { try { const sv = sessionStorage.getItem("aa.onb"); if (sv) { sessionStorage.setItem("aa.onb", ""); AA.ctx.onb = JSON.parse(sv); } } catch (e) { /* ignoré */ } }
-      const o = AA.ctx.onb || (AA.ctx.onb = { step: 0, name: P.name, goal: "", daily: P.dailyGoal, theme: P.theme, exam: P.examDate, lv: P.level || "none", rifap: false, nitrox: false, dives: P.dives || 0, place: true, modes: null, key: "" });
+      const o = AA.ctx.onb || (AA.ctx.onb = { step: 0, name: P.name, goal: "", daily: P.dailyGoal, theme: P.theme, exam: P.examDate, lv: P.level || "none", rifap: false, nitrox: false, dives: P.dives || 0, place: true, modes: null, key: "", unis: AA.univers.actifs(), lv2: "a-none" });
       /* Écrans : la langue n'est demandée qu'une fois (sinon elle est déjà choisie), puis présentation, prénom, niveau, parcours, rythme. */
       if (o.askLang == null) o.askLang = AA.LANGS.length > 1 && !AA.i18n.stored() && !P.langSet;
       const askLang = o.askLang;
-      const ids = [...(askLang ? ["lang"] : []), "intro", "name", "level", "path", "daily"], id = ids[Math.min(o.step, ids.length - 1)], last = ids.length - 1;
+      const ids = [...(askLang ? ["lang"] : []), "intro", "name", "disc", "level", "path", ...(o.unis.length > 1 ? ["level2"] : []), "daily"], id = ids[Math.min(o.step, ids.length - 1)], last = ids.length - 1;
       const q = ids.indexOf("name"), qn = ids.length - q, qi = ids.indexOf(id) - q + 1;
       const dots = `<div class="dots" aria-hidden="true">${ids.map((_, i) => `<i class="${i === o.step ? "on" : ""}"></i>`).join("")}</div>`;
       const nav = (label, extra) => `<div class="stack">${dots}<button class="btn block" id="onext">${label} ${AA.icon("next")}</button>${extra || ""}</div>`;
@@ -41,10 +41,19 @@
       } else if (id === "name") {
         h = `<div>${eyebrow}<h1>${t("onb.nameQ")}</h1><p class="muted">${t("onb.nameS")}</p></div>
           <div class="field"><label for="oname" class="sr">${t("onb.nameQ")}</label><input class="input center" id="oname" maxlength="24" autocomplete="given-name" placeholder="${t("onb.namePh")}" value="${u.esc(o.name)}"></div>${nav(t("common.next"))}`;
+      } else if (id === "disc") {
+        h = `<div>${eyebrow}<h1>${t("un.onbQ")}</h1><p class="muted">${t("un.onbS")}</p></div>
+          <div class="choicecards unicards" role="group" aria-label="${t("un.onbQ")}">${AA.univers.IDS.map(i => `<button data-uni="${i}" aria-pressed="${o.unis.includes(i)}"><span class="ic">${AA.icon(AA.univers.ICON[i])}</span><span><b>${t("un." + i)}</b><span>${t("un.s." + i)}</span></span></button>`).join("")}</div>
+          <p class="small muted center">${t("un.onbSep")}</p>${nav(t("common.next"))}`;
+      } else if (id === "level2") {
+        const L2 = PA.SETS.apnee.levels;
+        h = `<div>${eyebrow}<h1>${t("un.lv2Q")}</h1><p class="muted">${t("un.lv2S")}</p></div>
+          <div class="choicecards lvcards">${L2.map(l => `<button data-lv2="${l.id}" aria-pressed="${o.lv2 === l.id}"><span class="ic">${AA.icon(({ "a-none": "sparkle", "a-init": "wave", a1: "lungs", a2: "dive", a3: "compass", a4: "trophy" })[l.id])}</span><span><b>${t("lv." + l.id)}</b><span>${t("lv.s." + l.id)}</span></span></button>`).join("")}</div>
+          <label class="setting"><span class="grow"><b>RIFAA</b><span>${t("un.rifaaS")}</span></span><span class="switch"><input type="checkbox" id="orf2" ${o.rf2 ? "checked" : ""}><i></i></span></label>${nav(t("common.next"))}`;
       } else if (id === "level") {
         h = `<div>${eyebrow}<h1>${t("onb.levelQ")}</h1><p class="muted">${t("onb.levelS")}</p>${AA.levelGuide.button()}</div>
           ${PV.levelCards(o.lv)}<div class="card soft stack" style="gap:0;text-align:left">${PV.extras(o)}</div>
-          <div><h2 class="h3" style="margin:0 0 4px">${t("onb.divesQ")}</h2><p class="muted small" style="margin:0 0 8px">${t("onb.divesS")}</p>${PV.divesSeg(o.dives)}</div>${nav(t("common.next"))}`;
+          <div><h2 class="h3" style="margin:0 0 4px">${t(PA.univers === "apnee" ? "un.divesQ" : "onb.divesQ")}</h2><p class="muted small" style="margin:0 0 8px">${t(PA.univers === "apnee" ? "un.divesS" : "onb.divesS")}</p>${PV.divesSeg(o.dives)}</div>${nav(t("common.next"))}`;
       } else if (id === "path") {
         const ws = C.worlds.filter(w => !w.soon && C.inWorld(w.id).length);
         h = `<div>${eyebrow}<h1>${t("onb.pathQ")}</h1><p class="muted">${t("onb.path2S")}</p></div>
@@ -62,12 +71,14 @@
       el.innerHTML = `<section class="onb">${flag}${h}${o.step ? `<button class="linkbtn" id="oback">${t("nav.back")}</button>` : ""}</section>`;
       /* Un choix (niveau, objectif, rythme, thème) ne change que cet écran : on le redessine sur place, sans nouvel écran ni animation d'entrée (pas de flash). */
       const again = () => { const y = window.scrollY; Welcome.render(el); window.scrollTo(0, y); };
-      const save = () => { const n = u.$("#oname"); if (n) o.name = n.value.trim(); const e = u.$("#oexam"); if (e) o.exam = e.value; const pl = u.$("#oplace"); if (pl) o.place = pl.checked; };
+      const save = () => { const r2 = u.$("#orf2"); if (r2) o.rf2 = r2.checked; const n = u.$("#oname"); if (n) o.name = n.value.trim(); const e = u.$("#oexam"); if (e) o.exam = e.value; const pl = u.$("#oplace"); if (pl) o.place = pl.checked; };
       /* Langue : changer recharge l'appli (les contenus se chargent à part) ; garder la langue affichée suffit à continuer. */
       const switchLang = l => { save(); try { sessionStorage.setItem("aa.onb", JSON.stringify(o)); } catch (e) { /* ignoré */ } AA.i18n.choose(l); };
       u.$$("[data-lang]", el).forEach(b => b.onclick = () => { fx.sfx.tap(); if (b.dataset.lang !== AA.i18n.lang) switchLang(b.dataset.lang); });
       const of = u.$("#oflag"); if (of) of.onclick = () => { fx.sfx.tap(); switchLang(nextLang.id); };
       u.$$("[data-lv]", el).forEach(b => b.onclick = () => { o.lv = b.dataset.lv; fx.sfx.tap(); again(); });
+      u.$$("[data-lv2]", el).forEach(b => b.onclick = () => { o.lv2 = b.dataset.lv2; fx.sfx.tap(); again(); });
+      u.$$("[data-uni]", el).forEach(b => b.onclick = () => { const i = b.dataset.uni, has = o.unis.includes(i); if (has && o.unis.length < 2) return; o.unis = AA.univers.IDS.filter(x => (x === i ? !has : o.unis.includes(x))); fx.sfx.tap(); again(); });
       AA.pathView.wireExtras(o, again);
       u.$$("[data-dives]", el).forEach(b => b.onclick = () => { o.dives = +b.dataset.dives; fx.sfx.tap(); again(); });
       u.$$("[data-goal]", el).forEach(b => b.onclick = () => { save(); o.goal = b.dataset.goal; fx.sfx.tap(); again(); });
@@ -78,6 +89,12 @@
       u.$("#onext").onclick = () => {
         save(); fx.sfx.tap();
         if (id === "lang") AA.i18n.choose(AA.i18n.lang, false);
+        if (id === "disc") {
+          /* La première discipline choisie est celle de l'accueil : ses niveaux et ses mondes servent aux écrans suivants. */
+          const st = AA.univers.state(), first = o.unis[0], changed = st.courant !== first;
+          st.actifs = o.unis.slice(); st.courant = first; AA.univers.apply(); AA.ui.applyTheme();
+          if (changed) { o.lv = AA.path.LEVELS[0].id; o.key = ""; o.dives = 0; }
+        }
         if (o.step < last) { o.step++; AA.router.refresh(); return; }
         finish();
       };
@@ -87,6 +104,7 @@
         Object.assign(S2.profile, { name: o.name, goal: o.goal, dailyGoal: o.daily, theme: o.theme, examDate: o.exam, level: o.lv, dives: o.dives, placeAsk: !!o.place, onboarded: true, uiMode: "simple" });
         /* La sauvegarde (Google Drive ou fichier) n'est plus demandée au départ : la carte de l'accueil la propose dans 2 jours. */
         S2.profile.driveNag = u.addDays(2); S2.profile.driveNagN = 1;
+        if (o.unis.length > 1) AA.univers.setLevel(o.unis[1], o.lv2, { rifaa: !!o.rf2 });
         AA.store.save(true); fx.sfx.up(); fx.burst(innerWidth / 2, innerHeight / 2, 50, "rgba(62,230,216,.8)");
         AA.router.go("home", {}, true);
       };

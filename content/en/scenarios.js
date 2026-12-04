@@ -40,7 +40,7 @@
   });
   O("dailyQuests", {
     daily: { t: "Finish today's dive" }, ans20: { t: "Answer 20 questions" }, ok15: { t: "Give 15 correct answers" }, flash10: { t: "Review 10 flashcards" },
-    scen: { t: "Play an accident scenario" }, apnee5: { t: "Breath-hold challenge: 5 correct answers" }, read: { t: "Read or re-read a course" },
+    scen: { t: "Play an accident scenario" }, apnee5: { t: "60-second challenge: 5 correct answers" }, read: { t: "Read or re-read a course" },
     keep: { t: "Review a “To review” topic or your oldest one" }, "dq-five": { t: "Do a “5 minutes” session" }
   });
 })();

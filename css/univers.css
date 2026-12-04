@@ -1,0 +1,59 @@
+/* =====================================================================
+   Abysse Academy · disciplines (2.55)
+   L'apnée garde la structure et les jetons de chaque thème ; elle change
+   la couleur principale (azur) et la lumière du fond. Les couleurs de
+   monde réutilisent celles déjà vérifiées (contrastes) de chaque thème.
+   ===================================================================== */
+[data-aa-univers="apnee"][data-aa-theme="abysse"]{--primary:#8DBBFF;--primary-ink:#06203F;--primary-soft:rgba(141,187,255,.16);--glow:0 0 24px rgba(141,187,255,.25);--bg-grad:radial-gradient(120% 60% at 50% -10%,#123F6B 0%,#0A2748 38%,#050E1A 78%)}
+[data-aa-univers="apnee"][data-aa-theme="corail"]{--primary:#9CC3FF;--primary-ink:#06203F;--primary-soft:rgba(156,195,255,.16);--glow:0 0 24px rgba(156,195,255,.25)}
+[data-aa-univers="apnee"][data-aa-theme="minuit"]{--primary:#9BBBFF;--primary-ink:#06121A;--primary-soft:rgba(155,187,255,.14)}
+[data-aa-univers="apnee"][data-aa-theme="contraste"]{--primary:#7FB5FF;--primary-ink:#000;--primary-soft:rgba(127,181,255,.2)}
+[data-aa-univers="apnee"][data-aa-theme="lagon"]{--primary:#1A55C7;--primary-ink:#fff;--primary-soft:rgba(26,85,199,.1);--glow:0 0 20px rgba(26,85,199,.16)}
+[data-aa-univers="apnee"][data-aa-theme="nacre"]{--primary:#234FA0;--primary-ink:#fff;--primary-soft:rgba(35,79,160,.1)}
+
+/* ---------- En-tête : icône de la discipline en cours + menu ---------- */
+#topbar .pill.uni{padding:0;width:34px;justify-content:center;color:var(--primary);border-color:color-mix(in srgb,var(--primary) 55%,var(--line))}
+#topbar .pill.uni svg{width:18px;height:18px}
+#topbar .pill.uni[aria-expanded="true"]{background:var(--primary-soft)}
+@media (max-width:380px){
+  #topbar .pill.net:not(.off){display:none}
+  #topbar .pill{padding:0 8px;gap:4px}
+  #topbar .pill.uni{padding:0}
+}
+.uni-menu{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 54px);right:10px;left:auto;width:min(310px,calc(100vw - 20px));background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:8px;display:grid;gap:4px}
+.uni-menu .uni-item,.uni-menu .uni-more{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px;border-radius:var(--r-md);background:transparent;border:1px solid transparent;color:var(--ink);font:inherit;cursor:pointer;text-decoration:none}
+.uni-menu .uni-item .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);flex:none}
+.uni-menu .uni-item[data-u="bouteille"] .ic{background:rgba(62,230,216,.14);color:var(--world-n2)}
+.uni-menu .uni-item[data-u="apnee"] .ic{background:rgba(141,187,255,.16);color:var(--world-n3)}
+.uni-menu .uni-item[aria-current="true"]{border-color:var(--primary);background:var(--primary-soft)}
+.uni-menu .uni-item b{display:block}
+.uni-menu .uni-item span.sub{display:block;font-size:var(--fs-xs);color:var(--muted)}
+.uni-menu .uni-more{color:var(--ink-2);font-size:var(--fs-sm);border-top:1px solid var(--line-soft);border-radius:0 0 var(--r-md) var(--r-md);margin-top:2px}
+.uni-menu .uni-item:focus-visible,.uni-menu .uni-more:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.uni-menu .tick{margin-left:auto;color:var(--primary)}
+
+/* ---------- Profil : Mes disciplines ---------- */
+.uni-card{display:grid;gap:var(--sp-3);margin-top:var(--sp-4)}
+.uni-card h3{margin:0}
+.uni-row{display:grid;gap:var(--sp-2);padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-2)}
+.uni-row.cur{border-color:var(--primary);background:var(--primary-soft)}
+.uni-row.off{opacity:.92}
+.uni-row .top{display:flex;align-items:center;gap:var(--sp-3)}
+.uni-row .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+.uni-row[data-u="bouteille"] .ic{background:rgba(62,230,216,.14);color:var(--world-n2)}
+.uni-row[data-u="apnee"] .ic{background:rgba(141,187,255,.16);color:var(--world-n3)}
+.uni-row .acts{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.uni-new{display:grid;gap:var(--sp-2);margin-top:var(--sp-4);border-color:var(--primary)}
+.uni-new .row{align-items:center}
+
+/* ---------- Premier lancement : choix des disciplines ---------- */
+.choicecards.unicards button[data-uni="apnee"] .ic{color:var(--world-n3)}
+
+/* ---------- Transition : petit plongeon ---------- */
+.uni-wipe{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#123F6B,#071C34);transform:translateY(100%);animation:uniIn .3s var(--ease) forwards}
+.uni-wipe[data-u="bouteille"]{background:linear-gradient(180deg,#0E3A57,#050E1A)}
+.uni-wipe.out{animation:uniOut .45s var(--ease) forwards}
+.uni-wipe i{position:absolute;bottom:-20px;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.6);animation:uniUp 1s ease-out forwards}
+.uni-wipe i:nth-child(1){left:18%} .uni-wipe i:nth-child(2){left:36%;animation-delay:.05s;width:9px;height:9px} .uni-wipe i:nth-child(3){left:55%;animation-delay:.1s} .uni-wipe i:nth-child(4){left:72%;animation-delay:.03s;width:10px;height:10px} .uni-wipe i:nth-child(5){left:86%;animation-delay:.08s}
+@keyframes uniIn{to{transform:translateY(0)}} @keyframes uniOut{from{transform:translateY(0)}to{transform:translateY(-100%)}} @keyframes uniUp{to{transform:translateY(-110vh)}}
+@media (prefers-reduced-motion:reduce){.uni-wipe{display:none}}

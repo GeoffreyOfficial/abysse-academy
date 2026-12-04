@@ -13,13 +13,13 @@ var AA_FILES = {
     "assets/fonts/fonts.css", "css/tokens.css", "css/base.css", "css/mise-en-page-adaptative.css", "css/tuteur.css",
     "css/carte-jeux.css", "css/themes-cours.css", "css/simulateur.css", "css/rangs-situations.css",
     "css/aventures.css", "css/rendu-jeu-video.css", "css/bossfight.css", "css/formules.css", "css/quiz-varies.css",
-    "css/plongee-par-cours.css", "css/mise-en-scene.css", "css/corrections.css", "css/faune.css", "css/parcours.css", "css/etat-cours.css", "css/niveaux-debutant.css", "css/mode-simple.css", "css/contrastes.css", "css/safari.css"
+    "css/plongee-par-cours.css", "css/mise-en-scene.css", "css/corrections.css", "css/faune.css", "css/parcours.css", "css/etat-cours.css", "css/niveaux-debutant.css", "css/mode-simple.css", "css/contrastes.css", "css/univers.css", "css/safari.css"
   ],
   js: [
     // Noyau : espace de noms, textes, sauvegarde, utilitaires, effets, règles du jeu, navigation
     "js/core/ns.js", "js/core/i18n.js", "js/core/store.js", "js/core/content.js", "js/core/vrai-faux.js", "js/ui/icons.js",
     "js/ui/creatures.js", "js/ui/avatar.js", "js/ui/reset.js", "js/core/a11y.js", "js/core/fx.js", "js/ui/scene.js",
-    "js/ui/gestures.js", "js/core/game.js", "js/core/path.js", "js/core/router.js", "js/ui/offscreen.js", "js/ui/ui.js", "js/core/pwa.js",
+    "js/ui/gestures.js", "js/core/game.js", "js/core/path.js", "js/core/univers.js", "js/core/router.js", "js/ui/offscreen.js", "js/ui/ui.js", "js/core/pwa.js",
     "js/core/sync.js", "js/core/maj-android.js",
     // Écrans (un fichier par écran ou par fonction ; les derniers complètent ou remplacent les premiers)
     "js/views/home.js", "js/views/learn.js", "js/views/quiz.js", "js/views/train.js", "js/views/lab.js",
@@ -34,9 +34,9 @@ var AA_FILES = {
     "js/views/questions-variees.js", "js/views/combats-epiques.js", "js/views/maitrise-lisible-boss.js", "js/views/aventure-du-jour.js",
     "js/views/simulateur-plongee.js", "js/views/rangs-situations.js", "js/views/rendu-jeu-video.js",
     "js/views/formules-sigles-notes.js", "js/views/quiz-varies.js", "js/views/plongee-par-cours.js", "js/views/mise-en-scene.js",
-    "js/views/corrections-lisibles.js", "js/views/faune.js", "js/views/about.js", "js/views/parcours.js", "js/views/etat-cours.js", "js/views/niveaux-debutant.js", "js/views/xp-directe.js", "js/views/exercices-parcours.js", "js/views/etapes-parcours.js", "js/views/mode-simple.js", "js/views/entrainer-regroupe.js", "js/views/retour-origine.js",
+    "js/views/corrections-lisibles.js", "js/views/faune.js", "js/views/about.js", "js/views/parcours.js", "js/views/etat-cours.js", "js/views/niveaux-debutant.js", "js/views/xp-directe.js", "js/views/exercices-parcours.js", "js/views/etapes-parcours.js", "js/views/mode-simple.js", "js/views/entrainer-regroupe.js", "js/views/retour-origine.js", "js/views/disciplines.js",
     // Textes de l'interface
-    "locales/fr.js", "locales/en.js", "locales/en-jeux.js",
+    "locales/fr.js", "locales/en.js", "locales/en-jeux.js", "locales/disciplines.js",
     // Contenus (mondes, cours, questions, aventures, jeux) : toujours chargés avant app.js
     "content/fr/worlds.js", "content/fr/decouverte.js", "content/fr/n1.js", "content/fr/n2.js",
     "content/fr/rifap.js", "content/fr/e1.js", "content/fr/n3.js", "content/fr/n4.js", "content/fr/cards.js",
@@ -59,6 +59,8 @@ var AA_FILES = {
     "content/fr/audit-quiz-varies.js", "content/fr/complements-cours-n2.js", "content/fr/plongee-cours-n2.js",
     "content/fr/plongee-cours-niveaux.js", "content/fr/plongee-cours-plus-a.js", "content/fr/plongee-cours-plus-b.js",
     "content/fr/plongee-cours-plus-c.js", "content/fr/approfondir-complements.js", "content/fr/plongee-cours-plus-d.js", "content/fr/faune.js",
+    // Apnée : après les sigles et les combats de boss
+    "content/fr/apnee/apnee-mondes.js", "content/fr/apnee/apnee-init.js", "content/fr/apnee/apnee-a1.js", "content/fr/apnee/apnee-a2.js", "content/fr/apnee/apnee-rifaa.js", "content/fr/apnee/apnee-a3.js", "content/fr/apnee/apnee-a4.js", "content/fr/apnee/apnee-croises.js",
     // Démarrage
     "js/app.js"
   ]

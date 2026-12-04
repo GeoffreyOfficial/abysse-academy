@@ -3,7 +3,7 @@
 Appli d’apprentissage de la plongée, ludique et hors ligne : N2 et PA20, RIFAP, initiateur, puis la suite vers E2.
 
 - **Cours en couches** : l’essentiel pour l’examen, « Approfondir » pour comprendre, « À retenir », et un onglet « Mon moniteur » pour noter ses questions et cocher ce qui est validé.
-- **Jeu** : carte des mondes, étoiles, XP et rangs, combos, jauge d’air, quêtes, trophées, défi apnée, duel.
+- **Jeu** : carte des mondes, étoiles, XP et rangs, combos, jauge d’air, quêtes, trophées, défi 60 s, duel.
 - **Mémoire** : révisions espacées (flashcards en 5 boîtes), « Sauvetage » des erreurs, rappel des thèmes non revus depuis 10 jours, bouton « Je doute ».
 - **Labo** : simulateur de plongée, mode ordinateur, scénarios d’accident, atelier tables (ta propre table du club), calculette.
 - **Nouveautés 1.1** : fond marin qui change avec la profondeur, carte en parallaxe avec un plongeur qui descend, boss de fin de monde, aventures à choix, aquarium personnel, mode « 5 minutes », recherche globale, glossaire illustré, page « Mes erreurs fréquentes », gestes tactiles, taille du texte, mode daltonien, lecture vocale.
@@ -118,6 +118,10 @@ Appli d’apprentissage de la plongée, ludique et hors ligne : N2 et PA20, RIFA
 - **Partout** : du petit téléphone (Z Fold fermé) à l’écran 4K. Sur ordinateur, menu latéral, colonnes, raccourcis clavier (`/` ou Ctrl+K pour chercher, A à D pour répondre, Entrée pour continuer).
 - **Hors ligne** : appli installable (PWA). Progression stockée sur l’appareil (IndexedDB + localStorage), copies de secours quotidiennes.
 - **Synchro** : Google Drive entre téléphone et ordinateur (un seul fichier, droit `drive.file`), ou transfert sans compte par lien ou fichier.
+
+## Apnée (2.55)
+
+L’appli propose deux disciplines séparées : plongée bouteille et apnée (A1 à A4 + RIFAA). On choisit au premier lancement ou dans Profil › Mes disciplines ; l’icône de l’en-tête bascule à tout moment. Chaque discipline a son niveau, ses mondes et ses quiz, jamais mélangés (`js/core/univers.js`). Le contenu d’apnée est dans `content/fr/apnee/` (identifiants préfixés `ap-`) : **à faire valider par un moniteur d’apnée**. Les signalements portent le champ `univers`.
 
 ## Synchronisation Google Drive
 

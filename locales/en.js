@@ -105,7 +105,7 @@ AA.i18n.add("en", {
 
   /* Modes */
   "mode.daily": "Dive of the day", "mode.flash": "Flashcards", "mode.errors": "Questions to catch up", "mode.stale": "Knowledge refresh", "mode.doubt": "My doubts",
-  "mode.calcs": "Calculation room", "mode.examFull": "Full exam", "mode.examQuick": "Quick exam", "mode.apnee": "Freediving challenge", "mode.duel": "Duel", "mode.pc": "Dive computer mode",
+  "mode.calcs": "Calculation room", "mode.examFull": "Full exam", "mode.examQuick": "Quick exam", "mode.apnee": "60-second challenge", "mode.duel": "Duel", "mode.pc": "Dive computer mode",
 
   /* Results */
   "result.done": "{title} · finished", "result.air0": "Out of air, surface!",
@@ -199,7 +199,7 @@ AA.i18n.add("en", {
   "club.duelS": "Two divers, one phone, the same 8 questions. The best score wins; the fastest breaks a tie.",
   "club.p1": "Player 1", "club.p2": "Player 2", "club.start": "Start the duel",
   "club.shareT": "Challenge the club", "club.shareS": "Share your score with the club group.", "club.share": "Share my score",
-  "club.shareText": "Abysse Academy: level {l} ({rank}), {xp} XP, best exam {best}/20, freediving record {apnee}. Beat me!",
+  "club.shareText": "Abysse Academy: level {l} ({rank}), {xp} XP, best exam {best}/20, 60-second record {apnee}. Beat me!",
   "club.shared": "Shared.", "club.copied": "Copied, paste it into your group.", "club.copyFail": "Can’t copy: select the text.",
 
   /* Settings */

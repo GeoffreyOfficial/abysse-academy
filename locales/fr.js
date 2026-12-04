@@ -102,7 +102,7 @@ AA.i18n.add("fr", {
 
   /* Modes */
   "mode.daily": "Plongée du jour", "mode.flash": "Flashcards", "mode.errors": "Questions à rattraper", "mode.stale": "Rappel des acquis", "mode.doubt": "Mes doutes",
-  "mode.calcs": "Salle des calculs", "mode.examFull": "Examen complet", "mode.examQuick": "Examen rapide", "mode.apnee": "Défi apnée", "mode.duel": "Duel", "mode.pc": "Mode ordinateur",
+  "mode.calcs": "Salle des calculs", "mode.examFull": "Examen complet", "mode.examQuick": "Examen rapide", "mode.apnee": "Défi 60 s", "mode.duel": "Duel", "mode.pc": "Mode ordinateur",
 
   /* Résultats */
   "result.done": "{title} · terminé", "result.air0": "Panne d’air, remontée !",
@@ -196,7 +196,7 @@ AA.i18n.add("fr", {
   "club.duelS": "Deux plongeurs, un téléphone, les mêmes 8 questions. Le meilleur score gagne, le plus rapide départage.",
   "club.p1": "Joueur 1", "club.p2": "Joueur 2", "club.start": "Lancer le duel",
   "club.shareT": "Défier le club", "club.shareS": "Partage ton score sur le groupe du club.", "club.share": "Partager mon score",
-  "club.shareText": "Abysse Academy : niveau {l} ({rank}), {xp} XP, meilleur examen {best}/20, record apnée {apnee}. Bats-moi !",
+  "club.shareText": "Abysse Academy : niveau {l} ({rank}), {xp} XP, meilleur examen {best}/20, record du défi 60 s {apnee}. Bats-moi !",
   "club.shared": "Partagé.", "club.copied": "Copié, colle-le dans ton groupe.", "club.copyFail": "Copie impossible : sélectionne le texte.",
 
   /* Réglages */
