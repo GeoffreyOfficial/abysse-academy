@@ -10,3 +10,18 @@
 .pc-more summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
 .pc-more[open] summary::after{transform:rotate(-135deg)}
 .pc-more .tu-then{padding:0 12px 12px}
+/* Étapes de fin de niveau (examen blanc, aventure, boss) : mêmes états en Liste et en Carte */
+.et-chip{font-size:var(--fs-xs,.75rem);white-space:nowrap;align-self:flex-start}
+.et-chip.es-lock{background:var(--surface-3);color:var(--muted)}
+.et-chip.es-todo{background:var(--primary-soft);color:var(--primary)}
+.et-chip.es-doing{background:var(--gold-soft);color:var(--gold)}
+.et-chip.es-done{background:var(--ok-soft);color:var(--ok)}
+.tu-step.et-step.es-done .tu-num{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.tu-step.et-step.es-lock .tu-num{color:var(--muted)}
+.tu-step.et-step.es-lock .tu-step-a{opacity:.85}
+.node.examn{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD9B0,var(--accent) 60%,#8A3A00);color:#2a1200;box-shadow:0 6px 0 #5A2600,0 0 0 6px var(--accent-soft,rgba(255,150,60,.2));text-decoration:none}
+.node.examn.done{background:radial-gradient(circle at 35% 30%,#C9F5D6,var(--ok) 60%,#0B5A2A);color:#04251A}
+.node.examn.lock{background:var(--surface-3);color:var(--muted);box-shadow:0 6px 0 var(--surface-2)}
+.et-spot{margin-inline:auto!important}
+.et-spot .info .et-chip,.map .bossspot .info .et-chip{display:block;width:max-content;max-width:100%;margin-top:4px}
+.ml-row.et-row .et-chip{flex:0 0 auto}

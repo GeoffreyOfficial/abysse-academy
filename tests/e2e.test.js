@@ -1116,7 +1116,14 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(await p.evaluate(() => AA.ctx.mode === "drill" && AA.ctx.items.length >= 4), "lacune : série ciblée sur la notion");
         for (let i = 0; i < 8 && !(await p.$(".result")); i++) { const a = await p.evaluate(() => { const it = AA.ctx.items[AA.ctx.idx]; return it ? it.q.a : 0; }); const c = await p.$(`.choice[data-ci="${a}"]`); if (c) await c.click(); await p.waitForTimeout(60); const n = await p.$("#nextq"); if (n) await n.click(); await p.waitForTimeout(60); }
         ok(await p.evaluate(() => !!(AA.S.gapChk || {})["archimede:poussee"]), "lacune travaillée : vérification programmée");
-        await p.goto(URL + "#/cours/n2"); await p.waitForTimeout(250); ok((await p.$$(".tu-step")).length === 13, "écran Cours : 12 cours dans l’ordre et l’examen blanc");
+        await p.goto(URL + "#/cours/n2"); await p.waitForTimeout(250); ok((await p.$$(".tu-step")).length === 15, "écran Cours : 12 cours dans l’ordre, puis examen blanc, aventure et boss");
+        /* 2.48 : la Liste et la Carte montrent les mêmes étapes de fin de niveau, avec le même état. */
+        {
+          const lst = await p.evaluate(() => [...document.querySelectorAll(".tu-step.et-step")].map(x => x.dataset.etape + ":" + x.querySelector(".et-chip").className.match(/es-(\w+)/)[1]));
+          await p.goto(URL + "#/map/n2"); await p.waitForTimeout(500);
+          const mp = await p.evaluate(() => [...document.querySelectorAll(".map .spot[data-etape], .map .bossspot")].map(x => (x.dataset.etape || "boss") + ":" + x.querySelector(".et-chip").className.match(/es-(\w+)/)[1]));
+          ok(lst.length === 3 && JSON.stringify(lst) === JSON.stringify(mp), "Liste et Carte : mêmes étapes (examen blanc, aventure, boss) dans le même ordre et le même état · " + lst.join(" | ") + " // " + mp.join(" | "));
+        }
         await p.goto(URL + "#/progres"); ok(await p.waitForSelector(".tu-mod .tu-nrow", { state: "attached", timeout: 5000 }).then(() => true, () => false), "écran Progrès : maîtrise notion par notion");
         /* Avatar */
         await p.goto(URL + "#/profile"); await p.waitForTimeout(200); await p.click("#avedit"); await p.waitForTimeout(150);
