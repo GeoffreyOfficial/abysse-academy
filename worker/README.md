@@ -2,7 +2,10 @@
 
 Reçoit le JSON allégé envoyé par l'appli et range chaque signalement dans une issue GitHub **par question / cours / écran** : un nouveau signalement sur le même élément s'ajoute en commentaire, le titre porte le compteur « (N) », et l'issue est rouverte si elle avait été fermée. Étiquettes `signalement`, `motif:*`, `type:*` (créées toutes seules). Anti-spam : 40 signalements/heure/adresse, renvois ignorés.
 
-## Mise en route (une fois, ~10 min, gratuit)
+## Déploiement automatique (recommandé)
+Le workflow « Déployer le Worker » (Actions) crée le KV, déploie et pose le secret. Il lit 3 secrets du dépôt : voir [GUIDE-SECRETS.md](GUIDE-SECRETS.md). L'adresse workers.dev s'affiche dans le résumé du run.
+
+## Mise en route manuelle (une fois, ~10 min, gratuit)
 1. Créer le jeton GitHub : Settings › Developer settings › Fine-grained tokens, dépôt `abysse-academy` seul, permission **Issues : Read and write**.
 2. Créer l'étiquette `signalement` dans le dépôt (Issues › Labels).
 3. `cd worker && npx wrangler login && npx wrangler kv namespace create REPORTS` (copier l'id dans wrangler.toml) puis `npx wrangler secret put GITHUB_TOKEN && npx wrangler deploy`

@@ -1,0 +1,58 @@
+# Déploie le Worker des signalements (worker/) sur Cloudflare.
+# Secrets du dépôt requis : CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GITHUB_TOKEN_REPORTS.
+# Le namespace KV « REPORTS » est créé au premier passage ; son id n'est jamais écrit dans le dépôt.
+name: Déployer le Worker
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["worker/**", ".github/workflows/deploy-worker.yml"]
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      REPORT_GH_TOKEN: ${{ secrets.GITHUB_TOKEN_REPORTS }}
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Vérifier les secrets
+        run: |
+          missing=0
+          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID REPORT_GH_TOKEN; do
+            if [ -z "${!v}" ]; then echo "::error::Secret manquant : $v (GITHUB_TOKEN_REPORTS pour REPORT_GH_TOKEN)"; missing=1; fi
+          done
+          exit $missing
+      - name: Trouver ou créer le namespace KV REPORTS
+        run: |
+          title="abysse-signalements-REPORTS"
+          id=$(npx --yes wrangler@4 kv namespace list | jq -r --arg t "$title" '[.[] | select(.title==$t)][0].id // empty')
+          if [ -z "$id" ]; then
+            npx --yes wrangler@4 kv namespace create REPORTS >/dev/null
+            id=$(npx --yes wrangler@4 kv namespace list | jq -r --arg t "$title" '[.[] | select(.title==$t)][0].id // empty')
+          fi
+          [ -n "$id" ] || { echo "::error::Namespace KV introuvable"; exit 1; }
+          echo "::add-mask::$id"
+          sed -i -E "s|^id = \".*\"|id = \"$id\"|" wrangler.toml
+      - name: Déployer
+        run: npx --yes wrangler@4 deploy 2>&1 | tee deploy.log
+      - name: Poser le secret GITHUB_TOKEN du Worker
+        run: printf '%s' "$REPORT_GH_TOKEN" | npx --yes wrangler@4 secret put GITHUB_TOKEN
+      - name: Adresse du Worker
+        run: |
+          url=$(grep -oE 'https://[A-Za-z0-9._-]+\.workers\.dev' deploy.log | head -1)
+          {
+            echo "## Worker déployé"
+            echo ""
+            echo "Adresse à mettre dans \`AA.REPORT.endpoint\` : **${url:-introuvable, voir le journal}**"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Adresse : $url"
