@@ -43,7 +43,7 @@
   /* Texte d'erreur du plugin (objet Capacitor {message, code} ou texte) : court, avec son code. */
   const nativeMsg = e => { if (!e) return "?"; const m = String(e.message || e.errorMessage || e).replace(/\s+/g, " ").trim(); return (e.code ? "[" + e.code + "] " : "") + m.slice(0, 260); };
   const within = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
-  const nativeToken = interactive => within(nativeTokenRaw(interactive), interactive ? 120e3 : 20e3);
+  const nativeToken = interactive => within(nativeTokenRaw(interactive), interactive ? 200e3 : 20e3);
   /* 2.46.1 : autorisation Drive directe (plugin DriveAuth, Google Play Services) en premier : pas de connexion « Credential Manager »,
      donc plus de « [16] Account reauth failed ». Si elle échoue (sauf fenêtre fermée), on retente l'ancienne voie, et les deux erreurs s'affichent. */
   const nativeDA = () => AA.native && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.DriveAuth;
@@ -55,10 +55,19 @@
       if (!r || !r.accessToken) throw new Error("vide");
       st.token = r.accessToken; st.exp = Date.now() + 55 * 60e3; st.linked = true; ls.set(st); return st.token;
     } catch (e) {
-      const m = nativeMsg(e);
-      if (/CANCELLED|NEEDS_CONSENT/.test(String(e && e.code) + m)) throw new Error(/NEEDS_CONSENT/.test(String(e && e.code) + m) ? "auth" : "drive: " + m + " (cancel)");
-      try { return await nativeTokenSL(interactive); } catch (e2) { throw new Error("drive: " + m + " | " + (e2 && e2.message || e2)); }
+      const m = nativeMsg(e), c = String(e && e.code) + m;
+      if (/NEEDS_CONSENT/.test(c)) throw new Error("auth");
+      /* Fenêtre Google annulée (même après le choix du compte : Google peut refuser la configuration sans le dire) : voie de secours par le navigateur. */
+      if (!interactive) throw new Error("auth");
+      try { return await nativeTokenWeb(); } catch (e2) { throw new Error("drive: " + m + " | web: " + nativeMsg(e2)); }
     }
+  };
+  /* Voie de secours : page d'autorisation Google dans le navigateur (même ID client web que le site), retour par lien profond. */
+  const nativeTokenWeb = async () => {
+    const DA = nativeDA();
+    const r = await within(DA.authorizeWeb({ url: "https://geoffreyofficial.github.io/abysse-academy/drive-android.html?cid=" + encodeURIComponent(sy.clientId()) }), 180e3);
+    if (!r || !r.accessToken) throw new Error("vide");
+    st.token = r.accessToken; st.exp = Date.now() + Math.max(300, (+r.expiresIn || 3600) - 120) * 1000; st.linked = true; ls.set(st); return st.token;
   };
   const nativeTokenSL = async interactive => {
     const SL = nativeSL(); if (!SL) throw new Error("plugin");

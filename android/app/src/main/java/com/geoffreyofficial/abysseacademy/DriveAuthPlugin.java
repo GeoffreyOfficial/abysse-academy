@@ -3,6 +3,8 @@ package com.geoffreyofficial.abysseacademy;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.IntentSender;
+import android.net.Uri;
+import android.os.SystemClock;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -22,7 +24,8 @@ import java.util.List;
 @CapacitorPlugin(name = "DriveAuth")
 public class DriveAuthPlugin extends Plugin {
     static final int REQ = 583899000;
-    private static PluginCall pending;
+    private static PluginCall pending, pendingWeb;
+    private static long launchedAt;
 
     @PluginMethod
     public void authorize(PluginCall call) {
@@ -40,7 +43,7 @@ public class DriveAuthPlugin extends Plugin {
                     /* Synchro automatique : jamais de fenêtre Google surprise. */
                     if (call.getBoolean("silent", false)) { call.reject("Autorisation à redonner", "NEEDS_CONSENT"); return; }
                     try {
-                        pending = call;
+                        pending = call; launchedAt = SystemClock.elapsedRealtime();
                         act.startIntentSenderForResult(result.getPendingIntent().getIntentSender(), REQ, null, 0, 0, 0);
                     } catch (IntentSender.SendIntentException e) {
                         pending = null;
@@ -57,7 +60,7 @@ public class DriveAuthPlugin extends Plugin {
     static void onResult(Activity act, int resultCode, Intent data) {
         PluginCall call = pending; pending = null;
         if (call == null) return;
-        if (resultCode != Activity.RESULT_OK || data == null) { call.reject("Fenêtre Google fermée ou refusée (code " + resultCode + ")", "CANCELLED"); return; }
+        if (resultCode != Activity.RESULT_OK || data == null) { call.reject("Fenêtre Google fermée ou refusée (code " + resultCode + ", après " + (SystemClock.elapsedRealtime() - launchedAt) + " ms)", "CANCELLED"); return; }
         try {
             AuthorizationResult result = Identity.getAuthorizationClient(act).getAuthorizationResultFromIntent(data);
             resolveWith(call, result);
@@ -77,5 +80,35 @@ public class DriveAuthPlugin extends Plugin {
     private static void rejectWith(PluginCall call, Exception e) {
         String code = e instanceof ApiException ? String.valueOf(((ApiException) e).getStatusCode()) : "ERR";
         call.reject(e.getClass().getSimpleName() + ": " + e.getMessage(), code, e);
+    }
+
+    /* Voie de secours : page d'autorisation dans le navigateur, qui revient par com.geoffreyofficial.abysseacademy://oauth. */
+    @PluginMethod
+    public void authorizeWeb(PluginCall call) {
+        String url = call.getString("url");
+        if (url == null || !url.startsWith("https://")) { call.reject("Adresse invalide"); return; }
+        pendingWeb = call;
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+        } catch (Exception e) {
+            pendingWeb = null; call.reject("Navigateur introuvable : " + e.getMessage());
+        }
+    }
+
+    @Override
+    protected void handleOnNewIntent(Intent intent) {
+        super.handleOnNewIntent(intent);
+        Uri d = intent == null ? null : intent.getData();
+        if (d == null || !"com.geoffreyofficial.abysseacademy".equals(d.getScheme()) || !"oauth".equals(d.getHost())) return;
+        PluginCall call = pendingWeb; pendingWeb = null;
+        if (call == null) return;
+        String err = d.getQueryParameter("error"), tok = d.getQueryParameter("token");
+        if (tok == null || tok.isEmpty()) { call.reject("Page Drive : " + (err == null ? "aucun jeton" : err), "WEB"); return; }
+        JSObject o = new JSObject();
+        o.put("accessToken", tok);
+        o.put("expiresIn", d.getQueryParameter("exp"));
+        call.resolve(o);
     }
 }
