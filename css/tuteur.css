@@ -219,3 +219,16 @@ a.sr-row{grid-template-columns:2.5rem minmax(0,1fr)}
 @media (max-width:360px){.sr-row,a.sr-row,.sr-q summary{grid-template-columns:minmax(0,1fr) auto;padding:8px}.sr-row>.ric,.sr-q summary>.ric{display:none}.sr-ans{padding:0 8px 10px}a.sr-row{grid-template-columns:minmax(0,1fr)}}
 html.reduce-motion .lesson-body .sr-flash{animation:none;background:color-mix(in srgb,var(--gold) 25%,transparent)}
 .sr-box input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+
+/* Progrès : carte de préparation, cours repliés */
+.pg-prep .row{align-items:center}
+.pg-big{font-size:2.4rem;font-weight:800;line-height:1.1;margin:var(--sp-2) 0}
+.pg-more summary,.tu-mod summary{cursor:pointer}
+details.tu-mod>summary.tu-mod-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;margin-bottom:0;list-style:none}
+details.tu-mod>summary.tu-mod-h::-webkit-details-marker{display:none}
+details.tu-mod[open]>summary.tu-mod-h{margin-bottom:var(--sp-3)}
+details.tu-mod .pg-pct{justify-self:end}
+details.tu-mod .pg-bar{grid-column:1/-1}
+details.tu-mod>a{display:inline-block;margin-top:var(--sp-3)}
+.tu-nbtn{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+@media (max-width:560px){.tu-nrow{grid-template-columns:minmax(0,1fr)}.tu-nbtn{justify-content:flex-start}}

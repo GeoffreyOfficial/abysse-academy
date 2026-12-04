@@ -97,7 +97,7 @@
 
   /* ---------- Progrès : diagnostic et pièges à éviter ---------- */
   wrap("progres", el => {
-    const st = el.querySelector(".stats"); if (!st || el.querySelector(".ent-prog")) return;
+    const st = el.querySelector(".pg-weak"); if (!st || el.querySelector(".ent-prog")) return;
     st.insertAdjacentHTML("afterend", `<div class="tiles ent-prog" style="margin-top:var(--sp-4)">${ui.tile("diagnostic", "chart", "var(--world-n3)", t("dg.actT"), t("dg.actS"))}${ui.tile("mistakes", "brain", "var(--accent)", t("mist.short"), t("train.mistS"))}</div>`);
     u.on(el, "click", ".ent-prog .tile", (e, b) => { fx.sfx.tap(); AA.router.go(b.dataset.t); });
   });

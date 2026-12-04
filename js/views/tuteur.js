@@ -471,28 +471,38 @@
     }
   });
 
-  /* ---------- Progrès : notion par notion ---------- */
+  /* ---------- Progrès : le verdict d'abord, le détail replié ---------- */
+  const notionRows = m => { const I = T.modInfo(m.id);
+    return `<div class="tu-notions">${I.ns.map(n => { const mm = T.mastery(n.id), has = T.qsOf(n.id).length;
+      return `<div class="tu-nrow"><span class="grow"><span class="small">${esc(n.t)}</span> ${nChip(n.id)}${ui.bar(mm || 0, barCol(mm || 0))}</span>
+        <span class="tu-nbtn"><button class="btn ghost sm" data-tunotion="${n.id}" aria-label="${t("tu.reread")} : ${esc(n.t)}">${AA.icon("book")} ${t("tu.reread")}</button>${has ? `<button class="btn ghost sm" data-tudrill="${n.id}" aria-label="${t("tu.train")} : ${esc(n.t)}">${AA.icon("play")} ${t("tu.train")}</button>` : ""}</span></div>`; }).join("")}</div>`; };
   AA.view("progres", {
     tab: "progres", depth: 6,
     render(el, [wid0]) {
-      const s = S(), wid = C.worldById[wid0] && C.inWorld(wid0).length ? wid0 : G.goalWorld(), W = C.worldById[wid], WI = T.worldInfo(wid), gaps = T.gaps();
+      const s = S(), wid = C.worldById[wid0] && C.inWorld(wid0).length ? wid0 : G.goalWorld(), W = C.worldById[wid], WI = T.worldInfo(wid), gaps = T.gaps(), dx = G.daysToExam();
       const tot = Object.values(s.stats).reduce((a, v) => [a[0] + v.n, a[1] + v.ok], [0, 0]), got = C.badges.filter(b => s.badges[b.id]).length;
-      el.innerHTML = `${ui.head(t("tu.progT"), null, AA.helpBtn("maitrise"))}<p class="muted">${t("tu.progS")}</p>
-        <div class="stats" style="margin-top:var(--sp-4)"><div class="stat"><b>${s.xp}</b><span>XP</span></div><div class="stat"><b>${G.streak()}</b><span>${t("prof.streak")}</span></div>
-          <div class="stat"><b>${tot[0] ? pct(tot[1] / tot[0]) + " %" : "—"}</b><span>${t("prof.acc", { n: tot[0] })}</span></div><div class="stat"><b>${s.exams.length ? u.num(Math.max(...s.exams.map(e => e.score)), 1) : "—"}</b><span>${t("prof.bestExam")}</span></div></div>
-        <div class="section-title"><h3>${t("tu.gapsT")}</h3></div>
-        <section class="card tu-gaps">${gaps.length ? gapRows(gaps.slice(0, 8)) : `<p class="small muted" style="margin:0">${t("tu.gapsNone")}</p>`}</section>
-        <div class="section-title"><h3>${t("tu.byCourse")}</h3></div>
+      const acts = (T._acts = T.actions()), a0 = acts[0];
+      const gapRow = g => `<div class="tu-gaprow"><span class="grow"><b class="small">${esc(g.n.t)}</b><span class="xs muted">${esc(C.byId[g.n.mid].title)} · ${pct(g.m)} %</span>${ui.bar(g.m, "var(--accent)")}</span><button class="btn sm" data-tufix="${g.id}">${t("pg.fix")}</button></div>`;
+      el.innerHTML = `${ui.head(t("tu.progT"), null, AA.helpBtn("maitrise"))}
+        <section class="card pg-prep" style="--wc:var(${W.color});margin-top:var(--sp-4)">
+          <div class="row between"><p class="eyebrow">${t("pg.prepT", { w: esc(W.short) })}</p>${dx != null && dx >= 0 ? `<span class="chip pri">${t("pg.days", { n: dx })}</span>` : ""}</div>
+          <div class="pg-big" style="color:${barCol(WI.mastery)}">${pct(WI.mastery)} %</div>${ui.bar(WI.mastery, barCol(WI.mastery))}
+          <p class="small muted" style="margin:var(--sp-2) 0 0">${t("pg.prepS", { read: WI.read, n: WI.n, seen: WI.seen, tot: WI.tot })}</p>
+          <p class="small" style="margin:var(--sp-3) 0">${T.planText(wid)}</p>
+          ${a0 ? `<button class="btn block" data-tuact="0">${AA.icon(a0.ic)} ${esc(a0.t)}</button>` : ""}</section>
+        <div class="section-title"><h3>${t("pg.weakT")}</h3></div>
+        <section class="card tu-gaps pg-weak">${gaps.length ? gaps.slice(0, 3).map(gapRow).join("") : `<p class="small muted" style="margin:0">${t("tu.gapsNone")}</p>`}
+          ${gaps.length > 3 ? `<details class="pg-more"><summary>${t("pg.all", { n: gaps.length })}</summary><div class="tu-gaps" style="margin-top:var(--sp-3)">${gaps.slice(3).map(gapRow).join("")}</div></details>` : ""}</section>
+        <div class="section-title"><h3>${t("pg.coursT")}</h3></div>
+        <p class="small muted" style="margin-top:0">${t("pg.coursS")}</p>
         ${worldChips(wid, "pw")}
-        <section class="card tu-where" style="--wc:var(${W.color});margin-top:var(--sp-3)"><h3>${esc(W.title)}</h3>${bars(WI)}</section>
         <div class="tu-mods">${WI.l.map(m => { const I = T.modInfo(m.id), r = T.isRead(m.id);
-          return `<section class="card tu-mod"><div class="tu-mod-h"><a href="#/lesson/${m.id}"><b>${esc(m.title)}</b></a>${T.chip(m.id)}</div>
-            ${r ? `<div class="tu-notions">${I.ns.map(n => { const mm = T.mastery(n.id), has = T.qsOf(n.id).length;
-              return `<div class="tu-nrow"><span class="grow"><span class="small">${esc(n.t)}</span> ${nChip(n.id)}${ui.bar(mm || 0, barCol(mm || 0))}</span>
-                <span class="tu-nbtn"><button class="iconbtn" data-tunotion="${n.id}" aria-label="${t("tu.reread")} : ${esc(n.t)}">${AA.icon("book")}</button>${has ? `<button class="iconbtn" data-tudrill="${n.id}" aria-label="${t("tu.train")} : ${esc(n.t)}">${AA.icon("play")}</button>` : ""}</span></div>`; }).join("")}</div>`
-              : `<a class="btn ghost sm" href="#/lesson/${m.id}">${AA.icon("book")} ${t("tu.needBtn", { t: esc(m.title) })}</a>`}</section>`; }).join("")}</div>
+          return r ? `<details class="card tu-mod"><summary class="tu-mod-h"><b>${esc(m.title)}</b>${T.chip(m.id)}<span class="pg-pct small">${pct(I.mastery)} %</span><span class="pg-bar">${ui.bar(I.mastery, barCol(I.mastery))}</span></summary>${notionRows(m)}<a class="small" href="#/lesson/${m.id}">${t("tu.reread")} : ${esc(m.title)}</a></details>`
+            : `<section class="card tu-mod"><div class="tu-mod-h"><a href="#/lesson/${m.id}"><b>${esc(m.title)}</b></a>${T.chip(m.id)}</div></section>`; }).join("")}</div>
         <div class="section-title"><h3>${t("tu.examsT")}</h3><a class="small" href="#/examen/${wid}">${t("exm.histBtn")}</a></div><section class="card">${AA.profile.spark()}</section>
-        <details class="card tu-troph" style="margin-top:var(--sp-5)"><summary><b>${t("tu.trophies")}</b> <span class="muted small">${got} / ${C.badges.length}</span></summary>
+        <details class="card tu-troph" style="margin-top:var(--sp-5)"><summary><b>${t("pg.figsT")}</b> <span class="muted small">${t("tu.trophies")} ${got} / ${C.badges.length}</span></summary>
+        <div class="stats" style="margin-top:var(--sp-3)"><div class="stat"><b>${s.xp}</b><span>XP</span></div><div class="stat"><b>${G.streak()}</b><span>${t("prof.streak")}</span></div>
+          <div class="stat"><b>${tot[0] ? pct(tot[1] / tot[0]) + " %" : "—"}</b><span>${t("prof.acc", { n: tot[0] })}</span></div><div class="stat"><b>${s.exams.length ? u.num(Math.max(...s.exams.map(e => e.score)), 1) : "—"}</b><span>${t("prof.bestExam")}</span></div></div>
         <div class="trophies" style="margin-top:var(--sp-3)">${C.badges.map(b => `<div class="trophy ${s.badges[b.id] ? "" : "off"}"><div class="medal">${AA.icon(b.icon)}</div><b>${esc(b.name)}</b><span>${esc(b.desc)}</span></div>`).join("")}</div></details>`;
       u.$$("[data-pw]", el).forEach(b => b.onclick = () => { fx.sfx.tap(); AA.router.go("progres/" + b.dataset.pw, undefined, true); });
       requestAnimationFrame(centerChip);
