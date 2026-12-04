@@ -1143,13 +1143,25 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         ok(await p.evaluate(() => AA.ctx.mode === "drill" && AA.ctx.items.length >= 4), "lacune : série ciblée sur la notion");
         for (let i = 0; i < 8 && !(await p.$(".result")); i++) { const a = await p.evaluate(() => { const it = AA.ctx.items[AA.ctx.idx]; return it ? it.q.a : 0; }); const c = await p.$(`.choice[data-ci="${a}"]`); if (c) await c.click(); await p.waitForTimeout(60); const n = await p.$("#nextq"); if (n) await n.click(); await p.waitForTimeout(60); }
         ok(await p.evaluate(() => !!(AA.S.gapChk || {})["archimede:poussee"]), "lacune travaillée : vérification programmée");
-        await p.goto(URL + "#/cours/n2"); await p.waitForTimeout(250); ok((await p.$$(".tu-step")).length === 15, "écran Cours : 12 cours dans l’ordre, puis examen blanc, aventure et boss");
+        await p.goto(URL + "#/cours/n2"); await p.waitForTimeout(250); const nExo = await p.evaluate(() => AA.exos.of("n2").length); ok(nExo >= 4 && (await p.$$(".tu-step")).length === 15 + nExo, "écran Cours : 12 cours dans l’ordre, puis les exercices pratiques, l’examen blanc, l’aventure et le boss");
         /* 2.48 : la Liste et la Carte montrent les mêmes étapes de fin de niveau, avec le même état. */
         {
           const lst = await p.evaluate(() => [...document.querySelectorAll(".tu-step.et-step")].map(x => x.dataset.etape + ":" + x.querySelector(".et-chip").className.match(/es-(\w+)/)[1]));
           await p.goto(URL + "#/map/n2"); await p.waitForTimeout(500);
           const mp = await p.evaluate(() => [...document.querySelectorAll(".map .spot[data-etape], .map .bossspot")].map(x => (x.dataset.etape || "boss") + ":" + x.querySelector(".et-chip").className.match(/es-(\w+)/)[1]));
-          ok(lst.length === 3 && JSON.stringify(lst) === JSON.stringify(mp), "Liste et Carte : mêmes étapes (examen blanc, aventure, boss) dans le même ordre et le même état · " + lst.join(" | ") + " // " + mp.join(" | "));
+          ok(lst.length === 3 + nExo && lst.filter(x => x.startsWith("exo")).length === nExo && JSON.stringify(lst) === JSON.stringify(mp), "Liste et Carte : mêmes étapes (exercices facultatifs, examen blanc, aventure, boss) dans le même ordre et le même état · " + lst.join(" | ") + " // " + mp.join(" | "));
+        }
+        /* 2.50 : exercices spéciaux = étapes facultatives du parcours (jamais bloquantes), Simple n’en garde que l’essentiel, lien direct qui s’ouvre. */
+        {
+          await p.goto(URL + "#/cours/n2"); await p.waitForSelector(".et-step[data-exo]");
+          const ex = await p.evaluate(() => [...document.querySelectorAll(".et-step[data-exo]")].map(x => x.dataset.exo + ":" + x.querySelector(".tu-step-a").getAttribute("href")));
+          ok(ex.some(x => x.startsWith("procs:#/procsw/n2")) && ex.some(x => x.startsWith("briefAuto:#/brief/auto")) && ex.some(x => x.startsWith("succ:#/succ")), "parcours N2 : problèmes, briefing et plongées successives en étapes · " + ex.join(" "));
+          ok(await p.evaluate(() => AA.etapes.of("n2").filter(x => x.k === "exo").every(x => x.opt) && AA.etapes.of("n2").some(x => x.k === "exam")), "exercices facultatifs : l’examen blanc ne dépend pas d’eux");
+          await p.evaluate(() => { AA.S.profile.uiMode = "simple"; AA.router.refresh(); }); await p.waitForTimeout(300);
+          const sm = await p.evaluate(() => [...document.querySelectorAll(".et-step[data-exo]")].map(x => x.dataset.exo));
+          ok(sm.length > 0 && sm.length < nExo && !sm.includes("sim") && !sm.includes("pc"), "mode Simple : seulement l’essentiel · " + sm.join(","));
+          await p.evaluate(() => { AA.S.profile.uiMode = "full"; });
+          await p.goto(URL + "#/procsw/n2"); await p.waitForFunction(() => AA.router.name === "quiz", null, { timeout: 5000 }).then(() => ok(true, "procédures du niveau : la série démarre depuis le parcours"), () => ok(false, "procédures du niveau : la série ne démarre pas"));
         }
         await p.goto(URL + "#/progres"); ok(await p.waitForSelector(".tu-mod .tu-nrow", { state: "attached", timeout: 5000 }).then(() => true, () => false), "écran Progrès : maîtrise notion par notion");
         /* Avatar */
