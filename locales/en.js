@@ -944,7 +944,7 @@ AA.i18n.add("en", {
   "ms.fullS": "Everything is shown. Switch to Simple to keep only the essentials.",
   "ms.moreT": "There’s more", "ms.moreS": "Switch to Full mode to show everything",
   "ms.toastSimple": "Simple mode", "ms.toastFull": "Full mode", "ms.toastS": "You can change this any time in Profile.",
-  "ms.all": "Show all (+{n})", "ms.fewer": "Show less", "ms.stats": "Detailed statistics", "ms.support": "Support and information", "ms.adv": "Advanced", "ms.advMore": "Advanced: sources, reports and reset",
+  "ms.all": "Show all (+{n})", "ms.fewer": "Show less", "ms.stats": "Detailed statistics", "ms.support": "Support and information", "ms.adv": "Advanced", "ms.advMore": "Reset",
   "ent.reviser": "Revise", "ent.reviserS": "Spaced questions, flashcards, questions to catch up", "ent.reviserI": "Three ways to go over what you have already read.",
   "ent.exam": "Mock exam", "ent.examS": "Full or quick, like exam day", "ent.examI": "Pick the length: the full exam takes 45 minutes, the quick one 20.",
   "ent.express": "Express quiz", "ent.expressS": "5 minutes one-handed, or 60 seconds on the clock", "ent.expressI": "A short session when you are short of time.",
