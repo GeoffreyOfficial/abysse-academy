@@ -644,7 +644,14 @@ html.dc-on #view{margin-bottom:var(--dc-h,0px)}
 .ad-line.in-bar b{font-size:var(--fs-sm,.9rem)}
 .ad-line.in-bar .small{font-size:var(--fs-xs,.78rem);overflow-wrap:anywhere}
 /* 2.57 : étapes du cours — jauge d'ancrage, critères repliés, aventure facultative */
-.tu3.opt{border-style:dashed;color:var(--text,inherit)}.tu3.opt .tu3-n{background:color-mix(in srgb,var(--primary) 18%,transparent);color:var(--primary)}
+.tu3.tu3-optl{border-style:dashed;color:var(--text,inherit)}.tu3.tu3-optl .tu3-n{background:color-mix(in srgb,var(--primary) 18%,transparent);color:var(--primary)}
 .an-gauge{display:flex;align-items:center;gap:var(--sp-3);margin-top:var(--sp-2)}.an-gauge .bar{flex:1 1 auto;min-width:60px}.an-gauge .xs{flex:0 1 auto;overflow-wrap:anywhere}
 .an-why{margin-top:var(--sp-2)}.an-why summary{cursor:pointer;font:600 var(--fs-sm) var(--font-body);color:var(--primary);padding:4px 0}
 .an-why p{margin:var(--sp-1) 0 0}
+.ad-line .ad-short{display:none}
+@media (min-width:1024px){
+  /* colonne de droite : l'aventure devient un 3e bouton de la même barre (la colonne reste courte) */
+  .ad-line.in-bar{flex:0 0 auto;margin:0;padding:0 8px;gap:4px;min-height:38px;border:1px solid color-mix(in srgb,var(--primary) 55%,var(--line));border-radius:12px;background:var(--surface)}
+  .ad-line.in-bar .ad-full,.ad-line.in-bar .small,.ad-line.in-bar>svg:last-child{display:none}
+  .ad-line.in-bar .ad-short{display:inline}
+}

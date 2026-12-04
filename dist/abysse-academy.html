@@ -2938,10 +2938,17 @@ html.dc-on #view{margin-bottom:var(--dc-h,0px)}
 .ad-line.in-bar b{font-size:var(--fs-sm,.9rem)}
 .ad-line.in-bar .small{font-size:var(--fs-xs,.78rem);overflow-wrap:anywhere}
 /* 2.57 : étapes du cours — jauge d'ancrage, critères repliés, aventure facultative */
-.tu3.opt{border-style:dashed;color:var(--text,inherit)}.tu3.opt .tu3-n{background:color-mix(in srgb,var(--primary) 18%,transparent);color:var(--primary)}
+.tu3.tu3-optl{border-style:dashed;color:var(--text,inherit)}.tu3.tu3-optl .tu3-n{background:color-mix(in srgb,var(--primary) 18%,transparent);color:var(--primary)}
 .an-gauge{display:flex;align-items:center;gap:var(--sp-3);margin-top:var(--sp-2)}.an-gauge .bar{flex:1 1 auto;min-width:60px}.an-gauge .xs{flex:0 1 auto;overflow-wrap:anywhere}
 .an-why{margin-top:var(--sp-2)}.an-why summary{cursor:pointer;font:600 var(--fs-sm) var(--font-body);color:var(--primary);padding:4px 0}
 .an-why p{margin:var(--sp-1) 0 0}
+.ad-line .ad-short{display:none}
+@media (min-width:1024px){
+  /* colonne de droite : l'aventure devient un 3e bouton de la même barre (la colonne reste courte) */
+  .ad-line.in-bar{flex:0 0 auto;margin:0;padding:0 8px;gap:4px;min-height:38px;border:1px solid color-mix(in srgb,var(--primary) 55%,var(--line));border-radius:12px;background:var(--surface)}
+  .ad-line.in-bar .ad-full,.ad-line.in-bar .small,.ad-line.in-bar>svg:last-child{display:none}
+  .ad-line.in-bar .ad-short{display:inline}
+}
 
 /* css/simulateur.css */
 /* =====================================================================
@@ -26662,7 +26669,7 @@ AA.content.over("procs", {
         <p class="small" style="margin:0">${a.m ? t("ad.from", { c: esc(a.m.title) }) : esc(a.s.sub || "")}</p>
         <a class="btn sm" href="#/story/${a.s.id}">${AA.icon("scroll")} ${t(started ? "ep.advResume" : "ep.advGo")} · +${a.s.xp || 60} XP</a></div></section>`;
   };
-  const line = (s, mid, inBar) => `<a class="ad-line${inBar ? " in-bar" : ""}" href="#/story/${s.id}">${AA.icon("scroll")}<span class="grow"><b>${t("ad.practice")}</b><span class="small muted">« ${esc(s.title)} » · ${t("ad.min", { n: dur(s) })}</span></span>${AA.icon("next")}</a>`;
+  const line = (s, mid, inBar) => `<a class="ad-line${inBar ? " in-bar" : ""}" title="« ${esc(s.title)} »" href="#/story/${s.id}">${AA.icon("scroll")}<span class="grow"><b class="ad-full">${t("ad.practice")}</b>${inBar ? `<b class="ad-short">${t("ad.short")}</b>` : ""}<span class="small muted">« ${esc(s.title)} » · ${t("ad.min", { n: dur(s) })}</span></span>${AA.icon("next")}</a>`;
 
   /* 2.57 : l'aventure du cours, facultative, dans la liste des étapes (page du cours). */
   AA.advFor = advFor;
@@ -26672,7 +26679,7 @@ AA.content.over("procs", {
     T.stepsHtml = (mid, compact) => {
       const out = sh(mid, compact); if (compact || !out || !C.byId[mid]) return out;
       const s = advFor(mid); if (!s) return out;
-      const it = `<i class="tu3-j"></i><a class="tu3 opt" href="#/story/${s.id}" title="${esc(t("st3.optT", { s: s.title }))}"><span class="tu3-n">${AA.icon("scroll")}</span><span class="tu3-l">${t("st3.opt")} <span class="muted">· ${t("st3.optTag")}</span></span></a>`;
+      const it = `<i class="tu3-j"></i><a class="tu3 tu3-optl" href="#/story/${s.id}" title="${esc(t("st3.optT", { s: s.title }))}"><span class="tu3-n">${AA.icon("scroll")}</span><span class="tu3-l">${t("st3.opt")} <span class="muted">· ${t("st3.optTag")}</span></span></a>`;
       return out.replace('</div><p class="small', it + '</div><p class="small');
     };
   }
@@ -31853,7 +31860,7 @@ AA.i18n.add("fr", {
   "ep.win": "VICTOIRE", "ep.winS": "{n} s’incline devant ton savoir.", "ep.ko": "K.O.", "ep.koS": "Remonte, révise, et reviens plus fort.",
   "ep.lockT": "Aventure obligatoire", "ep.lockS": "Pour affronter ce boss, vis d’abord l’aventure « {t} » : c’est elle qui te mène jusqu’à lui.", "ep.lockRead": "Il te reste aussi {n} cours à lire.",
   "ep.chap": "Scène {n}", "ep.questTag": "Quête du boss · {n} t’attend au bout",
-  "ad.eyebrow": "Aventure du jour", "ad.min": "{n} min", "ad.from": "Pour mettre en pratique « {c} ».", "ad.practice": "Mets ça en pratique", "ep.adv": "Ton aventure", "ep.advBoss": "Quête du boss", "ep.advBossS": "Vis cette aventure pour pouvoir défier {n}.", "ep.advGo": "Partir à l’aventure", "ep.advResume": "Reprendre l’aventure",
+  "ad.eyebrow": "Aventure du jour", "ad.min": "{n} min", "ad.from": "Pour mettre en pratique « {c} ».", "ad.short": "Aventure", "ad.practice": "Mets ça en pratique", "ep.adv": "Ton aventure", "ep.advBoss": "Quête du boss", "ep.advBossS": "Vis cette aventure pour pouvoir défier {n}.", "ep.advGo": "Partir à l’aventure", "ep.advResume": "Reprendre l’aventure",
   "ep.advsT": "Aventures du niveau", "ep.advsAll": "Toutes les aventures", "ep.questOf": "Quête obligatoire avant le boss", "ep.done": "terminée", "ep.inProgress": "en cours", "ep.notYet": "à vivre",
   "ep.curAdv": "{n} aventure(s) de ce niveau"
 });
@@ -32871,7 +32878,7 @@ AA.i18n.add("en", {
   "ep.win": "VICTORY", "ep.winS": "{n} bows before your knowledge.", "ep.ko": "K.O.", "ep.koS": "Surface, revise, and come back stronger.",
   "ep.lockT": "Mandatory adventure", "ep.lockS": "To face this boss, first live the adventure “{t}”: it is what leads you to it.", "ep.lockRead": "You also still have {n} lesson(s) to read.",
   "ep.chap": "Scene {n}", "ep.questTag": "Boss quest · {n} awaits you at the end",
-  "ad.eyebrow": "Adventure of the day", "ad.min": "{n} min", "ad.from": "To put “{c}” into practice.", "ad.practice": "Put it into practice", "ep.adv": "Your adventure", "ep.advBoss": "Boss quest", "ep.advBossS": "Live this adventure to be able to challenge {n}.", "ep.advGo": "Set off on the adventure", "ep.advResume": "Resume the adventure",
+  "ad.eyebrow": "Adventure of the day", "ad.min": "{n} min", "ad.from": "To put “{c}” into practice.", "ad.short": "Adventure", "ad.practice": "Put it into practice", "ep.adv": "Your adventure", "ep.advBoss": "Boss quest", "ep.advBossS": "Live this adventure to be able to challenge {n}.", "ep.advGo": "Set off on the adventure", "ep.advResume": "Resume the adventure",
   "ep.advsT": "Level adventures", "ep.advsAll": "All adventures", "ep.questOf": "Mandatory quest before the boss", "ep.done": "completed", "ep.inProgress": "in progress", "ep.notYet": "to live",
   "ep.curAdv": "{n} adventure(s) at this level"
 });

@@ -45,7 +45,7 @@
         <p class="small" style="margin:0">${a.m ? t("ad.from", { c: esc(a.m.title) }) : esc(a.s.sub || "")}</p>
         <a class="btn sm" href="#/story/${a.s.id}">${AA.icon("scroll")} ${t(started ? "ep.advResume" : "ep.advGo")} · +${a.s.xp || 60} XP</a></div></section>`;
   };
-  const line = (s, mid, inBar) => `<a class="ad-line${inBar ? " in-bar" : ""}" href="#/story/${s.id}">${AA.icon("scroll")}<span class="grow"><b>${t("ad.practice")}</b><span class="small muted">« ${esc(s.title)} » · ${t("ad.min", { n: dur(s) })}</span></span>${AA.icon("next")}</a>`;
+  const line = (s, mid, inBar) => `<a class="ad-line${inBar ? " in-bar" : ""}" title="« ${esc(s.title)} »" href="#/story/${s.id}">${AA.icon("scroll")}<span class="grow"><b class="ad-full">${t("ad.practice")}</b>${inBar ? `<b class="ad-short">${t("ad.short")}</b>` : ""}<span class="small muted">« ${esc(s.title)} » · ${t("ad.min", { n: dur(s) })}</span></span>${AA.icon("next")}</a>`;
 
   /* 2.57 : l'aventure du cours, facultative, dans la liste des étapes (page du cours). */
   AA.advFor = advFor;
@@ -55,7 +55,7 @@
     T.stepsHtml = (mid, compact) => {
       const out = sh(mid, compact); if (compact || !out || !C.byId[mid]) return out;
       const s = advFor(mid); if (!s) return out;
-      const it = `<i class="tu3-j"></i><a class="tu3 opt" href="#/story/${s.id}" title="${esc(t("st3.optT", { s: s.title }))}"><span class="tu3-n">${AA.icon("scroll")}</span><span class="tu3-l">${t("st3.opt")} <span class="muted">· ${t("st3.optTag")}</span></span></a>`;
+      const it = `<i class="tu3-j"></i><a class="tu3 tu3-optl" href="#/story/${s.id}" title="${esc(t("st3.optT", { s: s.title }))}"><span class="tu3-n">${AA.icon("scroll")}</span><span class="tu3-l">${t("st3.opt")} <span class="muted">· ${t("st3.optTag")}</span></span></a>`;
       return out.replace('</div><p class="small', it + '</div><p class="small');
     };
   }
