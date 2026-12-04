@@ -10,6 +10,16 @@
   "use strict";
   const AA = window.AA, u = AA.u, t = AA.t, fx = AA.fx, ui = AA.ui, st = AA.store;
   const ago = ms => { if (!ms) return t("bk.never"); const s = Math.round((Date.now() - ms) / 1000); return s < 60 ? t("bk.now") : s < 3600 ? t("bk.min", { n: Math.round(s / 60) }) : s < 86400 ? t("bk.hour", { n: Math.round(s / 3600) }) : new Date(ms).toLocaleDateString(AA.i18n.locale); };
+  /* Dernière sauvegarde « sûre » : fichier exporté (profile.backupAt) ou synchro Drive. Âge en jours, niveau ok/warn/bad. */
+  const dayDiff = d => { const a = new Date(d + "T00:00:00"), b = new Date(u.today() + "T00:00:00"); return isNaN(a) ? null : Math.max(0, Math.round((b - a) / 864e5)); };
+  AA.backupStatus = (S = AA.S, driveLast = 0) => {
+    const f = S.profile && S.profile.backupAt ? dayDiff(S.profile.backupAt) : null, d = driveLast ? Math.max(0, Math.floor((Date.now() - driveLast) / 864e5)) : null;
+    const days = f === null ? d : d === null ? f : Math.min(f, d);
+    return { days, file: f, drive: d, level: days === null ? "bad" : days <= 7 ? "ok" : days <= 30 ? "warn" : "bad" };
+  };
+  const whenTxt = n => n === null ? t("bk.lastNever") : n === 0 ? t("bk.lastToday") : t("bk.lastDays", { n });
+  const lastCard = () => { const i = AA.backupStatus(AA.S, AA.sync.status().last), ic = i.level === "ok" ? "ok" : "warn";
+    return `<section class="card" id="lastbk" data-level="${i.level}"><div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal ${ic}">${AA.icon(i.level === "ok" ? "shield" : "save")}</span><div class="grow"><h3>${t("bk.lastT")} : ${whenTxt(i.days)}</h3><p class="small muted" style="margin:2px 0 0">${t(i.level === "ok" ? "bk.lastOk" : "bk.lastOld")}</p></div></div></section>`; };
   const appUrl = () => !AA.native && /^https?:/.test(location.href) && !(window.claude && window.claude.use) ? location.href.split("#")[0] : "https://geoffreyofficial.github.io/abysse-academy/";
 
   /* Fenêtre de choix avant d'importer : comparaison des deux sauvegardes. */
@@ -30,7 +40,8 @@
     render(el) {
       const S = AA.S, sy = AA.sync.status();
       el.innerHTML = `${ui.head(t("bk.title"), "settings")}
-        <section class="card"><div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal ok">${AA.icon("save")}</span><div class="grow"><h3>${t("bk.autoT")}</h3><p class="small muted" style="margin:2px 0 0">${t("bk.autoS", { when: ago(S.savedAt) })}</p></div></div>
+        ${lastCard()}
+        <section class="card" style="margin-top:var(--sp-4)"><div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal ok">${AA.icon("save")}</span><div class="grow"><h3>${t("bk.autoT")}</h3><p class="small muted" style="margin:2px 0 0">${t("bk.autoS", { when: ago(S.savedAt) })}</p></div></div>
           <p class="xs muted" id="persist"></p></section>
 
         ${AA.native ? `<section class="card" style="margin-top:var(--sp-4)" id="androidbk"><div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal ok">${AA.icon("shield")}</span><div class="grow"><h3>${t("bk.andT")}</h3><p class="small muted" style="margin:2px 0 0">${t("bk.andS")}</p></div></div>
@@ -79,10 +90,11 @@
       drive(); { const dd = u.$("#drivedet"); if (dd && (AA.sync.status().linked || AA.sync.status().err)) dd.open = true; } if (!AA.backup.wired) { AA.backup.wired = true; AA.sync.on(() => { if (AA.router.name === "backup") AA.backup.redraw && AA.backup.redraw(); }); }
       AA.backup.redraw = drive;
 
+      const refreshLast = () => { const c = u.$("#lastbk"); if (c) c.outerHTML = lastCard(); };
       /* Envoyer */
       const fname = "abysse-academy-" + (S.profile.name ? S.profile.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" : "") + u.today() + ".json";
       u.$("#sendfile").onclick = async () => {
-        const txt = st.exportText(); S.profile.backupAt = u.today(); st.save();
+        const txt = st.exportText(); S.profile.backupAt = u.today(); st.save(); refreshLast();
         try {
           const f = new File([txt], fname, { type: "application/json" });
           if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: t("app.name") }); msg(t("bk.shared")); return; }

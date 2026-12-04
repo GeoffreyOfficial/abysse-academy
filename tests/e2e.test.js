@@ -1234,6 +1234,33 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         });
         ok(r.code && r.round, "code de transfert compressé : aller-retour");
         ok(r.merge, "fusion : XP maximal et thèmes des deux côtés");
+        /* 2.56 : « dernière sauvegarde », export/import et restauration d'une copie de secours. */
+        const bk = await p.evaluate(async () => {
+          const S = AA.S, T = AA.u.today(), back = n => { const d = new Date(T + "T00:00:00"); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
+          S.profile.backupAt = ""; const never = AA.backupStatus(S, 0);
+          S.profile.backupAt = T; const fresh = AA.backupStatus(S, 0);
+          S.profile.backupAt = back(10); const mid = AA.backupStatus(S, 0);
+          S.profile.backupAt = back(45); const old = AA.backupStatus(S, 0);
+          const viaDrive = AA.backupStatus(S, Date.now() - 864e5);
+          /* aller-retour fichier : exporter, abîmer, réimporter en remplaçant */
+          S.xp = 4321; S.profile.name = "Aller-retour"; AA.store.save(true);
+          const txt = AA.store.exportText(); S.xp = 1; AA.store.save(true);
+          const bad = AA.store.importText("{pas du json", "replace");
+          const okImp = AA.store.importText(txt, "replace");
+          const xpBack = AA.S.xp, nameBack = AA.S.profile.name;
+          /* copie de secours puis restauration */
+          AA.S.xp = 4321; AA.store.save(true); await AA.store.snapshot("import"); const list = await AA.store.snapshots();
+          AA.S.xp = 5; AA.store.save(true); const rest = await AA.store.restoreSnapshot(list[0].key);
+          return { never: never.level + never.days, fresh: fresh.level + fresh.days, mid: mid.level, old: old.level, viaDrive: viaDrive.days, bad, okImp, xpBack, nameBack, listN: list.length, rest, xpRest: AA.S.xp };
+        });
+        ok(bk.never === "badnull" && bk.fresh === "ok0" && bk.mid === "warn" && bk.old === "bad" && bk.viaDrive === 1, "dernière sauvegarde : jamais / aujourd’hui / 10 j / 45 j, et le Drive compte aussi");
+        ok(bk.bad === false && bk.okImp && bk.xpBack === 4321 && bk.nameBack === "Aller-retour", "export puis import : fichier abîmé refusé, progression identique après import");
+        ok(bk.listN >= 1 && bk.rest && bk.xpRest === 4321, "copie de secours restaurée telle qu’enregistrée");
+        await p.evaluate(() => { AA.S.profile.backupAt = ""; AA.router.go("backup", {}, true); }); await p.waitForSelector("#lastbk");
+        ok(await p.evaluate(() => document.querySelector("#lastbk").dataset.level === "bad" && /jamais/.test(document.querySelector("#lastbk").textContent)), "écran Sauvegarde : « Dernière sauvegarde : jamais » en alerte");
+        await p.evaluate(() => { const o = navigator.canShare; Object.defineProperty(navigator, "canShare", { value: () => false, configurable: true }); AA.pwa.saveFile = () => {}; document.querySelector("#sendfile").click(); });
+        await p.waitForFunction(() => document.querySelector("#lastbk") && document.querySelector("#lastbk").dataset.level === "ok");
+        ok(await p.evaluate(() => /aujourd/.test(document.querySelector("#lastbk").textContent)), "après l’envoi d’un fichier : « aujourd’hui », en vert");
         await ctx.close(); }
     }],
     ["Couleur des mises en situation (2.13)", async () => {

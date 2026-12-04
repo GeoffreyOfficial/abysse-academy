@@ -123,9 +123,7 @@ Toutes les fonctionnalités sont disponibles sans identifiant ni compte.
 - L'appli ne cible pas les enfants et ne les attire pas particulièrement (pas de personnage de dessin animé, vocabulaire d'examen) : « Non » à « Attire involontairement les enfants ».
 
 ### Sécurité des données
-- « Votre appli collecte-t-elle ou partage-t-elle des types de données utilisateur requis ? » → **Non**.
-- Tout le reste est alors grisé : la fiche affichera « Aucune donnée collectée » et « Aucune donnée partagée avec des tiers ».
-- Raison : tout est stocké sur l'appareil, aucun serveur, aucune bibliothèque d'analyse ou de publicité. (L'export de sauvegarde passe par la feuille de partage de Android à ta demande : ce n'est pas une collecte.)
+Voir **`store/data-safety.md`** (réponses complètes, alignées sur la politique de confidentialité : seuls les signalements facultatifs sont déclarés comme collectés ; Drive et la sauvegarde Android ne le sont pas).
 
 ### Déclarations de l'appli (la console les demande une par une)
 - Appli gouvernementale : Non

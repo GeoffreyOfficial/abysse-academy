@@ -295,6 +295,8 @@ AA.i18n.add("en", {
   "mist.fragile": "Right, but fragile", "mist.fragileS": "You found the right answer while unsure. These notions are almost learned: one more pass will fix them.",
   "mist.fragileGo": { one: "Review {n} question", other: "Review {n} questions" },
 
+  "bk.lastT": "Last backup", "bk.lastNever": "never", "bk.lastToday": "today", "bk.lastDays": "{n} days ago",
+  "bk.lastOk": "File or Drive is up to date. You are covered.", "bk.lastOld": "Remember to send a backup file (button below): it is your safety net if you lose or change your phone.",
   "bk.title": "Backup and sync", "bk.autoT": "Automatic backup", "bk.autoS": "On this device, after every answer. Last one: {when}.",
   "bk.persistOk": "Protected storage: the browser won’t erase it to free up space.", "bk.persistNo": "Tip: install the app on your home screen to protect the storage.",
   "bk.never": "never", "bk.now": "just now", "bk.min": "{n} min ago", "bk.hour": "{n} h ago",

@@ -292,6 +292,8 @@ AA.i18n.add("fr", {
   "mist.fragile": "Justes, mais fragiles", "mist.fragileS": "Tu as trouvé la bonne réponse en doutant. Ces notions sont presque acquises : un passage de plus les fixe.",
   "mist.fragileGo": { one: "Revoir {n} question", other: "Revoir {n} questions" },
 
+  "bk.lastT": "Dernière sauvegarde", "bk.lastNever": "jamais", "bk.lastToday": "aujourd’hui", "bk.lastDays": "il y a {n} j",
+  "bk.lastOk": "Fichier ou Drive à jour. Tu es tranquille.", "bk.lastOld": "Pense à envoyer un fichier de sauvegarde (bouton ci-dessous) : c’est ton filet de sécurité si tu perds ou changes de téléphone.",
   "bk.title": "Sauvegarde et synchro", "bk.autoT": "Sauvegarde automatique", "bk.autoS": "Sur cet appareil, à chaque réponse. Dernière : {when}.",
   "bk.persistOk": "Stockage protégé : le navigateur ne l’effacera pas pour faire de la place.", "bk.persistNo": "Astuce : installe l’appli sur l’écran d’accueil pour protéger le stockage.",
   "bk.never": "jamais", "bk.now": "à l’instant", "bk.min": "il y a {n} min", "bk.hour": "il y a {n} h",

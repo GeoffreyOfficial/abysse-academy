@@ -28,3 +28,19 @@ jobs:
         run: node tests/sweep.test.js rapide && node tests/iphone.test.js && node tests/overlap.test.js rapide && node tests/stage.test.js rapide
       - name: Contrastes des textes, tous les thèmes
         run: node tests/contrast.test.js
+  # Safari / iPhone (WebKit) : test de fumée court, en parallèle du job « tests » (n'allonge pas le run).
+  # continue-on-error : un échec WebKit s'affiche en rouge sur son job sans faire échouer le run « Tests »
+  # tant que le test n'a pas fait ses preuves ; retirer cette ligne pour le rendre bloquant.
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Installer WebKit
+        run: npm install --no-save playwright && npx playwright install --with-deps webkit
+      - name: Test de fumée WebKit (Safari)
+        run: node tests/webkit.test.js

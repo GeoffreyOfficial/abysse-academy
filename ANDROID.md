@@ -19,7 +19,7 @@ L'appli Android est la **même appli que la version web**, emballée avec [Capac
 Particularités dans l'appli Android (`AA.native`) : pas de service worker (inutile), synchro Google Drive par la connexion Google native (plugin `@capgo/capacitor-social-login`, depuis 2.42.0 ; voir « Sauvegarde Google Drive » plus bas) ; la sauvegarde par fichier marche aussi via la feuille de partage d'Android.
 
 ## Étape 1 · Créer ta clé d'envoi (une seule fois, sur ton PC)
-Google signe l'appli finale lui-même (« Play App Signing »). Toi, tu as besoin d'une **clé d'envoi** pour prouver que les fichiers viennent de toi.
+Google signe l'appli finale lui-même (« Play App Signing »). Toi, tu as besoin d'une **clé d'envoi** pour prouver que les fichiers viennent de toi. Sauvegarde-la dès sa création : guide dans `store/sauvegarde-cle-signature.md`.
 
 1. Installe Java (Windows, dans PowerShell) : `winget install EclipseAdoptium.Temurin.21.JDK` puis ferme et rouvre PowerShell.
 2. Crée la clé (remplace rien, réponds aux questions ; **choisis un mot de passe solide et note-le**) :
@@ -53,7 +53,7 @@ Sans les secrets, le fichier est quand même construit mais non signé (utile po
 ## Étape 4 · Créer l'appli dans la Play Console
 Pendant la vérification de ton compte, tu peux déjà tout préparer : [play.google.com/console](https://play.google.com/console).
 1. **Créer une application** : nom `Abysse Academy`, langue par défaut français (France), **Application** (pas jeu), **Gratuite**, coche les déclarations.
-2. Tableau de bord > **Configurer votre application** : remplis chaque tâche avec `store/fiche-play.md` (classification du contenu, public cible, sécurité des données, annonces, accès à l'appli, politique de confidentialité).
+2. Tableau de bord > **Configurer votre application** : remplis chaque tâche avec `store/fiche-play.md` (classification du contenu, public cible, sécurité des données (`store/data-safety.md`), annonces, accès à l'appli, politique de confidentialité).
 3. **Présence sur le Store > Fiche principale** : titre, descriptions et visuels (fichiers du dossier `store/`).
 
 ## Étape 5 · Première version : test interne (à la main)
