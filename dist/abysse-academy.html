@@ -4695,6 +4695,10 @@ html.fau-open{overflow:hidden}
 .ms-adv > summary { cursor: pointer; padding: var(--sp-2) 0; }
 .ms-adv[open] > summary { margin-bottom: var(--sp-3); }
 .ms-adv > section.card, .ms-adv > section { margin-top: var(--sp-3); }
+/* 2.48.4 : tous les blocs repliables ont le même écart au-dessus (plus collés aux tuiles ou aux cartes qui les précèdent) ; un margin-top posé sur l'élément garde la priorité. */
+details.card:not(:first-child) { margin-top: var(--sp-4); }
+.tiles + details.card, .card + details.card, details.card + details.card { margin-top: var(--sp-4); }
+details.card + .tiles, details.card + .card, details.card + a.card { margin-top: var(--sp-4); }
 
 /* css/contrastes.css */
 /* =====================================================================
@@ -13482,7 +13486,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.48.3";
+  AA.VERSION = "2.48.4";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
