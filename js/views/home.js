@@ -11,6 +11,8 @@
     guard: () => !AA.S.profile.onboarded, fallback: "home",
     render(el) {
       const S = AA.S, P = S.profile;
+      /* Changer de langue recharge l'appli : l'état saisi est gardé le temps du rechargement (sessionStorage). */
+      if (!AA.ctx.onb) { try { const sv = sessionStorage.getItem("aa.onb"); if (sv) { sessionStorage.setItem("aa.onb", ""); AA.ctx.onb = JSON.parse(sv); } } catch (e) { /* ignoré */ } }
       const o = AA.ctx.onb || (AA.ctx.onb = { step: 0, name: P.name, goal: "", daily: P.dailyGoal, theme: P.theme, exam: P.examDate, lv: P.level || "none", rifap: false, nitrox: false, dives: P.dives || 0, place: true, modes: null, key: "" });
       /* Écrans : la langue n'est demandée qu'une fois (sinon elle est déjà choisie), puis présentation, prénom, niveau, parcours, rythme. */
       if (o.askLang == null) o.askLang = AA.LANGS.length > 1 && !AA.i18n.stored() && !P.langSet;
@@ -54,10 +56,15 @@
           <div class="choicecards">${[[10, "relax", "wave"], [20, "regular", "target"], [40, "intense", "flame"]].map(([n, k, ic]) => `<button data-daily="${n}" aria-pressed="${o.daily === n}"><span class="ic">${AA.icon(ic)}</span><span><b>${t("onb.d." + k)}</b><span>${t("onb.dailyN", { n })}</span></span></button>`).join("")}</div>
           <div><h2 class="h3" style="margin:0 0 8px">${t("onb.themeQ")}</h2>${swatches(o.theme)}</div>${nav(t("onb.go"))}`;
       }
-      el.innerHTML = `<section class="onb">${h}${o.step ? `<button class="linkbtn" id="oback">${t("nav.back")}</button>` : ""}</section>`;
+      /* Drapeau toujours visible : on peut changer de langue à n'importe quelle étape. */
+      const nextLang = AA.LANGS[(AA.LANGS.findIndex(l => l.id === AA.i18n.lang) + 1) % AA.LANGS.length];
+      const flag = AA.LANGS.length > 1 && id !== "lang" ? `<button class="onb-flag" id="oflag" lang="${nextLang.id}" aria-label="${u.esc(nextLang.name)}" title="${u.esc(nextLang.name)}"><span class="fl" aria-hidden="true">${nextLang.short}</span> ${u.esc(nextLang.name)}</button>` : "";
+      el.innerHTML = `<section class="onb">${flag}${h}${o.step ? `<button class="linkbtn" id="oback">${t("nav.back")}</button>` : ""}</section>`;
       const save = () => { const n = u.$("#oname"); if (n) o.name = n.value.trim(); const e = u.$("#oexam"); if (e) o.exam = e.value; const pl = u.$("#oplace"); if (pl) o.place = pl.checked; };
       /* Langue : changer recharge l'appli (les contenus se chargent à part) ; garder la langue affichée suffit à continuer. */
-      u.$$("[data-lang]", el).forEach(b => b.onclick = () => { fx.sfx.tap(); if (b.dataset.lang !== AA.i18n.lang) AA.i18n.choose(b.dataset.lang); });
+      const switchLang = l => { save(); try { sessionStorage.setItem("aa.onb", JSON.stringify(o)); } catch (e) { /* ignoré */ } AA.i18n.choose(l); };
+      u.$$("[data-lang]", el).forEach(b => b.onclick = () => { fx.sfx.tap(); if (b.dataset.lang !== AA.i18n.lang) switchLang(b.dataset.lang); });
+      const of = u.$("#oflag"); if (of) of.onclick = () => { fx.sfx.tap(); switchLang(nextLang.id); };
       u.$$("[data-lv]", el).forEach(b => b.onclick = () => { o.lv = b.dataset.lv; fx.sfx.tap(); AA.router.refresh(); });
       AA.pathView.wireExtras(o, () => AA.router.refresh());
       u.$$("[data-dives]", el).forEach(b => b.onclick = () => { o.dives = +b.dataset.dives; fx.sfx.tap(); AA.router.refresh(); });
