@@ -33,6 +33,7 @@
         ${sec(t("about.photosT"), `<p class="small">${t("about.photos1", { site: ext("https://www.inaturalist.org", "iNaturalist") })}</p>
           <details style="margin-top:8px"><summary class="small"><b>${t("about.photosList", { n: photos.length })}</b></summary>
             <ul class="small" style="padding-left:1.1em;margin:8px 0 0">${photos.map(s => `<li><b>${esc(s.n)}</b> : ${esc(s.by || "—")}, ${esc(s.lic || "")} · ${ext(s.url, t("about.source"))}</li>`).join("")}</ul></details>`)}
+        ${sec(t("about.signsT"), `<p class="small">${t("about.signs1", { site: ext("https://commons.wikimedia.org/wiki/Category:Dive_hand_signals", "Wikimedia Commons"), lic: ext("https://creativecommons.org/licenses/by-sa/3.0/deed.fr", "CC BY-SA 3.0") })}</p>`)}
         ${sec(t("about.fontsT"), `<p class="small">${t("about.fonts1")}</p>
           <p class="small">${t("about.fonts2")}</p>`)}
         <p class="xs muted" style="margin-top:var(--sp-4)">${t("about.third")}</p>`;

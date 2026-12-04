@@ -597,7 +597,9 @@
       if (!o.lost) tags.push(`<span class="dir-tag ${o.me ? "me" : ""}" style="left:${f1(hx / W * 100)}%;top:${f1((o.kind === "diver" ? toWorld(o, 0, 12)[1] + 6 : o.y + 4) / H * 100)}%;--c:${o.acc}">${esc(o.me ? t("dir.me") : o.name)}</span>`);
     });
     const evk = sp.ev && sp.ev.k, vic = actors.find(o => sp.ev && o.k === sp.ev.who);
-    const emote = (o, ic, txt, cls) => { const x = Math.max(2, Math.min(98, o.hx / W * 100)); emo.push(`<span class="dir-emo ${cls || ""}" style="left:${f1(x)}%;top:${f1(Math.max(9, o.top / H * 100))}%;--ax:-${f1(x)}%">${AA.icon(ic)}<b>${esc(txt)}</b></span>`); };
+    /* Signes de la main : miniature du dessin libre (Pbsouthwood, CC BY-SA 3.0) à la place de l'icône. */
+    const SGPIC = { "sg:ok": "ok", "sg:up": "monte", "sg:res": "reserve", "sg:stop": "stop", "sg:down": "descend", "sg:q": "pasok" };
+    const emote = (o, ic, txt, cls) => { const x = Math.max(2, Math.min(98, o.hx / W * 100)); emo.push(`<span class="dir-emo ${cls || ""}" style="left:${f1(x)}%;top:${f1(Math.max(9, o.top / H * 100))}%;--ax:-${f1(x)}%">${SGPIC[ic] ? `<img class="dir-sgimg" src="${(AA.SIGNES_IMG && AA.SIGNES_IMG[SGPIC[ic]]) || "assets/signes/" + SGPIC[ic] + ".webp"}" alt="" width="28" height="28">` : AA.icon(ic)}<b>${esc(txt)}</b></span>`); };
     const EMO = { air: ["tank", "air", "bad"], flow: ["tank", "flow", "bad"], panic: ["bolt", "panic", "bad"], breath: ["lungs", "breath", "warn"], narco: ["brain", "narco", "warn"], limp: ["heart", "limp", "bad"], unwell: ["heart", "unwell", "warn"],
       cold: ["wave", "cold", "warn"], ear: ["sound", "ear", "warn"], mask: ["eye", "mask", "warn"], rise: ["balloon", "rise", "bad"], sink: ["scale", "sink", "warn"], lost: ["doubt", "lost", "warn"], comp: ["watch", "comp", "warn"], dark: ["bulb", "dark", "warn"], calc: ["calc", "calc", "info"], net: ["shield", "mask", "warn"] };
     if (sp.state === "q" || sp.state === "bad" || sp.state === "conseq" || sp.state === "to" || sp.state === "slip") {
@@ -606,7 +608,7 @@
     } else if (sp.state === "ok") {
       const me = actors.find(o => o.me);
       const sg = sp.ok && sp.ok.sign, okk = sp.ok && sp.ok.k;
-      if (me) emote(me, okk === "share" ? "tank" : okk === "o2" ? "o2" : okk === "phone" ? "phone" : okk === "ascend" ? "next" : "check", sg ? t("dir.e." + sg) : t("dir.ok." + (okk || "done")), "ok" + (okk === "ascend" ? " up" : ""));
+      if (me) emote(me, okk === "share" ? "tank" : okk === "o2" ? "o2" : okk === "phone" ? "phone" : okk === "ascend" ? "next" : (sg ? "sg:" + sg : "check"), sg ? t("dir.e." + sg) : t("dir.ok." + (okk || "done")), "ok" + (okk === "ascend" ? " up" : ""));
     }
     /* bulles de dialogue */
     const L = lines(s, n, sp), byK = Object.fromEntries(actors.map(o => [o.k, o]));

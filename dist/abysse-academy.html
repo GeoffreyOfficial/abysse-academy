@@ -2919,6 +2919,7 @@ html.dc-on #view{margin-bottom:var(--dc-h,0px)}
 .ad-line{display:flex;align-items:center;gap:var(--sp-3);margin-top:var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid color-mix(in srgb,var(--primary) 40%,var(--line));border-radius:var(--r-md,14px);background:var(--surface);color:var(--text,inherit);text-decoration:none}
 .ad-line .small.muted{color:inherit;opacity:.85}
 .ad-line .grow{display:flex;flex-direction:column;min-width:0}.ad-line svg{width:20px;height:20px;flex:none;color:var(--primary)}
+.sg-gimg{display:block;width:min(46%,150px);height:auto;aspect-ratio:1/1;margin:0 auto var(--sp-1);border-radius:16px;background:#aedde9;object-fit:cover}.sg-gcred{margin:0 0 var(--sp-2)}
 
 /* css/simulateur.css */
 /* =====================================================================
@@ -4414,6 +4415,7 @@ button.nb-refbtn:hover>span{text-decoration:underline}
 /* Étiquettes reprises de l'ancienne coupe : incident (haut gauche), en direct (haut droite) */
 .dir .aw-inc{z-index:5;top:8px;left:8px}
 .dir .aw-rec{z-index:5;top:8px;right:8px;left:auto;bottom:auto}
+.dir-emo .dir-sgimg{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#aedde9;margin:-4px 0}
 
 /* css/corrections.css */
 /* =====================================================================
@@ -10314,12 +10316,12 @@ AA.content.mixEN = (id, q, ch, e) => {
     2: ["Closed fist, thumb pointing up.", "Let's ascend"],
     3: ["Closed fist, thumb pointing down.", "Let's descend"],
     4: ["Closed fist placed on the head.", "I am on reserve"],
-    5: ["Flat edge of the hand passing across the throat.", "I'm out of air"],
+    5: ["Flat hand, palm down, passing across the throat.", "I'm out of air"],
     6: ["Flat hand moving up and down in front of the chest.", "I'm out of breath"],
     7: ["Arms crossed, hands rubbing the upper arms.", "I'm cold"],
     8: ["Index finger points at the ear, then the hand rocks.", "I have an ear problem"],
     9: ["Flat hand, palm down, held still.", "We stay at this depth"],
-    10: ["At the surface, arm in an arc, hand placed on the head.", "All is well at the surface"],
+    10: ["At the surface, both arms arched over the head, hands touching.", "All is well at the surface"],
     11: ["At the surface, arm stretched out and waving up and down.", "Distress: come and get me"],
     12: ["At night, the torch makes a slow circle.", "All is well (at night)"],
     13: ["At night, the torch waves quickly from left to right.", "Problem (at night)"]
@@ -13564,7 +13566,7 @@ AA.content.mixEN = (id, q, ch, e) => {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.52.7";
+  AA.VERSION = "2.52.8";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -24993,6 +24995,8 @@ AA.content.mixEN = (id, q, ch, e) => {
      ================================================================= */
   let SG = null;
   const SG_N = 10, SG_T = 12;
+  /* Dessins libres (Pbsouthwood, CC BY-SA 3.0) pour les signes qui en ont : indice du signe → image. */
+  const SGIMG = { 0: "ok", 1: "pasok", 2: "monte", 3: "descend", 4: "reserve", 5: "air", 9: "niveau", 10: "surface" };
   const sgNew = () => { const L = C.games29.signs, order = u.shuffle(L.map((_, i) => i)).slice(0, SG_N);
     return { rounds: order.map((i, k) => { const rev = k % 3 === 2, wrong = u.shuffle(L.map((_, j) => j).filter(j => j !== i)).slice(0, 3), opts = u.shuffle([i].concat(wrong));
       return { i, rev, opts }; }), k: 0, good: 0, mist: [], phase: "ready", left: SG_T }; };
@@ -25013,7 +25017,7 @@ AA.content.mixEN = (id, q, ch, e) => {
         const r = SG.rounds[SG.k], ask = r.rev ? L[r.i][1] : L[r.i][0];
         el.innerHTML = `${ui.head(t("g29.sg.t"), "jeux", `<span class="chip mono">${SG.k + 1} / ${SG_N}</span>`)}${hall()}
           <div class="bar vf-bar"><i id="sgBar" style="width:${SG.left / SG_T * 100}%"></i></div>
-          <section class="card sg-card"><div class="sg-diver" aria-hidden="true">${AA.icon("hand")}</div><p class="eyebrow">${t(r.rev ? "g29.sg.askGesture" : "g29.sg.askMeaning")}</p><p class="sg-q">${esc(ask)}</p><div id="sgFb" class="small" aria-live="polite"></div></section>
+          <section class="card sg-card">${!r.rev && SGIMG[r.i] ? `<img class="sg-gimg" src="${(AA.SIGNES_IMG && AA.SIGNES_IMG[SGIMG[r.i]]) || "assets/signes/" + SGIMG[r.i] + ".webp"}" width="280" height="280" alt="" decoding="async"><p class="xs muted sg-gcred">Dessin : Pbsouthwood, CC BY-SA 3.0</p>` : `<div class="sg-diver" aria-hidden="true">${AA.icon("hand")}</div>`}<p class="eyebrow">${t(r.rev ? "g29.sg.askGesture" : "g29.sg.askMeaning")}</p><p class="sg-q">${esc(ask)}</p><div id="sgFb" class="small" aria-live="polite"></div></section>
           <div class="sg-opts">${r.opts.map(j => `<button class="choice g29-opt" data-j="${j}"><span>${esc(r.rev ? L[j][0] : L[j][1])}</span></button>`).join("")}</div>`;
         u.$$("[data-j]", el).forEach(b => b.onclick = () => pick(+b.dataset.j, b));
       };
@@ -28312,7 +28316,9 @@ AA.content.mixEN = (id, q, ch, e) => {
       if (!o.lost) tags.push(`<span class="dir-tag ${o.me ? "me" : ""}" style="left:${f1(hx / W * 100)}%;top:${f1((o.kind === "diver" ? toWorld(o, 0, 12)[1] + 6 : o.y + 4) / H * 100)}%;--c:${o.acc}">${esc(o.me ? t("dir.me") : o.name)}</span>`);
     });
     const evk = sp.ev && sp.ev.k, vic = actors.find(o => sp.ev && o.k === sp.ev.who);
-    const emote = (o, ic, txt, cls) => { const x = Math.max(2, Math.min(98, o.hx / W * 100)); emo.push(`<span class="dir-emo ${cls || ""}" style="left:${f1(x)}%;top:${f1(Math.max(9, o.top / H * 100))}%;--ax:-${f1(x)}%">${AA.icon(ic)}<b>${esc(txt)}</b></span>`); };
+    /* Signes de la main : miniature du dessin libre (Pbsouthwood, CC BY-SA 3.0) à la place de l'icône. */
+    const SGPIC = { "sg:ok": "ok", "sg:up": "monte", "sg:res": "reserve", "sg:stop": "stop", "sg:down": "descend", "sg:q": "pasok" };
+    const emote = (o, ic, txt, cls) => { const x = Math.max(2, Math.min(98, o.hx / W * 100)); emo.push(`<span class="dir-emo ${cls || ""}" style="left:${f1(x)}%;top:${f1(Math.max(9, o.top / H * 100))}%;--ax:-${f1(x)}%">${SGPIC[ic] ? `<img class="dir-sgimg" src="${(AA.SIGNES_IMG && AA.SIGNES_IMG[SGPIC[ic]]) || "assets/signes/" + SGPIC[ic] + ".webp"}" alt="" width="28" height="28">` : AA.icon(ic)}<b>${esc(txt)}</b></span>`); };
     const EMO = { air: ["tank", "air", "bad"], flow: ["tank", "flow", "bad"], panic: ["bolt", "panic", "bad"], breath: ["lungs", "breath", "warn"], narco: ["brain", "narco", "warn"], limp: ["heart", "limp", "bad"], unwell: ["heart", "unwell", "warn"],
       cold: ["wave", "cold", "warn"], ear: ["sound", "ear", "warn"], mask: ["eye", "mask", "warn"], rise: ["balloon", "rise", "bad"], sink: ["scale", "sink", "warn"], lost: ["doubt", "lost", "warn"], comp: ["watch", "comp", "warn"], dark: ["bulb", "dark", "warn"], calc: ["calc", "calc", "info"], net: ["shield", "mask", "warn"] };
     if (sp.state === "q" || sp.state === "bad" || sp.state === "conseq" || sp.state === "to" || sp.state === "slip") {
@@ -28321,7 +28327,7 @@ AA.content.mixEN = (id, q, ch, e) => {
     } else if (sp.state === "ok") {
       const me = actors.find(o => o.me);
       const sg = sp.ok && sp.ok.sign, okk = sp.ok && sp.ok.k;
-      if (me) emote(me, okk === "share" ? "tank" : okk === "o2" ? "o2" : okk === "phone" ? "phone" : okk === "ascend" ? "next" : "check", sg ? t("dir.e." + sg) : t("dir.ok." + (okk || "done")), "ok" + (okk === "ascend" ? " up" : ""));
+      if (me) emote(me, okk === "share" ? "tank" : okk === "o2" ? "o2" : okk === "phone" ? "phone" : okk === "ascend" ? "next" : (sg ? "sg:" + sg : "check"), sg ? t("dir.e." + sg) : t("dir.ok." + (okk || "done")), "ok" + (okk === "ascend" ? " up" : ""));
     }
     /* bulles de dialogue */
     const L = lines(s, n, sp), byK = Object.fromEntries(actors.map(o => [o.k, o]));
@@ -28862,6 +28868,7 @@ AA.content.mixEN = (id, q, ch, e) => {
         ${sec(t("about.photosT"), `<p class="small">${t("about.photos1", { site: ext("https://www.inaturalist.org", "iNaturalist") })}</p>
           <details style="margin-top:8px"><summary class="small"><b>${t("about.photosList", { n: photos.length })}</b></summary>
             <ul class="small" style="padding-left:1.1em;margin:8px 0 0">${photos.map(s => `<li><b>${esc(s.n)}</b> : ${esc(s.by || "—")}, ${esc(s.lic || "")} · ${ext(s.url, t("about.source"))}</li>`).join("")}</ul></details>`)}
+        ${sec(t("about.signsT"), `<p class="small">${t("about.signs1", { site: ext("https://commons.wikimedia.org/wiki/Category:Dive_hand_signals", "Wikimedia Commons"), lic: ext("https://creativecommons.org/licenses/by-sa/3.0/deed.fr", "CC BY-SA 3.0") })}</p>`)}
         ${sec(t("about.fontsT"), `<p class="small">${t("about.fonts1")}</p>
           <p class="small">${t("about.fonts2")}</p>`)}
         <p class="xs muted" style="margin-top:var(--sp-4)">${t("about.third")}</p>`;
@@ -30622,6 +30629,7 @@ AA.i18n.add("fr", {
   "about.privacy": "Politique de confidentialité complète", "about.privacyOpen": "(ouvre ton navigateur)",
   "about.photosT": "Photos de faune et de flore",
   "about.photos1": "Photos tirées d’observations publiées sur {site} par leurs auteurs, sous licence Creative Commons (CC0 ou CC BY selon la photo). Elles ont été redimensionnées. Ces licences ne concernent que les photos.",
+  "about.signsT": "Dessins des signes de plongée", "about.signs1": "Dessins de Pbsouthwood publiés sur {site}, sous licence {lic}. Ils ont été redimensionnés. Cette licence ne concerne que ces dessins.",
   "about.photosList": "Auteurs et licences ({n} photos)", "about.source": "source",
   "about.fontsT": "Polices et bibliothèques",
   "about.fonts1": "Polices Figtree, Unbounded et JetBrains Mono, sous licence SIL Open Font License 1.1.",
@@ -31625,6 +31633,7 @@ AA.i18n.add("en", {
   "about.privacy": "Full privacy policy", "about.privacyOpen": "(opens your browser; the policy is in French)",
   "about.photosT": "Wildlife and plant photos",
   "about.photos1": "Photos taken from observations published on {site} by their authors, under a Creative Commons licence (CC0 or CC BY depending on the photo). They have been resized. These licences only cover the photos.",
+  "about.signsT": "Diving hand-signal drawings", "about.signs1": "Drawings by Pbsouthwood published on {site}, under the {lic} licence. They have been resized. This licence only covers these drawings.",
   "about.photosList": "Authors and licences ({n} photos)", "about.source": "source",
   "about.fontsT": "Fonts and libraries",
   "about.fonts1": "Figtree, Unbounded and JetBrains Mono fonts, under the SIL Open Font License 1.1.",
@@ -37317,7 +37326,6 @@ Object.assign(AA.content.help, {
       ${card("reserve", "Poing fermé sur la tête", "« Je suis sur la réserve »", "Poing fermé posé sur le sommet de la tête (pas sur la poitrine).", "On remonte, en gardant cette marge", diver(`${arm(SR, [184, 82], [116, 50])}<g class="sg-tap">${handAt(112, 48, -8, HS, hFist())}</g>`))}
       ${card("stop", "Main ouverte, paume en avant", "« Stop »", "Main ouverte, doigts serrés et paume en avant, bras levé : on s’arrête tout de suite.", "On s’arrête et on regarde le guide", diver(`${arm(SR, [172, 160], [158, 122])}<g class="sg-push" style="transform-origin:160px 100px">${handAt(160, 124, 0, HS, hOpen())}</g>`))}
       ${card("niveau", "Main à plat, paume vers le bas", "« On reste ici »", "Main à plat, paume vers le bas, qui reste à l’horizontale et ne bouge presque pas : on garde cette profondeur.", "Signe « ça va »", diver(`<path d="M12 156H188" stroke="#ffd166" stroke-width="2" stroke-dasharray="5 6" opacity=".7"/>${arm(SR, [170, 172], [148, 156])}<g class="sg-level">${handAt(148, 156, -90, HS, hOpen({ back: 1 }))}</g>`))}
-      ${card("essouffle", "Main ouverte qui s’agite devant la poitrine", "« Je suis essoufflé »", "Main ouverte, doigts écartés, qui monte et descend vite devant la poitrine.", "On s’arrête, on aide", diver(`${arm(SHL, [30, 166], [66, 158])}<g class="sg-pant">${handAt(68, 158, 25, HS, hOpen({ fan: 11 }))}</g>` + head3("M98 126v26M91 134l7-8 7 8M91 146l7 8 7-8")))}
       ${card("surface", "Bras arqués au-dessus de la tête", "« Ça va » (en surface)", "En surface : les deux bras arqués au-dessus de la tête, mains qui se touchent (un seul bras arqué, la main sur la tête, si l’autre est occupé). Un bras qui s’agite, lui, signale une détresse.", "Le bateau te voit", diver(`${arm(SR, [178, 92], [142, 44])}${handAt(136, 40, -100, HS, hOpen({ back: 1 }))}`, { bubbles: false }))}
       </div><figcaption>Les signes de base. Touche un signe pour le voir en grand. Un signe se fait lentement, devant le masque de l’autre, et appelle toujours une réponse. Attention : sous l’eau, le pouce levé veut dire « on remonte », pas « ça va ». Les signes peuvent varier d’un club à l’autre : fais valider les tiens par ton moniteur.</figcaption></figure>`,
 
@@ -43612,12 +43620,12 @@ ${val("<p>Délais avant l’avion recommandés par la FFESSM et par le fabricant
     ["Poing fermé, pouce tendu vers le haut.", "On remonte"],
     ["Poing fermé, pouce tendu vers le bas.", "On descend"],
     ["Poing fermé posé sur la tête.", "Je suis sur la réserve"],
-    ["Tranchant de la main qui passe devant la gorge.", "Je n’ai plus d’air"],
+    ["Main à plat, paume vers le bas, qui passe devant la gorge.", "Je n’ai plus d’air"],
     ["Main à plat qui monte et descend devant la poitrine.", "Je suis essoufflé"],
     ["Bras croisés, les mains frottent le haut des bras.", "J’ai froid"],
     ["Index qui montre l’oreille, puis main qui oscille.", "J’ai un problème d’oreille"],
     ["Main à plat, paume vers le bas, qui reste immobile.", "On reste à cette profondeur"],
-    ["En surface, bras en arc, la main posée sur la tête.", "Tout va bien en surface"],
+    ["En surface, les deux bras en arc au-dessus de la tête, mains qui se touchent.", "Tout va bien en surface"],
     ["En surface, bras tendu qui s’agite de haut en bas.", "Détresse : venez me chercher"],
     ["De nuit, la lampe décrit un cercle lent.", "Tout va bien (de nuit)"],
     ["De nuit, la lampe s’agite vite de gauche à droite.", "Problème (de nuit)"]

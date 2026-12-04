@@ -150,3 +150,4 @@
 /* Étiquettes reprises de l'ancienne coupe : incident (haut gauche), en direct (haut droite) */
 .dir .aw-inc{z-index:5;top:8px;left:8px}
 .dir .aw-rec{z-index:5;top:8px;right:8px;left:auto;bottom:auto}
+.dir-emo .dir-sgimg{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#aedde9;margin:-4px 0}
