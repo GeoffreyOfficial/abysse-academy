@@ -35,37 +35,68 @@ let fails = 0; const ok = (c, m) => { if (c) console.log("  ✓ " + m); else { f
     const setMode = m => p.evaluate(m => { AA.S.profile.uiMode = m; AA.store.save(true); AA.router.refresh(); }, m);
 
     ok(await p.evaluate(() => !AA.uiSimple()), "utilisateur existant (sans uiMode) : mode Complet");
-    const openFolds = async () => { for (const b of await p.$$('.ms-foldbtn[aria-expanded="false"]')) await b.click(); await p.waitForTimeout(150); };
+    const openAdv = async () => { await p.evaluate(() => document.querySelectorAll("details.ms-adv").forEach(d => (d.open = true))); await p.waitForTimeout(100); };
+    const hasTiles = async (list, yes, label) => { for (const k of list) ok(await vis(`.tile[data-t="${k}"]`) === yes, `${label} « ${k} »`); };
+
+    /* ---- Complet : Entraîner = 5 tuiles + Jeux et boss ---- */
     await go("train");
-    for (const k of ["tutor", "srs", "flash", "examfull", "sim", "calc"]) ok(await vis(`.tile[data-t="${k}"]`), `Complet : Entraîner montre d'abord « ${k} »`);
-    for (const k of ["diagnostic", "duel", "examquick", "tables", "pc"]) ok(!await vis(`.tile[data-t="${k}"]`), `Complet : « ${k} » est replié`);
-    ok((await p.$$(".ms-foldbtn")).length === 3, "Complet : un bouton « Voir tout » par groupe (3)");
-    await openFolds();
-    for (const k of ["diagnostic", "errors", "doubt", "calcs", "procs", "examquick", "five", "apnee", "duel", "mistakes", "pc", "scen", "tables", "brief", "succ"]) ok(await vis(`.tile[data-t="${k}"]`), `Complet : « Voir tout » montre « ${k} »`);
-    ok(await p.evaluate(() => { const tt = [...document.querySelectorAll(".tile b")].map(e => e.textContent); return tt.includes("Questions à rattraper") && tt.includes("Pièges à éviter") && !tt.includes("Sauvetage") && !tt.includes("Mes erreurs"); }), "renommages : « Questions à rattraper » et « Pièges à éviter »");
+    await hasTiles(["tutor", "reviser", "examens", "express", "calculs"], true, "Complet : Entraîner montre");
+    await hasTiles(["diagnostic", "errors", "doubt", "procs", "examquick", "five", "apnee", "duel", "mistakes", "pc", "scen", "tables", "sim", "calc", "srs", "flash"], false, "Complet : Entraîner ne montre plus");
+    ok(await vis(".gm-entry"), "Complet : « Jeux et boss » reste");
+    ok(await p.evaluate(() => document.querySelectorAll("#view > .tiles .tile").length === 5), "Complet : 5 tuiles sur Entraîner (6 entrées avec Jeux et boss)");
+    ok(await p.evaluate(() => { const tt = [...document.querySelectorAll(".tile b")].map(e => e.textContent); return tt.includes("Réviser") && tt.includes("Examen blanc") && tt.includes("Quiz express") && tt.includes("Calculs et outils"); }), "noms : Réviser, Examen blanc, Quiz express, Calculs et outils");
+    for (const [hub, list] of [["reviser", ["srs", "flash", "rattrap"]], ["examens", ["examfull", "examquick"]], ["express", ["five", "apnee"]], ["calculs", ["calcs", "calc", "tables", "brief", "succ"]]]) {
+      await go("train"); await p.click(`.tile[data-t="${hub}"]`); await p.waitForFunction(h => AA.router.name === h, hub, { timeout: 4000 }).catch(() => {});
+      ok(await p.evaluate(h => AA.router.name === h, hub), `Complet : la tuile « ${hub} » ouvre son écran`);
+      await hasTiles(list, true, `Complet : l'écran « ${hub} » montre`);
+    }
+    await go("reviser"); ok(await p.evaluate(() => { const tt = [...document.querySelectorAll(".tile b")].map(e => e.textContent); return tt.includes("Questions à rattraper") && !tt.includes("Sauvetage"); }), "renommage : « Questions à rattraper »");
+    /* À rattraper réunit ratées et doutes */
+    await p.evaluate(() => { const S = AA.S, ids = AA.content.questions.slice(0, 4).map(q => q.id); S.errors = {}; S.doubt = {}; S.errors[ids[0]] = 1; S.errors[ids[1]] = 1; S.doubt[ids[2]] = 1; S.doubt[ids[3]] = 1; AA.quiz.rattrap(); });
+    await p.waitForFunction(() => AA.router.name === "quiz" && AA.ctx && AA.ctx.items, null, { timeout: 4000 }).catch(() => {});
+    ok(await p.evaluate(() => AA.ctx.items && AA.ctx.items.length === 4), "« À rattraper » : 2 ratées et 2 douteuses dans la même série");
+    await p.evaluate(() => { AA.S.errors = {}; AA.S.doubt = {}; });
+    /* Jeux : les situations réunies */
+    await go("jeux");
+    ok(await vis('.gm-tile[href="#/sim"]') && await vis('.gm-tile[href="#/pc"]') && await vis('.gm-tile[href="#/scen"]') && await vis('.gm-tile[href="#/club"]') && await vis('.gm-tile[href="#/palier"]') && await vis('.gm-tile[href="#/sauvetage"]'), "Complet : Jeux réunit simulateurs, mode ordinateur, scénarios, gestes d'urgence et duel");
+    ok(!await vis("#gxMore") && !await vis('[data-gxj="gxMore"]'), "Jeux : le bloc « Aventures » en double n'est plus affiché");
+    ok(await p.evaluate(() => [...document.querySelectorAll(".gm-tile b")].some(b => b.textContent === "Gestes d’urgence chrono")), "renommage : « Gestes d’urgence chrono »");
+    await go("sauvetage"); await p.waitForSelector(".ms-procs", { timeout: 3000 }).catch(() => {});
+    ok(await vis(".ms-procs"), "Gestes d'urgence : lien « Sans chrono » vers les procédures");
+    await go("procs"); ok(await p.evaluate(() => document.querySelector(".pagehead a.closebtn").getAttribute("href") === "#/jeux"), "Procédures : le retour mène à Jeux");
+    /* Progrès : diagnostic et pièges */
+    await go("progres"); await hasTiles(["diagnostic", "mistakes"], true, "Complet : Progrès montre");
+    ok(await p.evaluate(() => [...document.querySelectorAll(".tile b")].some(b => b.textContent === "Pièges à éviter")), "renommage : « Pièges à éviter »");
+    ok(!await vis('.tu-mod > a.btn[href^="#/lesson/"]'), "Progrès : plus de bouton « Lire … » en double du titre du cours");
+    /* Profil et Réglages */
     await go("profile");
-    ok(await vis("details.ms-stats") && !await vis(".ms-stats .srs-card") && await vis('.tile[data-t="club"]') && !await vis('.tile[data-t="sources"]'), "Complet : Profil replie les statistiques et le support");
+    ok(await vis("details.ms-stats") && !await vis(".ms-stats .srs-card") && !await vis('.tile[data-t="sources"]') && !await vis('.tile[data-t="club"]'), "Complet : Profil replie statistiques et support, sans tuile Duel en double");
+    ok((await p.$$('#view a[href="#/parcours"]')).length === 0 || !(await vis('#view a[href="#/parcours"]')), "Profil : « Gérer mon parcours » n'est plus répété (la tuile suffit)");
     await go("settings");
     ok(await vis("#a11y [data-ts]") && !await vis("#cvd") && await vis("details.ms-adv"), "Complet : Réglages replie l'avancé (taille du texte reste visible)");
-    await p.evaluate(() => document.querySelectorAll("details.ms-adv").forEach(d => (d.open = true)));
-    ok(await vis("#cvd") && await vis("#hap") && await vis(".danger-zone") && await vis("#valider"), "Complet : l'avancé s'ouvre, rien n'est perdu");
+    await openAdv();
+    ok(await vis("#cvd") && await vis("#hap") && await vis(".danger-zone"), "Complet : l'avancé s'ouvre, rien n'est perdu");
+    ok(!await vis('a.linkcard[href="#/backup"]') && !await vis("#valider"), "Réglages : sauvegarde, sources et signalements ne sont plus en double de Profil");
 
+    /* ---- Simple ---- */
     await setMode("simple"); await p.waitForTimeout(300);
     await go("train");
-    for (const k of ["tutor", "srs", "flash", "examfull", "sim", "calc"]) ok(await vis(`.tile[data-t="${k}"]`), `Simple : Entraîner garde « ${k} »`);
-    for (const k of ["diagnostic", "errors", "doubt", "calcs", "procs", "examquick", "five", "apnee", "duel", "mistakes", "pc", "scen", "tables", "brief", "succ"]) ok(!await vis(`.tile[data-t="${k}"]`), `Simple : Entraîner cache « ${k} »`);
+    await hasTiles(["tutor", "reviser", "examens", "calculs"], true, "Simple : Entraîner garde");
+    await hasTiles(["express"], false, "Simple : Entraîner cache");
     ok(await vis(".ms-more"), "Simple : bandeau « Il y a plus » en bas d'Entraîner");
     ok(await vis(".gm-entry"), "Simple : l'entrée « Jeux et boss » reste");
+    await go("calculs"); await hasTiles(["calcs", "calc"], true, "Simple : « Calculs et outils » garde"); await hasTiles(["tables", "brief", "succ"], false, "Simple : « Calculs et outils » cache");
+    await go("progres"); await hasTiles(["diagnostic", "mistakes"], false, "Simple : Progrès cache");
     await go("jeux");
     ok(await vis('[data-gxj="gxMini"]') && await vis('[data-gxj="gxFight"]'), "Simple : Jeux garde Mini-jeux et Combats");
     ok(!await vis('[data-gxj="gxDay"]') && !await vis("#gxDay") && !await vis(".gx-day"), "Simple : Jeux cache « Chaque jour »");
     ok(!await vis("#gxMore"), "Simple : Jeux cache « Aventures » (bloc générique)");
     ok(await vis('.gm-tile[href="#/paires"]') && await vis('.gm-tile[href="#/vraifaux"]') && await vis('.gm-tile[href="#/palier"]') && await vis('.gm-tile[href="#/signes"]'), "Simple : 4 mini-jeux phares");
-    ok(!await vis('.gm-tile[href="#/chasse"]') && !await vis('.gm-tile[href="#/sauvetage"]') && !await vis('.gm-tile[href="#/incident"]'), "Simple : les autres mini-jeux sont cachés");
+    ok(!await vis('.gm-tile[href="#/chasse"]') && !await vis('.gm-tile[href="#/sauvetage"]') && !await vis('.gm-tile[href="#/incident"]') && !await vis('.gm-tile[href="#/sim"]') && !await vis('.gm-tile[href="#/pc"]') && !await vis('.gm-tile[href="#/scen"]') && !await vis('.gm-tile[href="#/club"]'), "Simple : les autres mini-jeux et situations sont cachés");
     ok(await vis(".gm-final") && await vis(".gm-g"), "Simple : boss final et gardiens restent");
     await go("profile");
     ok(await vis('.tile[data-t="parcours"]') && await vis('.tile[data-t="niveaux"]') && await vis('.tile[data-t="backup"]') && await vis('.tile[data-t="tour"]'), "Simple : Profil garde parcours, niveaux, sauvegarde, visite");
-    ok(!await vis('.tile[data-t="club"]') && !await vis('.tile[data-t="notes"]') && !await vis('.tile[data-t="fiches"]') && !await vis('.tile[data-t="reports"]') && !await vis('.tile[data-t="sources"]'), "Simple : Profil cache club, notes, fiches, signalements, sources");
+    ok(!await vis('.tile[data-t="notes"]') && !await vis('.tile[data-t="fiches"]') && !await vis('.tile[data-t="reports"]') && !await vis('.tile[data-t="sources"]'), "Simple : Profil cache notes, fiches, signalements, sources");
     ok(await vis("#uiModeCard"), "Simple : carte de bascule dans Profil");
     await go("settings");
     ok(await vis("#uiModeCard") && await vis("#sname") && await vis("#snd") && await vis("#a11y"), "Simple : Réglages garde bascule, prénom, sons, taille du texte");
@@ -75,13 +106,12 @@ let fails = 0; const ok = (c, m) => { if (c) console.log("  ✓ " + m); else { f
 
     /* bascule par le bandeau */
     await go("train"); await p.click(".ms-more"); await p.waitForTimeout(400);
-    await openFolds();
-    ok(await p.evaluate(() => !AA.uiSimple()) && await vis('.tile[data-t="duel"]') && !await vis(".ms-more"), "le bandeau « Il y a plus » passe en Complet et tout revient");
+    ok(await p.evaluate(() => !AA.uiSimple()) && await vis('.tile[data-t="express"]') && !await vis(".ms-more"), "le bandeau « Il y a plus » passe en Complet et tout revient");
     /* bascule par Profil */
     await go("profile"); await p.click('#uiModeCard [data-uimode="simple"]'); await p.waitForTimeout(400);
-    ok(await p.evaluate(() => AA.uiSimple()) && !await vis('.tile[data-t="club"]'), "Profil : « Simple » masque le détail");
+    ok(await p.evaluate(() => AA.uiSimple()) && !await vis('.tile[data-t="notes"]'), "Profil : « Simple » masque le détail");
     await p.click('#uiModeCard [data-uimode="full"]'); await p.waitForTimeout(400);
-    ok(await vis('.tile[data-t="club"]') && await vis(".aq3"), "Profil : « Complet » le rend");
+    ok(await vis('.tile[data-t="notes"]') && await vis(".aq3"), "Profil : « Complet » le rend");
     await p.evaluate(() => { document.querySelector(".ms-support").open = true; }); ok(await vis('.tile[data-t="sources"]') && await vis('.tile[data-t="reports"]'), "Profil : le support déplié montre sources et signalements");
 
     /* visite guidée : chaque étape cible un élément visible dans les deux modes */

@@ -938,4 +938,10 @@ AA.i18n.add("en", {
   "ms.moreT": "There’s more", "ms.moreS": "Switch to Full mode to show everything",
   "ms.toastSimple": "Simple mode", "ms.toastFull": "Full mode", "ms.toastS": "You can change this any time in Profile.",
   "ms.all": "Show all (+{n})", "ms.fewer": "Show less", "ms.stats": "Detailed statistics", "ms.support": "Support and information", "ms.adv": "Advanced", "ms.advMore": "Advanced: sources, reports and reset",
+  "ent.reviser": "Revise", "ent.reviserS": "Spaced questions, flashcards, questions to catch up", "ent.reviserI": "Three ways to go over what you have already read.",
+  "ent.exam": "Mock exam", "ent.examS": "Full or quick, like exam day", "ent.examI": "Pick the length: the full exam takes 45 minutes, the quick one 20.",
+  "ent.express": "Express quiz", "ent.expressS": "5 minutes one-handed, or 60 seconds on the clock", "ent.expressI": "A short session when you are short of time.",
+  "ent.calculs": "Calculations and tools", "ent.calculsS": "Calculation room, calculator, tables, briefing, successive dives", "ent.calculsI": "Practise calculating, and step-by-step tools.",
+  "ent.rattrapS": "Your missed questions and the ones you doubted", "ent.procs": "No timer: all the procedures",
+  "ent.sim": "Air and nitrogen simulator",
 });

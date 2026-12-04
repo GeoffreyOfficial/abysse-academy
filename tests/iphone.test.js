@@ -23,7 +23,7 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
 });
 const WIDTHS = [320, 360, 375, 390, 414, 430];
-const SCREENS = ["home", "parcours", "jeux", "map/n1", "map/n2", "train", "lesson/pression/essentiel", "lesson/flottabilite/essentiel", "jeux", "aquarium", "collection", "calc", "club", "settings", "search/palier", "profile", "examen", "scen", "faune"];
+const SCREENS = ["home", "parcours", "jeux", "map/n1", "map/n2", "train", "reviser", "examens", "express", "calculs", "lesson/pression/essentiel", "lesson/flottabilite/essentiel", "jeux", "aquarium", "collection", "calc", "club", "settings", "search/palier", "profile", "examen", "scen", "faune"];
 
 (async () => {
   await new Promise(r => server.listen(PORT, r));

@@ -122,8 +122,8 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         await p.keyboard.press("Escape"); await p.waitForTimeout(150);
         const go = await p.$('[data-tuact="0"]'); ok(!!go, "accueil : prochaine étape du tuteur");
         if (go) { await go.click(); await p.waitForTimeout(400); ok(await p.evaluate(() => AA.router.name !== "home"), "la prochaine étape emmène au bon écran (" + await p.evaluate(() => AA.router.name) + ")"); }
-        await p.goto(URL + "#/train"); await p.waitForTimeout(250); await p.click('.tile[data-t="flash"] .tile-help'); await p.waitForTimeout(250);
-        ok(await p.evaluate(() => !!document.querySelector(".help-sheet") && AA.router.name === "train"), "« ? » sur une tuile : explique sans ouvrir l’écran");
+        await p.goto(URL + "#/reviser"); await p.waitForTimeout(250); await p.click('.tile[data-t="flash"] .tile-help'); await p.waitForTimeout(250);
+        ok(await p.evaluate(() => !!document.querySelector(".help-sheet") && AA.router.name === "reviser"), "« ? » sur une tuile : explique sans ouvrir l’écran");
         await p.keyboard.press("Escape");
         await p.goto(URL + "#/lesson/mariotte/essentiel"); await p.waitForSelector(".situ .situ-step");
         { const f = '.situ[data-situ="n2-mariotte"]'; const n = await p.$$eval(f + " .situ-step", e => e.length);
@@ -173,7 +173,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         await p.click(".exp-end [data-no]"); await p.waitForTimeout(150);
         ok(await p.evaluate(() => Object.keys(AA.S.qsrs || {}).length >= 1 && Object.values(AA.S.qsrs)[0].b === 0), "erreur : la question revient demain (révisions espacées)");
         await p.evaluate(() => { const q = AA.content.byId.pression.quiz[1]; AA.S.qsrs[q.id] = { b: 2, due: "2000-01-01", t: 1 }; AA.store.save(true); });
-        await p.goto(URL + "#/train"); await p.waitForTimeout(300); ok(/à revoir/.test(await p.textContent('.tile[data-t="srs"]')), "Entraîner : révisions espacées du jour");
+        await p.goto(URL + "#/reviser"); await p.waitForTimeout(300); ok(/à revoir/.test(await p.textContent('.tile[data-t="srs"]')), "Entraîner : révisions espacées du jour");
         await p.click('.tile[data-t="srs"]'); ok(await p.waitForSelector(".qcard", { state: "attached", timeout: 5000 }).then(() => true, () => false), "révisions espacées : la série démarre");
         await p.goto(URL + "#/home"); await p.waitForTimeout(300); await p.click(".pill.net"); await p.waitForTimeout(400);
         ok((await p.$$(".net-row")).length >= 3, "indicateur hors ligne et sauvegarde");
@@ -376,8 +376,10 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         const box = await p.evaluate(() => { const r = document.querySelector("#tank").getBoundingClientRect(), fs = [...document.querySelectorAll(".aq-fish, .aq-fs")].map(f => f.getBoundingClientRect());
           for (let y = r.top + 30; y < r.bottom - 60; y += 12) for (let x = r.left + 20; x < r.right - 20; x += 12) if (!fs.some(f => x >= f.left - 4 && x <= f.right + 4 && y >= f.top - 4 && y <= f.bottom + 4)) return { x, y };
           return { x: r.left + 10, y: r.top + 10 }; });
+        await p.evaluate(() => { window.__food0 = AA.aquaLive.state().food; window.__foodMax = 0; const f = () => { window.__foodMax = Math.max(window.__foodMax, AA.aquaLive.state().food); window.__foodRaf = requestAnimationFrame(f); }; f(); });
         await p.mouse.click(box.x, box.y); await p.waitForTimeout(100);
-        ok((await p.evaluate(() => AA.aquaLive.state().food)) >= 1 && !(await p.$(".sheet-wrap")), "toucher l’eau : une pincée de nourriture, sans ouvrir de fiche");
+        /* Les poissons peuvent manger la pincée avant la lecture : on regarde le maximum atteint depuis le clic. */
+        ok((await p.evaluate(() => { cancelAnimationFrame(window.__foodRaf); return Math.max(AA.aquaLive.state().food, window.__foodMax); })) > (await p.evaluate(() => window.__food0)) - 0 && !(await p.$(".sheet-wrap")), "toucher l’eau : une pincée de nourriture, sans ouvrir de fiche");
         ok(await p.evaluate(() => AA.content.decor.length >= 28 && ["fan", "cave", "oyster", "castle", "sub", "diver", "flag", "tank"].every(k => AA.content.decor.some(d => d.kind === k))), "décors : 8 nouveaux décors à débloquer");
         await p.evaluate(() => { AA.S.profile.motion = false; AA.store.save(true); location.hash = "#/home"; }); await p.waitForTimeout(200);
         await p.evaluate(() => { location.hash = "#/aquarium"; }); await p.waitForTimeout(800); const r1 = await p.evaluate(() => AA.aquaLive.state()); await p.waitForTimeout(800); const r2 = await p.evaluate(() => AA.aquaLive.state());
@@ -977,7 +979,7 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         for (let i = 0; i < 10; i++) { await p.click(".choice >> nth=0"); await p.waitForTimeout(60); const n = await p.$("#nextq"); if (n) await n.click(); await p.waitForTimeout(60); if (await p.$(".result")) break; }
         ok(await p.$(".result"), "quiz de thème jusqu’au résultat");
         /* 5 minutes */
-        await p.goto(URL + "#/train"); await p.waitForTimeout(250); await unfold(p); await p.click('.tile[data-t="five"]'); await p.waitForTimeout(300);
+        await p.goto(URL + "#/train"); await p.waitForTimeout(250); await p.goto(URL + "#/express"); await p.waitForTimeout(250); await p.click('.tile[data-t="five"]'); await p.waitForTimeout(300);
         for (let i = 0; i < 14 && !(await p.$(".result")); i++) {
           if (await p.$("#show")) { await p.click("#show"); await p.waitForTimeout(80); await p.click("#yes"); }
           else { await p.click(".choice >> nth=0"); await p.waitForTimeout(60); const n = await p.$("#nextq"); if (n) await n.click(); }
@@ -1051,15 +1053,15 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
         await p.keyboard.press("Escape");
         /* Labo : chaque tuile ouvre son propre écran */
         await p.goto(URL + "#/train"); await p.waitForTimeout(200);
-        const tiles = ["sim", "pc", "scen", "tables", "brief", "succ", "calc"], opened = [];
-        for (const id of tiles) { await p.goto(URL + "#/train"); await p.waitForTimeout(150); await unfold(p); await p.click(`.tile[data-t="${id}"]`); await p.waitForTimeout(250); opened.push(await p.evaluate(() => AA.router.name) === id ? id : id + "→" + await p.evaluate(() => AA.router.name)); }
+        const tiles = [["jeux", "sim"], ["jeux", "pc"], ["jeux", "scen"], ["calculs", "tables"], ["calculs", "brief"], ["calculs", "succ"], ["calculs", "calc"]], opened = [];
+        for (const [page, id] of tiles) { await p.goto(URL + "#/" + page); await p.waitForTimeout(250); await p.click(page === "jeux" ? `.gm-tile[href="#/${id}"]` : `.tile[data-t="${id}"]`); await p.waitForTimeout(300); const nm = await p.evaluate(() => AA.router.name); opened.push(nm === id ? id : id + "→" + nm); }
         ok(opened.every(x => !x.includes("→")), "chaque atelier ouvre son écran : " + opened.join(", "));
         await p.goto(URL + "#/pc"); await p.waitForTimeout(200); await p.click('.tile[data-t="quick"]'); await p.waitForFunction(() => AA.router.name === "quiz", null, { timeout: 4000 }).catch(() => {});
         ok(await p.evaluate(() => AA.router.name === "quiz" && AA.ctx.mode === "pc" && AA.ctx.items.length === 6 && !!document.querySelector("#view .dc")), "mode ordinateur : série rapide avec écran");
         /* Attente d'un état précis (et non d'un délai fixe) : sur un runner lent, 250 ms ne suffisaient pas toujours
            et la tuile lue était encore celle des ateliers. */
-        await p.goto(URL + "#/train"); await p.waitForFunction(() => AA.router.name === "train" || AA.router.name === "lab", null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(150);
-        await unfold(p); await p.click(`.tile[data-t="scen"]`); await p.waitForFunction(() => AA.router.name === "scen" && !!document.querySelector("#view .tile"), null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(150);
+        await p.goto(URL + "#/jeux"); await p.waitForFunction(() => AA.router.name === "jeux", null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(250);
+        await p.click('.gm-tile[href="#/scen"]'); await p.waitForFunction(() => AA.router.name === "scen" && !!document.querySelector("#view .tile"), null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(150);
         const sid = await p.$eval("#view .tile", b => b.dataset.t); await p.click("#view .tile");
         ok(await p.waitForFunction(s => location.hash === "#/scen/" + s && !!document.querySelector(".qcard"), sid, { timeout: 5000 }).then(() => true, () => false), "scénario ouvert depuis les ateliers (aucun clic fantôme)");
         /* Simulateur : pause */

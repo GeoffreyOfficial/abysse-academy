@@ -935,4 +935,10 @@ AA.i18n.add("fr", {
   "ms.moreT": "Il y a plus", "ms.moreS": "Passer en mode Complet pour tout afficher",
   "ms.toastSimple": "Mode Simple", "ms.toastFull": "Mode Complet", "ms.toastS": "Tu peux changer à tout moment dans Profil.",
   "ms.all": "Voir tout (+{n})", "ms.fewer": "Réduire", "ms.stats": "Statistiques détaillées", "ms.support": "Support et informations", "ms.adv": "Avancé", "ms.advMore": "Avancé : sources, signalements et réinitialisation",
+  "ent.reviser": "Réviser", "ent.reviserS": "Questions espacées, cartes mémoire, questions à rattraper", "ent.reviserI": "Trois façons de revoir ce que tu as déjà lu.",
+  "ent.exam": "Examen blanc", "ent.examS": "Complet ou rapide, comme le jour J", "ent.examI": "Choisis la longueur : l’examen complet dure 45 minutes, le rapide 20.",
+  "ent.express": "Quiz express", "ent.expressS": "5 minutes à une main, ou 60 secondes chrono", "ent.expressI": "Une session courte quand tu as peu de temps.",
+  "ent.calculs": "Calculs et outils", "ent.calculsS": "Salle des calculs, calculette, tables, briefing, plongées successives", "ent.calculsI": "S’entraîner à calculer, et les outils pas à pas.",
+  "ent.rattrapS": "Tes questions ratées et celles où tu as douté", "ent.procs": "Sans chrono : toutes les procédures",
+  "ent.sim": "Simulateur d’air et d’azote",
 });

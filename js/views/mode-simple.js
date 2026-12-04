@@ -18,12 +18,12 @@
 
   /* Ce que le mode Simple cache, par écran (sélecteurs dans #view). */
   const HIDE = [
-    /* Entraîner : reste tuteur, révisions espacées, flashcards, examen complet, simulateur, calculette */
-    ...["diagnostic", "errors", "doubt", "calcs", "procs", "examquick", "five", "apnee", "duel", "mistakes", "pc", "scen", "tables", "brief", "succ"].map(k => `.tile[data-t="${k}"]`),
+    /* Entraîner : reste tuteur, Réviser, Examen blanc, Calculs et outils (sans tables, briefing ni plongées successives) ; Quiz express caché */
+    ...["express", "tables", "brief", "succ", "diagnostic", "mistakes"].map(k => `.tile[data-t="${k}"]`),
     /* Jeux : reste Mini-jeux (4 phares) et Combats */
-    '[data-gxj="gxDay"]', '[data-gxj="gxMore"]', '.gm-tile[href="#/chasse"]', '.gm-tile[href="#/sauvetage"]', '.gm-tile[href="#/incident"]',
+    '[data-gxj="gxDay"]', '[data-gxj="gxMore"]', '.gm-tile[href="#/chasse"]', '.gm-tile[href="#/sauvetage"]', '.gm-tile[href="#/incident"]', '.gm-tile[href="#/sim"]', '.gm-tile[href="#/pc"]', '.gm-tile[href="#/scen"]', '.gm-tile[href="#/club"]',
     /* Profil : reste parcours, niveaux expliqués, sauvegarde, visite guidée */
-    ...["notes", "club", "reports", "fiches", "sources", "moniteur"].map(k => `.tile[data-t="${k}"]`),
+    ...["notes", "reports", "fiches", "sources", "moniteur"].map(k => `.tile[data-t="${k}"]`),
     /* Réglages : reste apparence, langue, profil, taille du texte, son, sauvegarde, à propos */
     "#cvd", "#mot", "#scn", "#gst", "#autord", "#hap", "#unl",
     /* Accueil : la carte « Jeux du jour » (quêtes, défis, événement) */
@@ -47,28 +47,27 @@
     return out;
   };
 
+  /* Doublons de navigation : un seul chemin vers chaque endroit (masqués dans les deux modes, jamais supprimés du DOM). */
+  const DUPS = [
+    '.section-title a[href="#/parcours"]', 'a.btn.block[href="#/parcours"]',  /* Profil : « Mon parcours » a déjà sa tuile */
+    '.tile[data-t="club"]',                                                  /* Profil : le duel est dans Jeux */
+    '.tu-mod > a.btn.ghost.sm[href^="#/lesson/"]',                           /* Progrès : le titre du cours est déjà le lien */
+    '.gx-jump [data-gxj="gxMore"]',                                          /* Jeux : « Aventures » et l'aquarium ont déjà leur place */
+    '#valider',                                                              /* Réglages : sources et signalements sont dans Profil › Support */
+    'a.linkcard[href="#/backup"]'                                            /* Réglages : Profil et l'accueil proposent la sauvegarde */
+  ];
+  const dups = v => {
+    const out = new Set(); DUPS.forEach(s => v.querySelectorAll(s).forEach(e => out.add(e)));
+    const h = v.querySelector("#gxMore"); if (h) groupFrom(h, n => n.classList.contains("section-title") && n.id !== "gxMore").forEach(e => out.add(e));
+    return out;
+  };
   const modeCard = () => {
     const s = simple();
     return `<section class="card ms-card" id="uiModeCard"><h3>${t("ms.title")}</h3>
       <div class="seg" role="group" aria-label="${t("ms.title")}"><button data-uimode="simple" aria-pressed="${s}">${t("ms.simple")}</button><button data-uimode="full" aria-pressed="${!s}">${t("ms.full")}</button></div>
       <p class="small muted" style="margin:var(--sp-3) 0 0">${t(s ? "ms.simpleS" : "ms.fullS")}</p></section>`;
   };
-  /* ---------- Repli (Complet aussi) : l'essentiel d'abord, « Voir tout » pour le reste ---------- */
-  const KEEP = ["tutor", "srs", "flash", "examfull", "sim", "calc"];
-  const foldOpen = {};
-  const foldTrain = v => {
-    v.querySelectorAll(".tiles").forEach((grid, gi) => {
-      if (grid.nextElementSibling && grid.nextElementSibling.classList.contains("ms-foldbtn")) return;
-      const extra = [...grid.querySelectorAll(".tile")].filter(x => !KEEP.includes(x.dataset.t) && !x.classList.contains("ms-hide"));
-      if (!extra.length) return;
-      extra.forEach(x => x.classList.add("ms-fold"));
-      grid.classList.toggle("ms-open", !!foldOpen[gi]);
-      const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost sm ms-foldbtn"; b.setAttribute("aria-expanded", !!foldOpen[gi]);
-      const label = () => { const o = grid.classList.contains("ms-open"); b.textContent = o ? t("ms.fewer") : t("ms.all", { n: extra.length }); b.setAttribute("aria-expanded", o); };
-      label(); b.onclick = () => { foldOpen[gi] = !grid.classList.contains("ms-open"); grid.classList.toggle("ms-open", foldOpen[gi]); label(); AA.fx.sfx.tap(); };
-      grid.insertAdjacentElement("afterend", b);
-    });
-  };
+  /* ---------- Repli (Complet) : Profil et Réglages ---------- */
   /* Profil : statistiques détaillées et pages d'aide dans des blocs repliés. */
   const foldProfile = v => {
     if (v.querySelector(".ms-stats")) return;
@@ -98,11 +97,10 @@
   const filter = () => {
     if (busy) return; const v = document.getElementById("view"); if (!v) return; busy = true;
     try {
-      const on = simple(), name = AA.router.name, want = on ? targets(v) : new Set();
+      const on = simple(), name = AA.router.name, want = on ? targets(v) : new Set(); dups(v).forEach(e => want.add(e));
       v.querySelectorAll(".ms-hide").forEach(e => { if (!want.has(e)) e.classList.remove("ms-hide"); });
       want.forEach(e => { if (!e.classList.contains("ms-hide")) e.classList.add("ms-hide"); });
       document.body.classList.toggle("ui-simple", on);
-      if (name === "train") foldTrain(v);
       if (!on && name === "profile") foldProfile(v);
       if (!on && name === "settings") foldSettings(v);
       /* Carte de bascule : en haut de Profil et de Réglages. */
@@ -110,6 +108,7 @@
         const anchor = name === "profile" ? v.querySelector("section.profile") : v.querySelector(".pagehead");
         if (anchor) { anchor.insertAdjacentHTML("afterend", modeCard()); wire(v); }
       }
+      if (name === "sauvetage" && AA.msProcsLink) AA.msProcsLink(v);
       /* Bandeau « Il y a plus » en bas des écrans réduits. */
       const more = v.querySelector(".ms-more");
       if (on && MORE_ON.includes(name) && !more) {
