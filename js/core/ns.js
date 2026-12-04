@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.53.0";
+  AA.VERSION = "2.53.1";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";

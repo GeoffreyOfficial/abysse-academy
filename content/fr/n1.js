@@ -28,7 +28,12 @@ AA.content.module({
 <tr><td>Bras tendu, poing fermé</td><td>« Danger là-bas »</td></tr>
 <tr><td>Index levé qui tourne</td><td>« Demi-tour »</td></tr>
 <tr><td>Deux index côte à côte</td><td>« Reste avec ton binôme »</td></tr>
-<tr><td>Main à plat au-dessus d’un pouce levé</td><td>« Remonte jusqu’au palier »</td></tr></table></div>
+<tr><td>Main à plat au-dessus d’un pouce levé</td><td>« Remonte jusqu’au palier »</td></tr>
+<tr><td>Bras croisés sur la poitrine, mains sur les bras</td><td>« J’ai froid »</td></tr>
+<tr><td>Index pointé vers l’oreille</td><td>« Je n’arrive pas à équilibrer l’oreille »</td></tr>
+<tr><td>Poings croisés en X</td><td>« Danger ! »</td></tr>
+<tr><td>Deux doigts en V vers les yeux</td><td>« Regarde là »</td></tr>
+<tr><td>En surface : bras levé immobile / qui s’agite</td><td>« Viens me chercher » / « À l’aide ! »</td></tr></table></div>
 <p class="small muted">Les signes peuvent varier d’un club à l’autre : fais valider les tiens par ton moniteur.</p>`,
   memo: [["Ça va", "Pouce et index en rond."], ["Pouce en haut", "On remonte (pas « ça va » !)."], ["Main sur la gorge", "Plus d’air."], ["Main qui oscille", "Ça ne va pas : montrer où."]],
   moniteur: ["Quels signes utilise-t-on au club pour « réserve » et « essoufflé » ?"],

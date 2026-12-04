@@ -63,10 +63,10 @@
     ["Main à plat, paume vers le bas, qui passe devant la gorge.", "Je n’ai plus d’air"],
     ["Main à plat qui monte et descend devant la poitrine.", "Je suis essoufflé"],
     ["Bras croisés, les mains frottent le haut des bras.", "J’ai froid"],
-    ["Index qui montre l’oreille, puis main qui oscille.", "J’ai un problème d’oreille"],
+    ["Index pointé vers l’oreille.", "Je n’arrive pas à équilibrer l’oreille"],
     ["Main à plat, paume vers le bas, qui reste immobile.", "On reste à cette profondeur"],
     ["En surface, les deux bras en arc au-dessus de la tête, mains qui se touchent.", "Tout va bien en surface"],
-    ["En surface, bras tendu qui s’agite de haut en bas.", "Détresse : venez me chercher"],
+    ["En surface, bras levé, main ouverte qui s’agite de droite à gauche.", "À l’aide ! (détresse en surface)"],
     ["De nuit, la lampe décrit un cercle lent.", "Tout va bien (de nuit)"],
     ["De nuit, la lampe s’agite vite de gauche à droite.", "Problème (de nuit)"],
     ["Main à plat, paume vers le bas, qui monte et descend doucement.", "Ralentis, détends-toi"],
@@ -82,7 +82,12 @@
     ["Les deux index tendus, côte à côte, parallèles.", "Reste avec ton binôme"],
     ["Les deux mains serrées l’une dans l’autre, doigts croisés.", "Restons en contact"],
     ["Une main à plat à l’horizontale, l’autre en poing pouce levé en dessous.", "Remonte jusqu’au palier"],
-    ["Poing fermé dont un doigt est tendu à l’horizontale.", "Palier de sécurité"]
+    ["Poing fermé dont un doigt est tendu à l’horizontale.", "Palier de sécurité"],
+    ["En surface, bras levé, main ouverte qui reste immobile.", "Viens me chercher quand tu peux"],
+    ["Un détendeur tenu d’une main, qui va et vient devant la bouche.", "Donne-moi de l’air"],
+    ["Les deux poings serrés, croisés en X devant la poitrine.", "Danger !"],
+    ["Deux doigts en V pointés vers les yeux, puis vers l’objet.", "Regarde là"],
+    ["Un doigt tapote la tempe.", "Réfléchis, souviens-toi"]
   ];
   G.signsModule = "n1-signes";
 

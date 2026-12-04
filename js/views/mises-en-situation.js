@@ -205,7 +205,7 @@
   let SG = null;
   const SG_N = 10, SG_T = 12;
   /* Dessins libres (Pbsouthwood, CC BY-SA 3.0) pour les signes qui en ont : indice du signe → image. */
-  const SGIMG = { 0: "ok", 1: "pasok", 2: "monte", 3: "descend", 4: "reserve", 5: "air", 9: "niveau", 10: "surface", 14: "slow", 15: "dontknow", 16: "pressure", 17: "bubbles", 18: "cramps", 19: "entangled", 20: "cut", 21: "danger", 22: "way", 23: "turn", 24: "buddy", 25: "hold", 26: "aps", 27: "safety" };
+  const SGIMG = { 0: "ok", 1: "pasok", 2: "monte", 3: "descend", 4: "reserve", 5: "air", 7: "cold", 8: "ear", 9: "niveau", 11: "help", 10: "surface", 14: "slow", 15: "dontknow", 16: "pressure", 17: "bubbles", 18: "cramps", 19: "entangled", 20: "cut", 21: "danger", 22: "way", 23: "turn", 24: "buddy", 25: "hold", 26: "aps", 27: "safety", 28: "fetch", 29: "giveair", 30: "dangerx", 31: "look", 32: "think" };
   const sgNew = () => { const L = C.games29.signs, order = u.shuffle(L.map((_, i) => i)).slice(0, SG_N);
     return { rounds: order.map((i, k) => { const rev = k % 3 === 2, wrong = u.shuffle(L.map((_, j) => j).filter(j => j !== i)).slice(0, 3), opts = u.shuffle([i].concat(wrong));
       return { i, rev, opts }; }), k: 0, good: 0, mist: [], phase: "ready", left: SG_T }; };
@@ -226,7 +226,7 @@
         const r = SG.rounds[SG.k], ask = r.rev ? L[r.i][1] : L[r.i][0];
         el.innerHTML = `${ui.head(t("g29.sg.t"), "jeux", `<span class="chip mono">${SG.k + 1} / ${SG_N}</span>`)}${hall()}
           <div class="bar vf-bar"><i id="sgBar" style="width:${SG.left / SG_T * 100}%"></i></div>
-          <section class="card sg-card">${!r.rev && SGIMG[r.i] ? `<img class="sg-gimg" src="${(AA.SIGNES_IMG && AA.SIGNES_IMG[SGIMG[r.i]]) || "assets/signes/" + SGIMG[r.i] + ".webp"}" width="280" height="280" alt="" decoding="async"><p class="xs muted sg-gcred">Dessin : Pbsouthwood, CC BY-SA 3.0</p>` : `<div class="sg-diver" aria-hidden="true">${AA.icon("hand")}</div>`}<p class="eyebrow">${t(r.rev ? "g29.sg.askGesture" : "g29.sg.askMeaning")}</p><p class="sg-q">${esc(ask)}</p><div id="sgFb" class="small" aria-live="polite"></div></section>
+          <section class="card sg-card">${!r.rev && SGIMG[r.i] ? `<img class="sg-gimg" src="${(AA.SIGNES_IMG && AA.SIGNES_IMG[SGIMG[r.i]]) || "assets/signes/" + SGIMG[r.i] + ".webp"}" width="280" height="280" alt="" decoding="async"><p class="xs muted sg-gcred">Dessin : ${/^(cold|ear|dangerx|look|think)$/.test(SGIMG[r.i]) ? "Thomei08" : "Pbsouthwood"}, CC BY-SA 3.0</p>` : `<div class="sg-diver" aria-hidden="true">${AA.icon("hand")}</div>`}<p class="eyebrow">${t(r.rev ? "g29.sg.askGesture" : "g29.sg.askMeaning")}</p><p class="sg-q">${esc(ask)}</p><div id="sgFb" class="small" aria-live="polite"></div></section>
           <div class="sg-opts">${r.opts.map(j => `<button class="choice g29-opt" data-j="${j}"><span>${esc(r.rev ? L[j][0] : L[j][1])}</span></button>`).join("")}</div>`;
         u.$$("[data-j]", el).forEach(b => b.onclick = () => pick(+b.dataset.j, b));
       };

@@ -927,7 +927,7 @@ AA.i18n.add("en", {
   "about.privacy": "Full privacy policy", "about.privacyOpen": "(opens your browser; the policy is in French)",
   "about.photosT": "Wildlife and plant photos",
   "about.photos1": "Photos taken from observations published on {site} by their authors, under a Creative Commons licence (CC0 or CC BY depending on the photo). They have been resized. These licences only cover the photos.",
-  "about.signsT": "Diving hand-signal drawings", "about.signs1": "Drawings by Pbsouthwood published on {site}, under the {lic} licence. They have been resized. This licence only covers these drawings.",
+  "about.signsT": "Diving hand-signal drawings", "about.signs1": "Drawings by Pbsouthwood and Thomei08 published on {site}, under the {lic} licence. They have been resized. This licence only covers these drawings.",
   "about.photosList": "Authors and licences ({n} photos)", "about.source": "source",
   "about.fontsT": "Fonts and libraries",
   "about.fonts1": "Figtree, Unbounded and JetBrains Mono fonts, under the SIL Open Font License 1.1.",

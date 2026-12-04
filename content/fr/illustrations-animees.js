@@ -12,16 +12,20 @@
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
   /* ---------- Signes de plongée : dessins libres (2.53) ----------
-     Dessins de Pbsouthwood (Wikimedia Commons, CC BY-SA 3.0 ; « Ascend to stop » en 4.0), stockés dans
+     Dessins de Pbsouthwood et Thomei08 (Wikimedia Commons, CC BY-SA 3.0 ; « Ascend to stop » en 4.0), stockés dans
      assets/signes/ pour le hors ligne : voir THIRD-PARTY.md. Ni mouvement ni dessin maison. */
   const NB = " ";
   const OFF = { ok: "OK_1", pasok: "Not_Right", monte: "Ascend", descend: "Descend", air: "Emergency_Out_of_air", reserve: "Reserve", stop: "Stop", niveau: "Level_out", surface: "OK_surface_1",
     slow: "Slow_down", dontknow: "Dont_know_1", pressure: "Pressure", bubbles: "Bubbles", cramps: "Cramps", entangled: "Entangled", cut: "Cut", danger: "Danger_there",
-    way: "Which_Way", turn: "Turn_Around", buddy: "Buddy_up", hold: "Hold_on_to_each_other", aps: "Ascend_to_stop", safety: "Safety_stop" };
+    way: "Which_Way", turn: "Turn_Around", buddy: "Buddy_up", hold: "Hold_on_to_each_other", aps: "Ascend_to_stop", safety: "Safety_stop",
+    fetch: "Fetch_surface_1", help: "Help_surface_1", giveair: "Give_me_air", ok2: "OK_surface_2",
+    dangerx: "-danger.plain.svg", look: "-look.plain.svg", ear: "-ear.plain.svg", think: "-tink.plain.svg", cold: "-cold.plain.svg" };
+  const THOMEI = { dangerx: 1, look: 1, ear: 1, think: 1, cold: 1 };
+  const cfile = id => "Dive_hand_signal" + (OFF[id][0] === "-" ? OFF[id] : "_" + OFF[id] + ".png");
   const LIC4 = { aps: 1 };
   const sgImg = id => (AA.SIGNES_IMG && AA.SIGNES_IMG[id]) || "assets/signes/" + id + ".webp";
   const card = (id, label, meaning, how, ans) => `<div class="sg-card" id="sgc-${id}" role="button" tabindex="0" aria-expanded="false"><img class="sg-photo" src="${sgImg(id)}" width="560" height="560" alt="${esc(label + " : " + meaning)}" loading="lazy" decoding="async">
-    <span class="sg-t">${esc(meaning).replace(/«\s/, "«" + NB).replace(/\s»/, NB + "»")}</span><span class="sg-more"><span class="sg-how">${esc(how)}</span><span class="sg-ans">→ ${esc(ans)}</span><span class="sg-cred">Dessin : <a href="https://commons.wikimedia.org/wiki/File:Dive_hand_signal_${OFF[id]}.png" target="_blank" rel="noopener">Pbsouthwood</a>, <a href="https://creativecommons.org/licenses/by-sa/${LIC4[id] ? "4.0" : "3.0"}/deed.fr" target="_blank" rel="noopener">CC BY-SA ${LIC4[id] ? "4.0" : "3.0"}</a>, Wikimedia Commons</span></span></div>`;
+    <span class="sg-t">${esc(meaning).replace(/«\s/, "«" + NB).replace(/\s»/, NB + "»")}</span><span class="sg-more"><span class="sg-how">${esc(how)}</span><span class="sg-ans">→ ${esc(ans)}</span><span class="sg-cred">Dessin : <a href="https://commons.wikimedia.org/wiki/File:${cfile(id)}" target="_blank" rel="noopener">${THOMEI[id] ? "Thomei08" : "Pbsouthwood"}</a>, <a href="https://creativecommons.org/licenses/by-sa/${LIC4[id] ? "4.0" : "3.0"}/deed.fr" target="_blank" rel="noopener">CC BY-SA ${LIC4[id] ? "4.0" : "3.0"}</a>, Wikimedia Commons</span></span></div>`;
   const grp = t => `<h4 class="sg-grp">${esc(t)}</h4>`;
 
   C.addDiagrams({
@@ -35,7 +39,11 @@
       ${card("niveau", "Main à plat, paume vers le bas", "« On reste ici »", "Main à plat, paume vers le bas, qui reste à l’horizontale et ne bouge presque pas : on garde cette profondeur.", "Signe « ça va »")}
       ${card("slow", "Main à plat qui monte et descend", "« Ralentis, détends-toi »", "Main à plat, paume vers le bas, qui monte et descend doucement.", "On ralentit et on respire calmement")}
       ${card("dontknow", "Haussement d’épaules", "« Je ne sais pas »", "Les deux mains ouvertes, paumes vers le haut, avec un haussement d’épaules.", "On se rapproche et on recommence autrement")}
+      ${grp("En surface")}
       ${card("surface", "Bras arqués au-dessus de la tête", "« Ça va » (en surface)", "En surface : les deux bras arqués au-dessus de la tête, mains qui se touchent (un seul bras arqué, la main sur la tête, si l’autre est occupé). Un bras qui s’agite, lui, signale une détresse.", "Le bateau te voit")}
+      ${card("ok2", "Main sur la tête", "« Ça va » (en surface, un bras)", "En surface : une main posée sur le sommet de la tête, le coude en arc. C’est la version à un seul bras du grand « ça va ».", "Le bateau te voit")}
+      ${card("fetch", "Bras levé, main ouverte", "« Viens me chercher »", "En surface : bras levé, main ouverte, qui reste immobile. Pas d’urgence : viens me chercher dès que possible.", "Le bateau vient te prendre")}
+      ${card("help", "Bras levé qui s’agite", "« À l’aide ! » (en surface)", "En surface : bras levé, main ouverte, qui s’agite largement de droite à gauche. C’est une détresse.", "Le bateau vient tout de suite")}
       ${grp("Air et problèmes")}
       ${card("air", "Main à plat qui passe devant la gorge", "« Je n’ai plus d’air »", "Main à plat, paume vers le bas, qui passe d’un côté à l’autre en travers de la gorge.", "Donner son détendeur de secours")}
       ${card("reserve", "Poing fermé sur la tête", "« Je suis sur la réserve »", "Poing fermé posé sur le sommet de la tête (pas sur la poitrine).", "On remonte, en gardant cette marge")}
@@ -45,6 +53,10 @@
       ${card("entangled", "Main à plat, doigts serrés", "« Je suis emmêlé »", "Main à plat, doigts serrés et légèrement incurvés, dos de la main visible (d’après l’image officielle).", "On s’approche, on garde son calme, on dégage sans tirer")}
       ${card("cut", "Deux doigts en ciseaux", "« Il faut couper »", "L’index et le majeur s’ouvrent et se ferment comme des ciseaux.", "On sort son coupe-fil ou son couteau")}
       ${card("danger", "Bras tendu, poing fermé", "« Danger là-bas »", "Bras tendu dans la direction du danger, poing fermé.", "On s’écarte et on prévient le guide")}
+      ${card("giveair", "Main près de la bouche", "« Donne-moi de l’air »", "Une main tient le détendeur et le fait aller et venir devant la bouche, l’autre main est levée devant la poitrine : je veux respirer sur ton détendeur de secours.", "On donne son détendeur de secours")}
+      ${card("ear", "Index vers l’oreille", "« Je n’arrive pas à équilibrer l’oreille »", "Index pointé vers l’oreille, l’autre main reste le long du corps.", "On s’arrête, on remonte un peu, on réessaie doucement")}
+      ${card("cold", "Bras croisés sur la poitrine", "« J’ai froid »", "Les bras croisés sur la poitrine, les mains qui frottent le haut des bras.", "On écourte la plongée si besoin")}
+      ${card("dangerx", "Poings croisés en X", "« Danger ! »", "Les deux poings serrés, croisés devant la poitrine en X.", "On s’arrête et on cherche d’où vient le danger")}
       ${grp("Direction et binôme")}
       ${card("way", "Pouce sur le côté qui balance", "« Quelle direction ? »", "Pouce tendu sur le côté, la main se balance de gauche à droite.", "On montre la direction à suivre")}
       ${card("turn", "Index levé qui tourne", "« Demi-tour »", "Index levé qui dessine un cercle horizontal.", "On fait demi-tour ensemble")}
@@ -52,6 +64,8 @@
       ${card("hold", "Mains serrées l’une dans l’autre", "« Restons en contact »", "Les deux mains se serrent l’une dans l’autre, doigts croisés.", "On reste en contact (courant, eau trouble)")}
       ${card("aps", "Main à plat au-dessus d’un pouce levé", "« Remonte jusqu’au palier »", "Une main à plat à l’horizontale (le palier), l’autre en poing pouce levé en dessous (on remonte).", "On remonte jusqu’au palier, puis on s’arrête")}
       ${card("safety", "Poing, un doigt tendu", "« Palier de sécurité »", "Poing fermé dont un doigt reste tendu à l’horizontale (d’après l’image officielle).", "On s’arrête au palier (profondeur et durée données au briefing)")}
+      ${card("look", "Deux doigts vers les yeux", "« Regarde là »", "Deux doigts en V pointés vers ses yeux, puis vers ce qu’on veut montrer.", "On regarde dans cette direction")}
+      ${card("think", "Index sur la tempe", "« Réfléchis, souviens-toi »", "Un doigt tapote la tempe : on demande de réfléchir ou de se rappeler.", "On prend un moment avant d’agir")}
       </div><figcaption>Les signes officiels, par thème. Touche un signe pour le voir en grand. Un signe se fait lentement, devant le masque de l’autre, et appelle toujours une réponse. Attention : sous l’eau, le pouce levé veut dire « on remonte », pas « ça va ». Les signes peuvent varier d’un club à l’autre : fais valider les tiens par ton moniteur.</figcaption></figure>`,
 
     "eq-detendeur": () => {

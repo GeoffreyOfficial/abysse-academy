@@ -59,7 +59,7 @@ la colonne « Source » permet de les revérifier.
 
 ## Dessins des signes de plongée (dossier `assets/signes/`)
 
-Dessins de Pbsouthwood publiés sur [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Dive_hand_signals)
+Dessins de Pbsouthwood et Thomei08 publiés sur [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Dive_hand_signals)
 sous licence [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr) (CC BY-SA 4.0 pour « Remonte jusqu’au palier »).
 Ils ont été redimensionnés (560 px) et convertis en WebP ; aucune autre modification.
 L'attribution s'affiche aussi sous chaque image dans l'appli. La licence est celle
@@ -90,6 +90,15 @@ des dessins (partage dans les mêmes conditions), pas du reste de l'appli.
 | « Restons en contact » | [Dive hand signal Hold on to each other.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Hold_on_to_each_other.png) | Pbsouthwood | CC BY-SA 3.0 |
 | « Remonte jusqu’au palier » | [Dive hand signal Ascend to stop.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Ascend_to_stop.png) | Pbsouthwood | CC BY-SA 4.0 |
 | « Palier de sécurité » | [Dive hand signal Safety stop.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Safety_stop.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Ça va » en surface (un bras) | [Dive hand signal OK surface 2.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_OK_surface_2.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Viens me chercher » | [Dive hand signal Fetch surface 1.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Fetch_surface_1.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « À l’aide ! » en surface | [Dive hand signal Help surface 1.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Help_surface_1.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Donne-moi de l’air » | [Dive hand signal Give me air.png](https://commons.wikimedia.org/wiki/File:Dive_hand_signal_Give_me_air.png) | Pbsouthwood | CC BY-SA 3.0 |
+| « Oreille bloquée » | [Dive hand signal-ear.plain.svg](https://commons.wikimedia.org/wiki/File:Dive_hand_signal-ear.plain.svg) | Thomei08 | CC BY-SA 3.0 |
+| « J’ai froid » | [Dive hand signal-cold.plain.svg](https://commons.wikimedia.org/wiki/File:Dive_hand_signal-cold.plain.svg) | Thomei08 | CC BY-SA 3.0 |
+| « Danger ! » | [Dive hand signal-danger.plain.svg](https://commons.wikimedia.org/wiki/File:Dive_hand_signal-danger.plain.svg) | Thomei08 | CC BY-SA 3.0 |
+| « Regarde là » | [Dive hand signal-look.plain.svg](https://commons.wikimedia.org/wiki/File:Dive_hand_signal-look.plain.svg) | Thomei08 | CC BY-SA 3.0 |
+| « Réfléchis, souviens-toi » | [Dive hand signal-tink.plain.svg](https://commons.wikimedia.org/wiki/File:Dive_hand_signal-tink.plain.svg) | Thomei08 | CC BY-SA 3.0 |
 
 ## 2. Polices de caractères (dossier `assets/fonts/`)
 

@@ -25,7 +25,12 @@ AA.content.trans("n1-signes", {
 <tr><td>Arm out, closed fist</td><td>"Danger over there"</td></tr>
 <tr><td>Raised index finger turning</td><td>"Turn around"</td></tr>
 <tr><td>Two index fingers side by side</td><td>"Stay with your buddy"</td></tr>
-<tr><td>Flat hand above a raised thumb</td><td>"Ascend to the stop"</td></tr></table></div>
+<tr><td>Flat hand above a raised thumb</td><td>"Ascend to the stop"</td></tr>
+<tr><td>Arms crossed on the chest, hands on the arms</td><td>"I'm cold"</td></tr>
+<tr><td>Index finger pointed at the ear</td><td>"I can't clear my ear"</td></tr>
+<tr><td>Fists crossed in an X</td><td>"Danger!"</td></tr>
+<tr><td>Two fingers in a V towards the eyes</td><td>"Look there"</td></tr>
+<tr><td>At the surface: raised arm still / waving</td><td>"Come and get me" / "Help!"</td></tr></table></div>
 <p class="small muted">Signals can vary from one club to another: have yours validated by your instructor.</p><h3>The signals in pictures</h3><div data-diagram="signes-anim"></div>{{situ:n1-situ-signes}}`,
   approfondir: `<h3>Signalling well</h3><p>A signal is made <b>slowly</b>, <b>in front of the other diver's mask</b>, and you wait for the answer. At night or in murky water, you light your hand with the torch. If the other diver does not answer, move closer and start again: a signal with no answer has not been understood.</p>
     <div class="callout ex"><span class="eyebrow">Example</span>Your guide signals "OK?". You are cold. You do not answer "OK" to please them: you signal "not OK", then cross your arms and shiver. They decide to cut the dive short. That is exactly what you should have done.</div>

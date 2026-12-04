@@ -148,10 +148,10 @@
     5: ["Flat hand, palm down, passing across the throat.", "I'm out of air"],
     6: ["Flat hand moving up and down in front of the chest.", "I'm out of breath"],
     7: ["Arms crossed, hands rubbing the upper arms.", "I'm cold"],
-    8: ["Index finger points at the ear, then the hand rocks.", "I have an ear problem"],
+    8: ["Index finger pointing at the ear.", "I can’t clear my ear"],
     9: ["Flat hand, palm down, held still.", "We stay at this depth"],
     10: ["At the surface, both arms arched over the head, hands touching.", "All is well at the surface"],
-    11: ["At the surface, arm stretched out and waving up and down.", "Distress: come and get me"],
+    11: ["At the surface, arm raised, open hand waving from side to side.", "Help! (distress at the surface)"],
     12: ["At night, the torch makes a slow circle.", "All is well (at night)"],
     13: ["At night, the torch waves quickly from left to right.", "Problem (at night)"],
     14: ["Flat hand, palm down, moving gently up and down.", "Slow down, relax"],
@@ -167,7 +167,12 @@
     24: ["Both index fingers extended, side by side, parallel.", "Stay with your buddy"],
     25: ["Both hands clasped together, fingers interlaced.", "Let's stay in contact"],
     26: ["One hand flat and horizontal, the other a fist with the thumb up beneath it.", "Ascend to the stop"],
-    27: ["Closed fist with one finger extended horizontally.", "Safety stop"]
+    27: ["Closed fist with one finger extended horizontally.", "Safety stop"],
+    28: ["At the surface, arm raised, open hand held still.", "Come and get me when you can"],
+    29: ["A regulator held in one hand, moving back and forth in front of the mouth.", "Give me air"],
+    30: ["Both fists clenched, crossed in an X in front of the chest.", "Danger!"],
+    31: ["Two fingers in a V pointed at the eyes, then at the object.", "Look there"],
+    32: ["A finger taps the temple.", "Think, remember"]
   };
-  if (G.signs && G.signs.length === 28) for (const i in sg) G.signs[i] = sg[i];
+  if (G.signs && G.signs.length === 33) for (const i in sg) G.signs[i] = sg[i];
 })();

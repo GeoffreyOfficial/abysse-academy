@@ -924,7 +924,7 @@ AA.i18n.add("fr", {
   "about.privacy": "Politique de confidentialité complète", "about.privacyOpen": "(ouvre ton navigateur)",
   "about.photosT": "Photos de faune et de flore",
   "about.photos1": "Photos tirées d’observations publiées sur {site} par leurs auteurs, sous licence Creative Commons (CC0 ou CC BY selon la photo). Elles ont été redimensionnées. Ces licences ne concernent que les photos.",
-  "about.signsT": "Dessins des signes de plongée", "about.signs1": "Dessins de Pbsouthwood publiés sur {site}, sous licence {lic}. Ils ont été redimensionnés. Cette licence ne concerne que ces dessins.",
+  "about.signsT": "Dessins des signes de plongée", "about.signs1": "Dessins de Pbsouthwood et Thomei08 publiés sur {site}, sous licence {lic}. Ils ont été redimensionnés. Cette licence ne concerne que ces dessins.",
   "about.photosList": "Auteurs et licences ({n} photos)", "about.source": "source",
   "about.fontsT": "Polices et bibliothèques",
   "about.fonts1": "Polices Figtree, Unbounded et JetBrains Mono, sous licence SIL Open Font License 1.1.",
