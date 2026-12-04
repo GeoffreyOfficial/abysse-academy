@@ -400,7 +400,7 @@
       </div>`;
     u.$("#qclose").onclick = () => AA.ui.confirm(t("quiz.quitQ"), t("quiz.quitYes"), () => { clearInterval(c.timer); AA.router.go(c.back || "home"); }, c.answers.length === 0);
     const rv = u.$("#revcours"); if (rv) rv.onclick = () => Q.review(q.m);
-    const rp = u.$("#qrep"); if (rp) rp.onclick = () => AA.report({ type: "question", q });
+    const rp = u.$("#qrep"); if (rp) rp.onclick = () => AA.report({ type: "question", q, mode: c.mode, given: it.typed != null ? it.typed : it.seq ? it.seq.join(" → ") : it.sel && q.opts ? it.sel.map(i => q.opts[i]).join(" + ") : c.picked === -1 ? "(ne sait pas)" : q.c[c.picked] });
     const qx = u.$("#qexp"); if (qx) qx.onclick = () => AA.explainMe(q, c.picked < 0 ? null : c.picked);
     if (AA.oral && AA.oral.quizHook && c.mode !== "duel") try { AA.oral.quizHook(q, answered, okNow); } catch (e) {}
     u.$$(".choice[data-ci]", el).forEach(b => {

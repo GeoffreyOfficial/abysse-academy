@@ -476,6 +476,7 @@ AA.i18n.add("en", {
   "rep.export": "Export the file", "rep.copy": "Copy or share", "rep.open": "Open the lesson", "rep.del": "Delete", "rep.clear": "Erase all",
   "rep.clearQ": "Erase all your reports? (do it after sending them)", "rep.noneT": "No reports", "rep.noneS": "Tap “Report” on a lesson or under a question’s correction.",
   "rep.n": "{n} waiting to be sent", "rep.tileS": "A mistake? Tell us",
+  "rep.why": "Why? Pick one with a tap.", "rep.k.hard": "Too complicated", "rep.k.disputed": "Debatable answer", "rep.k.other": "Other", "rep.okQ": "Saved on your phone. You can send it now so it can be fixed.", "rep.sendNow": "Send now", "rep.later": "Later", "rep.sendN": "Send ({n})", "rep.sentOk": "Sent, thank you!", "rep.copiedOk": "Copied: paste it in a message to send it.", "rep.mailOpened": "Your email app is opening.", "rep.mailCopied": "Email ready, and text copied just in case.", "rep.st.new": "To send", "rep.st.sent": "Sent", "rep.st.fixed": "Fixed in {v}",
   /* Sources */
   "src.title": "Sources for this lesson", "src.page": "Sources and reliability", "src.tileS": "Where the lessons come from",
   "src.note": "General references: always check the current version. In doubt? Tap “Report”.",

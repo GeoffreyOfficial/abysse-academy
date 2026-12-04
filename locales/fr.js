@@ -473,6 +473,7 @@ AA.i18n.add("fr", {
   "rep.export": "Exporter le fichier", "rep.copy": "Copier ou partager", "rep.open": "Ouvrir le cours", "rep.del": "Supprimer", "rep.clear": "Tout effacer",
   "rep.clearQ": "Effacer tous tes signalements ? (fais-le après les avoir envoyés)", "rep.noneT": "Aucun signalement", "rep.noneS": "Touche « Signaler » sur un cours ou sous la correction d’une question.",
   "rep.n": "{n} en attente d’envoi", "rep.tileS": "Une erreur ? Dis-le",
+  "rep.why": "Pourquoi ? Choisis en un toucher.", "rep.k.hard": "Trop compliqué", "rep.k.disputed": "Réponse discutable", "rep.k.other": "Autre", "rep.okQ": "Enregistré sur ton téléphone. Tu peux l’envoyer maintenant pour qu’on le corrige.", "rep.sendNow": "Envoyer maintenant", "rep.later": "Plus tard", "rep.sendN": "Envoyer ({n})", "rep.sentOk": "Envoyé, merci !", "rep.copiedOk": "Copié : colle-le dans un message pour l’envoyer.", "rep.mailOpened": "Ton application e-mail s’ouvre.", "rep.mailCopied": "E-mail prêt, et texte copié au cas où.", "rep.st.new": "À envoyer", "rep.st.sent": "Envoyé", "rep.st.fixed": "Corrigé en {v}",
   /* Sources */
   "src.title": "Sources de ce cours", "src.page": "Sources et fiabilité", "src.tileS": "D’où viennent les cours",
   "src.note": "Références générales : vérifie toujours la version en vigueur. Un doute ? Touche « Signaler ».",
