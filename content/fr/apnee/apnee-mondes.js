@@ -41,6 +41,7 @@
     ["CWT", "\\bCWT\\b", "Poids constant (Constant Weight)", "Une descente le long d’une ligne avec palmes, sans changer de lest en route : la discipline de profondeur la plus courante."],
     ["BTT", "\\bBTT\\b", "Blow, Tap, Talk (souffler, tapoter, parler)", "Les trois gestes pour réveiller un apnéiste qui a perdu connaissance : souffler sur son visage, tapoter ses joues, lui parler fort."],
     ["DNF", "\\bDNF\\b", "Dynamique sans palmes (Dynamic No Fins)", "Une distance parcourue sous l’eau en piscine, sans palmes : l’effort est plus intense qu’avec palmes."],
+    ["CNF", "\\bCNF\\b", "Poids constant sans palmes (Constant No Fins)", "Une descente et une remontée en profondeur sans palmes, uniquement à la force des bras et des jambes."],
     ["FIM", "\\bFIM\\b", "Immersion libre (Free Immersion)", "Une descente et une remontée en se tirant sur la ligne, sans palmes."]
   ]);
   C.siglesOk = (C.siglesOk || []).concat(["MEF", "MEF1", "MEF2", "VRAI", "ET"]);

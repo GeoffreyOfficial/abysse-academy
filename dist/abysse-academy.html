@@ -13976,7 +13976,7 @@ AA.content.over("procs", {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.57.2";
+  AA.VERSION = "2.57.3";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -49527,6 +49527,7 @@ ${chk("Le choix des techniques d’équilibrage enseignées (Valsalva, Frenzel, 
     ["CWT", "\\bCWT\\b", "Poids constant (Constant Weight)", "Une descente le long d’une ligne avec palmes, sans changer de lest en route : la discipline de profondeur la plus courante."],
     ["BTT", "\\bBTT\\b", "Blow, Tap, Talk (souffler, tapoter, parler)", "Les trois gestes pour réveiller un apnéiste qui a perdu connaissance : souffler sur son visage, tapoter ses joues, lui parler fort."],
     ["DNF", "\\bDNF\\b", "Dynamique sans palmes (Dynamic No Fins)", "Une distance parcourue sous l’eau en piscine, sans palmes : l’effort est plus intense qu’avec palmes."],
+    ["CNF", "\\bCNF\\b", "Poids constant sans palmes (Constant No Fins)", "Une descente et une remontée en profondeur sans palmes, uniquement à la force des bras et des jambes."],
     ["FIM", "\\bFIM\\b", "Immersion libre (Free Immersion)", "Une descente et une remontée en se tirant sur la ligne, sans palmes."]
   ]);
   C.siglesOk = (C.siglesOk || []).concat(["MEF", "MEF1", "MEF2", "VRAI", "ET"]);
@@ -51582,6 +51583,106 @@ ${ex("Exemple", "Pierre vient de faire une plongée bouteille à 25 m. Il veut e
     Y("ap-vivant-milieu", ["ap-vivant", "ap-milieu"], "Quel geste protège à la fois l’apnéiste et l’herbier ?", ["Rester neutre au-dessus du fond sans le toucher", "S’appuyer sur le fond pour souffler un peu", "Poser le lest sur l’herbier en descendant", "Poursuivre un poisson pour le regarder"], "Un bon lestage évite de racler le fond et d’être blessé par oursins ou rascasses."),
     Y("ap-disciplines-signes", ["ap-disciplines", "ap-signes"], "Quel est le rôle commun du signe OK et du protocole de surface ?", ["Détecter vite une LMC ou une syncope", "Chronométrer l’apnée de chaque binôme", "Choisir la discipline de la séance", "Remplacer la surveillance du binôme"], "Le signe clair et la parole montrent que l’apnéiste va bien.")
   ]);
+})();
+
+/* content/fr/apnee/apnee-renfort.js */
+/* Abysse Academy 2.57.3 · APNÉE · renfort des cours les plus courts : mécanismes, exemples chiffrés, erreurs fréquentes,
+   2 questions difficiles ajoutées à chaque cours (identifiants nouveaux, rien n'est réordonné).
+   Contenu issu de sources publiques : À FAIRE VALIDER par un moniteur d'apnée. */
+(function () {
+  "use strict";
+  const C = AA.content; if (!C.extend) return;
+  const G = id => `<figure data-diagram="${id}"></figure>`;
+  const ex = (t, h) => `<div class="callout ex"><span class="eyebrow">${t}</span>${h}</div>`;
+  const err = l => `<h3>Erreurs fréquentes</h3><ul>${l.map(x => `<li>${x}</li>`).join("")}</ul>`;
+  const Q = (q, ok, bad, e) => ({ q, c: [ok, ...bad], a: 0, e, lvl: 3 });
+  const X = {
+    "ap-mental": [`<h3>Le stress consomme de l’oxygène</h3>
+<p>Un cœur qui s’emballe et des muscles tendus <b>consomment plus d’oxygène</b> : une apnée tranquille de 2 min peut devenir limite en 1 min si l’on est crispé. La relaxation n’est donc pas un confort, c’est de la <b>sécurité</b>.</p>
+${ex("Exemple", "Nina arrive en retard, pressée. Sa première apnée est courte et pénible. Elle prend 5 minutes de respiration calme, relâche la nuque et la mâchoire : la suivante dure presque deux fois plus, avec moins de contractions.")}
+<h3>Une routine qui rassure</h3>
+<p>Une routine identique avant chaque apnée (ventilation, relâchement, visualisation du trajet, signe au binôme) donne des repères et diminue l’anxiété. La peur du fond sombre ou de la descente se travaille <b>par petits pas</b>, avec le binôme.</p>${err(["Se forcer à plonger malgré une peur forte.", "Cacher son stress au binôme.", "Visualiser seulement la performance et oublier la sécurité."])}`,
+      [Q("Pourquoi une apnée crispée est-elle plus courte qu’une apnée détendue ?", "Le stress et la tension musculaire consomment plus d’oxygène", ["La crispation fait remonter le lest", "La détente augmente le volume des poumons", "Le stress supprime les contractions"], "Un corps tendu brûle plus d’oxygène : la détente allonge la durée en sécurité."),
+       Q("Que fait-on face à une peur forte avant une descente ?", "On progresse par petits pas et on en parle au binôme", ["On plonge plus vite pour la dépasser", "On la cache pour ne pas inquiéter le groupe", "On augmente le lestage de la ceinture"], "La peur se travaille avec progressivité et communication, jamais en s’y forçant.")]],
+    "ap-frenzel": [`<h3>Pourquoi un air si limité ?</h3>
+<p>À 20 m, la pression est de 3 bar : un poumon de 6 L ne contient plus que <b>2 L</b> d’air utilisable. Le Valsalva, qui comprime l’air du thorax, devient inefficace. Le Frenzel déplace seulement <b>l’air de la bouche et du nez</b>, qu’il suffit de renouveler à chaque équilibrage.</p>
+${ex("Exemple", "Sacha descend à 15 m : équilibrage à 1 m, 2 m, 3 m, 5 m, 8 m, 11 m, 15 m. Plus il descend, plus l’équilibrage devient fréquent au début, car l’oreille se ferme vite près de la surface.")}${err(["Attendre d’avoir mal pour équilibrer.", "Forcer en pinçant le nez très fort.", "Équilibrer en position inclinée avec la tête vers le bas sans s’être entraîné."])}`,
+      [Q("Pourquoi le Frenzel est-il utile à 20 m ?", "Il n’utilise que l’air de la bouche, quand les poumons sont comprimés", ["Il remplit les poumons de nouveau d’air", "Il supprime la pression sur le tympan", "Il remplace la descente en canard"], "À 20 m, le Valsalva demande trop d’air ; le Frenzel utilise l’air de la bouche."),
+       Q("Quand équilibre-t-on le plus souvent pendant la descente ?", "Au début, car la pression varie le plus près de la surface", ["À la fin, car la profondeur est maximale", "Seulement en cas de douleur forte", "Uniquement quand le masque se plaque"], "La pression relative change le plus dans les premiers mètres : on équilibre tôt et souvent.")]],
+    "ap-froid": [`<h3>Le froid raccourcit l’apnée de deux façons</h3>
+<p>Le corps qui a froid <b>frissonne</b> et consomme plus d’oxygène ; les vaisseaux de la peau se resserrent. Une eau à 16 °C peut diminuer sensiblement la durée d’apnée, même chez un apnéiste entraîné.</p>
+${ex("Exemple", "En eau à 28 °C, Marc tient une statique de 3 min. En eau à 16 °C sans combinaison épaisse, il stoppe à 2 min avec des frissons. Avec 5 mm, il retrouve presque son temps.")}
+<h3>Une combinaison change le lestage</h3>
+<p>Le néoprène flotte : <b>plus la combinaison est épaisse, plus on ajoute de lest</b>. En profondeur, le néoprène s’écrase et perd de la flottabilité, ce qui demande de vérifier le lestage à 10 m.</p>${err(["Rester dans l’eau en frissonnant par bravade.", "Oublier de réchauffer après la séance (boisson chaude, vêtements secs).", "Garder la même ceinture en changeant de combinaison."])}`,
+      [Q("Pourquoi une combinaison plus épaisse demande-t-elle plus de lest ?", "Le néoprène flotte davantage en surface", ["Le néoprène alourdit l’eau autour de soi", "L’eau froide fait couler le néoprène", "La ceinture s’allège avec la chaleur"], "Plus de néoprène donne plus de flottabilité à compenser."),
+       Q("Que fait-on après une séance en eau froide ?", "On se réchauffe : vêtements secs et boisson chaude", ["On reste mouillé pour se sécher à l’air", "On enchaîne une apnée de plus en statique", "On retire la combinaison et on attend dehors"], "Se réchauffer vite limite l’hypothermie après la séance.")]],
+    "ap-signes": [`<h3>Un signe ambigu est un danger</h3>
+<p>Un signe doit être <b>volontaire, lent et lisible</b> à distance. Le signe OK fait avec la main près du visage, puis la parole « je vais bien », valident une sortie propre. Un geste incomplet est considéré comme <b>pas OK</b> et déclenche l’aide du binôme.</p>
+${ex("Exemple", "En remontant, Léo lève un pouce trop vite et sa tête retombe. Son binôme interprète « pas OK » et le soutient aussitôt : c’est la bonne lecture.")}${err(["Faire le signe OK par habitude, sans y penser.", "Rire à la place d’un signe clair.", "Lâcher la bouée avant d’avoir vu le signe."])}`,
+      [Q("Quelle est la bonne lecture d’un signe OK incomplet ?", "Un « pas OK » : le binôme intervient", ["Un OK acceptable en fin de séance", "Un message de fatigue sans gravité", "Un signe de départ pour la suivante"], "Dans le doute, on aide : un signe doit être complet et volontaire."),
+       Q("Pourquoi associe-t-on parole et signe en sortie d’apnée ?", "Pour confirmer que l’apnéiste est conscient et cohérent", ["Pour vérifier le lest de la ceinture", "Pour appeler le bateau à la bouée", "Pour annoncer la profondeur atteinte"], "La parole s’ajoute au signe : conscience et cohérence sont vérifiées.")]],
+    "ap-sante": [`<h3>Pourquoi la forme du jour compte</h3>
+<p>Un rhume, une fatigue, un repas lourd ou une consommation d’alcool la veille <b>changent la tolérance</b>. Le sang qui circule mal, une oreille fermée ou une digestion difficile rendent l’apnée plus pénible et moins sûre.</p>
+${ex("Exemple", "Clara a un nez bouché. Elle sait qu’elle n’équilibrera pas correctement : elle renonce à la séance en mer et fait seulement quelques longueurs de piscine sans profondeur.")}${err(["Plonger avec un nez bouché sous décongestionnant.", "Prendre un repas copieux juste avant.", "Boire de l’alcool la veille d’une séance profonde."])}`,
+      [Q("Pourquoi renonce-t-on à descendre avec un nez bouché ?", "L’équilibrage échoue et expose à un barotraumatisme", ["Le nez bouché allège le lest", "Le nez bouché supprime les contractions", "L’eau froide dégage les sinus"], "Sans équilibrage, les oreilles et les sinus subissent la pression."),
+       Q("Quel repas convient avant une séance ?", "Un repas léger, pris quelques heures avant", ["Un repas copieux juste avant l’eau", "Aucune hydratation de la journée", "Une boisson alcoolisée pour se détendre"], "Léger et anticipé : la digestion ne doit pas gêner la séance.")]],
+    "ap-eau-libre": [`<h3>Des repères avant de partir</h3>
+<p>En eau libre, il n’y a plus de mur ni de lignes de bassin. On choisit des <b>repères fixes</b> sur la côte, on regarde le courant avant de se mettre à l’eau, et on prévoit un <b>point de sortie</b> en cas de fatigue.</p>
+${ex("Exemple", "Avant la séance, Inès relève un phare et un rocher blanc : en nageant, elle vérifie qu’elle ne dérive pas. Au retour, elle sait où se trouve la sortie la plus proche.")}${err(["Partir loin sans repère ni binôme.", "Se mettre à l’eau sans avoir regardé le courant.", "Négliger la fatigue en rentrant face au courant."])}`,
+      [Q("Pourquoi relève-t-on des repères fixes sur la côte ?", "Pour détecter une dérive et rejoindre la sortie", ["Pour mesurer la profondeur au fond", "Pour remplacer la bouée", "Pour éviter de regarder le courant"], "Des repères fixes montrent que le courant fait dériver."),
+       Q("Que fait-on si la fatigue apparaît loin du bord ?", "On se signale, on s’appuie sur la bouée et on rentre avec le binôme", ["On accélère pour finir plus vite", "On quitte le binôme pour gagner du temps", "On plonge pour retrouver de l’énergie"], "La fatigue se gère avec le binôme et la bouée, pas en forçant.")]],
+    "ap-secours-a1": [`<h3>D’abord se protéger</h3>
+<p>Secourir à la surface suppose de <b>ne pas devenir une deuxième victime</b> : on s’approche avec la bouée entre soi et le binôme, on appelle de l’aide, on garde la tête de la victime hors de l’eau.</p>
+${G("ap-secours")}
+${ex("Exemple", "Un binôme tousse et panique à 30 m du bord. Rémi lui tend la bouée, l’appelle calmement, le ramène vers la ligne et alerte le responsable.")}${err(["Se jeter à l’eau sans bouée ni appel à l’aide.", "Laisser la victime seule pour chercher de l’aide.", "Tirer la victime par la tête ou le cou."])}`,
+      [Q("Comment s’approche-t-on d’un binôme qui panique ?", "Avec la bouée entre soi et lui, en appelant l’aide", ["Directement, en l’attrapant par la tête", "Par-dessous, en plongeant sous lui", "En criant d’une grande distance"], "La bouée protège le sauveteur ; on appelle l’aide sans se mettre en danger."),
+       Q("Pourquoi ne laisse-t-on pas la victime seule pour chercher de l’aide ?", "Elle peut perdre connaissance et couler", ["Elle risque de dériver vers la côte", "Elle va s’occuper de son matériel", "Elle perd le signe OK du binôme"], "Quelqu’un reste toujours auprès d’elle ; on alerte sans la lâcher.")]],
+    "ap-mouthfill": [`<h3>Un air « mis en réserve »</h3>
+<p>À grande profondeur, le volume de l’air des poumons est trop faible. Le <b>mouthfill</b> consiste à <b>garder dans la bouche une réserve d’air</b> prise plus haut, que l’on envoie vers les oreilles quand les poumons ne suffisent plus. Il demande un apprentissage guidé.</p>
+${ex("Exemple", "Vers 30 m, Yann prend un dernier équilibrage classique, ferme sa glotte et garde la bouche remplie. À 40 m, il utilise cette réserve pour équilibrer sans toucher à l’air des poumons.")}${err(["Essayer le mouthfill seul, sans encadrement.", "Équilibrer trop tard, une fois la douleur installée.", "Perdre la réserve en toussant ou en parlant."])}`,
+      [Q("Que contient la « réserve » du mouthfill ?", "De l’air gardé dans la bouche et envoyé vers les oreilles", ["De l’air gardé dans le masque à la place du nez", "De l’eau salée stockée pour le lest", "Du CO₂ pour retarder la contraction"], "Le mouthfill sert à équilibrer quand les poumons n’ont plus assez d’air."),
+       Q("Qui encadre l’apprentissage du mouthfill ?", "Un moniteur d’apnée, avec progression et sécurité", ["Un camarade sans formation ni surveillance", "Un apnéiste seul en eau libre", "Un plongeur en bouteille à la place"], "Technique avancée : on apprend avec un encadrant.")]],
+    "ap-secu-profonde": [`<h3>Des rôles précis</h3>
+<p>Une séance profonde repose sur <b>trois rôles clairs</b> : l’apnéiste, le sécurité en surface (qui surveille la ligne et le temps) et, selon le cas, un sécurité en profondeur. Chacun connaît les signaux et le <b>retard maximal toléré</b> avant d’intervenir.</p>
+${G("ap-plan")}
+${ex("Exemple", "Le plan prévoit une apnée de 2 min 30 à 35 m. À 3 min, l’apnéiste n’est pas revenu : le sécurité en profondeur descend sans attendre et le sécurité en surface prépare l’alerte.")}${err(["Improviser les rôles sur place.", "Attendre longtemps avant d’intervenir.", "Plonger avec un sécurité qui n’a jamais entraîné la remontée."])}`,
+      [Q("Que fait-on si l’apnéiste dépasse le retard prévu ?", "Le sécurité intervient selon le plan, sans attendre", ["On attend dix minutes pour voir", "On retire la ligne pour ne pas l’emmêler", "On annonce le résultat à son retour"], "Le retard maximal est fixé d’avance : on agit dès qu’il est atteint."),
+       Q("Pourquoi définit-on les rôles avant la séance ?", "Pour que chacun sache quoi faire en cas d’incident", ["Pour répartir le matériel équitablement", "Pour choisir la discipline du jour", "Pour déterminer le vainqueur"], "Un incident ne laisse pas le temps d’improviser.")]]
+  };
+  for (const id in X) C.extend(id, { approfondir: X[id][0], quiz: X[id][1] });
+})();
+
+/* content/fr/apnee/apnee-revision.js */
+/* Abysse Academy 2.57.3 · APNÉE · relecture : les questions qui en doublonnaient une autre (même idée, même savoir) sont remplacées
+   sur place par des questions distinctes et plus difficiles (calculs, scénarios). Les identifiants ne changent pas.
+   Contenu issu de sources publiques : À FAIRE VALIDER par un moniteur d'apnée. */
+(function () {
+  "use strict";
+  const C = AA.content;
+  const R = [
+    ["ap-disciplines", 0, "Quelle discipline de profondeur se pratique sans palmes ?", ["CNF", "CWT", "DYN", "STA"], "CNF = poids constant sans palmes ; CWT avec palmes ; DYN et STA ne sont pas des disciplines de profondeur.", 2],
+    ["ap-sta", 0, "Pendant une statique, à quoi correspondent les premières contractions ?", ["Au CO₂ qui s’accumule dans le sang", "À un manque d’oxygène déjà critique", "À un froid musculaire soudain", "À une erreur de lestage de la ceinture"], "Les contractions signalent le CO₂, bien avant le manque d’oxygène réel.", 2],
+    ["ap-pression", 7, "À quelle profondeur la pression absolue est-elle le double de celle de 10 m ?", ["À 30 m (4 bar contre 2 bar)", "À 20 m (3 bar contre 2 bar)", "À 40 m (5 bar contre 2 bar)", "À 15 m (2,5 bar contre 2 bar)"], "À 10 m : 2 bar ; à 30 m : 4 bar, soit le double.", 3],
+    ["ap-profondeur", 0, "En passant de 10 m (2 bar) à 40 m (5 bar), de combien le volume des poumons diminue-t-il ?", ["Il est divisé par 2,5", "Il est divisé par 4", "Il est divisé par 2", "Il est divisé par 5"], "Mariotte : V × P constant, donc 5 ÷ 2 = 2,5.", 3],
+    ["ap-profondeur", 1, "Pourquoi le volume des poumons change-t-il le plus dans les premiers mètres ?", ["De 1 à 2 bar, il est divisé par 2 ; de 4 à 5 bar, d’un cinquième seulement", "Parce que l’eau est plus chaude près de la surface", "Parce que les poumons durcissent en profondeur", "Parce que le lest allège vite en surface"], "La variation relative de pression est la plus forte près de la surface.", 3],
+    ["ap-profondeur", 3, "Qu’est-ce qui augmente le plus le risque d’accident de décompression en apnée profonde ?", ["Enchaîner les apnées profondes avec de courts intervalles de surface", "Plonger après un repas léger et de l’eau", "Respirer lentement avant chaque apnée", "Faire une seule apnée avec un long repos"], "Chaque apnée profonde charge un peu d’azote ; sans repos, il s’accumule.", 2],
+    ["ap-bouteille", 1, "Après cinq apnées à 30 m avec 1 min de repos, un apnéiste a des vertiges à la sortie. Que fait-on ?", ["Oxygène, alerte, surveillance, aucune nouvelle apnée", "On le fait replonger pour compenser", "On le laisse marcher seul pour se réchauffer", "On attend sans surveillance qu’il se repose"], "Des vertiges après des apnées répétées évoquent un accident de décompression : oxygène et secours.", 3],
+    ["ap-entrainement", 6, "Que fait-on si l’envie de respirer devient insupportable en cours de table CO₂ ?", ["On arrête la série et on récupère, sans forcer", "On force la série pour finir la table", "On raccourcit le repos suivant pour rattraper", "On passe à une table O₂ aussitôt"], "On s’entraîne pour progresser, jamais pour souffrir : on stoppe et on récupère.", 2],
+    ["ap-barotraumas", 8, "Après une descente à 15 m, un apnéiste tousse et crache un peu de sang rosé. Que suspecte-t-on ?", ["Un barotraumatisme pulmonaire : arrêt, oxygène, alerte", "Un simple froid sans conséquence", "Une déshydratation légère à surveiller", "Une irritation du masque sans gravité"], "Toux et sang rosé après une descente imposent d’arrêter et d’alerter.", 3],
+    ["ap-reglement", 1, "Pourquoi la bouée ne suffit-elle pas à protéger un apnéiste en mer ?", ["Elle signale sa présence mais ne remplace pas la surveillance", "Elle est trop lourde pour rester en surface", "Elle ne se voit jamais depuis un bateau", "Elle remplace le lest pendant la descente"], "Une bouée alerte les bateaux ; la sécurité dépend d’un équipier attentif.", 2],
+    ["ap-ligne", 0, "Pourquoi la ligne reste-t-elle tendue et fixée à une bouée ?", ["Elle guide la descente et la remontée et marque la zone", "Elle sert à tracter les bateaux voisins", "Elle remplace la ceinture de lest du plongeur", "Elle permet de respirer sous l’eau en secours"], "Une ligne tendue donne un repère visuel et une ancre de sécurité.", 2],
+    ["ap-bouteille", 0, "Une apnéiste a fait 40 min de bouteille à 20 m le matin. Que conseille-t-on pour l’après-midi ?", ["Un long délai ou des apnées légères, avec l’avis du responsable", "Une apnée profonde dès qu’elle a déjeuné", "Un enchaînement d’apnées à 30 m sans repos", "Rien de particulier, l’azote s’élimine en 5 min"], "L’azote dissous se prolonge : on attend davantage et on reste prudent.", 3],
+    ["ap-prepa", 0, "Après une apnée de 1 min 30, quel repos minimal vise-t-on avant la suivante ?", ["3 minutes", "45 secondes", "1 minute", "1 min 30 environ"], "Au moins deux fois la durée de l’apnée : 2 × 1 min 30 = 3 min.", 2],
+    ["ap-reglement", 5, "Pourquoi donne-t-on la position en premier dans une alerte en mer ?", ["Sans lieu, les secours ne peuvent pas partir, même si le reste est exact", "Parce que le CROSS ne demande rien d’autre", "Parce que l’état de la victime n’a aucune importance", "Parce que la VHF coupe après dix secondes"], "Position d’abord : c’est l’information qui déclenche les moyens.", 2],
+    ["ap-binome", 5, "Pourquoi le binôme reste-t-il près de l’apnéiste pendant le protocole de surface ?", ["Les syncopes surviennent surtout juste après le retour en surface", "Il doit vérifier que le lest est bien fermé", "Il doit chronométrer l’apnée suivante", "Il doit ranger la ligne avant tout"], "La fin de remontée et le début du protocole sont les moments les plus à risque.", 2],
+    ["ap-profondeur", 2, "Pourquoi la narcose est-elle plus rare en apnée qu’en bouteille ?", ["On n’inspire pas d’air comprimé en profondeur : l’azote reste faible", "Parce que l’apnée se fait toujours plus près de la surface", "Parce que l’eau froide supprime la narcose", "Parce que le masque filtre l’azote de l’air"], "Les poumons ne reçoivent pas d’air à la pression ambiante : l’azote absorbé reste limité.", 3],
+    ["ap-profondeur", 5, "Pourquoi le blood shift limite-t-il l’écrasement des poumons en profondeur ?", ["Le sang remplit les vaisseaux du thorax et compense la baisse de volume", "Il retire l’air des poumons par la bouche", "Il chauffe les poumons pour les dilater", "Il remonte le sang vers les jambes"], "Le sang envahit les vaisseaux thoraciques : le thorax est mieux protégé.", 3],
+    ["ap-gaz", 2, "Pourquoi un apnéiste qui hyperventile peut-il s’évanouir sans contraction préalable ?", ["Le CO₂ bas retarde l’alarme alors que l’oxygène baisse", "Le CO₂ monte trop vite dans le sang", "L’oxygène devient toxique en surface", "Le cœur s’arrête en cas d’inspiration lente"], "Sans alarme CO₂, l’oxygène chute jusqu’à la perte de connaissance.", 3],
+    ["ap-sante", 3, "Pourquoi une nuit très courte justifie-t-elle de réduire la séance ?", ["La marge de sécurité diminue avec la fatigue", "La mer est toujours plus froide le matin", "Le lest pèse plus après une mauvaise nuit", "Le certificat médical devient caduc"], "La fatigue réduit la tolérance et la vigilance : on garde de la marge.", 2],
+    ["ap-froid", 3, "Quel signe annonce une hypothermie qui s’installe ?", ["Des frissons intenses puis une perte de coordination", "Une sensation de grande chaleur soudaine", "Une envie de respirer plus tardive", "Une meilleure flottabilité au repos"], "Frissons forts puis maladresse : on sort, on se couvre, on se réchauffe.", 2],
+    ["ap-materiel", 4, "Pourquoi un masque à faible volume aide-t-il à équilibrer en profondeur ?", ["Il demande moins d’air à envoyer par le nez", "Il filtre mieux l’eau salée", "Il fait remonter plus vite", "Il remplace les palmes"], "Moins de volume d’air à compenser, donc moins de pression à équilibrer.", 2]
+  ];
+  R.forEach(([m, i, q, c, e, lvl]) => { const mod = C.byId[m]; if (!mod || !mod.quiz[i]) return; Object.assign(mod.quiz[i], { q, c, a: 0, e, lvl }); delete mod.quiz[i].mods; });
 })();
 
 /* content/fr/apnee/apnee-audit.js */
