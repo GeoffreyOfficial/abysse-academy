@@ -20,6 +20,8 @@ const shape = o => JSON.stringify(o, (k, v) => (typeof v === "string" ? 0 : Arra
 const frK = {}; for (const k in KINDS) frK[k] = KL(k).map(x => ({ id: x.id, shape: shape(x), s: strs(x).join(" ¦ ") }));
 const before = new Set(C.modules.filter(m => m.tr).map(m => m.id));
 AA.i18n.lang = LANG; C.translating = true;
+/* Questions ajoutées en fin de quiz après la traduction : elles restent en français jusqu'à leur traduction (pas un écart). */
+const nQ = {}; const trans0 = C.trans; C.trans = (id, x) => { if (x && x.quiz) nQ[id] = Math.max(nQ[id] || 0, x.quiz.length); return trans0(id, x); };
 for (const f of (sb.F.lang[LANG] || [])) run(f);
 let fails = 0, n = 0; const bad = (id, w) => { fails++; console.error(`  ✗ ${id} : ${w}`); };
 for (const m of C.modules) if (m.tr && !before.has(m.id)) {
@@ -35,7 +37,7 @@ for (const m of C.modules) if (m.tr && !before.has(m.id)) {
   m.quiz.forEach((q, i) => { const o = f.quiz[i]; if (!o) return;
     if (q.a !== o.a) bad(m.id, `Q${i} : bonne réponse modifiée`);
     if (q.c.length !== o.c.length) bad(m.id, `Q${i} : nombre de choix différent`);
-    if (q.q === o.q && !/^[\d\W]+$/.test(q.q)) bad(m.id, `Q${i} : énoncé non traduit`);
+    if (q.q === o.q && i < (nQ[m.id] || 0) && !/^[\d\W]+$/.test(q.q)) bad(m.id, `Q${i} : énoncé non traduit`);
     if (nums(q.q + " ¦ " + q.c.join(" ¦ ")) !== nums(o.q + " ¦ " + o.c.join(" ¦ "))) bad(m.id, `Q${i} : nombres différents dans l'énoncé ou les choix`);
   });
 }
