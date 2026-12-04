@@ -402,6 +402,7 @@ AA.i18n.add("en", {
 });
 
 AA.i18n.add("en", {
+  "why.you": "Why “{a}” is wrong", "why.others": "Why the other answers are wrong", "why.all": "Why each answer is wrong",
   "ex.steps": "Understand step by step", "ex.trap": "Classic trap", "ex.fix": "The reflex:", "ex.review": "Review the lesson: {title}",
   "ex.course": "Lesson", "ex.memo": "Key points", "ex.essential": "The essentials", "ex.backQuiz": "Back to the question",
   "ex.fullLesson": "Open the full lesson", "ex.fullLessonS": "The full lesson leaves the current series."

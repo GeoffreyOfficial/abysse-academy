@@ -13,7 +13,7 @@ var AA_FILES = {
     "assets/fonts/fonts.css", "css/tokens.css", "css/base.css", "css/mise-en-page-adaptative.css", "css/tuteur.css",
     "css/carte-jeux.css", "css/themes-cours.css", "css/simulateur.css", "css/rangs-situations.css",
     "css/aventures.css", "css/rendu-jeu-video.css", "css/bossfight.css", "css/formules.css", "css/quiz-varies.css",
-    "css/plongee-par-cours.css", "css/mise-en-scene.css", "css/corrections.css", "css/faune.css", "css/parcours.css", "css/etat-cours.css", "css/niveaux-debutant.css", "css/mode-simple.css", "css/contrastes.css", "css/univers.css", "css/safari.css"
+    "css/plongee-par-cours.css", "css/mise-en-scene.css", "css/corrections.css", "css/faune.css", "css/parcours.css", "css/etat-cours.css", "css/niveaux-debutant.css", "css/mode-simple.css", "css/contrastes.css", "css/univers.css", "css/pourquoi-faux.css", "css/safari.css"
   ],
   js: [
     // Noyau : espace de noms, textes, sauvegarde, utilitaires, effets, règles du jeu, navigation
@@ -34,7 +34,7 @@ var AA_FILES = {
     "js/views/questions-variees.js", "js/views/combats-epiques.js", "js/views/maitrise-lisible-boss.js", "js/views/aventure-du-jour.js",
     "js/views/simulateur-plongee.js", "js/views/rangs-situations.js", "js/views/rendu-jeu-video.js",
     "js/views/formules-sigles-notes.js", "js/views/quiz-varies.js", "js/views/plongee-par-cours.js", "js/views/mise-en-scene.js",
-    "js/views/corrections-lisibles.js", "js/views/faune.js", "js/views/about.js", "js/views/parcours.js", "js/views/etat-cours.js", "js/views/niveaux-debutant.js", "js/views/xp-directe.js", "js/views/exercices-parcours.js", "js/views/etapes-parcours.js", "js/views/mode-simple.js", "js/views/entrainer-regroupe.js", "js/views/retour-origine.js", "js/views/disciplines.js", "js/views/apnee-outils.js",
+    "js/views/corrections-lisibles.js", "js/views/faune.js", "js/views/about.js", "js/views/parcours.js", "js/views/etat-cours.js", "js/views/niveaux-debutant.js", "js/views/xp-directe.js", "js/views/exercices-parcours.js", "js/views/etapes-parcours.js", "js/views/mode-simple.js", "js/views/entrainer-regroupe.js", "js/views/retour-origine.js", "js/views/disciplines.js", "js/views/apnee-outils.js", "js/views/pourquoi-faux.js",
     // Textes de l'interface
     "locales/fr.js", "locales/en.js", "locales/en-jeux.js", "locales/disciplines.js",
     // Contenus (mondes, cours, questions, aventures, jeux) : toujours chargés avant app.js
@@ -52,7 +52,7 @@ var AA_FILES = {
     "content/fr/n2-ordi.js", "content/fr/cours-enrichis.js", "content/fr/questions-complementaires.js",
     "content/fr/audit-qcm.js", "content/fr/aventures-audit.js", "content/fr/aventures-par-role.js",
     "content/fr/boss-quests.js", "content/fr/procs.js", "content/fr/sigles.js", "content/fr/mises-en-situation.js",
-    "content/fr/chasse-erreurs.js", "content/fr/aventure-plongee-guidee.js", "content/fr/audit-qcm-indices.js",
+    "content/fr/chasse-erreurs.js", "content/fr/aventure-plongee-guidee.js", "content/fr/audit-qcm-indices.js", "content/fr/pourquoi-faux-n2.js", "content/fr/audit-doublons-256.js",
     "content/fr/simulateur-missions.js", "content/fr/rangs-situations.js", "content/fr/aventures-n2-wahou.js",
     "content/fr/aventures-sites-roles.js", "content/fr/boss-epic.js", "content/fr/mise-en-scene.js",
     "content/fr/boss-fights.js", "content/fr/quiz-varies.js", "content/fr/quiz-multi.js",

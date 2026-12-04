@@ -399,6 +399,7 @@ AA.i18n.add("fr", {
 });
 
 AA.i18n.add("fr", {
+  "why.you": "Pourquoi « {a} » est faux", "why.others": "Pourquoi les autres réponses sont fausses", "why.all": "Pourquoi chaque réponse est fausse",
   "ex.steps": "Comprendre pas à pas", "ex.trap": "Piège classique", "ex.fix": "Le réflexe :", "ex.review": "Revoir le cours : {title}",
   "ex.course": "Cours", "ex.memo": "À retenir", "ex.essential": "L’essentiel", "ex.backQuiz": "Revenir à la question",
   "ex.fullLesson": "Ouvrir le cours complet", "ex.fullLessonS": "Le cours complet quitte la série en cours."

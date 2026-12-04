@@ -123,6 +123,21 @@ section("QCM sans indice (2.2.4)");
   ok(nodes === 0 || sLong / nodes <= 0.3, `aventures : la bonne réaction est nettement la plus longue dans ${sLong}/${nodes} scènes`);
 }
 
+section("Pourquoi cette réponse est fausse (2.56)");
+{
+  const W = C.why || {}, byId = {}; C.questions.concat(C.mix || []).forEach(q => (byId[q.id] = q));
+  let n = 0;
+  Object.keys(W).forEach(id => {
+    const q = byId[id]; ok(q && !q.type, `pourquoi-faux : question ${id} inconnue ou pas un QCM`); if (!q || q.type) return; n++;
+    q.c.forEach((_, i) => { if (i === q.a) ok(!W[id][i], `${id} : la bonne réponse (${i}) ne doit pas avoir d’explication d’erreur`); else ok(W[id][i] && W[id][i].length >= 15 && W[id][i].length <= 260, `${id} : choix ${i} sans explication ou longueur hors 15–260 caractères`); });
+    Object.keys(W[id]).forEach(k => ok(+k < q.c.length, `${id} : indice ${k} hors des choix`));
+  });
+  const n2 = C.questions.filter(q => !q.type && q.world === "n2");
+  const missing = n2.filter(q => !W[q.id]).map(q => q.id);
+  ok(missing.length === 0, `N2 : ${missing.length} QCM sans explication par réponse : ${missing.slice(0, 10).join(", ")}`);
+  console.log(`  ${n} questions expliquées réponse par réponse`);
+}
+
 var ABSURDE2 = /barbecue|faire joli|au hasard|n.importe (où|quoi)/i;
 section("Ordre des questions (progression)");
 const FP = path.join(__dirname, "question-ids.json");
