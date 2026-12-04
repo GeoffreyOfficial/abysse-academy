@@ -49,6 +49,14 @@ const CASES = FAST ? [[280, 1.4], [390, 1], [1440, 1.25]] : [[280, 1], [280, 1.4
         if (res.over > 1) bad.push(`${r} à ${w}px, texte ×${ts} : +${res.over}px ${res.out}`);
         if (res.nan) bad.push(`${r} à ${w}px : « NaN/undefined » affiché`);
       }
+      /* Flashcards : le tirage est aléatoire, on teste donc toujours les cartes aux textes les plus longs (mot le plus long, puis texte entier). */
+      const longs = await p.evaluate(() => { const sc = c => Math.max(...(c.f + " " + c.b).split(/\s+/).map(x => x.length)) * 1000 + c.f.length + c.b.length; return AA.content.cards.slice().sort((a, b) => sc(b) - sc(a)).slice(0, 12).map(c => c.id).concat(["c15", "x4-m1", "x6-e2-com-2"]); });
+      for (const id of [...new Set(longs)]) {
+        for (const side of ["front", "back"]) {
+          const r = await p.evaluate(([id, side]) => new Promise(res => { const c = AA.content.cards.find(x => x.id === id); if (!c) return res(null); AA.ctx.flash = { mid: "", deck: [c], i: 0, flipped: side === "back", done: 0, all: true }; const go = () => requestAnimationFrame(() => requestAnimationFrame(() => { const f = document.querySelector("#fc ." + (side === "back" ? "back" : "front")); if (!f) return res(null); const W = innerWidth, b = f.getBoundingClientRect(); res({ over: document.documentElement.scrollWidth - W, inner: f.scrollWidth - f.clientWidth, right: Math.round(b.right - W) }); })); if (location.hash === "#/flash") { AA.router.refresh(); go(); } else { addEventListener("hashchange", go, { once: true }); location.hash = "#/flash"; } }), [id, side]);
+          n++; if (r && (r.over > 1 || r.inner > 1 || r.right > 1)) bad.push(`flash ${id} (${side}) à ${w}px, texte ×${ts} : +${Math.max(r.over, r.inner, r.right)}px`);
+        }
+      }
       await ctx.close();
     };
     await Promise.all(Array.from({ length: Math.min(JOBS, CASES.length) }, async () => { while (k < CASES.length) await one(CASES[k++]); }));
