@@ -4,12 +4,21 @@ Ce fichier évite à chaque fil de redécouvrir le dépôt. Il est tenu à jour 
 
 ## Organisation
 
-| Rôle | Mission |
-|---|---|
-| **Chef technique** (fil permanent) | Garde la connaissance du dépôt, tient ce fichier, surveille les commits sur `main` et les collisions de version, puis, quand plus aucun fil enfant ne pousse : rebase, `npm test` complet, run « Tests » vert, version Android. |
-| **Fils enfants** (par thème : traduction, quiz, cours, design, apnée…) | Font uniquement leur travail, mettent à jour les tests de ce qu'ils changent, poussent sur `main`. Ils ne lancent pas la suite complète ni la version Android. |
+| Rôle | Qui | Mission |
+|---|---|---|
+| **Producteur** | Geoffrey | Valide les livraisons (sur captures), fixe les priorités. |
+| **Architecte + « Jenkins »** | fil **Chef technique** (permanent) | Garde la connaissance (ce fichier), surveille `main`, gère rebases et collisions de version, lance `npm test` complet en fin de lot (il doit **toujours** être vert), vérifie le run « Tests », prépare la version Android. Sur demande « thème X », renvoie fichiers clés, pièges et tests du thème. |
+| **Développeurs** | fils enfants, un par thème (traduction, quiz, cours, design/responsive, apnée, aventures/boss, signalements/Worker, Android/Play, tests/CI) | Lisent la section de leur thème ci-dessous, font leur travail, mettent à jour les tests de ce qu'ils changent, poussent sur `main`, livrent captures et passation. Pas de suite complète, pas de version Android. |
 
 Chaque fil poste au démarrage un plan avec temps estimé, puis une liste faite / en cours / à faire. Français partout.
+
+## Fin de travail d'un fil enfant (3 obligations)
+
+1. **Push** selon les règles ci-dessous, run « Tests » vert.
+2. **Journal des ajouts** : ajouter 3 à 6 lignes **en tête** de la section « Journal des ajouts » de ce fichier (dans le même commit que le travail, pas de commit à part), au format :
+   `- AAAA-MM-JJ · X.Y.Z · thème · fichiers clés · mécanisme en une phrase · pièges/tests à connaître`
+   C'est le moyen le moins coûteux : un seul fichier, pas de message à écrire en plus. Si le travail ne change aucune connaissance (simple correction de texte), rien à ajouter.
+3. **Captures de validation** (nouvelle fonctionnalité ou changement visible seulement) : 1 à 3 images ciblées, **mobile 390 px** et **PC**, pas de balayage complet (Playwright, `deviceScaleFactor` 1). Les ranger dans `/mnt/project-files/captures/<version>-<sujet>/` (pas dans le dépôt Git, pour ne pas l'alourdir) et les joindre au message final pour que Geoffrey valide le format avant de considérer la story terminée.
 
 ## Règles de push (obligatoires)
 
@@ -75,3 +84,57 @@ Guide : `ANDROID.md`. Cible API 37, min 26, appId `com.geoffreyofficial.abysseac
 ## Où trouver l'historique
 
 Le contexte de chaque version est dans la mémoire projet (`abysse-2-XX…`). Le dépôt garde le code ; ce fichier garde les règles.
+
+## Connaissance par thème
+
+Dire « thème X » au Chef technique donne cette section à jour. Les chemins sont ceux du dépôt ; le détail historique des versions est dans la mémoire projet (`abysse-2-XX…`).
+
+### Traduction (FR/EN)
+- Fichiers : `locales/fr.js`, `en.js`, `en-jeux.js` ; `content/en/<même nom que content/fr>` ; `content/en/titres.js` ; langues dans `AA.LANGS` (`js/core/ns.js`).
+- Tests : `tests/i18n.test.js`, `i18n-content.test.js`, `i18n-keys.js`, `i18n-leaks.js`, `i18n-pending.js` (doit rester vide).
+- Pièges : mêmes `id`, mêmes `{variables}`, aucun français dans un fichier EN ; l'anglais est plus long (débordements à 280 px) ; nombres alignés sur le français ; « pourquoi c'est faux » existe en EN pour tous les QCM.
+
+### Quiz et questions
+- Fichiers : `content/fr/n1..n4.js`, `e1*.js`, `e2-plus.js`, `rifap*.js`, `quiz-varies.js`, `quiz-multi.js`, `questions-*.js` (dont `questions-wahou*.js`), `audit-*.js`, `pourquoi-faux-*.js` (+ `-lib.js`), `generators*.js`, `cards.js`, `scenarios.js` ; moteur `js/views/quiz.js`, `quiz-varies.js`, `js/core/vrai-faux.js`.
+- Tests : `content.test.js`, `i18n-content.test.js`, `tests/question-ids.json` (positions stables), `quiz-metrics.js`.
+- Pièges : ne jamais réordonner/supprimer ; jamais deux questions jumelles dans une série ; chaque QCM a son « pourquoi c'est faux » FR+EN ; questions « wahou » avec schéma = un `data-diagram` existant.
+
+### Cours
+- Fichiers : modules dans `content/fr/n*.js`, `e1.js`, `rifap.js`, compléments `*-plus.js`, `deep-*.js`, `complements-cours*.js`, `cours-enrichis.js`, `approfondir-complements.js`, `plongee-cours-*.js` ; schémas `diagrams*.js` ; sigles `sigles.js` ; écrans `learn.js`, `etat-cours.js`, `formules-sigles-notes.js`.
+- Tests : `content.test.js`, `approfondir.test.js`, `sweep.test.js`.
+- Pièges : formules sur une ligne (`.formula`), sigle déclaré dans `sigles.js`, blocs `callout`, EN dans `content/en/` même nom.
+
+### Design et responsive
+- Fichiers : `css/tokens.css` (thèmes), `contrastes.css`, `mise-en-page-adaptative.css`, `safari.css`, `mode-simple.css` ; `js/ui/`.
+- Tests : `contrast.test.js`, `sweep.test.js rapide`, `overlap.test.js rapide`, `iphone.test.js`, `stage.test.js rapide`, `webkit.test.js`, `visual.test.js` (complet, rare).
+- Pièges : 280 px et texte ×1,4, contrastes 4,5:1 tous thèmes, iPhone sans défilement horizontal, chevrons à taille fixe, EN plus long, boss en paysage 844×390.
+
+### Apnée
+- Fichiers : `content/fr/apnee/*` (A1 à A4, RIFAA, aventures, quêtes de boss, schémas), `content/en/apnee-*.js`, `js/views/disciplines.js`, `apnee-outils.js`.
+- Tests : `content.test.js`, i18n.
+- Pièges : discipline séparée de la plongée bouteille ; contenu à faire valider par un moniteur d'apnée ; anglais d'apnée : nombres identiques au français.
+
+### Aventures et boss
+- Fichiers : `content/fr/aventures*.js`, `boss-*.js`, `boss-quests.js`, `mise-en-scene.js`, `stories` côté EN ; `js/views/aventures.js`, `combats-epiques.js`, `bossfight.js`, `carte-gardiens-boss.js`, `mise-en-scene.js`, `aventure-du-jour.js`, `simulateur-plongee.js`.
+- Tests : `e2e.test.js` (sections boss/chasse), `stage.test.js`, `scenarios.test.js`, `aventure-du-jour.test.js`.
+- Pièges : champs `st` de mise en scène vérifiés par `content.test.js` ; boss visible sur téléphone (scène collée), pas de padding paysage ; calculatrice `data-calc`.
+
+### Signalements et Worker
+- Fichiers : `worker/` (index.mjs, wrangler.toml, `deploy-worker.yml`), `js/views/signaler-partout.js`, `scripts/signalement.js`.
+- Tests : `signalement.test.js`, `signalement-nav.test.js`, `signalements-suivi.test.js`, `signalements-worker.test.mjs`.
+- Pièges : secrets du Worker côté Geoffrey (`worker/GUIDE-SECRETS.md`), endpoint déjà renseigné.
+
+### Android et Play
+- Fichiers : `android/`, `capacitor.config.json`, `scripts/prepare-www.js`, `js/core/maj-android.js`, `ANDROID.md`, `store/`, `.github/workflows/android.yml`.
+- Tests : `maj-android.test.js`, `build-fresh.test.js`.
+- Pièges : `AA.native` désactive service worker et synchro Drive ; appId immuable ; bump de `AA.VERSION` = build Android ; sauvegarde Auto Backup + Drive en repli ; secrets/Play Console côté Geoffrey.
+
+### Tests et CI
+- Fichiers : `tests/`, `.github/workflows/tests.yml`.
+- Règles : `npm test` ≈ 3 min, jamais deux suites navigateur en parallèle, pas de délai fixe, un test instable se rend fiable. WebKit est non bloquant (`continue-on-error`).
+
+## Journal des ajouts
+
+Les plus récents en tête. Format : voir « Fin de travail d'un fil enfant ».
+
+- 2026-12-05 · 2.63.0 · design/quiz · `content/*/questions-wahou-3.js`, `css/` · 22 questions wahou + 5 schémas, explications FR/EN, correctif débordement texte ×1,4 · retirer le padding paysage (casse le test boss 844×390).
