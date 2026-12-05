@@ -21,10 +21,11 @@ const ok = (c, m) => { if (c) console.log("  ✓ " + m); else { fails++; console
 const dicts = {};
 global.window = global; global.AA = { i18n: { add(l, d) { dicts[l] = Object.assign(dicts[l] || {}, d); } } };
 const loadLocale = f => new Function(fs.readFileSync(path.join(ROOT, f), "utf8"))();
-loadLocale("locales/fr.js");
 /* Les textes d'interface que le français déclare dans les fichiers de contenu (content/fr/*.js), dans l'ordre de chargement. */
 const FR_BLOCKS = require("./i18n-keys.js");
 const manifest = require(path.join(ROOT, "js/manifest.js"));
+/* Le français est réparti en locales/fr.js (noyau) et locales/fr-<domaine>.js : on les charge tous. */
+for (const f of manifest.js.filter(f => /^locales\/fr(\.|-)/.test(f))) loadLocale(f);
 for (const f of manifest.js) for (const blk of FR_BLOCKS[f] || []) Object.assign(dicts.fr, blk.dict);
 const { frLeaks } = require("./i18n-leaks.js");
 /* Langues déclarées dans AA.LANGS (js/core/ns.js), le français étant la référence : ajouter une langue l'ajoute ici. */

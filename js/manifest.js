@@ -36,7 +36,10 @@ var AA_FILES = {
     "js/views/formules-sigles-notes.js", "js/views/quiz-varies.js", "js/views/plongee-par-cours.js", "js/views/mise-en-scene.js",
     "js/views/corrections-lisibles.js", "js/views/faune.js", "js/views/about.js", "js/views/raccourcis-nouveautes.js", "js/views/parcours.js", "js/views/etat-cours.js", "js/views/niveaux-debutant.js", "js/views/xp-directe.js", "js/views/exercices-parcours.js", "js/views/etapes-parcours.js", "js/views/mode-simple.js", "js/views/entrainer-regroupe.js", "js/views/retour-origine.js", "js/views/disciplines.js", "js/views/apnee-outils.js", "js/views/pourquoi-faux.js",
     // Textes de l'interface
-    "locales/fr.js", "locales/en.js", "locales/en-jeux.js", "locales/disciplines.js",
+    
+    "locales/fr.js", "locales/fr-sauvegarde.js", "locales/fr-cours.js", "locales/fr-ecrans-jeux.js", "locales/fr-parcours.js", "locales/fr-aquarium.js",
+    "locales/en.js", "locales/en-sauvegarde.js", "locales/en-cours.js", "locales/en-ecrans-jeux.js", "locales/en-parcours.js", "locales/en-aquarium.js",
+    "locales/en-jeux.js", "locales/disciplines.js",
     // Contenus (mondes, cours, questions, aventures, jeux) : toujours chargés avant app.js
     "content/fr/worlds.js", "content/fr/decouverte.js", "content/fr/n1.js", "content/fr/n2.js",
     "content/fr/rifap.js", "content/fr/e1.js", "content/fr/n3.js", "content/fr/n4.js", "content/fr/cards.js",

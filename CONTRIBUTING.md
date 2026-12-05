@@ -16,7 +16,7 @@ Règle de nommage : **un fichier porte le nom de ce qu'il fait** (jamais un num�
 | `js/ui/` | les petits éléments d'interface : icônes, créatures, avatar, scène animée, gestes |
 | `js/views/` | les écrans, un fichier par écran ou par fonction (`quiz.js`, `tuteur.js`, `simulateur-plongee.js`, `aventures.js`, `combats-epiques.js`…). Les fichiers chargés plus tard **complètent ou remplacent** les premiers : lis l'en-tête avant de modifier |
 | `js/app.js` | le démarrage |
-| `locales/fr.js` | **tous les textes de l'interface** |
+| `locales/fr*.js` | **tous les textes de l'interface**, rangés par domaine (voir `docs/EQUIPE.md`) |
 | `content/fr/` | **tous les contenus** : mondes, cours (`n1.js`, `n2.js`…, compléments `*-plus.js`, `deep-*.js`), quiz, cartes, scénarios, calculs, schémas, aventures, trophées, quêtes |
 | `css/tokens.css` | couleurs, polices, tailles : les **thèmes visuels**. Chaque couleur de texte doit tenir 4,5:1 sur les fonds du thème : `node tests/contrast.test.js jetons` le vérifie ; les cas particuliers vont dans `css/contrastes.css` |
 | `css/base.css` | les composants et les écrans de base ; les autres fichiers CSS portent le nom de leur fonction (`tuteur.css`, `aventures.css`, `corrections.css`…) |
@@ -210,7 +210,7 @@ Le français est la langue de référence ; l’anglais est déjà en place. Tou
 
 | Quoi | Où | Principe |
 |---|---|---|
-| Interface (boutons, titres d’écran, messages) | `locales/<langue>.js` et `locales/<langue>-jeux.js` | mêmes clés que `locales/fr.js` et que les blocs `AA.i18n.add("fr", …)` de `content/fr/*.js`, mêmes `{variables}` |
+| Interface (boutons, titres d’écran, messages) | `locales/<langue>.js`, `locales/<langue>-<domaine>.js` et `locales/<langue>-jeux.js` | mêmes clés que `locales/fr.js` et que les blocs `AA.i18n.add("fr", …)` de `content/fr/*.js`, mêmes `{variables}` |
 | Contenu (cours, quiz, aventures, boss, faune…) | `content/<langue>/<même nom de fichier que content/fr/>.js` | mêmes `id` que le français : un module redéclaré remplace la version française |
 | Titres des mondes et des cours | `content/<langue>/titres.js` | `AA.content.rename({ worlds, modules })` |
 | Langues disponibles | `AA.LANGS` dans `js/core/ns.js` | le sélecteur (premier lancement et Réglages) se construit tout seul à partir de cette liste |
