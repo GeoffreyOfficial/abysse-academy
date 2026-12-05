@@ -546,7 +546,7 @@ AA.i18n.add("en", {
   "about.fontsT": "Fonts and libraries",
   "about.fonts1": "Figtree, Unbounded and JetBrains Mono fonts, under the SIL Open Font License 1.1.",
   "about.fonts2": "Android version: Capacitor (MIT licence) and AndroidX components (Apache 2.0 licence).",
-  "about.third": "Full list of third-party components: the project’s THIRD-PARTY.md file.",
+  "about.third": "See all credits",
   "lang.notYet": "Not translated yet",
  "lang.partial": "Interface in English · lessons being translated",
  "lang.name.fr": "Français",

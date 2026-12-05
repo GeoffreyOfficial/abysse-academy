@@ -36,7 +36,7 @@
         ${sec(t("about.signsT"), `<p class="small">${t("about.signs1", { site: ext("https://commons.wikimedia.org/wiki/Category:Dive_hand_signals", "Wikimedia Commons"), lic: ext("https://creativecommons.org/licenses/by-sa/3.0/deed.fr", "CC BY-SA 3.0") })}</p>`)}
         ${sec(t("about.fontsT"), `<p class="small">${t("about.fonts1")}</p>
           <p class="small">${t("about.fonts2")}</p>`)}
-        <p class="xs muted" style="margin-top:var(--sp-4)">${t("about.third")}</p>`;
+        <p class="xs muted" style="margin-top:var(--sp-4)">${ext("https://github.com/GeoffreyOfficial/abysse-academy/blob/main/THIRD-PARTY.md", t("about.third"))}</p>`;
     }
   });
 })();
