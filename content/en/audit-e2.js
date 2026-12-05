@@ -1,4 +1,5 @@
 /* Abysse Academy · EN content · additions to the E2 (instructor) courses (C.transAdd, same ids as the French audit). */
+(function () {
 const T = AA.content.transAdd;
 const VALIDATE = `<div class="callout"><span class="eyebrow">To validate</span>The figures, ages, group sizes and privileges quoted here are indicative: have them validated by an instructor or your trainer against the FFESSM texts and the Sports Code in force.</div>`;
 T("e2-role", {
@@ -358,3 +359,4 @@ AA.content.over("cards", {
   "ac-nxt-1": { f: "Paul Bert or Lorrain Smith?", b: "Paul Bert: neurological, high O₂ Pp. Lorrain Smith: pulmonary, cumulative dose." },
   "ac-nxcf-1": { f: "MOD of deco gases at 1.6 bar O₂ Pp?", b: "Nitrox 50: ≈ 22 m; nitrox 80: ≈ 10 m; pure O₂: 6 m. To be validated with your instructor." }
 });
+})();

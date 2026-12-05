@@ -1,4 +1,5 @@
 /* Abysse Academy · EN content · additions to the RIFAP courses (C.transAdd, same ids as the French audit). */
+(function () {
 const T = AA.content.transAdd;
 T("r-role", {
   approfondir: `<h3>A boat’s first-aid station</h3>
@@ -140,3 +141,4 @@ T("r-acc", {
       <div class="callout check"><span class="eyebrow">To validate with your instructor</span>Delays before flying and at altitude, care for the stings of your region’s fauna, what to do with hypothermia: to be confirmed with your instructor and your diving doctor.</div>`,
   memo: [["Narcosis", "The signs fade when going up."], ["CO", "Headache after filling: O₂, alert, keep the cylinder."], ["Flying", "A delay before the flight: check your club’s rule."]]
 });
+})();

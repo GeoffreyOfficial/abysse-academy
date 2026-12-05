@@ -1,4 +1,5 @@
 /* Abysse Academy · EN content · additions to the N2 courses (C.transAdd, same ids as the French audit). */
+(function () {
 const T = AA.content.transAdd;
 T("pression", {
   approfondir: `<h3>Reading the pressure ratio at a glance</h3>
@@ -292,3 +293,4 @@ T("n2-ordi", {
     ["In “gauge” mode (depth gauge), your computer…", ["Calculates with a more cautious decompression model", "Automatically adds a 3 min stop to each dive", "Only records your air consumption and your duration", "No longer calculates decompression: a simple depth gauge"], "Gauge mode: you manage decompression with tables."]
   ]
 });
+})();

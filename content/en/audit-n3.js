@@ -1,4 +1,5 @@
 /* Abysse Academy · EN content · additions to the N3 courses (C.transAdd, same ids as the French audit). */
+(function () {
 const T = AA.content.transAdd;
 T("n3-cadre", {
   essentiel: `
@@ -336,3 +337,4 @@ T("n3-gaz", {
     ["Why is a neurological oxygen toxicity seizure particularly serious underwater?", ["Convulsions: the regulator is lost, risk of drowning", "It lowers the diver’s body temperature", "It raises the N₂ Pp in the diver’s tissues", "It only prevents reading the dive computer"], "Convulsions: the regulator is spat out, the victim drowns or ascends uncontrolled."]
   ]
 });
+})();

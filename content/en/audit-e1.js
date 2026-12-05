@@ -1,4 +1,5 @@
 /* Abysse Academy · EN content · additions to the E1 (initiator) courses (C.transAdd, same ids as the French audit). */
+(function () {
 const T = AA.content.transAdd;
 const VALIDATE = `<div class="callout"><span class="eyebrow">To validate</span>The figures, ages, group sizes and privileges quoted here are indicative: have them validated by an instructor or your trainer against the FFESSM texts and the Sports Code in force.</div>`;
 T("e1-cursus", {
@@ -205,3 +206,4 @@ T("e1-cadre", {
     ["Find the mistake: “I have personal insurance, so I can exceed my privileges: in case of a fault, it will pay everything.”", ["Insurance also covers the criminal sanction, so the reasoning is correct in all cases", "Insurance is useless for an initiator, because the club always bears everything", "You would need to take out two to be really covered, but the principle remains right", "Insurance does not cover the criminal sanction and in no way legitimises exceeding the framework"], "Insurance covers civil liability, not the criminal sanction; and exceeding the framework aggravates the fault."]
   ]
 });
+})();

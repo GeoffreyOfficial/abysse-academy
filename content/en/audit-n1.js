@@ -1,4 +1,5 @@
 /* Abysse Academy · EN content · additions to the discovery (d-*) and N1 courses (C.transAdd, same ids as the French audit). */
+(function () {
 const T = AA.content.transAdd;
 T("d-bapteme", {
   approfondir: `
@@ -137,3 +138,4 @@ T("n1-milieu", {
 <div class="callout check"><span class="eyebrow">To validate with your instructor</span>The precise actions after a sting (bearably hot water, tweezers, disinfection) and the protected species in your area: ask your club’s manager and your doctor.</div>`,
   memo: [["Sandy bottom", "No hands on it: weevers and rays hide there."], ["Moray", "It opens its mouth to breathe: never a hand in the holes."], ["Anchoring", "On sand, never in the seagrass."]]
 });
+})();

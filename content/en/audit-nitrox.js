@@ -1,4 +1,5 @@
 /* Abysse Academy · EN content · additions to the Nitrox courses (C.transAdd, same ids as the French audit). */
+(function () {
 const T = AA.content.transAdd;
 T("nx-base", {
   approfondir: `<h3>Air and nitrox: what are we talking about?</h3>
@@ -98,3 +99,4 @@ T("nx-confirme", {
       <div class="callout check"><span class="eyebrow">To validate with your instructor</span>Maximum decompression O₂ pp, permitted mixes, gas-loss procedures and the privileges of advanced nitrox: they are set by the federation and your curriculum. Confirm them with your instructor before applying these examples.</div>`,
   memo: [["Deco MOD", "Nitrox 50: ≈ 22 m; nitrox 80: ≈ 10 m; pure O₂: 6 m (at 1.6 bar)."], ["Regulator", "Marked with the mix and the MOD."], ["Gas lost", "Switch back to the bottom gas."]]
 });
+})();

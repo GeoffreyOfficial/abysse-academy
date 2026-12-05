@@ -1,4 +1,5 @@
 /* Abysse Academy · EN content · additions to the N4 courses (C.transAdd, same ids as the French audit). */
+(function () {
 const T = AA.content.transAdd;
 T("n4-guide", {
   essentiel: `<h3>Losing a diver: the instruction is prepared in advance</h3><figure data-diagram="a4-perte"></figure>
@@ -329,3 +330,4 @@ T("n4-milieu", {
     ["The dive group drifts at the surface in a strong current far from the boat. What is the best course of action?", ["Swim against the current, together, to the boat", "Stay together, inflate the marker buoy and signal: the boat comes to get them", "Split up to each look for a sheltered area", "Go down in the water to find a weaker current to save time on the rest of the dive"], "You do not fight a strong current: marker buoy, group, signal."]
   ]
 });
+})();
