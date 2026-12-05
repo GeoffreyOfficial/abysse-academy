@@ -365,6 +365,7 @@
     if (isOrd) tags.push(`<span class="chip warn">${AA.icon("plan")}${t("ord.chip")}</span>`);
     if (isNum) tags.push(`<span class="chip pri">${AA.icon("edit")}${t("num.chip")}</span>`);
     if (Array.isArray(q.mods) && q.mods.length > 1) tags.splice(0, q.m && C.byId[q.m] ? 1 : 0, `<span class="chip gold mx-cross">${AA.icon("layers")}${t("mx.cross", { n: q.mods.length })}</span>`, ...q.mods.filter(id => C.byId[id]).map(id => `<span class="chip">${u.esc(C.byId[id].title)}</span>`));
+    if (q.wow) tags.push(`<span class="chip gold">${AA.icon("star")}${AA.L("Mise en situation", "Real-life scenario")}</span>`);
     if (isMul) tags.push(`<span class="chip warn mx-chip">${AA.icon("check")}${t("mx.chip")}</span>`);
     if (q.calc) tags.push(`<span class="chip gold">${AA.icon("calc")}${t("quiz.calc")}</span>`);
     if (q.lvl === 2) tags.push(`<span class="chip pri">${AA.icon("layers")}${t("lesson.deep")}</span>`);
@@ -381,6 +382,7 @@
         <div class="qtag">${tags.join("")}</div>
         ${c.mode === "pc" ? AA.lab.computerScreen(q.scr) : ""}
         <div class="qhead"><h2 class="qtext" id="qtext">${u.esc(q.q)}</h2>${AA.a11y.button("#qc .qread", t("a11y.listenQ"))}</div>
+        ${q.fig && C.qfig && C.qfig[q.fig] ? C.qfig[q.fig]() : ""}
         <div class="qread" hidden>${u.esc(q.q)} ${isOrd ? it.pool.map(u.esc).join(". ") : isMul ? it.mo.map((oi, k) => "ABCDEF"[k] + ". " + u.esc(q.opts[oi]) + ".").join(" ") : isNum ? "" : it.order.map((ci, k) => "ABCD"[k] + ". " + u.esc(q.c[ci]) + ".").join(" ")}</div>
         ${isOrd ? `<div class="ord" id="ord">${ordInner(c, it, answered)}</div>` : isMul ? `<div class="mx" id="mx">${mulInner(c, it, answered)}</div>` : isNum ? numHtml(c, it, answered) : `<div class="choices ${c.mode !== "pc" && q.c.every(x => String(x).length <= 38) ? "two" : ""}" role="group" aria-labelledby="qtext">${it.order.map((ci, k) => {
           let cls = ""; if (answered) { if (ci === q.a) cls = "good"; else if (ci === c.picked) cls = "wrong"; }

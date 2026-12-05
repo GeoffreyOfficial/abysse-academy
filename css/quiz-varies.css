@@ -9,3 +9,4 @@
 .mx-ok{margin:.2rem 0 .6rem;padding-left:1.2rem}
 .mx-ok li{margin:.15rem 0}
 .chip.mx-cross{font-weight:700}
+.diagram.qfig{padding:10px;margin:0 0 var(--sp-4,14px)} .diagram.qfig svg{min-width:0;width:100%;height:auto;max-height:46vh}
