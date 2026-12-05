@@ -137,4 +137,5 @@ Dire « thème X » au Chef technique donne cette section à jour. Les chemins s
 
 Les plus récents en tête. Format : voir « Fin de travail d'un fil enfant ».
 
+- 2026-12-05 · 2.64.0 · signalements · `js/core/journal-erreurs.js`, `js/views/retour-cours.js`, `worker/index.mjs`, `help.js` (compact, `AA.reportRaw`) · journal des 5 dernières erreurs JS joint aux signalements ; 👍/👎 « Ce cours était clair ? » sous chaque cours, compté par le Worker (issue `retour:flou` dès 3 « pas clair ») ; Worker durci (id, motif et type validés) · pousser sous `worker/**` redéploie le Worker ; les 👍/👎 ne passent pas par `S.reports` (`S.thumbs`) · test : `signalements-worker.test.mjs`.
 - 2026-12-05 · 2.63.0 · design/quiz · `content/*/questions-wahou-3.js`, `css/` · 22 questions wahou + 5 schémas, explications FR/EN, correctif débordement texte ×1,4 · retirer le padding paysage (casse le test boss 844×390).

@@ -467,6 +467,11 @@ AA.i18n.add("fr", {
   "hud.streakTodo": "Pas encore joué aujourd’hui : une seule question suffit à garder ta flamme.", "hud.last14": "Tes 14 derniers jours", "hud.keep": "5 minutes pour garder ma flamme",
   "home.doIt": "Faire", "home.whatFlash": "Flashcards ? C’est quoi",
   /* Signalements */
+  "thumb.q": "Ce cours était clair ?",
+  "thumb.up": "Oui",
+  "thumb.down": "Pas clair",
+  "thumb.thanks": "Merci, c'est noté.",
+  "thumb.local": "Noté sur ton appareil (envoi au prochain appui).",
   "rep.btn": "Signaler", "rep.title": "Signaler un problème", "rep.onQ": "Une question · {m}", "rep.onL": "{m} · {tab}",
   "rep.k.wrong": "C’est faux", "rep.k.unclear": "Pas clair", "rep.k.source": "Source à vérifier", "rep.k.typo": "Faute ou coquille", "rep.k.idea": "Idée",
   "rep.noteQ": "Explique en quelques mots (facultatif)", "rep.notePh": "Ex. : mon moniteur dit plutôt… / je ne comprends pas pourquoi…",

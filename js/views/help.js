@@ -221,6 +221,7 @@
     if (r.mode) c.mode = r.mode;
     if (r.quote) { c.quote = String(r.quote).slice(0, 300); if (r.sec) c.sec = String(r.sec).slice(0, 80); }
     if (!r.qid && r.type !== "lesson" && r.text) c.text = String(r.text).slice(0, 200);
+    const er = AA.errLog ? AA.errLog(5) : []; if (er.length) c.errs = er;   /* 5 dernières erreurs JS de la session, pour le diagnostic */
     return c;
   };
   const exportText = list => list.map((r, i) => `${i + 1}. ${t("rep.k." + r.kind)} · ${r.qid || r.ref} (v${r.v}${r.lang ? ", " + r.lang : ""})${r.given ? "\n   Réponse donnée : " + r.given : ""}${r.note ? "\n   Remarque : " + r.note : ""}`).join("\n");
@@ -231,6 +232,7 @@
     const res = await fetch(AA.REPORT.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(payload(list)) });
     if (!res.ok) throw new Error("HTTP " + res.status);
   };
+  AA.reportRaw = async r => { if (!AA.REPORT.endpoint) throw new Error("no endpoint"); await post([r]); };
   /* Envoi : serveur si configuré (sinon mis en attente, renvoyé au retour du réseau), sinon partage du système, e-mail, copie. */
   const sendReports = async list => {
     const R = AA.REPORT;

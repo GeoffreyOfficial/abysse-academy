@@ -15,6 +15,14 @@ ok(calls.length === 2 && calls[0][1] === "/issues/7/comments" && calls[1][2].tit
 calls.length = 0; await post([R("a2")]); ok(calls.length === 0, "renvoi du même signalement ignoré");
 calls.length = 0; await post([R("b1", { qid: "", ref: "m1/essentiel", type: "lesson", quote: "un passage", sec: "Titre" })]);
 ok(calls[0][2].body.includes("> un passage") && calls[0][2].body.includes("Section : Titre"), "cours : passage cité et section");
+calls.length = 0; await post([R("e1", { qid: "", ref: "m9", type: "lesson", errs: [{ m: "boom", w: "x.js:3" }] })]);
+ok(calls[0][2].body.includes("Erreurs récentes") && calls[0][2].body.includes("boom"), "erreurs récentes jointes à l'issue");
+calls.length = 0; await post([R("f1", { ref: "bad ref!", qid: "bad ref!" }), R("f2", { kind: "zzz" })]); ok(calls.length === 0, "identifiant ou motif hors format ignorés");
+calls.length = 0; env.LIMIT_PER_HOUR = "50"; const T = (id, kind) => R(id, { qid: "", ref: "n2-1", type: "lesson", kind });
+await post([T("t1", "clair"), T("t2", "flou"), T("t3", "flou")]); ok(calls.length === 0, "👍/👎 : comptés sans issue sous le seuil");
+await post([T("t4", "flou")]); ok(calls.length === 1 && calls[0][2].labels.includes("retour:flou"), "3e « pas clair » : issue retour:flou");
+calls.length = 0; await post([T("t5", "flou")]); ok(calls.length === 1 && calls[0][1] === "/issues/7/comments", "« pas clair » suivants : commentaire");
+env.LIMIT_PER_HOUR = "5";
 r = await post([R("c1"), R("c2"), R("c3")]); ok(r.status === 429, "limite de débit (6e signalement de l'heure refusé)");
 r = await post([R("d1")], "https://evil.io"); ok(r.status === 403, "origine inconnue refusée");
 process.exitCode = fails ? 1 : 0; console.log(fails ? "\n" + fails + " échec(s)" : "\nTout est vert.");

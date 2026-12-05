@@ -21,3 +21,4 @@
 .tu3.half .tu3-n{background:var(--accent);color:var(--accent-ink,#2a1400)}
 .cs-hint{margin:var(--sp-2) 0 0}
 .lesson-tabs .cs-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
+.thumbs{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-top:var(--sp-4)}

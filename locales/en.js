@@ -470,6 +470,11 @@ AA.i18n.add("en", {
   "hud.streakTodo": "Not played yet today: a single question is enough to keep your flame.", "hud.last14": "Your last 14 days", "hud.keep": "5 minutes to keep my flame",
   "home.doIt": "Do it", "home.whatFlash": "Flashcards? What are they",
   /* Reports */
+  "thumb.q": "Was this lesson clear?",
+  "thumb.up": "Yes",
+  "thumb.down": "Not clear",
+  "thumb.thanks": "Thanks, noted.",
+  "thumb.local": "Saved on your device (sent at your next tap).",
   "rep.btn": "Report", "rep.title": "Report a problem", "rep.onQ": "A question · {m}", "rep.onL": "{m} · {tab}",
   "rep.k.wrong": "It’s wrong", "rep.k.unclear": "Unclear", "rep.k.source": "Source to check", "rep.k.typo": "Typo", "rep.k.idea": "Idea",
   "rep.noteQ": "Explain in a few words (optional)", "rep.notePh": "E.g.: my instructor says instead… / I don’t understand why…",

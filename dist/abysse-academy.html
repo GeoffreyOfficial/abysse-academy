@@ -4797,6 +4797,7 @@ html.fau-open{overflow:hidden}
 .tu3.half .tu3-n{background:var(--accent);color:var(--accent-ink,#2a1400)}
 .cs-hint{margin:var(--sp-2) 0 0}
 .lesson-tabs .cs-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
+.thumbs{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-top:var(--sp-4)}
 
 /* css/niveaux-debutant.css */
 /* =====================================================================
@@ -19731,7 +19732,7 @@ AA.content.over("cards", {
 (function () {
   "use strict";
   const AA = (window.AA = window.AA || {});
-  AA.VERSION = "2.63.0";
+  AA.VERSION = "2.64.0";
   /* Vrai quand l'appli tourne dans l'appli Android (Capacitor) : fichiers embarqués, pas de service worker. */
   AA.native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   AA.NAME = "Abysse Academy";
@@ -19785,6 +19786,23 @@ AA.content.over("cards", {
   u.clone = o => JSON.parse(JSON.stringify(o));
   /* Délégation d'événements : on(root, "click", "[data-go]", fn). */
   u.on = (root, type, sel, fn) => root.addEventListener(type, e => { const t = e.target.closest(sel); if (t && root.contains(t)) fn(e, t); });
+})();
+
+/* js/core/journal-erreurs.js */
+/* =====================================================================
+   Abysse Academy · journal des erreurs JavaScript (signalements)
+   Garde en mémoire (jamais sur disque, jamais envoyé seul) les 20 dernières erreurs de la session. Un signalement
+   en joint les 5 dernières (message coupé, sans adresse ni donnée perso) pour que le diagnostic d'un bug soit simple.
+   AA.errLog(n) renvoie [{ m, w, t }] : message, lieu (fichier:ligne), heure.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, buf = [];
+  const clean = s => String(s == null ? "" : s).replace(/https?:\/\/[^\s/]+\//g, "").replace(/\s+/g, " ").slice(0, 160);
+  const push = (m, w) => { buf.push({ m: clean(m), w: clean(w), t: new Date().toISOString().slice(11, 19) }); if (buf.length > 20) buf.shift(); };
+  window.addEventListener("error", e => { if (e && e.message) push(e.message, (e.filename ? String(e.filename).split("/").pop() : "") + (e.lineno ? ":" + e.lineno : "")); });
+  window.addEventListener("unhandledrejection", e => { const r = e && e.reason; push(r && r.message ? r.message : r, "promesse"); });
+  AA.errLog = n => buf.slice(-(n || 20));
 })();
 
 /* js/core/i18n.js */
@@ -22793,7 +22811,7 @@ AA.content.over("cards", {
       const deepQ = m.quiz.filter(q => q.lvl === 2).length, gens = G.genKeys(m.id).length;
       const acc = G.moduleAcc(m.id);
       let body = "";
-      const tail = `${AA.sourcesHtml(m)}<div class="row lesson-tools">${AA.reportBtn(`data-rep="${tab}"`)}</div>`;
+      const tail = `${AA.sourcesHtml(m)}${AA.thumbsHtml ? AA.thumbsHtml(m.id) : ""}<div class="row lesson-tools">${AA.reportBtn(`data-rep="${tab}"`)}</div>`;
       if (tab === "essentiel") body = `${toc(m.essentiel)}${m.diagram && C.diagrams[m.diagram] ? C.diagrams[m.diagram]() : ""}<div class="prose">${m.essentiel}</div>${exampleCard(m)}${readBtn("e", read.e)}${tail}`;
       else if (tab === "approfondir") body = m.approfondir ? `<p class="callout"><span class="eyebrow">${t("lesson.deepIntro")}</span>${AA.i18n.raw("lesson.deepIntroS." + m.world) != null ? t("lesson.deepIntroS." + m.world) : t("lesson.deepIntroS")}</p>${toc(m.approfondir)}<div class="prose">${m.approfondir}</div>${exampleCard(m)}${readBtn("a", read.a)}${tail}` : AA.ui.empty("layers", t("lesson.noDeepT"), t("lesson.noDeepS"));
       else if (tab === "memo") body = m.memo.length ? `<div class="memo">${m.memo.map(([a, b]) => `<div><b>${u.esc(a)}</b><span class="muted">${u.esc(b)}</span></div>`).join("")}</div><div class="row fic-link"><a class="btn ghost sm" href="#/fiches/${m.world}/${m.id}">${AA.icon("download")} ${t("fic.printOne")}</a><a class="btn ghost sm" href="#/fiches/${m.world}">${t("fic.printWorld")}</a></div>
@@ -25742,6 +25760,7 @@ AA.content.over("cards", {
     if (r.mode) c.mode = r.mode;
     if (r.quote) { c.quote = String(r.quote).slice(0, 300); if (r.sec) c.sec = String(r.sec).slice(0, 80); }
     if (!r.qid && r.type !== "lesson" && r.text) c.text = String(r.text).slice(0, 200);
+    const er = AA.errLog ? AA.errLog(5) : []; if (er.length) c.errs = er;   /* 5 dernières erreurs JS de la session, pour le diagnostic */
     return c;
   };
   const exportText = list => list.map((r, i) => `${i + 1}. ${t("rep.k." + r.kind)} · ${r.qid || r.ref} (v${r.v}${r.lang ? ", " + r.lang : ""})${r.given ? "\n   Réponse donnée : " + r.given : ""}${r.note ? "\n   Remarque : " + r.note : ""}`).join("\n");
@@ -25752,6 +25771,7 @@ AA.content.over("cards", {
     const res = await fetch(AA.REPORT.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(payload(list)) });
     if (!res.ok) throw new Error("HTTP " + res.status);
   };
+  AA.reportRaw = async r => { if (!AA.REPORT.endpoint) throw new Error("no endpoint"); await post([r]); };
   /* Envoi : serveur si configuré (sinon mis en attente, renvoyé au retour du réseau), sinon partage du système, e-mail, copie. */
   const sendReports = async list => {
     const R = AA.REPORT;
@@ -25911,6 +25931,38 @@ AA.content.over("cards", {
     el.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-repscreen]"); if (b) AA.report(AA.reportScreen(name, args, el)); });
     new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(ensure); }).observe(el, { childList: true, subtree: true });
   };
+})();
+
+/* js/views/retour-cours.js */
+/* =====================================================================
+   Abysse Academy · « Ce cours était clair ? » 👍/👎 en un appui
+   Sous chaque cours (onglets Essentiel et Approfondir), deux boutons. Le vote est gardé dans AA.S.thumbs[cours]
+   ({ v: 1 | -1, d }) et envoyé tel quel au Worker (type « lesson », motif « clair » ou « flou »). Le Worker les compte
+   et ouvre une issue « retour:flou » dès que 3 personnes jugent un cours flou. Hors ligne ou sans Worker : le vote reste
+   local et repart au prochain appui. Un vote se change en rappuyant sur l'autre bouton.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, u = AA.u, t = AA.t;
+  AA.thumbsHtml = mid => {
+    const v = ((AA.S.thumbs || {})[mid] || {}).v || 0;
+    const b = (k, ic, val) => `<button class="chip ${v === val ? "on" : ""}" data-thumb="${k}" data-mid="${mid}" aria-pressed="${v === val}">${ic} ${t("thumb." + k)}</button>`;
+    return `<div class="thumbs" role="group" aria-label="${t("thumb.q")}"><span class="small muted">${t("thumb.q")}</span><div class="chips-wrap">${b("up", "👍", 1)}${b("down", "👎", -1)}</div><span class="xs muted" role="status" data-thumbmsg></span></div>`;
+  };
+  document.addEventListener("click", async e => {
+    const b = e.target.closest && e.target.closest("[data-thumb]"); if (!b) return;
+    const mid = b.dataset.mid, val = b.dataset.thumb === "up" ? 1 : -1, S = AA.S;
+    S.thumbs = S.thumbs || {};
+    S.thumbs[mid] = { v: val, d: u.today(), sent: false };
+    AA.store.save();
+    const box = b.closest(".thumbs");
+    box.querySelectorAll("[data-thumb]").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+    const msg = box.querySelector("[data-thumbmsg]");
+    try {
+      await AA.reportRaw({ id: "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), d: u.today(), v: AA.VERSION, kind: val > 0 ? "clair" : "flou", type: "lesson", ref: mid, lang: (AA.i18n && AA.i18n.lang) || "fr" });
+      S.thumbs[mid].sent = true; AA.store.save(); if (msg) msg.textContent = t("thumb.thanks");
+    } catch (err) { if (msg) msg.textContent = t("thumb.local"); }
+  });
 })();
 
 /* js/views/cursus.js */
@@ -35434,6 +35486,7 @@ AA.content.over("cards", {
 
   /* ---------- Nouveautés (les plus récentes en premier) ---------- */
   const NEWS = [
+    { v: "2.64", fr: ["Sous chaque cours, un petit « Ce cours était clair ? » : un appui sur 👍 ou 👎 suffit pour nous dire quels cours réécrire.", "Un signalement envoyé joint désormais les dernières erreurs de l'appli, ce qui aide à corriger plus vite."], en: ["Under every lesson, a small \"Was this lesson clear?\": one tap on 👍 or 👎 tells us which lessons to rewrite.", "A sent report now includes the app's latest errors, which helps us fix things faster."] },
     { v: "2.63", fr: ["22 questions « wahou » de plus avec 5 nouveaux schémas (remontée chronométrée, consommation, couleurs sous l'eau, profondeur des mélanges, tableau CO₂).", "Affichage plus soigné sur tous les écrans : marges entre les blocs, zones tactiles plus larges, texte plus confortable sur PC."], en: ["22 more “wow” questions with 5 new diagrams (timed ascent, air consumption, colours underwater, mix depth limits, CO₂ table).", "A more polished display on every screen: spacing between blocks, larger touch targets, more comfortable text on desktop."] },
     { v: "2.62", fr: ["109 nouvelles questions « wahou » en mise en situation (avec 13 schémas) : plongée bouteille de la découverte à E2, nitrox et RIFAP compris, et apnée de l'initiation à A4 et RIFAA. Des chiffres à calculer, des pièges et des réponses multiples."], en: ["109 new “wow” real-life scenario questions (with 13 diagrams): scuba from discovery to Level E2, nitrox and first aid included, and freediving from intro to A4 and RIFAA. Numbers to work out, traps and multiple answers."] },
     { v: "2.59", fr: ["Apnée : tu peux maintenant suivre de vrais cours d'apnée (A1 à A4 et RIFAA), séparés de la plongée bouteille : change de discipline dans « Mes disciplines » du Profil.", "32 nouvelles questions « wahou » en mise en situation, avec schémas, dans les quiz : plongée bouteille (tous les niveaux) et apnée. Elles portent l'étiquette « Mise en situation »."], en: ["Freediving: you can now follow real freediving courses (A1 to A4 and RIFAA), separate from scuba: switch discipline in “My disciplines” in Profile.", "32 new “wow” real-life scenario questions, with diagrams, in the quizzes: scuba (all levels) and freediving. They carry the “Real-life scenario” label."] },
@@ -37104,6 +37157,11 @@ AA.i18n.add("fr", {
   "hud.streakTodo": "Pas encore joué aujourd’hui : une seule question suffit à garder ta flamme.", "hud.last14": "Tes 14 derniers jours", "hud.keep": "5 minutes pour garder ma flamme",
   "home.doIt": "Faire", "home.whatFlash": "Flashcards ? C’est quoi",
   /* Signalements */
+  "thumb.q": "Ce cours était clair ?",
+  "thumb.up": "Oui",
+  "thumb.down": "Pas clair",
+  "thumb.thanks": "Merci, c'est noté.",
+  "thumb.local": "Noté sur ton appareil (envoi au prochain appui).",
   "rep.btn": "Signaler", "rep.title": "Signaler un problème", "rep.onQ": "Une question · {m}", "rep.onL": "{m} · {tab}",
   "rep.k.wrong": "C’est faux", "rep.k.unclear": "Pas clair", "rep.k.source": "Source à vérifier", "rep.k.typo": "Faute ou coquille", "rep.k.idea": "Idée",
   "rep.noteQ": "Explique en quelques mots (facultatif)", "rep.notePh": "Ex. : mon moniteur dit plutôt… / je ne comprends pas pourquoi…",
@@ -38154,6 +38212,11 @@ AA.i18n.add("en", {
   "hud.streakTodo": "Not played yet today: a single question is enough to keep your flame.", "hud.last14": "Your last 14 days", "hud.keep": "5 minutes to keep my flame",
   "home.doIt": "Do it", "home.whatFlash": "Flashcards? What are they",
   /* Reports */
+  "thumb.q": "Was this lesson clear?",
+  "thumb.up": "Yes",
+  "thumb.down": "Not clear",
+  "thumb.thanks": "Thanks, noted.",
+  "thumb.local": "Saved on your device (sent at your next tap).",
   "rep.btn": "Report", "rep.title": "Report a problem", "rep.onQ": "A question · {m}", "rep.onL": "{m} · {tab}",
   "rep.k.wrong": "It’s wrong", "rep.k.unclear": "Unclear", "rep.k.source": "Source to check", "rep.k.typo": "Typo", "rep.k.idea": "Idea",
   "rep.noteQ": "Explain in a few words (optional)", "rep.notePh": "E.g.: my instructor says instead… / I don’t understand why…",

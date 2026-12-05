@@ -3,7 +3,9 @@
    issue rouverte si elle avait été fermée). Étiquettes : signalement, motif:<kind>, type:<type>.
    Secrets : GITHUB_TOKEN (fine-grained, Issues lecture/écriture sur le seul dépôt). KV : REPORTS (correspondance élément → issue,
    anti-doublon, limite de débit). Variables : REPO, ORIGINS, LIMIT_PER_HOUR (défaut 40). */
-const MAX_REPORTS = 20, MAX_BODY = 40000;
+const MAX_REPORTS = 20, MAX_BODY = 40000, THUMB_ALERT = 3;
+const KINDS = ["wrong", "unclear", "hard", "disputed", "typo", "other", "source", "idea", "clair", "flou"], TYPES = ["question", "lesson", "step"];
+const ID_OK = /^[\w:./\-]{1,80}$/;   /* identifiants d'éléments : lettres, chiffres, : . / - _ seulement */
 const clip = (v, n) => String(v == null ? "" : v).slice(0, n);
 /* Neutralise les @mentions et les blocs de code pour qu'un signalement ne notifie personne. */
 const safe = s => s.replace(/@/g, "@​").replace(/```/g, "'''");
@@ -12,6 +14,7 @@ const univOf = r => (r.univers === "apnee" ? "apnee" : "bouteille");
 const bodyOf = r => safe(["- Discipline : " + (univOf(r) === "apnee" ? "apnée" : "plongée bouteille"), "- Motif : " + clip(r.kind, 20), "- Référence : `" + clip(r.qid || r.ref, 80) + "` (" + clip(r.type, 12) + ")",
   "- Version : " + clip(r.v, 12) + ", langue " + clip(r.lang, 4) + (r.mode ? ", mode " + clip(r.mode, 20) : "") + ", le " + clip(r.d, 10),
   r.given ? "- Réponse donnée : " + clip(r.given, 200) : "", r.sec ? "- Section : " + clip(r.sec, 80) : "", r.quote ? "- Passage :\n> " + clip(r.quote, 300).replace(/\n/g, "\n> ") : "",
+  Array.isArray(r.errs) && r.errs.length ? "- Erreurs récentes de l'appli :\n" + r.errs.slice(0, 5).map(e => "  - " + clip(e && e.m, 160) + (e && e.w ? " (" + clip(e.w, 40) + ")" : "")).join("\n") : "",
   r.note ? "- Remarque : " + clip(r.note, 1500) : "", r.text ? "\n> " + clip(r.text, 200).replace(/\n/g, "\n> ") : ""].filter(Boolean).join("\n"));
 
 export default {
@@ -35,12 +38,30 @@ export default {
     await env.REPORTS.put(rk, String(used + list.length), { expirationTtl: 7200 });
     const gh = (path, method, body) => fetch("https://api.github.com/repos/" + env.REPO + path, {
       method, headers: { Authorization: "Bearer " + env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "abysse-signalements", "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    let res;
     for (const r of list) {
       const id = clip(r.qid || r.ref, 80), kind = clip(r.kind, 20), rid = clip(r.id, 40);
-      if (!id || !rid) continue;
+      if (!id || !rid || !ID_OK.test(id) || !ID_OK.test(rid) || !KINDS.includes(kind) || !TYPES.includes(clip(r.type, 12))) continue;   /* champs hors format : ignorés */
+      if (kind === "clair" || kind === "flou") {
+        /* 👍/👎 sur un cours : compteurs seulement ; une issue « retour:flou » s'ouvre quand THUMB_ALERT personnes jugent le cours flou. */
+        if (await env.REPORTS.get("seen:" + rid)) continue;
+        const tk = "th:" + id, th = JSON.parse(await env.REPORTS.get(tk) || '{"up":0,"down":0}');
+        th[kind === "clair" ? "up" : "down"]++;
+        if (kind === "flou" && th.down >= THUMB_ALERT && !th.n) {
+          res = await gh("/issues", "POST", { title: safe("[cours] " + id + " : jugé pas clair"), body: safe("Retours 👍/👎 : " + th.up + " clair, " + th.down + " pas clair (pour ce cours `" + id + "`). À relire et réécrire."), labels: ["retour:flou", "type:lesson"] });
+          if (!res.ok) return out(502, "github " + res.status);
+          th.n = (await res.json()).number;
+        } else if (kind === "flou" && th.n) {
+          res = await gh("/issues/" + th.n + "/comments", "POST", { body: safe("Nouveau retour « pas clair » : " + th.down + " au total, " + th.up + " clair.") });
+          if (!res.ok) return out(502, "github " + res.status);
+        }
+        await env.REPORTS.put(tk, JSON.stringify(th));
+        await env.REPORTS.put("seen:" + rid, "1", { expirationTtl: 604800 });
+        continue;
+      }
       if (await env.REPORTS.get("seen:" + rid)) continue;               /* renvoi du même signalement : ignoré */
       const key = "el:" + id, known = await env.REPORTS.get(key);
-      let issue = known ? JSON.parse(known) : null, res;
+      let issue = known ? JSON.parse(known) : null;
       if (issue) {
         res = await gh("/issues/" + issue.n + "/comments", "POST", { body: bodyOf(r) });
         if (!res.ok) return out(502, "github " + res.status);
