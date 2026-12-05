@@ -79,7 +79,7 @@
 <div class="callout ex"><span class="eyebrow">Your turn</span>Calculate the volume of 6 L of gas at 10, 20, 30 and 40 m. Check with the diagram in the course.</div>
 <h3>Before moving on</h3>
 <ul><li>☐ I calculate absolute pressure in my head.</li><li>☐ I know where the change is greatest.</li><li>☐ I understand why we progress in small steps.</li></ul>{{situ:ap-sx-pression}}`,
-    memo: [["Pressure", "1 bar more every 10 m."], ["Boyle", "Volume halved at 10 m, quartered at 30 m."], ["Surface", "The biggest changes are between 0 and 10 m."], ["Calculation", "Volume = surface volume ÷ absolute pressure."], ["Residual", "Air left after a complete exhale."]],
+    memo: [["Pressure", "1 bar more every 10 m."], ["Boyle", "Volume divided by 2 at 10 m, by 4 at 30 m."], ["Surface", "The biggest changes are between 0 and 10 m."], ["Calculation", "Volume = surface volume ÷ absolute pressure."], ["Residual", "Air left after a complete exhale."]],
     moniteur: ["Can you show me lung compression with an empty bottle?", "Why do the ears hurt first near the surface?"],
     quiz: [
       ["A freediver is at 10 m at sea: what absolute pressure do they experience?", ["1 bar", "2 bar", "3 bar", "10 bar"], "1 bar of air plus 1 bar of water: 2 bar absolute."],
@@ -98,7 +98,7 @@
     ["At 10 metres", "The pressure is 2 bar absolute: your lung volume is halved. You equalise your ears in time."],
     ["At 20 metres", "The pressure reaches 3 bar: the lungs are down to a third of their volume. You feel heavier, you stay relaxed."],
     ["Return", "On the way up the volume gradually returns to its starting value. You give your buddy the OK sign."]
-  ], ["Pressure: 1 bar more every 10 m.", "Volume halved at 10 m, quartered at 30 m.", "The biggest changes are near the surface."]);
+  ], ["Pressure: 1 bar more every 10 m.", "Volume divided by 2 at 10 m, by 4 at 30 m.", "The biggest changes are near the surface."]);
   C.situEN("ap-sx-pression", "Boyle’s calculation live", "Two freedivers · 20 m line · buoy", null, [
     ["Surface", "At the surface the pressure is 1 bar. Sam’s lungs hold about 6 litres."],
     ["At 10 metres", "The pressure is 2 bar: his lung volume is halved, 3 litres. He equalises his ears."],

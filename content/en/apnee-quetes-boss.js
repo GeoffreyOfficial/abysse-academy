@@ -5,7 +5,7 @@
   S("boss-ap-init", { title: "The peaceful jellyfish", sub: "One evening at the pool, a giant jellyfish floats in mid-water: show it that you know how to relax and watch over yourself.", cast: {"manon":"Manon, freediving instructor","yanis":"Yanis, your buddy"}, role: "Freediving boss quest",
     bossIntro: "At the bottom of the imaginary pool, a jellyfish floats in mid-water. Relaxation, breathing, safety: it wants to see whether you have understood the basics before your first level.",
     epilogue: "The jellyfish gently moves aside and lets you through. Manon smiles: “The A1 level awaits you.”" }, {
-    q1: n("Poolside, 7 p.m. Water at 28 °C.", "We start with the preparation: how do you breathe before a breath-hold?", "What do you do?", [
+    q1: n("Poolside, 19h. Water at 28 °C.", "We start with the preparation: how do you breathe before a breath-hold?", "What do you do?", [
       ["Ten fast, deep breaths to fill my lungs.", "Hyperventilation masks the urge to breathe and favours blackout. You breathe slowly and fully."],
       ["A few slow, full breaths, relaxed, without forcing.", "Slow, full, relaxed: that is the right preparation. No hyperventilation."],
       ["I hold my breath for a minute to warm up.", "Testing yourself by holding your breath uses oxygen for nothing. You prepare calmly."]]),

@@ -3100,7 +3100,7 @@ html.in-session .sx-stage{height:clamp(220px,calc(100dvh - 210px),700px)}
 .aq3 .grow{display:grid;gap:2px;min-width:0}
 
 @media (prefers-reduced-motion:reduce){.sx-btn,.sx-vg i{transition:none}}
-.sx-fict{display:flex;gap:6px;align-items:flex-start}.sx-fict svg{flex:none;width:14px;height:14px;margin-top:2px}
+.sx-fict{display:block}.sx-fict svg{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
 .sx-ovc .sx-silent svg{width:16px;height:16px}
 /* Compteurs des aventures par monde (« 0/2 ») */
 .st-group>span:last-child{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -15344,7 +15344,7 @@ ${S}{{situ:ap-situ-milieu}}`,
 <div class="callout ex"><span class="eyebrow">Your turn</span>Calculate the volume of 6 L of gas at 10, 20, 30 and 40 m. Check with the diagram in the course.</div>
 <h3>Before moving on</h3>
 <ul><li>☐ I calculate absolute pressure in my head.</li><li>☐ I know where the change is greatest.</li><li>☐ I understand why we progress in small steps.</li></ul>{{situ:ap-sx-pression}}`,
-    memo: [["Pressure", "1 bar more every 10 m."], ["Boyle", "Volume halved at 10 m, quartered at 30 m."], ["Surface", "The biggest changes are between 0 and 10 m."], ["Calculation", "Volume = surface volume ÷ absolute pressure."], ["Residual", "Air left after a complete exhale."]],
+    memo: [["Pressure", "1 bar more every 10 m."], ["Boyle", "Volume divided by 2 at 10 m, by 4 at 30 m."], ["Surface", "The biggest changes are between 0 and 10 m."], ["Calculation", "Volume = surface volume ÷ absolute pressure."], ["Residual", "Air left after a complete exhale."]],
     moniteur: ["Can you show me lung compression with an empty bottle?", "Why do the ears hurt first near the surface?"],
     quiz: [
       ["A freediver is at 10 m at sea: what absolute pressure do they experience?", ["1 bar", "2 bar", "3 bar", "10 bar"], "1 bar of air plus 1 bar of water: 2 bar absolute."],
@@ -15363,7 +15363,7 @@ ${S}{{situ:ap-situ-milieu}}`,
     ["At 10 metres", "The pressure is 2 bar absolute: your lung volume is halved. You equalise your ears in time."],
     ["At 20 metres", "The pressure reaches 3 bar: the lungs are down to a third of their volume. You feel heavier, you stay relaxed."],
     ["Return", "On the way up the volume gradually returns to its starting value. You give your buddy the OK sign."]
-  ], ["Pressure: 1 bar more every 10 m.", "Volume halved at 10 m, quartered at 30 m.", "The biggest changes are near the surface."]);
+  ], ["Pressure: 1 bar more every 10 m.", "Volume divided by 2 at 10 m, by 4 at 30 m.", "The biggest changes are near the surface."]);
   C.situEN("ap-sx-pression", "Boyle’s calculation live", "Two freedivers · 20 m line · buoy", null, [
     ["Surface", "At the surface the pressure is 1 bar. Sam’s lungs hold about 6 litres."],
     ["At 10 metres", "The pressure is 2 bar: his lung volume is halved, 3 litres. He equalises his ears."],
@@ -16151,7 +16151,7 @@ ${S}{{situ:ap-situ-prepa}}`,
 <p>Rescue equipment (oxygen, survival blanket, kit) must be accessible and checked before the session.</p>
 <h3>The alert message, word for word</h3>
 <ol><li><b>Who</b> is calling and from where: boat or site name, position, call-back number.</li><li><b>What</b>: blackout in freediving, number of victims.</li><li><b>Condition</b>: conscious or not, breathing or not.</li><li><b>Moves done</b>: BTT, ventilation, oxygen since what time.</li><li>Parameters: depth, duration, number of breath-holds.</li></ol>
-<div class="callout ex"><span class="eyebrow">Example</span>“This is the boat Alizé, off the East point, call-back on 06… A 35-year-old freediver had a blackout at the surface after a 25 m dive. He has been conscious for 2 minutes, is breathing, and has been on oxygen since 2:10 pm.”</div>
+<div class="callout ex"><span class="eyebrow">Example</span>“This is the boat Alizé, off the East point, call-back on 06… A 35-year-old freediver had a blackout at the surface after a 25 m dive. He has been conscious for 2 minutes, is breathing, and has been on oxygen since 14:10.”</div>
 <h3>The written assessment</h3>
 <p>You note: the time, the length of the breath-hold, the signs (cough, pink sputum, dizziness), the moves performed. This assessment is handed to the rescuers.</p>
 <h3>Common mistakes</h3>
@@ -16180,7 +16180,7 @@ ${S}{{situ:ap-situ-prepa}}`,
   ], ["Alert: who, where, what, condition, moves done.", "Oxygen as soon as possible, note the time.", "Monitoring warm, no return to the water."]);
   C.situEN("ap-sx-rifaa-bilan", "A call that really helps", "Two rescuers · boat · VHF", null, [
     ["The message", "Noé calls the CROSS on channel 16: boat Alizé, position, blackout in freediving, victim conscious for 2 minutes."],
-    ["Details", "He gives the moves done: BTT, oxygen since 2:10 pm, normal breathing."],
+    ["Details", "He gives the moves done: BTT, oxygen since 14:10, normal breathing."],
     ["Listening", "He does not hang up until the rescuers have understood everything and ask him to stay on the line."],
     ["Written assessment", "While waiting, Lisa notes the oxygen time, the length of the breath-hold and the signs observed."]
   ], ["Message: who, where, what, condition, moves.", "Do not hang up before the rescuers.", "Written assessment handed to the rescuers."]);
@@ -16739,7 +16739,7 @@ ${S}{{situ:ap-situ-profondeur}}`,
     moniteur: ["How do I progress safely in steps?", "What surface interval between two deep breath-holds?"],
     quiz: [
       ["Going from 10 m (2 bar) to 40 m (5 bar), by how much does lung volume decrease?", ["It is divided by 2.5", "It is divided by 4", "It is divided by 2", "It is divided by 5"], "Boyle: V × P is constant, so 5 ÷ 2 = 2.5."],
-      ["Why does lung volume change the most in the first metres?", ["From 1 to 2 bar it is halved; from 4 to 5 bar, only by a fifth", "Because the water is warmer near the surface", "Because the lungs harden at depth", "Because the weight lightens quickly at the surface"], "The relative pressure change is greatest near the surface."],
+      ["Why does lung volume change the most in the first metres?", ["From 1 to 2 bar it is divided by 2; from 4 to 5 bar, only by a fifth", "Because the water is warmer near the surface", "Because the lungs harden at depth", "Because the weight lightens quickly at the surface"], "The relative pressure change is greatest near the surface."],
       ["Why is narcosis rarer in freediving than on scuba?", ["You do not breathe compressed air at depth: nitrogen stays low", "Because freediving is always done closer to the surface", "Because cold water suppresses narcosis", "Because the mask filters the nitrogen from the air"], "The lungs do not receive air at ambient pressure: the nitrogen absorbed stays limited."],
       ["What increases the risk of a decompression accident the most in deep freediving?", ["Chaining deep breath-holds with short surface intervals", "Diving after a light meal and water", "Breathing slowly before each breath-hold", "Doing a single breath-hold with a long rest"], "Each deep breath-hold loads a little nitrogen; without rest, it builds up."],
       ["To progress towards 40 m, you…", ["go in small steps with a safety team", "go as deep as possible the first time", "dive alone at night", "copy a friend's record"], "Progress in steps, with safety."],
@@ -17220,7 +17220,7 @@ ${S}{{situ:ap-situ-secu-profonde}}`,
   "use strict";
   const C = AA.content, S = C.storyEN, n = C.n, fin = C.fin;
   S("ap-bassin", { title: "First session in the pool", sub: "Static apnea in pairs: breathing too fast, a breath-hold that is too long, a buddy who stops moving.", cast: {"manon":"Manon, freediving instructor","yanis":"Yanis, your buddy"}, role: "Beginner freediver (Initiation)" }, {
-    b1: n("Poolside, 7 p.m. The water is at 28 °C. Manon gathers the group.", "Tonight, static apnea in pairs: one with their face in the water, the other beside them, never taking their eyes off them.", "With Yanis, what do you decide before starting?", [
+    b1: n("Poolside, 19h. The water is at 28 °C. Manon gathers the group.", "Tonight, static apnea in pairs: one with their face in the water, the other beside them, never taking their eyes off them.", "With Yanis, what do you decide before starting?", [
       ["Each trains on their own: the instructor watches the whole room.", "Manon cannot watch every face continuously. The real safety net is your buddy, next to you."],
       ["We see who lasts the longest, it's motivating.", "A duration contest pushes you past your limit: that is how blackouts happen. You always stop before it."],
       ["We split up: one does the breath-hold, the other watches without taking their eyes off them.", "One freediver, one attentive watcher: that is the basic rule. You never train alone."]]),
@@ -17298,7 +17298,7 @@ ${S}{{situ:ap-situ-secu-profonde}}`,
       ["I ascend calmly, without waiting: tiredness reduces my margin.", "Tired, you have less reserve. You ascend early, calmly, and keep a margin for the end of the ascent."],
       ["I hold on a few seconds more to finish the planned dive.", "When breath runs short early, the end of the ascent is the critical moment. You give in, you do not cling to the plan."],
       ["I ascend fast, kicking hard to save time.", "Ascending fast by forcing consumes more oxygen. A calm, efficient ascent is safer."]]),
-    m3x: n("One metre from the surface, your body stiffens. Your movements become jerky, you lose your balance. Noa, head down, has seen nothing.", null, "What happens?", [
+    m3x: n("1 m from the surface, your body stiffens. Your movements become jerky, you lose your balance. Noa, head down, has seen nothing.", null, "What happens?", [
       ["Nothing: you reach the surface alone and take a breath.", "A freediver who “samba”-s (jerky movements) is a hair's breadth from blackout. With no watching, they can fall into the water."],
       ["You hold on to the line, you breathe, and Noa, looking up, catches you.", "You were lucky: a loss of motor control with no witness can end in a blackout. The attentive buddy is your only net."]]),
     m4: n("At the surface, Jo comes to see you: he noticed Noa's phone.", "I saw you diving while Noa was looking elsewhere. What do you have to tell me?", "How do you react?", [
@@ -17451,7 +17451,7 @@ ${S}{{situ:ap-situ-secu-profonde}}`,
   S("boss-ap-init", { title: "The peaceful jellyfish", sub: "One evening at the pool, a giant jellyfish floats in mid-water: show it that you know how to relax and watch over yourself.", cast: {"manon":"Manon, freediving instructor","yanis":"Yanis, your buddy"}, role: "Freediving boss quest",
     bossIntro: "At the bottom of the imaginary pool, a jellyfish floats in mid-water. Relaxation, breathing, safety: it wants to see whether you have understood the basics before your first level.",
     epilogue: "The jellyfish gently moves aside and lets you through. Manon smiles: “The A1 level awaits you.”" }, {
-    q1: n("Poolside, 7 p.m. Water at 28 °C.", "We start with the preparation: how do you breathe before a breath-hold?", "What do you do?", [
+    q1: n("Poolside, 19h. Water at 28 °C.", "We start with the preparation: how do you breathe before a breath-hold?", "What do you do?", [
       ["Ten fast, deep breaths to fill my lungs.", "Hyperventilation masks the urge to breathe and favours blackout. You breathe slowly and fully."],
       ["A few slow, full breaths, relaxed, without forcing.", "Slow, full, relaxed: that is the right preparation. No hyperventilation."],
       ["I hold my breath for a minute to warm up.", "Testing yourself by holding your breath uses oxygen for nothing. You prepare calmly."]]),
@@ -60729,7 +60729,7 @@ ${G("ap-flotte")}
 <p>Trois effets s’ajoutent : le volume des <b>poumons</b> diminue, la <b>combinaison</b> s’écrase (le néoprène contient des bulles), et le <b>lest</b> ne change pas. La poussée d’Archimède baisse, le poids reste : la flottabilité devient négative.</p>
 ${ex("Exemple", "Léo porte 4 kg avec une combinaison de 5 mm : il flotte juste en surface, neutre vers 10 m, puis tombe doucement. Avec 6 kg, il coule dès 3 ou 4 m : il peine à remonter.")}
 <h3>Régler son lestage</h3>
-<ol><li>En surface, poumons pleins, tête sortie, on doit flotter juste au niveau des yeux.</li><li>Poumons vides, on coule doucement.</li><li>On ajuste de 500 g en 500 g, avec le moniteur.</li></ol>
+<ol><li>En surface, poumons pleins, tête sortie, on doit flotter juste au niveau des yeux.</li><li>Poumons vides, on coule doucement.</li><li>On ajuste par pas de 500 g, avec le moniteur.</li></ol>
 <h3>Cas particuliers</h3>
 <p>Combinaison neuve : plus flottante. Eau douce : moins de lest. Après une séance, le néoprène est plus compressé : le lestage évolue. On vérifie à chaque changement.</p>`,
     memo: [["Trois effets", "Poumons, combinaison, lest : le lest, lui, ne change pas."], ["500 g", "Ajuster par petits pas."]],

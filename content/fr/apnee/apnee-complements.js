@@ -112,7 +112,7 @@ ${G("ap-flotte")}
 <p>Trois effets s’ajoutent : le volume des <b>poumons</b> diminue, la <b>combinaison</b> s’écrase (le néoprène contient des bulles), et le <b>lest</b> ne change pas. La poussée d’Archimède baisse, le poids reste : la flottabilité devient négative.</p>
 ${ex("Exemple", "Léo porte 4 kg avec une combinaison de 5 mm : il flotte juste en surface, neutre vers 10 m, puis tombe doucement. Avec 6 kg, il coule dès 3 ou 4 m : il peine à remonter.")}
 <h3>Régler son lestage</h3>
-<ol><li>En surface, poumons pleins, tête sortie, on doit flotter juste au niveau des yeux.</li><li>Poumons vides, on coule doucement.</li><li>On ajuste de 500 g en 500 g, avec le moniteur.</li></ol>
+<ol><li>En surface, poumons pleins, tête sortie, on doit flotter juste au niveau des yeux.</li><li>Poumons vides, on coule doucement.</li><li>On ajuste par pas de 500 g, avec le moniteur.</li></ol>
 <h3>Cas particuliers</h3>
 <p>Combinaison neuve : plus flottante. Eau douce : moins de lest. Après une séance, le néoprène est plus compressé : le lestage évolue. On vérifie à chaque changement.</p>`,
     memo: [["Trois effets", "Poumons, combinaison, lest : le lest, lui, ne change pas."], ["500 g", "Ajuster par petits pas."]],

@@ -72,7 +72,7 @@
 <p>Rescue equipment (oxygen, survival blanket, kit) must be accessible and checked before the session.</p>
 <h3>The alert message, word for word</h3>
 <ol><li><b>Who</b> is calling and from where: boat or site name, position, call-back number.</li><li><b>What</b>: blackout in freediving, number of victims.</li><li><b>Condition</b>: conscious or not, breathing or not.</li><li><b>Moves done</b>: BTT, ventilation, oxygen since what time.</li><li>Parameters: depth, duration, number of breath-holds.</li></ol>
-<div class="callout ex"><span class="eyebrow">Example</span>“This is the boat Alizé, off the East point, call-back on 06… A 35-year-old freediver had a blackout at the surface after a 25 m dive. He has been conscious for 2 minutes, is breathing, and has been on oxygen since 2:10 pm.”</div>
+<div class="callout ex"><span class="eyebrow">Example</span>“This is the boat Alizé, off the East point, call-back on 06… A 35-year-old freediver had a blackout at the surface after a 25 m dive. He has been conscious for 2 minutes, is breathing, and has been on oxygen since 14:10.”</div>
 <h3>The written assessment</h3>
 <p>You note: the time, the length of the breath-hold, the signs (cough, pink sputum, dizziness), the moves performed. This assessment is handed to the rescuers.</p>
 <h3>Common mistakes</h3>
@@ -101,7 +101,7 @@
   ], ["Alert: who, where, what, condition, moves done.", "Oxygen as soon as possible, note the time.", "Monitoring warm, no return to the water."]);
   C.situEN("ap-sx-rifaa-bilan", "A call that really helps", "Two rescuers · boat · VHF", null, [
     ["The message", "Noé calls the CROSS on channel 16: boat Alizé, position, blackout in freediving, victim conscious for 2 minutes."],
-    ["Details", "He gives the moves done: BTT, oxygen since 2:10 pm, normal breathing."],
+    ["Details", "He gives the moves done: BTT, oxygen since 14:10, normal breathing."],
     ["Listening", "He does not hang up until the rescuers have understood everything and ask him to stay on the line."],
     ["Written assessment", "While waiting, Lisa notes the oxygen time, the length of the breath-hold and the signs observed."]
   ], ["Message: who, where, what, condition, moves.", "Do not hang up before the rescuers.", "Written assessment handed to the rescuers."]);

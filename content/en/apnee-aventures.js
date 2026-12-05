@@ -3,7 +3,7 @@
   "use strict";
   const C = AA.content, S = C.storyEN, n = C.n, fin = C.fin;
   S("ap-bassin", { title: "First session in the pool", sub: "Static apnea in pairs: breathing too fast, a breath-hold that is too long, a buddy who stops moving.", cast: {"manon":"Manon, freediving instructor","yanis":"Yanis, your buddy"}, role: "Beginner freediver (Initiation)" }, {
-    b1: n("Poolside, 7 p.m. The water is at 28 °C. Manon gathers the group.", "Tonight, static apnea in pairs: one with their face in the water, the other beside them, never taking their eyes off them.", "With Yanis, what do you decide before starting?", [
+    b1: n("Poolside, 19h. The water is at 28 °C. Manon gathers the group.", "Tonight, static apnea in pairs: one with their face in the water, the other beside them, never taking their eyes off them.", "With Yanis, what do you decide before starting?", [
       ["Each trains on their own: the instructor watches the whole room.", "Manon cannot watch every face continuously. The real safety net is your buddy, next to you."],
       ["We see who lasts the longest, it's motivating.", "A duration contest pushes you past your limit: that is how blackouts happen. You always stop before it."],
       ["We split up: one does the breath-hold, the other watches without taking their eyes off them.", "One freediver, one attentive watcher: that is the basic rule. You never train alone."]]),
@@ -81,7 +81,7 @@
       ["I ascend calmly, without waiting: tiredness reduces my margin.", "Tired, you have less reserve. You ascend early, calmly, and keep a margin for the end of the ascent."],
       ["I hold on a few seconds more to finish the planned dive.", "When breath runs short early, the end of the ascent is the critical moment. You give in, you do not cling to the plan."],
       ["I ascend fast, kicking hard to save time.", "Ascending fast by forcing consumes more oxygen. A calm, efficient ascent is safer."]]),
-    m3x: n("One metre from the surface, your body stiffens. Your movements become jerky, you lose your balance. Noa, head down, has seen nothing.", null, "What happens?", [
+    m3x: n("1 m from the surface, your body stiffens. Your movements become jerky, you lose your balance. Noa, head down, has seen nothing.", null, "What happens?", [
       ["Nothing: you reach the surface alone and take a breath.", "A freediver who “samba”-s (jerky movements) is a hair's breadth from blackout. With no watching, they can fall into the water."],
       ["You hold on to the line, you breathe, and Noa, looking up, catches you.", "You were lucky: a loss of motor control with no witness can end in a blackout. The attentive buddy is your only net."]]),
     m4: n("At the surface, Jo comes to see you: he noticed Noa's phone.", "I saw you diving while Noa was looking elsewhere. What do you have to tell me?", "How do you react?", [

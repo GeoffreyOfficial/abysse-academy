@@ -114,7 +114,7 @@ html.in-session .sx-stage{height:clamp(220px,calc(100dvh - 210px),700px)}
 .aq3 .grow{display:grid;gap:2px;min-width:0}
 
 @media (prefers-reduced-motion:reduce){.sx-btn,.sx-vg i{transition:none}}
-.sx-fict{display:flex;gap:6px;align-items:flex-start}.sx-fict svg{flex:none;width:14px;height:14px;margin-top:2px}
+.sx-fict{display:block}.sx-fict svg{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
 .sx-ovc .sx-silent svg{width:16px;height:16px}
 /* Compteurs des aventures par monde (« 0/2 ») */
 .st-group>span:last-child{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
