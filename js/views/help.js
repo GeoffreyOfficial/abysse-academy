@@ -155,11 +155,27 @@
         const r = Object.assign({ id: Date.now().toString(36), d: u.today(), v: AA.VERSION, kind: o.kind, type: target.type, ref, world, file: extra.fileHint || fileOf(world, gen), label, text, note: u.$("#repn").value.trim(), status: "new", univers: (world && AA.univers) ? AA.univers.ofWorld(world) : (AA.univers ? AA.univers.current() : "bouteille") }, extra);
         r.h = hashOf(r); if (opt.replace) S.reports = S.reports.filter(x => x.id !== opt.replace);
         S.reports.push(r); AA.store.save(); fx().sfx.up(); if (opt.replace) AA.router.refresh();
-        u.$("#repbody").innerHTML = `<div class="rep-done center" role="status"><div class="rep-done-ic">${AA.icon("check")}</div><h3>${t("rep.okT")}</h3><p class="muted">${t("rep.okQ")}</p>
-          <button class="btn block" id="repnow">${AA.icon("share")} ${t("rep.sendNow")}</button>
-          <button class="btn ghost block" id="replater">${t("rep.later")}</button><p class="small" id="repmsg2" role="status"></p></div>`;
-        u.$("#replater").onclick = () => { close(); fx().toast(t("rep.okT"), t("rep.okS", { n: pending().length }), "flag", () => AA.router.go("reports")); };
-        u.$("#repnow").onclick = async () => { const res = await sendReports([r]); const m = u.$("#repmsg2"); if (m) m.textContent = res; };
+        const sendView = () => {
+          u.$("#repbody").innerHTML = `<div class="rep-done center" role="status"><div class="rep-done-ic">${AA.icon("check")}</div><h3>${t("rep.okT")}</h3><p class="muted">${t("rep.okQ")}</p>
+            <button class="btn block" id="repnow">${AA.icon("upload")} ${t("rep.sendTeam")}</button>
+            <button class="btn ghost block" id="replater">${t("rep.later")}</button><p class="small" id="repmsg2" role="status"></p></div>`;
+          u.$("#replater").onclick = () => { close(); fx().toast(t("rep.okT"), t("rep.okS", { n: pending().length }), "flag", () => AA.router.go("reports")); };
+          u.$("#repnow").onclick = async () => {
+            u.$("#repbody").innerHTML = `<div class="rep-done center" role="status"><div class="rep-spin" aria-hidden="true"></div><h3>${t("rep.sending")}</h3><p class="small muted" id="repmsg2">${t("rep.sendingS")}</p></div>`;
+            const res = await sendReports([r]); if (!res.text) { sendView(); return; }
+            if (res.k === "ok") {
+              u.$("#repbody").innerHTML = `<div class="rep-done center" role="status"><div class="rep-done-ic">${AA.icon("check")}</div><h3>${t("rep.sentT")}</h3><p class="muted" id="repmsg2">${res.text}</p>
+                <button class="btn block" id="repsee">${t("rep.follow")}</button><button class="btn ghost block" id="repclose">${t("rep.close")}</button></div>`;
+              u.$("#repsee").onclick = () => { close(); AA.router.go("reports"); }; u.$("#repclose").onclick = close;
+            } else {
+              u.$("#repbody").innerHTML = `<div class="rep-done center" role="alert"><div class="rep-done-ic warn">${AA.icon("refresh")}</div><h3>${t("rep.failT")}</h3><p class="muted" id="repmsg2">${res.text}</p>
+                <button class="btn block" id="repretry">${AA.icon("refresh")} ${t("rep.retry")}</button><button class="btn ghost block" id="replater">${t("rep.later")}</button></div>`;
+              u.$("#repretry").onclick = () => { r.status = "new"; sendView(); u.$("#repnow").click(); };
+              u.$("#replater").onclick = () => { close(); AA.router.go("reports"); };
+            }
+          };
+        };
+        sendView();
       };
     };
     wire();
@@ -237,15 +253,15 @@
   const sendReports = async list => {
     const R = AA.REPORT;
     if (R.endpoint) {
-      try { await post(list); mark(list); return t("rep.sentAuto"); }
-      catch (e) { list.forEach(r => { r.status = "queued"; }); AA.store.save(); return t("rep.queued"); }
+      try { await post(list); mark(list); return { k: "ok", text: t("rep.sentAuto") }; }
+      catch (e) { list.forEach(r => { r.status = "queued"; }); AA.store.save(); return { k: "fail", text: t("rep.queued") }; }
     }
     const txt = "Signalements Abysse Academy\n\n" + exportText(list) + "\n```json\n" + JSON.stringify(payload(list)) + "\n```\n";
-    if (navigator.share) { try { await navigator.share({ title: "Signalements Abysse Academy", text: txt }); mark(list); return t("rep.sentOk"); } catch (e) { if (e && e.name === "AbortError") return ""; } }
+    if (navigator.share) { try { await navigator.share({ title: "Signalements Abysse Academy", text: txt }); mark(list); return { k: "ok", text: t("rep.sentOk") }; } catch (e) { if (e && e.name === "AbortError") return { k: "" , text: "" }; } }
     let copied = false; try { await navigator.clipboard.writeText(txt); copied = true; } catch (e) {}
-    if (R.email) { mark(list); const url = "mailto:" + R.email + "?subject=" + encodeURIComponent("Signalement Abysse Academy") + "&body=" + encodeURIComponent(txt.slice(0, 1800)); try { window.open(url, "_self"); } catch (e) {} return copied ? t("rep.mailCopied") : t("rep.mailOpened"); }
-    if (copied) { mark(list); return t("rep.copiedOk"); }
-    return t("club.copyFail");
+    if (R.email) { mark(list); const url = "mailto:" + R.email + "?subject=" + encodeURIComponent("Signalement Abysse Academy") + "&body=" + encodeURIComponent(txt.slice(0, 1800)); try { window.open(url, "_self"); } catch (e) {} return { k: "ok", text: copied ? t("rep.mailCopied") : t("rep.mailOpened") }; }
+    if (copied) { mark(list); return { k: "ok", text: t("rep.copiedOk") }; }
+    return { k: "fail", text: t("club.copyFail") };
   };
   /* Renvoie les signalements que le joueur a déjà choisi d'envoyer (« queued ») quand le réseau revient. */
   const flush = async () => {
@@ -259,17 +275,17 @@
     tab: "profile", depth: 3,
     render(el) {
       const S = AA.S, list = S.reports || [], todo = pending();
-      const stat = r => changed(r) ? `<span class="chip warn">${t("rep.upd")}</span>` : handledIn(r) ? `<span class="chip good">${t("rep.st.fixed", { v: handledIn(r) })}</span>` : r.status === "sent" ? `<span class="chip">${t("rep.st.sent")}</span>` : `<span class="chip warn">${t("rep.st.new")}</span>`;
+      const stat = r => changed(r) ? `<span class="chip warn">${t("rep.upd")}</span>` : handledIn(r) ? `<span class="chip good">${t("rep.st.fixed", { v: handledIn(r) })}</span>` : r.status === "sent" ? `<span class="chip good">${AA.icon("check")} ${t("rep.st.sent")}</span>` : r.status === "queued" ? `<span class="chip warn">${t("rep.st.queued")}</span>` : `<span class="chip warn">${t("rep.st.new")}</span>`;
       el.innerHTML = `${ui.head(t("rep.list"), "profile", AA.helpBtn("reports"))}
-        <p class="muted">${t("rep.listS")}</p>
-        ${list.length ? `<div class="row" style="margin:var(--sp-3) 0">${todo.length ? `<button class="btn" id="repsend">${AA.icon("share")} ${t("rep.sendN", { n: todo.length })}</button>` : ""}<button class="btn ghost" id="repx">${AA.icon("download")} ${t("rep.export")}</button><button class="btn ghost" id="repc">${AA.icon("note")} ${t("rep.copy")}</button></div><p class="small" id="repmsg" role="status"></p>
+        <p class="muted">${t("rep.listS")}</p>${list.length ? `<p class="rep-sum" role="status"><b>${list.length - todo.length}</b> ${t("rep.sumSent")} · <b>${todo.length}</b> ${t("rep.sumTodo")}</p>` : ""}
+        ${list.length ? `<div class="row" style="margin:var(--sp-3) 0">${todo.length ? `<button class="btn" id="repsend">${AA.icon("upload")} ${t("rep.sendN", { n: todo.length })}</button>` : ""}<button class="btn ghost" id="repx">${AA.icon("download")} ${t("rep.export")}</button><button class="btn ghost" id="repc">${AA.icon("note")} ${t("rep.copy")}</button></div><p class="small" id="repmsg" role="status"></p>
         <div class="stack">${list.slice().reverse().map(r => `<section class="card rep-item"><div class="row between"><span class="chip">${t("rep.k." + r.kind)}</span><span class="xs muted">${u.fmtDate ? u.fmtDate(r.d) : r.d}</span></div>
           <b>${u.esc(r.label)}</b>${r.note ? `<p class="small" style="margin:0">${u.esc(r.note)}</p>` : ""}${r.quote ? `<blockquote class="rep-quote">${u.esc(r.quote)}</blockquote>` : ""}<p class="xs muted mono" style="margin:0">${u.esc(r.ref)}</p>${curHtml(r)}
           <div class="row between">${stat(r)}<span class="row">${r.type === "lesson" ? `<a class="btn ghost sm" href="#/lesson/${u.esc(r.ref)}">${t("rep.open")}</a>` : ""}${targetOf(r) ? `<button class="btn ghost sm" data-rupd="${r.id}">${t("rep.edit")}</button>` : ""}<button class="btn ghost sm danger" data-rdel="${r.id}">${t("rep.del")}</button></span></div></section>`).join("")}</div>
         <button class="btn ghost block" id="repall" style="margin-top:var(--sp-4)">${t("rep.clear")}</button>`
         : ui.empty("flag", t("rep.noneT"), t("rep.noneS"))}`;
       const msg = s => { const m = u.$("#repmsg"); if (m) m.textContent = s; };
-      const sd = u.$("#repsend"); if (sd) sd.onclick = async () => { const res = await sendReports(todo); if (res) { msg(res); setTimeout(() => AA.router.refresh(), 1200); } };
+      const sd = u.$("#repsend"); if (sd) sd.onclick = async () => { sd.disabled = true; sd.textContent = t("rep.sending"); const res = await sendReports(todo); if (res.text) { msg(res.text); setTimeout(() => AA.router.refresh(), 1200); } else AA.router.refresh(); };
       const x = u.$("#repx"); if (x) x.onclick = () => AA.pwa.saveFile("abysse-signalements-" + u.today() + ".json", JSON.stringify(Object.assign(payload(list), { exported: u.today() })), msg);
       const c = u.$("#repc"); if (c) c.onclick = async () => {
         const txt = "Signalements Abysse Academy\n\n" + exportText(list);

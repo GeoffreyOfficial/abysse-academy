@@ -26,10 +26,10 @@
     const ready = state === "ready", busyDl = state === "loading";
     const d = (banner = document.createElement("div"));
     d.className = "maj-bandeau"; d.setAttribute("role", "status");
-    d.innerHTML = `<span class="medal">${AA.icon(ready ? "check" : "sparkle")}</span>
-      <div class="maj-txt"><b>${u.esc(t(ready ? "maj.readyT" : busyDl ? "maj.loadT" : "maj.newT"))}</b><span>${u.esc(t(ready ? "maj.readyS" : busyDl ? "maj.loadS" : "maj.newS"))}</span></div>
-      ${busyDl ? "" : `<button class="btn gold sm" id="majGo">${u.esc(t(ready ? "maj.restart" : "maj.update"))}</button>`}
-      ${ready || busyDl ? "" : `<button class="btn ghost sm" id="majLater">${u.esc(t("maj.later"))}</button>`}`;
+    d.className = "maj-bandeau" + (ready ? " is-ready" : busyDl ? " is-load" : "");
+    d.innerHTML = `<div class="maj-top"><span class="medal">${AA.icon(ready ? "check" : "sparkle")}</span>
+      <div class="maj-txt"><b>${u.esc(t(ready ? "maj.readyT" : busyDl ? "maj.loadT" : "maj.newT"))}</b><span>${u.esc(t(ready ? "maj.readyS" : busyDl ? "maj.loadS" : "maj.newS"))}</span></div></div>
+      ${busyDl ? `<div class="maj-bar" aria-hidden="true"><i></i></div>` : `<div class="maj-act">${ready ? "" : `<button class="btn ghost sm" id="majLater">${u.esc(t("maj.later"))}</button>`}<button class="btn gold sm" id="majGo">${u.esc(t(ready ? "maj.restart" : "maj.update"))}</button></div>`}`;
     document.body.appendChild(d);
     const go = d.querySelector("#majGo"), later = d.querySelector("#majLater");
     if (go) go.onclick = onGo;

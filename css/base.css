@@ -421,9 +421,14 @@ html:not(.ready) .shell{opacity:0}
 .diagram .d-text{font-size:14px} .diagram .d-strong{font-size:15px}
 .diagram [class^="t-"],.diagram [class*=" t-"]{font-size:14px}
 /* Appli Android : bannière « Nouvelle version disponible » (discrète, non bloquante) */
-.maj-bandeau{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:79;width:max-content;max-width:calc(100% - 24px);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:flex-end;padding:8px 12px 8px 8px;border-radius:var(--r-lg);background:var(--surface-2);border:1px solid var(--gold);box-shadow:var(--shadow);animation:toastIn .35s var(--ease)}
-.maj-bandeau .medal{width:34px;height:34px;flex:0 0 auto} .maj-bandeau .medal svg{width:18px;height:18px}
-.maj-bandeau .maj-txt{flex:1 1 150px;min-width:0} .maj-bandeau b{display:block;color:var(--gold);font:700 var(--fs-md) var(--font-display)} .maj-bandeau .maj-txt span{font-size:var(--fs-sm);color:var(--ink-2)}
+.maj-bandeau{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 10px);z-index:79;width:min(440px,calc(100% - 24px));display:grid;gap:12px;padding:14px;border-radius:var(--r-lg);background:linear-gradient(160deg,var(--surface-2),var(--surface));border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);box-shadow:var(--shadow),0 0 0 1px rgba(0,0,0,.15);animation:toastIn .35s var(--ease)}
+.maj-bandeau .maj-top{display:flex;gap:12px;align-items:center;min-width:0}
+.maj-bandeau .medal{width:40px;height:40px;flex:0 0 auto} .maj-bandeau .medal svg{width:20px;height:20px}
+.maj-bandeau .maj-txt{flex:1 1 auto;min-width:0;display:grid;gap:2px} .maj-bandeau b{display:block;color:var(--gold);font:700 var(--fs-md) var(--font-display);line-height:1.25} .maj-bandeau .maj-txt span{font-size:var(--fs-sm);color:var(--ink-2);line-height:1.4;overflow-wrap:anywhere}
+.maj-bandeau .maj-act{display:grid;grid-template-columns:1fr 1fr;gap:10px} .maj-bandeau .maj-act .btn{min-height:44px;width:100%;justify-content:center} .maj-bandeau.is-ready .maj-act{grid-template-columns:1fr}
+.maj-bandeau .maj-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden} .maj-bandeau .maj-bar i{display:block;height:100%;width:40%;border-radius:99px;background:var(--gold);animation:majBar 1.2s ease-in-out infinite}
+@keyframes majBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){.maj-bandeau .maj-bar i{animation:none;width:60%}}
 
 /* 2.45.1 : décors animés hors de l'écran en pause (js/ui/offscreen.js) */
 .aa-off,.aa-off::before,.aa-off::after,.aa-off *,.aa-off *::before,.aa-off *::after{animation-play-state:paused!important}

@@ -172,6 +172,7 @@ Dire « thème X » au Chef technique donne cette section à jour. Les chemins s
 
 Les plus récents en tête. Format : voir « Fin de travail d'un fil enfant ».
 
+- 2026-12-05 · sans bump · design/signalements · `css/base.css` (.maj-bandeau), `js/core/maj-android.js`, `js/views/help.js`, `locales/*.js`, `css/revisions-examens-briefing.css` · bannière « Nouvelle version » redessinée (carte, boutons égaux, barre de téléchargement) ; signalement : plus d'icône de partage, « Envoyer à l'équipe Abysse » avec états envoi / envoyé / échec + Réessayer, résumé et chip « En attente de réseau » dans Mes signalements · `sendReports` renvoie `{k,text}` ; ids `#repnow`/`#repmsg2` gardés pour les tests · captures dans `/mnt/project-files/captures/design-maj-signalement/`.
 - 2026-12-05 · sans bump · refactor · `tests/e2e/`, `locales/*-<domaine>.js`, `css/` (4 fichiers), `js/views/aventures-outils.js` + `aventures-mer-en-coupe.js`, `.github/workflows/pages.yml`, `docs/` · e2e/locales/CSS/aventures découpés sans changer le comportement ; fichiers générés plus commités, site publié sur gh-pages · voir « Connaissance par thème » ; `AA.storyKit` partage les outils d'aventures.
 - 2026-12-05 · sans bump · outillage · `scripts/capture-validation.js`, `docs/EQUIPE.md` · captures mobile 390 px + PC pour valider une nouveauté · `--click` pour les écrans à démarrer.
 - 2026-12-05 · 2.61 à 2.63 · design/quiz · `css/`, `content/*/questions-wahou-2.js`, `-3.js` · finition premium tous écrans, 32 + 22 questions « wahou » avec schémas et explications FR/EN · texte ×1,4 et 280 px.
