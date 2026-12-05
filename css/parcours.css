@@ -1,0 +1,35 @@
+/* Parcours : bouton bascule « Liste | Carte » et suggestions repliées */
+.pc-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap}
+.pc-head .pagetitle{margin:0;min-width:0}
+.pc-seg{flex:0 0 auto;overflow:visible;max-width:100%}
+.pc-seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 18px;font-size:var(--fs-md,1rem)}
+.pc-seg svg{width:18px;height:18px}
+.pc-more{margin:var(--sp-3) 0 var(--sp-4);border:1px solid var(--line-soft);border-radius:var(--r-lg,16px);background:var(--surface-2)}
+.pc-more summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;min-height:44px;display:flex;align-items:center;gap:8px}
+.pc-more summary::-webkit-details-marker{display:none}
+.pc-more summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.pc-more[open] summary::after{transform:rotate(-135deg)}
+.pc-more .tu-then{padding:0 12px 12px}
+/* Étapes de fin de niveau (examen blanc, aventure, boss) : mêmes états en Liste et en Carte */
+.et-chip{font-size:var(--fs-xs,.75rem);white-space:nowrap;align-self:flex-start}
+.et-chip.es-lock{background:var(--surface-3);color:var(--muted)}
+.et-chip.es-todo{background:var(--primary-soft);color:var(--primary)}
+.et-chip.es-doing{background:var(--gold-soft);color:var(--gold)}
+.et-chip.es-done{background:var(--ok-soft);color:var(--ok)}
+.tu-step.et-step.es-done .tu-num{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.tu-step.et-step.es-lock .tu-num{color:var(--muted)}
+.tu-step.et-step.es-lock .tu-step-a{opacity:.85}
+.node.examn{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD9B0,var(--accent) 60%,#8A3A00);color:#2a1200;box-shadow:0 6px 0 #5A2600,0 0 0 6px var(--accent-soft,rgba(255,150,60,.2));text-decoration:none}
+.node.examn.done{background:radial-gradient(circle at 35% 30%,#C9F5D6,var(--ok) 60%,#0B5A2A);color:#04251A}
+.node.examn.lock{background:var(--surface-3);color:var(--muted);box-shadow:0 6px 0 var(--surface-2)}
+.et-spot .info .et-chip,.map .bossspot .info .et-chip{display:block;width:max-content;max-width:100%;margin-top:4px}
+.ml-row.et-row .et-chip{flex:0 0 auto}
+
+.et-opt .tu-num{border-style:dashed}
+.et-chip.et-opt-chip{margin-inline-start:4px}
+.et-mini{margin:8px 0;gap:10px}
+.et-mini .node.sm{width:3rem;height:3rem;border:2px dashed color-mix(in srgb,var(--wc) 70%,#fff);box-shadow:none}
+.et-mini .node.sm svg{width:1.3rem;height:1.3rem}
+.et-mini .node.sm.cur::after{display:none}
+.et-mini .info b{font-size:.85rem;margin:0}
+.et-mini .info .et-chip{display:block;width:max-content;max-width:100%;margin-top:2px}

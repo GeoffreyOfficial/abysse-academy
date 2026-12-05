@@ -1,0 +1,102 @@
+/* =====================================================================
+   Abysse Academy 2.57 · raccourcis clavier (PC) et écran « Nouveautés »
+   - Alt+1 à Alt+5 : les cinq onglets ; « ? » : liste des raccourcis ;
+     « / » ou Ctrl+K (recherche) et A-D / 1-4 / Entrée (quiz, boss) existaient déjà.
+   - « Nouveautés » : après une mise à jour, une carte sur l'accueil résume
+     les changements (profile.seenVer). Un nouvel utilisateur ne la voit pas.
+   Pour une nouvelle version : ajouter une entrée en TÊTE de NEWS.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, u = AA.u, t = AA.t, ui = AA.ui, fx = AA.fx, V = AA.views, L = AA.L;
+  const esc = s => u.esc(String(s == null ? "" : s));
+
+  /* ---------- Nouveautés (les plus récentes en premier) ---------- */
+  const NEWS = [
+    { v: "2.64", fr: ["Sous chaque cours, un petit « Ce cours était clair ? » : un appui sur 👍 ou 👎 suffit pour nous dire quels cours réécrire.", "Un signalement envoyé joint désormais les dernières erreurs de l'appli, ce qui aide à corriger plus vite."], en: ["Under every lesson, a small \"Was this lesson clear?\": one tap on 👍 or 👎 tells us which lessons to rewrite.", "A sent report now includes the app's latest errors, which helps us fix things faster."] },
+    { v: "2.63", fr: ["22 questions « wahou » de plus avec 5 nouveaux schémas (remontée chronométrée, consommation, couleurs sous l'eau, profondeur des mélanges, tableau CO₂).", "Affichage plus soigné sur tous les écrans : marges entre les blocs, zones tactiles plus larges, texte plus confortable sur PC."], en: ["22 more “wow” questions with 5 new diagrams (timed ascent, air consumption, colours underwater, mix depth limits, CO₂ table).", "A more polished display on every screen: spacing between blocks, larger touch targets, more comfortable text on desktop."] },
+    { v: "2.62", fr: ["109 nouvelles questions « wahou » en mise en situation (avec 13 schémas) : plongée bouteille de la découverte à E2, nitrox et RIFAP compris, et apnée de l'initiation à A4 et RIFAA. Des chiffres à calculer, des pièges et des réponses multiples."], en: ["109 new “wow” real-life scenario questions (with 13 diagrams): scuba from discovery to Level E2, nitrox and first aid included, and freediving from intro to A4 and RIFAA. Numbers to work out, traps and multiple answers."] },
+    { v: "2.59", fr: ["Apnée : tu peux maintenant suivre de vrais cours d'apnée (A1 à A4 et RIFAA), séparés de la plongée bouteille : change de discipline dans « Mes disciplines » du Profil.", "32 nouvelles questions « wahou » en mise en situation, avec schémas, dans les quiz : plongée bouteille (tous les niveaux) et apnée. Elles portent l'étiquette « Mise en situation »."], en: ["Freediving: you can now follow real freediving courses (A1 to A4 and RIFAA), separate from scuba: switch discipline in “My disciplines” in Profile.", "32 new “wow” real-life scenario questions, with diagrams, in the quizzes: scuba (all levels) and freediving. They carry the “Real-life scenario” label."] },
+    { v: "2.58", fr: ["Apnée : 7 aventures avec leurs mésaventures (hyperventilation, samba, oreille bloquée, lest de trop, mauvais binôme…) et une quête avant chaque boss.", "Combat de boss d'apnée : jauge de souffle au lieu de l'air, plongeurs sans bouteille."], en: ["Freediving: 7 adventures with their mishaps (hyperventilation, samba, blocked ear, too much weight, a bad buddy…) and a quest before each boss.", "Freediving boss fights: a breath gauge instead of air, divers without a tank."] },
+    { v: "2.57", fr: ["Raccourcis clavier sur ordinateur : Alt+1 à 5 pour les onglets, « ? » pour la liste.", "Écran « Nouveautés » après chaque mise à jour."], en: ["Keyboard shortcuts on desktop: Alt+1 to 5 for the tabs, “?” for the list.", "A “What's new” screen after each update."] },
+    { v: "2.56", fr: ["Dernière sauvegarde visible et tests de restauration.", "Outils d'apnée : tables CO₂/O₂ et lestage.", "L'apnée est disponible en anglais.", "Questions N2 : chaque mauvaise réponse explique pourquoi elle est fausse."], en: ["Last backup is now visible, with restore tests.", "Freediving tools: CO₂/O₂ tables and weighting.", "Freediving is available in English.", "N2 questions: every wrong answer explains why it is wrong."] },
+    { v: "2.55", fr: ["Apnée : parcours A1 à A4 et RIFAA, séparé de la plongée bouteille (menu « Mes disciplines » dans le Profil).", "Trophées et quête d'apnée, mises en situation sans bouteille."], en: ["Freediving: A1 to A4 and RIFAA courses, separate from scuba (“My disciplines” in Profile).", "Freediving trophies and quest, scenes without a tank."] },
+    { v: "2.54", fr: ["Combat de boss lisible sur téléphone : la scène reste en haut pendant les questions.", "Signalements suivis dans l'appli : relire, modifier ou supprimer ton message."], en: ["Boss fights readable on phones: the scene stays on top during questions.", "Reports tracked in the app: re-read, edit or delete your message."] },
+    { v: "2.53", fr: ["Signes de plongée : dessins libres de droits pour presque tous les signes, avec crédits dans « À propos »."], en: ["Dive signals: freely licensed drawings for almost every signal, credited in “About”."] },
+    { v: "2.52", fr: ["Signaler une erreur depuis n'importe quelle question, cours ou aventure.", "Aventure du jour et « Mets ça en pratique »."], en: ["Report a mistake from any question, lesson or adventure.", "Adventure of the day and “Put it into practice”."] },
+    { v: "2.50", fr: ["Exercices spéciaux (briefing, problèmes, successions) directement dans le parcours."], en: ["Special exercises (briefing, problems, sequences) right inside the path."] }
+  ];
+  AA.NEWS = NEWS;
+  /* Une entrée est « nouvelle » si sa version est plus récente que la dernière vue sur CET appareil :
+     peu importe les versions sautées (pas toutes publiées sur Play, ou installation tardive). */
+  const num = v => String(v || "0").split(".").map(x => parseInt(x, 10) || 0);
+  const newer = (a, b) => { const x = num(a), y = num(b); return x[0] !== y[0] ? x[0] > y[0] : (x[1] || 0) > (y[1] || 0); };
+  const isNew = (n, from) => !!from && newer(n.v, from) && !newer(n.v, AA.VERSION);
+  const entry = (n, from) => `<section class="card" style="margin-top:var(--sp-3)"><h3>${L("Version", "Version")} ${esc(n.v)}${isNew(n, from) ? ` <span class="chip ok">${L("Nouveau", "New")}</span>` : ""}</h3><ul class="small" style="margin:6px 0 0;padding-left:1.2em">${L(n.fr, n.en).map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>`;
+  const seen = () => { AA.S.profile.seenVer = AA.VERSION; AA.store.save(); };
+
+  AA.view("news", {
+    tab: "profile", depth: 2,
+    render(el) {
+      const from = AA.S.profile.seenVer;
+      el.innerHTML = `${ui.head(L("Nouveautés", "What's new"), "settings")}${NEWS.map(n => entry(n, from)).join("")}`;
+      seen();
+    }
+  });
+
+  /* Carte sur l'accueil : une fois par mise à jour, jamais pour un tout nouvel utilisateur. */
+  if (V.home) {
+    const r0 = V.home.render;
+    V.home.render = function (el, args) {
+      const out = r0.call(this, el, args);
+      const S = AA.S, P = S.profile;
+      if (!P.seenVer && (!S.xp || S.createdAt === u.today())) { seen(); return out; }
+      const fresh = NEWS.filter(n => isNew(n, P.seenVer));
+      if (P.seenVer && P.seenVer !== AA.VERSION && !fresh.length) seen(); /* mise à jour sans nouveauté à raconter */
+      else if (P.seenVer && P.seenVer !== AA.VERSION && !u.$("#newscard", el)) {
+        const h = u.$(".hello", el), lines = fresh.slice(0, 3).map(n => L(n.fr, n.en)[0]);
+        const html = `<section class="card drive-card" id="newscard"><div class="drive-ic">${AA.icon("star")}</div><div class="stack" style="gap:6px">
+          <b class="h4">${L("Quoi de neuf depuis ta dernière visite", "What's new since your last visit")}</b><ul class="small" style="margin:0;padding-left:1.2em">${lines.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+          <div class="row"><a class="btn sm" id="newsgo" href="#/news">${L("Tout voir", "See all")}</a><button class="btn ghost sm" id="newsok">${L("OK", "OK")}</button></div></div></section>`;
+        if (h) h.insertAdjacentHTML("afterend", html); else el.insertAdjacentHTML("afterbegin", html);
+        u.$("#newsok", el).onclick = () => { seen(); const c = u.$("#newscard"); if (c) c.remove(); };
+      } else if (!P.seenVer) seen();
+      return out;
+    };
+  }
+
+  /* ---------- Raccourcis clavier ---------- */
+  const rows = () => [
+    [L("Onglets : Accueil, Cours, Entraîner, Progrès, Profil", "Tabs: Home, Courses, Train, Progress, Profile"), "Alt + 1…5"],
+    [L("Recherche", "Search"), "/  ·  Ctrl + K"],
+    [L("Cette liste", "This list"), "?"],
+    [L("Fermer une fenêtre", "Close a window"), "Échap"],
+    [L("Quiz : choisir une réponse", "Quiz: pick an answer"), "A  B  C  D"],
+    [L("Combat de boss : choisir une réponse", "Boss fight: pick an answer"), "1  2  3  4"],
+    [L("Quiz et boss : question suivante", "Quiz and boss: next question"), "Entrée"]
+  ];
+  const help = () => ui.sheet(`<div class="stack"><h3>${L("Raccourcis clavier", "Keyboard shortcuts")}</h3>
+    <div class="tbl"><table>${rows().map(([a, k]) => `<tr><td>${esc(a)}</td><td><span class="kbd">${esc(k)}</span></td></tr>`).join("")}</table></div></div>`, L("Raccourcis clavier", "Keyboard shortcuts"));
+  AA.shortcutsHelp = help;
+  const TABS = () => (ui.TABS || [["home"], ["map"], ["train"], ["lab"], ["profile"]]).map(x => x[0]);
+  document.addEventListener("keydown", e => {
+    const tg = e.target;
+    if (e.ctrlKey || e.metaKey || e.defaultPrevented || (tg && (/INPUT|TEXTAREA|SELECT/.test(tg.tagName) || tg.isContentEditable)) || u.$(".sheet-wrap")) return;
+    if (e.altKey && !e.shiftKey && /^Digit[1-9]$/.test(e.code)) {
+      const id = TABS()[+e.code.slice(5) - 1]; if (!id) return;
+      e.preventDefault(); fx.sfx.tap(); AA.router.go(id); return;
+    }
+    if (!e.altKey && e.key === "?") { e.preventDefault(); help(); }
+  });
+
+  /* Lien dans « À propos » : utile surtout sur ordinateur. */
+  if (V.about) {
+    const r1 = V.about.render;
+    V.about.render = function (el, args) {
+      r1.call(this, el, args);
+      const abv = u.$("#abv", el); if (!abv) return;
+      abv.insertAdjacentHTML("beforeend", `<div class="row" style="margin-top:var(--sp-3)"><a class="btn ghost sm" href="#/news">${L("Nouveautés", "What's new")}</a><button class="btn ghost sm" id="kbdhelp">${L("Raccourcis clavier", "Keyboard shortcuts")}</button></div>`);
+      u.$("#kbdhelp", el).onclick = help;
+    };
+  }
+})();

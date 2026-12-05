@@ -1,0 +1,73 @@
+/* =====================================================================
+   Abysse Academy · contrastes lisibles (WCAG AA) dans tous les thèmes
+   Chargé en dernier : corrige les textes trop pâles repérés par
+   tests/contrast.test.js (4,5:1 pour le texte, 3:1 pour le grand texte).
+   Les couleurs de base des thèmes sont dans css/tokens.css et
+   css/themes-cours.css ; ici, seulement les cas particuliers.
+   ===================================================================== */
+
+/* Une pastille posée sur un bouton plein (« +5 XP » de « J'ai lu ce cours ») :
+   elle reprend la couleur du texte du bouton au lieu de son jaune. */
+.btn:not(.ghost) .chip{background:rgba(0,0,0,.16);color:var(--bi);border-color:color-mix(in srgb,var(--bi) 35%,transparent)}
+
+/* Tuiles indisponibles : estompées, mais leur explication reste lisible. */
+.tile.off{opacity:.92}
+
+/* Trophées et collection pas encore gagnés : estompés, toujours lisibles. */
+.trophy.off{opacity:.88}
+.x3-role,.x3-ev{opacity:.82}
+
+/* Thèmes clairs (Lagon, Nacre) : les couleurs vives écrites en dur
+   (série de jours, phases du boss) sont foncées pour rester lisibles. */
+[data-aa-mode="light"] .pill.fire[data-tier="3"]{color:#D23200} [data-aa-mode="light"] .pill.fire[data-tier="4"]{color:#E10028} [data-aa-mode="light"] .pill.fire[data-tier="5"]{color:#0076B3} [data-aa-mode="light"] .pill.fire[data-tier="6"]{color:#A61EFF} [data-aa-mode="light"] .pill.fire[data-tier="7"],[data-aa-mode="light"] .pill.fire[data-tier="8"]{color:#8B6B00}
+.pill.fire.cold{opacity:.85}
+[data-aa-mode="light"] .bx-phases li span{color:color-mix(in srgb,var(--glow) 62%,#000)}
+/* Barre de profondeur du cursus : texte blanc sur la couleur foncée du monde. */
+[data-aa-mode="light"] .dc-bar.pa span{color:#fff}
+/* Rang Légendaire : dégradé doré foncé sous le texte blanc. */
+[data-aa-mode="light"] .tq-dot.tq-legend,[data-aa-mode="light"] .tq-legend .tq-badge{background:linear-gradient(100deg,var(--gold),color-mix(in srgb,#000 18%,var(--gold)) 50%,var(--gold))}
+/* Carte du boss final : halo clair sous le texte foncé. */
+[data-aa-mode="light"] .gm-final{background:radial-gradient(90% 120% at 15% 50%,color-mix(in srgb,var(--glow) 16%,var(--surface)),var(--surface) 70%)}
+
+/* Parcours : les étapes « plus tard » gardent un texte plein, seule la pastille s'estompe. */
+.rd-node.st-later{opacity:1} .rd-node.st-later .rd-dot{opacity:.8}
+.rd-br .muted,.tq-dot.tq-none,.tq-none .tq-badge{color:var(--ink-2)}
+
+/* Pastilles colorées : fond opaque, pour rester lisibles même posées sur un
+   panneau teinté (en-tête de monde, de cours, profil). */
+.chip.pri{background:color-mix(in srgb,var(--primary) 12%,var(--surface))}
+.chip.gold{background:color-mix(in srgb,var(--gold) 14%,var(--surface))}
+.chip.ok{background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.chip.warn{background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.fx-tag{background:color-mix(in srgb,var(--fxc,var(--primary)) 12%,var(--surface))}
+/* La pastille « +5 XP » d'un bouton plein garde son propre fond (règle plus haut). */
+.btn:not(.ghost) .chip.gold,.btn:not(.ghost) .chip.pri{background:rgba(0,0,0,.16)}
+
+/* Thèmes clairs : en-têtes de monde et de cours moins teintés sous le texte. */
+[data-aa-mode="light"] .worldhead{background:linear-gradient(160deg,color-mix(in srgb,var(--wc) 13%,var(--surface)),var(--surface) 65%)}
+[data-aa-mode="light"] .lesson-hero{background:linear-gradient(160deg,color-mix(in srgb,var(--wc) 13%,var(--surface)),var(--surface) 70%)}
+
+/* Encadrés (exemple, piège, à vérifier) : fond opaque sous le titre coloré. */
+.callout.ex{background:color-mix(in srgb,var(--primary) 10%,var(--surface))}
+.callout.trap{background:color-mix(in srgb,var(--accent) 11%,var(--surface))}
+.callout.check{background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
+
+/* Mots trouvés par la recherche : texte foncé sur le surlignage. */
+mark{color:var(--ink)}
+
+/* Écran à cristaux liquides du simulateur : étiquettes moins pâles. */
+.sx-lcd small{opacity:.9}
+
+/* Aperçu de fiche à imprimer : papier blanc dans tous les thèmes, donc
+   couleurs de texte d'un thème clair à l'intérieur. */
+.fic-preview{--ink:#111;--ink-2:#333;--muted:#555;--primary:#0B6F76;--accent:#9A3412;--gold:#7A5B12;--ok:#1E6B40;--bad:#A12C3E;--surface:#fff;--surface-2:#F4F7F9;--surface-3:#E8EEF1;--line:#DDE;--line-soft:rgba(0,0,0,.08)}
+.fic-preview{--primary-ink:#fff;--accent-ink:#fff;--gold-ink:#fff}
+.sr-row mark,.sr-best mark{color:var(--ink)}
+
+/* Formules dans le texte : pastille opaque (pas de double teinte dans un encadré). */
+.fx-in,.prose b.kw.fx-in,.prose strong.kw.fx-in{background:color-mix(in srgb,var(--primary) 10%,var(--surface))!important}
+
+/* Écran d'ordinateur dans un cours : chiffres clairs sur fond noir dans tous les thèmes. */
+.prose .situ-lcd b,.prose .situ-lcd b.kw,.situ-lcd b.kw{color:#b8ffd9!important;background:none!important}
+/* Pastille neutre dans une étape du parcours : « .spot .info span » la rendait grise (4,25:1 en thème Abysse) */
+.spot .info span.chip:not(.ok):not(.warn):not(.gold):not(.pri):not(.bad){color:var(--ink-2)}
