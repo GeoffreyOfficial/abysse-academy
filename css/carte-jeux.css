@@ -404,3 +404,11 @@ html.reduce-motion .bt-arena *,html.reduce-motion .bt-intro *,html.reduce-motion
 .exp2 .exp-flow p{margin:2px 0 0;line-height:1.45}
 .exp2 .exp-flow li.ok p{font-weight:700}
 .reduce-motion .exp2 .exp-flow li{animation:none}
+
+/* Explique-moi : la feuille ne déborde jamais (2.65) : colonne de la grille bornée à la largeur, tableaux et graphiques compris. */
+.exp2 .exp-step{grid-template-columns:minmax(0,1fr)}
+.exp2 .exp-step>*,.exp2 .exp-body,.exp2 .exp-sheet,.exp2 .diagram{min-width:0;max-width:100%}
+.exp2 .exp-prose table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.exp2 .exp-step h3{overflow-wrap:anywhere}
+.exp2 .diagram svg,.exp2 .exp-step svg:not(.aa-i){max-width:100%;height:auto}
+@media (max-width:480px){.exp2 .exp-prose table th,.exp2 .exp-prose table td{padding:7px 6px;font-size:.84rem;letter-spacing:0}}
