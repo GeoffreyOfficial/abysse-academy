@@ -5,15 +5,16 @@
    Après une erreur : on explique d'abord CE QUE tu as choisi, puis (replié)
    pourquoi chacune des autres est fausse. Après une bonne réponse : le
    même détail replié, pour comprendre les pièges. Sans texte : rien
-   ne change. Les textes sont en français : masqués en anglais.
+   ne change. FR dans AA.content.why, EN dans AA.content.whyEn.
    ===================================================================== */
 (function () {
   "use strict";
   const AA = window.AA, u = AA.u, t = AA.t, esc = u.esc;
   const W = AA.whyWrong = {};
   W.of = q => {
-    if (!q || q.type || !q.id || !q.c || AA.i18n.lang !== "fr") return null;
-    const o = (AA.content.why || {})[q.id]; if (!o) return null;
+    if (!q || q.type || !q.id || !q.c) return null;
+    const en = AA.i18n.lang === "en";
+    const o = ((en ? AA.content.whyEn : AA.content.why) || {})[q.id]; if (!o) return null;
     const w = q.c.map((_, i) => (i === q.a ? "" : o[i] || ""));
     return w.some(Boolean) ? w : null;
   };

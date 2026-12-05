@@ -132,9 +132,13 @@ section("Pourquoi cette réponse est fausse (2.56)");
     q.c.forEach((_, i) => { if (i === q.a) ok(!W[id][i], `${id} : la bonne réponse (${i}) ne doit pas avoir d’explication d’erreur`); else ok(W[id][i] && W[id][i].length >= 15 && W[id][i].length <= 260, `${id} : choix ${i} sans explication ou longueur hors 15–260 caractères`); });
     Object.keys(W[id]).forEach(k => ok(+k < q.c.length, `${id} : indice ${k} hors des choix`));
   });
-  const n2 = C.questions.filter(q => !q.type && q.world === "n2");
-  const missing = n2.filter(q => !W[q.id]).map(q => q.id);
-  ok(missing.length === 0, `N2 : ${missing.length} QCM sans explication par réponse : ${missing.slice(0, 10).join(", ")}`);
+  /* 2.60 : tous les mondes, FR et EN. PENDING = mondes pas encore couverts (à vider). */
+  const PENDING = ["rifap", "e1", "n3", "n4", "e2", "nitrox", "ap-init", "ap-a1", "ap-a2", "ap-rifaa", "ap-a3", "ap-a4", "n2"];
+  const WE = C.whyEn || {};
+  Object.keys(WE).forEach(id => { const q = byId[id]; if (!q) return; q.c.forEach((_, i) => { if (i !== q.a && W[id] && W[id][i]) ok(WE[id][i] && WE[id][i].length >= 15 && WE[id][i].length <= 260, `${id} : choix ${i} sans explication EN ou longueur hors 15–260`); }); });
+  const all = C.questions.concat(C.mix || []).filter(q => !q.type && !PENDING.includes(q.world));
+  const missing = all.filter(q => !W[q.id] || !WE[q.id] || q.c.some((_, i) => i !== q.a && (!W[q.id][i] || !WE[q.id][i]))).map(q => q.id);
+  ok(missing.length === 0, `${missing.length} QCM sans explication par réponse (FR+EN) : ${missing.slice(0, 10).join(", ")}`);
   console.log(`  ${n} questions expliquées réponse par réponse`);
 }
 
