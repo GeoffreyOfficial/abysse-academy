@@ -52,7 +52,7 @@ var AA_FILES = {
     "content/fr/n2-ordi.js", "content/fr/cours-enrichis.js", "content/fr/questions-complementaires.js",
     "content/fr/audit-qcm.js", "content/fr/aventures-audit.js", "content/fr/aventures-par-role.js",
     "content/fr/boss-quests.js", "content/fr/procs.js", "content/fr/sigles.js", "content/fr/mises-en-situation.js",
-    "content/fr/chasse-erreurs.js", "content/fr/aventure-plongee-guidee.js", "content/fr/audit-qcm-indices.js", "content/fr/pourquoi-faux-lib.js", "content/fr/pourquoi-faux-n2.js", "content/fr/pourquoi-faux-decouverte.js", "content/fr/pourquoi-faux-n1.js", "content/fr/pourquoi-faux-wahou-2.js", "content/fr/pourquoi-faux-rifap.js", "content/fr/pourquoi-faux-n3.js", "content/fr/pourquoi-faux-n4.js", "content/fr/pourquoi-faux-e1.js", "content/fr/audit-doublons-256.js",
+    "content/fr/chasse-erreurs.js", "content/fr/aventure-plongee-guidee.js", "content/fr/audit-qcm-indices.js", "content/fr/pourquoi-faux-lib.js", "content/fr/pourquoi-faux-n2.js", "content/fr/pourquoi-faux-decouverte.js", "content/fr/pourquoi-faux-n1.js", "content/fr/pourquoi-faux-wahou-2.js", "content/fr/pourquoi-faux-rifap.js", "content/fr/pourquoi-faux-n3.js", "content/fr/pourquoi-faux-n4.js", "content/fr/pourquoi-faux-e1.js", "content/fr/pourquoi-faux-wahou-2-n3-e1.js", "content/fr/audit-doublons-256.js",
     "content/fr/simulateur-missions.js", "content/fr/rangs-situations.js", "content/fr/aventures-n2-wahou.js",
     "content/fr/aventures-sites-roles.js", "content/fr/boss-epic.js", "content/fr/mise-en-scene.js",
     "content/fr/boss-fights.js", "content/fr/quiz-varies.js", "content/fr/quiz-multi.js",
