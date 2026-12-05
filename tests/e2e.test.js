@@ -379,7 +379,9 @@ const seed = async p => { await ready(p); return p.evaluate(() => { const S = AA
           for (let y = r.top + 30; y < r.bottom - 60; y += 12) for (let x = r.left + 20; x < r.right - 20; x += 12) if (!fs.some(f => x >= f.left - 4 && x <= f.right + 4 && y >= f.top - 4 && y <= f.bottom + 4)) return { x, y };
           return { x: r.left + 10, y: r.top + 10 }; });
         await p.evaluate(() => { window.__food0 = AA.aquaLive.state().food; window.__foodMax = 0; const f = () => { window.__foodMax = Math.max(window.__foodMax, AA.aquaLive.state().food); window.__foodRaf = requestAnimationFrame(f); }; f(); });
-        await p.mouse.click(box.x, box.y); await p.waitForTimeout(100);
+        await p.mouse.click(box.x, box.y);
+        /* On attend l’état (maximum de nourriture vu depuis le clic) plutôt qu’un délai fixe : machine chargée sur GitHub. */
+        await p.waitForFunction(() => Math.max(AA.aquaLive.state().food, window.__foodMax) > window.__food0, null, { timeout: 3000, polling: 50 }).catch(() => {});
         /* Les poissons peuvent manger la pincée avant la lecture : on regarde le maximum atteint depuis le clic. */
         ok((await p.evaluate(() => { cancelAnimationFrame(window.__foodRaf); return Math.max(AA.aquaLive.state().food, window.__foodMax); })) > (await p.evaluate(() => window.__food0)) - 0 && !(await p.$(".sheet-wrap")), "toucher l’eau : une pincée de nourriture, sans ouvrir de fiche");
         ok(await p.evaluate(() => AA.content.decor.length >= 28 && ["fan", "cave", "oyster", "castle", "sub", "diver", "flag", "tank"].every(k => AA.content.decor.some(d => d.kind === k))), "décors : 8 nouveaux décors à débloquer");
