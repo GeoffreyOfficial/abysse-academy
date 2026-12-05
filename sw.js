@@ -292,6 +292,7 @@ const ASSETS = [
  "content/en/apnee-lib.js?v=2.58.0",
  "content/en/apnee-init.js?v=2.58.0",
  "content/en/apnee-a1.js?v=2.58.0",
+ "content/en/apnee-a2.js?v=2.58.0",
  "assets/faune/anemone.webp",
  "assets/faune/araignee.webp",
  "assets/faune/barracuda.webp",
