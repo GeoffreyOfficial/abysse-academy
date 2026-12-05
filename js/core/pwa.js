@@ -67,6 +67,8 @@
       if (reg.waiting && navigator.serviceWorker.controller) ask(reg.waiting);
       reg.addEventListener("updatefound", () => { const w = reg.installing; w && w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) ask(w); }); });
       setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+      /* Au retour dans l'appli (onglet ou appli rouverte), on cherche tout de suite une nouvelle version. */
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
     }).catch(() => {});
     /* Recharger seulement lors d'une mise à jour, pas à la première installation
        (sinon la page se recharge pendant l'accueil). */

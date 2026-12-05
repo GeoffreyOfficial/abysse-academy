@@ -25,6 +25,10 @@ Chaque fil poste au démarrage un plan avec temps estimé, puis une liste faite 
    - Joindre les fichiers avec `attached_outputs` de `post_message`. Regarde-les toi-même avant de les envoyer (Read sur l'image) : si un texte déborde, corrige d'abord.
    - Playwright : `npm install --no-save playwright` si absent. Pour les visuels du Play Store, c'est `scripts/store-screenshots.js`.
 
+## Appli web toujours à jour (règle ferme de Geoffrey)
+
+Chaque push sur `main` republie le site (workflow « Site (Pages) » → `gh-pages`). Pour que les navigateurs et la PWA installée **prennent vraiment** la nouvelle version, `build.py` calcule un **identifiant de build** = `AA.VERSION` + empreinte de tous les fichiers de l'appli. Il sert dans les adresses (`?v=2.65.0-ab12cd34`) et dans le nom du cache de `sw.js` : un changement de contenu, même sans bump de version, invalide le cache. L'appli cherche une nouvelle version au retour au premier plan, puis la bannière « mise à jour » recharge. (Avant le 05/12, sans bump, les adresses et le cache restaient identiques : les changements du jour n'arrivaient pas chez Geoffrey.) Ne jamais remettre `?v={VERSION}` seul dans `build.py`.
+
 ## Version : une par lot
 
 Les fils enfants **ne choisissent pas** de numéro de version et ne modifient pas `AA.VERSION`. Ils poussent leur travail sans bump et notent dans le Journal « version : à numéroter ». Le Chef technique, quand un lot est prêt (plus aucun fil ne pousse), bumpe une seule fois `AA.VERSION`, ajoute l'entrée `NEWS`, relance `python3 build.py`, `npm test`, pousse : ce seul push déclenche le build Android. Exception : un fil explicitement chargé d'une version (demande de Geoffrey) la numérote après `git pull`.

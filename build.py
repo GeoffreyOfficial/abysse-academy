@@ -10,7 +10,7 @@ Produit, à partir de js/manifest.js :
                                à ouvrir hors ligne ou à publier comme artefact.
 Aucune dépendance : Python 3 suffit.
 """
-import base64, json, pathlib, re
+import base64, hashlib, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent
 man = (ROOT / "js/manifest.js").read_text(encoding="utf-8")
@@ -20,6 +20,20 @@ FILES = json.loads(re.search(r"var AA_FILES = (\{.*?\});", man_sans_commentaires
                    .replace("css:", '"css":').replace("js:", '"js":'))
 LANG_FILES = json.loads(re.search(r"var AA_LANG_FILES = (\{.*?\});", man_sans_commentaires, re.S).group(1))
 VERSION = re.search(r'AA\.VERSION = "([^"]+)"', (ROOT / "js/core/ns.js").read_text(encoding="utf-8")).group(1)
+
+# Identifiant de build : la version + l'empreinte de TOUS les fichiers de l'appli. Sans elle, deux déploiements
+# de la même AA.VERSION donnaient les mêmes adresses (?v=…) et le même cache du service worker : les navigateurs
+# gardaient l'ancienne version. Avec elle, chaque changement de contenu invalide le cache.
+def _build_id():
+    h = hashlib.sha1()
+    names = list(FILES["css"]) + list(FILES["js"]) + [x for v in LANG_FILES.values() for x in v]
+    names += ["manifest.webmanifest", "sw.template.js", "build.py", "js/manifest.js"]
+    names += sorted(str(p.relative_to(ROOT)) for p in (ROOT / "assets").rglob("*") if p.is_file())
+    for n in names:
+        f = ROOT / n
+        if f.is_file(): h.update(n.encode()); h.update(f.read_bytes())
+    return f"{VERSION}-{h.hexdigest()[:8]}"
+BUILD = _build_id()
 
 HEAD = """<!doctype html>
 <html lang="fr" data-aa-theme="abysse">
@@ -71,15 +85,15 @@ links = "\n".join([
     '<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">',
     '<link rel="preload" href="assets/fonts/Unbounded-80da0c63.woff2" as="font" type="font/woff2" crossorigin>',
     '<link rel="preload" href="assets/fonts/Figtree-dab710cf.woff2" as="font" type="font/woff2" crossorigin>'])
-styles = "\n".join(f'<link rel="stylesheet" href="{c}?v={VERSION}">' for c in FILES["css"])
-lang_urls = {k: [f"{f}?v={VERSION}" for f in v] for k, v in LANG_FILES.items()}
-scripts = f'<script>window.AA_LANG_FILES={json.dumps(lang_urls)};</script>\n' + "\n".join(f'<script src="{j}?v={VERSION}"></script>' for j in FILES["js"])
+styles = "\n".join(f'<link rel="stylesheet" href="{c}?v={BUILD}">' for c in FILES["css"])
+lang_urls = {k: [f"{f}?v={BUILD}" for f in v] for k, v in LANG_FILES.items()}
+scripts = f'<script>window.AA_LANG_FILES={json.dumps(lang_urls)};</script>\n' + "\n".join(f'<script src="{j}?v={BUILD}"></script>' for j in FILES["js"])
 write("index.html", HEAD.format(links=links, styles=styles, scripts=scripts))
 
 # 2. sw.js
-assets = ["./", "index.html", "manifest.webmanifest"] + [f"{f}?v={VERSION}" for f in FILES["css"] + FILES["js"] + [x for v in LANG_FILES.values() for x in v]]
+assets = ["./", "index.html", "manifest.webmanifest"] + [f"{f}?v={BUILD}" for f in FILES["css"] + FILES["js"] + [x for v in LANG_FILES.values() for x in v]]
 assets += sorted(str(p.relative_to(ROOT)) for p in (ROOT / "assets").rglob("*") if p.is_file() and p.suffix in (".woff2", ".png", ".svg", ".webp"))
-sw = (ROOT / "sw.template.js").read_text(encoding="utf-8").replace("__VERSION__", VERSION).replace("__ASSETS__", json.dumps(assets, indent=1))
+sw = (ROOT / "sw.template.js").read_text(encoding="utf-8").replace("__VERSION__", BUILD).replace("__ASSETS__", json.dumps(assets, indent=1))
 write("sw.js", sw)
 
 # 3. dist/abysse-academy.html (un seul fichier)
@@ -112,4 +126,4 @@ art = art.replace("</head>\n<body>","").replace("</body>\n</html>","")
 art = re.sub(r'<meta name="viewport"[^>]*>\n', '', art).replace('<meta charset="utf-8">\n','')
 art = art.replace("<title>Abysse Academy</title>", '<title>Abysse Academy</title>\n<meta name="claude:viewport-fit-sides" content="cover">')
 write("dist/artifact.html", art.strip()+"\n")
-print(f"Abysse Academy v{VERSION} : index.html, sw.js ({len(assets)} fichiers en cache), {p.relative_to(ROOT)} ({p.stat().st_size // 1024} Ko)")
+print(f"Abysse Academy v{VERSION} (build {BUILD}) : index.html, sw.js ({len(assets)} fichiers en cache), {p.relative_to(ROOT)} ({p.stat().st_size // 1024} Ko)")
