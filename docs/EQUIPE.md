@@ -39,10 +39,12 @@ Les fils enfants **ne choisissent pas** de numéro de version et ne modifient pa
 
 ## Versions
 
-- La version vit à un seul endroit : `AA.VERSION` dans `js/core/ns.js` (`package.json` est en retard, ignore-le). `build.py` la propage à `index.html`, `sw.js`, `dist/`.
+- La version vit à un seul endroit : `AA.VERSION` dans `js/core/ns.js` (`package.json` et `package-lock.json` sont figés à `0.0.0` exprès : ne pas y toucher). `build.py` la propage à `index.html`, `sw.js`, `dist/`.
 - **Règle de lot** : voir « Version : une par lot ». En cas d'exception, **collision** : avant de choisir un numéro, `git pull` et lis `AA.VERSION`. Si le tien est pris après rebase, renumérote (patch ou mineur suivant). Message de commit : `X.Y.Z Résumé`.
 - **Attention : modifier la ligne `AA.VERSION` sur `main` déclenche le workflow Android** (`.github/workflows/android.yml`, build du bundle signé, envoi sur Play si les secrets existent). Un fil enfant qui touche au contenu sans nouvelle version ne déclenche rien ; ne bumpe pas pour rien.
 - **Nouveautés** : l'entrée de la version va en tête du tableau `NEWS` de `js/views/raccourcis-nouveautes.js`, `{ v, fr: [...], en: [...] }`, en français et en anglais. Seulement pour ce que Geoffrey voit.
+
+**README.md** : description stable de l'appli, **pas de ligne par version** (archive dans `docs/HISTORIQUE.md`). L'historique courant = Journal des ajouts ci-dessous.
 
 ## Architecture en bref
 
