@@ -71,11 +71,25 @@ Pas de framework : HTML, CSS, JS simple, chargés dans l'ordre de `js/manifest.j
 | `node tests/content.test.js` | tout changement de contenu (rapide, sans navigateur) |
 | `node tests/i18n.test.js` | tout changement de texte |
 | `node tests/sweep.test.js rapide` + `node tests/overlap.test.js rapide` | tout changement visuel ou de texte long |
-| `node tests/e2e.test.js <section>` | filtre par nom de section (parallèle sinon) |
+| `node tests/e2e.test.js <mot>` | filtre par mot du nom de section (parallèle sinon) |
 | `node tests/contrast.test.js` | couleurs, thèmes |
 | `npm test` | **chef technique seulement**, en fin de lot (≈ 3 min ; `test:all` = grosse version) |
 
 Ne lance jamais deux suites navigateur en même temps (4 cœurs). La CI (`tests.yml`) fait : build à jour, content, e2e, sweep rapide, iphone, overlap rapide, stage rapide, contrastes ; WebKit en parallèle, non bloquant.
+
+### Organisation des tests e2e (depuis le chantier 2)
+
+`tests/e2e.test.js` n'est plus qu'un lanceur. Les 36 sections vivent dans `tests/e2e/<thème>.js` (chaque fichier exporte `E => [ [nom, async () => {…}], … ]`, outils communs dans `tests/e2e/lib.js` : `b`, `URL`, `ok`, `errs`, `newPage`, `ready`, `unfold`, `seed`) :
+
+| Fichier | Thème |
+|---|---|
+| `demarrage-parcours.js` | premier lancement, parcours, cursus, réglages et thèmes, hors ligne, aide/quêtes/signalements |
+| `sauvegarde-revision.js` | sauvegardes, brevet blanc, révisions, examens, fiches |
+| `quiz-maitrise.js` | procédures, calculs, maîtrise, séries sans jumelles, vrai/faux, questions croisées |
+| `boss-aventures.js` | boss, combats, aventures, mise en scène, jeux, aquarium, son et image |
+| `cours-outils.js` | formules, sigles, calculatrice, faune, simulateur |
+
+**Un nouveau test e2e va dans le fichier de son thème** (ajoute une entrée à la fin du tableau), jamais dans `e2e.test.js` : ça évite les conflits entre fils.
 
 ### Pièges connus
 
