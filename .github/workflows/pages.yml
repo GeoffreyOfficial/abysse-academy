@@ -1,0 +1,40 @@
+# Site GitHub Pages : construit l'appli (python3 build.py) et publie le résultat sur la branche
+# `gh-pages`. index.html, sw.js et dist/ ne sont plus commités sur main (ils sont générés ici).
+# Réglage à faire une fois : Settings > Pages > Source = « Deploy from a branch », branche gh-pages, dossier / (root).
+name: Site (Pages)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: pages-site
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construction
+        run: python3 build.py
+      - name: Assembler le site
+        run: |
+          mkdir -p _site
+          cp index.html sw.js manifest.webmanifest confidentialite.html drive-android.html presentation.html .nojekyll _site/
+          cp -r assets css js content locales dist _site/
+          mkdir -p _site/store
+          cp store/icone-512x512.png _site/store/
+          mkdir -p _site/store/captures/fr
+          cp -r store/captures/fr/telephone _site/store/captures/fr/
+          cp -r store/graphique _site/store/
+      - name: Publier sur gh-pages
+        run: |
+          cd _site
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Site construit depuis ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages

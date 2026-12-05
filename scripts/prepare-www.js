@@ -5,6 +5,9 @@
    Usage : node scripts/prepare-www.js   (lancé aussi par `npm run android:sync`) */
 const fs = require("fs"), path = require("path");
 const root = path.resolve(__dirname, "..");
+/* index.html est généré (plus commité) : on le reconstruit toujours avant de copier. */
+const b = require("child_process").spawnSync("python3", ["build.py"], { cwd: root, stdio: "inherit" });
+if (b.status !== 0) { console.error("python3 build.py a échoué"); process.exit(1); }
 const out = path.join(root, "www");
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
