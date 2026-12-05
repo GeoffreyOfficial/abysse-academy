@@ -23,6 +23,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Construction (index.html est généré)
+        run: python3 build.py
       - run: npx playwright install --with-deps chromium
       - name: Captures d'écran
         run: node scripts/store-screenshots.js --lang "${{ inputs.langs }}" --device "${{ inputs.devices }}"

@@ -33,9 +33,10 @@ Les fils enfants **ne choisissent pas** de numéro de version et ne modifient pa
 
 1. **Jamais de PR, jamais de force-push**, push direct sur `main`.
 2. Plusieurs fils poussent en parallèle : `git pull --rebase` juste avant le push, puis `python3 build.py`, puis tests ciblés + `node tests/content.test.js` **après** le rebase. Ne défais jamais le travail d'un autre.
-3. `index.html` et `sw.js` sont générés : si le rebase les a conflictés, prends ceux d'en face puis relance `python3 build.py`. La CI échoue si `git diff` montre qu'ils ne sont pas à jour.
+3. **`index.html`, `sw.js` et `dist/` ne sont plus dans Git** (générés par `python3 build.py`, ignorés par `.gitignore`) : ne les commite jamais, plus de commit « Reconstruction du build », plus de conflit dessus. Il faut lancer `python3 build.py` en local avant les tests navigateur. La CI, le site Pages (workflow « Site (Pages) » → branche `gh-pages`) et le build Android les reconstruisent.
 4. Après le push, vérifie que le run GitHub **« Tests »** passe au vert avant de dire « fini » (Geoffrey reçoit un e-mail à chaque échec). Un échec CI se traite tout de suite. Un test instable se rend fiable (`waitForFunction`), on ne le relance pas.
-5. Vitesse d'abord : regroupe les demandes proches, tests ciblés, ne relis pas tout le dépôt.
+5. **Pas de branche** : les fils ne créent aucune branche (`claude/…` ou autre), ils travaillent sur `main` et poussent avec `git push origin HEAD:main`. Une branche oubliée est du travail perdu et du bruit.
+6. Vitesse d'abord : regroupe les demandes proches, tests ciblés, ne relis pas tout le dépôt.
 
 ## Versions
 
@@ -68,7 +69,7 @@ Pas de framework : HTML, CSS, JS simple, chargés dans l'ordre de `js/manifest.j
 
 | Commande | Quand |
 |---|---|
-| `python3 build.py` | toujours après une modif |
+| `python3 build.py` | toujours après une modif (génère index.html, sw.js, dist/ : non commités) |
 | `node tests/content.test.js` | tout changement de contenu (rapide, sans navigateur) |
 | `node tests/i18n.test.js` | tout changement de texte |
 | `node tests/sweep.test.js rapide` + `node tests/overlap.test.js rapide` | tout changement visuel ou de texte long |

@@ -12,3 +12,8 @@ play-service-account*.json
 android/app/src/main/assets/public
 android/app/src/main/assets/capacitor.config.json
 android/app/src/main/assets/capacitor.plugins.json
+
+# Générés par `python3 build.py` (reconstruits par la CI, le site Pages et le build Android) : ne jamais commiter
+/index.html
+/sw.js
+/dist/
