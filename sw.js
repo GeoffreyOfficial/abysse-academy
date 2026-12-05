@@ -304,6 +304,7 @@ const ASSETS = [
  "content/en/apnee-mix-2.js?v=2.60.0",
  "content/en/apnee-mix-3.js?v=2.60.0",
  "content/en/apnee-diagrams.js?v=2.60.0",
+ "content/en/apnee-aventures.js?v=2.60.0",
  "content/en/questions-wahou.js?v=2.60.0",
  "assets/faune/anemone.webp",
  "assets/faune/araignee.webp",
