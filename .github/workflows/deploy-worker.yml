@@ -47,7 +47,22 @@ jobs:
           fi
           echo "::add-mask::$id"
           sed -i -E "s|^id = \".*\"|id = \"$id\"|" wrangler.toml
+      - name: Sous-domaine workers.dev (créé s'il n'existe pas)
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
+          auth="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          sub=$(curl -sS -H "$auth" "$api" | jq -r '.result.subdomain // empty')
+          if [ -z "$sub" ]; then
+            for n in abysse-academy abysse-academy-app abysse-academy-fr; do
+              res=$(curl -sS -X PUT -H "$auth" -H "Content-Type: application/json" -d "{\"subdomain\":\"$n\"}" "$api")
+              if echo "$res" | jq -e '.success' >/dev/null; then sub=$n; break; fi
+              echo "Sous-domaine $n refusé : $(echo "$res" | jq -c .errors)"
+            done
+          fi
+          [ -n "$sub" ] || { echo "::error::Aucun sous-domaine workers.dev disponible"; exit 1; }
+          echo "Sous-domaine : $sub"
       - name: Déployer
+        shell: bash -eo pipefail {0}
         run: npx --yes wrangler@4 deploy 2>&1 | tee deploy.log
       - name: Poser le secret GITHUB_TOKEN du Worker
         run: printf '%s' "$REPORT_GH_TOKEN" | npx --yes wrangler@4 secret put GITHUB_TOKEN
