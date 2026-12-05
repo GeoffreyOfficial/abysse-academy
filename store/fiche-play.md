@@ -10,9 +10,9 @@
 
 ## Description courte (80 caractères max)
 ```
-Apprends la plongée et l’apnée en jouant : cours, quiz, aventures. N1 à E2.
+Apprends la plongée et l’apnée en jouant : cours, quiz, aventures et boss.
 ```
-(75 caractères)
+(74 caractères)
 
 ## Description longue (4000 caractères max)
 ```
@@ -53,9 +53,9 @@ Abysse Academy est un outil de révision. Elle ne remplace ni un moniteur, ni un
 
 **Short description** (80 characters max):
 ```
-Learn scuba diving and freediving like a game: lessons, quizzes, adventures.
+Learn scuba diving and freediving like a game: lessons, quizzes, boss fights.
 ```
-(76 characters)
+(77 characters)
 
 **Full description** (4000 characters max):
 ```
