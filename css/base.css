@@ -435,3 +435,8 @@ html:not(.ready) .shell{opacity:0}
 .onb{position:relative}
 .onb-flag{position:absolute;top:0;right:0;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--border,rgba(255,255,255,.2));background:var(--surface-2,transparent);color:inherit;font:inherit;font-size:.85rem;cursor:pointer}
 .onb-flag .fl{font-weight:700;background:var(--surface-3);border-radius:6px;padding:2px 6px}
+
+/* Défilement fluide : pendant que l'écran défile (classe posée par js/ui/scene.js), décors animés en pause et flou remplacé par un fond plus opaque. */
+.is-scrolling .kelp,.is-scrolling .sunrays,.is-scrolling .rays,.is-scrolling .diver svg,.is-scrolling .dv-bub circle,.is-scrolling .dv-arm{animation-play-state:paused}
+.is-scrolling .tabbar nav,.is-scrolling .depthchip{-webkit-backdrop-filter:none;backdrop-filter:none}
+.is-scrolling .tabbar nav{background:color-mix(in srgb,var(--surface) 97%,transparent)}

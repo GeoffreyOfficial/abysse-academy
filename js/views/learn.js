@@ -189,21 +189,30 @@
     requestAnimationFrame(step);
   }
   /* Parallaxe et profondimètre liés au défilement. */
+  /* Positions des points de la carte, mesurées une fois (puis si la hauteur change) : plus de lecture de mise en page à chaque image du défilement. */
+  let geo = null;
+  const measure = map => {
+    const sy = scrollY, mr = map.getBoundingClientRect(), paras = u.$$(".para", map).map(p => ({ el: p, k: +p.dataset.k }));
+    const cs = u.$$(".spot", map).map(s => { const r = s.getBoundingClientRect(); return { c: r.top + r.height / 2 + sy, d: +s.dataset.depth, l: s.dataset.label }; });
+    geo = { map, h: mr.height, w: innerWidth, top: mr.top + sy, bottom: mr.bottom + sy, paras, cs, dc: u.$("#depthchip"), chip: u.$("#depthchip b"), txt: "", off: null };
+  };
   function onScroll() {
     if (AA.router.name !== "map") return;
     const map = u.$(".map"); if (!map) return;
-    const mr = map.getBoundingClientRect(), y = innerHeight * .5;
-    u.$$(".para", map).forEach(p => { p.style.transform = `translate3d(0, ${(-mr.top * +p.dataset.k).toFixed(1)}px, 0)`; });
-    const spots = u.$$(".spot", map); if (!spots.length) return;
-    const cs = spots.map(s => { const r = s.getBoundingClientRect(); return { c: r.top + r.height / 2, d: +s.dataset.depth, l: s.dataset.label }; });
+    if (!geo || geo.map !== map || geo.w !== innerWidth || Math.abs(map.offsetHeight - geo.h) > 1) measure(map);
+    const sy = scrollY, y = sy + innerHeight * .5, cs = geo.cs;
+    geo.paras.forEach(p => { p.el.style.transform = `translate3d(0, ${(-(geo.top - sy) * p.k).toFixed(1)}px, 0)`; });
+    if (!cs.length) return;
     let d = cs[0].d * (y < cs[0].c ? Math.max(0, 1 - (cs[0].c - y) / 400) : 1), lab = cs[0].l;
     for (let i = 0; i < cs.length - 1; i++) if (y >= cs[i].c && y < cs[i + 1].c) { const k = (y - cs[i].c) / (cs[i + 1].c - cs[i].c); d = cs[i].d + (cs[i + 1].d - cs[i].d) * k; lab = k < .5 ? cs[i].l : cs[i + 1].l; }
     if (y >= cs[cs.length - 1].c) { d = cs[cs.length - 1].d; lab = cs[cs.length - 1].l; }
     AA.scene.set(d);
     /* 2.37.3 : le profondimètre n'apparaît qu'une fois la carte arrivée au milieu de l'écran
        (avant, il restait posé sur les suggestions du tuteur en affichant « −0 m »). */
-    const dc = u.$("#depthchip"); if (dc) dc.classList.toggle("off", mr.top > y || mr.bottom < y);
-    const chip = u.$("#depthchip b"); if (chip) chip.textContent = /\d/.test(lab) ? "−" + Math.round(d) + " m" : lab;
+    const off = geo.top > y || geo.bottom < y;
+    if (geo.dc && geo.off !== off) { geo.off = off; geo.dc.classList.toggle("off", off); }
+    const txt = /\d/.test(lab) ? "−" + Math.round(d) + " m" : lab;
+    if (geo.chip && geo.txt !== txt) { geo.txt = txt; geo.chip.textContent = txt; }
   }
   addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
   addEventListener("resize", u.debounce(() => { if (AA.router.name === "map") u.$$(".map").forEach(m => { rope(m); decor(m); const dv = u.$("#diver", m); if (dv) dv.hidden = true; }); }, 150));

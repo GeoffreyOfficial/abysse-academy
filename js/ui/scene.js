@@ -44,6 +44,12 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden) loop(); });
     loop();
   };
+  /* Pendant le défilement (classe is-scrolling sur <html>) : fond dessiné moins souvent, animations de décor et flou en pause (css/base.css). */
+  let scrolling = false, scrollT = 0;
+  addEventListener("scroll", () => {
+    if (!scrolling) { scrolling = true; document.documentElement.classList.add("is-scrolling"); }
+    clearTimeout(scrollT); scrollT = setTimeout(() => { scrolling = false; document.documentElement.classList.remove("is-scrolling"); }, 160);
+  }, { passive: true });
   const loop = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
 
   sc.set = m => {
@@ -95,7 +101,7 @@
     /* Fond d'ambiance dessiné à ~30 images/s (largement suffisant pour des bulles) ;
        pleine cadence seulement pendant un éclat de réussite. */
     const burst = bubbles.some(b => !b.amb);
-    if (!burst && t - last < gap) { requestAnimationFrame(frame); return; }
+    if (!burst && t - last < (scrolling ? Math.max(gap, 66) : gap)) { requestAnimationFrame(frame); return; }
     const dt = Math.min(64, t - last), w0 = performance.now(); last = t;
     if (!pal || t - palT > 1500) { pal = palette(); palT = t; }
     if (Math.abs(sc.depth - sc.target) > .05) { sc.depth += (sc.target - sc.depth) * Math.min(1, dt / 600); sc.apply(); }
