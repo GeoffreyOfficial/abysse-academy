@@ -113,7 +113,7 @@
 "x-n2-2": {1:"La proportion ne change pas ; c’est la pression partielle qui augmente.",2:"L’oxygène ne disparaît pas.",3:"Le CO₂ ne se transforme pas en azote."},
 "x-n2-9": {1:"L’ADD vient de bulles d’azote, pas d’un thorax douloureux après une remontée bloquée.",2:"L’essoufflement ne cause pas de crachats sanglants.",3:"Une oreille qui saigne ne donne pas ces signes thoraciques."},
 "x-n2-11": {1:"La pression ne monte pas brutalement : c’est le volume qui varie le plus.",2:"Le courant n’est pas toujours plus fort en surface.",3:"L’ordinateur affiche la profondeur partout."},
-"x-n2-13": {1:"L’oxygène devient toxique par sa pression partielle, pas à cause du froid.",2:"L’azote ne neutralise pas l’oxygène.",3:"Le détendeur ne filtre aucun gaz."},
+"x-n2-13": {1:"À 56 m la PpO₂ vaut environ 1,4 bar, pas encore 1,6.",2:"À 76 m la PpO₂ serait d’environ 1,8 bar, au-delà de 1,6.",3:"À 40 m la PpO₂ n’est que de 1,05 bar."},
 "deco-0": {0:"6 m/min est la vitesse entre les paliers et vers la surface, pas du fond au 1er palier.",1:"10 m/min n’est pas la vitesse MN90 : 15 à 17 m/min jusqu’au 1er palier.",3:"20 à 25 m/min est trop rapide : risque de bulles."},
 "deco-1": {1:"15 m/min est la vitesse du fond au 1er palier.",2:"20 m/min est trop rapide pour finir la remontée.",3:"1 m/min est beaucoup trop lent : la vitesse est 6 m/min."},
 "deco-2": {0:"22 m serait moins profond que ta plongée : on ne prend jamais la ligne en dessous.",1:"On n’arrondit pas : la table n’a pas de ligne 23 m, on prend la profondeur supérieure.",3:"20 m est moins profond que 23 m : dangereux."},
