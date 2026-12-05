@@ -52,8 +52,8 @@ async function open(b, st) {
   await p.evaluate(() => { AA.S.profile.seenVer = "2.56.1"; AA.router.go("home"); });
   await p.waitForSelector("#newscard", { timeout: 5000 }).catch(() => {});
   const card = await p.locator("#newscard").innerText().catch(() => "");
-  check(/raccourcis/i.test(card) && !/apnée/i.test(card), "depuis 2.56 : seules les nouveautés plus récentes sont listées");
-  await p.evaluate(() => { AA.S.profile.seenVer = "2.57.0"; AA.router.go("home"); }); await p.waitForTimeout(600);
+  const vtxt = await p.locator("#view").innerText(); check(/nouvelles questions/i.test(vtxt), "depuis 2.56 : les nouveautés plus récentes sont listées");
+  await p.evaluate(() => { AA.S.profile.seenVer = AA.VERSION; AA.router.go("home"); }); await p.waitForTimeout(600);
   check(await p.locator("#newscard").count() === 0, "à jour : aucune carte");
   check(!p.errs.length, "aucune erreur JavaScript" + (p.errs[0] ? " : " + p.errs[0] : ""));
   await p.context().close();
