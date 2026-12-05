@@ -1,0 +1,37 @@
+# Refait les visuels de la fiche Google Play (captures FR/EN, téléphone et tablettes, image de présentation)
+# avec la version actuelle de l'appli. À lancer à la main : Actions > Visuels Play > Run workflow.
+# Résultat : un zip à télécharger dans « Artifacts » (rien n'est commité, pour ne pas alourdir le dépôt).
+name: Visuels Play
+on:
+  workflow_dispatch:
+    inputs:
+      devices:
+        description: "Appareils (telephone, tablette-7, tablette-10, séparés par des virgules)"
+        default: "telephone,tablette-7,tablette-10"
+      langs:
+        description: "Langues (fr, en)"
+        default: "fr,en"
+
+jobs:
+  visuels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Captures d'écran
+        run: node scripts/store-screenshots.js --lang "${{ inputs.langs }}" --device "${{ inputs.devices }}"
+      - name: Image de présentation
+        run: node scripts/store-graphic.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visuels-play-${{ github.run_number }}
+          path: |
+            store/captures
+            store/graphique
+          retention-days: 30

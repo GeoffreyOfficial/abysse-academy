@@ -19,12 +19,12 @@ Apprends la plongée en jouant : cours, quiz et aventures du N1 à l’E2.
 Abysse Academy t'aide à apprendre la plongée comme on joue à un jeu : des cours courts et illustrés, des quiz malins, des aventures à choix et des combats de boss pour réviser sans t'ennuyer. Pensée d'abord pour réussir l'écrit du niveau 2 (N2 / PA20) puis viser l'initiateur (E1) et l'E2.
 
 UN PARCOURS INSPIRÉ DES PROGRAMMES DE FORMATION FRANÇAIS
-• Découverte, N1, N2, RIFAP, Nitrox, N3, N4, E1 et E2
+• Découverte, N1, N2, RIFAP, Nitrox, N3, N4, E1 et E2, plus l'apnée (A1 à A4 et RIFAA) en discipline séparée
 • Des cours en couches : l'essentiel pour l'examen, « Approfondir » pour comprendre, « À retenir » pour mémoriser
 • Chaque cours se termine par une mise en situation animée : une plongée racontée étape par étape, avec la mer en coupe, l'air, l'ordinateur et les pressions partielles
 
 APPRENDRE EN JOUANT
-• Quiz variés : QCM, questions à plusieurs réponses, gestes à remettre dans l'ordre, calculs à taper avec une calculatrice intégrée
+• Quiz variés : QCM, questions « wahou » en situation avec schémas, chaque mauvaise réponse expliquée, questions à plusieurs réponses, gestes à remettre dans l'ordre, calculs à taper avec une calculatrice intégrée
 • Brevet blanc pour s'entraîner dans les conditions de l'examen
 • Révisions espacées (flashcards) et « Sauvetage » des erreurs pour retenir durablement
 • Étoiles, XP, rangs, quêtes et trophées
@@ -61,12 +61,12 @@ Learn scuba diving like a game: lessons, quizzes and adventures, N1 to E2.
 Abysse Academy helps you learn scuba diving like a game: short illustrated lessons, smart quizzes, choice-driven adventures and boss fights to revise without getting bored. Built first to pass the written exam of the French level 2 (N2) diving certification, then to aim for instructor levels (E1, E2).
 
 A PATH BASED ON THE FRENCH TRAINING PROGRAMMES
-• Discovery, N1, N2, first aid (RIFAP), Nitrox, N3, N4, E1 and E2. N1 to N4 are the diver levels, E1 and E2 are instructor levels of the FFESSM, the French underwater federation. They are not official equivalents of PADI, CMAS or ISO levels
+• Discovery, N1, N2, first aid (RIFAP), Nitrox, N3, N4, E1 and E2, plus freediving (A1 to A4 and RIFAA) as a separate discipline. N1 to N4 are the diver levels, E1 and E2 are instructor levels of the FFESSM, the French underwater federation. They are not official equivalents of PADI, CMAS or ISO levels
 • Layered lessons: the essentials for the exam, "Go deeper" to understand, "Key takeaways" to remember
 • Each lesson ends with an animated scenario: a dive told step by step, with the sea in cross-section, air, dive computer and partial pressures
 
 LEARN BY PLAYING
-• Varied quizzes: multiple choice, multiple answers, actions to put in order, calculations to type with a built-in calculator
+• Varied quizzes: multiple choice, “wow” real-life scenario questions with diagrams, every wrong answer explained, multiple answers, actions to put in order, calculations to type with a built-in calculator
 • Mock exam in real conditions
 • Spaced repetition (flashcards) and mistake rescue to remember for good
 • Stars, XP, ranks, quests and trophies

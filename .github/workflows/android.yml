@@ -90,6 +90,7 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: com.geoffreyofficial.abysseacademy
           releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
+          whatsNewDirectory: store/whatsnew
           track: ${{ inputs.track || vars.PLAY_TRACK || 'internal' }}
           status: ${{ inputs.status || vars.PLAY_STATUS || 'draft' }}
           releaseName: ${{ steps.v.outputs.name }}

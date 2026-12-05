@@ -82,6 +82,10 @@ Ensuite, à chaque nouvelle version de l'appli (changement de `AA.VERSION` dans 
 
 Le numéro de version Android (`versionCode`) est le numéro d'exécution du workflow : il augmente tout seul, Google le demande strictement croissant.
 
+## Notes de version et visuels du Play Store (automatisés)
+- **Notes de version** : `store/whatsnew/whatsnew-fr-FR` et `whatsnew-en-GB` (500 caractères max chacune, voir `store/notes-de-version.md`). Le workflow Android les envoie avec le bundle (`whatsNewDirectory`). À réécrire quand une version change quelque chose de visible ; garder toujours les deux langues.
+- **Visuels de la fiche** : Actions > **Visuels Play** > Run workflow refait les captures (téléphone, tablettes 7 et 10 pouces, FR et EN) et l'image de présentation avec l'appli actuelle ; on télécharge le zip dans « Artifacts » (rien n'est commité). En local : `node scripts/store-screenshots.js` et `node scripts/store-graphic.js`.
+
 ## Mises à jour
 1. On pousse la nouvelle version sur `main` (le site web se met à jour comme avant).
 2. Le workflow Android envoie le bundle (si l'étape 7 est faite), sinon télécharge-le et envoie-le à la main : **Tests/Production > Créer une release**.
