@@ -854,6 +854,7 @@
     ["Ça va", "OK"],
     ["⏱ déroulé de l’intervention", "⏱ course of the intervention"]
   ]);
+  (C.diagExtra || []).forEach(([a, b]) => { if (!D.has(a)) D.set(a, b); });
   const NUM = /\d+(?:[.,]\d+)?/g;
   const suf = n => { const k = +n % 100, d = +n % 10; return n + (k >= 11 && k <= 13 ? "th" : d === 1 ? "st" : d === 2 ? "nd" : d === 3 ? "rd" : "th"); };
   const tr = t => {

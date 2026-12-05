@@ -22,6 +22,7 @@ const before = new Set(C.modules.filter(m => m.tr).map(m => m.id));
 AA.i18n.lang = LANG; C.translating = true;
 /* Questions ajoutées en fin de quiz après la traduction : elles restent en français jusqu'à leur traduction (pas un écart). */
 const nQ = {}; const trans0 = C.trans; C.trans = (id, x) => { if (x && x.quiz) nQ[id] = Math.max(nQ[id] || 0, x.quiz.length); return trans0(id, x); };
+const add0 = C.transAdd; C.transAdd = (id, x) => { const m = C.byId[id]; if (x && x.quiz && m) nQ[id] = Math.max(nQ[id] || 0, (m.nTr || 0) + x.quiz.length); return add0(id, x); };
 for (const f of (sb.F.lang[LANG] || [])) run(f);
 let fails = 0, n = 0; const bad = (id, w) => { fails++; console.error(`  ✗ ${id} : ${w}`); };
 for (const m of C.modules) if (m.tr && !before.has(m.id)) {

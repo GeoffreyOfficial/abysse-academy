@@ -54,6 +54,28 @@
     for (const k of ["essentiel", "approfondir"]) if (m[k] && m[k].includes("{{situ:")) m[k] = m[k].replace(/\{\{situ:([\w-]+)\}\}/g, (_, sid) => situBlock(sid));
     const applyQ = () => (x.quiz || []).forEach((t, i) => { if (t && m.quiz[i]) Object.assign(m.quiz[i], Array.isArray(t) ? { q: t[0], c: t[1], e: t[2] } : t); });
     applyQ(); if (C.translating) (C.retransQ = C.retransQ || []).push(applyQ);
+    m.nTr = Math.max(m.nTr || 0, (x.quiz || []).length);
+  };
+  /* Traduction des ajouts C.enrich (texte, mémo, questions au moniteur) et des questions ajoutées en fin de quiz (C.addQuestions) :
+     transAdd(id, { essentiel, approfondir, memo, moniteur, quiz: [[q, choix, explication], …] }).
+     Le quiz s'aligne sur les questions qui suivent celles déjà traduites par trans() (m.nTr), puis nTr avance. */
+  C.transAdd = (id, x) => {
+    const m = C.byId[id]; if (!m) return;
+    const a = m.frAdd;
+    if (a) {
+      /* le texte français ajouté se trouve dans le cours après le texte traduit (un schéma « En plongée » peut suivre) : on le remplace sur place */
+      for (const k of ["essentiel", "approfondir"]) if (x[k] != null && a[k]) {
+        const at = (m[k] || "").lastIndexOf(a[k]);
+        if (at >= 0) { m[k] = m[k].slice(0, at) + x[k].replace(/\{\{situ:([\w-]+)\}\}/g, (_, sid) => situBlock(sid)) + m[k].slice(at + a[k].length); a[k] = x[k]; }
+      }
+      for (const k of ["memo", "moniteur"]) if (x[k] != null && a[k].length) { m[k] = m[k].slice(0, m[k].length - a[k].length).concat(x[k]); a[k] = x[k]; }
+    }
+    if (x.quiz) {
+      const n0 = m.nTr || 0;
+      const applyQ = () => x.quiz.forEach((t, i) => { if (t && m.quiz[n0 + i]) Object.assign(m.quiz[n0 + i], Array.isArray(t) ? { q: t[0], c: t[1], e: t[2] } : t); });
+      applyQ(); if (C.translating) (C.retransQ = C.retransQ || []).push(applyQ);
+      m.nTr = n0 + x.quiz.length;
+    }
   };
   /* Les audits du français (C.build) réécrivent choix et explications après la traduction : on réapplique donc la langue une fois la base construite. */
   C.retrans = () => { (C.retransQ || []).forEach(f => f()); (C.retransO || []).forEach(f => f()); };
