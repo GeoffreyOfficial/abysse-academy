@@ -160,10 +160,22 @@ Dire « thème X » au Chef technique donne cette section à jour. Les chemins s
 - Fichiers : `tests/`, `.github/workflows/tests.yml`.
 - Règles : `npm test` ≈ 3 min, jamais deux suites navigateur en parallèle, pas de délai fixe, un test instable se rend fiable. WebKit est non bloquant (`continue-on-error`).
 
+## État et points ouverts (au 05/12/2026, tenu par le Chef technique)
+
+- **Dépôt** : `main` à 2.64.0, runs « Tests », « Site (Pages) » et Android verts. Il ne reste que `main` et `gh-pages` (le site). Aucun fil ne crée de branche.
+- **Site** : branche `gh-pages`, construite par `.github/workflows/pages.yml` à chaque push sur `main`. **Android** : `android.yml` au push d'un `AA.VERSION` modifié ou à la main ; AAB signé (secrets présents), envoi automatique sur Play seulement quand `PLAY_SERVICE_ACCOUNT_JSON` sera ajouté par Geoffrey. **Worker** des signalements : `deploy-worker.yml`.
+- **Ouvert, côté Geoffrey** : décision sur le 👍/👎 « Ce cours était clair ? » (2.64.0), relecture par un moniteur (signes essoufflé / « on souffle » / lampe, contenu d'apnée, gestes), clé de service Google (envoi Play), ID client OAuth Android pour Drive, suppression éventuelle de branches restantes.
+- **Changements d'organisation du 05/12 que chaque fil doit connaître** : (1) `index.html`, `sw.js`, `dist/` ne sont plus commités, il faut lancer `python3 build.py` en local avant les tests navigateur ; (2) les tests e2e vivent dans `tests/e2e/<thème>.js` ; (3) les textes d'interface sont dans `locales/fr-<domaine>.js` et `en-<domaine>.js` (ajoute le fichier au manifest si tu en crées un) ; (4) `mise-en-page-adaptative.css` est découpé en 4 fichiers, `aventures.js` en 3 ; (5) pas de ligne de version dans le README, version bumpée par le Chef technique (une par lot) ; (6) pas de branche ; (7) captures de validation avec `scripts/capture-validation.js`.
+
 ## Journal des ajouts
 
 Les plus récents en tête. Format : voir « Fin de travail d'un fil enfant ».
 
+- 2026-12-05 · sans bump · refactor · `tests/e2e/`, `locales/*-<domaine>.js`, `css/` (4 fichiers), `js/views/aventures-outils.js` + `aventures-mer-en-coupe.js`, `.github/workflows/pages.yml`, `docs/` · e2e/locales/CSS/aventures découpés sans changer le comportement ; fichiers générés plus commités, site publié sur gh-pages · voir « Connaissance par thème » ; `AA.storyKit` partage les outils d'aventures.
+- 2026-12-05 · sans bump · outillage · `scripts/capture-validation.js`, `docs/EQUIPE.md` · captures mobile 390 px + PC pour valider une nouveauté · `--click` pour les écrans à démarrer.
+- 2026-12-05 · 2.61 à 2.63 · design/quiz · `css/`, `content/*/questions-wahou-2.js`, `-3.js` · finition premium tous écrans, 32 + 22 questions « wahou » avec schémas et explications FR/EN · texte ×1,4 et 280 px.
+- 2026-12-05 · 2.60 · quiz/traduction · `content/fr|en/pourquoi-faux-*.js` · « Pourquoi c'est faux » FR+EN sur tous les QCM · chaque nouveau QCM doit avoir le sien.
+- 2026-12-05 · 2.58–2.59 · apnée · `content/fr/apnee/apnee-aventures.js`, `apnee-quetes-boss.js` · aventures, quêtes de boss et exercices d'apnée, premières questions wahou · contenu à valider par un moniteur d'apnée.
 - 2026-12-05 · 2.64.0 · signalements · `js/core/journal-erreurs.js`, `js/views/retour-cours.js`, `worker/index.mjs`, `help.js` (compact, `AA.reportRaw`) · journal des 5 dernières erreurs JS joint aux signalements ; 👍/👎 « Ce cours était clair ? » sous chaque cours, compté par le Worker (issue `retour:flou` dès 3 « pas clair ») ; Worker durci (id, motif et type validés) · pousser sous `worker/**` redéploie le Worker ; les 👍/👎 ne passent pas par `S.reports` (`S.thumbs`) · test : `signalements-worker.test.mjs`.
 - 2026-12-05 · sans bump · Android/Play · `store/whatsnew/`, `store/notes-de-version.md`, `.github/workflows/android.yml` · notes de version FR/EN envoyées avec l'AAB (`whatsNewDirectory`), 500 caractères max, toujours les deux langues · la console refuse une release si une langue de la fiche n'a pas ses notes.
 - 2026-12-05 · sans bump · Android/Play · `.github/workflows/store-visuels.yml`, `scripts/store-screenshots.js` · workflow manuel « Visuels Play » : captures FR/EN + image de présentation, zip en Artifacts, rien de commité · les captures du dépôt datent de 2.39 ; dernières versions rangées dans `/mnt/project-files/abysse-store-visuels-2.63/`.
