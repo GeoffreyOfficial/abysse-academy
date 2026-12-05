@@ -1068,8 +1068,7 @@ h1,h2,h3,.pagetitle{overflow-wrap:break-word}
   .switch{position:relative}.switch::after{content:"";position:absolute;inset:-7px -4px}
   .tabbar button,.tabbar a{min-height:48px}
 }
-.fx-lab,.fx-tag,.fx-n,.x3-pin-l,.cl-you,#view small,#view .xs{font-size:max(1em,.72rem)}
-#view small{font-size:max(.78rem,.72rem)}
+.fx-lab,.fx-tag,.fx-n,.x3-pin-l,.cl-you{font-size:max(.72rem,11.5px)}
 /* Lecture confortable : jamais de lignes plus longues qu'un livre sur tablette et PC */
 @media (min-width:700px){
   #view .card>p,#view .card .stack>p,#view>p,#view .card>.muted,#view .card li{max-width:76ch}
