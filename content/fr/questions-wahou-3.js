@@ -10,11 +10,12 @@
   /* Remontée chronométrée : 30 m → 5 m à 10 m/min, palier de 3 min, puis 5 m → surface */
   C.qfig["wow3-palier"] = () => fig("0 0 520 220", `<text x="10" y="18" class="d-strong">${L("Ta remontée", "Your ascent")}</text>
       <line x1="40" y1="34" x2="40" y2="190" class="s-line" stroke-width="2"/><line x1="40" y1="190" x2="490" y2="190" class="s-line" stroke-width="2"/>
-      <text x="6" y="48" class="d-text">0 m</text><text x="6" y="106" class="d-text">5 m</text><text x="0" y="186" class="d-text">30 m</text>
-      <path d="M60 184 L270 60 H350 L420 36" fill="none" class="s-acc an-draw" stroke-width="4" stroke-linejoin="round"/>
-      <circle cx="60" cy="184" r="6" class="d-bad"/><text x="70" y="178" class="d-text">30 m</text>
-      <rect x="270" y="52" width="80" height="16" rx="8" class="d-gold" opacity=".8"/><text x="310" y="46" text-anchor="middle" class="t-gold">${L("palier 3 min", "3 min stop")}</text>
-      <text x="130" y="140" class="d-strong">10 m/min</text><text x="380" y="62" class="d-strong">10 m/min</text><text x="300" y="212" class="d-text">${L("temps", "time")} →</text>`,
+      <text x="6" y="44" class="d-text">0 m</text><text x="6" y="69" class="d-text">5 m</text><text x="0" y="194" class="d-text">30 m</text>
+      <line x1="40" y1="65" x2="250" y2="65" class="s-line" stroke-width="1" stroke-dasharray="4 4" opacity=".6"/>
+      <path d="M60 190 L250 65 H330 L420 40" fill="none" class="s-acc an-draw" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="60" cy="190" r="6" class="d-bad"/>
+      <rect x="250" y="57" width="80" height="16" rx="8" class="d-gold" opacity=".8"/><text x="290" y="50" text-anchor="middle" class="t-gold">${L("palier 3 min", "3 min stop")}</text>
+      <text x="150" y="165" class="d-strong">10 m/min</text><text x="345" y="92" class="d-strong">10 m/min</text><text x="300" y="214" class="d-text">${L("temps", "time")} →</text>`,
       L("De 30 m à 5 m, puis un palier de 3 min à 5 m, puis de 5 m à la surface.", "From 30 m to 5 m, then a 3 min stop at 5 m, then from 5 m to the surface."));
 
   /* Manomètre avant / après : consommation */
