@@ -881,6 +881,9 @@ mark.hl{animation:hl 2.2s var(--ease)} @keyframes hl{0%,30%{background:var(--gol
   .section-title{flex-wrap:wrap}
 }
 
+/* css/ecrans-profil-aide-cursus.css */
+/* Abysse Academy · Suite de mise-en-page-adaptative.css (même cascade, chargé juste après) : avatar, simulateur, mode ordinateur, réinitialisation, Drive, compagnons, aquarium 1.2, parcours libre, aide, lisibilité des cours, carte, cursus.
+   Ordre de chargement = ordre de la cascade : voir js/manifest.js. */
 /* ===== 1.1.1 ===== */
 /* Parcours : texte sur toute la largeur (corrige la colonne étroite) */
 .path li>span{font-size:inherit;color:inherit;min-width:0}
@@ -1195,6 +1198,9 @@ details.sources ul,.src-list{padding-left:1.1em;margin:.3em 0} details.sources l
 .lvchip{text-decoration:none;font-size:var(--fs-xs);border-color:var(--wc);color:var(--ink);white-space:nowrap;max-width:55%;overflow:hidden;text-overflow:ellipsis}
 .reduce-motion .grow-bar{animation:none}
 
+/* css/appli-ordinateur-cursus.css */
+/* Abysse Academy · Suite (chargé après ecrans-profil-aide-cursus.css) : appli ordinateur plusieurs colonnes, cursus refait, schémas animés des cours.
+   Ordre de chargement = ordre de la cascade : voir js/manifest.js. */
 /* =====================================================================
    1.5 · Vraie appli ordinateur : toute la largeur, plusieurs colonnes,
    tailles adaptées (portable → 4K → ultra-large), textes jamais coupés.
@@ -1413,6 +1419,9 @@ details.sources ul,.src-list{padding-left:1.1em;margin:.3em 0} details.sources l
 :is(h1,h2,h3,h4)>svg{width:1.1em;height:1.1em;vertical-align:-.16em;flex:0 0 auto;margin-right:.15em}
 svg[viewBox="0 0 24 24"]{max-width:6rem;max-height:6rem}
 
+/* css/revisions-examens-briefing.css */
+/* Abysse Academy · Suite (chargé après appli-ordinateur-cursus.css) : révisions, examens, fiches, briefing, plongées successives, défis, robustesse petits écrans, signalements.
+   Ordre de chargement = ordre de la cascade : voir js/manifest.js. */
 /* =====================================================================
    1.7 · révisions espacées, Explique-moi, état hors ligne, carnet
    ===================================================================== */
@@ -1623,7 +1632,6 @@ h1,h2,h3,.pagetitle{overflow-wrap:break-word}
 /* Texte plus confortable sur PC : 16 px dès 1024 px, 18 px sur grand écran Full HD (avant : 15 px et 16 px) */
 @media (min-width:1024px) and (max-width:1599px){html{font-size:calc(var(--ts,1) * 100%)}}
 @media (min-width:1600px) and (max-width:2199px){html{font-size:calc(var(--ts,1) * 112.5%)}}
-
 
 /* css/tuteur.css */
 /* =====================================================================
@@ -24229,43 +24237,10 @@ AA.content.over("cards", {
   });
 })();
 
-/* js/views/aventures.js */
+/* js/views/aventures-outils.js */
 /* =====================================================================
-   Abysse Academy · mode aventure (moteur 2.14 « wahou »)
-   Liste des aventures (#/story), groupées par niveau, et lecture d'une
-   aventure (#/story/<id>).
-
-   Déroulé d'une aventure :
-   1. Briefing (ordre de plongée) : profil prévu, palanquée, phases, choix
-      du mode : Exploration (sans chrono) ou Expert (chrono, 3 vies, rang
-      Légendaire possible).
-   2. Scènes : la mer en coupe (plongeur à sa profondeur, profil réel qui
-      se dessine, limite du jour, alarme en cas d'incident), ordinateur,
-      manomètre (si l'aventure donne l'air), jauge de sécurité, phases
-      (préparation, mise à l'eau, descente, fond, remontée, surface).
-      Les réponses sont mélangées : leur place ne trahit rien.
-   3. Débrief : profil prévu contre profil réel, erreurs numérotées et
-      expliquées (ton choix, le bon choix, pourquoi), rang de couleur 2.13.
-
-   Règles de jeu :
-   - Bon choix du premier coup = 1 point ; étoiles = points / décisions.
-   - Mauvais choix sans « go » : explication puis on réessaie.
-   - Mauvais choix avec « go » : on voit la conséquence (scène suivante),
-     qui peut se rattraper… ou finir mal (end:true, bad:true, why, retry).
-   - Scène de calcul (calc: { a, tol, unit, e, m, go, hint }) : on tape le
-     résultat ; juste ou faux, l'explication s'affiche puis on continue.
-   - Sécurité : 100 au départ, −15 par première erreur sur une scène (−25
-     si l'erreur a une conséquence), −10 pour un calcul faux.
-   - Expert : 30 s par décision (75 s pour un calcul), 3 vies ; une
-     première erreur ou un temps écoulé coûte une vie ; à 0, le DP
-     interrompt la plongée.
-   - Chaque première décision nourrit le tuteur (maîtrise par notion).
-   Champs d'une aventure : id, world, role, icon, title, sub, unlock, start,
-   cast, nodes, lim (profondeur limite du jour, facultatif).
-   Champs d'une scène : depth, scene, who, text, q, choices | calc, alt,
-   air (bar au manomètre, facultatif), ph (phase forcée, facultatif),
-   inc (incident sur le chemin principal : alarme, phase « Incident »).
-   Une fin : end, title, text, learn (liste), bad, why, retry.
+   Abysse Academy · aventures : outils communs (règles de chemin, phases, hasard reproductible)
+   Chargé avant aventures-mer-en-coupe.js et aventures.js ; exposé dans AA.storyKit.
    ===================================================================== */
 (function () {
   "use strict";
@@ -24311,7 +24286,18 @@ AA.content.over("cards", {
   const hash = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
   const rnd = seed => () => { seed = (seed + 0x6D2B79F5) >>> 0; let x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
   const order = (n, key) => { const r = rnd(hash(key)), a = n.choices.map((_, i) => i); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  AA.storyKit = { open, reduced, goodOf, okGo, siteOf, X3, mainPath, mainLen, starsOf, pctOf, SEC, CLOCK, LIVES, PH, maxDepth, phases, phaseOf, hash, rnd, order };
+})();
 
+/* js/views/aventures-mer-en-coupe.js */
+/* =====================================================================
+   Abysse Academy · aventures : la mer en coupe (SVG : plongeur, profil, décor des sites)
+   Chargé après aventures-outils.js et avant aventures.js ; expose H, SY, BOT, fit, stage, PAL, diverBody dans AA.storyKit.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, u = AA.u, t = AA.t, G = AA.game, C = AA.content, fx = AA.fx, ui = AA.ui, esc = u.esc;
+  const { open, reduced, goodOf, okGo, siteOf, X3, mainPath, mainLen, starsOf, pctOf, SEC, CLOCK, LIVES, PH, maxDepth, phases, phaseOf, hash, rnd, order } = AA.storyKit;
   /* ---------- La mer en coupe (SVG) ---------- */
   /* 2.15.3 : la hauteur reste fixe (176), la largeur W suit la forme réelle du
      cadre (fit) : la scène remplit toujours tout le cadre, sans bande vide ni
@@ -24471,6 +24457,52 @@ AA.content.over("cards", {
       <div class="x3-par" aria-hidden="true"><i class="x3-snow a"></i><i class="x3-snow b"></i><i class="x3-caus"></i><i class="x3-fg"></i></div><i class="x3-grade"></i><i class="x3-vig"></i>
       ${n && n.ev ? `<span class="aw-inc aw-rare-tag">${AA.icon("sparkle")} ${t("aw2.rare")}</span>` : alarm ? `<span class="aw-inc">${AA.icon("bolt")} ${t("aw.inc")}</span>` : ""}${live ? `<span class="aw-rec"><i></i>${t("aw2.live")}</span>` : ""}</div>`;
   }
+  Object.assign(AA.storyKit, { H, SY, BOT, fit, stage, PAL, diverBody });
+})();
+
+/* js/views/aventures.js */
+/* =====================================================================
+   Abysse Academy · mode aventure (moteur 2.14 « wahou »)
+   Liste des aventures (#/story), groupées par niveau, et lecture d'une
+   aventure (#/story/<id>).
+
+   Déroulé d'une aventure :
+   1. Briefing (ordre de plongée) : profil prévu, palanquée, phases, choix
+      du mode : Exploration (sans chrono) ou Expert (chrono, 3 vies, rang
+      Légendaire possible).
+   2. Scènes : la mer en coupe (plongeur à sa profondeur, profil réel qui
+      se dessine, limite du jour, alarme en cas d'incident), ordinateur,
+      manomètre (si l'aventure donne l'air), jauge de sécurité, phases
+      (préparation, mise à l'eau, descente, fond, remontée, surface).
+      Les réponses sont mélangées : leur place ne trahit rien.
+   3. Débrief : profil prévu contre profil réel, erreurs numérotées et
+      expliquées (ton choix, le bon choix, pourquoi), rang de couleur 2.13.
+
+   Règles de jeu :
+   - Bon choix du premier coup = 1 point ; étoiles = points / décisions.
+   - Mauvais choix sans « go » : explication puis on réessaie.
+   - Mauvais choix avec « go » : on voit la conséquence (scène suivante),
+     qui peut se rattraper… ou finir mal (end:true, bad:true, why, retry).
+   - Scène de calcul (calc: { a, tol, unit, e, m, go, hint }) : on tape le
+     résultat ; juste ou faux, l'explication s'affiche puis on continue.
+   - Sécurité : 100 au départ, −15 par première erreur sur une scène (−25
+     si l'erreur a une conséquence), −10 pour un calcul faux.
+   - Expert : 30 s par décision (75 s pour un calcul), 3 vies ; une
+     première erreur ou un temps écoulé coûte une vie ; à 0, le DP
+     interrompt la plongée.
+   - Chaque première décision nourrit le tuteur (maîtrise par notion).
+   Champs d'une aventure : id, world, role, icon, title, sub, unlock, start,
+   cast, nodes, lim (profondeur limite du jour, facultatif).
+   Champs d'une scène : depth, scene, who, text, q, choices | calc, alt,
+   air (bar au manomètre, facultatif), ph (phase forcée, facultatif),
+   inc (incident sur le chemin principal : alarme, phase « Incident »).
+   Une fin : end, title, text, learn (liste), bad, why, retry.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const AA = window.AA, u = AA.u, t = AA.t, G = AA.game, C = AA.content, fx = AA.fx, ui = AA.ui, esc = u.esc;
+  const { open, reduced, goodOf, okGo, siteOf, X3, mainPath, mainLen, starsOf, pctOf, SEC, CLOCK, LIVES, PH, maxDepth, phases, phaseOf, hash, rnd, order } = AA.storyKit;
+  const { H, SY, BOT, fit, stage, PAL, diverBody } = AA.storyKit;
 
   /* ---------- Ordinateur, manomètre, sécurité, vies ---------- */
   const airAt = (s, c, n) => { if (n && n.air != null) return n.air; const L = (c.trail || []).filter(p => p.air != null); return L.length ? L[L.length - 1].air : Object.values(s.nodes).some(x => x.air != null) ? (s.air0 || 200) : null; };

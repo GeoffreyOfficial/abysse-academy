@@ -654,7 +654,7 @@ module.exports = E => {
         const nComp = (await p.$$(".ava-comp")).length; await p.click('.ava-comp[data-cid="poulpe"]'); await p.click("#avok"); await p.waitForTimeout(150);
         ok(nComp >= 15 && await p.evaluate(() => { const a = AA.avatar, av = a.get(); return av.kind === "creature" && av.id === "poulpe" && a.formName(av, 1) === "Poulpinet" && a.formName(av, 40) === "Kraken des abysses" && a.formName(av, 50) === "Kraken des abysses ★"; }), `compagnons : ${nComp} au choix, le poulpe évolue en Kraken`);
         /* Réinitialisation : 3 étapes, bouton bloqué tant que le mot n'est pas tapé */
-        await p.goto(URL + "#/settings"); await p.waitForTimeout(200); await unfold(p); await p.click("#reset"); await p.waitForTimeout(150);
+        await p.goto(URL + "#/settings"); await p.waitForTimeout(200); await unfold(p); await p.waitForSelector("#reset", { state: "visible", timeout: 8000 }); await p.click("#reset"); await p.waitForTimeout(150);
         await p.click("#rsnext"); await p.waitForTimeout(100);
         const lock2 = await p.$eval("#rsnext", b => b.disabled); await p.check("#rsok"); await p.click("#rsnext"); await p.waitForTimeout(100);
         await p.fill("#rsword", "effacer"); const lock3 = await p.$eval("#rsgo", b => b.disabled);

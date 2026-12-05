@@ -10,7 +10,7 @@
 var AA_FILES = {
   css: [
     // Styles : du plus général au plus particulier (l'ordre compte)
-    "assets/fonts/fonts.css", "css/tokens.css", "css/base.css", "css/mise-en-page-adaptative.css", "css/tuteur.css",
+    "assets/fonts/fonts.css", "css/tokens.css", "css/base.css", "css/mise-en-page-adaptative.css", "css/ecrans-profil-aide-cursus.css", "css/appli-ordinateur-cursus.css", "css/revisions-examens-briefing.css", "css/tuteur.css",
     "css/carte-jeux.css", "css/themes-cours.css", "css/simulateur.css", "css/rangs-situations.css",
     "css/aventures.css", "css/rendu-jeu-video.css", "css/bossfight.css", "css/formules.css", "css/quiz-varies.css",
     "css/plongee-par-cours.css", "css/mise-en-scene.css", "css/corrections.css", "css/faune.css", "css/parcours.css", "css/etat-cours.css", "css/niveaux-debutant.css", "css/mode-simple.css", "css/contrastes.css", "css/univers.css", "css/pourquoi-faux.css", "css/safari.css"
@@ -23,7 +23,7 @@ var AA_FILES = {
     "js/core/sync.js", "js/core/maj-android.js",
     // Écrans (un fichier par écran ou par fonction ; les derniers complètent ou remplacent les premiers)
     "js/views/home.js", "js/views/learn.js", "js/views/quiz.js", "js/views/train.js", "js/views/lab.js",
-    "js/views/profile.js", "js/views/aquarium.js", "js/views/aventures.js", "js/views/recherche-base.js",
+    "js/views/profile.js", "js/views/aquarium.js", "js/views/aventures-outils.js", "js/views/aventures-mer-en-coupe.js", "js/views/aventures.js", "js/views/recherche-base.js",
     "js/views/mistakes.js", "js/views/backup.js", "js/views/path.js", "js/views/help.js", "js/views/signaler-partout.js", "js/views/retour-cours.js", "js/views/cursus.js",
     "js/views/revisions-carnet.js", "js/views/examens-fiches-oral.js", "js/views/briefing-defis-duels.js",
     "js/views/tuteur.js", "js/views/recherche.js", "js/views/carte-gardiens-boss.js", "js/views/bossfight.js",
