@@ -18,7 +18,16 @@ Chaque fil poste au démarrage un plan avec temps estimé, puis une liste faite 
 2. **Journal des ajouts** : ajouter 3 à 6 lignes **en tête** de la section « Journal des ajouts » de ce fichier (dans le même commit que le travail, pas de commit à part), au format :
    `- AAAA-MM-JJ · X.Y.Z · thème · fichiers clés · mécanisme en une phrase · pièges/tests à connaître`
    C'est le moyen le moins coûteux : un seul fichier, pas de message à écrire en plus. Si le travail ne change aucune connaissance (simple correction de texte), rien à ajouter.
-3. **Captures de validation** (nouvelle fonctionnalité ou changement visible seulement) : 1 à 3 images ciblées, **mobile 390 px** et **PC**, pas de balayage complet (Playwright, `deviceScaleFactor` 1). Les ranger dans `/mnt/project-files/captures/<version>-<sujet>/` (pas dans le dépôt Git, pour ne pas l'alourdir) et les joindre au message final pour que Geoffrey valide le format avant de considérer la story terminée.
+3. **Captures de validation** (toute nouveauté visible : **1 à 3 captures jointes au message final**, sinon la story n'est pas terminée). Commande :
+   `node scripts/capture-validation.js <vue> [<vue>…] [--lang fr|en] [--click "sélecteur"] [--wait ms] [--full] [--out dossier]`
+   - `<vue>` = route de l'appli : `"#/faune"`, `map/n2`, `story/rifap-port`, `lesson/mariotte`… (3 vues max). `--click` ouvre une étape qui demande un clic (démarrer un quiz, un combat).
+   - Produit pour chaque vue `<vue>-mobile-390.png` et `<vue>-pc-1280.png` (≈ 5 s par vue, profil de démonstration N1 comme les visuels Play, hasard figé). Sortie par défaut : `/mnt/project-files/captures/<version>-validation/` (dossier partagé, pas Git).
+   - Joindre les fichiers avec `attached_outputs` de `post_message`. Regarde-les toi-même avant de les envoyer (Read sur l'image) : si un texte déborde, corrige d'abord.
+   - Playwright : `npm install --no-save playwright` si absent. Pour les visuels du Play Store, c'est `scripts/store-screenshots.js`.
+
+## Version : une par lot
+
+Les fils enfants **ne choisissent pas** de numéro de version et ne modifient pas `AA.VERSION`. Ils poussent leur travail sans bump et notent dans le Journal « version : à numéroter ». Le Chef technique, quand un lot est prêt (plus aucun fil ne pousse), bumpe une seule fois `AA.VERSION`, ajoute l'entrée `NEWS`, relance `python3 build.py`, `npm test`, pousse : ce seul push déclenche le build Android. Exception : un fil explicitement chargé d'une version (demande de Geoffrey) la numérote après `git pull`.
 
 ## Règles de push (obligatoires)
 
@@ -31,7 +40,7 @@ Chaque fil poste au démarrage un plan avec temps estimé, puis une liste faite 
 ## Versions
 
 - La version vit à un seul endroit : `AA.VERSION` dans `js/core/ns.js` (`package.json` est en retard, ignore-le). `build.py` la propage à `index.html`, `sw.js`, `dist/`.
-- **Collision** : avant de choisir un numéro, `git pull` et lis `AA.VERSION`. Si le tien est pris après rebase, renumérote (patch ou mineur suivant). Message de commit : `X.Y.Z Résumé`.
+- **Règle de lot** : voir « Version : une par lot ». En cas d'exception, **collision** : avant de choisir un numéro, `git pull` et lis `AA.VERSION`. Si le tien est pris après rebase, renumérote (patch ou mineur suivant). Message de commit : `X.Y.Z Résumé`.
 - **Attention : modifier la ligne `AA.VERSION` sur `main` déclenche le workflow Android** (`.github/workflows/android.yml`, build du bundle signé, envoi sur Play si les secrets existent). Un fil enfant qui touche au contenu sans nouvelle version ne déclenche rien ; ne bumpe pas pour rien.
 - **Nouveautés** : l'entrée de la version va en tête du tableau `NEWS` de `js/views/raccourcis-nouveautes.js`, `{ v, fr: [...], en: [...] }`, en français et en anglais. Seulement pour ce que Geoffrey voit.
 
