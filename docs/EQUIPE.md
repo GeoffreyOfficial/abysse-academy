@@ -63,7 +63,7 @@ Pas de framework : HTML, CSS, JS simple, chargés dans l'ordre de `js/manifest.j
 - Ne réordonne et ne supprime jamais une question : la progression est attachée à sa position.
 - **Toute nouvelle chaîne FR doit avoir son EN** (même `id`, mêmes `{variables}`), y compris « pourquoi c'est faux » sur chaque QCM. `node tests/i18n.test.js` et `i18n-content.test.js` échouent sinon ; `tests/i18n-pending.js` liste les écrans volontairement non traduits (à garder vide).
 - Un sigle cité doit exister dans `content/fr/sigles.js`. Une photo de faune se déclare dans `faune.js` avec licence et auteur. Crédits d'images : `THIRD-PARTY.md` et écran À propos.
-- Contenu médical ou technique de plongée/apnée : à faire valider par un moniteur (voir mémoire projet).
+- Contenu de plongée/apnée : ne demande plus de relecture moniteur à Geoffrey (décision du 05/12) ; reste prudent et exact, les erreurs seront corrigées via les signalements.
 
 ## Tests : qui lance quoi
 
@@ -139,7 +139,7 @@ Dire « thème X » au Chef technique donne cette section à jour. Les chemins s
 ### Apnée
 - Fichiers : `content/fr/apnee/*` (A1 à A4, RIFAA, aventures, quêtes de boss, schémas), `content/en/apnee-*.js`, `js/views/disciplines.js`, `apnee-outils.js`.
 - Tests : `content.test.js`, i18n.
-- Pièges : discipline séparée de la plongée bouteille ; contenu à faire valider par un moniteur d'apnée ; anglais d'apnée : nombres identiques au français.
+- Pièges : discipline séparée de la plongée bouteille   ; anglais d'apnée : nombres identiques au français.
 
 ### Aventures et boss
 - Fichiers : `content/fr/aventures*.js`, `boss-*.js`, `boss-quests.js`, `mise-en-scene.js`, `stories` côté EN ; `js/views/aventures.js`, `combats-epiques.js`, `bossfight.js`, `carte-gardiens-boss.js`, `mise-en-scene.js`, `aventure-du-jour.js`, `simulateur-plongee.js`.
@@ -164,7 +164,8 @@ Dire « thème X » au Chef technique donne cette section à jour. Les chemins s
 
 - **Dépôt** : `main` à 2.64.0, runs « Tests », « Site (Pages) » et Android verts. Il ne reste que `main` et `gh-pages` (le site). Aucun fil ne crée de branche.
 - **Site** : branche `gh-pages`, construite par `.github/workflows/pages.yml` à chaque push sur `main`. **Android** : `android.yml` au push d'un `AA.VERSION` modifié ou à la main ; AAB signé (secrets présents), envoi automatique sur Play seulement quand `PLAY_SERVICE_ACCOUNT_JSON` sera ajouté par Geoffrey. **Worker** des signalements : `deploy-worker.yml`.
-- **Ouvert, côté Geoffrey** : décision sur le 👍/👎 « Ce cours était clair ? » (2.64.0), relecture par un moniteur (signes essoufflé / « on souffle » / lampe, contenu d'apnée, gestes), clé de service Google (envoi Play), ID client OAuth Android pour Drive, suppression éventuelle de branches restantes.
+- **Décidé le 05/12** : le 👍/👎 « Ce cours était clair ? » est gardé ; **plus de relecture moniteur à demander à Geoffrey** (signes, apnée, gestes : les erreurs seront corrigées via les signalements).
+- **Ouvert, côté Geoffrey** : clé de service Google (envoi Play automatique), ID client OAuth Android pour Drive.
 - **Changements d'organisation du 05/12 que chaque fil doit connaître** : (1) `index.html`, `sw.js`, `dist/` ne sont plus commités, il faut lancer `python3 build.py` en local avant les tests navigateur ; (2) les tests e2e vivent dans `tests/e2e/<thème>.js` ; (3) les textes d'interface sont dans `locales/fr-<domaine>.js` et `en-<domaine>.js` (ajoute le fichier au manifest si tu en crées un) ; (4) `mise-en-page-adaptative.css` est découpé en 4 fichiers, `aventures.js` en 3 ; (5) pas de ligne de version dans le README, version bumpée par le Chef technique (une par lot) ; (6) pas de branche ; (7) captures de validation avec `scripts/capture-validation.js`.
 
 ## Journal des ajouts
