@@ -18,14 +18,14 @@ Tu ne colles jamais un jeton dans le chat : uniquement dans GitHub (étape 4).
 2. Nom : `abysse-signalements` · Expiration : 1 an.
 3. **Repository access** › **Only select repositories** › `abysse-academy`.
 4. **Permissions** › **Repository permissions** › **Issues : Read and write**.
-5. **Generate token**, copie-le. → ce sera `GITHUB_TOKEN_REPORTS`.
+5. **Generate token**, copie-le. → ce sera `GIT_TOKEN_REPORTS`.
 
 ## 4. Les coller dans GitHub
 1. https://github.com/geoffreyofficial/abysse-academy/settings/secrets/actions
 2. **New repository secret**, 3 fois : nom exact + valeur copiée, puis **Add secret** :
    - `CLOUDFLARE_API_TOKEN`
    - `CLOUDFLARE_ACCOUNT_ID`
-   - `GITHUB_TOKEN_REPORTS`
+   - `GIT_TOKEN_REPORTS`
 3. Aussi : crée l'étiquette `signalement` (Issues › Labels › New label).
 
 Ensuite, dis-moi simplement « c'est fait » : je lance le déploiement.
