@@ -25600,7 +25600,7 @@ AA.content.over("cards", {
   /* Réglages d'envoi, à un seul endroit. Pas de serveur : le signalement est gardé sur l'appareil puis envoyé par
      partage (Web Share), e-mail (si email est renseigné) ou copie. handled = questions déjà corrigées
      { "n2-12": "2.49.0" } : la liste « Mes signalements » affiche alors « Corrigé ». */
-  AA.REPORT = AA.REPORT || { email: "", endpoint: "", repo: "geoffreyofficial/abysse-academy", handled: {} };
+  AA.REPORT = AA.REPORT || { email: "", endpoint: "https://abysse-signalements.abysse-academy.workers.dev", repo: "geoffreyofficial/abysse-academy", handled: {} };
   const KINDS_Q = ["wrong", "unclear", "hard", "disputed", "typo", "other"];
   const KINDS_L = ["wrong", "unclear", "source", "typo", "idea", "other"];
   /* Fichier(s) à corriger : le cours de base, et son complément « deep-* » (1.5) s'il existe. */
