@@ -10,13 +10,13 @@
 
 ## Description courte (80 caractères max)
 ```
-Apprends la plongée en jouant : cours, quiz et aventures du N1 à l’E2.
+Apprends la plongée et l’apnée en jouant : cours, quiz, aventures. N1 à E2.
 ```
-(70 caractères)
+(75 caractères)
 
 ## Description longue (4000 caractères max)
 ```
-Abysse Academy t'aide à apprendre la plongée comme on joue à un jeu : des cours courts et illustrés, des quiz malins, des aventures à choix et des combats de boss pour réviser sans t'ennuyer. Pensée d'abord pour réussir l'écrit du niveau 2 (N2 / PA20) puis viser l'initiateur (E1) et l'E2.
+Abysse Academy t'aide à apprendre la plongée bouteille et l'apnée comme on joue à un jeu : des cours courts et illustrés, des quiz malins, des aventures à choix et des combats de boss pour réviser sans t'ennuyer. Pensée d'abord pour réussir l'écrit du niveau 2 (N2 / PA20) puis viser l'initiateur (E1) et l'E2.
 
 UN PARCOURS INSPIRÉ DES PROGRAMMES DE FORMATION FRANÇAIS
 • Découverte, N1, N2, RIFAP, Nitrox, N3, N4, E1 et E2, plus l'apnée (A1 à A4 et RIFAA) en discipline séparée
@@ -39,9 +39,10 @@ FAUNE ET FLORE EN VRAIES PHOTOS
 
 CONÇUE POUR TOI
 • Fonctionne sans connexion : tout est dans l'appli
-• Aucun compte, aucune publicité, aucune collecte de données : ta progression reste sur ton téléphone
+• Aucun compte, aucune publicité, aucun suivi : ta progression reste sur ton téléphone (seul le signalement d'erreur, facultatif, envoie ton message)
 • Plusieurs thèmes visuels, taille du texte réglable, mode daltonien, lecture vocale
-• Sauvegarde et partage de ta progression quand tu le décides
+• Mode Simple ou Complet, parcours en liste ou en carte
+• Sauvegarde automatique Android, export et partage de ta progression quand tu le décides
 
 Abysse Academy est un outil de révision. Elle ne remplace ni un moniteur, ni une formation dans une structure agréée, ni tes tables ou ton ordinateur de plongée. Abysse Academy est un projet indépendant : elle n'est ni affiliée, ni approuvée, ni sponsorisée par la FFESSM, l'ANMP ou toute autre fédération. Les noms de fédérations et de brevets ne servent qu'à décrire les programmes de formation.
 ```
@@ -52,13 +53,13 @@ Abysse Academy est un outil de révision. Elle ne remplace ni un moniteur, ni un
 
 **Short description** (80 characters max):
 ```
-Learn scuba diving like a game: lessons, quizzes and adventures, N1 to E2.
+Learn scuba diving and freediving like a game: lessons, quizzes, adventures.
 ```
-(74 characters)
+(76 characters)
 
 **Full description** (4000 characters max):
 ```
-Abysse Academy helps you learn scuba diving like a game: short illustrated lessons, smart quizzes, choice-driven adventures and boss fights to revise without getting bored. Built first to pass the written exam of the French level 2 (N2) diving certification, then to aim for instructor levels (E1, E2).
+Abysse Academy helps you learn scuba diving and freediving like a game: short illustrated lessons, smart quizzes, choice-driven adventures and boss fights to revise without getting bored. Built first to pass the written exam of the French level 2 (N2) diving certification, then to aim for instructor levels (E1, E2).
 
 A PATH BASED ON THE FRENCH TRAINING PROGRAMMES
 • Discovery, N1, N2, first aid (RIFAP), Nitrox, N3, N4, E1 and E2, plus freediving (A1 to A4 and RIFAA) as a separate discipline. N1 to N4 are the diver levels, E1 and E2 are instructor levels of the FFESSM, the French underwater federation. They are not official equivalents of PADI, CMAS or ISO levels
@@ -81,9 +82,10 @@ WILDLIFE IN REAL PHOTOS
 
 DESIGNED FOR YOU
 • Works offline: everything is in the app
-• No account, no ads, no data collection: your progress stays on your phone
+• No account, no ads, no tracking: your progress stays on your phone (only the optional error report sends your message)
 • Several visual themes, adjustable text size, colour-blind mode, read-aloud
-• Back up and share your progress when you decide
+• Simple or Full mode, path as a list or a map
+• Automatic Android backup, export and share your progress when you decide
 
 Abysse Academy is a revision tool. It does not replace an instructor, training in an approved organisation, or your tables and dive computer. It is an independent project, not affiliated with, endorsed by or sponsored by FFESSM, ANMP or any other federation. Federation and certification names only describe the training programmes.
 ```
