@@ -295,7 +295,7 @@ h1,h2,.pagetitle{text-wrap:balance}
 .home-grid .tu-then{gap:var(--sp-3)}
 .home-grid{row-gap:var(--sp-4)}
 /* 2.7.0 · maîtrise détaillée */
-.mq-counts{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--sp-2)}
+.mq-counts{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--sp-2)}.dg-hero>.grow{min-width:0}.mq-counts .chip{white-space:normal;max-width:100%;overflow-wrap:anywhere}
 .mq-solid{color:var(--gold)}.mq-proving{color:var(--ok)}.mq-work{color:var(--warn,var(--accent))}
 details.dg-row{display:block}
 details.dg-row>summary{display:flex;align-items:center;gap:var(--sp-3);cursor:pointer;list-style:none;min-width:0}
