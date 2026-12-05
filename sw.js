@@ -178,6 +178,7 @@ const ASSETS = [
  "content/fr/pourquoi-faux-n1.js?v=2.61.0",
  "content/fr/pourquoi-faux-rifap.js?v=2.61.0",
  "content/fr/pourquoi-faux-n3.js?v=2.61.0",
+ "content/fr/pourquoi-faux-n4.js?v=2.61.0",
  "content/fr/audit-doublons-256.js?v=2.61.0",
  "content/fr/simulateur-missions.js?v=2.61.0",
  "content/fr/rangs-situations.js?v=2.61.0",
