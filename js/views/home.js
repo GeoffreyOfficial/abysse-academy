@@ -13,14 +13,14 @@
       const S = AA.S, P = S.profile;
       /* Changer de langue recharge l'appli : l'état saisi est gardé le temps du rechargement (sessionStorage). */
       if (!AA.ctx.onb) { try { const sv = sessionStorage.getItem("aa.onb"); if (sv) { sessionStorage.setItem("aa.onb", ""); AA.ctx.onb = JSON.parse(sv); } } catch (e) { /* ignoré */ } }
-      const o = AA.ctx.onb || (AA.ctx.onb = { step: 0, name: P.name, goal: "", daily: P.dailyGoal, theme: P.theme, exam: P.examDate, lv: P.level || "none", rifap: false, nitrox: false, dives: P.dives || 0, place: true, modes: null, key: "", unis: AA.univers.actifs(), lv2: "a-none" });
+      const o = AA.ctx.onb || (AA.ctx.onb = { step: 0, name: P.name, goal: "", daily: P.dailyGoal, theme: P.theme, exam: P.examDate, lv: P.level || "none", rifap: false, nitrox: false, dives: P.dives || 0, place: true, modes: null, key: "", unis: [], lv2: "a-none" });
       /* Écrans : la langue n'est demandée qu'une fois (sinon elle est déjà choisie), puis présentation, prénom, niveau, parcours, rythme. */
       if (o.askLang == null) o.askLang = AA.LANGS.length > 1 && !AA.i18n.stored() && !P.langSet;
       const askLang = o.askLang;
       const ids = [...(askLang ? ["lang"] : []), "intro", "name", "disc", "level", "path", ...(o.unis.length > 1 ? ["level2"] : []), "daily"], id = ids[Math.min(o.step, ids.length - 1)], last = ids.length - 1;
       const q = ids.indexOf("name"), qn = ids.length - q, qi = ids.indexOf(id) - q + 1;
       const dots = `<div class="dots" aria-hidden="true">${ids.map((_, i) => `<i class="${i === o.step ? "on" : ""}"></i>`).join("")}</div>`;
-      const nav = (label, extra) => `<div class="stack">${dots}<button class="btn block" id="onext">${label} ${AA.icon("next")}</button>${extra || ""}</div>`;
+      const nav = (label, extra, off) => `<div class="stack">${dots}<button class="btn block" id="onext" ${off ? "disabled aria-disabled=\"true\"" : ""}>${label} ${AA.icon("next")}</button>${extra || ""}</div>`;
       const eyebrow = `<p class="eyebrow">${qi} / ${qn}</p>`;
       const PV = AA.pathView, PA = AA.path;
       /* Modes conseillés recalculés seulement si le niveau déclaré change. */
@@ -29,8 +29,8 @@
       let h = "";
       if (id === "lang") {
         h = `<div class="logo-big">${AA.logo()}</div>
-          <div><h1>Langue<br>Language</h1><p class="muted">Choisis la langue de l’appli.<br>Choose the app language.</p></div>
-          <div class="choicecards onb-langs" role="group" aria-label="Langue · Language">${AA.LANGS.map(l => `<button data-lang="${l.id}" lang="${l.id}" aria-pressed="${l.id === AA.i18n.lang}"><span class="ic">${l.short}</span><span><b>${l.name}</b>${l.id !== "fr" ? `<span>${t("lang.partial")}</span>` : ""}</span></button>`).join("")}</div>
+          <div><h1 class="onb-h1s">Langue · Language</h1><p class="muted">Choisis la langue de l’appli · Choose the app language</p></div>
+          <div class="choicecards onb-langs" role="group" aria-label="Langue · Language">${AA.LANGS.map(l => `<button data-lang="${l.id}" lang="${l.id}" aria-pressed="${l.id === AA.i18n.lang}"><span class="ic">${l.short}</span><b>${l.name}</b><span class="sub">${l.id === "fr" ? "Appli et cours en français" : "App and lessons in English"}</span></button>`).join("")}</div>
           ${nav(AA.L("Continuer", "Continue"))}`;
       } else if (id === "intro") {
         const mods = Object.keys(S.themes).length;
@@ -42,9 +42,10 @@
         h = `<div>${eyebrow}<h1>${t("onb.nameQ")}</h1><p class="muted">${t("onb.nameS")}</p></div>
           <div class="field"><label for="oname" class="sr">${t("onb.nameQ")}</label><input class="input center" id="oname" maxlength="24" autocomplete="given-name" placeholder="${t("onb.namePh")}" value="${u.esc(o.name)}"></div>${nav(t("common.next"))}`;
       } else if (id === "disc") {
+        const none = !o.unis.length;
         h = `<div>${eyebrow}<h1>${t("un.onbQ")}</h1><p class="muted">${t("un.onbS")}</p></div>
-          <div class="choicecards unicards" role="group" aria-label="${t("un.onbQ")}">${AA.univers.IDS.map(i => `<button data-uni="${i}" aria-pressed="${o.unis.includes(i)}"><span class="ic">${AA.icon(AA.univers.ICON[i])}</span><span><b>${t("un." + i)}</b><span>${t("un.s." + i)}</span></span></button>`).join("")}</div>
-          <p class="small muted center">${t("un.onbSep")}</p>${nav(t("common.next"))}`;
+          <div class="choicecards unicards" role="group" aria-label="${t("un.onbQ")}">${AA.univers.IDS.map(i => `<button data-uni="${i}" aria-pressed="${o.unis.includes(i)}"><span class="ic">${AA.icon(AA.univers.ICON[i])}</span><span><b>${t("un." + i)}</b><span>${t("un.s." + i)}</span></span><span class="ck" aria-hidden="true">${AA.icon("check")}</span></button>`).join("")}</div>
+          <p class="small center ${none ? "un-need" : "muted"}" role="status">${none ? t("un.onbNeed") : t("un.onbSep")}</p>${nav(t("common.next"), "", none)}`;
       } else if (id === "level2") {
         const L2 = PA.SETS.apnee.levels;
         h = `<div>${eyebrow}<h1>${t("un.lv2Q")}</h1><p class="muted">${t("un.lv2S")}</p></div>
@@ -78,7 +79,7 @@
       const of = u.$("#oflag"); if (of) of.onclick = () => { fx.sfx.tap(); switchLang(nextLang.id); };
       u.$$("[data-lv]", el).forEach(b => b.onclick = () => { o.lv = b.dataset.lv; fx.sfx.tap(); again(); });
       u.$$("[data-lv2]", el).forEach(b => b.onclick = () => { o.lv2 = b.dataset.lv2; fx.sfx.tap(); again(); });
-      u.$$("[data-uni]", el).forEach(b => b.onclick = () => { const i = b.dataset.uni, has = o.unis.includes(i); if (has && o.unis.length < 2) return; o.unis = AA.univers.IDS.filter(x => (x === i ? !has : o.unis.includes(x))); fx.sfx.tap(); again(); });
+      u.$$("[data-uni]", el).forEach(b => b.onclick = () => { const i = b.dataset.uni, has = o.unis.includes(i); o.unis = AA.univers.IDS.filter(x => (x === i ? !has : o.unis.includes(x))); fx.sfx.tap(); again(); });
       AA.pathView.wireExtras(o, again);
       u.$$("[data-dives]", el).forEach(b => b.onclick = () => { o.dives = +b.dataset.dives; fx.sfx.tap(); again(); });
       u.$$("[data-goal]", el).forEach(b => b.onclick = () => { save(); o.goal = b.dataset.goal; fx.sfx.tap(); again(); });
@@ -87,6 +88,7 @@
       const ob = u.$("#oback"); if (ob) ob.onclick = () => { save(); o.step--; AA.router.refresh(); };
       const n = u.$("#oname"); if (n) { n.focus(); n.onkeydown = e => { if (e.key === "Enter") u.$("#onext").click(); }; }
       u.$("#onext").onclick = () => {
+        if (id === "disc" && !o.unis.length) return;
         save(); fx.sfx.tap();
         if (id === "lang") AA.i18n.choose(AA.i18n.lang, false);
         if (id === "disc") {

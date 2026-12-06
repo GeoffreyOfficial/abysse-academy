@@ -165,6 +165,7 @@ let fails = 0; const ok = (c, m) => { if (c) console.log("  ✓ " + m); else { f
       if (await q.evaluate(() => AA.S.profile.onboarded)) break;
       const lang = await q.$('[data-lang]'); if (lang) { const cur = await q.$('[data-lang][aria-pressed="true"]'); if (cur) await cur.click().catch(() => {}); }
       const nm = await q.$("#oname"); if (nm) await nm.fill("Neuf");
+      const un = await q.$('[data-uni="bouteille"][aria-pressed="false"]'); if (un && !(await q.$('[data-uni][aria-pressed="true"]'))) await un.click();
       const lv = await q.$("[data-lv]"); if (lv) await lv.click();
       const nx = await q.$("#onext"); if (!nx) break; await nx.click(); await q.waitForTimeout(250);
     }

@@ -80,7 +80,7 @@
     { k: "progres", route: "progres", sel: '.tabbar [data-tab="progres"]' },
     { k: "profile", route: "profile", sel: '.tabbar [data-tab="profile"]' },
     { k: "mode", route: "profile", sel: "#uiModeCard" },
-    { k: "streak", route: "home", sel: '#topbar [data-hud="streak"]' },
+    { k: "streak", route: "home", sel: '#topbar [data-hud="xp"]' },
     { k: "end", route: "home" }
   ];
   const TO = (AA.tour = {});
@@ -90,8 +90,10 @@
   const visible = el => { if (!el) return null; const r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < innerHeight ? r : null; };
   const place = () => {
     if (!box) return;
-    const S1 = STEPS[cur], tgt = S1.sel ? u.$(S1.sel) : null, r = visible(tgt), spot = u.$(".tour-spot", box), card = u.$(".tour-card", box);
+    const S1 = STEPS[cur], tgt = S1.sel ? u.$(S1.sel) : null, spot = u.$(".tour-spot", box), card = u.$(".tour-card", box);
     if (!spot || !card) return;
+    /* L'étape « Flamme et XP » entoure les deux pastilles (sel + sel2), pas seulement la première. */
+    const r = (() => { const a = visible(tgt), b = S1.sel2 ? visible(u.$(S1.sel2)) : null; if (!a || !b) return a; const l = Math.min(a.left, b.left), tp = Math.min(a.top, b.top), rt = Math.max(a.right, b.right), bt = Math.max(a.bottom, b.bottom); return { left: l, top: tp, right: rt, bottom: bt, width: rt - l, height: bt - tp }; })();
     box.classList.toggle("free", !r);
     if (!r) { spot.style.cssText = ""; card.style.cssText = ""; return; }
     const pad = 6; spot.style.cssText = `left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px`;

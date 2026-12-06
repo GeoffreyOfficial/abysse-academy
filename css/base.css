@@ -440,3 +440,17 @@ html:not(.ready) .shell{opacity:0}
 .is-scrolling .kelp,.is-scrolling .sunrays,.is-scrolling .rays,.is-scrolling .diver svg,.is-scrolling .dv-bub circle,.is-scrolling .dv-arm{animation-play-state:paused}
 .is-scrolling .tabbar nav,.is-scrolling .depthchip{-webkit-backdrop-filter:none;backdrop-filter:none}
 .is-scrolling .tabbar nav{background:color-mix(in srgb,var(--surface) 97%,transparent)}
+
+/* Démarrage : écran de langue (deux cartes équilibrées) et choix de disciplines (cases visibles, rien de présélectionné). */
+.onb-langs{grid-template-columns:1fr 1fr;gap:12px}
+.onb-langs button{grid-template-columns:1fr;justify-items:center;text-align:center;gap:6px;padding:18px 12px;min-height:132px;align-content:center}
+.onb-langs .ic{width:52px;height:52px;border-radius:50%;font-size:1.05rem}
+.onb-langs b{font-size:var(--fs-lg)} .onb-langs .sub{font-size:var(--fs-xs,.8rem);line-height:1.35}
+.onb h1{text-wrap:balance}
+.unicards button{position:relative;grid-template-columns:44px minmax(0,1fr) 28px}
+.unicards .ck{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;color:transparent;background:transparent;transition:background .15s,border-color .15s}
+.unicards .ck svg{width:16px;height:16px}
+.unicards button[aria-pressed="true"] .ck{background:var(--primary);border-color:var(--primary);color:var(--primary-ink,#04201d)}
+.un-need{color:var(--gold);font-weight:600}
+#onext[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.onb h1.onb-h1s{white-space:nowrap;font-size:clamp(1.15rem,6.3vw,2.4rem)}

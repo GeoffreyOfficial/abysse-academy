@@ -39,6 +39,12 @@ let fails = 0; const ok = (c, m) => { if (c) console.log("  ✓ " + m); else { f
     await p.click('[data-lang="fr"]'); await p.waitForSelector(".onb-langs");
     /* choix de niveau : même conteneur, pas de nouvel écran (pas de flash) */
     await p.click("#onext"); await p.click("#onext"); await p.fill("#oname", "Zoé"); await p.click("#onext");
+    /* 2026-12-06 : aucune discipline cochée au départ, Continuer reste désactivé tant qu'on n'en coche pas une */
+    await p.waitForSelector("[data-uni]");
+    ok(await p.evaluate(() => document.querySelectorAll("[data-uni][aria-pressed=true]").length === 0 && document.getElementById("onext").disabled), "disciplines : rien de coché, Continuer désactivé");
+    await p.click('[data-uni="bouteille"]'); await p.click('[data-uni="apnee"]');
+    ok(await p.evaluate(() => document.querySelectorAll("[data-uni][aria-pressed=true]").length === 2 && !document.getElementById("onext").disabled), "disciplines : les deux cochables, Continuer actif");
+    await p.click('[data-uni="apnee"]'); await p.click("#onext");
     await p.waitForSelector("[data-lv]");
     await p.evaluate(() => { window.__v = document.getElementById("view"); window.__h = location.hash; });
     const lvs = await p.$$("[data-lv]");

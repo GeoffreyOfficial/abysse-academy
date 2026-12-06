@@ -12,8 +12,10 @@ module.exports = E => {
         for (let i = 0; i < 9 && await p.$("#onext"); i++) {
           if (i === 0) ok(await p.evaluate(() => document.querySelectorAll(".onb-langs [data-lang]").length === 2 && document.querySelectorAll(".onb .dots i").length === 7), "premier lancement : écran de langue clair (2 langues, 7 écrans)");
           if (i === 2) { await p.fill("#oname", "Test"); ok(await p.evaluate(() => /1 \/ 5/.test(document.querySelector(".onb .eyebrow").textContent)), "premier lancement : 5 questions seulement"); }
-          /* 2.55 : « Que veux-tu étudier ? » (plongée bouteille par défaut, apnée en option). */
-          if (i === 3) ok(await p.evaluate(() => document.querySelectorAll("[data-uni]").length === 2), "premier lancement : choix de la discipline (bouteille, apnée)");
+          /* 2.55 : « Que veux-tu étudier ? » ; 06/12 : aucune discipline cochée au départ, Continuer désactivé tant qu'on n'en coche pas une. */
+          if (i === 3) {
+            ok(await p.evaluate(() => document.querySelectorAll("[data-uni]").length === 2 && !document.querySelector("[data-uni][aria-pressed=true]") && document.getElementById("onext").disabled), "premier lancement : choix de la discipline (bouteille, apnée), rien de coché, Continuer désactivé");
+            await p.click('[data-uni="bouteille"]'); }
           if (i === 4) {
             ok(await p.evaluate(() => document.querySelectorAll("[data-dives]").length >= 4 && !!document.querySelector("[data-lgwhat]")), "accueil : niveau et plongées sur le même écran, « C’est quoi N1, N2, E1 ? » à portée");
             await p.click("[data-lgwhat]"); await p.waitForSelector(".sheet .lg"); ok(await p.evaluate(() => document.querySelectorAll(".lg-rung").length === 5 && document.querySelectorAll(".lg-side").length === 3 && document.querySelectorAll("[data-lgstart]").length === 4), "accueil : les niveaux expliqués aux débutants (chemin, à côté, par où commencer)");
