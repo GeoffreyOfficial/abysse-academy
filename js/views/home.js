@@ -68,7 +68,7 @@
       }
       /* Drapeau toujours visible : on peut changer de langue à n'importe quelle étape. */
       const nextLang = AA.LANGS[(AA.LANGS.findIndex(l => l.id === AA.i18n.lang) + 1) % AA.LANGS.length];
-      const flag = AA.LANGS.length > 1 && id !== "lang" ? `<button class="onb-flag" id="oflag" lang="${nextLang.id}" aria-label="${u.esc(nextLang.name)}" title="${u.esc(nextLang.name)}"><span class="fl" aria-hidden="true">${nextLang.short}</span> ${u.esc(nextLang.name)}</button>` : "";
+      const flag = AA.LANGS.length > 1 && id !== "lang" ? `<button class="onb-flag" id="oflag" lang="${nextLang.id}" aria-label="${u.esc(nextLang.name)}" title="${u.esc(nextLang.name)}"><span class="fl" aria-hidden="true">${nextLang.short}</span></button>` : "";
       el.innerHTML = `<section class="onb">${flag}${h}${o.step ? `<button class="linkbtn" id="oback">${t("nav.back")}</button>` : ""}</section>`;
       /* Un choix (niveau, objectif, rythme, thème) ne change que cet écran : on le redessine sur place, sans nouvel écran ni animation d'entrée (pas de flash). */
       const again = () => { const y = window.scrollY; Welcome.render(el); window.scrollTo(0, y); };

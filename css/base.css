@@ -454,3 +454,9 @@ html:not(.ready) .shell{opacity:0}
 .un-need{color:var(--gold);font-weight:600}
 #onext[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
 .onb h1.onb-h1s{white-space:nowrap;font-size:clamp(1.15rem,6.3vw,2.4rem)}
+
+/* Sélecteur de langue du démarrage : petite pastille dans le coin, hors du contenu (la place est réservée en haut de l'écran). */
+.onb:has(.onb-flag){padding-top:56px}
+.onb .onb-flag{top:6px;right:0;left:auto;width:auto;min-width:44px;height:36px;min-height:36px;padding:0 4px;justify-content:center;border-radius:18px;background:color-mix(in srgb,var(--surface) 80%,transparent);border:1px solid var(--line);box-shadow:none;z-index:2}
+.onb .onb-flag .fl{background:transparent;padding:0 8px;font:700 .8rem var(--font-mono);letter-spacing:.06em;color:var(--primary)}
+.onb .onb-flag:hover,.onb .onb-flag:focus-visible{border-color:var(--primary)}
