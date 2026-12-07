@@ -19,6 +19,7 @@ AA.i18n.add("fr", {
  "bk.driveS": "Ta progression te suit entre l’appli du Play Store, le site installé et l’ordinateur : un seul fichier Drive pour tous. Connecte chaque appareil une fois.",
   "bk.driveConnect": "Connecter Google Drive",
  "bk.drivePriv": "Abysse crée un seul fichier (abysse-academy-sauvegarde.json) et ne voit que lui.",
+  "bk.driveStale": "Synchro en attente : touche « Synchroniser »",
   "bk.driveOn": "Synchro Drive active",
  "bk.driveErr": "Synchro à relancer",
  "bk.driveErrS": "Touche « Synchroniser » pour te reconnecter.",

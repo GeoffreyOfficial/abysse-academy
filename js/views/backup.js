@@ -75,7 +75,7 @@
         const s = AA.sync.status(), box = u.$("#drivebox"); if (!box) return;
         if (!s.possible) { box.innerHTML = `<p class="callout"><span class="eyebrow">${t("bk.driveHere")}</span>${t("bk.driveOnly")} <a href="${appUrl()}" target="_blank" rel="noopener">${u.esc(appUrl().replace(/^https:\/\//, ""))}</a></p>`; return; }
         box.innerHTML = s.linked
-          ? `<div class="row between"><span class="chip ${s.err ? "warn" : "ok"}">${AA.icon(s.err ? "info" : "check")} ${s.err ? t("bk.driveErr") : t("bk.driveOn")}</span><span class="xs muted">${t("bk.driveLast", { when: ago(s.last) })}</span></div>
+          ? `<div class="row between"><span class="chip ${s.err || s.stale ? "warn" : "ok"}">${AA.icon(s.err || s.stale ? "info" : "check")} ${s.err ? t("bk.driveErr") : s.stale ? t("bk.driveStale") : t("bk.driveOn")}</span><span class="xs muted">${t("bk.driveLast", { when: ago(s.last) })}</span></div>
              ${errBlock(s)}
              <div class="row" style="margin-top:var(--sp-3)"><button class="btn grow" id="dsync" ${s.busy ? "disabled" : ""}>${AA.icon("refresh")} ${s.busy ? t("bk.syncing") : t("bk.syncNow")}</button><button class="btn ghost" id="doff">${t("bk.driveOff")}</button></div>`
           : `<button class="btn block" id="don" ${s.hasId ? "" : "disabled"}>${AA.icon("transfer")} ${s.busy ? t("bk.syncing") : t("bk.driveConnect")}</button>

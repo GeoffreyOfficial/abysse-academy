@@ -19,6 +19,7 @@ AA.i18n.add("en", {
  "bk.driveS": "Your progress follows you between the Play Store app, the installed website and your computer: one Drive file for all. Connect each device once.",
   "bk.driveConnect": "Connect Google Drive",
  "bk.drivePriv": "Abysse creates a single file (abysse-academy-sauvegarde.json) and can only see that one.",
+  "bk.driveStale": "Sync waiting: tap “Sync now”",
   "bk.driveOn": "Drive sync active",
  "bk.driveErr": "Sync needs restarting",
  "bk.driveErrS": "Tap “Sync” to reconnect.",

@@ -12,7 +12,7 @@
   "use strict";
   const AA = window.AA, u = AA.u;
   const sy = (AA.sync = {});
-  const KEY = "abysse-sync", FILE = "abysse-academy-sauvegarde.json";
+  const KEY = "abysse-sync", FILE = "abysse-academy-sauvegarde.json", BAK = "abysse-academy-sauvegarde-avant-ecrasement.json";
   const SCOPE = "https://www.googleapis.com/auth/drive.file";
   const API = "https://www.googleapis.com/drive/v3/files", UP = "https://www.googleapis.com/upload/drive/v3/files";
   const ls = { get: () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }, set: o => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} } };
@@ -32,7 +32,9 @@
   sy.canAuto = () => sy.tokenOk() || (!!nativeSL() && sy.linked());
   sy.linked = () => !!st.linked;
   sy.tokenOk = () => !!(st.token && st.exp > Date.now() + 60e3);
-  sy.status = () => ({ native: !!AA.native, possible: sy.possible(), hasId: !!sy.clientId(), linked: sy.linked(), tokenOk: sy.tokenOk(), last: st.last || 0, err: st.err || "", busy: !!busy, email: st.email || "" });
+  /* 2.68 : sur le web, le jeton Google dure 1 h et ne se renouvelle pas sans geste : la synchro automatique s'arrêtait donc en silence. */
+  sy.stale = () => sy.linked() && !sy.canAuto() && !AA.native && (AA.S.savedAt || 0) > (st.last || 0) + 1000;
+  sy.status = () => ({ stale: sy.stale(), native: !!AA.native, possible: sy.possible(), hasId: !!sy.clientId(), linked: sy.linked(), tokenOk: sy.tokenOk(), last: st.last || 0, err: st.err || "", busy: !!busy, email: st.email || "" });
 
   const loadGis = () => new Promise((res, rej) => {
     if (window.google && google.accounts && google.accounts.oauth2) return res();
@@ -110,11 +112,21 @@
     if (!r.ok) throw new Error("http " + r.status);
     return r;
   };
-  const findFile = async () => {
-    if (st.fileId) return st.fileId;
-    const r = await api(`${API}?q=${encodeURIComponent(`name='${FILE}' and trashed=false`)}&fields=files(id,modifiedTime)&orderBy=modifiedTime desc`);
-    const j = await r.json(); st.fileId = j.files && j.files[0] ? j.files[0].id : ""; ls.set(st); return st.fileId;
+  const findFile = async (name) => {
+    if (!name && st.fileId) return st.fileId;
+    const r = await api(`${API}?q=${encodeURIComponent(`name='${name || FILE}' and trashed=false`)}&fields=files(id,modifiedTime)&orderBy=modifiedTime desc`);
+    const j = await r.json(), id = j.files && j.files[0] ? j.files[0].id : "";
+    if (!name) { st.fileId = id; ls.set(st); }
+    return id;
   };
+  /* 2.68 : avant d'écraser un Drive plus avancé que le résultat de la fusion (réinitialisation, copie abîmée…), on le garde dans un second fichier. */
+  const keepRemote = async remote => {
+    const body = JSON.stringify(Object.assign({ app: "abysse-academy", version: AA.VERSION, keptAt: Date.now() }, remote)), id = await findFile(BAK);
+    if (id) { await api(`${UP}/${id}?uploadType=media`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body }); return; }
+    const b = "ab" + Date.now(), meta = JSON.stringify({ name: BAK, mimeType: "application/json" });
+    await api(`${UP}?uploadType=multipart&fields=id`, { method: "POST", headers: { "Content-Type": "multipart/related; boundary=" + b }, body: `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--` });
+  };
+  sy.mergeSafe = (local, remote) => AA.store.merge(local, remote);
   const pull = async () => {
     const id = await findFile(); if (!id) return null;
     try {
@@ -149,7 +161,8 @@
           try { await AA.store.snapshot("reset"); } catch (e) {}
           if (AA.fx) AA.fx.toast(AA.t("rs.remoteT"), AA.t("rs.remoteS"), "refresh");
         }
-        if (remote) { try { await AA.store.snapshot("sync"); } catch (e) {} AA.S = AA.store.merge(AA.S, remote); AA.S.profile.onboarded = sy.onbAfter(wasOnb, remote, adopt); AA.store.save(true, true); }
+        if (remote) { try { await AA.store.snapshot("sync"); } catch (e) {} AA.S = AA.store.merge(AA.S, remote); AA.S.profile.onboarded = sy.onbAfter(wasOnb, remote, adopt); AA.store.save(true, true);
+          if ((remote.xp || 0) > (AA.S.xp || 0)) { try { await keepRemote(remote); } catch (e) {} } }
         try { await push(); } catch (e) { if (!/404/.test(e.message)) throw e; st.fileId = ""; ls.set(st); await push(); }
         st.last = Date.now(); st.err = ""; ls.set(st);
         const changed = remote && before !== JSON.stringify([AA.S.xp, Object.keys(AA.S.stats).length, AA.S.savedAt, AA.S.profile.onboarded]);
@@ -204,12 +217,20 @@
     st = { clientId: st.clientId }; ls.set(st); emit();
   };
 
+  /* Jeton expiré avec des changements non envoyés : au prochain geste (clic/toucher), on renouvelle le jeton et on synchronise (la fenêtre Google, déjà autorisée, se referme seule). */
+  let armed = false, lastTry = 0;
+  const arm = () => {
+    if (armed || !sy.stale() || Date.now() - lastTry < 120e3) return; armed = true;
+    const go = () => { document.removeEventListener("pointerup", go, true); armed = false; if (!sy.stale()) return; lastTry = Date.now(); sy.now(true); };
+    document.addEventListener("pointerup", go, true);
+  };
+  sy.arm = arm;
   /* Synchro automatique : au démarrage, 20 s après une modification, et quand on quitte l'appli. */
   let tm = null;
   sy.init = () => {
     if (!sy.possible() || !sy.linked() || !sy.clientId()) return;
-    if (sy.canAuto()) sy.now(false);
-    AA.store.onSave(fromSync => { if (fromSync === true || !sy.canAuto()) return; clearTimeout(tm); tm = setTimeout(() => sy.now(false), 20000); });
-    document.addEventListener("visibilitychange", () => { if (document.hidden && sy.canAuto()) { clearTimeout(tm); sy.now(false); } else if (!document.hidden && sy.canAuto() && Date.now() - (st.last || 0) > 60e3) sy.now(false); });
+    if (sy.canAuto()) sy.now(false); else arm();
+    AA.store.onSave(fromSync => { if (fromSync === true) return; if (!sy.canAuto()) { arm(); return; } clearTimeout(tm); tm = setTimeout(() => sy.now(false), 20000); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden && sy.canAuto()) { clearTimeout(tm); sy.now(false); } else if (!document.hidden && sy.canAuto() && Date.now() - (st.last || 0) > 60e3) sy.now(false); else if (!document.hidden) arm(); });
   };
 })();
