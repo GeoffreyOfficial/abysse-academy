@@ -51,7 +51,9 @@
     list.push({ id: mid + ":gen", mid, t: t("tu.general"), gen: true, hl: "" });
     cache.list[mid] = list; return list;
   };
-  T.notion = nid => { const mid = String(nid).split(":")[0]; return T.notions(mid).find(n => n.id === nid) || null; };
+  /* Une notion, un cours ou une question n'existent pour le tuteur que dans la discipline en cours (bouteille ou apnée). */
+  T.inUni = mid => !AA.univers || AA.univers.ofModule(mid) === AA.univers.current();
+  T.notion = nid => { const mid = String(nid).split(":")[0]; if (!T.inUni(mid)) return null; return T.notions(mid).find(n => n.id === nid) || null; };
   T.notionOf = q => {
     if (!q || !q.m || !C.byId[q.m]) return null;
     const key = q.gen ? "gen:" + q.gen : q.id;
@@ -142,7 +144,7 @@
     l.forEach(m => { const I = T.modInfo(m.id); seen += I.seen; tot += I.tot; ms += I.mastery * I.tot; });
     return { l, read: l.filter(m => T.isRead(m.id)).length, n: l.length, seen, tot, mastery: tot ? ms / tot : 0 };
   };
-  const activeMod = mid => { const m = C.byId[mid]; return !!m && T.isRead(mid) && (!AA.path || AA.path.active(m.world)); };
+  const activeMod = mid => { const m = C.byId[mid]; return !!m && T.inUni(mid) && T.isRead(mid) && (!AA.path || AA.path.active(m.world)); };
   T.gaps = () => {
     const chk = S().gapChk || {}, goal = G.goalWorld();
     return Object.keys(S().nstat || {}).filter(nid => T.isGap(nid) && activeMod(nid.split(":")[0]) && T.notion(nid))
@@ -321,7 +323,7 @@
   };
   G.unlocked = m => { if (typeof m === "string") m = C.byId[m]; return !!m; };
   G.worldOpen = w => { if (typeof w === "string") w = C.worldById[w]; return !!w && !w.soon; };
-  G.inPlay = m => { if (typeof m === "string") m = C.byId[m]; return !!m && (!AA.path || AA.path.active(m.world)) && T.isRead(m.id); };
+  G.inPlay = m => { if (typeof m === "string") m = C.byId[m]; return !!m && T.inUni(m.id) && (!AA.path || AA.path.active(m.world)) && T.isRead(m.id); };
   const gen0 = G.gen;
   G.gen = key => { if (key) return gen0(key); return G.genKeys().some(k => G.inPlay(C.generators[k].m)) ? gen0() : null; };
   G.nextModule = () => T.nextToRead(G.goalWorld()) || C.modules.find(m => !T.isRead(m.id)) || C.inWorld(G.goalWorld())[0] || C.modules[0];

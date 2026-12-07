@@ -819,5 +819,30 @@ module.exports = E => {
         ok(!/détendeur|regulator/i.test(r.apnName) && /détendeur|regulator/i.test(r.botName), "évolution d’avatar : plus de « Bloc et détendeur » en apnée");
         await ctx.close(); }
     }],
+    ["Tuteur : en apnée, aucune suggestion vers la bouteille et toutes exécutables", async () => {
+      { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p); await p.reload(); await ready(p);
+        const r = await p.evaluate(async () => {
+          const S = AA.S, T = AA.tutor, C = AA.content, U = AA.univers, today = AA.u.today();
+          /* Notions fragiles et en bonne voie dans les deux disciplines (cours de bouteille certifiés, apnée entamée). */
+          const bot = C.full.modules.filter(m => U.ofModule(m.id) === "bouteille").slice(0, 12), apn = C.full.modules.filter(m => U.ofModule(m.id) === "apnee");
+          U.use("bouteille");
+          bot.forEach(m => { S.read[m.id] = { e: today }; T.notions(m.id).slice(0, 2).forEach((n, i) => { S.nstat[n.id] = { h: i ? "1011" : "0100", n: 4, ok: 2, d: today }; }); });
+          U.use("apnee"); AA.ui.applyTheme(); AA.path.applyLevel("a1"); S.read[apn[0].id] = { e: today };
+          const seenGo = [], seenQ = [], sheets = [];
+          const go0 = AA.router.go, q0 = AA.quiz.start, sh0 = AA.ui.sheet;
+          AA.router.go = (to, ...a) => { seenGo.push(String(to)); };
+          AA.quiz.start = (mode, qs, o) => { seenQ.push({ mode, n: (qs || []).length, bad: (qs || []).filter(q => q && q.m && U.ofModule(q.m) !== "apnee").length }); };
+          AA.ui.sheet = (h) => { sheets.push(String(h).replace(/<[^>]+>/g, " ")); };
+          const acts = T.actions(), keys = acts.map(a => a.k);
+          acts.forEach(a => { try { a.run(); } catch (e) { sheets.push("ERREUR " + e.message); } });
+          AA.router.go = go0; AA.quiz.start = q0; AA.ui.sheet = sh0;
+          const bad = seenGo.filter(x => /^lesson\/(.+)/.test(x) && U.ofModule(x.replace("lesson/", "")) !== "apnee");
+          return { keys, seenGo, seenQ, sheets, bad, gaps: T.gaps().length, weak: T.weakNotions().length, prove: T.toProve ? T.toProve().length : 0 };
+        });
+        ok(r.keys.length >= 1 && r.gaps === 0 && r.weak === 0 && r.prove === 0, "apnée : aucune lacune, notion fragile ou à prouver venue de la bouteille (" + r.keys.join(",") + ")");
+        ok(!r.bad.length && r.seenQ.every(q => q.bad === 0 && q.n > 0), "apnée : aucune suggestion ne mène à un cours ou à des questions de bouteille");
+        ok(!r.sheets.length, "apnée : chaque suggestion s’exécute (pas de « Aucun cours lu » ni de « Lis d’abord ») " + r.sheets.join(" | ").slice(0, 100));
+        await ctx.close(); }
+    }],
   ];
 };
