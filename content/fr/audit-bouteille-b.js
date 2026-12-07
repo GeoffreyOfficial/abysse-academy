@@ -176,7 +176,7 @@
     /* Un litre d'air de surface descend : son volume fond (Mariotte). */
     "b-mariotte-bulle": () => {
       const pts = [[0, 1, "1 L"], [10, 2, "0,5 L"], [20, 3, "0,33 L"], [30, 4, "0,25 L"], [40, 5, "0,2 L"]];
-      const body = pts.map(([d, p, v], i) => { const cx = 48 + i * 86, r = (32 / Math.sqrt(p)).toFixed(1);
+      const body = pts.map(([d, p, v], i) => { const cx = 48 + i * 86, r = (12 + 22 / Math.sqrt(p)).toFixed(1);
         return `<g class="an-step" style="--i:${i}"><circle cx="${cx}" cy="58" r="${r}" class="${i === 0 ? "d-pri" : "d-acc"}" fill-opacity=".85"/>
         <text x="${cx}" y="62" class="t-on" text-anchor="middle">${v}</text>
         <text x="${cx}" y="112" class="d-strong" text-anchor="middle">${d} m</text><text x="${cx}" y="128" class="d-text" text-anchor="middle">${p} bar</text></g>`; }).join("");

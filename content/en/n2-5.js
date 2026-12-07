@@ -65,13 +65,7 @@ AA.content.trans("environnement", {
 <li><b>Weather</b>: wind, swell, current and tide decide the dive as much as depth does.</li>
 </ul>
 <h3>Wildlife and plants to know (Mediterranean)</h3>
-<ul>
-<li><b>Posidonia</b>: a flowering plant, not an alga. Protected, it shelters fry and stabilises the seabed. You do not anchor in it.</li>
-<li><b>Gorgonians</b>: fragile animals, a fin stroke breaks them.</li>
-<li><b>Dusky grouper</b> and <b>noble pen shell</b>: protected species.</li>
-<li><b>Scorpionfish, weever</b>: venomous spines. The venom fears heat: you soak the area in very hot water without burning yourself, and you see a doctor.</li>
-<li><b>Jellyfish, sea urchins, morays</b>: you look, you do not touch.</li>
-</ul>
+<div data-diagram="faune-med"></div>
 <h3>Good habits</h3>
 <ul>
 <li>Control your stabilisation and your kicking so as not to touch the bottom or stir up sand.</li>

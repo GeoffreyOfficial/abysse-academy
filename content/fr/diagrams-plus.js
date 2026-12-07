@@ -46,9 +46,9 @@
     const pts = o.palier ? `M20 ${yS} L110 ${yB} L300 ${yB} L420 ${yP} L470 ${yP} L500 ${yS}` : `M20 ${yS} L110 ${yB} L320 ${yB} L500 ${yS}`;
     return fig("0 0 520 220", `<line x1="10" x2="510" y1="${yS}" y2="${yS}" class="s-pri" stroke-width="2"/><text x="12" y="${yS - 10}" class="d-text">surface</text>
       <path d="${pts}" fill="none" class="s-acc an-draw" stroke-width="3" stroke-linejoin="round"/>
-      <text x="62" y="${(yS + yB) / 2}" class="d-text" text-anchor="end">${esc(o.down || "descente")}</text>
+      <text x="86" y="${(yS + yB) / 2 - 8}" class="d-text">${esc(o.down || "descente")}</text>
       <text x="${o.palier ? 205 : 215}" y="${yB + 22}" class="d-text" text-anchor="middle">${esc(o.bottom || "")}</text>
-      <text x="${o.palier ? 372 : 420}" y="${(yB + yP) / 2 - 6}" class="t-gold">${esc(o.up || "remontée lente")}</text>
+      <text x="${o.palier ? 346 : 400}" y="${(yB + yP) / 2 + 2}" class="t-gold" text-anchor="end">${esc(o.up || "remontée lente")}</text>
       ${o.palier ? `<text x="445" y="${yP + 22}" class="t-ok" text-anchor="middle">${esc(o.stop || "palier " + o.palier + " m")}</text>` : ""}
       <circle r="7" class="d-gold an-move"><animateMotion dur="9s" repeatCount="indefinite" path="${pts}"/></circle>`, cap);
   };
@@ -94,8 +94,8 @@
   const mod = cap => { const mixes = [21, 32, 36, 40], X = d => 110 + d / 70 * 390, md = (pp, f) => (pp / (f / 100) - 1) * 10;
     return fig("0 0 520 250", `${[0, 10, 20, 30, 40, 50, 60, 70].map(d => `<line x1="${X(d)}" x2="${X(d)}" y1="8" y2="214" class="s-line" stroke-dasharray="3 4"/><text x="${X(d)}" y="236" class="d-text" text-anchor="middle">${d}${d === 70 ? " m" : ""}</text>`).join("")}
       ${mixes.map((f, i) => { const y = 14 + i * 50, a = md(1.4, f), b = md(1.6, f); return `<text x="6" y="${y + 24}" class="d-strong">${f === 21 ? "Air 21 %" : "Nx " + f + " %"}</text>
-        <rect x="${X(0)}" y="${y}" width="${X(b) - X(0)}" height="16" rx="8" class="d-gold grow-bar"/><rect x="${X(0)}" y="${y + 20}" width="${X(a) - X(0)}" height="16" rx="8" class="d-pri grow-bar" style="animation-delay:${i * .12}s"/>
-        <text x="${X(b) - 8}" y="${y + 12}" class="t-on" text-anchor="end">${Math.floor(b)} m · 1,6</text><text x="${X(a) - 8}" y="${y + 32}" class="t-on" text-anchor="end">${Math.floor(a)} m · 1,4</text>`; }).join("")}`, cap); };
+        <rect x="${X(0)}" y="${y}" width="${X(b) - X(0)}" height="22" rx="11" class="d-gold grow-bar"/><rect x="${X(0)}" y="${y + 25}" width="${X(a) - X(0)}" height="22" rx="11" class="d-pri grow-bar" style="animation-delay:${i * .12}s"/>
+        <text x="${X(b) - 8}" y="${y + 16}" class="t-on" text-anchor="end">${Math.floor(b)} m · 1,6</text><text x="${X(a) - 8}" y="${y + 41}" class="t-on" text-anchor="end">${Math.floor(a)} m · 1,4</text>`; }).join("")}`, cap); };
 
   C.dgb = { flow, cycle, zones, profile, bubbles, gauge, team, signs, ear };
   C.addDiagrams({

@@ -17,20 +17,20 @@
       <g class="an-step" style="--i:0"><rect x="10" y="40" width="110" height="70" rx="14" class="d-soft s-pri" stroke-width="2"/><text x="65" y="72" class="d-strong" text-anchor="middle">Bouteille</text><text x="65" y="94" class="t-bad" text-anchor="middle">≈ 200 bar</text></g>
       <g class="an-step" style="--i:1"><rect x="160" y="40" width="110" height="70" rx="14" class="d-soft s-pri" stroke-width="2"/><text x="215" y="72" class="d-strong" text-anchor="middle">1er étage</text><text x="215" y="94" class="t-gold" text-anchor="middle">pression moyenne</text></g>
       <g class="an-step" style="--i:2"><rect x="310" y="40" width="110" height="70" rx="14" class="d-soft s-pri" stroke-width="2"/><text x="365" y="72" class="d-strong" text-anchor="middle">2e étage</text><text x="365" y="94" class="t-ok" text-anchor="middle">à ta bouche</text></g>
-      <g class="an-step" style="--i:3"><circle cx="476" cy="75" r="30" class="d-surf s-ok" stroke-width="2"/><text x="476" y="71" class="d-text" text-anchor="middle">pression</text><text x="476" y="88" class="d-text" text-anchor="middle">de l’eau</text></g>
-      <path d="M120 75 L152 75 M270 75 L302 75 M420 75 L444 75" class="s-acc an-dash" stroke-width="3" fill="none"/>
+      <g class="an-step" style="--i:3"><circle cx="470" cy="75" r="40" class="d-surf s-ok" stroke-width="2"/><text x="470" y="71" class="d-text" text-anchor="middle">pression</text><text x="470" y="88" class="d-text" text-anchor="middle">de l’eau</text></g>
+      <path d="M120 75 L152 75 M270 75 L302 75 M420 75 L428 75" class="s-acc an-dash" stroke-width="3" fill="none"/>
       <text x="260" y="148" class="d-text" text-anchor="middle">L’air n’arrive qu’à l’inspiration, à la pression qui t’entoure.</text>`,
       "Le détendeur abaisse la pression en deux temps : de la bouteille (très haute pression) à la pression de l’eau autour de toi."),
     /* Découverte : la pression près de la surface (0 à 10 m). */
-    "d-pression-0-10": () => { const P = [[0, 1], [1, 1.1], [2, 1.2], [3, 1.3], [5, 1.5], [10, 2]], H = p => p * 95;
-      return fig("0 0 520 220", `${P.map(([d, p], i) => { const x = 40 + i * 78, h = H(p);
-        return `<g class="an-step" style="--i:${i}"><rect x="${x}" y="${190 - h}" width="52" height="${h}" rx="8" class="${i === 0 ? "d-soft s-pri" : "d-pri"}" stroke-width="2"/>
-        <text x="${x + 26}" y="${184 - h}" class="d-strong" text-anchor="middle">${String(p).replace(".", ",")}</text><text x="${x + 26}" y="210" class="d-text" text-anchor="middle">${d} m</text></g>`; }).join("")}
-      <text x="480" y="46" class="t-gold" text-anchor="end">+10 % dès le 1er mètre</text><text x="480" y="66" class="t-ok" text-anchor="end">+5 % entre 9 et 10 m</text>`,
+    "d-pression-0-10": () => { const P = [[0, 1], [1, 1.1], [2, 1.2], [3, 1.3], [5, 1.5], [10, 2]], H = p => p * 85;
+      return fig("0 0 520 280", `<text x="14" y="22" class="t-gold">+10 % dès le 1er mètre</text><text x="14" y="46" class="t-ok">+5 % entre 9 et 10 m</text>
+      ${P.map(([d, p], i) => { const x = 40 + i * 78, h = H(p);
+        return `<g class="an-step" style="--i:${i}"><rect x="${x}" y="${250 - h}" width="52" height="${h}" rx="8" class="${i === 0 ? "d-soft s-pri" : "d-pri"}" stroke-width="2"/>
+        <text x="${x + 26}" y="${244 - h}" class="d-strong" text-anchor="middle">${String(p).replace(".", ",")}</text><text x="${x + 26}" y="272" class="d-text" text-anchor="middle">${d} m</text></g>`; }).join("")}`,
       "Pression absolue (bar) de 0 à 10 m : la première marche est la plus haute, en proportion. D’où l’équilibrage dès les premiers mètres."); },
     /* N1 : une même masse d'air, quatre profondeurs. */
     "n1-pv": () => { const V = [[0, 1, "1 L"], [10, 0.5, "½ L"], [20, 1 / 3, "⅓ L"], [30, 0.25, "¼ L"], [40, 0.2, "⅕ L"]];
-      return fig("0 0 520 200", `${V.map(([d, v, t], i) => { const x = 50 + i * 100, r = 16 + 38 * Math.sqrt(v);
+      return fig("0 0 520 200", `${V.map(([d, v, t], i) => { const x = 62 + i * 98, r = 16 + 38 * Math.sqrt(v);
         return `<g class="an-step" style="--i:${i}"><circle cx="${x}" cy="90" r="${r.toFixed(1)}" class="d-soft s-pri" stroke-width="2"/><text x="${x}" y="95" class="d-strong" text-anchor="middle">${t}</text>
         <text x="${x}" y="170" class="d-text" text-anchor="middle">${d} m</text><text x="${x}" y="190" class="t-gold" text-anchor="middle">${i + 1} bar</text></g>`; }).join("")}`,
       "Un ballon de 1 L pris en surface : à 10 m il ne fait plus qu’un demi-litre, à 20 m un tiers. La pression absolue est le diviseur (Mariotte)."); },

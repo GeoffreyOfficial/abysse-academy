@@ -760,13 +760,7 @@ AA.content.module({
 <li><b>Météo</b> : vent, houle, courant et marée décident de la plongée autant que la profondeur.</li>
 </ul>
 <h3>Faune et flore à connaître (Méditerranée)</h3>
-<ul>
-<li><b>Posidonie</b> : une plante à fleurs, pas une algue. Protégée, elle abrite des alevins et stabilise les fonds. On ne mouille pas dedans.</li>
-<li><b>Gorgones</b> : animaux fragiles, un coup de palme les casse.</li>
-<li><b>Mérou brun</b> et <b>grande nacre</b> : espèces protégées.</li>
-<li><b>Rascasse, vive</b> : épines venimeuses. Le venin craint la chaleur : on trempe la zone dans de l’eau très chaude sans se brûler, et on consulte.</li>
-<li><b>Méduses, oursins, murènes</b> : on regarde, on ne touche pas.</li>
-</ul>
+<div data-diagram="faune-med"></div>
 <h3>Les bons gestes</h3>
 <ul>
 <li>Maîtriser sa stabilisation et son palmage pour ne pas toucher le fond ni soulever le sable.</li>

@@ -133,7 +133,10 @@
         ["pelagie", "Pélagie", "Mauve stinger", "Méduse fréquente certains étés.", "A jellyfish common some summers.", "Urticante", "Stings", "warn"],
         ["torpille", "Raie torpille", "Marbled electric ray", "Posée sur le sable, elle peut envoyer une décharge.", "Resting on the sand, it can give an electric shock.", "Électrique", "Electric", "warn"],
         ["hippocampe", "Hippocampe", "Seahorse", "Le mâle porte les œufs. Accroché aux herbiers.", "The male carries the eggs. Clings to seagrass.", "Fragile", "Fragile", "ok"],
-        ["girelle", "Girelle paon", "Peacock wrasse", "Très colorée, elle dort enfouie dans le sable.", "Very colourful, it sleeps buried in the sand.", "", "", ""]
+        ["girelle", "Girelle paon", "Peacock wrasse", "Très colorée, elle dort enfouie dans le sable.", "Very colourful, it sleeps buried in the sand.", "", "", ""],
+        ["gorgone", "Gorgone", "Gorgonian", "Animal fragile qui pousse très lentement : un coup de palme la casse.", "A fragile animal that grows very slowly: one fin stroke breaks it.", "Fragile", "Fragile", "warn"],
+        ["nacre", "Grande nacre", "Noble pen shell", "Grand coquillage planté dans le sable ou l’herbier.", "A large shell standing in the sand or seagrass.", "Protégée", "Protected", "ok"],
+        ["vive", "Vive", "Weever", "Enfouie dans le sable : épines venimeuses sur le dos. On la trempe dans l’eau très chaude, puis on consulte.", "Buried in the sand: venomous dorsal spines. Soak in very hot water, then see a doctor.", "Venimeuse", "Venomous", "warn"]
       ];
       const img = id => { const s = AA.faune && AA.faune.byId && AA.faune.byId(id); const src = s ? AA.faune.src(s) : "assets/faune/" + id + ".webp"; return `<img class="fa-ph" src="${src}" alt="" width="4" height="3" loading="lazy" decoding="async">`; };
       return `<figure class="diagram tu-art"><div class="fa-grid">
@@ -164,5 +167,4 @@
   add("materiel", "Lire son manomètre", "eq-manometre");
   add("pa20", "Surveiller son air", "eq-manometre");
   add("n1-milieu", "Qui vas-tu croiser ?", "faune-med");
-  add("environnement", "Faune et flore en images", "faune-med");
 })();

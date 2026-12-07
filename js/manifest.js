@@ -28,7 +28,7 @@ var AA_FILES = {
     "js/views/revisions-carnet.js", "js/views/examens-fiches-oral.js", "js/views/briefing-defis-duels.js",
     "js/views/tuteur.js", "js/views/recherche.js", "js/views/carte-gardiens-boss.js", "js/views/bossfight.js",
     "js/views/serie-club.js", "js/views/espace-jeux-visite.js", "js/views/reprise-session.js",
-    "js/views/explique-moi.js", "js/views/themes-cours-premium.js", "js/views/examen-blanc-complet.js",
+    "js/views/explique-moi.js", "js/views/themes-cours-premium.js", "js/views/schemas-lisibles.js", "js/views/examen-blanc-complet.js",
     "js/views/ambiance-sons.js", "js/views/maitrise.js", "js/views/aquarium-vivant.js",
     "js/views/hors-ligne-parcours.js", "js/views/confort-brevet-blanc.js", "js/views/mises-en-situation.js",
     "js/views/questions-variees.js", "js/views/combats-epiques.js", "js/views/maitrise-lisible-boss.js", "js/views/aventure-du-jour.js",
