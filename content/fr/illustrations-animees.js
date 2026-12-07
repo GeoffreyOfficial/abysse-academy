@@ -125,7 +125,7 @@
     "faune-med": () => {
       const L = (f, e) => AA.L ? AA.L(f, e) : f;
       const sp = [
-        ["posidonie", "Posidonie", "Posidonia", "Plante à fleurs (pas une algue) : herbier qui abrite la vie et protège les plages.", "A flowering plant (not an alga): a meadow that shelters marine life and protects beaches.", "Protégée : pas d’ancre", "Protected: no anchoring", "warn"],
+        ["posidonie", "Posidonie", "Posidonia", "Plante à fleurs (pas une algue) : herbier qui abrite la vie et protège les plages.", "A flowering plant (not an alga): a meadow that shelters marine life and protects beaches.", "Protégée : on n’ancre pas dessus", "Protected: never anchor on it", "warn"],
         ["merou", "Mérou brun", "Dusky grouper", "Protégé. Curieux, il vit plus de 50 ans.", "Protected. Curious, and lives over 50 years.", "Protégé", "Protected", "ok"],
         ["rascasse", "Rascasse", "Scorpionfish", "Camouflée sur la roche : épines venimeuses.", "Camouflaged on the rock: venomous spines.", "Ne pas toucher", "Do not touch", "warn"],
         ["poulpe", "Poulpe", "Octopus", "Change de couleur en un instant, trois cœurs.", "Changes colour in an instant, has three hearts.", "", "", ""],

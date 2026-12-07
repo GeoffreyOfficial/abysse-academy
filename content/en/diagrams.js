@@ -487,7 +487,7 @@
     ["Manomètre : de # bar à la réserve", "Pressure gauge: from # bar to the reserve"],
     ["Posidonie", "Posidonia"],
     ["Plante à fleurs (pas une algue) : herbier qui abrite la vie et protège les plages.", "Flowering plant (not an alga): a meadow that shelters life and protects beaches."],
-    ["Protégée : pas d’ancre", "Protected: no anchoring"],
+    ["Protégée : on n’ancre pas dessus", "Protected: never anchor on it"],
     ["Mérou brun", "Dusky grouper"],
     ["Protégé. Curieux, il vit plus de # ans.", "Protected. Curious, it lives more than # years."],
     ["Protégé", "Protected"],
