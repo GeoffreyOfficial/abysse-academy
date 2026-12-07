@@ -266,16 +266,26 @@
   const mark = list => { list.forEach(r => { r.status = "sent"; r.sent = u.today(); }); AA.store.save(); };
   /* Envoi automatique (AA.REPORT.endpoint = adresse du Worker, voir worker/README.md). « text/plain » évite la requête préliminaire CORS. */
   const post = async list => {
-    const res = await fetch(AA.REPORT.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(payload(list)) });
-    if (!res.ok) throw new Error("HTTP " + res.status);
+    /* Délai maximal de 10 s : sans réseau, un envoi qui ne répond pas ne doit pas bloquer l'écran ni le renvoi automatique. */
+    const ctl = typeof AbortController === "function" ? new AbortController() : null, to = setTimeout(() => { if (ctl) ctl.abort(); }, 10000);
+    try {
+      const res = await fetch(AA.REPORT.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(payload(list)), signal: ctl ? ctl.signal : undefined });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+    } finally { clearTimeout(to); }
   };
   AA.reportRaw = async r => { if (!AA.REPORT.endpoint) throw new Error("no endpoint"); await post([r]); };
   /* Envoi : serveur si configuré (sinon mis en attente, renvoyé au retour du réseau), sinon partage du système, e-mail, copie. */
+  /* Envois en cours (par id) : un signalement ne part jamais deux fois en même temps (appui répété, renvoi automatique en parallèle).
+     Le Worker ignore en plus un identifiant déjà reçu : un renvoi après coupure ne crée pas de doublon. */
+  const inflight = new Set();
   const sendReports = async list => {
     const R = AA.REPORT;
     if (R.endpoint) {
+      list = list.filter(r => !inflight.has(r.id)); if (!list.length) return { k: "ok", text: t("rep.sentAuto") };
+      list.forEach(r => inflight.add(r.id));
       try { await post(list); mark(list); return { k: "ok", text: t("rep.sentAuto") }; }
-      catch (e) { list.forEach(r => { r.status = "queued"; }); AA.store.save(); return { k: "fail", text: t("rep.queued") }; }
+      catch (e) { list.forEach(r => { r.status = "queued"; r.nt = Date.now() + 15000; }); AA.store.save(); return { k: "fail", text: t("rep.queued") }; }
+      finally { list.forEach(r => inflight.delete(r.id)); }
     }
     const txt = "Signalements Abysse Academy\n\n" + exportText(list) + "\n```json\n" + JSON.stringify(payload(list)) + "\n```\n";
     if (navigator.share) { try { await navigator.share({ title: "Signalements Abysse Academy", text: txt }); mark(list); return { k: "ok", text: t("rep.sentOk") }; } catch (e) { if (e && e.name === "AbortError") return { k: "" , text: "" }; } }
@@ -284,13 +294,29 @@
     if (copied) { mark(list); return { k: "ok", text: t("rep.copiedOk") }; }
     return { k: "fail", text: t("club.copyFail") };
   };
-  /* Renvoie les signalements que le joueur a déjà choisi d'envoyer (« queued ») quand le réseau revient. */
-  const flush = async () => {
-    if (!AA.REPORT.endpoint || navigator.onLine === false) return;
-    const q = (AA.S.reports || []).filter(r => r.status === "queued"); if (!q.length) return;
-    try { await post(q); mark(q); } catch (e) {}
+  /* Renvoi automatique des signalements « en attente » (envoi échoué faute de réseau) : au retour du réseau, quand l'appli redevient visible,
+     au démarrage, et toutes les 45 s tant qu'il en reste. Un par un, avec un délai qui double (15 s, 30 s… 30 min) après chaque échec,
+     pour qu'un signalement refusé ne bloque pas les autres. */
+  let flushing = false;
+  const flush = async force => {
+    if (flushing || !AA.REPORT.endpoint || (navigator.onLine === false && !force)) return;
+    const q = (AA.S.reports || []).filter(r => r.status === "queued" && (force || !r.nt || r.nt <= Date.now())); if (!q.length) return;
+    flushing = true; let sent = 0;
+    try {
+      for (const r of q) {
+        if (inflight.has(r.id)) continue;
+        inflight.add(r.id);
+        try { await post([r]); mark([r]); sent++; delete r.nt; delete r.tries; }
+        catch (e) { r.tries = (r.tries || 0) + 1; r.nt = Date.now() + Math.min(15000 * Math.pow(2, r.tries), 1800000); AA.store.save(); }
+        finally { inflight.delete(r.id); }
+      }
+    } finally { flushing = false; }
+    if (sent) { fx().toast(t("rep.autoT"), t("rep.autoS", { n: sent }), "flag", () => AA.router.go("reports")); if (AA.router.name === "reports") AA.router.refresh(); }
   };
-  window.addEventListener("online", flush); setTimeout(flush, 4000);
+  AA.reportsFlush = flush;
+  window.addEventListener("online", () => flush(true)); setTimeout(flush, 4000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") flush(); });
+  setInterval(flush, 45000);
   AA.reportsSend = sendReports;
   AA.view("reports", {
     tab: "profile", depth: 3,
