@@ -12,6 +12,7 @@ const { chromium } = require("playwright");
 const ROOT = path.resolve(__dirname, ".."), PORT = 8793;
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2" };
 const flag = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
+/* --apnee : bascule sur la discipline apnée avant de capturer. */
 const VALUE_FLAGS = ["--out", "--lang", "--click", "--wait"];
 const views = process.argv.slice(2).filter((a, i, all) => !a.startsWith("--") && !VALUE_FLAGS.includes(all[i - 1]));
 if (!views.length) { console.error("Usage : node scripts/capture-validation.js <vue> [<vue>…] [--out dossier] [--lang fr|en] [--click sélecteur] [--wait ms] [--full]"); process.exit(2); }
@@ -52,6 +53,7 @@ const setup = name => {
     await p.goto(`http://localhost:${PORT}/`);
     await p.waitForFunction(() => window.AA && AA.router && AA.router.name && document.documentElement.classList.contains("ready"));
     await p.evaluate(setup, LOCALES[lang].name);
+    if (process.argv.includes("--apnee")) await p.evaluate(() => { AA.univers.use("apnee"); AA.path.applyLevel("a1"); AA.S.unlockAll = true; AA.store.save(true); AA.ui.applyTheme(); });
     const h = v.startsWith("#") ? v : "#/" + v.replace(/^\//, "");
     await p.evaluate(x => { location.hash = "#/home"; }, 0); await p.waitForTimeout(500);
     await p.evaluate(x => { location.hash = x; }, h); await p.waitForTimeout(wait);

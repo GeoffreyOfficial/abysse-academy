@@ -195,6 +195,7 @@ AA.i18n.add("fr", {
   "ava.evo": "Évolutions",
  "ava.lvl": "Niveau {l}",
   "ava.stages": ["Masque sur le front", "Masque et tuba", "Combinaison", "Bloc et détendeur", "Gilet stabilisateur", "Cagoule", "Phare frontal", "Liseré d’or", "Aura des abysses", "Couronne des abysses"],
+  "ava.stages.apnee": ["Masque sur le front", "Masque et tuba", "Combinaison", "Ceinture de lests", "Bouée de signalisation", "Cagoule", "Montre d’apnée", "Liseré d’or", "Aura des abysses", "Couronne des abysses"],
   "ava.now": "Évolution {s}/{n} : {name}",
  "ava.nextAt": "prochaine au niveau {l} ({name})",
  "ava.evolved": "Ton avatar évolue : {name} !",

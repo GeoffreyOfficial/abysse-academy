@@ -787,5 +787,21 @@ module.exports = E => {
         ok(await p.evaluate(() => AA.S.profile.amb === "off" && AA.fx.dive.level() === 0 && AA.fx.dive.comboLabel(4) !== "−12 m"), "ambiance : réglable et coupable dans les paramètres");
         await ctx.close(); }
     }],
+    ["Apnée : aucun équipement de bouteille sur la carte et l’avatar", async () => {
+      { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p); await p.reload(); await ready(p);
+        const r = await p.evaluate(async () => {
+          const out = {}, av = (st, lvl) => { const a = AA.avatar; return a.svg({ kind: "diver", skin: 1, hair: 0, hairC: 0, suit: 0, id: "" }, lvl); };
+          AA.univers.use("apnee"); AA.ui.applyTheme(); AA.router.go("map/ap-init"); await new Promise(r => setTimeout(r, 900));
+          out.apnTank = !!document.querySelector("#diver .dv-tank"); out.apnDiver = !!document.querySelector("#diver svg");
+          out.apnAva = av(0, 30); out.apnName = AA.avatar.formName({ kind: "diver" }, 10);
+          AA.univers.use("bouteille"); AA.ui.applyTheme(); AA.router.go("map/n1"); await new Promise(r => setTimeout(r, 900));
+          out.botTank = !!document.querySelector("#diver .dv-tank"); out.botAva = av(0, 30); out.botName = AA.avatar.formName({ kind: "diver" }, 10);
+          return out;
+        });
+        ok(r.apnDiver && !r.apnTank && r.botTank, "carte : le plongeur d’apnée n’a pas de bouteille, celui de la bouteille en garde une");
+        ok(r.apnAva !== r.botAva && !/#F0B73A/.test(r.apnAva) && /#F0B73A/.test(r.botAva), "avatar : pas de bloc jaune en apnée, présent en bouteille");
+        ok(!/détendeur|regulator/i.test(r.apnName) && /détendeur|regulator/i.test(r.botName), "évolution d’avatar : plus de « Bloc et détendeur » en apnée");
+        await ctx.close(); }
+    }],
   ];
 };

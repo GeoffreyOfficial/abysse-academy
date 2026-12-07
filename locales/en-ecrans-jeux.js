@@ -195,6 +195,7 @@ AA.i18n.add("en", {
   "ava.evo": "Evolutions",
  "ava.lvl": "Level {l}",
   "ava.stages": ["Mask on the forehead", "Mask and snorkel", "Wetsuit", "Cylinder and regulator", "BCD", "Hood", "Head torch", "Gold trim", "Aura of the deep", "Crown of the deep"],
+  "ava.stages.apnee": ["Mask on the forehead", "Mask and snorkel", "Wetsuit", "Weight belt", "Surface buoy", "Hood", "Freediving watch", "Gold trim", "Aura of the deep", "Crown of the deep"],
   "ava.now": "Evolution {s}/{n}: {name}",
  "ava.nextAt": "next at level {l} ({name})",
  "ava.evolved": "Your avatar evolves: {name}!",

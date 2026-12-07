@@ -61,7 +61,7 @@
   /* Ancien choix (créature de l'aquarium) : on prend le compagnon de même forme. */
   A.comp = id => { const L = A.comps(); let f = L.find(c => c.id === id); if (!f) { const cr = (AA.content.creatures || []).find(c => c.id === id); f = cr && L.find(c => c.shape === cr.shape); } return f || L[0]; };
   A.colorsAt = (f, st) => st === 0 ? f.c.map(x => mix(x, "#FFFFFF", .45)) : st === 1 ? f.c.map(x => mix(x, "#FFFFFF", .18)) : st === 2 ? f.c : st === 3 ? f.c.map((x, i) => mix(x, f.L[i], .45)) : f.L;
-  A.formName = (av, l) => { const st = A.stage(l); if (av.kind === "creature") { const f = A.comp(av.id); return f ? f.n[A.form(st)] + (st % 2 ? " ★" : "") : ""; } const L = AA.i18n.raw("ava.stages") || []; return L[Math.min(st, L.length - 1)] || ""; };
+  A.formName = (av, l) => { const st = A.stage(l); if (av.kind === "creature") { const f = A.comp(av.id); return f ? f.n[A.form(st)] + (st % 2 ? " ★" : "") : ""; } const L = AA.i18n.raw(AA.univers && AA.univers.current() === "apnee" ? "ava.stages.apnee" : "ava.stages") || []; return L[Math.min(st, L.length - 1)] || ""; };
   function creature(av, st0) {
     const f = A.comp(av.id); if (!f) return ""; const st = A.form(st0);
     const s = [.42, .52, .62, .7, .78][st], cols = A.colorsAt(f, st), svg = AA.creature(f.shape, cols).replace(/^<svg[^>]*>|<\/svg>$/g, "");
@@ -93,7 +93,9 @@
 
   function diver(av, st) {
     const skin = A.SKINS[av.skin] || A.SKINS[1], hc = A.HAIRC[av.hairC] || A.HAIRC[0], suit = A.SUITS[av.suit] || A.SUITS[0];
-    const hood = st >= 5, mask = st >= 1, reg = st >= 3, lamp = st >= 6;
+    /* En apnée : ni bouteille, ni détendeur, ni gilet, ni phare (le tuba reste). */
+    const apn = !!(AA.univers && AA.univers.current() === "apnee");
+    const hood = st >= 5, mask = st >= 1, reg = st >= 3 && !apn, lamp = st >= 6 && !apn;
     let o = "";
     /* bouteille derrière l'épaule */
     if (reg) o += `<rect x="16" y="52" width="14" height="44" rx="7" fill="#F0B73A"/><rect x="20" y="46" width="6" height="8" rx="2" fill="#7A8A94"/><path d="M23 47h-6" stroke="#7A8A94" stroke-width="3" stroke-linecap="round"/>`;
@@ -105,7 +107,7 @@
     if (st >= 7) o += `<path d="M22 86c10-6 18-8 28-8s18 2 28 8" fill="none" stroke="#F2C14E" stroke-width="2.5"/>`;
     if (reg) o += `<path d="M30 72l8 28M70 72l-8 28" stroke="#111B22" stroke-width="5" stroke-linecap="round"/><rect x="64" y="84" width="10" height="7" rx="2" fill="#111B22"/>`;
     /* gilet : épaulières et inflateur */
-    if (st >= 4) o += `<path d="M27 74q6-6 13-4l-3 9q-6-1-10 2z" fill="#E86A2C"/><path d="M73 74q-6-6-13-4l3 9q6-1 10 2z" fill="#E86A2C"/><path d="M33 76c-7 5-9 13-7 24" fill="none" stroke="#2B3A44" stroke-width="3"/><rect x="22.5" y="97" width="7" height="6" rx="2" fill="#2B3A44"/>`;
+    if (st >= 4 && !apn) o += `<path d="M27 74q6-6 13-4l-3 9q-6-1-10 2z" fill="#E86A2C"/><path d="M73 74q-6-6-13-4l3 9q6-1 10 2z" fill="#E86A2C"/><path d="M33 76c-7 5-9 13-7 24" fill="none" stroke="#2B3A44" stroke-width="3"/><rect x="22.5" y="97" width="7" height="6" rx="2" fill="#2B3A44"/>`;
     o += `<rect x="44" y="58" width="12" height="12" rx="4" fill="${skin}"/>`;
     /* cagoule */
     if (hood) o += `<ellipse cx="50" cy="45" rx="19" ry="21" fill="#15232E"/>`;
@@ -129,6 +131,12 @@
     else if (mask) o += `<path d="M47 57c2 2 5 2 7 0" fill="none" stroke="#7A3B2E" stroke-width="1.8" stroke-linecap="round"/><path d="M54 57h6c2 0 3-1 3-3V22" fill="none" stroke="#1B2A33" stroke-width="3" stroke-linecap="round"/><rect x="60.5" y="17" width="5" height="7" rx="2" fill="#FF7A3A"/>`;
     else o += `<path d="M45 56c3 3 7 3 10 0" fill="none" stroke="#7A3B2E" stroke-width="2" stroke-linecap="round"/><circle cx="40" cy="52" r="2.4" fill="#FF9A8A" opacity=".45"/><circle cx="60" cy="52" r="2.4" fill="#FF9A8A" opacity=".45"/>`;
     /* phare frontal */
+    /* apnée : ceinture de lests, bouée de signalisation, montre d'apnée (à la place bloc, gilet, phare) */
+    if (apn) {
+      if (st >= 3) o += `<rect x="22" y="94" width="56" height="5" rx="2" fill="#2B3A44"/><rect x="43" y="92" width="14" height="9" rx="2" fill="#8C9AA4"/>`;
+      if (st >= 4) o += `<path d="M76 84c-2 6-8 10-14 12" fill="none" stroke="#E8EEF2" stroke-width="1.6"/><circle cx="78" cy="78" r="7" fill="#FF7A3A" stroke="#0B1620" stroke-width="1.4"/><path d="M73 76h10" stroke="#fff" stroke-width="1.6"/>`;
+      if (st >= 6) o += `<rect x="18" y="84" width="10" height="8" rx="2.5" fill="#E8EEF2" stroke="#0B1620" stroke-width="1.4"/><circle cx="23" cy="88" r="1.6" fill="#0B1620"/>`;
+    }
     if (lamp) o += `<path d="M58 28l30-12v20z" fill="rgba(255,240,170,.28)"/><rect x="52" y="24" width="10" height="7" rx="2.5" fill="#E8EEF2" stroke="#0B1620" stroke-width="1.4"/>`;
     if (st >= 9) o += `<path d="M39 21l2.5-8 4 5 4.5-7 4.5 7 4-5 2.5 8z" fill="#F2C14E" stroke="#8E5A00" stroke-width=".8"/>`;
     return o;

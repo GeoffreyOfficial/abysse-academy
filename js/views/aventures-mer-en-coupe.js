@@ -49,13 +49,13 @@
     return `<g class="aw-arm">${a}<path d="M${sx} ${sy} L${ex} ${ey} L${hx} ${hy}" fill="none" stroke="${col}" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${hx}" cy="${hy}" r="1.35" fill="${col === "#12151c" ? col : "#333a46"}"/></g>`;
   };
   function diverBody(pose, tank, anim) {
-    const P = POSE[pose] || POSE.swim, suit = "#1d212b";
+    const P = POSE[pose] || POSE.swim, suit = "#1d212b", apn = !!(AA.univers && AA.univers.current() === "apnee");
     return `<g class="aw-pose p-${pose}" transform="rotate(${P.rot})">
         ${arm(P.far, "#12151c", anim, P.fast, P.fast ? P.sw : null)}
         <path class="aw-fin" d="M-20 -1 L-33 -6 L-34 4 Z"${tank !== "#F2C230" ? ` style="fill:#FFB020"` : ""}/><path d="M-21 0 L-9 0" stroke="${suit}" stroke-width="4.5" stroke-linecap="round"/>
-        <rect x="-12" y="-9.5" width="21" height="5" rx="2.5" fill="${tank}"/><ellipse cx="1" cy="0" rx="13" ry="5" fill="${suit}"/><path d="M-3 -4.5 h10 v9 h-10z" fill="#1f5f8b" opacity=".9"/>
-        ${P.hose ? `<path d="M5 -5 Q4 -11 ${P.near[4]} ${P.near[5]}" fill="none" stroke="#5a616c" stroke-width="1.1"/>` : ""}
-        <circle cx="15" cy="-1.5" r="4.6" fill="${suit}"/><rect x="16.5" y="-4.6" width="4.6" height="4" rx="1.2" fill="#9FE3FF" stroke="#2a2f38" stroke-width=".8"/><circle cx="18.5" cy="2.6" r="1.6" fill="#3d434d"/>
+        ${apn ? "" : `<rect x="-12" y="-9.5" width="21" height="5" rx="2.5" fill="${tank}"/>`}<ellipse cx="1" cy="0" rx="13" ry="5" fill="${suit}"/><path d="M-3 -4.5 h10 v9 h-10z" fill="#1f5f8b" opacity=".9"/>
+        ${P.hose && !apn ? `<path d="M5 -5 Q4 -11 ${P.near[4]} ${P.near[5]}" fill="none" stroke="#5a616c" stroke-width="1.1"/>` : ""}
+        <circle cx="15" cy="-1.5" r="4.6" fill="${suit}"/><rect x="16.5" y="-4.6" width="4.6" height="4" rx="1.2" fill="#9FE3FF" stroke="#2a2f38" stroke-width=".8"/>${apn ? "" : `<circle cx="18.5" cy="2.6" r="1.6" fill="#3d434d"/>`}
         ${arm(P.near, "#252a35", anim, P.fast, P.sw)}</g>`;
   }
   /* 2.15 : chaque site a sa lumière, ses couleurs et son décor. */
