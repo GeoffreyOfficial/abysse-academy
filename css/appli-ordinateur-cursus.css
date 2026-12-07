@@ -217,3 +217,11 @@
 /* 1.6 · icônes : jamais géantes (une icône sans taille prenait toute la largeur sur PC) */
 :is(h1,h2,h3,h4)>svg{width:1.1em;height:1.1em;vertical-align:-.16em;flex:0 0 auto;margin-right:.15em}
 svg[viewBox="0 0 24 24"]{max-width:6rem;max-height:6rem}
+
+/* Cours sur PC (2026-12-07) : le texte reste en colonne lisible (78 caractères), mais les grands blocs (mise en situation « En plongée »,
+   exemple pas à pas) prennent toute la largeur du cours au lieu de laisser un vide à droite. */
+@media (min-width:1024px){
+  .lesson-body .prose{max-width:none}
+  .lesson-body .prose>:not(.situ):not(figure.situ){max-width:78ch}
+  .lesson-body .prose>figure.situ,.lesson-body .example-card{max-width:none;width:100%}
+}

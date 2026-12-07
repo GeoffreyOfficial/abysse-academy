@@ -365,7 +365,7 @@ a.continue,a.quick,a.trow,a.pill,a.questline,.lesson-nav a{text-decoration:none}
 a.trow{color:var(--ink)}
 .tab{position:relative}
 .h4{font:700 var(--fs-lg)/1.25 var(--font-display)}
-body.immersive .shell{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 32px)}
+body.immersive .shell{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 6px)} /* 2026-12-07 : 32 px de marge basse faisaient défiler le quiz de quelques pixels alors que tout tenait à l'écran */
 .pagehead{display:flex;align-items:center;gap:var(--sp-3);margin:4px 0 var(--sp-4)}
 .pagehead .closebtn{flex:0 0 auto;text-decoration:none}
 .pagetitle{font-size:var(--fs-2xl)}
@@ -460,3 +460,21 @@ html:not(.ready) .shell{opacity:0}
 .onb .onb-flag{top:6px;right:0;left:auto;width:auto;min-width:44px;height:36px;min-height:36px;padding:0 4px;justify-content:center;border-radius:18px;background:color-mix(in srgb,var(--surface) 80%,transparent);border:1px solid var(--line);box-shadow:none;z-index:2}
 .onb .onb-flag .fl{background:transparent;padding:0 8px;font:700 .8rem var(--font-mono);letter-spacing:.06em;color:var(--primary)}
 .onb .onb-flag:hover,.onb .onb-flag:focus-visible{border-color:var(--primary)}
+
+/* Toasts (2026-12-07) : toujours au même endroit, en haut sous la barre, et colorés selon leur type (js/core/fx.js). */
+.toast.toast{top:calc(env(safe-area-inset-top,0px) + 64px);bottom:auto;max-width:min(520px,calc(100% - 24px));padding:10px 16px 10px 10px;border-width:1px;animation:toastTop .3s var(--ease);--tk:var(--primary)}
+@keyframes toastTop{from{transform:translate(-50%,-14px);opacity:0}}
+.toast .medal{background:color-mix(in srgb,var(--tk) 18%,var(--surface-2));color:var(--tk);box-shadow:none;border:1px solid color-mix(in srgb,var(--tk) 45%,transparent)}
+.toast.toast{border-color:color-mix(in srgb,var(--tk) 55%,var(--line))}
+.toast b{color:var(--ink)} .toast.k-reward b{color:var(--gold)}
+.toast.k-info{--tk:var(--primary)} .toast.k-success{--tk:var(--ok)} .toast.k-warn{--tk:var(--accent)} .toast.k-error{--tk:var(--bad)} .toast.k-reward{--tk:var(--gold)}
+@media (prefers-reduced-motion:reduce){.toast.toast{animation:none}}
+
+
+/* Carte du parcours (2026-12-07) : le halo et la pastille des ronds, près du bord de l'écran, étaient coupés par le cadre de la carte
+   (overflow-clip-margin n'est pas respecté partout). On élargit le cadre de 12 px de chaque côté, le contenu reste à la même place. */
+.map{margin-inline:-12px;padding-inline:12px}
+@media (max-width:359px){.map{margin-inline:-8px;padding-inline:8px}}
+
+/* Pied de page « Abysse Academy · v… » : la colonne de lecture (76 caractères) était calée à gauche sur PC, le texte n'était donc pas centré. */
+#view>p.center,#view .card>p.center{margin-left:auto;margin-right:auto}

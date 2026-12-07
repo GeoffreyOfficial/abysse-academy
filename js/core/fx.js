@@ -64,7 +64,13 @@
   const q = []; let busy = false;
   const ACT = "#qc,#btNext,.bt-c,#btGo,.st-choice,#stnext,.opt";
   fx.busy = () => !!document.querySelector(ACT);
-  fx.toast = (title, sub, icon, onClick) => { q.push({ title, sub, icon, onClick }); if (!busy) next(); };
+  /* 2026-12-07 : un seul emplacement (en haut, sous la barre), une couleur selon le type :
+     reward (or : XP, série, niveau, badge), success (vert), warn (orange), error (rouge), info (turquoise, par défaut).
+     Le type se déduit de l'icône ; un 5e argument le force : fx.toast(titre, texte, icône, onClick, "error"). */
+  const KIND = { trophy: "reward", star: "reward", flame: "reward", streak: "reward", bolt: "reward", sparkle: "reward", medal: "reward", crown: "reward",
+    check: "success", save: "success", download: "success", shield: "success",
+    offline: "warn", lock: "warn", timer: "warn", shake: "warn", buoy: "warn", x: "error", alert: "error" };
+  fx.toast = (title, sub, icon, onClick, kind) => { q.push({ title, sub, icon, onClick, kind: kind || KIND[icon] || "info" }); if (!busy) next(); };
   function next() {
     const t = q.shift(); if (!t) { busy = false; return; }
     busy = true;
@@ -72,7 +78,7 @@
     /* 2.6.1 : pendant un quiz, un combat ou une aventure, les toasts s'affichent
        en haut et ne captent jamais un clic (on doit pouvoir répondre et continuer). */
     const onTask = fx.busy();
-    d.className = "toast" + (onTask || !t.onClick ? " passive" : "") + (onTask ? " toast-top" : ""); d.setAttribute("role", "status");
+    d.className = "toast k-" + t.kind + (onTask || !t.onClick ? " passive" : ""); d.setAttribute("role", "status");
     if (onTask) t.onClick = null;
     d.innerHTML = `<span class="medal">${AA.icon(t.icon || "star")}</span><div><b>${u.esc(t.title)}</b><span>${u.esc(t.sub || "")}</span></div>`;
     if (t.onClick) { d.style.cursor = "pointer"; d.onclick = () => { t.onClick(); d.remove(); }; }

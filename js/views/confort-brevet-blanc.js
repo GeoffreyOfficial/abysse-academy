@@ -53,7 +53,7 @@
         u.$$("[data-snap]", box).forEach(b => b.onclick = async () => {
           const ok = await st.restoreSnapshot(b.dataset.snap);
           if (ok) { done(); close(); AA.ui.applyTheme && AA.ui.applyTheme(); AA.router.refresh(); fx.toast(t("rec.okT"), t("rec.okS", { xp: AA.S.xp }), "save"); }
-          else fx.toast(t("rec.failT"), t("rec.failS"), "info");
+          else fx.toast(t("rec.failT"), t("rec.failS"), "info", null, "error");
         });
       }).catch(() => { if (box) box.innerHTML = `<p class="xs muted">${t("rec.noSnap")}</p>`; });
       u.$("#recimp").onclick = () => close();

@@ -592,7 +592,7 @@
       });
       const name = "abysse-notes-" + u.today() + ".md";
       u.$("#nbmd").onclick = () => AA.pwa && AA.pwa.saveFile ? AA.pwa.saveFile(name, N.markdown(sorted(list(), "course")), m => fx.toast(t("nb.export"), m, "download")) : null;
-      u.$("#nbcp").onclick = async () => { try { await navigator.clipboard.writeText(N.markdown(sorted(list(), "course"))); fx.toast(t("nb.copied"), "", "check"); } catch (e) { fx.toast(t("nb.copyFail"), "", "info"); } };
+      u.$("#nbcp").onclick = async () => { try { await navigator.clipboard.writeText(N.markdown(sorted(list(), "course"))); fx.toast(t("nb.copied"), "", "check"); } catch (e) { fx.toast(t("nb.copyFail"), "", "info", null, "error"); } };
       draw();
       if (matchMedia("(pointer:fine)").matches) setTimeout(() => { const i = u.$("#nbq"); if (i) i.focus({ preventScroll: true }); }, 80);
     }

@@ -130,7 +130,7 @@
       <button class="btn block" id="isave">${AA.icon("check")} ${t(v ? "instr.update" : "instr.save")}</button>
       ${v ? `<button class="btn ghost block" id="idel">${t("instr.remove")}</button>` : ""}</div>`, t("instr.title"));
     const done = () => { close(); AA.store.save(); if (after) after(); else AA.router.refresh(); };
-    document.getElementById("isave").onclick = () => { const by = document.getElementById("iname").value.trim(); if (!by) { document.getElementById("iname").focus(); fx.toast(t("instr.needName"), "", "info"); return; }
+    document.getElementById("isave").onclick = () => { const by = document.getElementById("iname").value.trim(); if (!by) { document.getElementById("iname").focus(); fx.toast(t("instr.needName"), "", "info", null, "warn"); return; }
       S().instr = S().instr || {}; S().instr[mid] = { by, d: document.getElementById("idate").value || u.today(), note: document.getElementById("inote").value.trim(), t: Date.now() }; S().profile.instrLast = by;
       fx.sfx.up && fx.sfx.up(); fx.toast(t("instr.doneT"), m.title, "teach"); done(); };
     const del = document.getElementById("idel"); if (del) del.onclick = () => { delete S().instr[mid]; done(); };

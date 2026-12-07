@@ -21,11 +21,14 @@
   const netbar = () => {
     let b = document.getElementById("netbar");
     const off = !navigator.onLine;
-    if (!off) { if (b) b.remove(); return; }
+    if (!off) { if (b) { clearTimeout(b._t); b.remove(); } return; }
     const linked = !!(AA.sync && AA.sync.linked && AA.sync.linked());
     const txt = inArt() ? t("nb.art") : linked ? t("nb.sync") : t("nb.local");
     if (!b) { b = document.createElement("button"); b.id = "netbar"; b.type = "button"; b.setAttribute("role", "status"); b.onclick = () => AA.netSheet && AA.netSheet(); document.body.appendChild(b); }
     b.innerHTML = `${AA.icon("offline")}<span><b>${t("nb.t")}</b> · ${txt}</span>`;
+    /* 2026-12-07 : la pastille ne reste plus collée par-dessus l'écran (elle bloquait l'accès à ce qui est derrière) :
+       elle s'efface après 6 s ; l'état hors ligne reste visible dans la barre du haut (pastille « réseau »). */
+    if (!b._seen) { b._seen = 1; b.classList.remove("calm"); clearTimeout(b._t); b._t = setTimeout(() => b.classList.add("calm"), 6000); }
   };
   AA.netbar = netbar;
   addEventListener("offline", netbar);

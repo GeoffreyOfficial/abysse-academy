@@ -92,13 +92,13 @@
 
   /* ---------- Jours d'affilée : toujours en immersion ; passage de niveau : remontée ---------- */
   const toast0 = fx.toast;
-  fx.toast = (title, sub, icon, onClick) => {
+  fx.toast = (title, sub, icon, onClick, kind) => {
     if (full() && icon === "flame") {
       const n = +((String(title).match(/\d+/) || [])[0] || 0);
       if (n) sub = t("dv.streak", { n }) + " " + (sub || "");
       setTimeout(() => { fx.sfx.ping(); if (moving()) fx.burst(innerWidth / 2, innerHeight - 90, 26, "rgba(255,190,110,.85)"); }, 200);
     }
-    return toast0(title, sub, icon, onClick);
+    return toast0(title, sub, icon, onClick, kind);
   };
   const up0 = fx.sfx.up;
   fx.sfx.up = () => { up0(); if (moving()) fx.burst(innerWidth / 2, innerHeight - 60, 40, "rgba(150,235,255,.9)"); };

@@ -128,7 +128,7 @@
   };
   const wireDrive = () => {
     const l = u.$("#drlink"), z = u.$("#drlater");
-    if (l) l.onclick = () => { l.disabled = true; AA.sync.connect().then(ok => { fx.toast(ok ? t("dr.okT") : t("dr.failT"), ok ? t("dr.okS") : t("dr.failS"), ok ? "check" : "info"); AA.router.refresh(); }); };
+    if (l) l.onclick = () => { l.disabled = true; AA.sync.connect().then(ok => { fx.toast(ok ? t("dr.okT") : t("dr.failT"), ok ? t("dr.okS") : t("dr.failS"), ok ? "check" : "info", null, ok ? "success" : "error"); AA.router.refresh(); }); };
     if (z) z.onclick = () => {
       const P = AA.S.profile, n = (P.driveNagN || 0) + 1, days = n <= 1 ? 3 : 7;
       P.driveNag = u.addDays(days); P.driveNagN = n; AA.store.save();

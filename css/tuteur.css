@@ -101,7 +101,7 @@
 /* Illustrations 2.0 : signes, matériel, faune */
 .tu-art{max-width:100%}
 .fa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--sp-3)}
-.fa-card{display:grid;gap:4px;justify-items:center;text-align:center;padding:var(--sp-3);border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--line-soft)}
+.fa-card{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:var(--sp-3);border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--line-soft);min-width:0}
 .diagram .fa-card svg{min-width:0;width:100%;max-width:130px;height:auto;overflow:visible}
 .fa-card b{font-size:var(--fs-sm)}
 .fa-card .fa-art{width:100%;max-width:140px;height:auto}
@@ -284,3 +284,11 @@ a.tu-mod.pg-unread:hover{border-color:var(--primary)}
 .sg-cred{font-size:var(--fs-xs);color:var(--muted);line-height:1.4}
 .sg-cred a{color:inherit;text-decoration:underline}
 .sg-grp{grid-column:1/-1;margin:var(--sp-3) 0 0;font-size:var(--fs-md,1rem);color:var(--primary);text-wrap:balance}.sg-grid>.sg-grp:first-child{margin-top:0}
+
+/* Faune en photos : photo 4:3 identique partout, nom, texte qui prend la place, pastille en bas (elle passe à la ligne au lieu d'être coupée). */
+.fa-card .fa-ph{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-sm,10px);background:var(--surface-3)}
+.fa-card h4.fa-n{margin:2px 0 0;font:700 var(--fs-sm) var(--font-display);color:var(--ink)}
+.fa-card>span{flex:1 1 auto}
+.fa-card .chip{max-width:100%;white-space:normal;text-align:center;line-height:1.25;margin-top:auto}
+.fa-cr{display:block;margin-top:4px;font-size:var(--fs-xs);color:var(--muted)}
+@media (min-width:700px){.fa-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

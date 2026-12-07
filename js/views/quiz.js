@@ -336,7 +336,7 @@
     if (!matchMedia("(pointer:coarse)").matches) setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 60);
     f.onsubmit = e => {
       e.preventDefault(); const v = Q.numOf(inp.value);
-      if (v == null) { inp.classList.add("shake"); setTimeout(() => inp.classList.remove("shake"), 500); fx.toast(t("num.badT"), t("num.badS"), "calc"); return; }
+      if (v == null) { inp.classList.add("shake"); setTimeout(() => inp.classList.remove("shake"), 500); fx.toast(t("num.badT"), t("num.badS"), "calc", null, "warn"); return; }
       const ans = Q.numOf(q.c[q.a]), ok = Math.abs(v - ans) <= Q.numTol(q);
       let ci = q.a; if (!ok) { let best = Infinity; q.c.forEach((x, i) => { if (i === q.a) return; const d = Math.abs(Q.numOf(x) - v); if (d < best) { best = d; ci = i; } }); }
       it.typed = inp.value.trim() + (unitQ(q) && !/[a-z%°]/i.test(inp.value) ? " " + unitQ(q) : "");
@@ -470,7 +470,8 @@
   }
 
   /* ----- Fin de session ----- */
-  function finish(c) { c.done = true; clearInterval(c.timer); AA.router.refresh(); }
+  /* 2026-12-07 : à la fin d'une série, on repart tout en haut du résultat (avant, la page restait au milieu, à la hauteur de la dernière question). */
+  function finish(c) { c.done = true; clearInterval(c.timer); AA.router.refresh(); try { AA.router.scroll[location.hash] = 0; } catch (e) {} requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, 0))); }
 
   function result(el, c) {
     const S = AA.S;

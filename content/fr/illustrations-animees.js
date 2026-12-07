@@ -120,23 +120,25 @@
       </svg><figcaption>Regarde ton manomètre souvent et annonce ta pression à ton guide. Les seuils exacts (retour, réserve) se fixent au briefing.</figcaption></figure>`;
     },
 
+    /* 2026-12-07 : de vraies photos (celles de la 2.25, assets/faune, crédits dans À propos et THIRD-PARTY.md) à la place des dessins ;
+       cartes alignées : photo de même taille, nom, texte, pastille en bas. Textes FR / EN. */
     "faune-med": () => {
+      const L = (f, e) => AA.L ? AA.L(f, e) : f;
       const sp = [
-        ["grouper", ["#6B4E32", "#E8D8B0", "#4E3622"], "Mérou brun", "Protégé. Curieux, il vit plus de 50 ans.", "Protégé"],
-        ["scorpion", ["#B7472A", "#6E2A1A", "#D9785C"], "Rascasse", "Camouflée sur la roche : épines venimeuses.", "Ne pas toucher"],
-        ["octopus", ["#C0704E", "#8E4630", "#C0704E"], "Poulpe", "Change de couleur en un instant, trois cœurs.", ""],
-        ["moray", ["#6B4A2E", "#F0D27A", "#4A3220"], "Murène", "Ouvre la bouche pour respirer. Doigts loin de son trou.", "Peut mordre"],
-        ["jelly", ["#D58FD0", "#F2B8EE", "#FFE2FB"], "Pélagie", "Méduse fréquente certains étés.", "Urticante"],
-        ["ray", ["#B89A6A", "#3A2A1A", "#8C7450"], "Raie torpille", "Posée sur le sable, elle peut envoyer une décharge.", "Électrique"],
-        ["seahorse", ["#D9A441", "#9C6B1E", "#F2D38A"], "Hippocampe", "Le mâle porte les œufs. Accroché aux herbiers.", "Fragile"],
-        ["wrasse", ["#2FA37A", "#3A6FD8", "#F07A3A"], "Girelle paon", "Très colorée, elle dort enfouie dans le sable.", ""]
+        ["posidonie", "Posidonie", "Posidonia", "Plante à fleurs (pas une algue) : herbier qui abrite la vie et protège les plages.", "A flowering plant (not an alga): a meadow that shelters marine life and protects beaches.", "Protégée : pas d’ancre", "Protected: no anchoring", "warn"],
+        ["merou", "Mérou brun", "Dusky grouper", "Protégé. Curieux, il vit plus de 50 ans.", "Protected. Curious, and lives over 50 years.", "Protégé", "Protected", "ok"],
+        ["rascasse", "Rascasse", "Scorpionfish", "Camouflée sur la roche : épines venimeuses.", "Camouflaged on the rock: venomous spines.", "Ne pas toucher", "Do not touch", "warn"],
+        ["poulpe", "Poulpe", "Octopus", "Change de couleur en un instant, trois cœurs.", "Changes colour in an instant, has three hearts.", "", "", ""],
+        ["murene", "Murène", "Moray eel", "Ouvre la bouche pour respirer. Doigts loin de son trou.", "Opens its mouth to breathe. Keep fingers away from its hole.", "Peut mordre", "Can bite", "warn"],
+        ["pelagie", "Pélagie", "Mauve stinger", "Méduse fréquente certains étés.", "A jellyfish common some summers.", "Urticante", "Stings", "warn"],
+        ["torpille", "Raie torpille", "Marbled electric ray", "Posée sur le sable, elle peut envoyer une décharge.", "Resting on the sand, it can give an electric shock.", "Électrique", "Electric", "warn"],
+        ["hippocampe", "Hippocampe", "Seahorse", "Le mâle porte les œufs. Accroché aux herbiers.", "The male carries the eggs. Clings to seagrass.", "Fragile", "Fragile", "ok"],
+        ["girelle", "Girelle paon", "Peacock wrasse", "Très colorée, elle dort enfouie dans le sable.", "Very colourful, it sleeps buried in the sand.", "", "", ""]
       ];
-      const art = (s, c) => AA.creature ? AA.creature(s, c, "fa-art") : "";
-      const posi = `<svg class="creature fa-art" viewBox="0 0 120 80" aria-hidden="true">${[20, 34, 48, 62, 76, 90].map((x, i) => `<path class="fa-leaf" style="animation-delay:-${i * .4}s" d="M${x} 80c0-30 ${i % 2 ? 6 : -6}-50 ${i % 2 ? 10 : -4}-70" stroke="#3f8f4a" stroke-width="7" fill="none" stroke-linecap="round"/>`).join("")}<path d="M10 80h100" stroke="#6b5a3a" stroke-width="6"/></svg>`;
+      const img = id => { const s = AA.faune && AA.faune.byId && AA.faune.byId(id); const src = s ? AA.faune.src(s) : "assets/faune/" + id + ".webp"; return `<img class="fa-ph" src="${src}" alt="" width="4" height="3" loading="lazy" decoding="async">`; };
       return `<figure class="diagram tu-art"><div class="fa-grid">
-        <div class="fa-card">${posi}<b>Posidonie</b><span>Plante à fleurs (pas une algue) : herbier qui abrite la vie et protège les plages.</span><em class="chip xs warn">Protégée : pas d’ancre</em></div>
-        ${sp.map(([s, c, n, f, tag]) => `<div class="fa-card">${art(s, c)}<b>${esc(n)}</b><span>${esc(f)}</span>${tag ? `<em class="chip xs ${/Protégé|Fragile/.test(tag) ? "ok" : "warn"}">${esc(tag)}</em>` : ""}</div>`).join("")}
-      </div><figcaption>Quelques rencontres en Méditerranée. On regarde, on ne touche pas, on ne nourrit pas : on reste stable au-dessus du fond.</figcaption></figure>`;
+        ${sp.map(([id, nf, ne, tf, te, gf, ge, k]) => `<div class="fa-card">${img(id)}<h4 class="fa-n">${esc(L(nf, ne))}</h4><span>${esc(L(tf, te))}</span>${gf ? `<em class="chip xs ${k}">${esc(L(gf, ge))}</em>` : ""}</div>`).join("")}
+      </div><figcaption>${L("Quelques rencontres en Méditerranée. On regarde, on ne touche pas, on ne nourrit pas : on reste stable au-dessus du fond.", "A few encounters in the Mediterranean. Look, do not touch, do not feed: stay stable above the bottom.")} <span class="fa-cr">${L("Photos iNaturalist (licences Creative Commons), auteurs dans À propos.", "Photos from iNaturalist (Creative Commons licences), authors listed in About.")}</span></figcaption></figure>`;
     }
   });
   /* Texte sur plusieurs lignes dans un SVG. */

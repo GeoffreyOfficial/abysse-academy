@@ -331,7 +331,7 @@
       cf.onsubmit = e => {
         e.preventDefault(); if (c.koPending) return;
         const v = AA.quiz && AA.quiz.numOf ? AA.quiz.numOf(inp.value) : parseFloat(String(inp.value).replace(",", "."));
-        if (v == null || !isFinite(v)) { inp.classList.add("shake"); setTimeout(() => inp.classList.remove("shake"), 500); fx.toast(t("num.badT"), t("num.badS"), "calc"); return; }
+        if (v == null || !isFinite(v)) { inp.classList.add("shake"); setTimeout(() => inp.classList.remove("shake"), 500); fx.toast(t("num.badT"), t("num.badS"), "calc", null, "warn"); return; }
         const k = n.calc, ok = Math.abs(v - k.a) <= (k.tol != null ? k.tol : Math.max(0.05, Math.abs(k.a) * 0.02));
         c.dl[c.node] = -1; stopClock();
         const typed = inp.value.trim();
