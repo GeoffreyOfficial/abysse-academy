@@ -22,3 +22,15 @@ a,button,label,summary,[role="button"],.choice,.tile,.node,.tab,.chip{-webkit-ta
 .sx-goal,.sx-ff{-webkit-backdrop-filter:blur(3px)}
 
 .tank:-webkit-full-screen{height:100dvh!important;border-radius:0}
+
+/* 2.68 · iPhone : le contenu démarre sous la barre d'état, sans flou ni collage au bord.
+   Bande pleine (couleur du thème) sous l'heure et l'encoche : rien ne défile derrière la barre d'état. */
+html::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:95;pointer-events:none}
+.topbar{padding-top:8px}
+/* Champs : jamais plus larges que leur conteneur (l'input date d'iOS a une largeur propre) */
+input,select,textarea{max-width:100%;min-width:0}
+.input,input.input,select.input,textarea.input{width:100%;max-width:100%;min-width:0;display:block}
+input[type=date].input,input[type=time].input,input[type=datetime-local].input,input[type=month].input,input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;width:100%;max-width:100%;min-width:0;min-height:46px;display:block;line-height:normal;text-align:left}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0}
+input[type=date]::-webkit-datetime-edit,input[type=time]::-webkit-datetime-edit{padding:0;min-width:0}
+.field,.field>*{min-width:0}

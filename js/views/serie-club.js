@@ -45,11 +45,11 @@
     const cur = new Set(Array.from({ length: st }, (_, i) => u.addDays(-i, lastLit)));
     const DN = t("fl.dows").split(",");
     const cells = Array.from({ length: 35 }, (_, i) => {
-      const d = u.addDays(i, start), fut = d > today, on = days.has(d), c = cur.has(d);
+      const d = u.addDays(i, start), fut = d > today, on = days.has(d), c = cur.has(d), wk = i >= 28;
       const nx = u.addDays(1, d), chain = c && cur.has(nx) && i % 7 !== 6;
-      return `<i class="${on ? "on" : ""} ${c ? "cur" : ""} ${chain ? "chain" : ""} ${d === today ? "today" : ""} ${fut ? "fut" : ""}" style="--i:${i}" title="${d}"><span>${+d.slice(8)}</span>${c ? `<b>${AA.icon("flame")}</b>` : ""}</i>`;
+      return `<i class="${on ? "on" : ""} ${c ? "cur" : ""} ${chain ? "chain" : ""} ${d === today ? "tod" : ""} ${fut ? "fut" : ""} ${wk ? "wk" : ""}" style="--i:${i}" title="${d}"><span>${+d.slice(8)}</span>${on ? `<b>${AA.icon("flame")}</b>` : ""}</i>`;
     }).join("");
-    return `<div class="fl-cal" role="img" aria-label="${t("fl.calA", { n: st })}">${DN.map(x => `<span>${x}</span>`).join("")}${cells}</div>`;
+    return `<div class="fl-cal" role="img" aria-label="${t("fl.calA", { n: st })}">${DN.map((x, k) => `<span class="${k === wd ? "now" : ""}">${x}</span>`).join("")}${cells}</div>`;
   };
 
   const hud0 = AA.hudSheet;

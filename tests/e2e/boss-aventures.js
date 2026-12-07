@@ -346,7 +346,7 @@ module.exports = E => {
         await p.keyboard.press("Escape"); await p.waitForTimeout(200); ok(!(await p.$(".tour")), "visite : Échap la ferme");
         await p.evaluate(() => { const S = AA.S; S.days = []; for (let i = 8; i >= 0; i--) S.days.push(AA.u.addDays(-i)); S.flCel = 0; AA.store.save(true); AA.ui.hud(); document.querySelectorAll(".toasts,.toast").forEach(x => x.remove()); });
         await p.click('#topbar [data-hud="streak"]'); await p.waitForTimeout(400);
-        ok(await p.evaluate(() => { const c = [...document.querySelectorAll(".fl-cal i")], tdy = c.findIndex(x => x.classList.contains("today")); return c.length === 35 && tdy >= 28 && c[tdy].classList.contains("cur") && c.filter(x => x.classList.contains("cur")).length === 9 && !!document.querySelector(".fl.fl-t3"); }), "série : calendrier lundi→dimanche, aujourd’hui en dernière semaine, flamme du palier");
+        ok(await p.evaluate(() => { const c = [...document.querySelectorAll(".fl-cal i")], tdy = c.findIndex(x => x.classList.contains("tod")); return c.length === 35 && tdy >= 28 && c[tdy].classList.contains("cur") && c.filter(x => x.classList.contains("cur")).length === 9 && !!document.querySelector(".fl.fl-t3"); }), "série : calendrier lundi→dimanche, aujourd’hui en dernière semaine, flamme du palier");
         ok(await p.waitForSelector(".fl-cel", { state: "attached", timeout: 5000 }).then(() => true, () => false) && await p.evaluate(() => AA.S.flCel === 7), "série : palier 7 jours célébré une fois");
         await p.keyboard.press("Escape"); await p.waitForTimeout(300);
         await p.goto(URL + "#/club"); await p.waitForTimeout(250);
@@ -490,7 +490,7 @@ module.exports = E => {
           await R.p.goto(URL + "#/home"); await R.p.waitForTimeout(300); await R.p.click('[data-run="drop"]'); await R.p.waitForTimeout(200); const y2 = await R.p.$(".sheet-wrap.cf [data-ok]"); if (y2) await y2.click(); await R.p.waitForTimeout(400);
           ok(!(await R.p.$(".run-card")) && await R.p.evaluate(() => !AA.run.get()), "« Abandonner » sur l’accueil : la série est supprimée");
           await R.p.evaluate(() => { const S = AA.S; S.days = [AA.u.today()]; AA.store.save(true); AA.ui.hud(); }); await R.p.click('#topbar [data-hud="streak"]'); await R.p.waitForTimeout(500);
-          ok(await R.p.evaluate(() => { const i = document.querySelector(".fl-cal i.today"), s = i.querySelector("span"), a = i.getBoundingClientRect(), r = s.getBoundingClientRect(), f = i.querySelector("b").getBoundingClientRect(); return Math.abs((a.left + a.right) / 2 - (r.left + r.right) / 2) < 2 && f.right <= a.right + 1 && f.top >= a.top - 1; }), "série : numéro du jour centré, flamme dans la case");
+          ok(await R.p.evaluate(() => { const i = document.querySelector(".fl-cal i.tod"), s = i.querySelector("span"), a = i.getBoundingClientRect(), r = s.getBoundingClientRect(), f = i.querySelector("b").getBoundingClientRect(); return Math.abs((a.left + a.right) / 2 - (r.left + r.right) / 2) < 2 && f.right <= a.right + 1 && f.top >= a.top - 1; }), "série : numéro du jour centré, flamme dans la case");
           await R.p.keyboard.press("Escape"); await R.p.waitForTimeout(200);
           /* 2.2.3 : « Je ne sais pas » */
           await R.p.evaluate(() => AA.quiz.start("module", AA.content.byId.pression.quiz.slice(0, 3), { module: "pression", title: "t", back: "home" })); await R.p.waitForTimeout(300);

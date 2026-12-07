@@ -140,7 +140,7 @@
       ];
       const img = id => { const s = AA.faune && AA.faune.byId && AA.faune.byId(id); const src = s ? AA.faune.src(s) : "assets/faune/" + id + ".webp"; return `<img class="fa-ph" src="${src}" alt="" width="4" height="3" loading="lazy" decoding="async">`; };
       return `<figure class="diagram tu-art"><div class="fa-grid">
-        ${sp.map(([id, nf, ne, tf, te, gf, ge, k]) => `<div class="fa-card">${img(id)}<h4 class="fa-n">${esc(L(nf, ne))}</h4><span>${esc(L(tf, te))}</span>${gf ? `<em class="chip xs ${k}">${esc(L(gf, ge))}</em>` : ""}</div>`).join("")}
+        ${sp.map(([id, nf, ne, tf, te, gf, ge, k]) => `<div class="fa-card" data-fauc="${id}" data-ctx="" role="button" tabindex="0">${img(id)}<h4 class="fa-n">${esc(L(nf, ne))}</h4><span>${esc(L(tf, te))}</span>${gf ? `<em class="chip xs ${k}">${esc(L(gf, ge))}</em>` : ""}</div>`).join("")}
       </div><figcaption>${L("Quelques rencontres en Méditerranée. On regarde, on ne touche pas, on ne nourrit pas : on reste stable au-dessus du fond.", "A few encounters in the Mediterranean. Look, do not touch, do not feed: stay stable above the bottom.")} <span class="fa-cr">${L("Photos iNaturalist (licences Creative Commons), auteurs dans À propos.", "Photos from iNaturalist (Creative Commons licences), authors listed in About.")}</span></figcaption></figure>`;
     }
   });
