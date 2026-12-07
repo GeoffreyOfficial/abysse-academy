@@ -183,7 +183,28 @@
   AA.reportBtn = (attrs, cls) => `<button class="linkbtn rep-btn ${cls || ""}" ${attrs}>${AA.icon("flag")} ${t("rep.btn")}</button>`;
 
   const pending = () => (AA.S.reports || []).filter(r => r.status !== "sent");
-  const handledIn = r => r.qid && AA.REPORT.handled && AA.REPORT.handled[r.qid];
+  const handledIn = r => (r.fix && r.fix.s === "closed" && r.fix.q && r.fix.f) || (r.qid && AA.REPORT.handled && AA.REPORT.handled[r.qid]);
+  /* Boucle de retour : le Worker dit si l'issue d'un signalement envoyé est fermée (GET /status). Fermée + « fondé » = « Corrigé »,
+     fermée sans « fondé » = « Examiné ». Un signalement fondé corrigé rapporte 15 XP de remerciement (3 par jour au plus, une seule fois chacun). */
+  const XP_THANKS = 15, XP_DAY_MAX = 3;
+  AA.reportsStatus = async () => {
+    const R = AA.REPORT, S = AA.S; if (!R.endpoint || navigator.onLine === false) return 0;
+    const sent = (S.reports || []).filter(r => r.status === "sent" && (r.qid || r.ref) && !(r.fix && r.fix.s === "closed" && r.xpd));
+    if (!sent.length) return 0;
+    const refs = Array.from(new Set(sent.map(r => r.qid || r.ref))).slice(0, 20);
+    let j; try { const res = await fetch(R.endpoint.replace(/\/$/, "") + "/status?refs=" + encodeURIComponent(refs.join(",")), { cache: "no-store" }); if (!res.ok) return 0; j = await res.json(); } catch (e) { return 0; }
+    let thanks = 0, chg = 0; S.repXp = S.repXp && S.repXp.d === u.today() ? S.repXp : { d: u.today(), n: 0 };
+    sent.forEach(r => {
+      const x = j[r.qid || r.ref]; if (!x) return;
+      if (JSON.stringify(r.fix) !== JSON.stringify(x)) chg++;
+      r.fix = x;
+      if (x.s === "closed" && x.q && x.f && !r.xpd && S.repXp.n < XP_DAY_MAX) { r.xpd = 1; S.repXp.n++; thanks++; }
+    });
+    AA.store.save();
+    if (thanks) { G.addXp(thanks * XP_THANKS); fx().toast(t("rep.thxT"), t("rep.thxS", { n: thanks * XP_THANKS }), "flag", () => AA.router.go("reports")); }
+    return chg + thanks;
+  };
+  setTimeout(() => AA.reportsStatus(), 8000);
   /* Contenu actuel de la partie signalée (pour détecter qu'elle a changé depuis le signalement). */
   const hs = x => { let h = 5381; for (let i = 0; i < x.length; i++) h = ((h << 5) + h + x.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
   const currentOf = r => {
@@ -275,7 +296,7 @@
     tab: "profile", depth: 3,
     render(el) {
       const S = AA.S, list = S.reports || [], todo = pending();
-      const stat = r => changed(r) ? `<span class="chip warn">${t("rep.upd")}</span>` : handledIn(r) ? `<span class="chip good">${t("rep.st.fixed", { v: handledIn(r) })}</span>` : r.status === "sent" ? `<span class="chip good">${AA.icon("check")} ${t("rep.st.sent")}</span>` : r.status === "queued" ? `<span class="chip warn">${t("rep.st.queued")}</span>` : `<span class="chip warn">${t("rep.st.new")}</span>`;
+      const stat = r => changed(r) ? `<span class="chip warn">${t("rep.upd")}</span>` : handledIn(r) ? `<span class="chip good">${t("rep.st.fixed", { v: handledIn(r) })}</span>${r.xpd ? `<span class="chip">+${XP_THANKS} XP</span>` : ""}` : r.fix && r.fix.s === "closed" ? `<span class="chip good">${t("rep.st.seen")}</span>` : r.status === "sent" ? `<span class="chip good">${AA.icon("check")} ${t("rep.st.sent")}</span>` : r.status === "queued" ? `<span class="chip warn">${t("rep.st.queued")}</span>` : `<span class="chip warn">${t("rep.st.new")}</span>`;
       el.innerHTML = `${ui.head(t("rep.list"), "profile", AA.helpBtn("reports"))}
         <p class="muted">${t("rep.listS")}</p>${list.length ? `<p class="rep-sum" role="status"><b>${list.length - todo.length}</b> ${t("rep.sumSent")} · <b>${todo.length}</b> ${t("rep.sumTodo")}</p>` : ""}
         ${list.length ? `<div class="row" style="margin:var(--sp-3) 0">${todo.length ? `<button class="btn" id="repsend">${AA.icon("upload")} ${t("rep.sendN", { n: todo.length })}</button>` : ""}<button class="btn ghost" id="repx">${AA.icon("download")} ${t("rep.export")}</button><button class="btn ghost" id="repc">${AA.icon("note")} ${t("rep.copy")}</button></div><p class="small" id="repmsg" role="status"></p>
@@ -285,6 +306,7 @@
         <button class="btn ghost block" id="repall" style="margin-top:var(--sp-4)">${t("rep.clear")}</button>`
         : ui.empty("flag", t("rep.noneT"), t("rep.noneS"))}`;
       const msg = s => { const m = u.$("#repmsg"); if (m) m.textContent = s; };
+      if (!AA.__repStat) { AA.__repStat = 1; AA.reportsStatus().then(n => { AA.__repStat = 0; if (n && AA.router.name === "reports") AA.router.refresh(); }); }
       const sd = u.$("#repsend"); if (sd) sd.onclick = async () => { sd.disabled = true; sd.textContent = t("rep.sending"); const res = await sendReports(todo); if (res.text) { msg(res.text); setTimeout(() => AA.router.refresh(), 1200); } else AA.router.refresh(); };
       const x = u.$("#repx"); if (x) x.onclick = () => AA.pwa.saveFile("abysse-signalements-" + u.today() + ".json", JSON.stringify(Object.assign(payload(list), { exported: u.today() })), msg);
       const c = u.$("#repc"); if (c) c.onclick = async () => {

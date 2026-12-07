@@ -17,13 +17,29 @@ const bodyOf = r => safe(["- Discipline : " + (univOf(r) === "apnee" ? "apnée" 
   Array.isArray(r.errs) && r.errs.length ? "- Erreurs récentes de l'appli :\n" + r.errs.slice(0, 5).map(e => "  - " + clip(e && e.m, 160) + (e && e.w ? " (" + clip(e.w, 40) + ")" : "")).join("\n") : "",
   r.note ? "- Remarque : " + clip(r.note, 1500) : "", r.text ? "\n> " + clip(r.text, 200).replace(/\n/g, "\n> ") : ""].filter(Boolean).join("\n"));
 
+/* GET /status?refs=a,b,c (20 max) : où en sont les signalements ? Réponse { ref: { s: "open"|"closed", f: "2.65.1", q: 1 } }.
+   f = version de correction (étiquette « corrigé:X.Y.Z »), q = 1 si l'issue est étiquetée « fondé ». Seules les issues connues
+   du Worker sont interrogées (aucune lecture libre de GitHub). Mise en cache 5 min. */
+async function status(req, env, cors) {
+  const refs = (new URL(req.url).searchParams.get("refs") || "").split(",").map(x => x.trim()).filter(x => ID_OK.test(x)).slice(0, 20), res = {};
+  for (const id of refs) {
+    const known = await env.REPORTS.get("el:" + id); if (!known) continue;
+    const g = await fetch("https://api.github.com/repos/" + env.REPO + "/issues/" + JSON.parse(known).n, { headers: { Authorization: "Bearer " + env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "abysse-signalements" } });
+    if (!g.ok) continue;
+    const j = await g.json(), names = (j.labels || []).map(l => l.name), fix = names.find(n => n.startsWith("corrigé:"));
+    res[id] = { s: j.state === "closed" ? "closed" : "open", f: fix ? fix.slice(8) : "", q: names.includes("fondé") ? 1 : 0 };
+  }
+  return new Response(JSON.stringify(res), { status: 200, headers: Object.assign({ "Content-Type": "application/json", "Cache-Control": "public, max-age=300" }, cors) });
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
     const allowed = (env.ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean);
-    const cors = { "Access-Control-Allow-Origin": allowed.includes(origin) ? origin : (allowed[0] || ""), "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Vary": "Origin" };
+    const cors = { "Access-Control-Allow-Origin": allowed.includes(origin) ? origin : (allowed[0] || ""), "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Vary": "Origin" };
     const out = (code, msg) => new Response(msg, { status: code, headers: cors });
     if (req.method === "OPTIONS") return out(204, null);
+    if (req.method === "GET" && new URL(req.url).pathname === "/status") return status(req, env, cors);
     if (req.method !== "POST") return out(405, "POST only");
     if (allowed.length && !allowed.includes(origin)) return out(403, "origin");
     const raw = await req.text();

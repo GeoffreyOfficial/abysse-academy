@@ -25,4 +25,8 @@ calls.length = 0; await post([T("t5", "flou")]); ok(calls.length === 1 && calls[
 env.LIMIT_PER_HOUR = "5";
 r = await post([R("c1"), R("c2"), R("c3")]); ok(r.status === 429, "limite de débit (6e signalement de l'heure refusé)");
 r = await post([R("d1")], "https://evil.io"); ok(r.status === 403, "origine inconnue refusée");
+/* GET /status : état des issues connues */
+globalThis.fetch = async (url, o) => new Response(JSON.stringify({ state: "closed", labels: [{ name: "fondé" }, { name: "corrigé:2.66.0" }] }), { status: 200 });
+r = await W.fetch(new Request("https://w/status?refs=n2-12,inconnu,bad%20ref", { headers: { Origin: "https://a.io" } }), env); const sj = await r.json();
+ok(r.status === 200 && sj["n2-12"] && sj["n2-12"].s === "closed" && sj["n2-12"].f === "2.66.0" && sj["n2-12"].q === 1 && !sj.inconnu && !sj["bad ref"], "GET /status : fermée, fondée, corrigée en 2.66.0 ; inconnues ignorées");
 process.exitCode = fails ? 1 : 0; console.log(fails ? "\n" + fails + " échec(s)" : "\nTout est vert.");
