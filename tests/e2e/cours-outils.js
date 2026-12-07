@@ -93,10 +93,10 @@ module.exports = E => {
     }],
     ["Faune et flore en photo (2.25)", async () => {
       { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p);
-        await p.evaluate(() => { location.hash = "#/lesson/environnement/essentiel"; }); await p.waitForSelector(".lesson-body .fau-strip .fau-card img");
+        await p.evaluate(() => { location.hash = "#/lesson/n1-milieu/essentiel"; }); await p.waitForSelector(".lesson-body .fau-strip .fau-card img");
         const r = await p.evaluate(() => { const L = [...document.querySelectorAll(".lesson-body .fau")].map(x => x.dataset.fau), cards = [...document.querySelectorAll(".lesson-body .fau-card")].map(x => x.dataset.fauc);
           return { L, cards, n: AA.content.faune.length, over: document.documentElement.scrollWidth > innerWidth + 1 }; });
-        ok(["posidonie", "gorgone", "merou", "nacre", "rascasse", "vive", "pelagie", "oursin", "murene"].every(id => r.cards.includes(id)) && ["gorgone", "merou", "nacre", "rascasse", "vive", "pelagie", "oursin", "murene"].every(id => r.L.includes(id)), "cours Environnement : chaque espèce citée a sa vignette, et son nom devient un lien photo");
+        ok(["posidonie", "gorgone", "rascasse", "vive", "pelagie", "oursin"].every(id => r.cards.includes(id)) && ["gorgone", "merou", "nacre", "rascasse", "vive", "pelagie", "oursin"].every(id => r.L.includes(id)), "cours N1 « milieu » (la grille du cours Environnement est un schéma sans lien) : chaque espèce citée a sa vignette, et son nom devient un lien photo");
         ok(!r.over, "bandes de photos : pas de défilement horizontal de la page");
         const imgOk = await p.evaluate(() => Promise.all([...document.querySelectorAll(".lesson-body .fau-card img")].slice(0, 4).map(i => (i.scrollIntoView(), i.decode().then(() => i.naturalWidth > 200, () => false)))));
         ok(imgOk.every(Boolean), "les photos se chargent");
