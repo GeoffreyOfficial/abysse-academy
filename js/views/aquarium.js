@@ -55,7 +55,7 @@
       const y = 8 + r() * 58, dur = 14 + r() * 16, dl = -r() * dur, dir = r() < .5 ? "l" : "r", s = f.shape;
       const bottom = s === "star" || s === "crab" || s === "sponge" || s === "nudi", float = s === "jelly" || s === "seahorse";
       const cls = bottom ? "aq-bottom" : float ? "aq-float" : "aq-swim " + dir;
-      const style = (bottom ? `left:${6 + (i * 37) % 82}%` : float ? `left:${10 + r() * 75}%;top:${y}%;animation-duration:${6 + r() * 4}s` : `top:${y}%;animation-duration:${dur}s;animation-delay:${dl}s`) + `;--sz:${tier.size}`;
+      const style = (bottom ? `left:${6 + (i * 37) % 82}%` : float ? `left:${10 + r() * 75}%;top:${y}%;animation-duration:${6 + r() * 4}s` : `top:${y}%;animation-duration:${dur}s;animation-delay:${dl}s`) + `;--sz:${+(tier.size * (f.big || 1)).toFixed(2)}`;
       return `<button class="aq-fish ${cls}" data-f="${f.id}" style="${style}" aria-label="${u.esc(nameOf(f))}">${AA.creature(f.shape, f.c)}</button>`;
     }).join("");
     const decs = C.decor.map((d, i) => [d, i]).filter(([d]) => decorOk(d) && !(c.dec[d.id] || {}).off).map(([d, i]) => {

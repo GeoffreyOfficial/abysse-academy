@@ -30,6 +30,11 @@
     scorpion: ([a, b, c]) => `${tail(28, 44, 12, c)}<path d="M26 44c6-20 54-24 74-6 4 4 4 10 0 13-20 14-68 13-74-7z" fill="${a}"/><path d="M40 28l6-12 6 10 6-12 6 12 6-10 4 12" stroke="${c}" stroke-width="3" fill="none"/>${[[48, 40], [62, 48], [74, 38], [56, 34]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="${b}" opacity=".8"/>`).join("")}<path d="M94 30l4-6M100 34l6-4" stroke="${c}" stroke-width="2"/>${eye(90, 38, 3)}`,
     conger: ([a, b, c]) => `<path d="M4 46c30-8 60-12 100-10 6 0 10 4 6 7-4 3-10 2-16 3-30 4-60 6-90 0z" fill="${a}"/><path d="M8 44c30-6 60-8 90-8" stroke="${c}" stroke-width="3" fill="none"/><path d="M104 42h8" stroke="${b}" stroke-width="2"/>${eye(98, 40, 2.4)}`,
     crab: ([a, b, c]) => `<ellipse cx="60" cy="46" rx="24" ry="14" fill="${a}"/>${[-1, 1].map(s => `<path d="M${60 + s * 20} 40c${s * 10}-12 ${s * 18}-12 ${s * 22}-4" stroke="${c}" stroke-width="4" fill="none"/><path d="M${60 + s * 42} 36l${s * 6}-6 ${-s * 2} 10z" fill="${c}"/><path d="M${60 + s * 16} 56l${s * 8} 12M${60 + s * 22} 52l${s * 10} 10" stroke="${c}" stroke-width="3"/>`).join("")}<path d="M54 34v-8M66 34v-8" stroke="${b}" stroke-width="2"/><circle cx="54" cy="25" r="2.5" fill="#061018"/><circle cx="66" cy="25" r="2.5" fill="#061018"/>`,
+    /* 2.70 · légendaires (dessins détaillés : js/ui/legendaires-dessins.js, viewBox 600x400 réduit dans 120x80) */
+    kraken: c => `<svg width="120" height="80" viewBox="0 0 600 400" overflow="visible">${AA.legendArt("kraken", c)}</svg>`,
+    requin: c => `<svg width="120" height="80" viewBox="0 0 600 400" overflow="visible">${AA.legendArt("requin", c)}</svg>`,
+    baleine: c => `<svg width="120" height="80" viewBox="0 0 600 400" overflow="visible">${AA.legendArt("baleine", c)}</svg>`,
+    calmar: c => `<svg width="120" height="80" viewBox="0 0 600 400" overflow="visible">${AA.legendArt("calmar", c)}</svg>`,
     sponge: ([a, b, c]) => `<path d="M34 76c-2-20 0-44 8-60 6 0 10 0 12 4-2 20-2 40 0 56zM56 76c0-24 4-44 12-56 6 0 10 2 10 6-6 16-8 32-6 50zM80 76c0-14 4-28 10-36 6 0 8 4 8 8-4 8-6 18-4 28z" fill="${a}"/><ellipse cx="48" cy="18" rx="5" ry="2" fill="${b}"/><ellipse cx="73" cy="22" rx="5" ry="2" fill="${b}"/><ellipse cx="94" cy="42" rx="4" ry="1.6" fill="${c}"/>`
   };
   /* 2.9 · rendu « premium » (aquarium) : dos plus clair et ventre plus sombre, reflet,

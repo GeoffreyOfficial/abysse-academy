@@ -54,4 +54,13 @@ AA.i18n.add("en", {
  "aq3.calm": "Calm water",
  "aq3.flow": "Light current",
  "aq3.hint": "Tap the water to drop a pinch of food. Slide your finger: the curious ones follow you.",
+  "lg.sr": "A legendary creature is crossing the background: {name}. Activate this button to touch it.",
+ "lg.btn": "Touch: {name}",
+ "lg.catchT": "Legend met: {name}!",
+ "lg.catchS": "Trophy won. It now swims in your aquarium.",
+ "lg.again": "{name} greets you again",
+ "lg.againS": "It is already in your aquarium.",
+ "lg.see": "See my aquarium",
+ "lg.ok": "Great!",
+ "lg.sheetS": "Legendary creature · trophy won",
 });

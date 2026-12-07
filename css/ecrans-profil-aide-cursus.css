@@ -273,7 +273,7 @@ details.sources ul,.src-list{padding-left:1.1em;margin:.3em 0} details.sources l
 .wring svg{width:20px;height:20px}
 .fauna{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .fz{position:absolute;opacity:.5}
-.fz.fish{left:-60px;animation:swimL linear infinite} .fz.fish.rtl{animation-name:swimR} .fz.fish.rtl{transform:scaleX(-1)}
+.fz.fish{left:-60px;animation:swimL linear infinite;transform:scaleX(-1)} .fz.fish.rtl{animation-name:swimR;transform:none} /* dessin tourné vers la gauche : on le retourne pour qu'il avance dans le sens où il regarde */
 @keyframes swimL{from{left:-60px}to{left:calc(100% + 60px)}} @keyframes swimR{from{left:calc(100% + 60px)}to{left:-60px}}
 .fz.jelly{width:28px;color:var(--world-e2);animation:jelly 6s ease-in-out infinite}
 @keyframes jelly{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-26px) scaleY(.9)}}

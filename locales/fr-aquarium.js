@@ -54,4 +54,13 @@ AA.i18n.add("fr", {
  "aq3.calm": "Eau calme",
  "aq3.flow": "Léger courant",
  "aq3.hint": "Touche l’eau pour donner une pincée de nourriture. Glisse le doigt : les curieux te suivent.",
+  "lg.sr": "Une créature légendaire traverse le fond de l’écran : {name}. Active ce bouton pour la toucher.",
+ "lg.btn": "Toucher : {name}",
+ "lg.catchT": "Légende rencontrée : {name} !",
+ "lg.catchS": "Trophée gagné. Elle nage maintenant dans ton aquarium.",
+ "lg.again": "{name} te salue encore",
+ "lg.againS": "Elle est déjà dans ton aquarium.",
+ "lg.see": "Voir mon aquarium",
+ "lg.ok": "Super !",
+ "lg.sheetS": "Créature légendaire · trophée gagné",
 });

@@ -15,7 +15,7 @@
   const AA = window.AA, u = AA.u, t = AA.t, G = AA.game, C = AA.content, fx = AA.fx, V = AA.views;
   if (!V || !V.aquarium) return;
 
-  const ROLE = { damsel: "school", wrasse: "school", bream: "school", fish: "school", barracuda: "cruise", grouper: "cruise", sunfish: "cruise", turtle: "cruise", ray: "glide", moray: "lurk", conger: "lurk", scorpion: "lurk", octopus: "lurk", star: "crawl", crab: "crawl", nudi: "crawl", sponge: "fixed", jelly: "drift", seahorse: "hover" };
+  const ROLE = { damsel: "school", wrasse: "school", bream: "school", fish: "school", barracuda: "cruise", grouper: "cruise", sunfish: "cruise", turtle: "cruise", requin: "cruise", baleine: "glide", calmar: "glide", kraken: "glide", ray: "glide", moray: "lurk", conger: "lurk", scorpion: "lurk", octopus: "lurk", star: "crawl", crab: "crawl", nudi: "crawl", sponge: "fixed", jelly: "drift", seahorse: "hover" };
   /* v : vitesse de croisière (px/s pour un bac de 400 px), a : accélération, pause : chance de s'arrêter, band : couche d'eau (0 = surface, 1 = fond). */
   const P = {
     school: { v: 48, a: 110, pause: .04, band: [.1, .68], eat: 1 },
@@ -170,7 +170,7 @@
       const bob = o.role === "crawl" || o.role === "fixed" || E.reduced ? 0 : Math.sin(o.ph) * (o.role === "hover" ? 3 : 1.6);
       o.el.style.transform = `translate3d(${(o.x - (o.ew || o.w) / 2).toFixed(1)}px,${(o.y - (o.ew || o.w) / 3 + bob).toFixed(1)}px,0)`;
       const sq = o.chomp > now ? (o.role === "drift" ? " scale(1.08,.9)" : " scale(1.1,.94)") : "";
-      if (o.cr) o.cr.style.transform = `scale(${(o.z || 1).toFixed(3)})scaleX(${o.dir})rotate(${(o.tilt * o.dir).toFixed(1)}deg)${sq}`;
+      if (o.cr) o.cr.style.transform = `scale(${(o.z || 1).toFixed(3)})scaleX(${o.dir})rotate(${o.tilt.toFixed(1)}deg)${sq}`;
       /* La queue bat plus vite quand le poisson accélère. */
       const sp = Math.hypot(o.vx, o.vy), wag = sp > 1 ? Math.max(.28, Math.min(1.4, 22 / (sp + 8))) : 1.6;
       if (Math.abs((o.wag || 0) - wag) > .08) { o.wag = wag; o.el.style.setProperty("--wag", wag.toFixed(2) + "s"); }

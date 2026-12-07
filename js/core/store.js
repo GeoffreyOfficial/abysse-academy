@@ -36,7 +36,9 @@
     /* 2.15 : collection des aventures (événements rares vus, secours réussis) */
     awx: { ev: {}, resc: 0 },
     /* 2.16 : carnet de notes {id: {id, txt, ref, quote, pin, c, t, del}} */
-    nb: {}, nbMig: 0
+    nb: {}, nbMig: 0,
+    /* 2.70 : créatures légendaires touchées {id: {d, n}} et rythme des apparitions {t, d, n, last} */
+    legend: {}, legendLog: {}
   });
 
   /* Migrations : de la version N vers N+1. Ajoute la suivante ici. */
@@ -205,6 +207,8 @@
     byKey("path", (x, y) => y);
     byKey("qsrs", (x, y) => ((y.t || 0) >= (x.t || 0) ? y : x));
     byKey("instr", (x, y) => ((y.t || 0) >= (x.t || 0) ? y : x));
+    byKey("legend", (x, y) => ({ d: (x.d || "9") < (y.d || "9") ? x.d : y.d, n: max(x.n, y.n) }));
+    r.legendLog = (((o.legendLog || {}).t || 0) > ((n.legendLog || {}).t || 0) ? o.legendLog : n.legendLog) || {};
     byKey("story", (x, y) => ((y.done || 0) >= (x.done || 0) ? y : x));
     byKey("wrong", (x, y) => { const z = Object.assign({}, x); Object.entries(y).forEach(([c, v]) => (z[c] = max(z[c], v))); return z; });
     ["seen", "errors", "doubt", "daily", "scen", "badges", "claimed", "real", "read", "notes", "aqua", "glossSeen"].forEach(k => byKey(k, (x, y) => y));

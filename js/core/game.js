@@ -195,6 +195,8 @@
       case "answers": return [Object.values(s.stats).reduce((a, v) => a + v.n, 0), c.n];
       case "accuracy": { const tot = Object.values(s.stats).reduce((a, v) => [a[0] + v.n, a[1] + v.ok], [0, 0]); return [tot[0] >= (c.min || 30) ? Math.round(tot[1] / tot[0] * 100) : 0, c.n]; }
       case "boxes": return [G.boxes().slice(c.box || 3).reduce((a, b) => a + b, 0), c.n];
+      /* 2.70 : créatures légendaires rencontrées (id précis, ou n au total) */
+      case "legend": { const L = s.legend || {}; return c.id ? [L[c.id] ? 1 : 0, 1] : [Object.keys(L).length, c.n || 1]; }
       default: return [0, 1];
     }
   };
