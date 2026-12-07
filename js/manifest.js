@@ -13,13 +13,13 @@ var AA_FILES = {
     "assets/fonts/fonts.css", "css/tokens.css", "css/base.css", "css/mise-en-page-adaptative.css", "css/ecrans-profil-aide-cursus.css", "css/appli-ordinateur-cursus.css", "css/revisions-examens-briefing.css", "css/tuteur.css",
     "css/carte-jeux.css", "css/themes-cours.css", "css/themes-ambiances.css", "css/simulateur.css", "css/rangs-situations.css",
     "css/aventures.css", "css/rendu-jeu-video.css", "css/bossfight.css", "css/formules.css", "css/quiz-varies.css",
-    "css/plongee-par-cours.css", "css/mise-en-scene.css", "css/corrections.css", "css/faune.css", "css/parcours.css", "css/etat-cours.css", "css/niveaux-debutant.css", "css/mode-simple.css", "css/contrastes.css", "css/univers.css", "css/pourquoi-faux.css", "css/safari.css"
+    "css/plongee-par-cours.css", "css/mise-en-scene.css", "css/corrections.css", "css/faune.css", "css/parcours.css", "css/etat-cours.css", "css/niveaux-debutant.css", "css/mode-simple.css", "css/contrastes.css", "css/univers.css", "css/univers-transition.css", "css/pourquoi-faux.css", "css/safari.css"
   ],
   js: [
     // Noyau : espace de noms, textes, sauvegarde, utilitaires, effets, règles du jeu, navigation
     "js/core/ns.js", "js/core/journal-erreurs.js", "js/core/i18n.js", "js/core/store.js", "js/core/content.js", "js/core/vrai-faux.js", "js/ui/icons.js",
     "js/ui/creatures.js", "js/ui/avatar.js", "js/ui/reset.js", "js/core/a11y.js", "js/core/fx.js", "js/ui/scene.js",
-    "js/ui/gestures.js", "js/core/game.js", "js/core/path.js", "js/core/univers.js", "js/core/router.js", "js/ui/offscreen.js", "js/ui/ui.js", "js/core/pwa.js",
+    "js/ui/gestures.js", "js/core/game.js", "js/core/path.js", "js/core/univers.js", "js/ui/univers-transition.js", "js/core/router.js", "js/ui/offscreen.js", "js/ui/ui.js", "js/core/pwa.js",
     "js/core/sync.js", "js/core/maj-android.js",
     // Écrans (un fichier par écran ou par fonction ; les derniers complètent ou remplacent les premiers)
     "js/views/home.js", "js/views/learn.js", "js/views/quiz.js", "js/views/train.js", "js/views/lab.js",

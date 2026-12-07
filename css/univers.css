@@ -53,15 +53,6 @@
 /* ---------- Premier lancement : choix des disciplines ---------- */
 .choicecards.unicards button[data-uni="apnee"] .ic{color:var(--world-n3)}
 
-/* ---------- Transition : petit plongeon ---------- */
-.uni-wipe{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#123F6B,#071C34);transform:translateY(100%);animation:uniIn .3s var(--ease) forwards}
-.uni-wipe[data-u="bouteille"]{background:linear-gradient(180deg,#0E3A57,#050E1A)}
-.uni-wipe.out{animation:uniOut .45s var(--ease) forwards}
-.uni-wipe i{position:absolute;bottom:-20px;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.6);animation:uniUp 1s ease-out forwards}
-.uni-wipe i:nth-child(1){left:18%} .uni-wipe i:nth-child(2){left:36%;animation-delay:.05s;width:9px;height:9px} .uni-wipe i:nth-child(3){left:55%;animation-delay:.1s} .uni-wipe i:nth-child(4){left:72%;animation-delay:.03s;width:10px;height:10px} .uni-wipe i:nth-child(5){left:86%;animation-delay:.08s}
-@keyframes uniIn{to{transform:translateY(0)}} @keyframes uniOut{from{transform:translateY(0)}to{transform:translateY(-100%)}} @keyframes uniUp{to{transform:translateY(-110vh)}}
-@media (prefers-reduced-motion:reduce){.uni-wipe{display:none}}
-
 /* 2.55.2 : en apnée, on masque les entrées propres à la plongée bouteille (simulateurs, ordinateur, signes
    de bouteille, scénarios d'accident, calculs de gaz, niveaux N1…E2, fiches). Tout revient en bouteille. */
 html[data-aa-univers="apnee"] .tile[data-t="calculs"],

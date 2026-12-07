@@ -108,15 +108,11 @@
     if (st.courant === id) U.use(st.actifs.find(i => i !== id));
     st.actifs = st.actifs.filter(i => i !== id); AA.store.save(); return true;
   };
-  /* Bascule animée (petit plongeon) puis retour à l'accueil de la discipline. */
+  /* Bascule animée (js/ui/univers-transition.js) puis retour à l'accueil de la discipline. */
   U.switchTo = (id, to) => {
     if (id === U.current()) { AA.router.go(to || "home", {}, true); return; }
-    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     const run = () => { U.use(id); AA.ui.applyTheme(); AA.router.go(to || "home", {}, true); AA.ui.hud && AA.ui.hud(); };
-    if (reduce) return run();
-    const w = document.createElement("div"); w.className = "uni-wipe"; w.dataset.u = id; w.setAttribute("aria-hidden", "true");
-    w.innerHTML = '<i></i><i></i><i></i><i></i><i></i>'; document.body.appendChild(w);
-    setTimeout(run, 280); setTimeout(() => w.classList.add("out"), 330); setTimeout(() => w.remove(), 800);
+    if (U.transition) U.transition(id, run); else run();
   };
   /* Déclare le niveau d'une discipline (la en cours ou une autre) sans la changer : mondes couverts en révision, objectif conseillé. */
   U.setLevel = (id, levelId, opts) => {
