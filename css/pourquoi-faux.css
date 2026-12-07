@@ -1,3 +1,4 @@
+/* Pourquoi c'est faux : encadré « ta réponse » et explication de chaque mauvaise réponse (js/views/pourquoi-faux.js) */
 .why-you{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:var(--r-sm,10px);padding:10px 12px;margin:8px 0;overflow-wrap:anywhere}
 .why-h{display:flex;gap:8px;align-items:flex-start;font-size:var(--fs-sm)} .why-h svg{flex:none;margin-top:2px} .why-you p{margin:6px 0 0;font-size:var(--fs-sm)}
 .why-others{margin:8px 0;font-size:var(--fs-sm);overflow-wrap:anywhere} .why-others summary{cursor:pointer;font-weight:600;padding:6px 0}

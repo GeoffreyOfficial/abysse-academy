@@ -1,6 +1,38 @@
 # EQUIPE.md · lis ça avant de toucher au dépôt
 
-Ce fichier évite à chaque fil de redécouvrir le dépôt. Il est tenu à jour par le fil **Chef technique**. Les détails d'écriture (ajouter une question, un cours, une langue…) sont dans `CONTRIBUTING.md` : ne les redemande pas, lis-le. Le dépôt est à la racine (il n'y a pas de sous-dossier `abysse/` dans le repo GitHub).
+> **RÈGLE N°1 (Geoffrey) : la documentation suit le code, à chaque fonctionnalité ou modification, sans exception.** Tout commit qui touche `js/`, `css/`, `content/` ou `locales/` ajoute une ligne au **Journal des ajouts** (fin de ce fichier) et lance `python3 build.py` (régénère `docs/CARTE-CODE.md`, à commiter). Correctif trivial : ligne `Docs: aucune (raison)` dans le message du commit. Contrôles automatiques : `tests/carte-code.test.js` et `git diff` sur la carte dans « Tests », workflow « Documentation » (`scripts/verifier-docs.js`) ; en local : `npm run docs:check`. Modèle de message : `git config commit.template .gitmessage`.
+
+## Carte du dépôt (lis ça d'abord)
+
+Pas de framework. **Où quoi** : `js/core/` moteur · `js/ui/` éléments · `js/views/` écrans (un fichier par écran ou fonction) · `locales/` textes d'interface (FR+EN par domaine) · `content/fr/` contenu (EN : `content/en/`, mêmes noms) · `css/` styles (ordre = cascade) · `tests/` · `scripts/` outils · `worker/` signalements · `android/` appli Play · `.github/workflows/` CI. `index.html`, `sw.js`, `dist/` sont **générés** (`python3 build.py`), jamais commités. Ordre de chargement = `js/manifest.js` (un fichier ajouté doit y être déclaré).
+**Index complet fichier par fichier (rôle, écrans, clés de sauvegarde, tests) : [`docs/CARTE-CODE.md`](CARTE-CODE.md)** (généré, cherche avec `grep`). **Pièges et conventions : [`docs/PIEGES.md`](PIEGES.md).** Détails d'écriture (ajouter une question, un cours, une langue) : `CONTRIBUTING.md`.
+
+## Je veux changer X, je vais dans Y
+
+| Je veux changer… | Je vais dans… | Tests |
+|---|---|---|
+| un **écran** (accueil, parcours, entraîner, progrès, profil) | `js/views/tuteur.js` (home, cours, lab), `parcours.js` + `etapes-parcours.js` (liste/carte), `path.js` + `js/core/path.js` (niveaux, étapes) ; **le dernier fichier qui redéfinit un écran gagne** : tableau « Écrans » de `CARTE-CODE.md` | `parcours` |
+| le **tuteur** (suggestions, lacunes, maîtrise) | `js/views/tuteur.js`, `maitrise.js`, `etat-cours.js` | `parcours`, `quiz` |
+| un **quiz** (moteur, formats, vrai/faux) | `js/views/quiz.js`, `quiz-varies.js`, `questions-variees.js`, `js/core/vrai-faux.js`, `corrections-lisibles.js`, `pourquoi-faux.js` | `quiz` |
+| une **question** ou un **cours** | `content/fr/n1..n4.js`, `e1*.js`, `rifap*.js`, `deep-*.js`, `*-plus.js` (+ EN `content/en/` même nom, + `pourquoi-faux-*.js`) | `contenu`, `cours` |
+| un **schéma** de cours | `content/fr/diagrams*.js` (+ EN), rendu `js/views/schemas-lisibles.js` | `cours` |
+| une **aventure**, un **boss** | `content/fr/aventures*.js`, `boss-*.js` ; moteur `js/views/aventures.js` (+ `aventures-outils.js`, `aventures-mer-en-coupe.js`), `combats-epiques.js`, `bossfight.js` | `aventures` |
+| le **simulateur**, la calculatrice | `js/views/simulateur-plongee.js`, `lab.js`, `hors-ligne-parcours.js` (AA.calc) | `outils` |
+| la **faune et flore** | `content/fr/faune.js` + `assets/faune/`, écran `js/views/faune.js`, `css/faune.css` | `cours` |
+| l'**apnée** | `content/fr/apnee/`, `content/en/apnee-*.js`, `js/views/disciplines.js`, `apnee-outils.js`, `js/core/univers.js` | `apnee` |
+| un **texte d'interface** | `locales/fr*.js` ET `en*.js` (fichier du préfixe de la clé) | `traduction` |
+| un **toast / bannière / son / vibration** | `js/core/fx.js` (`AA.fx.toast`), bannière de mise à jour `js/core/pwa.js` + `maj-android.js`, sons `js/views/ambiance-sons.js` | `design` |
+| la **voix de lecture** | `js/core/a11y.js` (speechSynthesis), réglages dans `js/views/profile.js` | `design` |
+| le **signalement** (envoi, états, 👍/👎) | `js/views/help.js` (`AA.REPORT`), `signaler-partout.js`, `retour-cours.js`, `js/core/journal-erreurs.js`, `worker/index.mjs`, `scripts/signalement.js` | `signalements` |
+| la **sauvegarde / synchro Drive** | `js/core/store.js` (schéma, migrations), `sync.js` (Drive), `js/views/backup.js` | `sauvegarde` |
+| les **couleurs, thèmes, mise en page** | `css/tokens.css` (jetons), `contrastes.css`, `mise-en-page-adaptative.css` + suites, un fichier CSS par fonction | `design` |
+| le **build, la version, le cache web** | `build.py`, `sw.template.js`, `AA.VERSION` dans `js/core/ns.js` (ne pas bumper : Chef technique) | `android` |
+| l'**appli Android / Play** | `android/`, `scripts/prepare-www.js`, `.github/workflows/android.yml`, `store/`, `ANDROID.md` | `android` |
+| un **test** | `tests/` ; e2e par thème dans `tests/e2e/<thème>.js` | – |
+
+## Tests ciblés par zone (jamais la suite complète)
+
+`npm run test:zone` liste les zones ; `npm run test:zone -- <zone> [<zone>…]` lance `python3 build.py` + carte + contenu + les tests de la zone, en séquence. Zones : `contenu` `quiz` `cours` `traduction` `design` `parcours` `aventures` `apnee` `signalements` `sauvegarde` `android` `outils` (définies dans `scripts/test-zone.js`, une seule source). `npm test` (≈ 4 min) est réservé au Chef technique, en fin de lot.
 
 ## Organisation
 
@@ -39,8 +71,9 @@ Les fils enfants **ne choisissent pas** de numéro de version et ne modifient pa
 2. Plusieurs fils poussent en parallèle : `git pull --rebase` juste avant le push, puis `python3 build.py`, puis tests ciblés + `node tests/content.test.js` **après** le rebase. Ne défais jamais le travail d'un autre.
 3. **`index.html`, `sw.js` et `dist/` ne sont plus dans Git** (générés par `python3 build.py`, ignorés par `.gitignore`) : ne les commite jamais, plus de commit « Reconstruction du build », plus de conflit dessus. Il faut lancer `python3 build.py` en local avant les tests navigateur. La CI, le site Pages (workflow « Site (Pages) » → branche `gh-pages`) et le build Android les reconstruisent.
 4. Après le push, vérifie que le run GitHub **« Tests »** passe au vert avant de dire « fini » (Geoffrey reçoit un e-mail à chaque échec). Un échec CI se traite tout de suite. Un test instable se rend fiable (`waitForFunction`), on ne le relance pas.
-5. **Pas de branche** : les fils ne créent aucune branche (`claude/…` ou autre), ils travaillent sur `main` et poussent avec `git push origin HEAD:main`. Une branche oubliée est du travail perdu et du bruit.
-6. Vitesse d'abord : regroupe les demandes proches, tests ciblés, ne relis pas tout le dépôt.
+5. **Documentation à jour dans le même commit** (voir règle n°1 en tête) : Journal + `python3 build.py` (carte). Le workflow « Documentation » échoue sinon.
+6. **Pas de branche** : les fils ne créent aucune branche (`claude/…` ou autre), ils travaillent sur `main` et poussent avec `git push origin HEAD:main`. Une branche oubliée est du travail perdu et du bruit.
+7. Vitesse d'abord : regroupe les demandes proches, tests ciblés, ne relis pas tout le dépôt.
 
 ## Versions
 
@@ -166,6 +199,12 @@ Dire « thème X » au Chef technique donne cette section à jour. Les chemins s
 - Fichiers : `tests/`, `.github/workflows/tests.yml`.
 - Règles : `npm test` ≈ 3 min, jamais deux suites navigateur en parallèle, pas de délai fixe, un test instable se rend fiable. WebKit est non bloquant (`continue-on-error`).
 
+## Fils permanents et fils thème (liste tenue par le Chef technique)
+
+- **Permanents** : *Chef technique* (architecte + « Jenkins » : carte, rebases, `npm test` complet, version par lot, Android), *Gardien des signalements* (Worker, issues GitHub, corrections venues des signalements), *Release Android et Play* (`android.yml`, notes de version, fiche Play).
+- **Thèmes** (un fil chacun, relancé par message, pas de nouveau fil) : *cours et quiz bouteille*, *cours et quiz apnée*, *traduction anglaise*, *design responsive PC et mobile*, *aventures et boss*, *outils et simulateur*. Chacun lit l'index « Je veux changer X » et ses tests de zone (`npm run test:zone -- <zone>`).
+- Chaque fil : plan + temps estimé, liste faite / en cours / à faire, journal + carte à jour, captures de validation, pas de branche.
+
 ## État et points ouverts (au 05/12/2026, tenu par le Chef technique)
 
 - **Dépôt** : `main` à 2.64.0, runs « Tests », « Site (Pages) » et Android verts. Il ne reste que `main` et `gh-pages` (le site). Aucun fil ne crée de branche.
@@ -180,6 +219,7 @@ Les plus récents en tête. Format : voir « Fin de travail d'un fil enfant ».
 
 - 2026-12-07 · version : à numéroter · thèmes · `css/themes-ambiances.css`, `js/core/ns.js` (AA.THEMES), `locales/fr|en.js` (`theme.<id>`), `css/univers.css` (apnée) · six ambiances ajoutées : Récif, Aube, Kelp (clairs), Biolum, Épave, Crépuscule (sombres) ; un thème = bloc `[data-aa-theme="id"]` + entrée AA.THEMES + noms FR/EN, id en lettres minuscules seulement · `tests/contrast.test.js` lit le nouveau CSS, vérifie jetons et écrans des 12 thèmes + daltonien, et échoue si un thème déclaré n'a pas de jetons ou de nom FR/EN ; un thème clair doit aussi être ajouté à la ligne `[data-aa-cvd]` de `mise-en-page-adaptative.css`.
 - 2026-12-07 · idem · outils · `scripts/capture-validation.js --theme <id>` capture un écran dans un thème donné.
+- 2026-12-07 · sans bump · documentation · `scripts/carte-code.js` → `docs/CARTE-CODE.md` (généré par `build.py`), `docs/PIEGES.md`, `scripts/test-zone.js` (`npm run test:zone`), `scripts/verifier-docs.js` + `.github/workflows/docs.yml`, `.gitmessage` · la carte est régénérée à chaque build, un test et la CI échouent si elle est périmée, et chaque commit de code doit toucher EQUIPE/CARTE ou porter `Docs: aucune (raison)` · ajoute un en-tête de rôle à tout nouveau fichier (sinon `carte-code.test.js` échoue).
 - 2026-12-07 · version : à numéroter · voix de lecture · `js/core/a11y.js` (`A.voices`, `A.scoreVoice`, `A.speakable`, `A.setVoice`), `js/views/profile.js` (`voiceHtml`, `#vsel`), `locales/*.js` (`set.voice*`) · classe les voix de la langue (neurale/Google/Microsoft/Siri avant basiques, compactes écartées), voix choisie mémorisée par langue dans `profile.voices`, texte nettoyé (m³, °C, =, ×… dits en toutes lettres), phrases coupées sans casser « 1.5 » avec courte pause, débit ×0,96 · test e2e « Lecture vocale » dans `cours-outils.js` (voix simulées via `defineProperty`, `speechSynthesis` est en lecture seule) ; tout dépend des voix installées sur l'appareil
 - 2026-12-07 · version : à numéroter · parcours · `js/views/exercices-parcours.js`, `js/views/etapes-parcours.js` (`data-need`, `fixDepth`), `locales/*-parcours.js` (`map.step`) · une étape facultative verrouillée (Binôme, Signes…) n'ouvre plus son écran (clic = modale « lis le cours », adresse directe = retour au parcours) et ne marque plus « Fait » à l'ouverture ; `AA.exos.fixApx()` retire une fois les marques `S.apxo` sans aucune trace d'activité sur les cours liés · test « Parties de jeu » (réparation, clic verrouillé).
 - 2026-12-07 · version : à numéroter · carte · `js/views/etapes-parcours.js` (`fixDepth`) · le petit texte au-dessus des bulles est toujours « Étape k/N » (rang du cours dans le niveau, FR/EN, apnée comprise) ; les profondeurs ne s'affichent plus (elles restent dans `data-depth` pour le décor) · test « carte : chaque bulle de cours porte Étape k/N ».

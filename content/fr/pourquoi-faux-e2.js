@@ -1,3 +1,4 @@
+/* Abysse Academy · « Pourquoi c'est faux » FR+EN des QCM E2 (AA.content.whyAdd). */
 (function(){"use strict";const Y=AA.content.whyAdd;
 Y("e2-enseigner20-0",{1:["Le bilan vient en fin de séance, pas juste après la démonstration.","The review comes at the end, not right after the demo."],2:["Une seconde démonstration retarde l’essai.","A second demo delays his attempt."],3:["On corrige après que l’élève a essayé.","You correct after the student has tried."]});
 Y("e2-enseigner20-1",{0:["Tout corriger d’un coup noie l’élève.","Correcting everything at once swamps the student."],2:["Corriger tout le reste ensuite revient à tout corriger.","Then fixing everything else is the same as fixing it all."],3:["Attendre la fin de séance fait perdre le moment utile.","Waiting until the end wastes the useful moment."]});

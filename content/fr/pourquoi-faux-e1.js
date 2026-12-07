@@ -1,3 +1,4 @@
+/* Abysse Academy · « Pourquoi c'est faux » FR+EN des QCM E1 (AA.content.whyAdd). */
 (function(){"use strict";const Y=AA.content.whyAdd;
 Y("e2-role-0",{0:["Guider une palanquée relève du N4, pas de l’initiateur.","Leading a team is an N4 role, not the initiator’s."],2:["L’initiateur enseigne : il n’assiste pas le DP.","The initiator teaches: he doesn’t assist the dive director."],3:["Plongeur autonome est un niveau de plongeur, pas d’enseignant.","Autonomous diver is a diver level, not a teaching one."]});
 Y("e2-role-1",{1:["0 à 12 m dépasse la zone d’un initiateur.","0 to 12 m exceeds an initiator’s zone."],2:["0 à 20 m dépasse la zone d’un initiateur.","0 to 20 m exceeds an initiator’s zone."],3:["0 à 3 m est plus restreint que sa zone réelle.","0 to 3 m is narrower than his actual zone."]});

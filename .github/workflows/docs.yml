@@ -1,0 +1,22 @@
+# La documentation suit le code : chaque commit qui touche js/css/content/locales met à jour docs/EQUIPE.md (Journal)
+# ou docs/CARTE-CODE.md, ou porte « Docs: aucune (raison) » dans son message. Voir docs/EQUIPE.md.
+name: Documentation
+on:
+  push:
+    branches: [main]
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Chaque changement de code met la doc à jour
+        run: node scripts/verifier-docs.js "${{ github.event.before }}" "${{ github.sha }}"

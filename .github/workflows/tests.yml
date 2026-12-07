@@ -18,8 +18,12 @@ jobs:
           node-version: 24
       - name: Construction (index.html, sw.js et dist/ sont générés, non commités)
         run: python3 build.py
+      - name: La carte du code (docs/CARTE-CODE.md) est à jour
+        run: git diff --exit-code -- docs/CARTE-CODE.md || (echo "Lance python3 build.py puis commite docs/CARTE-CODE.md" && exit 1)
       - name: Tests du contenu
         run: node tests/content.test.js
+      - name: Carte du code complète
+        run: node tests/carte-code.test.js
       - name: Installer le navigateur de test
         run: npm install --no-save playwright && npx playwright install --with-deps chromium
       - name: Tests dans le navigateur

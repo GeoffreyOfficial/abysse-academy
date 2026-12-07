@@ -1,3 +1,4 @@
+/* Abysse Academy · « Pourquoi c'est faux » FR+EN des QCM d'apnée (AA.content.whyAdd, clé = id de question puis index de la mauvaise réponse). */
 (function(){"use strict";const Y=AA.content.whyAdd;
 Y("ap-decouverte-0",{1:["Avec une bouteille, c’est de la plongée, pas de l’apnée.","With a cylinder it’s scuba, not freediving."],2:["Nager en surface avec un tuba n’est pas de l’apnée.","Snorkelling on the surface isn’t freediving."],3:["Un recycleur est du matériel de plongée avec gaz.","A rebreather is gas-based scuba equipment."]});
 Y("ap-decouverte-1",{0:["Un lest lourd est dangereux : on règle le lestage.","Heavy weighting is dangerous: weighting is adjusted."],2:["Descendre vite n’est pas une règle.","Descending fast isn’t a rule."],3:["On parle avec son binôme : la communication est essentielle.","You talk with your buddy: communication is essential."]});

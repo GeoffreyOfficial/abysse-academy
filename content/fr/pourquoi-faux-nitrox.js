@@ -1,3 +1,4 @@
+/* Abysse Academy · « Pourquoi c'est faux » FR+EN des QCM nitrox (AA.content.whyAdd). */
 (function(){"use strict";const Y=AA.content.whyAdd;
 Y("nx-base-0",{1:["Le nitrox contient plus d’oxygène, pas moins.","Nitrox contains more oxygen, not less."],2:["En ajoutant de l’oxygène, la part d’azote diminue.","With extra oxygen, the nitrogen share falls."],3:["L’hélium est dans le trimix, pas le nitrox.","Helium belongs to trimix, not nitrox."]});
 Y("nx-base-1",{0:["33 m correspond à l’air à 1,4 bar, pas au 32 % à 1,6.","33 m matches air at 1.4 bar, not 32 % at 1.6."],2:["56 m dépasse largement la MOD du 32 %.","56 m far exceeds the MOD of 32 %."],3:["66 m dépasse largement la MOD du 32 %.","66 m far exceeds the MOD of 32 %."]});

@@ -10,7 +10,7 @@ Produit, à partir de js/manifest.js :
                                à ouvrir hors ligne ou à publier comme artefact.
 Aucune dépendance : Python 3 suffit.
 """
-import base64, hashlib, json, pathlib, re
+import base64, hashlib, json, pathlib, re, shutil, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent
 man = (ROOT / "js/manifest.js").read_text(encoding="utf-8")
@@ -127,3 +127,10 @@ art = re.sub(r'<meta name="viewport"[^>]*>\n', '', art).replace('<meta charset="
 art = art.replace("<title>Abysse Academy</title>", '<title>Abysse Academy</title>\n<meta name="claude:viewport-fit-sides" content="cover">')
 write("dist/artifact.html", art.strip()+"\n")
 print(f"Abysse Academy v{VERSION} (build {BUILD}) : index.html, sw.js ({len(assets)} fichiers en cache), {p.relative_to(ROOT)} ({p.stat().st_size // 1024} Ko)")
+
+# 5. docs/CARTE-CODE.md : la carte du code est régénérée à chaque build (scripts/carte-code.js, Node).
+#    Elle doit être commitée avec le reste : la CI échoue si elle est périmée (voir docs/EQUIPE.md).
+if shutil.which("node"):
+    subprocess.run(["node", str(ROOT / "scripts/carte-code.js")], check=True)
+else:
+    print("node absent : docs/CARTE-CODE.md non régénéré")

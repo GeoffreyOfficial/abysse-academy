@@ -1,3 +1,4 @@
+/* Abysse Academy · « Pourquoi c'est faux » FR+EN des questions wahou 2 (N3 à E1) (AA.content.whyAdd). */
 (function(){"use strict";const Y=AA.content.whyAdd;
 Y("x-wow2-45",{1:["Descendre plus profond expose à la narcose et éloigne la palanquée.","Going deeper adds narcosis and takes the team further away."],2:["Disperser la palanquée perd d’autres plongeurs.","Scattering the team loses more divers."],3:["Attendre cinq minutes au fond épuise l’air sans retrouver le plongeur.","Waiting five minutes at depth burns air without finding the diver."]});
 Y("x-wow2-46",{1:["L’air n’est pas sans danger à 90 m : narcose et Pp O₂ explosent.","Air is not safe to 90 m: narcosis and PpO₂ soar."],2:["Plus profond, on consomme davantage, pas moins.","Deeper, you consume more, not less."],3:["Plus profond, le palier est souvent plus long.","Deeper, the stop is usually longer."]});

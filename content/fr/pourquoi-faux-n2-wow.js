@@ -1,3 +1,4 @@
+/* Abysse Academy · « Pourquoi c'est faux » FR+EN des questions wahou du N2 (AA.content.whyAdd). */
 (function(){"use strict";const Y=AA.content.whyAdd;
 Y("x-wow-4",{1:["3 L ignore la pression de 4 bar à 30 m.","3 L ignores the 4 bar pressure at 30 m."],2:["4 L n’est pas le bon volume.","4 L isn’t the right volume."],3:["0,5 L voudrait dire plus de pression en surface.","0.5 L would mean higher pressure at the surface."]});
 Y("x-wow-5",{1:["La narcose disparaît dès qu’on remonte.","Narcosis fades as soon as you rise."],2:["Le placage du masque ne vient pas de ce profil.","Mask squeeze isn’t what this profile causes."],3:["La toxicité de l’O₂ n’est pas le risque d’un profil en yo-yo à l’air.","O₂ toxicity isn’t the risk of a yo-yo air profile."]});

@@ -1,0 +1,8 @@
+# Modèle de message de commit (activé par : git config commit.template .gitmessage)
+# X.Y.Z (si bump) Résumé court
+
+
+# Documentation (obligatoire si tu touches js/ css/ content/ locales/) :
+# [ ] ligne ajoutée au Journal des ajouts de docs/EQUIPE.md
+# [ ] python3 build.py lancé (docs/CARTE-CODE.md régénérée et commitée)
+# Sinon, correctif trivial : écris une ligne « Docs: aucune (raison) » ci-dessous.
