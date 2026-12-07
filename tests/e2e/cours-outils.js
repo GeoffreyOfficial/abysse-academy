@@ -251,5 +251,27 @@ module.exports = E => {
         await ctx.close();
       }
     }],
+    ["Lecture vocale : meilleure voix, texte lisible, choix dans les réglages (voix)", async () => {
+      { const { ctx, p } = await newPage(b, 390, 844);
+        await p.addInitScript(() => {
+          const V = (name, lang, local) => ({ name, lang, voiceURI: name, localService: local, default: false });
+          const list = [V("Compact Basique", "fr-FR", true), V("Google français", "fr-FR", false), V("Microsoft Denise Online (Natural) - French", "fr-FR", false), V("English UK", "en-GB", true)];
+          window.__said = [];
+          Object.defineProperty(window, "speechSynthesis", { configurable: true, value: { getVoices: () => list, speak: u => { window.__said.push({ t: u.text, v: u.voice && u.voice.name, r: u.rate }); setTimeout(() => u.onend && u.onend(), 5); }, cancel() {}, pause() {}, resume() {}, addEventListener() {} } });
+          window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+        });
+        await p.goto(URL); await seed(p);
+        const r = await p.evaluate(() => { const A = AA.a11y; return { best: A.currentVoice().name, n: A.voices().length, s: A.speakable("Pression = 1,5 bar à 30 m, volume 2 m³ à 20 °C, 10 L/min") }; });
+        ok(r.best === "Microsoft Denise Online (Natural) - French" && r.n === 3, "voix : la neuronale passe avant la basique (" + r.best + ")");
+        ok(/égale 1,5 bar à 30 mètres/.test(r.s) && /2 mètres cubes/.test(r.s) && /20 degrés Celsius/.test(r.s) && /10 litres par minute/.test(r.s), "texte lu : unités et symboles dits en toutes lettres (" + r.s + ")");
+        await p.evaluate(() => AA.a11y.speak("Il y a 1.5 bar. Deuxième phrase."));
+        await p.waitForFunction(() => window.__said.length >= 2, null, { timeout: 4000 });
+        ok(await p.evaluate(() => window.__said[0].t.includes("1.5") && window.__said[0].v === "Microsoft Denise Online (Natural) - French"), "phrases coupées sans casser « 1.5 », bonne voix utilisée");
+        await p.goto(URL + "#/settings"); await p.waitForTimeout(400); await unfold(p); await p.waitForSelector("#vsel", { state: "attached", timeout: 5000 });
+        ok(await p.evaluate(() => document.querySelectorAll("#vsel option").length === 4 && document.documentElement.scrollWidth <= innerWidth), "réglages : liste des voix françaises, sans débordement");
+        await p.selectOption("#vsel", "Google français");
+        ok(await p.evaluate(() => AA.S.profile.voices.fr === "Google français" && AA.a11y.currentVoice().name === "Google français"), "choix de voix mémorisé");
+        await ctx.close(); }
+    }],
   ];
 };

@@ -3,6 +3,16 @@
    ===================================================================== */
 (function () {
   "use strict";
+
+  /* Choix de la voix de lecture : liste des voix de la langue, meilleure en tête. */
+  function voiceHtml() {
+    const A = AA.a11y, vs = A.voices(), cur = A.currentVoice(), want = ((AA.S.profile.voices || {})[(AA.i18n.locale || "fr").slice(0, 2)]) || "";
+    if (!vs.length) return `<p class="small muted" style="margin:6px 0">${t("set.voiceNone")}</p>`;
+    const best = vs[0], weak = A.scoreVoice(best) < 20;
+    return `<select id="vsel" class="input" aria-label="${t("set.voicePick")}"><option value="">${t("set.voiceAuto")}${cur ? " : " + AA.u.esc(cur.name) : ""}</option>${vs.map(v => `<option value="${AA.u.esc(v.voiceURI)}"${v.voiceURI === want ? " selected" : ""}>${AA.u.esc(v.name)}${A.scoreVoice(v) >= 20 ? " ★" : ""}</option>`).join("")}</select>
+      ${weak ? `<p class="small muted" style="margin:6px 0">${t("set.voiceWeak")}</p>` : ""}`;
+  }
+
   const AA = window.AA, u = AA.u, t = AA.t, G = AA.game, C = AA.content, fx = AA.fx, ui = AA.ui;
   const P = (AA.profile = {});
 
@@ -137,7 +147,7 @@
           ${sw("cvd", p.cvd, t("set.cvd"), t("set.cvdS"))}
           <div class="cvd-demo" aria-hidden="true"><span class="chip ok">${AA.icon("check")} ${t("set.cvdOk")}</span><span class="chip bad">${AA.icon("x")} ${t("set.cvdBad")}</span></div>
           ${sw("mot", p.motion !== false, t("set.motion"), t("set.motionS"))}${sw("scn", p.scene !== false, t("set.scene"), t("set.sceneS"))}${sw("gst", p.gestures !== false, t("set.gestures"), t("set.gesturesS"))}
-          ${AA.a11y.canSpeak ? `<div class="field" style="margin-top:var(--sp-3)"><label>${t("set.voice")}</label><div class="seg">${[[.8, "slow"], [1, "normal"], [1.2, "fast"]].map(([r, k]) => `<button data-vr="${r}" aria-pressed="${(p.voiceRate || 1) === r}">${t("set.voice." + k)}</button>`).join("")}</div>
+          ${AA.a11y.canSpeak ? `<div class="field" style="margin-top:var(--sp-3)"><label>${t("set.voice")}</label><div id="vpick">${voiceHtml()}</div><div class="seg">${[[.8, "slow"], [1, "normal"], [1.2, "fast"]].map(([r, k]) => `<button data-vr="${r}" aria-pressed="${(p.voiceRate || 1) === r}">${t("set.voice." + k)}</button>`).join("")}</div>
             ${sw("autord", !!p.autoRead, t("oral.auto"), t("oral.autoS"))}<div class="row" style="margin-top:8px"><button class="btn ghost sm" id="vtest">${AA.icon("sound")} ${t("set.voiceTest")}</button></div></div>` : `<p class="small muted">${t("set.noVoice")}</p>`}</section>
         <section class="card" style="margin-top:var(--sp-4)"><h3>${t("set.comfort")}</h3>
           ${sw("snd", p.sound, t("set.sound"), t("set.soundS"))}${sw("hap", p.haptics, t("set.haptics"), t("set.hapticsS"))}${sw("unl", S.unlockAll, t("set.unlock"), t("set.unlockS"))}</section>
@@ -170,6 +180,10 @@
       u.$("#scn").onchange = e => { p.scene = e.target.checked; AA.store.save(); AA.scene.apply(); };
       u.$("#gst").onchange = e => { p.gestures = e.target.checked; AA.store.save(); };
       u.$$("[data-vr]", el).forEach(b => b.onclick = () => { p.voiceRate = +b.dataset.vr; AA.store.save(); u.$$("[data-vr]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); A.speak(t("set.voiceSample")); });
+      const wireVoice = () => { const vs = u.$("#vsel"); if (vs) vs.onchange = e => { A.setVoice(e.target.value); A.speak(t("set.voiceSample")); }; };
+      wireVoice();
+      /* les voix arrivent parfois après l'ouverture de l'écran (Chrome) : on rafraîchit la liste */
+      A.onVoices = () => { const h = u.$("#vpick"); if (!h) { A.onVoices = null; return; } h.innerHTML = voiceHtml(); wireVoice(); };
       const vt = u.$("#vtest"); if (vt) vt.onclick = () => A.speak(t("set.voiceSample"));
       u.$("#reset").onclick = () => AA.resetFlow();
       if (anchor) { const a = u.$("#" + anchor); if (a) setTimeout(() => a.scrollIntoView({ behavior: "smooth" }), 60); }
