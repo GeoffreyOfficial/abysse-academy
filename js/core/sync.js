@@ -95,12 +95,13 @@
     res = done(res); rej = done(rej);
     try { await loadGis(); } catch (e) { return rej(e); }
     if (!client) client = google.accounts.oauth2.initTokenClient({ client_id: sy.clientId(), scope: SCOPE, callback: () => {} });
+    /* 2.69 : renouvellement le plus discret possible : compte déjà connu (hint) + prompt vide = la fenêtre Google, déjà autorisée, se referme seule. */
     client.callback = r => {
       if (r.error) return rej(new Error(r.error));
       st.token = r.access_token; st.exp = Date.now() + (r.expires_in || 3600) * 1000; st.linked = true; ls.set(st); res(st.token);
     };
     client.error_callback = e => rej(new Error(e && e.type || "popup"));
-    client.requestAccessToken({ prompt: interactive && !st.linked ? "consent" : "" });
+    client.requestAccessToken(Object.assign({ prompt: interactive && !st.linked ? "consent" : "" }, st.email ? { hint: st.email } : {}));
   });
   const api = async (url, opt = {}) => {
     const ac = typeof AbortController === "function" ? new AbortController() : null, tm = ac ? setTimeout(() => ac.abort(), 30e3) : 0;
@@ -154,7 +155,8 @@
     busy = (async () => {
       emit();
       try {
-        if (!sy.tokenOk()) { if (!interactive && !st.linked) return false; await token(interactive); }
+        if (!sy.tokenOk()) { if (!interactive && (!st.linked || !AA.native)) return false; await token(interactive); }
+        if (!AA.native && !st.email) { try { const r = await api("https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)"), j = await r.json(); if (j.user && j.user.emailAddress) { st.email = j.user.emailAddress; ls.set(st); } } catch (e) { /* facultatif */ } }
         const remote = await pull(), before = JSON.stringify([AA.S.xp, Object.keys(AA.S.stats).length, AA.S.savedAt, AA.S.profile.onboarded]);
         const wasOnb = !!AA.S.profile.onboarded, adopt = !!remote && (remote.resetAt || 0) > (AA.S.resetAt || 0);
         if (adopt) {
@@ -217,20 +219,32 @@
     st = { clientId: st.clientId }; ls.set(st); emit();
   };
 
-  /* Jeton expiré avec des changements non envoyés : au prochain geste (clic/toucher), on renouvelle le jeton et on synchronise (la fenêtre Google, déjà autorisée, se referme seule). */
-  let armed = false, lastTry = 0;
-  const arm = () => {
-    if (armed || !sy.stale() || Date.now() - lastTry < 120e3) return; armed = true;
-    const go = () => { document.removeEventListener("pointerup", go, true); armed = false; if (!sy.stale()) return; lastTry = Date.now(); sy.now(true); };
-    document.addEventListener("pointerup", go, true);
+  /* 2.69 : plus de fenêtre Google au hasard d'un toucher. Sur le web, quand le jeton (1 h) a expiré et que des changements attendent,
+     la progression reste en sûreté sur l'appareil et un bandeau discret « Synchro en pause, touche pour reprendre » apparaît, seulement
+     sur un écran calme (jamais pendant un quiz, un combat, une aventure, une leçon) et après 10 min sans synchro. Un seul geste
+     volontaire (le bandeau) ouvre la fenêtre Google, qui se referme seule puisque le compte est déjà autorisé. « Plus tard » le masque 4 h. */
+  const CALM = ["", "home", "profile", "backup", "settings", "progres", "map", "parcours", "train", "jeux", "news", "succ", "collection"], WAIT = 10 * 60e3, LATER = 4 * 36e5;
+  let banner = null;
+  const hideBanner = () => { if (banner) { banner.remove(); banner = null; } };
+  sy.bannerWanted = (now, hash, busyNow) => !!(sy.stale() && !busyNow && CALM.indexOf(String(hash || "").replace(/^#\/?/, "").split("/")[0]) >= 0 && now - (st.last || 0) > WAIT && now > (st.hideUntil || 0));
+  const showBanner = () => {
+    if (banner) return;
+    const t = AA.t, d = (banner = document.createElement("div"));
+    d.className = "maj-bandeau sync-bandeau"; d.setAttribute("role", "status");
+    d.innerHTML = `<div class="maj-top"><span class="medal">${AA.icon("refresh")}</span><div class="maj-txt"><b>${u.esc(t("sy.pauseT"))}</b><span>${u.esc(t("sy.pauseS"))}</span></div></div><div class="maj-act"><button class="btn ghost sm" id="syLater">${u.esc(t("maj.later"))}</button><button class="btn gold sm" id="syGo">${u.esc(t("sy.pauseGo"))}</button></div>`;
+    document.body.appendChild(d);
+    d.querySelector("#syLater").onclick = () => { st.hideUntil = Date.now() + LATER; ls.set(st); hideBanner(); };
+    d.querySelector("#syGo").onclick = async () => { hideBanner(); const ok = await sy.now(true); if (!ok) { st.hideUntil = Date.now() + 36e5; ls.set(st); } };
   };
-  sy.arm = arm;
+  const checkBanner = () => { try { if (sy.bannerWanted(Date.now(), location.hash, AA.fx && AA.fx.busy && AA.fx.busy())) showBanner(); else hideBanner(); } catch (e) {} };
+  sy.arm = checkBanner;
   /* Synchro automatique : au démarrage, 20 s après une modification, et quand on quitte l'appli. */
   let tm = null;
   sy.init = () => {
     if (!sy.possible() || !sy.linked() || !sy.clientId()) return;
-    if (sy.canAuto()) sy.now(false); else arm();
-    AA.store.onSave(fromSync => { if (fromSync === true) return; if (!sy.canAuto()) { arm(); return; } clearTimeout(tm); tm = setTimeout(() => sy.now(false), 20000); });
-    document.addEventListener("visibilitychange", () => { if (document.hidden && sy.canAuto()) { clearTimeout(tm); sy.now(false); } else if (!document.hidden && sy.canAuto() && Date.now() - (st.last || 0) > 60e3) sy.now(false); else if (!document.hidden) arm(); });
+    if (sy.canAuto()) sy.now(false);
+    addEventListener("hashchange", () => setTimeout(checkBanner, 400)); setInterval(checkBanner, 60e3); sy.on(checkBanner); setTimeout(checkBanner, 3000);
+    AA.store.onSave(fromSync => { if (fromSync === true) return; if (!sy.canAuto()) return; clearTimeout(tm); tm = setTimeout(() => sy.now(false), 20000); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden && sy.canAuto()) { clearTimeout(tm); sy.now(false); } else if (!document.hidden && sy.canAuto() && Date.now() - (st.last || 0) > 60e3) sy.now(false); else if (!document.hidden) checkBanner(); });
   };
 })();

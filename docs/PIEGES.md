@@ -15,6 +15,7 @@ Regroupe ce qui a déjà fait échouer la CI ou casser l'appli. La carte fichier
 - **FR + EN** : toute chaîne FR a son EN (mêmes ids, mêmes `{variables}`, mêmes nombres) ; « pourquoi c'est faux » FR+EN sur chaque QCM ; `tests/i18n-pending.js` reste vide.
 - **Sigles** cités dans un cours : à déclarer dans `content/fr/sigles.js`. **Photos** : licence et auteur dans `faune.js`, crédits dans `THIRD-PARTY.md`.
 - **Clés de texte** : une clé va dans le fichier `locales/<langue>-<domaine>.js` de son préfixe (FR et EN) ; un nouveau fichier doit être déclaré dans le manifeste.
+- **Synchro Drive web** : le jeton Google dure 1 h, sans refresh token ; ne JAMAIS rouvrir la fenêtre Google sans geste volontaire (bandeau `sy.pause*`) ni en plein quiz ; `sy.now(false)` ne demande jamais de jeton sur le web.
 - **Sauvegarde** : changer la forme de `AA.S` = augmenter `SCHEMA` et ajouter une migration (`js/core/store.js`) ; la fusion Drive/téléphone ne doit jamais perdre la progression la plus avancée (`tests/sync-fusion.test.js`).
 
 ## CSS fragile

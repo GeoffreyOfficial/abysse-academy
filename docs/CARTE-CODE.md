@@ -87,7 +87,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 17 | `univers.js` | disciplines (2.55 : plongée bouteille et apnée) |  | `univers` | sweep/overlap (balayage général) |
 | 18 | `router.js` | navigation : Routes en hash (#/carte/n2) : le bouton retour du téléphone marche, | `AA.ctx` | `profile` | sweep/overlap (balayage général) |
 | 21 | `pwa.js` | version installable (PWA) et fichiers : Service worker : hors ligne, mise à jour proposée par un toast. |  |  | sweep/overlap (balayage général) |
-| 22 | `sync.js` | synchronisation Google Drive (sans serveur) |  | `profile` `savedAt` `xp` `stats` `resetAt` | sweep/overlap (balayage général) |
+| 22 | `sync.js` | synchronisation Google Drive (sans serveur) |  | `profile` `savedAt` `xp` `stats` `resetAt` | sync-fusion.test.js |
 | 23 | `maj-android.js` | appli Android : signale une version plus récente sur le Play Store |  |  | sweep/overlap (balayage général) |
 
 ## Éléments d'interface (`js/ui/`)
@@ -107,13 +107,13 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 
 | N° | Fichier | Rôle | Écrans · exports | Clés de sauvegarde (`AA.S.…`) | Tests |
 |---|---|---|---|---|---|
-| 24 | `home.js` | premier lancement et accueil du jour | `#/welcome` `#/home` | `profile` `exams` `qod` `qodAns` `xp` `aqua` | champs-safe-area.test.js, fluidite-safari.test.js, perf.test.js +8 |
-| 25 | `learn.js` | carte des mondes et cours en couches | `#/map` `#/lesson` | `notes` `read` `boss` `certs` | approfondir.test.js, faune-cartes.test.js, fluidite-safari.test.js +10 |
-| 26 | `quiz.js` | moteur de quiz (tous les modes) et résultats | `#/quiz` | `errors` `modDay` `apnee` `gestHint` `bestCombo` `boss` | scenarios.test.js, survol-tactile.test.js, e2e/boss-aventures.js |
+| 24 | `home.js` | premier lancement et accueil du jour | `#/welcome` `#/home` | `profile` `exams` `qod` `qodAns` `xp` `aqua` | champs-safe-area.test.js, fluidite-safari.test.js, perf.test.js +9 |
+| 25 | `learn.js` | carte des mondes et cours en couches | `#/map` `#/lesson` | `notes` `read` `boss` `certs` | approfondir.test.js, faune-cartes.test.js, fluidite-safari.test.js +11 |
+| 26 | `quiz.js` | moteur de quiz (tous les modes) et résultats | `#/quiz` | `errors` `modDay` `apnee` `gestHint` `bestCombo` `boss` | scenarios.test.js, survol-tactile.test.js, sync-fusion.test.js +1 |
 | 27 | `train.js` | entraînement et flashcards | `#/train` `#/flash` | `exams` `apnee` `boss` `doubt` `five` `cards` | scenarios.test.js, e2e/boss-aventures.js, e2e/demarrage-parcours.js |
 | 28 | `lab.js` | labo : simulateur, ordinateur, scénarios, tables, calculette | `#/lab` `#/pc` `#/scen` `#/tables` `#/sim` `#/calc` | `table` `scen` `pcBest` `pcRuns` `simOk` `simDay` | mode-simple.test.js, perf.test.js, scenarios.test.js +1 |
 | 29 | `profile.js` | profil, quêtes, club (duel, partage), réglages | `#/profile` `#/quests` `#/club` `#/settings` | `exams` `profile` `reports` `xp` `badges` `real` | mode-simple.test.js, onboarding-langue.test.js, scenarios.test.js +3 |
-| 30 | `aquarium.js` | aquarium personnel et antre des boss : L'aquarium grandit avec le niveau (bocal → océan), se décore à la main | `#/aquarium` `#/boss` | `aqua` `aquaCfg` `fedOn` `xp` `boss` | fluidite-safari.test.js, e2e/boss-aventures.js, e2e/demarrage-parcours.js +1 |
+| 30 | `aquarium.js` | aquarium personnel et antre des boss : L'aquarium grandit avec le niveau (bocal → océan), se décore à la main | `#/aquarium` `#/boss` | `aqua` `aquaCfg` `fedOn` `xp` `boss` | fluidite-safari.test.js, sync-fusion.test.js, e2e/boss-aventures.js +2 |
 | 31 | `aventures-outils.js` | aventures : outils communs (règles de chemin, phases, hasard reproductible) | `AA.storyKit` | `unlockAll` | sweep/overlap (balayage général) |
 | 32 | `aventures-mer-en-coupe.js` | aventures : la mer en coupe (SVG : plongeur, profil, décor des sites) |  |  | sweep/overlap (balayage général) |
 | 33 | `aventures.js` | mode aventure (moteur 2.14 « wahou ») : Liste des aventures (#/story), groupées par niveau, et lecture d'une | `#/story` · `AA.story` | `awx` `story` `profile` | stage.test.js, e2e/boss-aventures.js, e2e/cours-outils.js +1 |
@@ -128,9 +128,9 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 42 | `revisions-carnet.js` | Révisions espacées sur toutes les questions (S.qsrs) | `#/carnet` · `AA.srsCard` `AA.explainMe` `AA.net` `AA.netSheet` `AA.instr` `AA.instrChip` | `qsrs` | e2e/sauvegarde-revision.js |
 | 43 | `examens-fiches-oral.js` | Examens blancs par niveau : choix du niveau et du format, barème, | `#/examen` `#/fiches` · `AA.examReport` |  | e2e/sauvegarde-revision.js |
 | 44 | `briefing-defis-duels.js` | Briefing de palanquée simulé (choisir, ordonner, répondre, modèle). | `#/brief` `#/succ` `#/club` · `AA.weekCard` `AA.weekSection` | `profile` | mode-simple.test.js, scenarios.test.js, e2e/boss-aventures.js |
-| 45 | `tuteur.js` | le tuteur : « Cours lu » obligatoire : un quiz ne porte que sur des cours lus. | `#/home` `#/cours` `#/progres` `#/train` `#/lab` `#/moniteur` · `AA.stars` `AA.listify` |  | champs-safe-area.test.js, fluidite-safari.test.js, perf.test.js +9 |
+| 45 | `tuteur.js` | le tuteur : « Cours lu » obligatoire : un quiz ne porte que sur des cours lus. | `#/home` `#/cours` `#/progres` `#/train` `#/lab` `#/moniteur` · `AA.stars` `AA.listify` |  | champs-safe-area.test.js, fluidite-safari.test.js, perf.test.js +10 |
 | 46 | `recherche.js` | recherche repensée : Index : cours, passages (chaque intertitre), notions du tuteur, | `#/search` | `snippet2` `searches` `query` `build` `goTo` `parse` | raccourcis-nouveautes.test.js, scenarios.test.js, e2e/boss-aventures.js +1 |
-| 47 | `carte-gardiens-boss.js` | onglet Carte, jeux, gardiens et boss final | `#/gardien` `#/boss` `#/paires` `#/vraifaux` `#/jeux` |  | mode-simple.test.js, e2e/boss-aventures.js, e2e/cours-outils.js +2 |
+| 47 | `carte-gardiens-boss.js` | onglet Carte, jeux, gardiens et boss final | `#/gardien` `#/boss` `#/paires` `#/vraifaux` `#/jeux` |  | mode-simple.test.js, sync-fusion.test.js, e2e/boss-aventures.js +3 |
 | 48 | `bossfight.js` | combats de boss « jeu vidéo » : Le boss final de chaque niveau devient un vrai combat : | `AA.bossFx` | `boss` | sweep/overlap (balayage général) |
 | 49 | `serie-club.js` | la flamme (série) et le Club : Série : calendrier lu de gauche à droite (semaines du lundi au | `#/club` · `AA.hudSheet` |  | mode-simple.test.js, scenarios.test.js, e2e/boss-aventures.js |
 | 50 | `espace-jeux-visite.js` | espace Jeux et visite guidée : Aquarium, aventures, quêtes du jour, défis de la semaine et événements | `#/tour` |  | sweep/overlap (balayage général) |
@@ -355,13 +355,13 @@ Une clé va dans le fichier de son préfixe, en FR **et** EN, avec le même nom 
 | `en-ecrans-jeux.js` | textes de l'interface (en) · domaine « ecrans-jeux ». | `g29` `su` `br` `cl` `sim` `mist` `story` `ava` |
 | `en-jeux.js` | English texts that French keeps in the content files | `tu` `sx` `gm` `dir` `aw2` `aw` `cl2` `sr` |
 | `en-parcours.js` | textes de l'interface (en) · domaine « parcours ». | `path` `cur` `exm` `instr` `place` `cert` `map` `tables` |
-| `en-sauvegarde.js` | textes de l'interface (en) · domaine « sauvegarde ». | `bk` `nb` `rs` `net` `dr` `rec` |
+| `en-sauvegarde.js` | textes de l'interface (en) · domaine « sauvegarde ». | `bk` `nb` `rs` `net` `dr` `rec` `sy` |
 | `en.js` | interface texts in English : Same keys as locales/fr.js. | `set` `rep` `lg` `onb` `home` `train` `dv` `about` |
 | `fr-aquarium.js` | textes de l'interface (fr) · domaine « aquarium ». | `aq2` `aqua` `thumb` `aq3` |
 | `fr-cours.js` | textes de l'interface (fr) · domaine « cours ». | `ex` `an` `cx` `lesson` `mq` `dg` `calc` `st3` |
 | `fr-ecrans-jeux.js` | textes de l'interface (fr) · domaine « ecrans-jeux ». | `g29` `su` `br` `cl` `sim` `mist` `story` `ava` |
 | `fr-parcours.js` | textes de l'interface (fr) · domaine « parcours ». | `path` `cur` `exm` `instr` `place` `cert` `map` `tables` |
-| `fr-sauvegarde.js` | textes de l'interface (fr) · domaine « sauvegarde ». | `bk` `nb` `rs` `net` `dr` `rec` |
+| `fr-sauvegarde.js` | textes de l'interface (fr) · domaine « sauvegarde ». | `bk` `nb` `rs` `net` `dr` `rec` `sy` |
 | `fr.js` | textes de l'interface en français : Pour traduire : copie ce fichier en locales/<code>.js, change | `set` `rep` `lg` `onb` `home` `train` `dv` `about` |
 
 ## Tests (`tests/`)
