@@ -6,6 +6,7 @@ AA.i18n.add("en", {
  "map.done": "{n}/{tot} topics starred",
   "map.next": "Next step",
  "map.stale": "To review",
+ "map.step": "Step {n}/{t}",
  "map.locked": "Locked",
   "map.soonT": "Coming soon to the app",
   "map.soonS": "This world will arrive with the next part of your journey. Your current progress will be kept.",

@@ -6,6 +6,7 @@ AA.i18n.add("fr", {
  "map.done": "{n}/{tot} thèmes étoilés",
   "map.next": "Prochaine étape",
  "map.stale": "À réviser",
+ "map.step": "Étape {n}/{t}",
  "map.locked": "Verrouillé",
   "map.soonT": "Bientôt dans l’appli",
   "map.soonS": "Ce monde arrivera avec la suite de ton parcours. Ta progression actuelle sera conservée.",

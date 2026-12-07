@@ -54,7 +54,21 @@
   AA.exos = AA.exos || {};
   AA.exos.mark = (k, w) => { const r = apRun(), key = k + ":" + w; r[key] = (r[key] || 0) + 1; AA.store && AA.store.save && AA.store.save(); };
 
+  /* Réparation unique (2.66.1) : des étapes d'apnée verrouillées ont été marquées « Fait » par un simple clic. On retire la marque
+     uniquement s'il n'y a aucune trace d'activité sur les cours liés (aucune question vue, ratée ni étoile). Rien d'autre n'est touché. */
+  const fixApx = () => {
+    const x = S(); if (!x || x.apxFix1) return 0; let n = 0; const r = apRun();
+    Object.keys(r).forEach(key => {
+      const [k, wid] = key.split(":"), d = AP[k]; if (!d) return;
+      const mids = d.mods.filter(m => C.byId[m]);
+      const trace = mids.some(m => (AA.game && AA.game.stars ? AA.game.stars(m) >= 1 : false) || (x.read[m] && (x.read[m].e || x.read[m].a)) || (C.questions || []).some(q => q.m === m && ((x.seen || {})[q.id] !== undefined || (x.errors || {})[q.id])));
+      if (!trace) { delete r[key]; n++; }
+    });
+    x.apxFix1 = 1; if (n && AA.store && AA.store.save) AA.store.save(); return n;
+  };
+  AA.exos = AA.exos || {}; AA.exos.fixApx = fixApx;
   const of = wid => {
+    try { fixApx(); } catch (e) { console.error(e); }
     const out = [];
     CAT.forEach(c => {
       if (!(wid in c.w) || (c.on && !c.on(wid))) return;
@@ -63,11 +77,18 @@
       const read = !mod || !AA.tutor || AA.tutor.isRead(mid);
       const st = sv.done ? "done" : !read ? "lock" : sv.doing ? "doing" : "todo";
       const sub = st === "lock" ? t("ex.after", { c: u.esc(mod.title) }) : st === "done" ? t("ex.done." + c.k, sv.vars) : t("ex.sub." + c.k, sv.vars) + (mod ? " · " + t("ex.with", { c: u.esc(mod.title) }) : "");
-      out.push({ k: "exo", id: c.k, opt: true, st, icon: c.ic, href: c.href(wid), eyebrow: t("ex.eyebrow"), title: t("ex.t." + c.k), short: t("ex.s." + c.k), sub });
+      out.push({ k: "exo", id: c.k, opt: true, st, need: st === "lock" ? mid : "", icon: c.ic, href: c.href(wid), eyebrow: t("ex.eyebrow"), title: t("ex.t." + c.k), short: t("ex.s." + c.k), sub });
     });
     return out;
   };
   AA.exos = Object.assign(AA.exos || {}, { of });
+  /* Une étape verrouillée n'ouvre JAMAIS son écran : elle dit seulement quel cours lire d'abord (aucune écriture dans la sauvegarde). */
+  const lockedBy = k => { const c = CAT.find(x => x.k === k); return c ? Object.values(c.w).find(m => m && C.byId[m] && AA.tutor && !AA.tutor.isRead(m)) || null : null; };
+  AA.exos.locked = lockedBy;
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[data-need]"); if (!a || !a.dataset.need) return;
+    e.preventDefault(); e.stopPropagation(); if (AA.tutor && AA.tutor.needRead) AA.tutor.needRead(a.dataset.need);
+  }, true);
 
   /* Exercice spécial d'apnée : série tirée des cours du niveau. */
   AA.view("apx", {
@@ -75,6 +96,7 @@
     render(el, [k, wid]) {
       const d = AP[k], w = C.worldById[wid], qs = d && w ? apQs(k, wid) : [];
       if (!d || !w || qs.length < 4) { AA.router.go("parcours"); return; }
+      const need = d.w[wid]; if (need && C.byId[need] && AA.tutor && !AA.tutor.isRead(need)) { AA.router.go("parcours", undefined, true); setTimeout(() => AA.tutor.needRead(need), 60); return; }
       AA.exos.mark(k, wid);
       Q.start("drill", u.shuffle(qs.slice()).slice(0, 10), { title: t("ex.t." + k) + " · " + w.short, back: "parcours" });
     }

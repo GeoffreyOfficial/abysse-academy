@@ -41,7 +41,7 @@
   AA.etapes = { of };
 
   /* ---------- Liste : les trois étapes à la suite des cours ---------- */
-  const listItems = steps => steps.map(x => `<li class="tu-step et-step et-${x.k} es-${x.st}${x.opt ? " et-opt" : ""}" data-etape="${x.k}"${x.id ? ` data-exo="${x.id}"` : ""}><a class="tu-step-a" href="${x.href}"><span class="tu-num">${AA.icon(x.st === "lock" ? "lock" : x.icon)}</span>
+  const listItems = steps => steps.map(x => `<li class="tu-step et-step et-${x.k} es-${x.st}${x.opt ? " et-opt" : ""}" data-etape="${x.k}"${x.id ? ` data-exo="${x.id}"` : ""}><a class="tu-step-a" href="${x.href}"${x.need ? ` data-need="${x.need}"` : ""}><span class="tu-num">${AA.icon(x.st === "lock" ? "lock" : x.icon)}</span>
     <span class="grow tu-step-b"><b>${x.title}</b><span class="xs muted">${x.sub}</span><span class="tu-step-c"><span class="chip et-chip es-${x.st}">${stLabel(x)}</span>${x.opt ? `<span class="chip et-chip et-opt-chip">${t("ex.opt")}</span>` : ""}</span></span>${AA.icon("next")}</a></li>`).join("");
   const wrapList = () => {
     const v = V.cours; if (!v) return; const r = v.render;
@@ -66,27 +66,29 @@
   const spot = (x, depth) => `<div class="spot et-spot${x.k === "quest" ? " questspot" : ""}" data-etape="${x.k}" data-depth="${depth}"><a class="node et-node ${x.k === "quest" ? "quest" : "examn"} ${x.st === "done" ? "done" : x.st === "lock" ? "lock" : "cur"}" href="${x.href}" aria-label="${x.title} · ${stLabel(x)}">${AA.icon(x.st === "lock" ? "lock" : x.icon)}</a>
     <div class="info"><small>${x.eyebrow}</small><b>${x.title}</b><span class="et-sub">${x.sub}</span><span class="chip xs et-chip es-${x.st}">${stLabel(x)}</span></div></div>`;
   /* Étape facultative : petit nœud discret, titre court, une seule pastille. Le détail est dans l'aria-label et dans la Liste. */
-  const mini = (x, depth) => `<div class="spot et-spot et-mini" data-etape="exo" data-exo="${x.id}" data-depth="${depth}"><a class="node et-node sm examn ${x.st === "done" ? "done" : x.st === "lock" ? "lock" : "cur"}" href="${x.href}" aria-label="${x.title} · ${t("ex.opt")} · ${stLabel(x)}" title="${x.title}">${AA.icon(x.st === "lock" ? "lock" : x.icon)}</a>
+  const mini = (x, depth) => `<div class="spot et-spot et-mini" data-etape="exo" data-exo="${x.id}" data-depth="${depth}"><a class="node et-node sm examn ${x.st === "done" ? "done" : x.st === "lock" ? "lock" : "cur"}" href="${x.href}"${x.need ? ` data-need="${x.need}"` : ""} aria-label="${x.title} · ${t("ex.opt")} · ${stLabel(x)}" title="${x.title}">${AA.icon(x.st === "lock" ? "lock" : x.icon)}</a>
     <div class="info"><b>${x.short}</b><span class="chip xs et-chip es-${x.st}">${stLabel(x)}</span></div></div>`;
   /* Profondeur : plafonnée à ce que le niveau permet, jamais décroissante, seulement pour les cours qui ont une profondeur propre. */
   const DMAX = { decouverte: 6, n1: 20, n2: 40, nitrox: 50, n3: 60, n4: 60, e1: 20, e2: 20 };
   const num = txt => { const n = String(txt || "").replace("−", "-").match(/-?\d+/); return n && /m\s*$/.test(String(txt).trim()) ? Math.abs(+n[0]) : null; };
+  /* Petit texte au-dessus de chaque bulle (2.66.1) : une seule règle, partout (tous mondes, apnée comprise, FR et EN) :
+     « Étape k/N » = rang du cours dans le niveau. Les profondeurs d'origine (−6 m, « Récif 3 »…) ne s'affichent plus : elles
+     variaient d'un cours à l'autre, parfois absentes. La profondeur reste dans le décor (data-depth, plongeur). */
   const fixDepth = (el, wid) => {
-    const cap = DMAX[wid] || 60; let run = 0, lab = "";
-    u.$$(".spot", el).forEach(sp => {
-      const m = C.byId[(u.$(".node[data-id]", sp) || {}).dataset ? (u.$(".node[data-id]", sp) || {}).dataset.id : ""], small = u.$(".info small", sp);
-      const own = sp.classList.contains("bossspot") ? num(sp.dataset.label) : m ? num(m.depth) : null;
-      const isE = sp.classList.contains("et-spot");
-      if (own != null && !isE) {
-        const d = Math.min(own, cap);
-        if (d >= run) { run = d; lab = "−" + d + " m"; if (small) small.textContent = lab; sp.dataset.label = lab; }
-        else { if (small) small.remove(); sp.dataset.label = lab; }
-        sp.dataset.depth = run;
-      } else { if (isE && small) small.remove(); if (isE || m || sp.classList.contains("bossspot")) { sp.dataset.depth = run; if (isE || own != null) sp.dataset.label = lab; } }
+    const cap = DMAX[wid] || 60; let run = 0; const spots = u.$$(".spot", el), mods = spots.filter(sp => u.$(".node[data-id]", sp)), N = mods.length;
+    spots.forEach(sp => {
+      const nd = u.$(".node[data-id]", sp), m = nd ? C.byId[nd.dataset.id] : null, isE = sp.classList.contains("et-spot"), isB = sp.classList.contains("bossspot");
+      const own = isB ? num(sp.dataset.label) : m ? num(m.depth) : null;
+      if (own != null && !isE) run = Math.max(run, Math.min(own, cap));
+      if (isE || m || isB) sp.dataset.depth = run;
+      const info = u.$(".info", sp); if (!info) return;
+      let small = u.$("small", info);
+      if (isE) { if (small) small.hidden = true; return; }
+      if (m) { if (!small) { small = document.createElement("small"); info.insertBefore(small, info.firstChild); } small.hidden = false; small.textContent = t("map.step", { n: mods.indexOf(sp) + 1, t: N }); }
     });
   };
   const alternate = el => u.$$(".spot:not(.bossspot)", el).forEach((sp, i) => sp.classList.toggle("r", i % 2 === 1));
-  const row = x => `<a class="ml-row et-row es-${x.st}" data-etape="${x.k}" href="${x.href}"><span class="ml-ic">${AA.icon(x.st === "lock" ? "lock" : x.icon)}</span><span class="grow"><b>${x.title}</b><span class="xs muted">${x.sub}</span></span><span class="chip xs et-chip es-${x.st}">${stLabel(x)}</span></a>`;
+  const row = x => `<a class="ml-row et-row es-${x.st}" data-etape="${x.k}" href="${x.href}"${x.need ? ` data-need="${x.need}"` : ""}><span class="ml-ic">${AA.icon(x.st === "lock" ? "lock" : x.icon)}</span><span class="grow"><b>${x.title}</b><span class="xs muted">${x.sub}</span></span><span class="chip xs et-chip es-${x.st}">${stLabel(x)}</span></a>`;
   const wrapMap = () => {
     const v = V.map; if (!v) return; const r = v.render;
     v.render = function (el, args) {

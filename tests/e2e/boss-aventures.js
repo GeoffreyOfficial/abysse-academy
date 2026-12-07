@@ -642,6 +642,22 @@ module.exports = E => {
           ok(sm.length > 0 && sm.length < nExo && !sm.includes("sim") && !sm.includes("pc"), "mode Simple : seulement l’essentiel · " + sm.join(","));
           await p.evaluate(() => { AA.S.profile.uiMode = "full"; });
           await p.goto(URL + "#/procsw/n2"); await p.waitForFunction(() => AA.router.name === "quiz", null, { timeout: 5000 }).then(() => ok(true, "procédures du niveau : la série démarre depuis le parcours"), () => ok(false, "procédures du niveau : la série ne démarre pas"));
+          /* 2.66.1 : une étape verrouillée ne marque jamais « Fait », n'ouvre rien et ne vide pas le parcours ; les faux « Fait » sans trace sont retirés. */
+          await p.evaluate(async () => { AA.univers.add("apnee"); AA.univers.use("apnee"); await new Promise(r => setTimeout(r, 300)); });
+          await p.evaluate(() => { const S = AA.S; delete S.read["ap-binome"]; delete S.read["ap-signes"]; S.apxo = { "apxBinome:ap-a1": 1, "apxSigne:ap-init": 1, "apxHypo:ap-a2": 1 }; delete S.apxFix1; S.read["ap-hypo"] = { e: AA.u.today() }; (AA.content.questions.find(q => q.m === "ap-hypo") || {}).id && (S.seen = S.seen || {}, S.seen[AA.content.questions.find(q => q.m === "ap-hypo").id] = 1); });
+          const fx1 = await p.evaluate(() => { const n = AA.exos.fixApx(), r = AA.S.apxo; return { n, bin: r["apxBinome:ap-a1"], sig: r["apxSigne:ap-init"], hyp: r["apxHypo:ap-a2"], st: AA.exos.of("ap-a1").find(x => x.id === "apxBinome") }; });
+          ok(fx1.n === 2 && !fx1.bin && !fx1.sig && fx1.hyp === 1 && fx1.st && fx1.st.st === "lock" && fx1.st.need === "ap-binome", "réparation : faux « Fait » sans trace retirés, vraie activité gardée, étape verrouillée · " + JSON.stringify(fx1));
+          await p.goto(URL + "#/cours/n2"); await p.waitForTimeout(300);
+          await p.goto(URL + "#/apx/apxBinome/ap-a1"); await p.waitForTimeout(500);
+          const lk = await p.evaluate(() => ({ h: location.hash, apxo: JSON.stringify(AA.S.apxo), sheet: !!document.querySelector(".sheet"), name: AA.router.name }));
+          ok(!/apxBinome:ap-a1/.test(lk.apxo) && lk.name !== "quiz" && lk.name !== "apx", "étape verrouillée : l'adresse directe ne marque rien et ne lance rien · " + JSON.stringify(lk));
+          await p.evaluate(() => { document.body.insertAdjacentHTML("beforeend", '<a id="lkx" data-need="ap-binome" href="#/apx/apxBinome/ap-a1">x</a>'); }); await p.evaluate(() => document.getElementById("lkx").click()); await p.waitForTimeout(300);
+          ok(await p.evaluate(() => !!document.querySelector(".sheet") && !/apxBinome:ap-a1/.test(JSON.stringify(AA.S.apxo)) && !/apx/.test(location.hash)), "clic sur étape verrouillée : modale « lis le cours », rien ne change");
+          await p.evaluate(async () => { AA.univers.use("bouteille"); await new Promise(r => setTimeout(r, 300)); });
+          /* 2.66.1 : petit texte au-dessus des bulles = « Étape k/N », une règle unique pour tous les cours du niveau (jamais vide, jamais une profondeur au hasard). */
+          await p.goto(URL + "#/map/n2"); await p.waitForSelector(".spot .node[data-id]"); await p.waitForTimeout(300);
+          const lb = await p.evaluate(() => [...document.querySelectorAll(".spot:has(.node[data-id])")].map(sp => { const s = sp.querySelector(".info small"); return s && !s.hidden ? s.textContent : ""; }));
+          ok(lb.length >= 8 && lb.every((x, i) => x === "Étape " + (i + 1) + "/" + lb.length), "carte : chaque bulle de cours porte « Étape k/N » · " + lb.join(" | "));
         }
         await p.goto(URL + "#/progres"); ok(await p.waitForSelector(".tu-mod .tu-nrow", { state: "attached", timeout: 5000 }).then(() => true, () => false), "écran Progrès : maîtrise notion par notion");
         /* Avatar */
