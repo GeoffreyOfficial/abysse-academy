@@ -73,7 +73,7 @@ AA.content.trans("environnement", {
 <li>Moor to a buoy rather than anchoring.</li>
 </ul>
 <div class="callout check"><span class="eyebrow">For you</span>Protected species depend on the region. If you dive in the Atlantic, the Channel or the tropics, ask your club for the local list.</div>
-<h3>Wildlife and plants in pictures</h3><div data-diagram="faune-med"></div><h3>Reading the weather before diving</h3>
+<h3>Reading the weather before diving</h3>
       <p>Wind makes the sea: the harder and longer it blows, the bigger the waves. You look at the wind force (<b>Beaufort</b> scale), the <b>swell</b> (waves from far away, in metres and period), the orientation of the site relative to the wind, and the forecast change during the outing. The DP decides.</p>
       <figure data-diagram="beaufort"></figure>
       <p class="small muted">General guide: a site sheltered from the wind is often divable at force 4 or 5, an exposed one is not.</p>{{situ:n2-environnement}}`,

@@ -138,10 +138,40 @@
         ["nacre", "Grande nacre", "Noble pen shell", "Grand coquillage planté dans le sable ou l’herbier.", "A large shell standing in the sand or seagrass.", "Protégée", "Protected", "ok"],
         ["vive", "Vive", "Weever", "Enfouie dans le sable : épines venimeuses sur le dos. On la trempe dans l’eau très chaude, puis on consulte.", "Buried in the sand: venomous dorsal spines. Soak in very hot water, then see a doctor.", "Venimeuse", "Venomous", "warn"]
       ];
+      const more = [
+        ["gorgone-jaune", "Gorgone jaune", "Yellow gorgonian", "Plus petite et plus souple que la pourpre, aussi fragile.", "Smaller and more flexible than the purple one, just as fragile.", "Fragile", "Fragile", "warn"],
+        ["corail", "Corail rouge", "Red coral", "Petites branches rouges dans l’ombre des grottes. Croissance très lente.", "Small red branches in the shade of caves. Very slow growth.", "Récolte réglementée", "Harvest regulated", "ok"],
+        ["parazoanthus", "Anémone encroûtante jaune", "Yellow encrusting anemone", "Tapis de petits polypes jaunes sur les parois à l’ombre.", "A carpet of small yellow polyps on shaded walls.", "Fragile", "Fragile", "warn"],
+        ["datte", "Datte de mer", "Date mussel", "Coquillage qui creuse la roche. Sa récolte détruit les fonds.", "A shellfish that bores into rock. Harvesting it destroys the seabed.", "Interdite à la pêche", "Fishing banned", "ok"],
+        ["corb", "Corb", "Brown meagre", "Poisson brun doré qui se cache dans les failles.", "A golden-brown fish that hides in crevices.", "Protégé en France", "Protected in France", "ok"],
+        ["tortue", "Tortue caouanne", "Loggerhead turtle", "La tortue marine la plus fréquente en Méditerranée.", "The most common sea turtle in the Mediterranean.", "Protégée", "Protected", "ok"],
+        ["dauphin", "Grand dauphin", "Bottlenose dolphin", "Mammifère marin : on ne cherche ni à le toucher ni à le suivre.", "A marine mammal: do not try to touch or follow it.", "Protégé", "Protected", "ok"],
+        ["chapon", "Chapon", "Large red scorpionfish", "La plus grande des rascasses, rouge, souvent plus profond.", "The largest scorpionfish, red, often deeper.", "Épines venimeuses", "Venomous spines", "warn"],
+        ["pastenague", "Pastenague", "Common stingray", "Raie posée sur le sable, aiguillon venimeux sur la queue.", "A ray resting on the sand, with a venomous barb on its tail.", "Ne pas la coincer", "Do not corner it", "warn"],
+        ["oursin", "Oursin violet", "Purple sea urchin", "Sur les rochers peu profonds. Ses piquants cassent dans la peau.", "On shallow rocks. Its spines break off in the skin.", "Piquants", "Spines", "warn"],
+        ["oursin-noir", "Oursin noir", "Black sea urchin", "Noir et brillant, sur les roches battues près de la surface.", "Black and shiny, on wave-beaten rocks near the surface.", "Piquants", "Spines", "warn"],
+        ["anemone", "Anémone verte", "Snakelocks anemone", "Tentacules verts aux pointes violettes, urticants.", "Green tentacles with purple tips, which sting.", "Urticante", "Stings", "warn"],
+        ["congre", "Congre", "Conger eel", "Grand poisson gris sans écailles des épaves et des failles. Sort la nuit.", "A large grey scaleless fish of wrecks and crevices. Comes out at night.", "", "", ""],
+        ["seiche", "Seiche", "Common cuttlefish", "Change de couleur. Pond ses œufs noirs dans les herbiers au printemps.", "Changes colour. Lays black eggs in seagrass in spring.", "", "", ""],
+        ["langouste", "Langouste", "European spiny lobster", "Longues antennes, cachée dans les failles le jour.", "Long antennae, hidden in crevices by day.", "", "", ""],
+        ["araignee", "Araignée de mer", "Spiny spider crab", "Gros crabe aux longues pattes, camouflé sous les algues.", "A large long-legged crab, camouflaged with algae.", "", "", ""],
+        ["etoile", "Étoile de mer rouge", "Red sea star", "Rouge vif sur les fonds rocheux et les herbiers. On la laisse sur place.", "Bright red on rocky bottoms and seagrass. Leave it where it is.", "", "", ""],
+        ["flabelline", "Flabelline", "Flabellina", "Petite limace de mer violette qui se nourrit d’hydraires.", "A small purple sea slug that feeds on hydroids.", "", "", ""],
+        ["castagnole", "Castagnole", "Mediterranean chromis", "Petit poisson brun-noir en bancs devant les tombants.", "A small dark-brown fish in schools in front of drop-offs.", "", "", ""],
+        ["sar", "Sar commun", "White seabream", "Poisson argenté à bandes sombres, en bancs autour des roches.", "A silvery fish with dark bands, in schools around rocks.", "", "", ""],
+        ["saupe", "Saupe", "Salema porgy", "Bancs de poissons rayés de jaune qui broutent les herbiers.", "Schools of yellow-striped fish grazing on seagrass.", "", "", ""],
+        ["denti", "Denti", "Common dentex", "Prédateur argenté du large, en pleine eau le long des tombants.", "A silvery open-water predator along drop-offs.", "", "", ""],
+        ["barracuda", "Barracuda", "Yellowmouth barracuda", "En bancs immobiles en pleine eau. Impressionnant, sans danger.", "In still schools in open water. Impressive but harmless.", "", "", ""],
+        ["laminaire", "Laminaire", "Oarweed", "Grande algue brune de Manche et d’Atlantique, abri des poissons.", "A large brown alga of the Channel and Atlantic, shelter for fish.", "", "", ""]
+      ];
+      const GRP = { prot: ["Protégées ou fragiles : on n’y touche pas", "Protected or fragile: do not touch"], pique: ["Piquent, mordent ou brûlent : on ne touche pas", "Sting, bite or burn: do not touch"], obs: ["À observer", "To observe"] };
+      const grpOf = { posidonie: "prot", gorgone: "prot", nacre: "prot", merou: "prot", hippocampe: "prot", "gorgone-jaune": "prot", corail: "prot", parazoanthus: "prot", datte: "prot", corb: "prot", tortue: "prot", dauphin: "prot", rascasse: "pique", vive: "pique", pelagie: "pique", murene: "pique", torpille: "pique", chapon: "pique", pastenague: "pique", oursin: "pique", "oursin-noir": "pique", anemone: "pique" };
+      const all = sp.concat(more);
       const img = id => { const s = AA.faune && AA.faune.byId && AA.faune.byId(id); const src = s ? AA.faune.src(s) : "assets/faune/" + id + ".webp"; return `<img class="fa-ph" src="${src}" alt="" width="4" height="3" loading="lazy" decoding="async">`; };
-      return `<figure class="diagram tu-art"><div class="fa-grid">
-        ${sp.map(([id, nf, ne, tf, te, gf, ge, k]) => `<div class="fa-card" data-fauc="${id}" data-ctx="" role="button" tabindex="0">${img(id)}<h4 class="fa-n">${esc(L(nf, ne))}</h4><span>${esc(L(tf, te))}</span>${gf ? `<em class="chip xs ${k}">${esc(L(gf, ge))}</em>` : ""}</div>`).join("")}
-      </div><figcaption>${L("Quelques rencontres en Méditerranée. On regarde, on ne touche pas, on ne nourrit pas : on reste stable au-dessus du fond.", "A few encounters in the Mediterranean. Look, do not touch, do not feed: stay stable above the bottom.")} <span class="fa-cr">${L("Photos iNaturalist (licences Creative Commons), auteurs dans À propos.", "Photos from iNaturalist (Creative Commons licences), authors listed in About.")}</span></figcaption></figure>`;
+      const sci = id => { const x = AA.faune && AA.faune.byId && AA.faune.byId(id); return x && x.sci ? `<i class="fa-s">${esc(x.sci)}</i>` : ""; };
+      const cardH = ([id, nf, ne, tf, te, gf, ge, k]) => `<div class="fa-card" data-fauc="${id}" data-ctx="" role="button" tabindex="0">${img(id)}<h4 class="fa-n">${esc(L(nf, ne))}</h4>${sci(id)}<span>${esc(L(tf, te))}</span>${gf ? `<em class="chip xs ${k}">${esc(L(gf, ge))}</em>` : ""}</div>`;
+      return `<figure class="diagram tu-art">${["prot", "pique", "obs"].map(g => { const r = all.filter(x => (grpOf[x[0]] || "obs") === g); return `<h4 class="fa-grp">${esc(L(GRP[g][0], GRP[g][1]))} <span>${r.length}</span></h4><div class="fa-grid">${r.map(cardH).join("")}`; }).join("</div>")}
+      </div><figcaption>${L("Les rencontres les plus courantes en Méditerranée. On regarde, on ne touche pas, on ne nourrit pas : on reste stable au-dessus du fond.", "The most common encounters in the Mediterranean. Look, do not touch, do not feed: stay stable above the bottom.")} <span class="fa-cr">${L("Photos iNaturalist (licences Creative Commons), auteurs dans À propos.", "Photos from iNaturalist (Creative Commons licences), authors listed in About.")}</span></figcaption></figure>`;
     }
   });
   /* Texte sur plusieurs lignes dans un SVG. */
