@@ -163,7 +163,7 @@
           try { await AA.store.snapshot("reset"); } catch (e) {}
           if (AA.fx) AA.fx.toast(AA.t("rs.remoteT"), AA.t("rs.remoteS"), "refresh");
         }
-        if (remote) { try { await AA.store.snapshot("sync"); } catch (e) {} AA.S = AA.store.merge(AA.S, remote); AA.S.profile.onboarded = sy.onbAfter(wasOnb, remote, adopt); AA.store.save(true, true);
+        if (remote) { try { await AA.store.snapshot("sync"); } catch (e) {} AA.S = AA.store.merge(AA.S, remote); try { AA.v19 && AA.v19.resetTotals && AA.v19.resetTotals(); } catch (e) {} AA.S.profile.onboarded = sy.onbAfter(wasOnb, remote, adopt); AA.store.save(true, true);
           if ((remote.xp || 0) > (AA.S.xp || 0)) { try { await keepRemote(remote); } catch (e) {} } }
         try { await push(); } catch (e) { if (!/404/.test(e.message)) throw e; st.fileId = ""; ls.set(st); await push(); }
         st.last = Date.now(); st.err = ""; ls.set(st);

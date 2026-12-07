@@ -109,7 +109,21 @@
     try {
       const x = (a && a.v19) || {}, y = (b && b.v19) || {}, z = Object.assign({}, x, y);
       ["brief", "succ", "weeks", "events", "rduel"].forEach(k => (z[k] = Math.max(x[k] || 0, y[k] || 0)));
-      z.ev = Object.assign({}, x.ev || {}, y.ev || {});
+      /* 2.69.x : événements et défis de la semaine fusionnés un par un. Avant, la copie « b » (Drive) écrasait
+         l'autre : un « réclamé » perdu → l'XP recréditée à chaque rafraîchissement. Maintenant « réclamé » ne se perd jamais. */
+      const mx = (p, q) => { const o = Object.assign({}, p || {}); Object.entries(q || {}).forEach(([k, v]) => { o[k] = Math.max(o[k] || 0, v || 0); }); return o; };
+      const gotU = (p, q) => { const o = Object.assign({}, p || {}); Object.entries(q || {}).forEach(([k, v]) => { if (v && (!o[k] || String(v) < String(o[k]))) o[k] = v; }); return o; };
+      z.ev = {};
+      new Set(Object.keys(x.ev || {}).concat(Object.keys(y.ev || {}))).forEach(k => {
+        const p = (x.ev || {})[k] || {}, q = (y.ev || {})[k] || {};
+        z.ev[k] = Object.assign({}, p, q, { c: mx(p.c, q.c), got: p.got || q.got || 0 });
+        if (p.got && q.got) z.ev[k].got = String(p.got) < String(q.got) ? p.got : q.got;
+      });
+      const wa = x.week, wb = y.week;
+      if (wa && wb) {
+        if (wa.id === wb.id) z.week = Object.assign({}, wa, wb, { c: mx(wa.c, wb.c), got: gotU(wa.got, wb.got) });
+        else z.week = String(wa.id) > String(wb.id) ? wa : wb;
+      } else z.week = wa || wb;
       z.club = { name: (y.club || {}).name || (x.club || {}).name || "", members: Object.assign({}, (x.club || {}).members || {}) };
       Object.entries((y.club || {}).members || {}).forEach(([id, m]) => { const o = z.club.members[id]; if (!o || (m.t || 0) >= (o.t || 0)) z.club.members[id] = m; });
       const all = (x.duels || []).concat(y.duels || []), seen = {};
@@ -158,11 +172,16 @@
     const out = [], v = st();
     V.events().forEach(ev => {
       const s = evState(ev), [p, n] = V.evProgress(ev);
-      if (!s.got && p >= n) { s.got = u.today(); v.events++; giveXp(ev.xp); out.push({ t: ev.title, xp: ev.xp }); }
+      const cl = (S().claimed = S().claimed && typeof S().claimed === "object" ? S().claimed : {}), k = "ev:" + evKey(ev);
+      if (cl[k]) s.got = s.got || cl[k];
+      else if (!s.got && p >= n) { s.got = cl[k] = u.today(); v.events++; giveXp(ev.xp); out.push({ t: ev.title, xp: ev.xp }); }
     });
     const w = V.week(), chs = V.weekChallenges();
-    chs.forEach(ch => { if (!w.got[ch.id] && V.weekVal(ch) >= ch.n) { w.got[ch.id] = u.today(); giveXp(50); out.push({ t: ch.t, xp: 50 }); } });
-    if (chs.length && !w.got.all && chs.every(c => V.weekVal(c) >= c.n)) { w.got.all = u.today(); v.weeks++; giveXp(100); out.push({ t: t("wk.allDone"), xp: 100 }); }
+    /* Clé unique par récompense dans S.claimed (réunie par la fusion, jamais écrasée) : même si w.got est perdu, pas de second crédit. */
+    const cl = (S().claimed = S().claimed && typeof S().claimed === "object" ? S().claimed : {}), kk = id => "wk:" + w.id + ":" + id;
+    chs.forEach(ch => { if (cl[kk(ch.id)]) w.got[ch.id] = w.got[ch.id] || cl[kk(ch.id)]; else if (!w.got[ch.id] && V.weekVal(ch) >= ch.n) { w.got[ch.id] = cl[kk(ch.id)] = u.today(); giveXp(50); out.push({ t: ch.t, xp: 50 }); } });
+    if (cl[kk("all")]) w.got.all = w.got.all || cl[kk("all")];
+    else if (chs.length && !w.got.all && chs.every(c => V.weekVal(c) >= c.n)) { w.got.all = cl[kk("all")] = u.today(); v.weeks++; giveXp(100); out.push({ t: t("wk.allDone"), xp: 100 }); }
     return out;
   };
   document.addEventListener("click", e => {
@@ -546,7 +565,7 @@
     let o; try { o = JSON.parse(e.newValue); } catch (x) { return; }
     if (!o || typeof o !== "object" || !o.profile) return;
     if (!o.profile.onboarded && !o.xp && AA.S.profile.onboarded) { location.reload(); return; }
-    try { const m = AA.store.merge(AA.S, o); if (m && m.profile) AA.S = m; } catch (x) { return; }
+    try { const m = AA.store.merge(AA.S, o); if (m && m.profile) { AA.S = m; V.resetTotals(); } } catch (x) { return; }
     clearTimeout(syncTm);
     syncTm = setTimeout(() => {
       try { AA.ui.applyTheme(); AA.a11y.apply(); } catch (x) {}
