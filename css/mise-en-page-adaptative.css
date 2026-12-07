@@ -75,7 +75,7 @@ html[data-vt="tab"]::view-transition-old(root){animation-name:vtFadeOut} html[da
 /* ---------- Mode daltonien : bleu / orange ---------- */
 :root[data-aa-cvd]{--ok:#459FFF;--ok-soft:rgba(69,159,255,.16);--bad:#FF9F1C;--bad-soft:rgba(255,159,28,.18)}
 /* Thèmes clairs : bleu et orange foncés, lisibles sur fond clair (contraste 4,5:1, tests/contrast.test.js). */
-[data-aa-theme="lagon"][data-aa-cvd],[data-aa-theme="nacre"][data-aa-cvd]{--ok:#0A64C2;--ok-soft:rgba(10,100,194,.1);--bad:#995200;--bad-soft:rgba(153,82,0,.1)}
+[data-aa-theme="lagon"][data-aa-cvd],[data-aa-theme="nacre"][data-aa-cvd],[data-aa-theme="recif"][data-aa-cvd],[data-aa-theme="aube"][data-aa-cvd],[data-aa-theme="kelp"][data-aa-cvd]{--ok:#0A64C2;--ok-soft:rgba(10,100,194,.1);--bad:#995200;--bad-soft:rgba(153,82,0,.1)}
 [data-aa-cvd] .choice.wrong{background-image:repeating-linear-gradient(135deg,transparent 0 8px,rgba(255,159,28,.10) 8px 12px)}
 .cvd-demo{display:flex;gap:8px;margin:6px 0 4px} .chip.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
 

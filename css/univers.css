@@ -9,6 +9,10 @@
 [data-aa-univers="apnee"][data-aa-theme="minuit"]{--primary:#9BBBFF;--primary-ink:#06121A;--primary-soft:rgba(155,187,255,.14)}
 [data-aa-univers="apnee"][data-aa-theme="contraste"]{--primary:#7FB5FF;--primary-ink:#000;--primary-soft:rgba(127,181,255,.2)}
 [data-aa-univers="apnee"][data-aa-theme="lagon"]{--primary:#1A55C7;--primary-ink:#fff;--primary-soft:rgba(26,85,199,.1);--glow:0 0 20px rgba(26,85,199,.16)}
+[data-aa-univers="apnee"][data-aa-theme="biolum"]{--primary:#8FB8FF;--primary-ink:#06203F;--primary-soft:rgba(143,184,255,.15)}
+[data-aa-univers="apnee"][data-aa-theme="epave"]{--primary:#8DBBFF;--primary-ink:#06203F;--primary-soft:rgba(141,187,255,.15)}
+[data-aa-univers="apnee"][data-aa-theme="crepuscule"]{--primary:#8DBBFF;--primary-ink:#06203F;--primary-soft:rgba(141,187,255,.15)}
+[data-aa-univers="apnee"][data-aa-theme="recif"],[data-aa-univers="apnee"][data-aa-theme="aube"],[data-aa-univers="apnee"][data-aa-theme="kelp"]{--primary:#1A4FB8;--primary-ink:#fff;--primary-soft:rgba(26,79,184,.1)}
 [data-aa-univers="apnee"][data-aa-theme="nacre"]{--primary:#234FA0;--primary-ink:#fff;--primary-soft:rgba(35,79,160,.1)}
 
 /* ---------- En-tête : icône de la discipline en cours + menu ---------- */

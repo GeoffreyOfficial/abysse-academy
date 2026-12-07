@@ -34,6 +34,12 @@ AA.i18n.add("en", {
  "theme.lagon": "Lagoon",
  "theme.corail": "Coral",
  "theme.contraste": "High contrast",
+ "theme.recif": "Reef",
+ "theme.aube": "Dawn",
+ "theme.kelp": "Kelp",
+ "theme.biolum": "Biolum",
+ "theme.epave": "Wreck",
+ "theme.crepuscule": "Dusk",
   /* First launch */
   "onb.eyebrow": "Welcome aboard",
   "onb.tagline": "Scuba diving and freediving, from your first lesson to the exam. Learn by playing, and never forget.",

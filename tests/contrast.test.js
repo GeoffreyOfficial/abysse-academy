@@ -27,7 +27,7 @@ const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) +
 
 /* ---------- 1. Jetons ---------- */
 function readThemes() {
-  const css = ["css/tokens.css", "css/themes-cours.css"].map(f => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n").replace(/\/\*[\s\S]*?\*\//g, "");
+  const css = ["css/tokens.css", "css/themes-cours.css", "css/themes-ambiances.css"].map(f => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n").replace(/\/\*[\s\S]*?\*\//g, "");
   const themes = {};
   const re = /([^{}]*?)\{([^{}]*)\}/g; let m;
   while ((m = re.exec(css))) {
@@ -59,6 +59,15 @@ function tokenAudit() {
       Object.keys(v).filter(k => k.startsWith("world-")).forEach(k => ["bg", "surface", "surface-3"].forEach(b => check(C(k), b, C(b), 4.5, `--${k} sur --${b}`)));
     }
   }
+  /* Chaque thème déclaré dans AA.THEMES (js/core/ns.js, js/views/themes-cours-premium.js) a ses jetons CSS et son nom FR + EN. */
+  const decl = fs.readFileSync(path.join(ROOT, "js/core/ns.js"), "utf8") + fs.readFileSync(path.join(ROOT, "js/views/themes-cours-premium.js"), "utf8");
+  const ids = [...decl.matchAll(/\{ id: "([a-z]+)", preview: \[/g)].map(m => m[1]).filter(id => id !== "auto");
+  const loc = l => fs.readFileSync(path.join(ROOT, "locales", l + ".js"), "utf8");
+  for (const id of ids) {
+    if (!themes[id]) bad.push(`${id} : thème déclaré sans jetons CSS`);
+    for (const l of ["fr", "en"]) if (!new RegExp(`"theme\\.${id}"\\s*:`).test(loc(l))) bad.push(`${id} : nom manquant dans locales/${l}.js`);
+  }
+  if (ids.length < 10) bad.push(`seulement ${ids.length} thèmes repérés dans AA.THEMES`);
   return { bad, rows, n: Object.keys(themes).length };
 }
 
@@ -153,7 +162,7 @@ async function screenAudit(screens, themes) {
   console.log(`Jetons : ${tk.n} thèmes, ${tk.rows.length} paires mesurées, ${tk.bad.length} sous le seuil.`);
   let sc = { found: [], errs: [], n: 0 };
   if (MODE !== "jetons") {
-    const themes = ["abysse", "lagon", "corail", "contraste", "nacre", "minuit", "abysse+cvd", "lagon+cvd"];
+    const themes = ["abysse", "lagon", "corail", "contraste", "nacre", "minuit", "recif", "aube", "kelp", "biolum", "epave", "crepuscule", "abysse+cvd", "lagon+cvd", "recif+cvd", "kelp+cvd"];
     sc = await screenAudit(MODE === "complet" ? SCREENS_FULL : MODE === "cours" ? "cours" : SCREENS_FAST, themes);
     sc.found.forEach(x => console.error(`  ✗ ${x.theme} ${x.r}:1 (< ${x.min}) ${x.sel} « ${x.txt} » ${x.fg} sur ${x.bg} [${[...new Set(x.screens)].slice(0, 3).join(", ")}]`));
     [...new Set(sc.errs)].slice(0, 5).forEach(x => console.error("  ✗ erreur JS " + x));

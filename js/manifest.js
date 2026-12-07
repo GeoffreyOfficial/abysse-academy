@@ -11,7 +11,7 @@ var AA_FILES = {
   css: [
     // Styles : du plus général au plus particulier (l'ordre compte)
     "assets/fonts/fonts.css", "css/tokens.css", "css/base.css", "css/mise-en-page-adaptative.css", "css/ecrans-profil-aide-cursus.css", "css/appli-ordinateur-cursus.css", "css/revisions-examens-briefing.css", "css/tuteur.css",
-    "css/carte-jeux.css", "css/themes-cours.css", "css/simulateur.css", "css/rangs-situations.css",
+    "css/carte-jeux.css", "css/themes-cours.css", "css/themes-ambiances.css", "css/simulateur.css", "css/rangs-situations.css",
     "css/aventures.css", "css/rendu-jeu-video.css", "css/bossfight.css", "css/formules.css", "css/quiz-varies.css",
     "css/plongee-par-cours.css", "css/mise-en-scene.css", "css/corrections.css", "css/faune.css", "css/parcours.css", "css/etat-cours.css", "css/niveaux-debutant.css", "css/mode-simple.css", "css/contrastes.css", "css/univers.css", "css/pourquoi-faux.css", "css/safari.css"
   ],

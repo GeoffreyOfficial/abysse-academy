@@ -13,7 +13,8 @@ const ROOT = path.resolve(__dirname, ".."), PORT = 8793;
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2" };
 const flag = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 /* --apnee : bascule sur la discipline apnée avant de capturer. */
-const VALUE_FLAGS = ["--out", "--lang", "--click", "--wait"];
+const VALUE_FLAGS = ["--out", "--lang", "--click", "--wait", "--theme"];
+const THEME = flag("--theme"); /* --theme recif : capture dans ce thème (id de AA.THEMES) */
 const views = process.argv.slice(2).filter((a, i, all) => !a.startsWith("--") && !VALUE_FLAGS.includes(all[i - 1]));
 if (!views.length) { console.error("Usage : node scripts/capture-validation.js <vue> [<vue>…] [--out dossier] [--lang fr|en] [--click sélecteur] [--wait ms] [--full]"); process.exit(2); }
 if (views.length > 3) { console.error("3 vues au maximum : cible l'essentiel."); process.exit(2); }
@@ -54,13 +55,14 @@ const setup = name => {
     await p.waitForFunction(() => window.AA && AA.router && AA.router.name && document.documentElement.classList.contains("ready"));
     await p.evaluate(setup, LOCALES[lang].name);
     if (process.argv.includes("--apnee")) await p.evaluate(() => { AA.univers.use("apnee"); AA.path.applyLevel("a1"); AA.S.unlockAll = true; AA.store.save(true); AA.ui.applyTheme(); });
+    if (THEME) await p.evaluate(id => { AA.S.profile.theme = id; AA.store.save(true); AA.ui.applyTheme(); }, THEME);
     const h = v.startsWith("#") ? v : "#/" + v.replace(/^\//, "");
     await p.evaluate(x => { location.hash = "#/home"; }, 0); await p.waitForTimeout(500);
     await p.evaluate(x => { location.hash = x; }, h); await p.waitForTimeout(wait);
     if (click) { await p.click(click, { timeout: 5000 }).catch(e => console.error("  clic impossible :", e.message.split("\n")[0])); await p.waitForTimeout(wait); }
     await p.evaluate(() => document.querySelectorAll(".toast, .xp-pop").forEach(e => e.remove()));
     const slug = v.replace(/^#?\/?/, "").replace(/[^a-z0-9]+/gi, "-").replace(/-$/, "") || "accueil";
-    const file = path.join(OUT, `${slug}-${dev}.png`);
+    const file = path.join(OUT, `${slug}${THEME ? "-" + THEME : ""}-${dev}.png`);
     await p.screenshot({ path: file, fullPage: full });
     console.log("✓", file, errs.length ? "(erreurs page : " + errs.join(" | ") + ")" : "");
     await ctx.close();

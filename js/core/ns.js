@@ -25,7 +25,14 @@
     { id: "abysse", preview: ["#050E1A", "#3EE6D8", "#FF7A59"], dark: true, meta: "#050E1A" },
     { id: "lagon", preview: ["#EAF5F7", "#086E7A", "#B53714"], dark: false, meta: "#EAF5F7" },
     { id: "corail", preview: ["#140A14", "#FF8C6B", "#5EE0C8"], dark: true, meta: "#140A14" },
-    { id: "contraste", preview: ["#000000", "#00F0FF", "#FFE14D"], dark: true, meta: "#000000" }
+    { id: "contraste", preview: ["#000000", "#00F0FF", "#FFE14D"], dark: true, meta: "#000000" },
+    /* Ambiances 2.69 : css/themes-ambiances.css */
+    { id: "recif", preview: ["#FFF2E8", "#B3361C", "#0B6770"], dark: false, meta: "#FFF2E8" },
+    { id: "aube", preview: ["#F5F0FB", "#4538B8", "#A3305F"], dark: false, meta: "#F5F0FB" },
+    { id: "kelp", preview: ["#EDF5E8", "#0E6B55", "#8A4A10"], dark: false, meta: "#EDF5E8" },
+    { id: "biolum", preview: ["#04050F", "#4DF0FF", "#C98BFF"], dark: true, meta: "#04050F" },
+    { id: "epave", preview: ["#0A1311", "#E0A95C", "#6CCBB8"], dark: true, meta: "#0A1311" },
+    { id: "crepuscule", preview: ["#140E24", "#FF9F60", "#B9A0FF"], dark: true, meta: "#140E24" }
   ];
 
   /* Langues disponibles : ajoute une entrée ici, les textes de l'interface

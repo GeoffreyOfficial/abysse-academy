@@ -31,6 +31,12 @@ AA.i18n.add("fr", {
  "theme.lagon": "Lagon",
  "theme.corail": "Corail",
  "theme.contraste": "Grand large",
+ "theme.recif": "Récif",
+ "theme.aube": "Aube",
+ "theme.kelp": "Kelp",
+ "theme.biolum": "Biolum",
+ "theme.epave": "Épave",
+ "theme.crepuscule": "Crépuscule",
   /* Premier lancement */
   "onb.eyebrow": "Bienvenue à bord",
   "onb.tagline": "Plongée bouteille et apnée, de ton premier cours à l’examen. Apprends en jouant, sans jamais oublier.",
