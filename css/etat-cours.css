@@ -22,3 +22,18 @@
 .cs-hint{margin:var(--sp-2) 0 0}
 .lesson-tabs .cs-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
 .thumbs{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-top:var(--sp-4)}
+
+/* 2.66 · Rangée d'étapes cliquable de la carte de cours (hors du lien de la carte) */
+.tu-step.has-act{border:1px solid var(--line-soft);border-radius:var(--r-lg);background:var(--surface);padding-bottom:var(--sp-3)}
+.tu-step.has-act:hover{border-color:var(--primary)}
+.tu-step.has-act.here{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.tu-step.has-act .tu-step-a{border:0;background:none;box-shadow:none;height:auto;padding-bottom:var(--sp-2)}
+.tu-step-act{padding:0 var(--sp-3);display:grid;gap:4px}
+.tu3s.act{gap:4px}
+.tu3s.act .tu3,.tu3s.act .tu3a{min-height:44px;padding:4px 12px 4px 6px;font-size:var(--fs-sm);cursor:pointer;text-decoration:none;font-family:var(--font-body)}
+.tu3s.act .tu3-n{width:26px;height:26px}
+.tu3s.act .tu3-j{flex:1 1 6px;min-width:4px;max-width:20px}
+.tu3s.act .tu3:hover,.tu3s.act .tu3a:hover{border-color:var(--primary)}
+.tu3s.act .tu3:focus-visible,.tu3s.act .tu3a:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.tu3s.act .off{opacity:.65;border-style:dotted;cursor:not-allowed}
+.tu3-why{overflow-wrap:anywhere}

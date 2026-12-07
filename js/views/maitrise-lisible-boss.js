@@ -40,11 +40,57 @@
     const lab = `<span class="tu3-n">${AA.icon(A.all ? "check" : "target")}</span><span class="tu3-l">${t("an.step", { s: A.solid, n: A.tot })}</span>`;
     return `<i class="tu3-j"></i>${big ? (A.all ? `<a class="tu3a done" href="#/diagnostic" title="${esc(t("an.titleAll"))}">${lab}</a>` : `<button type="button" class="tu3a" data-tuanchor="${mid}" title="${esc(t("an.title"))}">${lab}</button>`) : `<span class="tu3a ${A.all ? "done" : ""}">${lab}</span>`}`;
   };
-  /* Ancrer : court quiz sur les notions encore fragiles du thème, la plus faible d'abord. */
+  /* Ancrer (2.66) : une séance courte sur TOUTES les notions pas encore solides du thème, la plus faible d'abord,
+     questions jamais vues ou ratées en premier, en tournant d'une notion à l'autre (10 questions au plus). */
+  const Q = AA.quiz;
   T.anchorDrill = mid => {
+    const m = C.byId[mid]; if (!m) return;
+    if (!T.isRead(mid)) return T.needRead(mid);
     const ns = T.modInfo(mid).ns.filter(n => !T.solid(n.id) && T.qsOf(n.id).length).sort((a, b) => (T.mastery(a.id) ?? 0) - (T.mastery(b.id) ?? 0));
     if (!ns.length) return AA.router.go("diagnostic");
-    T.drill(ns[0].id);
+    const s = S(), rank = q => (s.errors[q.id] || s.seen[q.id] === 0 ? 0 : s.seen[q.id] === undefined ? 1 : 2) + Math.random() * .9;
+    const lists = ns.map(n => T.qsOf(n.id).sort((a, b) => rank(a) - rank(b))), qs = [];
+    for (let d = 0; qs.length < 10 && d < 5; d++) lists.forEach(l => { if (qs.length < 10 && l[d] && !qs.includes(l[d])) qs.push(l[d]); });
+    const A = T.anchor(mid);
+    Q.start("drill", u.shuffle(qs), { anchor: mid, an0: { solid: A.solid, tot: A.tot }, title: t("an.run.title", { t: m.title }), back: "home" });
+  };
+  const restart0 = Q.restart;
+  Q.restart = c => c && c.anchor ? T.anchorDrill(c.anchor) : restart0(c);
+  const re0 = T.resultExtra;
+  T.resultExtra = function (c) {
+    let out = re0.apply(this, arguments);
+    if (c && c.anchor && C.byId[c.anchor]) {
+      const A = T.anchor(c.anchor), a0 = c.an0 || { solid: A.solid, tot: A.tot }, up = A.solid - a0.solid;
+      out += `<section class="card soft tu-res tu-anc an-run"><p class="eyebrow">${AA.icon("target")} ${t("an.run.t")}</p>
+        <p class="small"><b>${t("an.run.cnt", { a: a0.solid, b: A.solid, n: A.tot })}</b>${up > 0 ? " " + AA.icon("check") + " " + t("an.run.up", { d: up }) : ""}</p>
+        ${A.tot ? ui.bar(A.solid / A.tot, "var(--gold)") : ""}
+        <p class="small muted" style="margin:var(--sp-2) 0 0">${A.all ? t("an.d.all") : t("an.run.more") + " " + hint(c.anchor, A)}</p></section>`;
+    }
+    return out;
+  };
+  /* Étape indisponible : bouton visiblement inactif mais focusable ; il dit pourquoi (bulle + ligne sous la rangée). */
+  document.addEventListener("click", e => { const b = e.target.closest("[data-st3why]"); if (b) { e.preventDefault(); fx.toast(t("st3.why.t"), t("st3.why." + b.dataset.st3why), "info"); } });
+  /* 2.66 · Rangée d'étapes cliquable sur la carte de chaque cours (hors du lien de la carte : pas de lien dans un lien). */
+  T.stepsRow = mid => {
+    const s = T.steps(mid), A = T.anchor(mid), half = T.deepTodo && T.deepTodo(mid), why = [], rd = s.read || s.free || T.isRead(mid);
+    const item = (k, n, done, href, act, reason) => {
+      const cls = `tu3 ${done ? "done" : s.next === k ? "next" : "todo"}${k === "read" && half ? " half" : ""}${reason ? " lock off" : ""}`;
+      const lab = `<span class="tu3-n">${done ? AA.icon("check") : reason ? AA.icon("lock") : n}</span><span class="tu3-l">${t("st3." + k)}</span>`;
+      if (reason) { why.push(t("st3.why." + reason)); return `<button type="button" class="${cls}" aria-disabled="true" data-st3why="${reason}" title="${esc(t("st3.why." + reason))}">${lab}</button>`; }
+      return href ? `<a class="${cls}" href="${href}">${lab}</a>` : `<button type="button" class="${cls}" ${act}>${lab}</button>`;
+    };
+    const parts = [
+      item("read", 1, s.read, `#/lesson/${mid}`),
+      item("train", 2, s.train, "", `data-st3quiz="${mid}"`, rd ? "" : "train"),
+      item("guard", 3, s.guard, `#/gardien/${mid}`, "", s.ready ? (s.deepTodo ? "guardDeep" : "") : "guard")
+    ];
+    if (A.tot) {
+      const lab = `<span class="tu3-n">${AA.icon(A.all ? "check" : "target")}</span><span class="tu3-l">${t("an.step", { s: A.solid, n: A.tot })}</span>`;
+      if (A.all) parts.push(`<a class="tu3a done" href="#/diagnostic" title="${esc(t("an.titleAll"))}">${lab}</a>`);
+      else if (!rd) { why.push(t("st3.why.anchor")); parts.push(`<button type="button" class="tu3a off" aria-disabled="true" data-st3why="anchor" title="${esc(t("st3.why.anchor"))}">${lab}</button>`); }
+      else parts.push(`<button type="button" class="tu3a" data-tuanchor="${mid}" title="${esc(t("an.title"))}">${lab}</button>`);
+    }
+    return `<div class="tu-step-act" role="group" aria-label="${esc(t("st3.aria"))}"><span class="tu3s act">${parts.join('<i class="tu3-j"></i>')}</span>${why.length ? `<span class="xs muted tu3-why">${esc(why[0])}</span>` : ""}</div>`;
   };
   document.addEventListener("click", e => { const b = e.target.closest("[data-tuanchor]"); if (b) { e.preventDefault(); AA.fx.sfx.tap(); T.anchorDrill(b.dataset.tuanchor); } });
   const sh0 = T.stepsHtml;
@@ -75,6 +121,8 @@
     u.$$(".tu-step:not(.exam) .tu-step-a", el).forEach(a => {
       const mid = (a.getAttribute("href") || "").split("/")[2], b = u.$(".tu-step-b", a); if (!mid || !b || !C.byId[mid]) return;
       const A = T.anchor(mid), m = u.$(".tu-step-c .xs.muted", b);
+      const li = a.parentElement; u.$$(".tu3s", b).forEach(x => x.remove());
+      if (li && !u.$(".tu-step-act", li)) { a.insertAdjacentHTML("afterend", T.stepsRow(mid)); li.classList.add("has-act"); }
       if (m) m.textContent = t("an.pct", { p: A.pct, s: A.solid, n: A.tot });
       if (stepsDone(mid) && !A.all && !u.$(".an-hint", b)) b.insertAdjacentHTML("beforeend", `<span class="xs an-hint">${AA.icon("target")}<span>${hint(mid, A)}</span></span>`);
     });
