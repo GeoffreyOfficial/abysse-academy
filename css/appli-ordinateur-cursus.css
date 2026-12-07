@@ -50,7 +50,6 @@
   .lesson-side .sticky-cta{position:static;margin:0;order:-1}
   .lesson-side .sticky-cta .card{flex-wrap:wrap}
   .side-card{padding:12px} .side-card .eyebrow{margin:0 0 6px}
-  .lesson-body .prose{max-width:78ch}
   /* Accueil : 2 colonnes larges */
   .home-grid{grid-template-columns:minmax(0,1.6fr) minmax(20rem,1fr)}
   /* Accueil et réglages immersifs : plus larges, cartes en grille */
@@ -218,10 +217,9 @@
 :is(h1,h2,h3,h4)>svg{width:1.1em;height:1.1em;vertical-align:-.16em;flex:0 0 auto;margin-right:.15em}
 svg[viewBox="0 0 24 24"]{max-width:6rem;max-height:6rem}
 
-/* Cours sur PC (2026-12-07) : le texte reste en colonne lisible (78 caractères), mais les grands blocs (mise en situation « En plongée »,
-   exemple pas à pas) prennent toute la largeur du cours au lieu de laisser un vide à droite. */
-@media (min-width:1024px){
-  .lesson-body .prose{max-width:none}
-  .lesson-body .prose>:not(.situ):not(figure.situ){max-width:78ch}
-  .lesson-body .prose>figure.situ,.lesson-body .example-card{max-width:none;width:100%}
-}
+/* Largeur des cours (RÈGLE UNIQUE, 2026-12-07) : un cours n'a qu'UNE colonne, celle de la grille (.lesson-layout / #view).
+   Texte, listes, tables, schémas, callouts, exemples et mises en situation la remplissent tous à 100 % ; AUCUN max-width sur un bloc de cours
+   (ni 72ch, ni 78ch, ni par composant) : sinon les blocs s'arrêtent avant le bord droit alors que les titres vont jusqu'au bout.
+   Tester : node tests/largeur-cours.test.js. Pour changer la largeur du cours, changer la colonne (grille, #view), pas les blocs. */
+.lesson-body .prose,.lesson-body .prose>*,.lesson-body .example-card,.lesson-body>.diagram,.lesson-body>.callout{max-width:none}
+.lesson-body .prose>:is(.callout,.tbl,.diagram,.situ,figure,.example-card,table,ul,ol,p,h3,h4){box-sizing:border-box}

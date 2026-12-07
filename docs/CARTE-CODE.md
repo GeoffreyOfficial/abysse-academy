@@ -110,7 +110,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | N° | Fichier | Rôle | Écrans · exports | Clés de sauvegarde (`AA.S.…`) | Tests |
 |---|---|---|---|---|---|
 | 26 | `home.js` | premier lancement et accueil du jour | `#/welcome` `#/home` | `profile` `exams` `qod` `qodAns` `xp` `aqua` | champs-safe-area.test.js, fluidite-safari.test.js, legendaires.test.js +10 |
-| 27 | `learn.js` | carte des mondes et cours en couches | `#/map` `#/lesson` | `notes` `read` `boss` `certs` | approfondir.test.js, faune-cartes.test.js, fluidite-safari.test.js +11 |
+| 27 | `learn.js` | carte des mondes et cours en couches | `#/map` `#/lesson` | `notes` `read` `boss` `certs` | approfondir.test.js, faune-cartes.test.js, fluidite-safari.test.js +12 |
 | 28 | `quiz.js` | moteur de quiz (tous les modes) et résultats | `#/quiz` | `errors` `modDay` `apnee` `gestHint` `bestCombo` `boss` | scenarios.test.js, survol-tactile.test.js, sync-fusion.test.js +1 |
 | 29 | `train.js` | entraînement et flashcards | `#/train` `#/flash` | `exams` `apnee` `boss` `doubt` `five` `cards` | scenarios.test.js, e2e/boss-aventures.js, e2e/demarrage-parcours.js |
 | 30 | `lab.js` | labo : simulateur, ordinateur, scénarios, tables, calculette | `#/lab` `#/pc` `#/scen` `#/tables` `#/sim` `#/calc` | `table` `scen` `pcBest` `pcRuns` `simOk` `simDay` | mode-simple.test.js, perf.test.js, scenarios.test.js +1 |
@@ -186,7 +186,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 233 | `base.css` | styles (base, composants, vues) : Toutes les couleurs viennent de tokens.css. | 43 |
 | 234 | `mise-en-page-adaptative.css` | nouveaux composants et mise en page adaptative | 28 |
 | 235 | `ecrans-profil-aide-cursus.css` | Suite de mise-en-page-adaptative.css (même cascade, chargé juste après) : avatar, simulateur, mode ordinateur,… | 32 |
-| 236 | `appli-ordinateur-cursus.css` | Suite (chargé après ecrans-profil-aide-cursus.css) : appli ordinateur plusieurs colonnes, cursus refait, schémas… | 15 |
+| 236 | `appli-ordinateur-cursus.css` | Suite (chargé après ecrans-profil-aide-cursus.css) : appli ordinateur plusieurs colonnes, cursus refait, schémas… | 16 |
 | 237 | `revisions-examens-briefing.css` | Suite (chargé après appli-ordinateur-cursus.css) : révisions, examens, fiches, briefing, plongées successives,… | 21 |
 | 238 | `tuteur.css` | tuteur, cours lus, parcours, progrès | 21 |
 | 239 | `carte-jeux.css` | carte, gardiens, boss final, mini-jeux | 45 |
@@ -399,6 +399,7 @@ Lancer par zone : `npm run test:zone -- <zone>` (voir `docs/EQUIPE.md`). Suite c
 | `i18n-content.test.js` | Contenu traduit : la structure doit rester celle du français (mêmes balises, mêmes nombres, mêmes réponses, mêmes… |
 | `i18n.test.js` | tests de la version anglaise : node tests/i18n.test.js            clés + écrans livrés (échoue s'il reste du français) |
 | `iphone.test.js` | aucun défilement horizontal sur téléphone (2.35.1) |
+| `largeur-cours.test.js` | Largeur des cours : TOUS les blocs d'un cours (texte, listes, tables, schémas, callouts, exemples, mises en situation…) |
 | `legendaires.test.js` | créatures légendaires (2.70) : rareté : jamais sur écran de quiz, jamais si délai/plafond/min jours non respectés,… |
 | `maj-android.test.js` | bannière de mise à jour Android (2.43.0) |
 | `mode-simple.test.js` | mode Simple / Complet : node tests/mode-simple.test.js |

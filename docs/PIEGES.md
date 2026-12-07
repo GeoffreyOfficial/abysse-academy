@@ -23,6 +23,7 @@ Regroupe ce qui a déjà fait échouer la CI ou casser l'appli. La carte fichier
 - **Contrastes** : chaque texte 4,5:1 sur les fonds de **tous** les thèmes (`css/tokens.css`, exceptions dans `contrastes.css`). `contrast.test.js` échoue sinon.
 - **Cascade** : `mise-en-page-adaptative.css` est découpé en 4 fichiers consécutifs ; l'ordre du manifeste est l'ordre de la cascade. Nouveau style = fichier de sa fonction ou nouveau fichier dédié, pas la fin d'un fichier existant au hasard.
 - **iPhone / Safari** : pas de défilement horizontal, icônes à taille fixe (sinon chevrons géants), zones sûres des champs, `:hover` collant sur tactile (`iphone`, `survol-tactile`, `champs-safe-area`, `webkit`).
+- **Largeur des cours** : ne JAMAIS poser de `max-width` (ch ou px) sur un bloc de cours (texte, table, callout, schéma, exemple, mise en situation) : les blocs s'arrêtent avant le bord droit alors que les titres vont au bout. La colonne du cours est celle de la grille ; la règle unique est dans `appli-ordinateur-cursus.css` (« Largeur des cours »), contrôlée par `tests/largeur-cours.test.js` (zone `cours`).
 - **Boss en paysage** (844×390) : pas de padding paysage supplémentaire.
 - **Décors animés** : en pause hors écran (`offscreen.js`), sinon fluidité Safari.
 
