@@ -281,13 +281,13 @@
   R.leave = target => {
     const s = session(), h = "#/" + String(target || "home").replace(/^#?\/?/, "");
     if (!s) return go(h);
-    if (document.querySelector(".sheet-wrap.sg")) return;
+    document.querySelectorAll(".sheet-wrap.sg, .sheet-wrap.cf").forEach(x => (x._close ? x._close() : x.remove())); /* un reste de fenêtre ne doit jamais bloquer la croix */
     const close = AA.ui.sheet(`<div class="sg-sheet"><span class="medal">${AA.icon(s.kind === "boss" ? "swords" : s.kind === "story" ? "scroll" : "pause")}</span>
       <h3>${t("sg.t")}</h3><p class="small muted">${t("sg.s." + s.kind, { t: u.esc(s.title) })}</p>
       <div class="stack"><button class="btn block" data-sg="stay">${AA.icon("play")} ${t("sg.stay")}</button>
       ${s.keep ? `<button class="btn ghost block" data-sg="pause">${AA.icon("pause")} ${t("sg.pause")}</button>` : ""}
       ${s.quit ? `<button class="btn ghost block sg-quit" data-sg="quit">${AA.icon("close")} ${t(s.keep ? "sg.quit" : "sg.quitLost")}</button>` : ""}</div></div>`, t("sg.t"));
-    const wrap = document.querySelector(".sheet-wrap:last-of-type"); if (wrap) wrap.classList.add("sg");
+    const wraps = document.querySelectorAll(".sheet-wrap"); if (wraps.length) wraps[wraps.length - 1].classList.add("sg");
     u.$$("[data-sg]").forEach(b => b.onclick = () => {
       const k = b.dataset.sg; if (typeof close === "function") close(); else document.querySelectorAll(".sheet-wrap.sg").forEach(x => x.remove());
       if (k === "stay") return;
@@ -325,6 +325,18 @@
       const out = q0.call(this, el, args);
       const x = u.$("#qclose", el), c = AA.ctx || {};
       if (x && !window.AA_NOGUARD && session()) x.onclick = () => R.leave(c.back || "home");
+      /* Échap ferme le quiz comme la croix */
+      if (x && !window.AA_NOGUARD) {
+        if (window._aaQEsc) document.removeEventListener("keydown", window._aaQEsc);
+        window._aaQEsc = ev => {
+          if (ev.key !== "Escape") return;
+          const cb = document.getElementById("qclose");
+          if (!cb) { document.removeEventListener("keydown", window._aaQEsc); return; }
+          if ([...document.querySelectorAll(".sheet-wrap")].some(w => w.getClientRects().length)) return; /* une fenêtre visible gère déjà Échap */
+          cb.click();
+        };
+        document.addEventListener("keydown", window._aaQEsc);
+      }
       return out;
     };
   }
