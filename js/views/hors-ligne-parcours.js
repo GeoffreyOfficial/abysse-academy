@@ -246,7 +246,7 @@
     V.quiz.render = function (el, args) {
       const out = q0.call(this, el, args);
       try { const c = AA.ctx || {}, it = c.items && c.items[c.idx], h = u.$(".qhead", el);
-        if (it && h && Q.needsCalc(it.q) && c.mode !== "duel" && c.mode !== "rduel" && !u.$("#dcopen", el)) { h.insertAdjacentHTML("afterend", `<div class="qactions cx-row">${btn()}</div>`); u.$("#dcopen", el).onclick = ev => AA.calc.open({ q: it.q.q, from: ev.currentTarget }); AA.calc._q(it.q.q); }
+        if (it && h && Q.needsCalc(it.q) && c.mode !== "duel" && c.mode !== "rduel" && !u.$("#dcopen", el)) { const dr = u.$("#doubt", el); if (dr) dr.insertAdjacentHTML("afterend", btn()); else h.insertAdjacentHTML("afterend", `<div class="qactions cx-row">${btn()}</div>`); u.$("#dcopen", el).onclick = ev => AA.calc.open({ q: it.q.q, from: ev.currentTarget }); AA.calc._q(it.q.q); }
         else if (!it || !Q.needsCalc(it.q)) AA.calc.close();
       } catch (e) {}
       return out;

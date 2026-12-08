@@ -212,7 +212,8 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 259 | `univers.css` | disciplines (2.55) : L'apnée garde la structure et les jetons de chaque thème ; elle change | 6 |
 | 260 | `univers-transition.css` | Transition entre disciplines (js/ui/univers-transition.js) : ~2,7 s, fond fixe sombre, texte clair (contraste > 7:1). | 4 |
 | 261 | `pourquoi-faux.css` | Pourquoi c'est faux : encadré « ta réponse » et explication de chaque mauvaise réponse (js/views/pourquoi-faux.js) | 1 |
-| 262 | `safari.css` | ajustements Safari / iPhone (2.45.1) : Chargé en dernier : ne fait que compléter les règles existantes. | 3 |
+| 262 | `ecran-question-quiz.css` | Écran de question du quiz (2.69.2) : énoncé plus petit et fluide, Calculatrice à côté de « Je doute », astuce discrète. | 1 |
+| 263 | `safari.css` | ajustements Safari / iPhone (2.45.1) : Chargé en dernier : ne fait que compléter les règles existantes. | 3 |
 
 ## Contenu français (`content/fr/`, référence)
 
