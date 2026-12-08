@@ -172,6 +172,12 @@
       const recent = (s.exams || []).some(e => (e.world || "n2") === wid && e.date && e.date >= u.addDays(-6));
       if (!recent) out.push({ k: "exam", ic: "exam", t: t("tu.a.exam", { w: W.short }), s: t("tu.a.examS"), run: () => AA.router.go("examen/" + wid) });
     }
+    /* Alternance cours / quiz : le quiz passe en tête seulement s'il porte sur le cours lu en dernier ;
+       sinon (retard de quiz) le prochain cours passe d'abord, le quiz reste juste derrière. */
+    if (out[0] && out[0].k === "quiz") {
+      const ri = out.findIndex(x => x.k === "read"), lastTs = Math.max(0, ...C.modules.map(m => (s.read[m.id] || {}).ts || 0));
+      if (ri > 0 && ((s.read[untested[0].id] || {}).ts || 0) < lastTs) out.unshift(out.splice(ri, 1)[0]);
+    }
     T.weakNotions().slice(0, 1).forEach(nid => { const n = T.notion(nid); out.push({ k: "weak", ic: "target", t: t("tu.a.weak", { n: n.t }), s: t("tu.a.weakS", { t: C.byId[n.mid].title }), run: () => T.drill(nid) }); });
     if (C.modules.some(m => activeMod(m.id))) out.push({ k: "session", ic: "compass", t: t("tu.a.session"), s: t("tu.a.sessionS"), run: () => T.session() });
     return out;

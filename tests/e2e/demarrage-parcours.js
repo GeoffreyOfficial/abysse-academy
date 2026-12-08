@@ -37,6 +37,21 @@ module.exports = E => {
         ok(await p.evaluate(() => Object.keys(AA.S.placeDone).length === 1 && !AA.S.profile.placeAsk), "positionnement enregistré, parcours adapté");
         await ctx.close(); }
     }],
+    ["Prochaine étape", async () => {
+      { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p); await p.reload(); await ready(p); await p.waitForTimeout(200);
+        /* 08/12 : le quiz passe en tête seulement après le cours lu en dernier ; sinon le prochain cours d'abord. */
+        const r = await p.evaluate(() => { const S = AA.S, T = AA.tutor, W = AA.game.goalWorld(), l = AA.content.inWorld(W);
+          S.read = {}; S.themes = {}; S.nstat = {}; S.gapChk = {};
+          l.slice(0, 3).forEach((m, i) => (S.read[m.id] = { e: AA.u.today(), x: 1, ts: 1000 + i }));
+          S.read[l[3].id] = { e: AA.u.today(), x: 1, a: 1, ts: Date.now() - 5 }; S.themes[l[3].id] = { done: 1 };
+          const old = T.actions().map(a => a.k).filter(k => k === "quiz" || k === "read");
+          delete S.themes[l[3].id]; S.read[l[3].id].ts = Date.now();
+          const last = T.actions().map(a => a.k).filter(k => k === "quiz" || k === "read");
+          return { old, last }; });
+        ok(r.old[0] === "read" && r.old[1] === "quiz", "prochaine étape : quiz en retard, le prochain cours passe d'abord (" + r.old + ")");
+        ok(r.last[0] === "quiz", "prochaine étape : juste après un cours lu, son quiz est proposé (" + r.last + ")");
+        await ctx.close(); }
+    }],
     ["Mon parcours", async () => {
       { const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await seed(p); await p.reload(); await ready(p); await p.waitForTimeout(200);
         ok(await p.evaluate(() => AA.game.inPlay("n1-signes") && AA.game.inPlay("d-bapteme") && AA.game.inPlay("pression") && !AA.game.inPlay("n3-gaz") && AA.game.unlocked("n3-gaz")), "profil N1 : N1 acquis, N2 lu, N3 lisible mais hors révisions");
