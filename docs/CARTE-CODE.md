@@ -183,7 +183,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 |---|---|---|---|
 | 231 | `assets/fonts/fonts.css` | Polices auto-hébergées (latin, latin-ext). | 2 |
 | 232 | `tokens.css` | jetons de design : Pour créer un thème : copie un bloc [data-aa-theme="..."], change les | 5 |
-| 233 | `base.css` | styles (base, composants, vues) : Toutes les couleurs viennent de tokens.css. | 43 |
+| 233 | `base.css` | styles (base, composants, vues) : Toutes les couleurs viennent de tokens.css. | 44 |
 | 234 | `mise-en-page-adaptative.css` | nouveaux composants et mise en page adaptative | 28 |
 | 235 | `ecrans-profil-aide-cursus.css` | Suite de mise-en-page-adaptative.css (même cascade, chargé juste après) : avatar, simulateur, mode ordinateur,… | 32 |
 | 236 | `appli-ordinateur-cursus.css` | Suite (chargé après ecrans-profil-aide-cursus.css) : appli ordinateur plusieurs colonnes, cursus refait, schémas… | 16 |

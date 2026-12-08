@@ -29,3 +29,6 @@ assert.ok(!S0.bannerWanted(now, "#/boss/a", false) && !S0.bannerWanted(now, "#/l
 assert.ok(!S0.bannerWanted(now, "#/home", true), "ni pendant une animation / fenêtre ouverte");
 assert.ok(!S0.bannerWanted(1e6 + 5 * 60e3, "#/home", false), "pas avant 10 min");
 console.log("sync-fusion OK");
+
+/* 2.69.1 : textes de la pastille de synchro présents FR + EN */
+const L=require("fs");for(const lg of["fr","en"]){const f=L.readFileSync(`${__dirname}/../locales/${lg}-sauvegarde.js`,"utf8");for(const k of["sy.syncing","sy.synced","sy.failed"])assert.ok(f.includes(`"${k}"`),k+" "+lg);}

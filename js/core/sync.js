@@ -227,14 +227,23 @@
   let banner = null;
   const hideBanner = () => { if (banner) { banner.remove(); banner = null; } };
   sy.bannerWanted = (now, hash, busyNow) => !!(sy.stale() && !busyNow && CALM.indexOf(String(hash || "").replace(/^#\/?/, "").split("/")[0]) >= 0 && now - (st.last || 0) > WAIT && now > (st.hideUntil || 0));
+  /* 2.69.1 : petite pastille calme en bas de l'écran (pas une carte). « Reprendre » la transforme en « Synchronisation… » puis « Synchronisé » (≈2 s), sans toast. */
   const showBanner = () => {
     if (banner) return;
     const t = AA.t, d = (banner = document.createElement("div"));
-    d.className = "maj-bandeau sync-bandeau"; d.setAttribute("role", "status");
-    d.innerHTML = `<div class="maj-top"><span class="medal">${AA.icon("refresh")}</span><div class="maj-txt"><b>${u.esc(t("sy.pauseT"))}</b><span>${u.esc(t("sy.pauseS"))}</span></div></div><div class="maj-act"><button class="btn ghost sm" id="syLater">${u.esc(t("maj.later"))}</button><button class="btn gold sm" id="syGo">${u.esc(t("sy.pauseGo"))}</button></div>`;
+    d.className = "sync-pastille"; d.setAttribute("role", "status"); d.setAttribute("aria-live", "polite");
+    d.innerHTML = `<span class="sp-ic">${AA.icon("refresh")}</span><span class="sp-txt">${u.esc(t("sy.pauseT"))}</span><button type="button" class="sp-go" id="syGo">${u.esc(t("sy.pauseGo"))}</button><button type="button" class="sp-x" id="syLater" aria-label="${u.esc(t("maj.later"))}">×</button>`;
     document.body.appendChild(d);
+    const say = (cls, txt) => { d.className = "sync-pastille " + cls; d.innerHTML = `<span class="sp-ic">${AA.icon("refresh")}</span><span class="sp-txt">${u.esc(txt)}</span>`; };
     d.querySelector("#syLater").onclick = () => { st.hideUntil = Date.now() + LATER; ls.set(st); hideBanner(); };
-    d.querySelector("#syGo").onclick = async () => { hideBanner(); const ok = await sy.now(true); if (!ok) { st.hideUntil = Date.now() + 36e5; ls.set(st); } };
+    d.querySelector("#syGo").onclick = async () => {
+      say("is-busy", t("sy.syncing"));
+      const ok = await sy.now(true);
+      if (!ok) { st.hideUntil = Date.now() + 36e5; ls.set(st); }
+      if (banner !== d) return;
+      say(ok ? "is-ok" : "is-ko", t(ok ? "sy.synced" : "sy.failed"));
+      setTimeout(() => { if (banner === d) { d.classList.add("is-out"); setTimeout(() => { if (banner === d) hideBanner(); }, 350); } }, 2000);
+    };
   };
   const checkBanner = () => { try { if (sy.bannerWanted(Date.now(), location.hash, AA.fx && AA.fx.busy && AA.fx.busy())) showBanner(); else hideBanner(); } catch (e) {} };
   sy.arm = checkBanner;
