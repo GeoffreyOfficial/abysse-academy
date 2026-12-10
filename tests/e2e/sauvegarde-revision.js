@@ -10,7 +10,7 @@ module.exports = E => {
         await p.evaluate(() => { const S = AA.S; S.profile.onboarded = true; S.profile.name = "Test"; S.evoSeen = 9; S.profile.driveNag = "2099-01-01"; S.xp = 321; S.createdAt = "2026-01-01"; S.profile.backupAt = ""; AA.path.applyLevel("n1"); S.profile.goal = "n2"; AA.content.inWorld("n2").forEach(m => (S.read[m.id] = { e: AA.u.today() })); AA.store.save(true); });
         await p.reload(); await ready(p); await p.evaluate(() => { location.hash = "#/home"; }); ok(await p.waitForSelector("#expcard", { state: "attached", timeout: 5000 }).then(() => true, () => false), "rappel d’export : carte de la semaine sur l’accueil (Drive non lié, jamais exporté)");
         await p.click("#explater"); await p.waitForTimeout(200);
-        ok(!(await p.$("#expcard")) && await p.evaluate(() => AA.S.profile.exportNag > AA.u.today()), "rappel d’export : « plus tard » le repousse de 3 jours");
+        ok(!(await p.$("#expcard")) && await p.evaluate(() => AA.later.is("export")), "rappel d’export : « plus tard » est mémorisé pour de bon (2.70.x)");
         /* Données locales abîmées, copie IndexedDB intacte : tout revient tout seul. */
         await p.evaluate(() => { AA.store.save(true); }); await p.waitForTimeout(400);
         await p.evaluate(() => localStorage.setItem(AA.store.KEY, "{abîmé")); await p.reload(); await ready(p); await p.waitForTimeout(900);

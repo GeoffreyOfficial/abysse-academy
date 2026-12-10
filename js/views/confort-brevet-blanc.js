@@ -69,7 +69,7 @@
   const exportDue = () => {
     const S = AA.S, P = S.profile, today = u.today();
     if (!S.xp || (AA.sync && AA.sync.linked && AA.sync.linked())) return false;
-    if (P.exportNag && P.exportNag > today) return false;
+    if (AA.later.is("export") || (P.exportNag && P.exportNag > today)) return false;
     const ref = P.backupAt || S.createdAt || today;
     return ref <= u.addDays(-7);
   };
@@ -91,7 +91,7 @@
           <div class="row"><button class="btn sm" id="expnow">${AA.icon("download")} ${t("exw.now")}</button><button class="btn ghost sm" id="explater">${t("dr.later")}</button></div><p class="xs muted" id="expmsg" style="margin:0"></p></div></section>`;
         if (h) h.insertAdjacentHTML("afterend", html); else el.insertAdjacentHTML("afterbegin", html);
         u.$("#expnow", el).onclick = () => { exportNow(u.$("#expmsg", el)); fx.sfx.ok(); setTimeout(() => { const c = u.$("#expcard"); if (c) c.remove(); }, 1600); };
-        u.$("#explater", el).onclick = () => { P.exportNag = u.addDays(3); st.save(); fx.toast(t("dr.snoozeT"), t("dr.snoozeS", { n: 3 }), "calendar"); const c = u.$("#expcard"); if (c) c.remove(); };
+        u.$("#explater", el).onclick = () => { AA.later.set("export"); fx.toast(t("dr.snoozeT"), t("lt.toastS"), "calendar"); const c = u.$("#expcard"); if (c) c.remove(); };
       }
       return out;
     };

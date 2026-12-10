@@ -120,7 +120,7 @@
   /* ---------- Conseil : lier Google Drive (jamais obligatoire) ---------- */
   const driveCard = () => {
     const P = AA.S.profile, sy = AA.sync, today = u.today();
-    if (sy.linked() || (P.driveNag && P.driveNag > today)) return "";
+    if (sy.linked() || AA.later.is("drive") || (P.driveNag && P.driveNag > today)) return "";
     const can = sy.possible() && !!sy.clientId();
     return `<section class="card drive-card" id="drivecard"><div class="drive-ic">${AA.icon("save")}</div><div class="stack" style="gap:6px">
       <b class="h4">${t("dr.cardT")}</b><p class="small" style="margin:0">${can ? t("dr.cardS", { xp: AA.S.xp }) : t("dr.cardArt")}</p>
@@ -130,9 +130,8 @@
     const l = u.$("#drlink"), z = u.$("#drlater");
     if (l) l.onclick = () => { l.disabled = true; AA.sync.connect().then(ok => { fx.toast(ok ? t("dr.okT") : t("dr.failT"), ok ? t("dr.okS") : t("dr.failS"), ok ? "check" : "info", null, ok ? "success" : "error"); AA.router.refresh(); }); };
     if (z) z.onclick = () => {
-      const P = AA.S.profile, n = (P.driveNagN || 0) + 1, days = n <= 1 ? 3 : 7;
-      P.driveNag = u.addDays(days); P.driveNagN = n; AA.store.save();
-      fx.toast(t("dr.snoozeT"), t("dr.snoozeS", { n: days }), "calendar");
+      AA.later.set("drive");
+      fx.toast(t("dr.snoozeT"), t("lt.toastS"), "calendar");
       const c = u.$("#drivecard"); if (c) c.remove();
     };
   };

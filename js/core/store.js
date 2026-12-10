@@ -17,6 +17,7 @@
     profile: { name: "", goal: "n2", dailyGoal: 20, theme: "abysse", lang: "fr", sound: true, haptics: true, onboarded: false, examDate: "", imported: false,
       textSize: 1, cvd: false, voiceRate: 1, gestures: true, motion: true, scene: true, backupAt: "", avatar: null, driveNag: "", driveNagN: 0,
       level: "", dives: 0, placeAsk: false },
+    later: {}, /* 2.70.x : propositions de l'accueil mises de côté (« Plus tard »), voir js/core/plus-tard.js */
     xp: 0, days: [], themes: {}, stats: {}, seen: {}, last: {}, errors: {}, doubt: {}, exams: [],
     cards: {}, table: [], daily: {}, scen: {}, simOk: 0, flashCount: 0, duels: 0, apnee: 0, bestCombo: 0, rescued: 0,
     badges: {}, claimed: {}, real: {}, dayc: {}, keepDone: false, keepDay: "", qod: "",
@@ -208,6 +209,7 @@
     byKey("qsrs", (x, y) => ((y.t || 0) >= (x.t || 0) ? y : x));
     byKey("instr", (x, y) => ((y.t || 0) >= (x.t || 0) ? y : x));
     byKey("legend", (x, y) => ({ d: (x.d || "9") < (y.d || "9") ? x.d : y.d, n: max(x.n, y.n) }));
+    r.later = Object.assign({}, o.later || {}, n.later || {}); /* « Plus tard » : union des deux copies */
     r.legendLog = (((o.legendLog || {}).t || 0) > ((n.legendLog || {}).t || 0) ? o.legendLog : n.legendLog) || {};
     byKey("story", (x, y) => ((y.done || 0) >= (x.done || 0) ? y : x));
     byKey("wrong", (x, y) => { const z = Object.assign({}, x); Object.entries(y).forEach(([c, v]) => (z[c] = max(z[c], v))); return z; });

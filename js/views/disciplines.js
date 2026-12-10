@@ -74,9 +74,10 @@
           <label class="switch" title="${only ? t("un.keepOne") : ""}"><input type="checkbox" data-uni-on="${id}" ${on ? "checked" : ""} ${only ? "disabled" : ""} aria-label="${t("un.study", { d: t("un." + id) })}"><i></i></label></div>
         ${on ? `<div class="acts">${id === cur ? `<span class="chip pri">${t("un.here")}</span>` : `<button class="btn ghost sm" data-uni-open="${id}">${t("un.open")}</button>`}<button class="btn ghost sm" data-uni-lv="${id}">${AA.icon("edit")} ${t("un.level")}</button></div>` : ""}</div>`;
     };
-    return `<section class="card uni-card" id="uniCard"><h3>${t("un.title")}</h3><p class="small muted" style="margin:0">${t("un.intro")}</p>${U.IDS.map(row).join("")}</section>`;
+    return `<section class="card uni-card" id="uniCard"><h3>${t("un.title")}</h3><p class="small muted" style="margin:0">${t("un.intro")}</p>${U.IDS.map(row).join("")}${AA.later.cardHtml()}</section>`;
   };
   const wireProfile = v => {
+    AA.later.wire(v);
     u.$$("[data-uni-on]", v).forEach(i => i.onchange = () => {
       const id = i.dataset.uniOn; AA.fx.sfx.tap();
       if (i.checked) { const had = ((S().profile.lvs || {})[id] || {}).level; U.add(id); if (!had) return askLevel(id, true); AA.router.refresh(); }
@@ -120,11 +121,11 @@
       if (anchor) { anchor.insertAdjacentHTML("afterend", profileCard()); wireProfile(v); }
       if (AA.router.parse().args[0] === "disciplines") { const c = v.querySelector("#uniCard"); if (c) c.scrollIntoView({ block: "start" }); }
     }
-    if (name === "home" && S().profile.onboarded && !U.has("apnee") && !S().profile.uniNewNo && !v.querySelector("#uniNew")) {
+    if (name === "home" && S().profile.onboarded && !U.has("apnee") && !S().profile.uniNewNo && !AA.later.is("apnee") && !v.querySelector("#uniNew")) {
       const dest = v.querySelector(".tu-hero, .hero, section.card"); if (dest) {
         dest.insertAdjacentHTML("afterend", newCard());
         u.$("#uniNewGo", v).onclick = () => { AA.fx.sfx.tap(); S().profile.uniNewNo = 1; U.add("apnee"); askLevel("apnee", true); };
-        u.$("#uniNewNo", v).onclick = () => { AA.fx.sfx.tap(); S().profile.uniNewNo = 1; AA.store.save(); const c = u.$("#uniNew", v); if (c) c.remove(); };
+        u.$("#uniNewNo", v).onclick = () => { AA.fx.sfx.tap(); S().profile.uniNewNo = 1; AA.later.set("apnee"); const c = u.$("#uniNew", v); if (c) c.remove(); };
       }
     }
   };

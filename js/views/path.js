@@ -129,7 +129,7 @@
     return cand.filter(id => P().certified(id)).pop() || (cand.includes(G.goalWorld()) ? G.goalWorld() : cand[0]);
   };
   PV.homeCard = () => {
-    const S = AA.S; if (!S.profile.placeAsk) return "";
+    const S = AA.S; if (!S.profile.placeAsk || AA.later.is("place")) return "";
     const wid = PV.placeTarget(); if (!wid) return "";
     const w = C.worldById[wid], n = P().placementSet(wid).length;
     return `<section class="card place-card" style="--wc:var(${w.color})"><div class="drive-ic">${AA.icon("target")}</div><div class="stack" style="gap:6px">
@@ -139,6 +139,6 @@
   PV.wireHome = () => {
     const g = u.$("#plgo"), l = u.$("#pllater");
     if (g) g.onclick = () => P().startPlacement(g.dataset.w);
-    if (l) l.onclick = () => { AA.S.profile.placeAsk = false; AA.store.save(); const c = u.$(".place-card"); if (c) c.remove(); fx.toast(t("place.laterT"), t("place.laterS"), "compass"); };
+    if (l) l.onclick = () => { AA.S.profile.placeAsk = false; AA.later.set("place"); const c = u.$(".place-card"); if (c) c.remove(); fx.toast(t("place.laterT"), t("place.laterS"), "compass"); };
   };
 })();

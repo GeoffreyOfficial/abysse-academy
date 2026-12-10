@@ -15,6 +15,11 @@ assert.strictEqual(m.xp, 6000, "XP du téléphone récupérée");
 assert.ok(m.stats.q1 && m.stats.q2, "réponses réunies");
 const m2 = st.merge(phone, pc); assert.strictEqual(m2.xp, 6000);
 
+/* 2.70.x : les « Plus tard » de l'accueil sont réunis (jamais perdus) à la fusion de deux copies. */
+const lt1 = mk({ xp: 1, savedAt: 4000, later: { drive: "2026-12-10" } }), lt2 = mk({ xp: 2, savedAt: 5000, later: { place: "2026-12-09" } });
+const lm = st.merge(lt1, lt2);
+assert.ok(lm.later.drive && lm.later.place, "« Plus tard » réunis à la fusion");
+
 /* 2.69 : le bandeau « Synchro en pause » n'apparaît que sur un écran calme, après 10 min, jamais en plein quiz. */
 const store = {}; global.localStorage = { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; }, removeItem() {} };
 global.location = { protocol: "https:", hash: "" }; global.addEventListener = () => {};
