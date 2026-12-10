@@ -278,7 +278,18 @@
   R.session = session;
   let last = location.hash, pass = false;
   const go = h => { pass = true; if (location.hash === h) { pass = false; R.render(); } else location.hash = h; };
-  R.leave = target => {
+  /* 2.71.0 : sortir sans laisser de doublon dans l'historique. fix = "back" : le retour du
+     téléphone a été annulé par un pushState (historique [écran d'origine, session]) → on
+     revient d'un cran ; fix = "replace" : un lien a ajouté une entrée → on la remplace.
+     Sinon (croix, onglet) : nouvelle entrée comme avant. Sans cela, Retour depuis l'écran
+     d'origine retombait sur la série quittée, en boucle. */
+  const exit = (h, fix) => {
+    pass = true;
+    if (fix === "back" && history.length > 1) { history.back(); return; }
+    if (fix === "replace" && location.hash !== h) { history.replaceState(null, "", h); dispatchEvent(new HashChangeEvent("hashchange")); return; }
+    if (location.hash === h) { pass = false; R.render(); } else location.hash = h;
+  };
+  R.leave = (target, fix) => {
     const s = session(), h = "#/" + String(target || "home").replace(/^#?\/?/, "");
     if (!s) return go(h);
     document.querySelectorAll(".sheet-wrap.sg, .sheet-wrap.cf").forEach(x => (x._close ? x._close() : x.remove())); /* un reste de fenêtre ne doit jamais bloquer la croix */
@@ -292,7 +303,7 @@
       const k = b.dataset.sg; if (typeof close === "function") close(); else document.querySelectorAll(".sheet-wrap.sg").forEach(x => x.remove());
       if (k === "stay") return;
       if (k === "pause") s.pause(); else if (s.quit) s.quit();
-      fx.sfx.tap(); go(h);
+      fx.sfx.tap(); fix ? exit(h, fix) : go(h);
     });
   };
   /* Appelé par le routeur avant tout changement d'écran. */
@@ -300,12 +311,22 @@
     const prev = last, next = location.hash;
     if (pass) { pass = false; last = next; return false; }
     if (window.AA_NOGUARD || nameOf(prev) === nameOf(next) || !session()) { last = next; return false; } /* AA_NOGUARD : tests automatiques anciens */
-    /* 2.15.2 : retour du téléphone annulé : on remet l'écran en cours PAR-DESSUS
-       l'entrée précédente (pushState), sans l'écraser ; sinon le retour suivant
-       sautait un écran (débrief → accueil au lieu de → jeux). */
+    const s = session();
+    /* 2.71.0 : le retour du téléphone QUITTE la série (jamais la question précédente) et
+       revient à l'écran d'où l'on venait. Une série qui se reprend plus tard (quiz, combat,
+       aventure) est mise en pause toute seule : plus de fenêtre à passer. Seules les séries
+       qui seraient perdues demandent encore confirmation. */
+    if (back && s.keep) {
+      try { s.pause(); } catch (e) {}
+      const T = s.kind === "boss" ? "sg.auto.boss" : s.kind === "story" ? "sg.auto.story" : s.kind === "quiz" ? "sg.auto.quiz" : "sg.auto.game";
+      try { fx.toast(t(T), t("sg.auto.s", { t: s.title }), "pause"); } catch (e) {}
+      last = next; return false;
+    }
+    /* Retour annulé : on remet l'écran en cours PAR-DESSUS l'écran d'origine (pushState,
+       sans doublon) ; sinon (lien) on remplace l'entrée ajoutée. */
     if (back) history.pushState(null, "", prev); else history.replaceState(null, "", prev);
     last = prev;
-    R.leave(next.replace(/^#\/?/, ""));
+    R.leave(next.replace(/^#\/?/, ""), back ? "back" : "replace");
     return true;
   };
   const r0 = R.render;

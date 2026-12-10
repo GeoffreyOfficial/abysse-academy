@@ -110,9 +110,9 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 
 | N° | Fichier | Rôle | Écrans · exports | Clés de sauvegarde (`AA.S.…`) | Tests |
 |---|---|---|---|---|---|
-| 27 | `home.js` | premier lancement et accueil du jour | `#/welcome` `#/home` | `profile` `exams` `qod` `qodAns` `xp` `aqua` | champs-safe-area.test.js, fluidite-safari.test.js, legendaires.test.js +10 |
-| 28 | `learn.js` | carte des mondes et cours en couches | `#/map` `#/lesson` | `notes` `read` `boss` `certs` | approfondir.test.js, faune-cartes.test.js, fluidite-safari.test.js +12 |
-| 29 | `quiz.js` | moteur de quiz (tous les modes) et résultats | `#/quiz` | `errors` `modDay` `apnee` `gestHint` `bestCombo` `boss` | scenarios.test.js, survol-tactile.test.js, sync-fusion.test.js +1 |
+| 27 | `home.js` | premier lancement et accueil du jour | `#/welcome` `#/home` | `profile` `exams` `qod` `qodAns` `xp` `aqua` | champs-safe-area.test.js, fluidite-safari.test.js, legendaires.test.js +11 |
+| 28 | `learn.js` | carte des mondes et cours en couches | `#/map` `#/lesson` | `notes` `read` `boss` `certs` | approfondir.test.js, faune-cartes.test.js, fluidite-safari.test.js +13 |
+| 29 | `quiz.js` | moteur de quiz (tous les modes) et résultats | `#/quiz` | `errors` `modDay` `apnee` `gestHint` `bestCombo` `boss` | retour-telephone.test.js, scenarios.test.js, survol-tactile.test.js +2 |
 | 30 | `train.js` | entraînement et flashcards | `#/train` `#/flash` | `exams` `apnee` `boss` `doubt` `five` `cards` | scenarios.test.js, e2e/boss-aventures.js, e2e/demarrage-parcours.js |
 | 31 | `lab.js` | labo : simulateur, ordinateur, scénarios, tables, calculette | `#/lab` `#/pc` `#/scen` `#/tables` `#/sim` `#/calc` | `table` `scen` `pcBest` `pcRuns` `simOk` `simDay` | mode-simple.test.js, perf.test.js, scenarios.test.js +1 |
 | 32 | `profile.js` | profil, quêtes, club (duel, partage), réglages | `#/profile` `#/quests` `#/club` `#/settings` | `exams` `profile` `reports` `xp` `badges` `real` | mode-simple.test.js, onboarding-langue.test.js, scenarios.test.js +3 |
@@ -123,7 +123,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 37 | `recherche-base.js` | recherche globale et glossaire illustré : AA.search.run(texte) cherche dans les cours, le glossaire, les cartes | `#/search` `#/glossary` | `glossSeen` `searches` `snippet` `build` `run` `mark` | raccourcis-nouveautes.test.js, scenarios.test.js, e2e/boss-aventures.js +1 |
 | 38 | `mistakes.js` | Mes erreurs fréquentes : Analyse toutes les réponses passées (AA.S.stats, AA.S.wrong) pour | `#/mistakes` · `AA.mistakes` | `wrong` `stats` `doubt` `errors` | sweep/overlap (balayage général) |
 | 39 | `backup.js` | sauvegarde, synchronisation et transfert | `#/backup` `#/import` · `AA.backupStatus` `AA.backup` | `profile` `xp` `savedAt` | mode-simple.test.js, scenarios.test.js, e2e/boss-aventures.js +1 |
-| 40 | `path.js` | « Mon parcours » : Niveau, expérience, objectif, et pour chaque monde : j'apprends, | `#/parcours` | `profile` `certs` `placeDone` `placed` | mode-simple.test.js, e2e/demarrage-parcours.js |
+| 40 | `path.js` | « Mon parcours » : Niveau, expérience, objectif, et pour chaque monde : j'apprends, | `#/parcours` | `profile` `certs` `placeDone` `placed` | mode-simple.test.js, retour-telephone.test.js, e2e/demarrage-parcours.js |
 | 41 | `help.js` | aide, orientation, sources et signalements | `#/reports` `#/sources` `#/valider` · `AA.goTo` `AA.help` `AA.helpBtn` `AA.hudSheet` `AA.REPORT` `AA.report` | `reports` `validOk` `repXp` `introSeen` `xp` `days` | signalements-file.test.js, signalements-retour.test.js, signalements-suivi.test.js +1 |
 | 42 | `signaler-partout.js` | « Signaler » partout : Les écrans qui posent une question ou attendent une réponse (aventures, boss, gardiens,… | `AA.REPORT_SCREENS` `AA.reportScreen` `AA.afterRender` |  | signalement.test.js |
 | 43 | `retour-cours.js` | « Ce cours était clair ? | `AA.thumbsHtml` | `thumbs` | sweep/overlap (balayage général) |
@@ -131,7 +131,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 45 | `revisions-carnet.js` | Révisions espacées sur toutes les questions (S.qsrs) | `#/carnet` · `AA.srsCard` `AA.explainMe` `AA.net` `AA.netSheet` `AA.instr` `AA.instrChip` | `qsrs` | e2e/sauvegarde-revision.js |
 | 46 | `examens-fiches-oral.js` | Examens blancs par niveau : choix du niveau et du format, barème, | `#/examen` `#/fiches` · `AA.examReport` |  | e2e/sauvegarde-revision.js |
 | 47 | `briefing-defis-duels.js` | Briefing de palanquée simulé (choisir, ordonner, répondre, modèle). | `#/brief` `#/succ` `#/club` · `AA.weekCard` `AA.weekSection` | `claimed` `profile` | mode-simple.test.js, scenarios.test.js, e2e/boss-aventures.js |
-| 48 | `tuteur.js` | le tuteur : « Cours lu » obligatoire : un quiz ne porte que sur des cours lus. | `#/home` `#/cours` `#/progres` `#/train` `#/lab` `#/moniteur` · `AA.stars` `AA.listify` |  | champs-safe-area.test.js, fluidite-safari.test.js, legendaires.test.js +11 |
+| 48 | `tuteur.js` | le tuteur : « Cours lu » obligatoire : un quiz ne porte que sur des cours lus. | `#/home` `#/cours` `#/progres` `#/train` `#/lab` `#/moniteur` · `AA.stars` `AA.listify` |  | champs-safe-area.test.js, fluidite-safari.test.js, legendaires.test.js +12 |
 | 49 | `recherche.js` | recherche repensée : Index : cours, passages (chaque intertitre), notions du tuteur, | `#/search` | `snippet2` `searches` `query` `build` `goTo` `parse` | raccourcis-nouveautes.test.js, scenarios.test.js, e2e/boss-aventures.js +1 |
 | 50 | `carte-gardiens-boss.js` | onglet Carte, jeux, gardiens et boss final | `#/gardien` `#/boss` `#/paires` `#/vraifaux` `#/jeux` |  | mode-simple.test.js, sync-fusion.test.js, e2e/boss-aventures.js +3 |
 | 51 | `bossfight.js` | combats de boss « jeu vidéo » : Le boss final de chaque niveau devient un vrai combat : | `AA.bossFx` | `boss` | sweep/overlap (balayage général) |
@@ -410,6 +410,7 @@ Lancer par zone : `npm run test:zone -- <zone>` (voir `docs/EQUIPE.md`). Suite c
 | `perf.test.js` | fluidité : Images par seconde pendant les transitions, la carte, le simulateur |
 | `raccourcis-nouveautes.test.js` | raccourcis clavier et « Nouveautés ». |
 | `retour-cours.test.js` | 👍/👎 « Ce cours était clair ? |
+| `retour-telephone.test.js` | Retour du téléphone (2.71.0) : Retour QUITTE une série (jamais « question précédente »), |
 | `scenarios.test.js` | scénarios difficiles : Situations réelles qui cassent souvent une appli : quitter un quiz au |
 | `schemas-lisibles.test.js` | Tous les schémas des cours : aucun texte coupé, hors cadre, hors de sa case ou superposé ; |
 | `signalement-nav.test.js` | Signalement : chaque écran de jeu affiche « Signaler », et le bouton ouvre la feuille et enregistre une référence. |

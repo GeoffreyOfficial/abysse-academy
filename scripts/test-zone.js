@@ -11,7 +11,7 @@ const E = (...mots) => "node tests/e2e.test.js " + mots.map(m => JSON.stringify(
 const BASE = ["python3 build.py", T("carte-code.test.js"), T("content.test.js")];
 const ZONES = {
   contenu:       { quoi: "contenu FR (cours, quiz, aventures…) sans navigateur", cmd: [T("i18n.test.js"), T("i18n-content.test.js")] },
-  quiz:          { quoi: "questions, maîtrise, séries, vrai/faux", cmd: [T("i18n.test.js"), E("Maîtrise", "Jamais deux", "Plongée du jour", "Questions", "Procédures"), T("fermer-quiz.test.js")] },
+  quiz:          { quoi: "questions, maîtrise, séries, vrai/faux", cmd: [T("i18n.test.js"), E("Maîtrise", "Jamais deux", "Plongée du jour", "Questions", "Procédures"), T("fermer-quiz.test.js"), T("retour-telephone.test.js")] },
   cours:         { quoi: "cours, schémas, formules, faune", cmd: [T("approfondir.test.js"), T("largeur-cours.test.js") + " rapide", T("schemas-lisibles.test.js") + " rapide", T("faune-cartes.test.js"), E("Formules", "Calculatrice", "Faune"), T("sweep.test.js") + " rapide"] },
   traduction:    { quoi: "anglais : clés d'interface, contenu traduit, débordements EN", cmd: [T("i18n.test.js"), T("i18n-content.test.js"), T("onboarding-langue.test.js"), T("sweep.test.js") + " rapide"] },
   design:        { quoi: "styles, responsive, iPhone, contrastes", cmd: [T("largeur-cours.test.js") + " rapide", T("sweep.test.js") + " rapide", T("overlap.test.js") + " rapide", T("iphone.test.js"), T("contrast.test.js"), T("champs-safe-area.test.js"), T("explique-debordement.test.js"), T("legendaires.test.js")] },
