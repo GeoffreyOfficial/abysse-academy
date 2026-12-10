@@ -121,6 +121,32 @@ function measure() {
   return out;
 }
 
+/* Calculatrice flottante (#divecalc, hors #app donc absente de measure) : texte et boutons-icônes (3:1), sur chaque arrêt du dégradé du panneau.
+   Un thème clair donnait aux boutons du haut un fond blanc sous une icône claire : ce cas n'était mesuré nulle part. */
+function measureCalc() {
+  const cv = document.createElement("canvas"); cv.width = cv.height = 1; const cx = cv.getContext("2d", { willReadFrequently: true });
+  const norm = s => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = "#000"; cx.fillStyle = s; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const over = (t, b) => [0, 1, 2].map(i => t[i] * t[3] + b[i] * (1 - t[3])).concat(1);
+  const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const P = document.getElementById("divecalc"); if (!P) return [{ sel: "#divecalc", txt: "panneau absent", r: 0, min: 1, fg: "", bg: "" }];
+  const stops = (getComputedStyle(P).backgroundImage.match(/rgba?\([^)]*\)/g) || []).map(norm);
+  const out = [], seen = new Set();
+  const chk = (el, label, min) => {
+    const rc = el.getBoundingClientRect(); if (rc.width < 2 || rc.height < 2) return;
+    const cs = getComputedStyle(el); if (cs.visibility === "hidden" || +cs.opacity === 0) return;
+    const layers = []; for (let e = el; e && e !== P; e = e.parentElement) { const c = norm(getComputedStyle(e).backgroundColor); if (c[3] > 0) layers.push(c); }
+    const fg = norm(cs.color);
+    const own = (cs.backgroundImage.match(/rgba?\([^)]*\)/g) || []).map(norm).filter(c => c[3] > 0.5), bases = own.length ? own : stops;
+    const r = Math.min(...bases.map(st => { let b = st; for (let i = layers.length - 1; i >= 0; i--) b = over(layers[i], b); return ratio(over(fg, b), b); }));
+    if (r < min) out.push({ sel: "#divecalc " + label, txt: (el.id || el.className || el.tagName).toString().slice(0, 30), r: +r.toFixed(2), min, fg: cs.color, bg: "panneau" });
+  };
+  P.querySelectorAll(".iconbtn").forEach(b => chk(b, "icône " + (b.id || ""), 3));
+  const w = document.createTreeWalker(P, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) { const el = n.parentElement; if (!n.textContent.trim() || seen.has(el) || el.closest(".dc-sea, svg, [aria-hidden='true'], button:disabled")) continue; seen.add(el); if (getComputedStyle(el).position === "absolute" && el.getBoundingClientRect().width < 3) continue; chk(el, el.tagName.toLowerCase() + "." + [...el.classList].join("."), 4.5); }
+  return out;
+}
+
 async function screenAudit(screens, themes) {
   let chromium; try { ({ chromium } = require("playwright")); } catch (e) { ({ chromium } = require("@playwright/test")); }
   const PORT = 8794, URL = `http://localhost:${PORT}/`;
@@ -148,6 +174,13 @@ async function screenAudit(screens, themes) {
         await p.waitForTimeout(250); n++;
         const res = await p.evaluate(measure);
         for (const x of res) { const key = `${th}|${x.sel}|${x.fg}`; (found[key] = found[key] || Object.assign({ theme: th, screens: [] }, x)).screens.push(r); if (x.r < found[key].r) Object.assign(found[key], { r: x.r, bg: x.bg, txt: x.txt }); }
+      }
+      /* Calculatrice ouverte puis réduite, dans chaque thème. */
+      for (const st of ["calc", "calc-mini"]) {
+        await p.evaluate(m => { AA.calc.open({}); const pn = document.getElementById("divecalc"); if (pn) pn.classList.toggle("mini", m); }, st === "calc-mini");
+        await p.waitForTimeout(300); n++;
+        const res = await p.evaluate(measureCalc);
+        for (const x of res) { const key = `${th}|${st}|${x.sel}|${x.fg}`; (found[key] = found[key] || Object.assign({ theme: th, screens: [st] }, x)); }
       }
       await ctx.close();
     };

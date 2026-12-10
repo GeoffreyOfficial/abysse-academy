@@ -660,3 +660,9 @@ html.dc-on #view{margin-bottom:var(--dc-h,0px)}
 /* Hors ligne : la pastille s'efface seule et ne capte plus les touchers une fois repliée. */
 #netbar{transition:opacity .4s,visibility .4s}
 #netbar.calm{opacity:0;visibility:hidden;pointer-events:none}
+/* 2.70.x · calculatrice : le panneau reste marine dans tous les thèmes ; ses 2 boutons du haut (replier, fermer) prennent des jetons propres au panneau, pas ceux du thème (en clair : texte clair sur fond blanc, illisible) */
+.dcalc{--dc-ink:#E6F6FB;--dc-btn-bg:rgba(6,26,44,.62);--dc-btn-line:rgba(190,240,250,.45)}
+.dc-top .iconbtn{color:var(--dc-ink);background:var(--dc-btn-bg);border-color:var(--dc-btn-line)}
+.dc-top .iconbtn:hover{background:rgba(6,26,44,.85)}
+/* La touche « = » ne dépend plus de --primary (foncé en thème clair : texte sombre sur fond sombre) */
+.dcalc .dc-k.eq{background:radial-gradient(circle at 30% 25%,#BFF3EE,#4FE0D4 60%,#2AA8A8);color:#04252A}
