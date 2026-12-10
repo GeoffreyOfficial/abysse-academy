@@ -20,7 +20,7 @@ module.exports = E => {
         ok(await p.evaluate(() => { const v = AA.views.jeux, r0 = v.render; let n = 0; v.render = function () { n++; return r0.apply(this, arguments); };
           const a = document.createElement("a"); a.href = "#/jeux"; document.getElementById("view").appendChild(a); a.click(); v.render = r0; return n === 1; }), "lien vers l’écran déjà affiché : l’écran est redessiné");
         await ctx.close(); }
-      /* Geste ou bouton retour du téléphone, garde de session active : pendant la plongée il propose Pause/Quitter,
+      /* Geste ou bouton retour du téléphone, garde de session active : pendant la plongée il quitte (mise en pause),
          au débrief il ramène à l'écran précédent. */
       { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage();
         p.on("pageerror", e => errs.push(`retour ${e.message}`));
@@ -29,8 +29,9 @@ module.exports = E => {
         await p.evaluate(() => { location.hash = "#/palier"; }); await p.waitForSelector(".sx-mis");
         await p.click('.sx-mis[data-m="stab"]'); await p.waitForSelector("#sxGo"); await p.click("#sxGo");
         await p.goBack().catch(() => {});
-        ok(await p.waitForSelector(".sheet-wrap.sg", { timeout: 3000 }).then(() => true, () => false) && await p.evaluate(() => AA.router.name === "palier"), "retour du téléphone pendant la plongée : Pause ou Quitter proposés");
-        await p.click('[data-sg="stay"]');
+        ok(await p.waitForFunction(() => AA.router.name === "jeux", null, { timeout: 3000 }).then(() => true, () => false) && !(await p.$(".sheet-wrap.sg")), "retour du téléphone pendant la plongée : quitte vers les jeux (plongée mise en pause)");
+        await p.evaluate(() => { AA.dive.drop && AA.dive.drop(); location.hash = "#/palier"; }); await p.waitForSelector(".sx-mis");
+        await p.click('.sx-mis[data-m="stab"]'); await p.waitForSelector("#sxGo"); await p.click("#sxGo");
         await p.evaluate(() => { const s = AA.dive.state(); s.maxD = 12; s.d = 0.3; s.v = -0.3; s.started = true; });
         await p.waitForSelector(".sx-chart", { state: "attached", timeout: 5000 });
         await p.goBack().catch(() => {}); await p.waitForFunction(() => AA.router.name !== "palier", null, { timeout: 3000 }).catch(() => {});

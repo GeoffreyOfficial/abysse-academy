@@ -120,8 +120,8 @@ module.exports = E => {
         await p.click(".bt-c >> nth=0"); await p.waitForTimeout(300);
         const at = await p.evaluate(() => AA.games.battle().i);
         await p.evaluate(() => history.back()); await p.waitForTimeout(400);
-        ok(await p.evaluate(() => AA.router.name === "boss" && !!document.querySelector(".sg-sheet")), "combat : le retour du téléphone demande Pause ou Quitter");
-        await p.click('[data-sg="pause"]'); await p.waitForTimeout(400); await p.goto(URL + "#/home"); ok(await p.waitForSelector(".bt-run a.btn", { state: "attached", timeout: 5000 }).then(() => true, () => false), "combat : carte « À reprendre » sur l’accueil");
+        ok(await p.evaluate(() => AA.router.name !== "boss" && !document.querySelector(".sg-sheet")), "combat : le retour du téléphone quitte le combat (mis en pause tout seul, sans fenêtre)");
+        await p.goto(URL + "#/home"); ok(await p.waitForSelector(".bt-run a.btn", { state: "attached", timeout: 5000 }).then(() => true, () => false), "combat : carte « À reprendre » sur l’accueil");
         await p.click(".bt-run a.btn"); await p.waitForTimeout(800);
         ok(await p.evaluate(a => AA.router.name === "boss" && !!document.querySelector("#btQbox") && AA.games.battle() && AA.games.battle().i >= a, at), "combat : reprise au même point");
         /* Réponses du boss : texte sur toute la largeur du bouton. */
