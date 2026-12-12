@@ -484,7 +484,7 @@ html:not(.ready) .shell{opacity:0}
 .sync-pastille .sp-ic svg{width:14px;height:14px;display:block;flex:0 0 14px} .sync-pastille.is-busy .sp-ic svg{animation:spin 1s linear infinite}
 .sync-pastille .sp-txt{white-space:nowrap} @media (max-width:340px){.sync-pastille .sp-txt{white-space:normal;overflow-wrap:anywhere}}
 .sync-pastille button{border:0;background:none;color:var(--ink);font:inherit;font-weight:700;min-height:28px;padding:0 8px;border-radius:99px;cursor:pointer;text-decoration:underline}
-.sync-pastille .sp-x{text-decoration:none;color:var(--ink-2);padding:0 8px}
+.sync-pastille .sp-x{text-decoration:none;color:var(--ink);font-size:26px;font-weight:400;line-height:1;min-width:44px;min-height:44px;padding:0;margin:-10px -4px -10px 0;display:inline-flex;align-items:center;justify-content:center}
 .sync-pastille.is-ok .sp-txt{color:var(--ink)} .sync-pastille.is-ok{padding-right:12px} .sync-pastille.is-busy,.sync-pastille.is-ko{padding-right:12px}
 @keyframes syFade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.sync-pastille,.sync-pastille.is-busy .sp-ic svg{animation:none}}
