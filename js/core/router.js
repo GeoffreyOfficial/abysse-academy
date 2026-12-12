@@ -72,7 +72,8 @@
     if (AA.afterRender) try { AA.afterRender(name, args, el, v); } catch (e) { /* facultatif */ }
     if (AA.scene) AA.scene.set(typeof v.depth === "function" ? v.depth(args) : v.depth != null ? v.depth : 5);
     AA.ui.hud();
-    requestAnimationFrame(() => { window.scrollTo(0, (v.keepScroll && R.scroll[location.hash]) || 0); });
+    const ky = R.keepY; R.keepY = null;
+    requestAnimationFrame(() => { window.scrollTo(0, ky != null ? ky : (v.keepScroll && R.scroll[location.hash]) || 0); });
     const h = el.querySelector("h1,h2"); if (h && !v.immersive) { h.setAttribute("tabindex", "-1"); }
   };
   R.scroll = {};

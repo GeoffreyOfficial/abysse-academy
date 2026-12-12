@@ -111,7 +111,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | N° | Fichier | Rôle | Écrans · exports | Clés de sauvegarde (`AA.S.…`) | Tests |
 |---|---|---|---|---|---|
 | 27 | `home.js` | premier lancement et accueil du jour | `#/welcome` `#/home` | `profile` `exams` `qod` `qodAns` `xp` `aqua` | champs-safe-area.test.js, fluidite-safari.test.js, legendaires.test.js +11 |
-| 28 | `learn.js` | carte des mondes et cours en couches | `#/map` `#/lesson` | `notes` `read` `boss` `certs` | approfondir.test.js, faune-cartes.test.js, fluidite-safari.test.js +13 |
+| 28 | `learn.js` | carte des mondes et cours en couches | `#/map` `#/lesson` | `notes` `read` `boss` `certs` | approfondir.test.js, faune-cartes.test.js, fluidite-safari.test.js +14 |
 | 29 | `quiz.js` | moteur de quiz (tous les modes) et résultats | `#/quiz` | `errors` `modDay` `apnee` `gestHint` `bestCombo` `boss` | retour-telephone.test.js, scenarios.test.js, survol-tactile.test.js +2 |
 | 30 | `train.js` | entraînement et flashcards | `#/train` `#/flash` | `exams` `apnee` `boss` `doubt` `five` `cards` | scenarios.test.js, e2e/boss-aventures.js, e2e/demarrage-parcours.js |
 | 31 | `lab.js` | labo : simulateur, ordinateur, scénarios, tables, calculette | `#/lab` `#/pc` `#/scen` `#/tables` `#/sim` `#/calc` | `table` `scen` `pcBest` `pcRuns` `simOk` `simDay` | mode-simple.test.js, perf.test.js, scenarios.test.js +1 |
@@ -406,6 +406,7 @@ Lancer par zone : `npm run test:zone -- <zone>` (voir `docs/EQUIPE.md`). Suite c
 | `maj-android.test.js` | bannière de mise à jour Android (2.43.0) |
 | `mode-simple.test.js` | mode Simple / Complet : node tests/mode-simple.test.js |
 | `onboarding-langue.test.js` | changer de langue pendant le premier lancement |
+| `onglet-cours-defilement.test.js` | Changer d'onglet d'un cours (À retenir, À approfondir…) garde la position de défilement ; la croix de la pastille de… |
 | `overlap.test.js` | chevauchements (2.5) : Sur chaque écran, en petit mobile avec gros texte, en mobile clair et |
 | `perf.test.js` | fluidité : Images par seconde pendant les transitions, la carte, le simulateur |
 | `raccourcis-nouveautes.test.js` | raccourcis clavier et « Nouveautés ». |
