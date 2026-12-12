@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autoriser Google Drive · Abysse Academy</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{color-scheme:dark light;--bg:#050E1A;--fg:#E6F4F6;--mut:#9DB6BC;--ac:#3EE6D8;--card:#0B1D2E}
+  @media (prefers-color-scheme:light){:root{--bg:#EAF5F7;--fg:#0B2530;--mut:#476772;--ac:#0A7F8E;--card:#fff}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:30rem;margin:0 auto;padding:36px 18px}
+  .card{background:var(--card);border-radius:14px;padding:18px;margin:1em 0}
+  button,a.btn{display:block;width:100%;box-sizing:border-box;text-align:center;border:0;border-radius:14px;padding:16px;font:600 1.05rem system-ui;background:var(--ac);color:#04222a;text-decoration:none}
+  .mut{color:var(--mut);font-size:.9rem} code{word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+<h1>Google Drive</h1>
+<div class="card"><p>Autorise Abysse Academy à écrire <b>un seul fichier</b> de sauvegarde dans ton Drive (droit « drive.file » : l’appli ne voit rien d’autre).</p>
+<button id="go" type="button">Autoriser Google Drive</button></div>
+<p id="msg" class="mut" role="status"></p>
+<p id="back" hidden><a class="btn" id="backa" href="#">Retourner dans Abysse Academy</a></p>
+<script>
+(function () {
+  "use strict";
+  var q = new URLSearchParams(location.search), cid = q.get("cid") || "", msg = document.getElementById("msg");
+  var SCHEME = "com.geoffreyofficial.abysseacademy://oauth";
+  function back(params) {
+    var url = SCHEME + "?" + params; document.getElementById("backa").href = url; document.getElementById("back").hidden = false;
+    try { location.href = url; } catch (e) {}
+  }
+  function fail(code) { msg.textContent = "Échec : " + code; back("error=" + encodeURIComponent(code)); }
+  if (!/^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(cid)) { msg.textContent = "Identifiant client manquant ou invalide."; document.getElementById("go").disabled = true; return; }
+  var s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+  s.onerror = function () { fail("gis"); };
+  document.head.appendChild(s);
+  document.getElementById("go").onclick = function () {
+    if (!(window.google && google.accounts && google.accounts.oauth2)) { msg.textContent = "Chargement de Google…"; return; }
+    var c = google.accounts.oauth2.initTokenClient({
+      client_id: cid, scope: "https://www.googleapis.com/auth/drive.file",
+      callback: function (r) { if (r.error) return fail(r.error); msg.textContent = "Autorisé. Retour dans l’appli…"; back("token=" + encodeURIComponent(r.access_token) + "&exp=" + (r.expires_in || 3600)); },
+      error_callback: function (e) { fail((e && e.type) || "popup"); }
+    });
+    c.requestAccessToken({ prompt: "consent" });
+  };
+})();
+</script>
+</main>
+</body>
+</html>

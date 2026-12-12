@@ -1,0 +1,43 @@
+/* Transition entre disciplines (js/ui/univers-transition.js) : ~2,7 s, fond fixe sombre, texte clair (contraste > 7:1). */
+.tr-wrap{position:fixed;inset:0;z-index:200;overflow:hidden;color:#F2FAFF;display:grid;place-items:center;cursor:pointer;opacity:0;animation:trIn .5s ease-out forwards}
+.tr-wrap[data-to="apnee"]{background:radial-gradient(120% 90% at 50% 100%,#0F4C81,#082B52 55%,#041428)}
+.tr-wrap[data-to="bouteille"]{background:linear-gradient(180deg,#0B2E4A,#06182B 60%,#03101E);background-size:100% 100%}
+.tr-wrap[data-to="bouteille"]::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(120,200,255,.06) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(120,200,255,.06) 0 1px,transparent 1px 28px)}
+.tr-wrap.out{animation:trOut .45s ease-in forwards}
+.tr-svg{position:absolute;left:50%;top:50%;width:min(60vw,300px);height:auto;transform:translate(-50%,-78%);overflow:visible}
+.tr-svg *{fill:none;stroke:#BFE6FF;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.tr-svg .tr-body circle,.tr-svg .tr-body rect,.tr-svg .tr-tank{fill:rgba(191,230,255,.18)}
+.tr-svg .tr-limb{stroke-width:5}
+.tr-txt{position:relative;z-index:2;text-align:center;margin-top:min(40vh,300px);padding:0 24px;display:grid;gap:8px;animation:trTxt .8s .5s both}
+.tr-txt b{font-size:clamp(24px,6.5vw,40px);letter-spacing:.01em;overflow-wrap:anywhere}
+.tr-txt span{font-size:clamp(14px,3.8vw,18px);opacity:.92;overflow-wrap:anywhere}
+.tr-skip{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-style:normal;font-size:13px;opacity:.75}
+.tr-bubbles{position:absolute;inset:0;pointer-events:none}
+.tr-bubbles i{position:absolute;bottom:-20px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:trUp 2s var(--d) ease-out both}
+/* Bouteille → apnée : bloc et détendeur qui coulent, bulles qui s'éteignent, souffle, plongeur libre qui remonte */
+.tr-sink{transform:translate(100px,60px);animation:trSink 1.5s cubic-bezier(.5,0,.9,.6) forwards}
+.tr-rise{transform:translate(100px,300px);animation:trRise 1.6s .9s cubic-bezier(.2,.7,.2,1) forwards}
+.tr-fade i{animation-duration:1.4s;animation-name:trUpFade}
+.tr-breath{transform-box:fill-box;transform-origin:center;opacity:0;stroke-width:3;animation:trBreath 1.4s 1.3s ease-out forwards}
+/* Apnée → bouteille : inspiration, bloc qui se pose sur le dos, jauge qui monte, rafale de bulles */
+.tr-rise-b{animation:trFloat 2.2s ease-in-out both}
+.tr-bloc{transform:translate(0,90px);opacity:0;animation:trBloc .9s .55s cubic-bezier(.2,.8,.3,1) forwards}
+.tr-breath.tr-in{animation:trInhale .9s .1s ease-in-out forwards}
+.tr-gauge{opacity:0;animation:trGauge .5s 1s forwards}
+.tr-needle{transform-box:view-box;transform-origin:0 0;transform:rotate(-100deg);animation:trNeedle .9s 1.1s cubic-bezier(.3,1.4,.5,1) forwards;stroke:#FFC857;stroke-width:3}
+.tr-burst i{animation-delay:calc(1.3s + var(--d));animation-duration:1.2s}
+@keyframes trIn{to{opacity:1}} @keyframes trOut{from{opacity:1}to{opacity:0}}
+@keyframes trTxt{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes trUp{from{transform:translateY(0);opacity:.9}to{transform:translateY(-105vh);opacity:.9}}
+@keyframes trUpFade{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-45vh);opacity:0}}
+@keyframes trSink{from{transform:translate(100px,60px) rotate(0);opacity:1}70%{opacity:1}to{transform:translate(100px,330px) rotate(25deg);opacity:0}}
+@keyframes trRise{from{transform:translate(100px,300px)}to{transform:translate(100px,120px)}}
+@keyframes trBreath{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(5)}}
+@keyframes trInhale{0%{opacity:.9;transform:scale(5)}100%{opacity:.3;transform:scale(1)}}
+@keyframes trFloat{0%,100%{transform:translate(100px,130px)}50%{transform:translate(100px,120px)}}
+@keyframes trBloc{to{opacity:1;transform:translate(0,0)}}
+@keyframes trGauge{to{opacity:1}} @keyframes trNeedle{to{transform:rotate(80deg)}}
+/* Mouvement réduit : fondu court, titre seul */
+.tr-wrap.tr-calm{animation-duration:.25s}
+.tr-wrap.tr-calm .tr-txt{margin-top:0;animation:none}
+@media (prefers-reduced-motion:reduce){.tr-wrap *{animation:none!important}}

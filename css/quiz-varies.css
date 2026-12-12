@@ -1,0 +1,15 @@
+/* Abysse Academy · questions à plusieurs réponses et questions croisées */
+.mx-help{margin:0 0 .5rem}
+.mx-ch .choice.mx-o.sel{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 14%,transparent);box-shadow:0 3px 0 color-mix(in srgb,var(--primary) 45%,transparent)}
+.mx-ch .choice.mx-o.sel .k{background:var(--primary);color:var(--primary-ink)}
+.mx-ch .choice.mx-o.miss{border-color:var(--ok);border-style:dashed;background:transparent}
+.mx-ch .choice.mx-o.miss .mk{color:var(--ok)}
+#mxGo{margin-top:.6rem}
+#mxGo[disabled]{opacity:.55;cursor:not-allowed}
+.mx-ok{margin:.2rem 0 .6rem;padding-left:1.2rem}
+.mx-ok li{margin:.15rem 0}
+.chip.mx-cross{font-weight:700}
+.diagram.qfig{padding:10px;margin:0 0 var(--sp-4,14px)} .diagram.qfig svg{min-width:0;width:100%;height:auto;max-height:46vh}
+/* 2.62 · schémas de questions lisibles sur petit écran : texte agrandi dans le dessin pour rester ≥ 10 px à l'écran */
+@media (max-width:700px){.diagram.qfig .d-text,.diagram.qfig [class^="t-"],.diagram.qfig [class*=" t-"]{font-size:17px}.diagram.qfig .d-strong{font-size:18px}}
+@media (max-width:480px){.diagram.qfig .d-text,.diagram.qfig [class^="t-"],.diagram.qfig [class*=" t-"]{font-size:20px}.diagram.qfig .d-strong{font-size:21px}}
