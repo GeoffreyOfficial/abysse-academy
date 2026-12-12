@@ -161,8 +161,11 @@
             <button class="btn ghost block" id="replater">${t("rep.later")}</button><p class="small" id="repmsg2" role="status"></p></div>`;
           u.$("#replater").onclick = () => { close(); fx().toast(t("rep.okT"), t("rep.okS", { n: pending().length }), "flag", () => AA.router.go("reports")); };
           u.$("#repnow").onclick = async () => {
+            if (!u.$("#repbody")) return;
             u.$("#repbody").innerHTML = `<div class="rep-done center" role="status"><div class="rep-spin" aria-hidden="true"></div><h3>${t("rep.sending")}</h3><p class="small muted" id="repmsg2">${t("rep.sendingS")}</p></div>`;
-            const res = await sendReports([r]); if (!res.text) { sendView(); return; }
+            const res = await sendReports([r]);
+            if (!u.$("#repbody")) { if (res.text) fx().toast(res.k === "ok" ? t("rep.sentT") : t("rep.failT"), res.text, "flag", () => AA.router.go("reports")); return; }   /* fenêtre fermée pendant l'envoi */
+            if (!res.text) { sendView(); return; }
             if (res.k === "ok") {
               u.$("#repbody").innerHTML = `<div class="rep-done center" role="status"><div class="rep-done-ic">${AA.icon("check")}</div><h3>${t("rep.sentT")}</h3><p class="muted" id="repmsg2">${res.text}</p>
                 <button class="btn block" id="repsee">${t("rep.follow")}</button><button class="btn ghost block" id="repclose">${t("rep.close")}</button></div>`;
