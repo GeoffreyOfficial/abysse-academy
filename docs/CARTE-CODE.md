@@ -211,7 +211,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 258 | `mode-simple.css` | Mode Simple / Complet : éléments masqués et carte de bascule (voir js/views/mode-simple.js) | 1 |
 | 259 | `contrastes.css` | contrastes lisibles (WCAG AA) dans tous les thèmes | 5 |
 | 260 | `univers.css` | disciplines (2.55) : L'apnée garde la structure et les jetons de chaque thème ; elle change | 6 |
-| 261 | `univers-transition.css` | Transition entre disciplines (js/ui/univers-transition.js) : ~2,7 s, fond fixe sombre, texte clair (contraste > 7:1). | 4 |
+| 261 | `univers-transition.css` | Transition entre disciplines (js/ui/univers-transition.js) : ~2,7 s, fond fixe sombre, texte clair (contraste > 7:1). | 5 |
 | 262 | `pourquoi-faux.css` | Pourquoi c'est faux : encadré « ta réponse » et explication de chaque mauvaise réponse (js/views/pourquoi-faux.js) | 1 |
 | 263 | `ecran-question-quiz.css` | Écran de question du quiz (2.69.2) : énoncé plus petit et fluide, Calculatrice à côté de « Je doute », astuce discrète. | 1 |
 | 264 | `safari.css` | ajustements Safari / iPhone (2.45.1) : Chargé en dernier : ne fait que compléter les règles existantes. | 3 |

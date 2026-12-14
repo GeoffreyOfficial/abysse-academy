@@ -7,15 +7,13 @@
   "use strict";
   const AA = window.AA, U = AA.univers;
   const bubbles = n => Array.from({ length: n }, (_, i) => '<i style="--x:' + (8 + (i * 83) % 84) + '%;--d:' + ((i * 0.17) % 1.1).toFixed(2) + 's;--s:' + (6 + (i * 5) % 12) + 'px"></i>').join("");
+  /* Un plongeur (blanc) et son équipement (orange) : le bloc est un groupe à part, attaché dans le dos, qui se détache ou se fixe. */
   const DIVER = '<g class="tr-body"><circle cx="0" cy="-34" r="7"/><rect x="-6" y="-26" width="12" height="26" rx="6"/><path d="M-6 -22 L-22 -44 M6 -22 L22 -44" class="tr-limb"/><path d="M-4 0 L-5 24 L-12 40 M4 0 L5 24 L12 40" class="tr-limb"/></g>';
+  const GEAR = '<g class="tr-gear"><rect x="-20" y="-28" width="12" height="40" rx="6"/><path d="M-16 -28 v-5 h4 v5"/><path d="M-13 -33 C-13 -48 -2 -48 -3 -37" class="tr-hose"/></g>';
   const SCENES = {
-    apnee: '<svg class="tr-svg" viewBox="0 0 200 300" aria-hidden="true">' +
-      '<g class="tr-sink"><rect x="-9" y="-30" width="18" height="52" rx="9" class="tr-tank"/><path d="M-4 -30 v-8 h8 v8" class="tr-tank"/><path d="M4 -36 q22 4 20 24 t-6 22" class="tr-hose"/><circle cx="18" cy="12" r="5" class="tr-tank"/></g>' +
-      '<g class="tr-rise">' + DIVER + '</g><circle class="tr-breath" cx="100" cy="150" r="24"/></svg><div class="tr-bubbles tr-fade">' + bubbles(9) + "</div>",
-    bouteille: '<svg class="tr-svg" viewBox="0 0 200 300" aria-hidden="true">' +
-      '<circle class="tr-breath tr-in" cx="100" cy="130" r="20"/>' +
-      '<g class="tr-rise-b" transform="translate(100 130)">' + DIVER + '<g class="tr-bloc"><rect x="-8" y="-24" width="16" height="44" rx="8" class="tr-tank"/><path d="M-3 -24 v-6 h6 v6" class="tr-tank"/></g></g>' +
-      '<g class="tr-gauge" transform="translate(100 232)"><circle r="26" class="tr-dial"/><path d="M-18 12 A22 22 0 1 1 18 12" class="tr-arc"/><path d="M0 0 L-12 10" class="tr-needle"/></g></svg><div class="tr-bubbles tr-burst">' + bubbles(12) + "</div>"
+    apnee: '<svg class="tr-svg" viewBox="0 0 200 300" aria-hidden="true"><g class="tr-diver tr-free">' + GEAR.replace("tr-gear", "tr-gear tr-drop") + DIVER + '</g><circle class="tr-breath" cx="100" cy="150" r="22"/></svg><div class="tr-bubbles tr-fade">' + bubbles(7) + "</div>",
+    bouteille: '<svg class="tr-svg" viewBox="0 0 200 300" aria-hidden="true"><circle class="tr-breath tr-in" cx="100" cy="140" r="22"/><g class="tr-diver tr-scuba">' + GEAR.replace("tr-gear", "tr-gear tr-dock") + DIVER + '</g>' +
+      '<g class="tr-gauge" transform="translate(100 250)"><circle r="24" class="tr-dial"/><path d="M-16 11 A20 20 0 1 1 16 11" class="tr-arc"/><path d="M0 0 L-11 9" class="tr-needle"/></g></svg><div class="tr-bubbles tr-burst">' + bubbles(12) + "</div>"
   };
   U.transition = (id, run) => {
     const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
