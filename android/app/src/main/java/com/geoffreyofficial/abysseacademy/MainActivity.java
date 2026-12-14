@@ -2,7 +2,9 @@ package com.geoffreyofficial.abysseacademy;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.PluginHandle;
 import ee.forgr.capacitor.social.login.GoogleProvider;
@@ -18,6 +20,18 @@ public class MainActivity extends BridgeActivity implements ModifiedMainActivity
         registerPlugin(DriveAuthPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        /* Retour (geste ou bouton) : Capacitor seul ne touche pas à l'historique de la WebView
+           (c'est le rôle du plugin @capacitor/app, absent ici) et l'appli se fermait à chaque
+           fois. On revient à l'écran précédent (routes en #/…) et on ne quitte qu'à la racine. */
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                WebView web = getBridge() != null ? getBridge().getWebView() : null;
+                if (web != null && web.canGoBack()) { web.goBack(); return; }
+                setEnabled(false);
+                getOnBackPressedDispatcher().onBackPressed();
+            }
+        });
     }
 
     @Override
