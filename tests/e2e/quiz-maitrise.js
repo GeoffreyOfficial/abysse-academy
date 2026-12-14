@@ -87,12 +87,12 @@ module.exports = E => {
     }],
     ["Refresh x3 : XP identique, aucune popup, même avec une copie Drive périmée (2.69.1)", async () => {
       { const { ctx, p } = await newPage(b, 390, 844, true); await p.goto(URL); await seed(p); await p.reload(); await ready(p);
-        /* Défi « 2 séries du mode ordinateur » fini et crédité une fois. */
-        await p.evaluate(() => { AA.v19.bump("pc", 2); AA.game.autoClaim(); AA.store.save(true); }); await p.waitForTimeout(500);
-        const xp0 = await p.evaluate(() => { window.__stale = JSON.parse(JSON.stringify(Object.assign({}, AA.S, { xp: AA.S.xp - 50, savedAt: Date.now() + 1e7, v19: Object.assign({}, AA.S.v19, { week: { id: AA.S.v19.week.id, c: { pc: 2 }, got: {} } }), claimed: {} }))); return AA.S.xp; });
+        /* Premier défi de la semaine (le tirage change chaque semaine) fini et crédité une fois. */
+        await p.evaluate(() => { const ch = AA.v19.weekChallenges()[0]; window.__ch = ch; AA.v19.bump(ch.k, ch.n); AA.game.autoClaim(); AA.store.save(true); }); await p.waitForTimeout(500);
+        const xp0 = await p.evaluate(() => { window.__stale = JSON.parse(JSON.stringify(Object.assign({}, AA.S, { xp: AA.S.xp - 50, savedAt: Date.now() + 1e7, v19: Object.assign({}, AA.S.v19, { week: { id: AA.S.v19.week.id, c: { [window.__ch.k]: window.__ch.n }, got: {} } }), claimed: {} }))); return AA.S.xp; });
         /* La copie périmée du Drive (défi fini mais « réclamé » absent, plus récente) est fusionnée à chaque démarrage. */
-        const r = await p.evaluate(() => { const stale = window.__stale, m = AA.store.merge(AA.S, stale); AA.S = m; AA.v19.resetTotals(); const got = AA.game.autoClaim(); return { got, xp: AA.S.xp, week: AA.S.v19.week.got }; });
-        ok(r.got === 0 && r.xp === xp0 && r.week["w-pc"], "fusion avec une copie Drive sans « réclamé » : rien n'est recrédité (" + JSON.stringify(r) + ")");
+        const r = await p.evaluate(() => { const stale = window.__stale, m = AA.store.merge(AA.S, stale); AA.S = m; AA.v19.resetTotals(); const got = AA.game.autoClaim(); return { got, xp: AA.S.xp, week: AA.S.v19.week.got, id: window.__ch.id }; });
+        ok(r.got === 0 && r.xp === xp0 && r.week[r.id], "fusion avec une copie Drive sans « réclamé » : rien n'est recrédité (" + JSON.stringify(r) + ")");
         let toasts = 0;
         for (let i = 0; i < 3; i++) { await p.reload(); await ready(p); await p.waitForTimeout(700); toasts += await p.evaluate(() => document.querySelectorAll(".toast").length); }
         ok(toasts === 0 && await p.evaluate(x => AA.S.xp === x, xp0), "refresh x3 : XP identique, aucune popup");
