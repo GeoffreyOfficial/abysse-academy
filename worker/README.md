@@ -11,5 +11,5 @@ Le workflow « Déployer le Worker » (Actions) crée le KV, déploie et pose le
 3. `cd worker && npx wrangler login && npx wrangler kv namespace create REPORTS` (copier l'id dans wrangler.toml) puis `npx wrangler secret put GITHUB_TOKEN && npx wrangler deploy`
 4. Copier l'adresse `https://abysse-signalements.<compte>.workers.dev` dans `AA.REPORT.endpoint` (js/views/help.js), puis publier.
 
-Sans `endpoint`, l'appli garde l'ancien partage (feuille de partage / copie). Les issues sont publiques si le dépôt l'est : l'appli n'envoie ni nom ni identifiant, seulement la remarque saisie.
+Sans `endpoint`, l'appli garde l'ancien partage (feuille de partage / copie). Les issues sont publiques si le dépôt l'est : l'appli n'envoie que la remarque saisie et le prénom/pseudo facultatif du champ « Ton prénom ou pseudo » (affiché dans l'issue, « Anonyme » si vide). Titre de l'issue : `Question · <id> — <texte> (N)`.
 Vue de synthèse : `node scripts/signalement.js --issues` liste les issues ouvertes, les plus signalées d'abord. Corriger : `node scripts/signalement.js --id <qid>`, puis ajouter l'id dans `AA.REPORT.handled` et fermer l'issue.

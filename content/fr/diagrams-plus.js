@@ -97,6 +97,18 @@
         <rect x="${X(0)}" y="${y}" width="${X(b) - X(0)}" height="22" rx="11" class="d-gold grow-bar"/><rect x="${X(0)}" y="${y + 25}" width="${X(a) - X(0)}" height="22" rx="11" class="d-pri grow-bar" style="animation-delay:${i * .12}s"/>
         <text x="${X(b) - 8}" y="${y + 16}" class="t-on" text-anchor="end">${Math.floor(b)} m · 1,6</text><text x="${X(a) - 8}" y="${y + 41}" class="t-on" text-anchor="end">${Math.floor(a)} m · 1,4</text>`; }).join("")}`, cap); };
 
+  /* Circulation en « 8 » (infini) : cœur droit à gauche de l'image, cœur gauche à droite (convention anatomique : on regarde le patient en face).
+     Boucle du haut = poumons (petite circulation), boucle du bas = organes (grande circulation). Bleu = sang chargé en CO₂, rouge = sang oxygéné. */
+  const circ8 = cap => {
+    const pill = (x, y, w, t, cls) => `<rect x="${x}" y="${y}" width="${w}" height="38" rx="19" class="${cls}" stroke-width="2"/><text x="${x + w / 2}" y="${y + 24}" class="d-strong" text-anchor="middle">${esc(t)}</text>`;
+    const pathD = (d, cls, i) => `<path d="${d}" fill="none" class="${cls} an-dash" stroke-width="5" stroke-linecap="round" style="--i:${i}"/>`;
+    const tip = (pts, cls) => `<polygon points="${pts}" class="${cls}"/>`;
+    return fig("0 0 520 340", `${pathD("M190 151 C140 110 140 60 195 40", "s-pri", 0)}${pathD("M325 40 C380 60 380 110 330 151", "s-acc", 1)}${pathD("M330 189 C380 230 380 280 325 300", "s-acc", 2)}${pathD("M195 300 C140 280 140 230 190 189", "s-pri", 3)}
+      ${tip("195,40 183,33 183,47", "d-pri")}${tip("330,151 323,139 337,139", "d-acc")}${tip("325,300 337,293 337,307", "d-acc")}${tip("190,189 183,201 197,201", "d-pri")}
+      ${pill(195, 20, 130, "Poumons", "d-surf s-pri")}${pill(195, 282, 130, "Organes", "d-surf s-pri")}${pill(110, 151, 150, "Cœur droit", "d-surf s-pri")}${pill(270, 151, 150, "Cœur gauche", "d-surf s-pri")}
+      ${lines(8, 96, ["Sang chargé", "en CO₂"], "t-pri", 16)}${lines(512, 96, ["Sang", "oxygéné"], "t-acc", 16).replace("<text ", '<text text-anchor="end" ').replace(/<tspan /g, '<tspan text-anchor="end" ')}
+      ${lines(512, 244, ["Sang", "oxygéné"], "t-acc", 16).replace("<text ", '<text text-anchor="end" ').replace(/<tspan /g, '<tspan text-anchor="end" ')}${lines(8, 244, ["Sang chargé", "en CO₂ (et azote)"], "t-pri", 16)}`, cap);
+  };
   C.dgb = { flow, cycle, zones, profile, bubbles, gauge, team, signs, ear };
   C.addDiagrams({
     "fl-bapteme": () => flow([["Briefing à terre", "Signes OK / problème / monter, respirer calmement, oreilles."], ["Équipement", "Le moniteur règle tout : gilet, lest, bouteille."], ["En surface", "Tête dans l’eau, tu respires sur le détendeur sans bouger."], ["Descente lente", "Tu équilibres tes oreilles tous les mètres, sans attendre."], ["Balade", "Le moniteur gère ta profondeur, toi tu regardes."], ["Remontée et débrief", "Tu respires normalement et tu racontes ce que tu as vu."]], "Le baptême, étape par étape : chaque étape s’allume à son tour."),
@@ -104,7 +116,7 @@
     "sg-n1": () => signs([["OK ?", "OK"], ["Ça ne va pas + oreille", "On remonte d’un mètre"], ["Je suis sur la réserve", "On commence à remonter"], ["Plus d’air", "Mon détendeur de secours"], ["On remonte", "On remonte ensemble"]], "Un signe appelle toujours une réponse. Sans réponse, on répète et on se rapproche."),
     "fl-n1secu": () => flow([["Gilet", "Il gonfle et se vide ? Inflateur branché ?"], ["Lest", "Bien placé, largable d’une main."], ["Robinet et air", "Bouteille ouverte, manomètre plein (≈ 200 bar)."], ["Détendeurs", "Principal et secours respirent sans goût ni bruit."], ["Signes revus", "OK, problème, réserve, plus d’air, on remonte."]], "La vérification entre équipiers avant de s’immerger (« check » du binôme)."),
     "fl-n1acc": () => flow([["Je sens un souci", "Oreille, masque, froid, souffle court…"], ["Je m’arrête", "Je ne continue pas en espérant que ça passe."], ["Je signale", "Signe « ça ne va pas » puis je montre où."], ["On agit ensemble", "Remonter un peu, souffler, se stabiliser, écourter."]], "Le réflexe N1 face à tout problème : s’arrêter, signaler, agir ensemble."),
-    "cy-circu": () => cycle(["Poumons", "Cœur gauche", "Organes", "Cœur droit"], "Le sang transporte O₂, CO₂ et azote", "La circulation : le sang se charge en oxygène dans les poumons, le distribue aux organes, puis revient chargé en CO₂ (et en azote en plongée)."),
+    "cy-circu": () => circ8("La circulation : le sang se charge en oxygène dans les poumons, le distribue aux organes, puis revient chargé en CO₂ (et en azote en plongée)."),
     "bub-add": () => bubbles("Pourquoi remonter lentement : à gauche, l’azote quitte le corps en petites bulles que les poumons filtrent ; à droite, une remontée rapide forme de grosses bulles qui bloquent la circulation.", "remontée lente", "remontée rapide"),
     "zn-regles": () => zones([["Baptême", 6, "d-acc", "avec un moniteur"], ["N1", 20, "d-ok", "encadré (PE20)"], ["N2", 40, "d-pri", "autonome 20, encadré 40"], ["N3", 60, "d-gold", "autonome 60 (PA60)"]], "Les espaces de profondeur de chaque niveau (FFESSM, Code du sport) : à faire valider par ton moniteur."),
     "pr-pa20": () => profile({ depth: 20, palier: 3, down: "descente", bottom: "fond : 20 m maximum", up: "≈ 10-15 m/min", stop: "palier 3 m" }, "Une plongée autonome N2 typique : descente maîtrisée, fond limité à 20 m, remontée lente et palier de sécurité."),

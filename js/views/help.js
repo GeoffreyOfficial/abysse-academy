@@ -125,7 +125,7 @@
   AA.report = (target, opt) => {
     opt = opt || {};
     const isQ = target.type === "question" || target.type === "step", KINDS = isQ ? KINDS_Q : KINDS_L;
-    const o = { kind: opt.kind || "wrong", note: opt.note || "" };
+    const o = { kind: opt.kind || "wrong", note: opt.note || "", by: opt.by != null ? opt.by : ((AA.S.profile && AA.S.profile.name) || "") };
     let label = "", ref = "", text = "", world = "", gen = "", extra = {};
     if (target.type === "step") {
       const m = C.byId[target.m] || null; world = m ? m.world : target.world || ""; ref = target.ref; label = target.label || t("rep.onS", { s: "" });
@@ -146,13 +146,14 @@
       <p class="small muted" style="margin:0">${t("rep.why")}</p>
       <div class="chips-wrap rep-kinds">${KINDS.map(k => `<button class="chip ${o.kind === k ? "on" : ""}" data-rk="${k}" aria-pressed="${o.kind === k}">${t("rep.k." + k)}</button>`).join("")}</div>
       <div class="field"><label for="repn">${t("rep.noteQ")}</label><textarea class="input" id="repn" rows="3" maxlength="1500" placeholder="${t("rep.notePh")}">${u.esc(o.note || "")}</textarea></div>
+      <div class="field"><label for="repby">${t("rep.byQ")}</label><input class="input" id="repby" maxlength="40" autocomplete="nickname" value="${u.esc(o.by)}" placeholder="${t("rep.byPh")}"><p class="xs muted" style="margin:.25rem 0 0">${t("rep.byHint")}</p></div>
       <button class="btn block" id="repok">${AA.icon("flag")} ${t("rep.send")}</button><p class="xs muted center">${t("rep.where")}</p>`;
     const close = ui.sheet(`<div class="stack rep-sheet" id="repbody">${body()}</div>`, t("rep.title"));
     const wire = () => {
-      u.$$("#repbody [data-rk]").forEach(b => b.onclick = () => { o.note = u.$("#repn").value; o.kind = b.dataset.rk; u.$("#repbody").innerHTML = body(); wire(); });
+      u.$$("#repbody [data-rk]").forEach(b => b.onclick = () => { o.note = u.$("#repn").value; o.by = u.$("#repby").value; o.kind = b.dataset.rk; u.$("#repbody").innerHTML = body(); wire(); });
       u.$("#repok").onclick = () => {
         const S = AA.S; S.reports = S.reports || [];
-        const r = Object.assign({ id: Date.now().toString(36), d: u.today(), v: AA.VERSION, kind: o.kind, type: target.type, ref, world, file: extra.fileHint || fileOf(world, gen), label, text, note: u.$("#repn").value.trim(), status: "new", univers: (world && AA.univers) ? AA.univers.ofWorld(world) : (AA.univers ? AA.univers.current() : "bouteille") }, extra);
+        const r = Object.assign({ id: Date.now().toString(36), d: u.today(), v: AA.VERSION, kind: o.kind, type: target.type, ref, world, file: extra.fileHint || fileOf(world, gen), label, text, note: u.$("#repn").value.trim(), by: u.$("#repby").value.trim().slice(0, 40), status: "new", univers: (world && AA.univers) ? AA.univers.ofWorld(world) : (AA.univers ? AA.univers.current() : "bouteille") }, extra);
         r.h = hashOf(r); if (opt.replace) S.reports = S.reports.filter(x => x.id !== opt.replace);
         S.reports.push(r); AA.store.save(); fx().sfx.up(); if (opt.replace) AA.router.refresh();
         const sendView = () => {
@@ -256,6 +257,8 @@
     if (r.qid) c.qid = r.qid;
     if (r.univers && r.univers !== "bouteille") c.univers = r.univers;
     if (r.note) c.note = r.note;
+    if (r.by) c.by = String(r.by).slice(0, 40);
+    const lab = r.q || r.course; if (lab) c.lab = String(lab).replace(/\s+/g, " ").slice(0, 80);   /* titre lisible de l'issue GitHub */
     if (r.given) c.given = String(r.given).slice(0, 200);
     if (r.lang) c.lang = r.lang;
     if (r.mode) c.mode = r.mode;
@@ -342,7 +345,7 @@
         const txt = "Signalements Abysse Academy\n\n" + exportText(list);
         try { await navigator.clipboard.writeText(txt); msg(t("rep.copiedOk")); } catch (e) { msg(t("club.copyFail")); }
       };
-      u.$$("[data-rupd]", el).forEach(b => b.onclick = () => { const r = list.find(x => x.id === b.dataset.rupd), tg = r && targetOf(r); if (tg) AA.report(tg, { kind: r.kind, note: r.note, replace: r.id }); });
+      u.$$("[data-rupd]", el).forEach(b => b.onclick = () => { const r = list.find(x => x.id === b.dataset.rupd), tg = r && targetOf(r); if (tg) AA.report(tg, { kind: r.kind, note: r.note, by: r.by, replace: r.id }); });
       u.$$("[data-rdel]", el).forEach(b => b.onclick = () => { S.reports = list.filter(r => r.id !== b.dataset.rdel); AA.store.save(); AA.router.refresh(); });
       const all = u.$("#repall"); if (all) all.onclick = () => ui.confirm(t("rep.clearQ"), t("rep.clear"), () => { S.reports = []; AA.store.save(); AA.router.refresh(); });
     }

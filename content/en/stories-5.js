@@ -123,9 +123,9 @@
       ["Objective, demo at the surface, exercise at 6 m, then a little exploration.", "A progressive session, with a clear objective and pleasure at the end.", ["yanis", "OK, if we start gently…"]],
       ["We improvise according to the weather when we get to the bottom.", "A session is prepared: objective, running order, safety."]],
       { talk: [["clara", "What are we doing today?"], ["yanis", "I'm a bit scared of letting go of the mouthpiece…"]] }),
-    q2: n("Before setting off.", "Where are you going, with whom, for how long?", "What do you announce to him?", [
-      ["Clara and Yanis, 6 m then 12 m maximum, 40 minutes, back to the anchor line.", "The DP must know the group, the parameters and the return time."],
-      ["We're just going next door, I'll signal you as I come up.", "The DP needs precise parameters for the safety sheet."],
+    q2: n("Before setting off.", "Bastien is waiting for your request before departure.", "What do you tell him?", [
+      ["Clara and Yanis, 6 m exercises, 40 minutes: do you approve the site, the parameters and the return time?", "The DP sets the dive parameters: the instructor gives their need (group, session) and applies what the DP decides."],
+      ["We're just going next door, I'll signal you as I come up.", "The DP needs your precise need to set the parameters and the safety sheet."],
       ["Nothing: I'm an instructor, I handle it.", "Even as an instructor, you work within the framework set by the DP."]]),
     q3: n("6 m, kneeling on the sand. Clara lets go of the mouthpiece and can't find it.", null, "What do you do?", [
       ["I let her search: that's the exercise.", "A student with no air shouldn't search for long. You give her the mouthpiece back."],

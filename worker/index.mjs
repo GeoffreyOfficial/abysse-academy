@@ -11,11 +11,27 @@ const clip = (v, n) => String(v == null ? "" : v).slice(0, n);
 const safe = s => s.replace(/@/g, "@​").replace(/```/g, "'''");
 
 const univOf = r => (r.univers === "apnee" ? "apnee" : "bouteille");
-const bodyOf = r => safe(["- Discipline : " + (univOf(r) === "apnee" ? "apnée" : "plongée bouteille"), "- Motif : " + clip(r.kind, 20), "- Référence : `" + clip(r.qid || r.ref, 80) + "` (" + clip(r.type, 12) + ")",
-  "- Version : " + clip(r.v, 12) + ", langue " + clip(r.lang, 4) + (r.mode ? ", mode " + clip(r.mode, 20) : "") + ", le " + clip(r.d, 10),
-  r.given ? "- Réponse donnée : " + clip(r.given, 200) : "", r.sec ? "- Section : " + clip(r.sec, 80) : "", r.quote ? "- Passage :\n> " + clip(r.quote, 300).replace(/\n/g, "\n> ") : "",
-  Array.isArray(r.errs) && r.errs.length ? "- Erreurs récentes de l'appli :\n" + r.errs.slice(0, 5).map(e => "  - " + clip(e && e.m, 160) + (e && e.w ? " (" + clip(e.w, 40) + ")" : "")).join("\n") : "",
-  r.note ? "- Remarque : " + clip(r.note, 1500) : "", r.text ? "\n> " + clip(r.text, 200).replace(/\n/g, "\n> ") : ""].filter(Boolean).join("\n"));
+const TYPE_FR = { question: "Question", lesson: "Cours", step: "Aventure" };
+const KIND_FR = { wrong: "C’est faux", unclear: "Pas clair", hard: "Trop compliqué", disputed: "Réponse discutable", typo: "Faute ou coquille", other: "Autre", source: "Source à vérifier", idea: "Idée" };
+const oneLine = (v, n) => clip(v, n).replace(/\s+/g, " ").trim();
+/* Titre lisible : « Question · e2-enseigner20-13 — Pourquoi choisir un fond de sable… (2) ». Le « (N) » final est lu par scripts/signalement.js. */
+const titleOf = (r, id, count) => safe(TYPE_FR[clip(r.type, 12)] + " · " + id + (r.lab ? " — " + oneLine(r.lab, 70) + (String(r.lab).length > 70 ? "…" : "") : "") + " (" + count + ")");
+/* Corps en sections courtes : qui, quoi, où, détail. Sans nom renseigné : « Anonyme ». */
+const bodyOf = r => {
+  const who = oneLine(r.by, 40) || "Anonyme", id = clip(r.qid || r.ref, 80);
+  const head = ["**" + (KIND_FR[clip(r.kind, 20)] || clip(r.kind, 20)) + "** · signalé par **" + who + "**", "",
+    "| | |", "|---|---|", "| Élément | " + TYPE_FR[clip(r.type, 12)] + " `" + id + "` |",
+    "| Discipline | " + (univOf(r) === "apnee" ? "Apnée" : "Plongée bouteille") + " |",
+    "| Appli | v" + clip(r.v, 12) + " · " + clip(r.lang, 4).toUpperCase() + (r.mode ? " · mode " + clip(r.mode, 20) : "") + " · " + clip(r.d, 10) + " |"];
+  if (r.sec) head.push("| Section | " + oneLine(r.sec, 80) + " |");
+  const parts = [head.join("\n")];
+  if (r.note) parts.push("### Remarque\n" + clip(r.note, 1500).replace(/\n/g, "\n> ").replace(/^/, "> "));
+  if (r.quote) parts.push("### Passage signalé\n> " + clip(r.quote, 300).replace(/\n/g, "\n> "));
+  if (r.given) parts.push("### Réponse donnée\n" + oneLine(r.given, 200));
+  if (r.text) parts.push("### Texte de l’écran\n> " + clip(r.text, 200).replace(/\n/g, "\n> "));
+  if (Array.isArray(r.errs) && r.errs.length) parts.push("<details><summary>Erreurs récentes de l’appli</summary>\n\n" + r.errs.slice(0, 5).map(e => "- " + clip(e && e.m, 160) + (e && e.w ? " (" + clip(e.w, 40) + ")" : "")).join("\n") + "\n</details>");
+  return safe(parts.join("\n\n"));
+};
 
 /* GET /status?refs=a,b,c (20 max) : où en sont les signalements ? Réponse { ref: { s: "open"|"closed", f: "2.65.1", q: 1 } }.
    f = version de correction (étiquette « corrigé:X.Y.Z »), q = 1 si l'issue est étiquetée « fondé ». Seules les issues connues
@@ -82,10 +98,10 @@ export default {
         res = await gh("/issues/" + issue.n + "/comments", "POST", { body: bodyOf(r) });
         if (!res.ok) return out(502, "github " + res.status);
         issue.c++;
-        res = await gh("/issues/" + issue.n, "PATCH", { state: "open", title: safe("[" + clip(r.type, 12) + "] " + id + " (" + issue.c + ")") });
+        res = await gh("/issues/" + issue.n, "PATCH", { state: "open", title: titleOf(r, id, issue.c) });
         if (!res.ok) return out(502, "github " + res.status);
       } else {
-        res = await gh("/issues", "POST", { title: safe("[" + clip(r.type, 12) + "] " + id + " (1)"), body: bodyOf(r), labels: ["signalement", "motif:" + kind, "type:" + clip(r.type, 12), "discipline:" + univOf(r)] });
+        res = await gh("/issues", "POST", { title: titleOf(r, id, 1), body: bodyOf(r), labels: ["signalement", "motif:" + kind, "type:" + clip(r.type, 12), "discipline:" + univOf(r)] });
         if (!res.ok) return out(502, "github " + res.status);
         issue = { n: (await res.json()).number, c: 1 };
       }

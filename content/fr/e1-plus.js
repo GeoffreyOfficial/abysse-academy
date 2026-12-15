@@ -408,7 +408,7 @@ ${VAL}Prérogatives exactes de l’initiateur (espace d’évolution, effectifs,
 
   C.extend("e2-enseigner20", { quiz: [
     { q: "En mer, le premier exercice d’une séance se fait plutôt…", c: ["peu profond, près d’un repère", "au plus profond prévu", "en pleine eau, sans repère", "pendant la remontée"], a: 0, e: "On commence là où l’élève est le plus à l’aise." },
-    { q: "Pourquoi enseigner sur un fond de sable ?", c: ["L’élève peut se poser sans abîmer la vie", "L’eau y est plus chaude", "Le courant y est plus fort", "La visibilité y est toujours meilleure"], a: 0, e: "Un appui sûr et respectueux du milieu." },
+    { q: "Pourquoi choisir un fond de sable, jamais un herbier, pour les premiers exercices ?", c: ["Faible profondeur : l’élève est en sécurité, sans abîmer l’herbier de posidonie", "L’eau y est plus chaude", "Le courant y est plus fort", "La visibilité y est toujours meilleure"], a: 0, e: "Les premiers exercices se font sur un fond de sable peu profond (6 m) : l’élève ne peut pas descendre plus bas. Jamais sur la posidonie (espèce protégée). Le sable abrite aussi de la vie : dès que l’élève sait se stabiliser, on travaille en stabilisation, sans se poser." },
     { q: "Le nombre d’élèves par encadrant, en enseignement…", c: ["est limité par la réglementation", "dépend de la visibilité seulement", "est libre si l’eau est calme", "est fixé par l’élève"], a: 0, e: "À vérifier avec ton formateur." },
     { q: "Plus profond, l’élève…", c: ["consomme plus et peut être gêné par la narcose", "consomme moins car il respire plus lentement", "n’a plus besoin d’équilibrer ses oreilles", "est plus calme car la lumière est plus douce"], a: 0, e: "On adapte la durée et la complexité." }
   ] });

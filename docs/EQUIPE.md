@@ -218,6 +218,9 @@ Dire « thème X » au Chef technique donne cette section à jour. Les chemins s
 
 Les plus récents en tête. Format : voir « Fin de travail d'un fil enfant ».
 
+- 2026-12-15 · signalements · `worker/index.mjs`, `js/views/help.js` (`compact`, champ `repby`), `locales/fr.js`/`en.js` (`rep.by*`) · issues GitHub lisibles : titre « Question · id — texte (N) », corps en tableau + sections (Remarque, Passage, Réponse), `<details>` pour les erreurs ; champ « Ton prénom ou pseudo » (prérempli depuis le profil, « Anonyme » si vide) · **le Worker est déployé hors dépôt : redéployer** (workflow « Déployer le Worker ») ; le « (N) » final du titre est lu par `scripts/signalement.js`
+- 2026-12-15 · cours/quiz · `content/fr/diagrams-plus.js` (`circ8`), `e1-plus.js`, `boss-epic.js` (+ EN) · schéma de circulation en 8 (cœur droit à gauche de l'image), question sable/posidonie, boss E2 : le DP fixe les paramètres (issues #9 #10 #11)
+
 - 2026-12-12 · sans bump (à numéroter) · cours/UI · `js/core/router.js` (`R.keepY`), `js/views/learn.js` (clic d'onglet), `css/base.css` (`.sp-x`), `tests/onglet-cours-defilement.test.js` · changer d'onglet d'un cours (À retenir, À approfondir…) garde la position de défilement au lieu de remonter en haut ; (croix de la pastille déjà agrandie par un autre fil) · piège : `R.keepY` est consommé par le prochain rendu, ne le poser que si l'adresse change
 - 2026-12-12 · version : à numéroter · design · `css/base.css` · croix « × » de la pastille de synchro (`.sync-pastille .sp-x`) agrandie : glyphe 26 px, zone tactile 44×44 px (marges négatives, la pastille garde sa hauteur), couleur `--ink`.
 - 2026-12-12 · 2.71.1 · signalements · `content/*/aventures-n2-wahou.js` / `stories-6.js` (e7 : durée totale depuis 32 m précisée), `help.js` (fenêtre de signalement fermée pendant l'envoi : plus d'erreur, toast à la place) · issues #7 et #8 fermées · aucune étiquette « todo » dans le dépôt : « todo » = issues ouvertes.

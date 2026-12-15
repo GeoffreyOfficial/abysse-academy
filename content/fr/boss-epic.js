@@ -501,10 +501,10 @@
           X("Je fais tout l’exercice à 12 m, ils iront plus vite.", "On commence là où l’élève est en sécurité : faible profondeur, puis on progresse.", "e2-seance"),
           O("Objectif, démo en surface, exercice à 6 m, puis petite exploration.", "Une séance progressive, avec un objectif clair et le plaisir à la fin.", "e2-seance", "q2", { say: ["yanis", "Ok, si on commence doucement…"] }),
           X("On improvise selon la météo en arrivant au fond.", "Une séance se prépare : objectif, déroulé, sécurité.", "e2-seance") ] },
-      q2: { depth: 0, scene: "Avant de partir.", st: { z: "deck" }, who: "bastien", text: "Tu pars où, avec qui, combien de temps ?", q: "Que lui annonces-tu ?",
+      q2: { depth: 0, scene: "Avant de partir.", st: { z: "deck" }, who: "bastien", text: "Bastien attend ta demande avant le départ.", q: "Que lui dis-tu ?",
         choices: [
-          O("Clara et Yanis, 6 m puis 12 m maximum, 40 minutes, retour au mouillage.", "Le DP doit connaître la palanquée, les paramètres et l’heure de retour.", "e2-orga", "q3"),
-          X("On va juste à côté, je te fais signe en remontant.", "Le DP a besoin de paramètres précis pour la fiche de sécurité.", "e2-orga"),
+          O("Clara et Yanis, exercices de 6 m, 40 minutes : tu valides le site, les paramètres et l’heure de retour ?", "C’est le DP qui fixe les paramètres de la plongée : le moniteur lui donne son besoin (palanquée, séance) et applique ce que le DP décide.", "e2-orga", "q3"),
+          X("On va juste à côté, je te fais signe en remontant.", "Le DP a besoin de ton besoin précis pour fixer les paramètres et la fiche de sécurité.", "e2-orga"),
           X("Rien : je suis moniteur, je gère.", "Même moniteur, on travaille dans le cadre fixé par le DP.", "e2-orga") ] },
       q3: { depth: 6, scene: "6 m, à genoux sur le sable. Clara lâche l’embout et ne le retrouve plus.", st: { ev: { k: "mask", who: "clara" }, boss: "far", a: { me: { p: "kneel" } } }, q: "Que fais-tu ?",
         choices: [
