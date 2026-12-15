@@ -107,7 +107,7 @@
       ${tip("195,40 183,33 183,47", "d-pri")}${tip("330,151 323,139 337,139", "d-acc")}${tip("325,300 337,293 337,307", "d-acc")}${tip("190,189 183,201 197,201", "d-pri")}
       ${pill(195, 20, 130, "Poumons", "d-surf s-pri")}${pill(195, 282, 130, "Organes", "d-surf s-pri")}${pill(110, 151, 150, "Cœur droit", "d-surf s-pri")}${pill(270, 151, 150, "Cœur gauche", "d-surf s-pri")}
       ${lines(8, 96, ["Sang chargé", "en CO₂"], "t-pri", 16)}${lines(512, 96, ["Sang", "oxygéné"], "t-acc", 16).replace("<text ", '<text text-anchor="end" ').replace(/<tspan /g, '<tspan text-anchor="end" ')}
-      ${lines(512, 244, ["Sang", "oxygéné"], "t-acc", 16).replace("<text ", '<text text-anchor="end" ').replace(/<tspan /g, '<tspan text-anchor="end" ')}${lines(8, 244, ["Sang chargé", "en CO₂ (et azote)"], "t-pri", 16)}`, cap);
+      ${lines(512, 244, ["Sang", "oxygéné"], "t-acc", 16).replace("<text ", '<text text-anchor="end" ').replace(/<tspan /g, '<tspan text-anchor="end" ')}${lines(8, 244, ["Sang chargé", "en CO₂"], "t-pri", 16)}`, cap);
   };
   C.dgb = { flow, cycle, zones, profile, bubbles, gauge, team, signs, ear };
   C.addDiagrams({
