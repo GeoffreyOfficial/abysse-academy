@@ -142,24 +142,43 @@ AA.content.trans("physio", {
   title: "Anatomy and physiology",
   sub: "Breathing, circulation, the ear",
   essentiel: `<h3>Breathing</h3>
+<div class="tbl"><table><tr><th>Step</th><th>What happens</th></tr>
+<tr><td>1 · The airways</td><td>Trachea → bronchi: air passes through but <b>exchanges nothing</b> with the blood. This is the <b>dead space</b>.</td></tr>
+<tr><td>2 · The alveoli</td><td>Tiny sacs at the end of the bronchi. <b>Gas exchange</b> with the blood: O₂ goes in, CO₂ comes out.</td></tr>
+<tr><td>3 · The trigger</td><td>The urge to breathe comes mostly from the <b>rise in CO₂</b> in the blood, not from the lack of O₂.</td></tr></table></div>
 <ul>
-<li>Air passes through the trachea and bronchi down to the <b>alveoli</b>. That is where <b>gas exchange</b> with the blood happens: O₂ goes in, CO₂ comes out.</li>
-<li>What triggers the urge to breathe is mostly the <b>rise in CO₂</b> in the blood, not the lack of O₂.</li>
-<li>After a forced exhalation, there is always air left in the lungs (residual volume).</li>
+<li><b>Residual volume</b>: even after a maximal exhalation, <b>1 to 1.5 L</b> of air stays in the lungs. They never empty completely.</li>
+<li><b>Breathe deeply and slowly</b>, with a complete exhalation: fresh air reaches the alveoli. Small, quick breaths only renew the dead space and let CO₂ build up: that is the basis of breathlessness.</li>
 </ul>
 <h3>Circulation</h3>
+<div class="callout ex"><span class="eyebrow">The path of the blood</span><p><b>Body</b> → right heart → <b>lungs</b> (the blood takes up O₂, gives off CO₂ and nitrogen) → left heart → <b>body</b>.</p></div>
 <ul>
-<li>Right heart → lungs (the blood loads up with O₂ and gets rid of CO₂ and nitrogen) → left heart → the whole body.</li>
-<li>The lungs filter the small bubbles returning from the body. A <b>patent foramen ovale (PFO)</b>, a small communication between the atria present in part of the population, can let bubbles pass into the arterial circulation: higher risk of decompression sickness.</li>
+<li>After the dive, <b>small nitrogen bubbles</b> circulate in the veins. They are normally <b>stopped in the lung capillaries</b> (the "lung filter"), then breathed out. Hence the value of a slow ascent.</li>
+<li>A <b>patent foramen ovale (PFO)</b>, a small communication between the atria present in part of the population, lets bubbles bypass this filter towards the arteries: higher risk of DCS.</li>
+<li><b>Immersion</b>: blood is pushed towards the chest and the body eliminates water (immersion diuresis, hence the urge to urinate). Dehydration favours DCS: drink before and after.</li>
 </ul>
 <h3>Ear</h3>
+<div class="tbl"><table><tr><th>Part</th><th>Content</th><th>Role</th></tr>
+<tr><td>External</td><td>Canal up to the <b>eardrum</b></td><td>Picks up sounds</td></tr>
+<tr><td>Middle</td><td><b>Air</b> cavity, linked to the throat by the <b>Eustachian tube</b></td><td>This is what you equalise</td></tr>
+<tr><td>Inner</td><td>Filled with fluid</td><td>Hearing and balance</td></tr></table></div>
 <ul>
-<li>External ear (canal), <b>eardrum</b>, middle ear (air cavity), inner ear (hearing and balance).</li>
-<li>The <b>Eustachian tube</b> connects the middle ear to the back of the throat. Equalising means passing air through it.</li>
-<li>On the descent: equalise <b>early and often, before the pain</b>. Pain = go up a little and try again.</li>
-<li>Manoeuvres: swallowing, jaw movements, <b>Valsalva</b> (pinch the nose, blow gently). Never a forced Valsalva, and <b>never on the ascent</b>.</li>
+<li>On the descent, water pressure <b>pushes the eardrum towards the middle ear</b> until air is passed through the Eustachian tube.</li>
+<li>Equalise <b>early and often, before the pain</b>. Pain = go up a little and try again.</li>
+<li><b>Valsalva</b>: pinch the nose, blow gently. <b>Frenzel</b>: the tongue pushes air towards the nose, glottis closed (gentler). Swallowing and jaw movements help too. Never a forced manoeuvre.</li>
+<li><b>On the ascent</b>, air escapes by itself: <b>never a Valsalva</b>. Sudden dizziness on the ascent (one ear equalising less well than the other): stop, stabilise, go back down a little.</li>
 </ul>
-<div class="callout check"><span class="eyebrow">For the written exam</span>N2 physiology questions stay simple. Above all you must be able to link an organ to an accident: alveoli and lung overpressure injury, middle ear and barotrauma, circulation and DCS.</div>
+<h3>Sinuses and digestion</h3>
+<ul>
+<li>The <b>sinuses</b> (forehead, above the eyes) are air cavities linked to the nose. Blocked by a cold, they hurt on the descent: go up a little, do not force, give up if it persists.</li>
+<li>Stomach gas expands on the ascent: avoid fizzy drinks and heavy meals before the dive.</li>
+</ul>
+<h3>Linking organ to accident</h3>
+<div class="tbl"><table><tr><th>Organ</th><th>Accident</th><th>Cause</th></tr>
+<tr><td>Alveoli</td><td>Lung overpressure injury</td><td>Ascending while holding your breath (Boyle-Mariotte)</td></tr>
+<tr><td>Middle ear, sinuses</td><td>Barotrauma</td><td>Air that cannot get through (Boyle-Mariotte)</td></tr>
+<tr><td>Blood, tissues</td><td>DCS</td><td>Nitrogen bubbles (Henry)</td></tr></table></div>
+<div class="callout check"><span class="eyebrow">For the written exam</span>N2 physiology questions stay simple: link an organ to an accident (table above) and know the right reflexes: long exhalation against breathlessness, never a Valsalva on the ascent.</div>
 <h3>In practice</h3><div class="callout ex"><span class="eyebrow">Example · breathlessness</span><p>You kick against the current at 20 m. Your breathing becomes short and fast, you feel you are running out of air although your cylinder is full. It is not oxygen that is missing: it is <b>CO₂</b> building up, because you are no longer breathing out enough. Remedy: you stop, you hold on, and you <b>breathe out slowly</b>. Within a minute, the rhythm drops.</p></div><div class="callout trap"><span class="eyebrow">The trap</span><p>Breathing in harder to "get more air" makes breathlessness worse. It is the exhalation you must lengthen.</p></div>{{situ:n2-physio}}`,
   approfondir: `<h3>Lung volumes</h3>
 <div class="tbl"><table><tr><th>Volume</th><th>Adult order of magnitude</th></tr>

@@ -307,24 +307,43 @@ AA.content.module({
   sub: "Respiration, circulation, oreille",
   essentiel: `
 <h3>Respiration</h3>
+<div class="tbl"><table><tr><th>Étape</th><th>Ce qui se passe</th></tr>
+<tr><td>1 · Les voies aériennes</td><td>Trachée → bronches : l’air passe, mais <b>n’échange rien</b> avec le sang. C’est l’<b>espace mort</b>.</td></tr>
+<tr><td>2 · Les alvéoles</td><td>Fines poches au bout des bronches. <b>Échanges gazeux</b> avec le sang : l’O₂ entre, le CO₂ sort.</td></tr>
+<tr><td>3 · Le déclencheur</td><td>L’envie de respirer vient surtout de la <b>hausse du CO₂</b> dans le sang, pas du manque d’O₂.</td></tr></table></div>
 <ul>
-<li>L’air passe par la trachée, les bronches, jusqu’aux <b>alvéoles</b>. C’est là que se font les <b>échanges gazeux</b> avec le sang : l’O₂ entre, le CO₂ sort.</li>
-<li>Ce qui déclenche l’envie de respirer, c’est surtout <b>l’augmentation du CO₂</b> dans le sang, pas le manque d’O₂.</li>
-<li>Après une expiration forcée, il reste toujours de l’air dans les poumons (volume résiduel).</li>
+<li><b>Volume résiduel</b> : même après une expiration maximale, il reste <b>1 à 1,5 L</b> d’air. Les poumons ne se vident jamais.</li>
+<li><b>Respirer ample et lent</b>, expiration complète : l’air frais atteint les alvéoles. Des petites inspirations rapides ne renouvellent que l’espace mort et laissent le CO₂ s’accumuler : c’est la base de l’essoufflement.</li>
 </ul>
 <h3>Circulation</h3>
+<div class="callout ex"><span class="eyebrow">Le trajet du sang</span><p><b>Corps</b> → cœur droit → <b>poumons</b> (le sang prend de l’O₂, rend le CO₂ et l’azote) → cœur gauche → <b>corps</b>.</p></div>
 <ul>
-<li>Cœur droit → poumons (le sang se charge en O₂ et se débarrasse du CO₂ et de l’azote) → cœur gauche → tout le corps.</li>
-<li>Les poumons filtrent les petites bulles qui reviennent du corps. Le <b>foramen ovale perméable (FOP)</b>, une petite communication entre les oreillettes présente chez une partie de la population, peut laisser passer des bulles vers la circulation artérielle : risque d’accident de désaturation plus élevé.</li>
+<li>Après la plongée, de <b>petites bulles</b> d’azote circulent dans les veines. Elles sont normalement <b>arrêtées dans les capillaires des poumons</b> (le « filtre pulmonaire »), puis évacuées à l’expiration. D’où l’intérêt d’une remontée lente.</li>
+<li>Le <b>foramen ovale perméable (FOP)</b>, petite communication entre les oreillettes présente chez une partie de la population, laisse des bulles contourner ce filtre vers les artères : risque d’ADD plus élevé.</li>
+<li><b>Immersion</b> : le sang est repoussé vers le thorax et le corps élimine de l’eau (diurèse d’immersion, d’où l’envie d’uriner). Une déshydratation favorise l’ADD : on boit avant et après.</li>
 </ul>
 <h3>Oreille</h3>
+<div class="tbl"><table><tr><th>Partie</th><th>Contenu</th><th>Rôle</th></tr>
+<tr><td>Externe</td><td>Conduit jusqu’au <b>tympan</b></td><td>Capte les sons</td></tr>
+<tr><td>Moyenne</td><td>Cavité d’<b>air</b>, reliée à la gorge par la <b>trompe d’Eustache</b></td><td>C’est elle qu’on équilibre</td></tr>
+<tr><td>Interne</td><td>Remplie de liquide</td><td>Audition et équilibre</td></tr></table></div>
 <ul>
-<li>Oreille externe (conduit), <b>tympan</b>, oreille moyenne (cavité d’air), oreille interne (audition et équilibre).</li>
-<li>La <b>trompe d’Eustache</b> relie l’oreille moyenne à l’arrière-gorge. Équilibrer, c’est y faire passer de l’air.</li>
-<li>À la descente : équilibrer <b>tôt et souvent, avant la douleur</b>. Douleur = on remonte un peu et on réessaie.</li>
-<li>Manœuvres : déglutition, mouvements de mâchoire, <b>Valsalva</b> (nez pincé, souffler doucement). Jamais de Valsalva forcé, et <b>jamais à la remontée</b>.</li>
+<li>À la descente, la pression de l’eau <b>repousse le tympan vers l’oreille moyenne</b> tant qu’on n’y fait pas passer d’air par la trompe d’Eustache.</li>
+<li>Équilibrer <b>tôt et souvent, avant la douleur</b>. Douleur = on remonte un peu et on réessaie.</li>
+<li><b>Valsalva</b> : nez pincé, on souffle doucement. <b>Frenzel</b> : la langue pousse l’air vers le nez, glotte fermée (plus doux). Déglutition et mouvements de mâchoire aident aussi. Jamais de manœuvre forcée.</li>
+<li><b>À la remontée</b>, l’air sort tout seul : <b>jamais de Valsalva</b>. Un vertige brutal à la remontée (une oreille s’équilibre moins bien que l’autre) : on s’arrête, on se stabilise, on redescend un peu.</li>
 </ul>
-<div class="callout check"><span class="eyebrow">Pour l’écrit</span>Les questions de physiologie au N2 restent simples. Il faut surtout savoir relier un organe à un accident : alvéoles et surpression pulmonaire, oreille moyenne et barotraumatisme, circulation et ADD.</div>
+<h3>Sinus et digestion</h3>
+<ul>
+<li>Les <b>sinus</b> (front, au-dessus des yeux) sont des cavités d’air reliées au nez. Bloqués par un rhume, ils font mal à la descente : on remonte un peu, on ne force pas, on renonce si ça persiste.</li>
+<li>Les gaz de l’estomac se dilatent à la remontée : on évite les boissons gazeuses et les repas lourds avant la plongée.</li>
+</ul>
+<h3>Relier l’organe à l’accident</h3>
+<div class="tbl"><table><tr><th>Organe</th><th>Accident</th><th>Cause</th></tr>
+<tr><td>Alvéoles</td><td>Surpression pulmonaire</td><td>Remontée en bloquant sa respiration (Mariotte)</td></tr>
+<tr><td>Oreille moyenne, sinus</td><td>Barotraumatisme</td><td>Air qui ne passe pas (Mariotte)</td></tr>
+<tr><td>Sang, tissus</td><td>ADD</td><td>Bulles d’azote (Henry)</td></tr></table></div>
+<div class="callout check"><span class="eyebrow">Pour l’écrit</span>Les questions de physiologie au N2 restent simples : il faut relier un organe à un accident (tableau ci-dessus) et connaître les bons réflexes : expiration longue contre l’essoufflement, jamais de Valsalva à la remontée.</div>
 `,
   approfondir: `
 <h3>Les volumes pulmonaires</h3>

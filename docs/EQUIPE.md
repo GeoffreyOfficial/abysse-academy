@@ -219,6 +219,7 @@ Dire « thème X » au Chef technique donne cette section à jour. Les chemins s
 
 Les plus récents en tête. Format : voir « Fin de travail d'un fil enfant ».
 
+- 2026-12-15 · version : à numéroter · cours · `content/fr/n2.js` + `content/en/n2-2.js` (module `physio`, `essentiel`) · cours « Anatomie et physiologie » (issue #12) réécrit plus précis et visuel : tableaux respiration/oreille/organe→accident, trajet du sang, espace mort, volume résiduel, filtre pulmonaire, diurèse, Frenzel, sinus : tout ce que le quiz (`audit-bouteille-b.js`, `questions-complementaires.js`) demande est désormais vu dans l'essentiel · garder les h3 Respiration/Circulation/Oreille (chips « Dans ce cours »), FR et EN modifiés ensemble
 - 2026-12-15 · signalements · `worker/index.mjs`, `js/views/help.js` (`compact`, champ `repby`), `locales/fr.js`/`en.js` (`rep.by*`) · issues GitHub lisibles : titre « Question · id — texte (N) », corps en tableau + sections (Remarque, Passage, Réponse), `<details>` pour les erreurs ; champ « Ton prénom ou pseudo » (prérempli depuis le profil, « Anonyme » si vide) · **le Worker est déployé hors dépôt : redéployer** (workflow « Déployer le Worker ») ; le « (N) » final du titre est lu par `scripts/signalement.js`
 - 2026-12-15 · cours/quiz · `content/fr/diagrams-plus.js` (`circ8`), `e1-plus.js`, `boss-epic.js` (+ EN) · schéma de circulation en 8 (cœur droit à gauche de l'image), question sable/posidonie, boss E2 : le DP fixe les paramètres (issues #9 #10 #11)
 
