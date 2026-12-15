@@ -1,0 +1,14 @@
+/* Écran de question du quiz (2.69.2) : énoncé plus petit et fluide, Calculatrice à côté de « Je doute », astuce discrète. */
+.qcard .qtag{margin-bottom:6px;gap:5px}
+.qcard .qtag .chip{font-size:var(--fs-xs);padding:3px 9px}
+.qhead{gap:8px;align-items:start}
+.qhead .qtext{font:700 clamp(1rem,3.9vw + .15rem,1.28rem)/1.3 var(--font-display);letter-spacing:0;margin-bottom:var(--sp-3);overflow-wrap:anywhere;hyphens:auto;text-wrap:pretty}
+.qhead .qread-btn,.qhead>button{width:38px;height:38px;min-width:38px;min-height:38px;padding:0}
+.qhead>button svg{width:18px;height:18px}
+.qcard .qactions{margin-top:var(--sp-3);gap:8px;flex-wrap:wrap}
+.qcard .qactions .chip{padding:7px 12px;max-width:100%;overflow-wrap:anywhere}
+.qcard .qactions .chip.dc-open{margin-left:auto}
+@media (max-width:359px){.qcard .qactions .chip{padding:7px 9px;font-size:var(--fs-xs)}.qcard .qactions .chip svg{width:16px;height:16px}}
+.qcard .choices .choice{padding-block:12px}
+.qcard .gesture-hint{font-size:.72rem;opacity:.8;margin-top:var(--sp-2);justify-content:flex-start;text-align:left}
+.qcard .qdk-row{margin-top:var(--sp-2)} .qcard .qdk{min-height:40px;padding:6px 14px}

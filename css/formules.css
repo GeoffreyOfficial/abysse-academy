@@ -1,0 +1,241 @@
+/* =====================================================================
+   Abysse Academy 2.16 · formules lisibles, sigles cliquables, carnet de
+   notes, « À retenir » aéré sur ordinateur. Couleurs : jetons du thème
+   (sombres, clairs, Nacre, Minuit, contraste), rien en dur.
+   ===================================================================== */
+
+/* ---------- Formules : bloc ---------- */
+.formula.fx{
+  --fxc:var(--primary);
+  position:relative;display:block;font:500 1.06rem/1.5 var(--font-body);font-variant-numeric:tabular-nums lining-nums;
+  color:var(--ink);background:linear-gradient(180deg,color-mix(in srgb,var(--fxc) 9%,var(--surface-2)),var(--surface-2));
+  border:1px solid color-mix(in srgb,var(--fxc) 34%,transparent);border-left:4px solid var(--fxc);
+  border-radius:var(--r-md);padding:14px 18px 16px;margin:18px 0;overflow-x:auto;overflow-wrap:normal;box-shadow:0 1px 0 color-mix(in srgb,var(--fxc) 12%,transparent) inset
+}
+.fx-lab{display:inline-flex;align-items:center;gap:6px;font:700 .68rem/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fxc);margin-bottom:8px}
+.fx-lab svg{width:14px;height:14px}
+.fx-rows{display:grid;gap:10px}
+.fx-row{line-height:2.1;text-wrap:balance}
+.fx-row + .fx-row{padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--fxc) 22%,transparent)}
+.fx-lhs{font-weight:800;color:var(--fxc)}
+.fx-lhs .fx-n{color:inherit}
+.fx-row sub,.fx-in sub,.fx-line sub{font-size:.68em;vertical-align:-.32em;line-height:0;font-weight:600}
+.fx-op{display:inline-block;font-weight:700;color:var(--fxc,var(--primary));padding:0 .08em;min-width:.7em;text-align:center}
+.fx-op.fx-eq{color:var(--gold)}
+.fx-op.fx-arw{color:var(--accent)}
+.fx-sign{font-weight:700}
+.fx-n{font-weight:700;white-space:nowrap}
+.fx-u{display:inline-block;font:600 .72em/1.5 var(--font-mono);padding:0 .45em;margin:0 .1em;border-radius:6px;background:color-mix(in srgb,var(--fxc,var(--primary)) 14%,transparent);color:var(--ink-2);vertical-align:.12em;white-space:nowrap}
+.fx-note{font-size:.82em;font-weight:500;color:var(--muted);font-style:italic}
+.fx-par{color:var(--muted);font-weight:400}
+/* Fractions empilées */
+.fx-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .14em;line-height:1.15;font-size:.92em;text-align:center}
+.fx-frac>.fx-num{padding:0 .3em .1em}
+.fx-frac>.fx-den{padding:.12em .3em 0;border-top:2px solid currentColor;min-width:100%}
+.fx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Enchaînements (Protéger → Examiner → …) */
+.fx-chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;line-height:1.3}
+.fx-chip{display:inline-block;padding:6px 12px;border-radius:var(--r-pill);background:var(--surface);border:1px solid color-mix(in srgb,var(--fxc) 40%,transparent);font-weight:700;font-size:.95em}
+
+/* ---------- Calculs des exemples chiffrés ---------- */
+.fx-calc{
+  margin:10px 0 2px;padding:12px 14px;border-radius:12px;display:grid;gap:4px;
+  background:color-mix(in srgb,var(--surface) 70%,transparent);border:1px solid var(--line-soft);
+  font:500 1rem/1.55 var(--font-body);font-variant-numeric:tabular-nums lining-nums;color:var(--ink);overflow-x:auto
+}
+.fx-line{padding:3px 0 3px 12px;border-left:2px solid color-mix(in srgb,var(--primary) 28%,transparent);white-space:normal}
+.fx-line .fx-frac{font-size:.88em}
+.fx-res{font-weight:800;color:var(--ink)}
+.fx-last{border-left-color:var(--gold);background:linear-gradient(90deg,var(--gold-soft),transparent 85%);border-radius:0 8px 8px 0;padding-top:5px;padding-bottom:5px}
+.fx-last .fx-res{color:var(--gold);font-size:1.06em}
+.fx-then{border-left-color:var(--accent);color:var(--ink-2);font-weight:600}
+.fx-then>.fx-op.fx-arw:first-child{margin-right:.25em}
+.fx-stepl{border-left-color:var(--line)}
+.callout.trap .fx-calc .fx-line{border-left-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.callout.check .fx-calc .fx-line{border-left-color:color-mix(in srgb,var(--gold) 40%,transparent)}
+
+/* ---------- Formules dans le texte ---------- */
+.fx-in,.prose b.kw.fx-in,.prose strong.kw.fx-in{
+  display:inline;font-weight:700;font-variant-numeric:tabular-nums;white-space:normal;
+  background:color-mix(in srgb,var(--primary) 12%,transparent)!important;border-radius:6px;padding:.08em .4em!important;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;color:var(--ink)
+}
+.fx-in .fx-op{padding:0;min-width:0;margin:0 .05em}
+.fx-in .fx-u{font-size:.78em}
+
+/* ---------- Sigles cliquables ---------- */
+abbr.sgl{
+  text-decoration:none;cursor:pointer;font-weight:inherit;border-radius:4px;
+  border-bottom:2px dotted color-mix(in srgb,var(--primary) 70%,transparent);padding:0 1px;
+  transition:background .15s
+}
+abbr.sgl:hover,abbr.sgl[aria-expanded="true"]{background:var(--primary-soft);border-bottom-style:solid}
+abbr.sgl:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+@media (pointer:coarse){abbr.sgl{padding:2px 1px}}
+.sgl-pop{
+  position:fixed;z-index:120;background:var(--surface);color:var(--ink);border:1px solid color-mix(in srgb,var(--primary) 40%,var(--line));
+  border-radius:var(--r-md);box-shadow:var(--shadow),0 0 0 1px rgba(0,0,0,.04);padding:12px 14px 12px;max-height:min(70vh,26rem);overflow:auto;
+  animation:sglIn .16s var(--ease)
+}
+.sgl-pop:focus{outline:none}
+.sgl-pop-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sgl-big{font:700 1.2rem/1.2 var(--font-display);color:var(--primary);letter-spacing:.02em}
+.sgl-pop .sgl-x{width:2rem;height:2rem}
+.sgl-x2{font-weight:700;margin:6px 0 4px;line-height:1.35}
+.sgl-d{margin:0 0 10px;color:var(--ink-2);line-height:1.5}
+.sgl-acts{gap:6px;flex-wrap:wrap}
+@keyframes sglIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sgl-pop.above{animation-name:sglInUp}
+@keyframes sglInUp{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.reduce-motion .sgl-pop{animation:none}
+
+/* ---------- « À retenir » ---------- */
+.memo.mini>div{padding:10px 12px}
+.side-card .memo.mini{gap:8px}
+.memo:not(.mini){counter-reset:memo}
+.memo:not(.mini)>div{counter-increment:memo;position:relative;padding:14px 16px 14px 52px;border:1px solid var(--line-soft);border-left:3px solid var(--primary)}
+.memo:not(.mini)>div::before{content:counter(memo);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 .78rem/1 var(--font-mono);background:var(--primary-soft);color:var(--primary)}
+.memo:not(.mini) b{line-height:1.35;margin-bottom:4px}
+.memo:not(.mini) span{line-height:1.55}
+@media (min-width:1024px){
+  .memo:not(.mini){grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:12px}
+  .memo:not(.mini)>div{padding:16px 18px 16px 56px}
+  .side-card{padding:14px 16px}
+  .side-card .eyebrow{margin:0 0 10px}
+}
+
+/* ---------- Notes : boutons dans le cours ---------- */
+.nb-hbtn{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;margin-left:8px;padding:4px 7px;border-radius:var(--r-pill);border:1px solid var(--line-soft);background:transparent;color:var(--muted);cursor:pointer;font:600 .72rem/1 var(--font-body);opacity:.55;transition:opacity .15s,background .15s}
+.nb-hbtn svg{width:14px;height:14px}
+.prose h3:hover .nb-hbtn,.nb-hbtn:focus-visible,.nb-hbtn.has{opacity:1}
+.nb-hbtn.has{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 50%,transparent);background:var(--gold-soft)}
+.nb-hbtn:hover{background:var(--surface-2);color:var(--ink)}
+@media (pointer:coarse){.nb-hbtn{opacity:.8;padding:6px 9px}}
+.nb-count{display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 4px;border-radius:var(--r-pill);background:var(--gold);color:var(--gold-ink);font:700 .68rem/1 var(--font-body);margin-left:4px;vertical-align:1px}
+.nb-selbtn{position:fixed;z-index:110;box-shadow:var(--shadow);animation:sglIn .14s var(--ease)}
+.nb-flash{animation:nbFlash 2.4s var(--ease)}
+@keyframes nbFlash{0%,60%{background:var(--gold-soft);box-shadow:0 0 0 6px var(--gold-soft)}100%{background:transparent;box-shadow:none}}
+.nb-inlesson{margin-top:var(--sp-5);display:grid;gap:var(--sp-3)}
+.nb-inlesson h3{margin:0}
+.nb-side .nb-mini{display:grid;gap:2px;text-align:left;width:100%;padding:8px 10px;border-radius:var(--r-sm);background:var(--surface-2);border:0;color:var(--ink);cursor:pointer;margin-top:6px}
+.nb-side .nb-mini:hover{background:var(--surface-3)}
+.nb-side .nb-mini .xs{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- Feuille « Note » ---------- */
+.nb-sheet{display:grid;gap:var(--sp-3)}
+.nb-sheet .eyebrow{display:flex;align-items:center;gap:6px;margin:0}
+.nb-sheet .eyebrow svg{width:14px;height:14px}
+.nb-refrow{gap:8px;align-items:center;min-width:0}
+.nb-ref{max-width:100%;min-width:0}
+.nb-ref span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.nb-ta{min-height:9rem;font:500 1rem/1.55 var(--font-body);resize:vertical}
+.nb-foot{gap:8px;flex-wrap:wrap}
+.nb-foot .iconbtn[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.nb-more{margin:0}
+.nb-quote{margin:0;padding:8px 12px;border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:0 10px 10px 0;font-size:var(--fs-sm);color:var(--ink-2);font-style:italic;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ---------- Carnet #/notes ---------- */
+.nb-intro{margin-top:0}
+.nb-sync{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);margin-bottom:var(--sp-4)}
+.nb-sync svg{width:16px;height:16px;color:var(--muted)} .nb-sync.ok svg{color:var(--ok)}
+.nb-tools{display:grid;gap:var(--sp-3);margin-bottom:var(--sp-4)}
+.nb-row2{display:flex;gap:var(--sp-3);align-items:center;flex-wrap:wrap;justify-content:space-between}
+.nb-kinds{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.nb-kinds button{white-space:nowrap}
+.nb-sortl{display:flex;align-items:center;gap:6px}
+.nb-sort{width:auto;min-height:2.4rem;padding:6px 10px}
+.nb-ws,.nb-modf{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.nb-list{display:grid;gap:var(--sp-3)}
+.nb-grp{margin:var(--sp-4) 0 0;font-size:var(--fs-md);color:var(--muted)}
+.nb-card{display:grid;gap:8px;padding:14px 16px;border-left:3px solid var(--wc,var(--line));margin:0}
+.nb-card.pin{border-left-color:var(--gold)}
+.nb-card-h{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;min-width:0}
+.nb-refbtn{display:inline-flex;align-items:flex-start;gap:6px;min-width:0;background:none;border:0;padding:2px 0;color:var(--primary);font:600 var(--fs-sm)/1.35 var(--font-body);text-align:left;cursor:pointer}
+.nb-refbtn.free{color:var(--muted);cursor:default}
+.nb-refbtn svg{width:15px;height:15px;flex:0 0 auto;margin-top:2px}
+.nb-refbtn>span{overflow-wrap:anywhere}
+button.nb-refbtn:hover>span{text-decoration:underline}
+.nb-w{font:700 .68rem/1 var(--font-mono);letter-spacing:.06em;color:var(--wc,var(--muted));margin-right:2px}
+.nb-pin{width:2.1rem;height:2.1rem;flex:0 0 auto;color:var(--muted)}
+.nb-pin[aria-pressed="true"]{color:var(--gold);border-color:var(--gold);background:var(--gold-soft)}
+.nb-txt{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.nb-txt mark,.nb-quote mark,.nb-refbtn mark{background:var(--gold-soft);color:inherit;border-radius:3px;padding:0 1px}
+.nb-card-f{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.nb-card-f .iconbtn{width:2.1rem;height:2.1rem}
+.nb-exp{margin-top:var(--sp-5);gap:8px}
+.nb-empty{display:grid;gap:var(--sp-3);justify-items:start}
+.nb-empty .medal{margin:0}
+.nb-empty ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+@media (min-width:1024px){
+  .nb-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,24rem),1fr));align-items:start}
+  .nb-grp{grid-column:1/-1}
+  .nb-inlesson .nb-list{grid-template-columns:1fr}
+}
+
+/* ---------- Questions et glossaire ---------- */
+.nb-qrow{justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.nb-qnote{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.nb-qnote .eyebrow{display:flex;align-items:center;gap:6px;color:var(--gold);margin-bottom:4px}
+.nb-qnote .eyebrow svg,.nb-mine .eyebrow svg{width:14px;height:14px}
+.nb-qsheet{display:grid;gap:var(--sp-3)}
+.nb-qsheet h3{margin:0;line-height:1.35}
+.nb-qc{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.nb-qc li{display:flex;gap:8px;align-items:flex-start;padding:8px 12px;border-radius:10px;background:var(--surface-2);color:var(--ink-2)}
+.nb-qc li.ok{background:var(--ok-soft);color:var(--ink);font-weight:600}
+.nb-qc li svg{width:16px;height:16px;color:var(--ok);flex:0 0 auto;margin-top:3px}
+.nb-mine{display:grid;gap:6px;justify-items:start;padding:10px 12px;border-radius:12px;background:var(--gold-soft)}
+.nb-srgrp{margin:var(--sp-4) 0}
+.nb-cours{margin-left:auto}
+
+@media print{.nb-hbtn,.nb-selbtn,.sgl-pop{display:none!important} abbr.sgl{border:0}}
+.memo span.fx-in,.memo .fx-in span{display:inline}
+.memo .fx-in .fx-u{display:inline-block}
+.pagehead > [data-nbnew]{margin-left:auto}
+.nb-undo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabbar-h) + 18px + env(safe-area-inset-bottom));z-index:130;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);box-shadow:var(--shadow);max-width:calc(100vw - 24px);animation:sglIn .16s var(--ease)}
+.nb-undo>span{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:var(--fs-sm);white-space:nowrap}
+.nb-undo svg{width:15px;height:15px}
+@media (min-width:1024px){.nb-undo{bottom:24px}}
+.nb-tools{grid-template-columns:minmax(0,1fr)}
+.nb-tools>*,.nb-row2>*{min-width:0}
+.nb-kinds{max-width:100%}
+
+/* ---------- 2.22 : variantes, cas, termes insécables, formules des « À retenir » ---------- */
+.fx-t{white-space:nowrap}
+.fx-tag{display:inline-block;font:700 .66rem/1.2 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fxc,var(--primary));background:color-mix(in srgb,var(--fxc,var(--primary)) 14%,transparent);border-radius:var(--r-pill);padding:3px 9px;white-space:nowrap}
+.fx-row.fx-var>.fx-tag{display:table;margin:0 0 2px;line-height:1.2}
+.fx-cases{display:grid;gap:6px;margin:6px 0 2px;line-height:1.5}
+.fx-case{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.fx-case .fx-in{font-size:.95em}
+.memo .fx-memo{display:grid;gap:6px;justify-items:start}
+.fx-disp{display:inline-block;max-width:100%;font-weight:700;color:var(--ink);line-height:1.9;padding:4px 12px;border-radius:10px;background:color-mix(in srgb,var(--primary) 11%,transparent);border-left:3px solid var(--primary);font-variant-numeric:tabular-nums;--fxc:var(--primary)}
+.fx-disp .fx-lhs{color:var(--primary)}
+.fx-disp sub{font-size:.68em;vertical-align:-.32em;line-height:0;font-weight:600}
+.fx-disp .fx-frac{font-size:.85em}
+.fx-memo>.fx-note{font-size:.86em}
+.fx-rest{display:block}
+.memo.mini .fx-disp{font-size:.95em;padding:2px 10px}
+.fx-in.fx-xp{white-space:nowrap}
+.fx-in sub{font-size:.68em}
+@media (max-width:420px){.fx-in.fx-xp{white-space:normal}}
+.memo .fx-memo span{display:inline;font-size:inherit}
+.memo .fx-memo>.fx-disp{display:inline-block}
+.memo .fx-memo>.fx-note,.memo .fx-memo>.fx-rest{display:block}
+.memo .fx-disp .fx-frac{display:inline-flex}
+.memo .fx-disp .fx-num,.memo .fx-disp .fx-den{display:block}
+.memo .fx-disp .fx-u{display:inline-block}
+.formula.fx{min-width:0;max-width:100%}
+.fx-disp .fx-t{white-space:normal}
+@media (max-width:340px){.fx-t{white-space:normal}}
+
+/* ---------- 2.27 : une formule sur une seule ligne ---------- */
+.fx-meas,.fx-meas *{white-space:nowrap!important}
+.fx-meas{width:max-content!important;max-width:none!important}
+.fx-leg{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:10px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--fxc,var(--primary)) 22%,transparent);line-height:1.5;color:var(--muted)}
+.fx-leg[hidden]{display:none!important}
+.fx-li{font-size:.78rem}
+.fx-li em{font-style:normal;font-weight:700;color:var(--fxc,var(--primary));margin-right:.2em}
+.fx-li sub{font-size:.7em;line-height:0}
+.fx-calc>.fx-leg{margin:8px 0 0 12px}
+.memo .fx-memo>.fx-leg{display:flex}
+.memo .fx-memo>.fx-leg[hidden]{display:none}
+.memo .fx-memo>.fx-leg small{display:inline;font-size:.76rem}
