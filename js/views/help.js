@@ -195,11 +195,12 @@
     const R = AA.REPORT, S = AA.S; if (!R.endpoint || navigator.onLine === false) return 0;
     const sent = (S.reports || []).filter(r => r.status === "sent" && (r.qid || r.ref) && !(r.fix && r.fix.s === "closed" && r.xpd));
     if (!sent.length) return 0;
-    const refs = Array.from(new Set(sent.map(r => r.qid || r.ref))).slice(0, 20);
+    const refOf = r => (r.qid || r.ref) + "~" + r.kind;   /* une issue par élément ET par motif (Worker) */
+    const refs = Array.from(new Set(sent.map(refOf))).slice(0, 20);
     let j; try { const res = await fetch(R.endpoint.replace(/\/$/, "") + "/status?refs=" + encodeURIComponent(refs.join(",")), { cache: "no-store" }); if (!res.ok) return 0; j = await res.json(); } catch (e) { return 0; }
     let thanks = 0, chg = 0; S.repXp = S.repXp && S.repXp.d === u.today() ? S.repXp : { d: u.today(), n: 0 };
     sent.forEach(r => {
-      const x = j[r.qid || r.ref]; if (!x) return;
+      const x = j[refOf(r)]; if (!x) return;
       if (JSON.stringify(r.fix) !== JSON.stringify(x)) chg++;
       r.fix = x;
       if (x.s === "closed" && x.q && x.f && !r.xpd && S.repXp.n < XP_DAY_MAX) { r.xpd = 1; S.repXp.n++; thanks++; }

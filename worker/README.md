@@ -1,6 +1,6 @@
 # Worker des signalements
 
-Reçoit le JSON allégé envoyé par l'appli et range chaque signalement dans une issue GitHub **par question / cours / écran** : un nouveau signalement sur le même élément s'ajoute en commentaire, le titre porte le compteur « (N) », et l'issue est rouverte si elle avait été fermée. Étiquettes `signalement`, `motif:*`, `type:*` (créées toutes seules). Anti-spam : 40 signalements/heure/adresse, renvois ignorés.
+Reçoit le JSON allégé envoyé par l'appli et range chaque signalement dans une issue GitHub **par question / cours / écran ET par motif** (« c'est faux » et « idée » sur le même cours = 2 issues, suivies séparément) : un nouveau signalement sur le même élément s'ajoute en commentaire, le titre porte le compteur « (N) », et l'issue est rouverte si elle avait été fermée. Étiquettes `signalement`, `motif:*`, `type:*` (créées toutes seules). Anti-spam : 40 signalements/heure/adresse, renvois ignorés.
 
 ## Déploiement automatique (recommandé)
 Le workflow « Déployer le Worker » (Actions) crée le KV, déploie et pose le secret. Il lit 3 secrets du dépôt : voir [GUIDE-SECRETS.md](GUIDE-SECRETS.md). L'adresse workers.dev s'affiche dans le résumé du run.

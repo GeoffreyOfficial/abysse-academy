@@ -1,11 +1,12 @@
-/* Cloudflare Worker : reçoit les signalements de l'appli et les range dans GitHub, UNE issue par question/cours/écran.
-   Un nouveau signalement sur un élément déjà signalé s'ajoute en commentaire de l'issue existante (compteur « (N) » dans le titre,
+/* Cloudflare Worker : reçoit les signalements de l'appli et les range dans GitHub, UNE issue par question/cours/écran ET par motif
+   (une remarque « visuel/idée » et une remarque « c'est faux » sur le même cours donnent deux issues, suivies séparément).
+   Un nouveau signalement du même motif sur un élément déjà signalé s'ajoute en commentaire de l'issue existante (compteur « (N) » dans le titre,
    issue rouverte si elle avait été fermée). Étiquettes : signalement, motif:<kind>, type:<type>.
    Secrets : GITHUB_TOKEN (fine-grained, Issues lecture/écriture sur le seul dépôt). KV : REPORTS (correspondance élément → issue,
    anti-doublon, limite de débit). Variables : REPO, ORIGINS, LIMIT_PER_HOUR (défaut 40). */
 const MAX_REPORTS = 20, MAX_BODY = 40000, THUMB_ALERT = 3;
 const KINDS = ["wrong", "unclear", "hard", "disputed", "typo", "other", "source", "idea", "clair", "flou"], TYPES = ["question", "lesson", "step"];
-const ID_OK = /^[\w:./\-]{1,80}$/;   /* identifiants d'éléments : lettres, chiffres, : . / - _ seulement */
+const ID_OK = /^[\w:./\-]{1,80}$/, REF_OK = /^[\w:./\-]{1,80}(~[a-z]{1,20})?$/;   /* « id~motif » : réf. d'une issue (GET /status) */   /* identifiants d'éléments : lettres, chiffres, : . / - _ seulement */
 const clip = (v, n) => String(v == null ? "" : v).slice(0, n);
 /* Neutralise les @mentions et les blocs de code pour qu'un signalement ne notifie personne. */
 const safe = s => s.replace(/@/g, "@​").replace(/```/g, "'''");
@@ -15,7 +16,7 @@ const TYPE_FR = { question: "Question", lesson: "Cours", step: "Aventure" };
 const KIND_FR = { wrong: "C’est faux", unclear: "Pas clair", hard: "Trop compliqué", disputed: "Réponse discutable", typo: "Faute ou coquille", other: "Autre", source: "Source à vérifier", idea: "Idée" };
 const oneLine = (v, n) => clip(v, n).replace(/\s+/g, " ").trim();
 /* Titre lisible : « Question · e2-enseigner20-13 — Pourquoi choisir un fond de sable… (2) ». Le « (N) » final est lu par scripts/signalement.js. */
-const titleOf = (r, id, count) => safe(TYPE_FR[clip(r.type, 12)] + " · " + id + (r.lab ? " — " + oneLine(r.lab, 70) + (String(r.lab).length > 70 ? "…" : "") : "") + " (" + count + ")");
+const titleOf = (r, id, count) => safe(TYPE_FR[clip(r.type, 12)] + " · " + id + (r.lab ? " — " + oneLine(r.lab, 70) + (String(r.lab).length > 70 ? "…" : "") : "") + " · " + (KIND_FR[clip(r.kind, 20)] || clip(r.kind, 20)) + " (" + count + ")");
 /* Corps en sections courtes : qui, quoi, où, détail. Sans nom renseigné : « Anonyme ». */
 const bodyOf = r => {
   const who = oneLine(r.by, 40) || "Anonyme", id = clip(r.qid || r.ref, 80);
@@ -37,9 +38,10 @@ const bodyOf = r => {
    f = version de correction (étiquette « corrigé:X.Y.Z »), q = 1 si l'issue est étiquetée « fondé ». Seules les issues connues
    du Worker sont interrogées (aucune lecture libre de GitHub). Mise en cache 5 min. */
 async function status(req, env, cors) {
-  const refs = (new URL(req.url).searchParams.get("refs") || "").split(",").map(x => x.trim()).filter(x => ID_OK.test(x)).slice(0, 20), res = {};
+  const refs = (new URL(req.url).searchParams.get("refs") || "").split(",").map(x => x.trim()).filter(x => REF_OK.test(x)).slice(0, 20), res = {};
   for (const id of refs) {
-    const known = await env.REPORTS.get("el:" + id); if (!known) continue;
+    /* « id~motif » → issue de ce motif ; à défaut (anciennes issues regroupées par élément) → issue de l'élément. */
+    const known = await env.REPORTS.get("el:" + id) || await env.REPORTS.get("el:" + id.split("~")[0]); if (!known) continue;
     const g = await fetch("https://api.github.com/repos/" + env.REPO + "/issues/" + JSON.parse(known).n, { headers: { Authorization: "Bearer " + env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "abysse-signalements" } });
     if (!g.ok) continue;
     const j = await g.json(), names = (j.labels || []).map(l => l.name), fix = names.find(n => n.startsWith("corrigé:"));
@@ -92,7 +94,7 @@ export default {
         continue;
       }
       if (await env.REPORTS.get("seen:" + rid)) continue;               /* renvoi du même signalement : ignoré */
-      const key = "el:" + id, known = await env.REPORTS.get(key);
+      const key = "el:" + id + "~" + kind, known = await env.REPORTS.get(key);
       let issue = known ? JSON.parse(known) : null;
       if (issue) {
         res = await gh("/issues/" + issue.n + "/comments", "POST", { body: bodyOf(r) });

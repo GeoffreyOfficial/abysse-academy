@@ -17,7 +17,7 @@ let fails = 0; const ok = (c, m) => { if (c) console.log("  ✓ " + m); else { f
       let rejectRef = "";
       await ctx.route("**/abysse-signalements.*/**", r => {
         const refs = new globalThis.URL(r.request().url()).searchParams.get("refs") || "", o = {};
-        refs.split(",").forEach(x => { if (x) o[x] = x === rejectRef ? { s: "closed", f: "", q: 0 } : { s: "closed", f: "2.66.0", q: 1 }; });
+        refs.split(",").forEach(x => { if (x) o[x] = x.split("~")[0] === rejectRef ? { s: "closed", f: "", q: 0 } : { s: "closed", f: "2.66.0", q: 1 }; });
         r.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(o) });
       });
       const p = await ctx.newPage(); await p.goto(APP); await p.waitForFunction(() => window.AA && AA.router && AA.router.name);
