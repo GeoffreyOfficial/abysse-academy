@@ -61,7 +61,7 @@ jobs:
           fi
           [ -n "$sub" ] || { echo "::error::Aucun sous-domaine workers.dev disponible"; exit 1; }
           echo "Sous-domaine : $sub"
-      - name: Turnstile (anti-robot) : créer ou retrouver le widget
+      - name: "Turnstile (anti-robot), créer ou retrouver le widget"
         # Facultatif : si le jeton Cloudflare n'a pas la permission « Account > Turnstile > Edit », cette étape avertit et Turnstile reste désactivé
         # (le Worker garde la limite de 10 signalements/heure). La clé publique est servie par le Worker (GET /config), jamais écrite dans le dépôt.
         run: |
