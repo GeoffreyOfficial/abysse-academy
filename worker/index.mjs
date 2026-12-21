@@ -3,8 +3,10 @@
    Un nouveau signalement du même motif sur un élément déjà signalé s'ajoute en commentaire de l'issue existante (compteur « (N) » dans le titre,
    issue rouverte si elle avait été fermée). Étiquettes : signalement, motif:<kind>, type:<type>.
    Secrets : GITHUB_TOKEN (fine-grained, Issues lecture/écriture sur le seul dépôt). KV : REPORTS (correspondance élément → issue,
-   anti-doublon, limite de débit). Variables : REPO, ORIGINS, LIMIT_PER_HOUR (défaut 40). */
-const MAX_REPORTS = 20, MAX_BODY = 40000, THUMB_ALERT = 3;
+   anti-doublon, limite de débit). Variables : REPO, ORIGINS, LIMIT_PER_HOUR (défaut 10, par adresse ET par appareil), TURNSTILE_SITEKEY (publique, servie
+   par GET /config). Secret facultatif : TURNSTILE_SECRET (Cloudflare Turnstile : s'il est posé, chaque envoi doit porter un jeton valide « ts »).
+   Anti-spam : Turnstile, limite 10/h, champ piège « hp » (doit rester vide), taille du corps limitée. */
+const MAX_REPORTS = 10, MAX_BODY = 20000, THUMB_ALERT = 3, DEV_OK = /^[\w-]{8,48}$/;
 const KINDS = ["wrong", "unclear", "hard", "disputed", "typo", "other", "source", "idea", "clair", "flou"], TYPES = ["question", "lesson", "step"];
 const ID_OK = /^[\w:./\-]{1,80}$/, REF_OK = /^[\w:./\-]{1,80}(~[a-z]{1,20})?$/;   /* « id~motif » : réf. d'une issue (GET /status) */   /* identifiants d'éléments : lettres, chiffres, : . / - _ seulement */
 const clip = (v, n) => String(v == null ? "" : v).slice(0, n);
@@ -58,18 +60,27 @@ export default {
     const out = (code, msg) => new Response(msg, { status: code, headers: cors });
     if (req.method === "OPTIONS") return out(204, null);
     if (req.method === "GET" && new URL(req.url).pathname === "/status") return status(req, env, cors);
+    if (req.method === "GET" && new URL(req.url).pathname === "/config") return new Response(JSON.stringify({ sitekey: env.TURNSTILE_SECRET ? (env.TURNSTILE_SITEKEY || "") : "" }), { status: 200, headers: Object.assign({ "Content-Type": "application/json", "Cache-Control": "public, max-age=300" }, cors) });
     if (req.method !== "POST") return out(405, "POST only");
     if (allowed.length && !allowed.includes(origin)) return out(403, "origin");
     const raw = await req.text();
     if (raw.length > MAX_BODY) return out(413, "too large");
     let j; try { j = JSON.parse(raw); } catch (e) { return out(400, "json"); }
     if (!j || j.app !== "abysse-academy" || !Array.isArray(j.reports) || !j.reports.length) return out(400, "format");
-    const list = j.reports.slice(0, MAX_REPORTS);
-    /* Limite de débit : N signalements par heure et par adresse (compteur en KV). */
-    const ip = req.headers.get("CF-Connecting-IP") || "?", bucket = Math.floor(Date.now() / 3600000), rk = "rl:" + ip + ":" + bucket;
-    const used = parseInt(await env.REPORTS.get(rk) || "0", 10), limit = parseInt(env.LIMIT_PER_HOUR || "40", 10);
-    if (used + list.length > limit) return out(429, "rate");
-    await env.REPORTS.put(rk, String(used + list.length), { expirationTtl: 7200 });
+    if (j.hp) return out(200, "ok");                                    /* champ piège rempli : robot, on fait semblant d'accepter */
+    const list = j.reports.slice(0, MAX_REPORTS), ip = req.headers.get("CF-Connecting-IP") || "?";
+    /* Turnstile : si le secret est posé, le jeton à usage unique « ts » est vérifié auprès de Cloudflare avant toute écriture. */
+    if (env.TURNSTILE_SECRET) {
+      const fd = new FormData(); fd.append("secret", env.TURNSTILE_SECRET); fd.append("response", clip(j.ts, 2048)); if (ip !== "?") fd.append("remoteip", ip);
+      let v = null; try { v = await (await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: fd })).json(); } catch (e) { return out(502, "captcha"); }
+      if (!j.ts || !v || !v.success) return out(403, "captcha");
+    }
+    /* Limite de débit : LIMIT_PER_HOUR signalements par heure, par adresse ET par appareil (identifiant « dev » tiré au hasard par l'appli). */
+    const bucket = Math.floor(Date.now() / 3600000), limit = parseInt(env.LIMIT_PER_HOUR || "10", 10), keys = ["rl:" + ip + ":" + bucket];
+    if (j.dev && DEV_OK.test(String(j.dev))) keys.push("rd:" + j.dev + ":" + bucket);
+    const used = [];
+    for (const k of keys) { const u = parseInt(await env.REPORTS.get(k) || "0", 10); if (u + list.length > limit) return out(429, "rate"); used.push(u); }
+    for (let i = 0; i < keys.length; i++) await env.REPORTS.put(keys[i], String(used[i] + list.length), { expirationTtl: 7200 });
     const gh = (path, method, body) => fetch("https://api.github.com/repos/" + env.REPO + path, {
       method, headers: { Authorization: "Bearer " + env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "abysse-signalements", "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
     let res;

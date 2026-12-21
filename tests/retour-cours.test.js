@@ -14,7 +14,7 @@ let fails = 0; const ok = (c, m) => { if (c) console.log("  ✓ " + m); else { f
   try {
     for (const [name, w, h] of [["mobile-390", 390, 844], ["pc", 1280, 800]]) {
       const ctx = await b.newContext({ viewport: { width: w, height: h }, locale: "fr-FR" }); await ctx.addInitScript(() => { window.AA_NOGUARD = 1; });
-      const posts = []; await ctx.route("**/abysse-signalements.*/**", r => { posts.push(JSON.parse(r.request().postData())); r.fulfill({ status: 200, body: "ok" }); });
+      const posts = []; await ctx.route("**/abysse-signalements.*/**", r => { if (r.request().method() !== "POST") return r.fulfill({ status: 200, contentType: "application/json", body: '{"sitekey":""}' }); posts.push(JSON.parse(r.request().postData())); r.fulfill({ status: 200, body: "ok" }); });
       const p = await ctx.newPage(); await p.goto(URL); await p.waitForFunction(() => window.AA && AA.router && AA.router.name);
       await p.evaluate(() => { const S = AA.S; S.profile.onboarded = true; S.profile.name = "Test"; S.evoSeen = 9; S.profile.driveNag = "2099-01-01"; AA.path.applyLevel("n1"); S.profile.goal = "n2"; AA.store.save(); });
       await p.reload(); await p.waitForFunction(() => document.documentElement.classList.contains("ready"));
@@ -23,6 +23,7 @@ let fails = 0; const ok = (c, m) => { if (c) console.log("  ✓ " + m); else { f
       await p.evaluate(() => { setTimeout(() => { throw new Error("erreur de test"); }, 0); }); await p.waitForTimeout(100);
       await p.click("[data-thumb=down]"); await p.waitForFunction(() => document.querySelector("[data-thumbmsg]").textContent);
       ok(posts.length === 1 && posts[0].reports[0].kind === "flou" && posts[0].reports[0].ref === mid, name + " : 👎 envoyé au Worker (motif flou, cours " + mid + ")");
+      ok(/^[0-9a-f]{24}$/.test(posts[0].dev) && posts[0].hp === "" && posts[0].ts === "", name + " : appareil, champ piège vide, pas de jeton quand Turnstile est désactivé");
       ok(await p.evaluate(m => AA.S.thumbs[m].v === -1 && AA.S.thumbs[m].sent, mid), name + " : vote gardé et marqué envoyé");
       ok(await p.evaluate(() => document.querySelector("[data-thumb=down]").getAttribute("aria-pressed") === "true"), name + " : bouton actif");
       const el = await p.$(".thumbs"); await el.scrollIntoViewIfNeeded();

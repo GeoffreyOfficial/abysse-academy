@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 [vars]
 REPO = "geoffreyofficial/abysse-academy"
 # Origines autorisées : PWA GitHub Pages + application Android (Capacitor).
-LIMIT_PER_HOUR = "40"
+LIMIT_PER_HOUR = "10"
 ORIGINS = "https://geoffreyofficial.github.io,https://localhost,capacitor://localhost"
 
 [[kv_namespaces]]

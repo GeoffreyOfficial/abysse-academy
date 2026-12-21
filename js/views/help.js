@@ -269,14 +269,45 @@
     return c;
   };
   const exportText = list => list.map((r, i) => `${i + 1}. ${t("rep.k." + r.kind)} · ${r.qid || r.ref} (v${r.v}${r.lang ? ", " + r.lang : ""})${r.given ? "\n   Réponse donnée : " + r.given : ""}${r.note ? "\n   Remarque : " + r.note : ""}`).join("\n");
-  const payload = list => ({ app: "abysse-academy", version: AA.VERSION, reports: list.map(compact) });
+  /* Appareil : identifiant aléatoire (limite de 10 signalements/heure par appareil côté Worker), hors sauvegarde. « hp » = champ piège, toujours vide. */
+  const devId = () => { try { let d = localStorage.getItem("aa.dev"); if (!d) { d = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, "0")).join(""); localStorage.setItem("aa.dev", d); } return d; } catch (e) { return ""; } };
+  const payload = (list, ts) => ({ app: "abysse-academy", version: AA.VERSION, dev: devId(), hp: "", ts: ts || "", reports: list.map(compact) });
+  /* Cloudflare Turnstile (anti-robot invisible). La clé publique vient du Worker (GET /config) : vide = Turnstile désactivé. Un jeton sert une seule fois,
+     donc un jeton par envoi ; les envois passent l'un après l'autre. Échec ou délai dépassé : envoi sans jeton, le Worker décide (puis renvoi automatique). */
+  let tsKey = null, tsLoad = null, tsWid = null, tsDone = null, tsChain = Promise.resolve();
+  const tsSiteKey = async () => {
+    if (tsKey !== null) return tsKey;
+    try { const r = await fetch(AA.REPORT.endpoint.replace(/\/+$/, "") + "/config"); if (r.ok) tsKey = String((await r.json()).sitekey || ""); } catch (e) {}
+    return tsKey || "";
+  };
+  const tsScript = () => tsLoad || (tsLoad = new Promise((ok, ko) => {
+    if (window.turnstile) return ok();
+    const s = document.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.async = true; s.onload = () => ok(); s.onerror = () => { tsLoad = null; ko(new Error("ts")); }; document.head.appendChild(s);
+  }));
+  const tsOnce = async () => {
+    const key = await tsSiteKey(); if (!key) return "";
+    await tsScript();
+    return new Promise(res => {
+      const tm = setTimeout(() => finish(""), 15000), finish = v => { clearTimeout(tm); tsDone = null; res(v); };
+      tsDone = finish;
+      try {
+        if (tsWid === null) {
+          const host = document.createElement("div"); host.id = "aa-ts"; host.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99999"; document.body.appendChild(host);
+          tsWid = window.turnstile.render(host, { sitekey: key, appearance: "interaction-only", execution: "execute", callback: v => tsDone && tsDone(v), "error-callback": () => tsDone && tsDone(""), "expired-callback": () => {} });
+        } else window.turnstile.reset(tsWid);
+        window.turnstile.execute(tsWid);
+      } catch (e) { finish(""); }
+    });
+  };
+  const getToken = () => { const p = tsChain.then(() => tsOnce()).catch(() => ""); tsChain = p.then(() => {}, () => {}); return p; };
   const mark = list => { list.forEach(r => { r.status = "sent"; r.sent = u.today(); }); AA.store.save(); };
   /* Envoi automatique (AA.REPORT.endpoint = adresse du Worker, voir worker/README.md). « text/plain » évite la requête préliminaire CORS. */
   const post = async list => {
+    const ts = await getToken();
     /* Délai maximal de 10 s : sans réseau, un envoi qui ne répond pas ne doit pas bloquer l'écran ni le renvoi automatique. */
     const ctl = typeof AbortController === "function" ? new AbortController() : null, to = setTimeout(() => { if (ctl) ctl.abort(); }, 10000);
     try {
-      const res = await fetch(AA.REPORT.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(payload(list)), signal: ctl ? ctl.signal : undefined });
+      const res = await fetch(AA.REPORT.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(payload(list, ts)), signal: ctl ? ctl.signal : undefined });
       if (!res.ok) throw new Error("HTTP " + res.status);
     } finally { clearTimeout(to); }
   };

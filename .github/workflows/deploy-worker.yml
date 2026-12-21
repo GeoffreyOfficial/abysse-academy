@@ -61,9 +61,30 @@ jobs:
           fi
           [ -n "$sub" ] || { echo "::error::Aucun sous-domaine workers.dev disponible"; exit 1; }
           echo "Sous-domaine : $sub"
+      - name: Turnstile (anti-robot) : créer ou retrouver le widget
+        # Facultatif : si le jeton Cloudflare n'a pas la permission « Account > Turnstile > Edit », cette étape avertit et Turnstile reste désactivé
+        # (le Worker garde la limite de 10 signalements/heure). La clé publique est servie par le Worker (GET /config), jamais écrite dans le dépôt.
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/challenges/widgets"; auth="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          list=$(curl -sS -H "$auth" "$api?per_page=50") || list='{}'
+          if ! echo "$list" | jq -e '.success' >/dev/null 2>&1; then echo "::warning::Turnstile non créé (permission « Account > Turnstile > Edit » manquante sur le jeton ?) : $(echo "$list" | jq -c .errors 2>/dev/null)"; exit 0; fi
+          key=$(echo "$list" | jq -r '.result[]? | select(.name=="abysse-signalements") | .sitekey' | head -1)
+          if [ -z "$key" ]; then
+            res=$(curl -sS -X POST -H "$auth" -H "Content-Type: application/json" -d '{"name":"abysse-signalements","mode":"managed","domains":["geoffreyofficial.github.io","localhost"]}' "$api")
+            echo "$res" | jq -e '.success' >/dev/null || { echo "::warning::Création Turnstile refusée : $(echo "$res" | jq -c .errors)"; exit 0; }
+            key=$(echo "$res" | jq -r '.result.sitekey'); sec=$(echo "$res" | jq -r '.result.secret')
+          else
+            sec=$(curl -sS -H "$auth" "$api/$key" | jq -r '.result.secret')
+          fi
+          [ -n "$key" ] && [ -n "$sec" ] && [ "$sec" != "null" ] || { echo "::warning::Clé ou secret Turnstile introuvable"; exit 0; }
+          echo "::add-mask::$sec"
+          echo "TS_SITEKEY=$key" >> "$GITHUB_ENV"; echo "TS_SECRET=$sec" >> "$GITHUB_ENV"
       - name: Déployer
         shell: bash -eo pipefail {0}
-        run: npx --yes wrangler@4 deploy 2>&1 | tee deploy.log
+        run: npx --yes wrangler@4 deploy ${TS_SITEKEY:+--var "TURNSTILE_SITEKEY:$TS_SITEKEY"} 2>&1 | tee deploy.log
+      - name: Poser le secret TURNSTILE_SECRET du Worker
+        if: env.TS_SECRET != ''
+        run: printf '%s' "$TS_SECRET" | npx --yes wrangler@4 secret put TURNSTILE_SECRET
       - name: Poser le secret GITHUB_TOKEN du Worker
         run: printf '%s' "$REPORT_GH_TOKEN" | npx --yes wrangler@4 secret put GITHUB_TOKEN
       - name: Adresse du Worker
