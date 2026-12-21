@@ -15,6 +15,8 @@ Console : **Contenu de l'appli > Sécurité des données**. Politique : https://
 
 Attention : tant que `AA.REPORT.endpoint` (js/views/help.js) est vide, les signalements passent par la feuille de partage et ne sont pas collectés. Dès que tu y mets l'adresse du Worker, la déclaration ci-dessous est obligatoire. Déclare-la dès la 1re publication pour ne pas avoir à republier la fiche.
 
+Note (21/12/2026) : le signalement passe par Cloudflare Turnstile et une limite par adresse IP, traitées de façon passagère par le prestataire (Cloudflare) pour la sécurité, sans être conservées dans la fiche publique. Si la console demande « Identifiants de l'appareil ou autres » ou « Adresse IP », ne les coche pas pour un traitement éphémère purement anti-abus ; en cas de doute, relis l'aide Google « traitement éphémère ».
+
 ## Réponses, écran par écran
 
 **1. Collecte ou partage de données**
