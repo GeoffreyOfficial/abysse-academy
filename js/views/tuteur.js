@@ -240,7 +240,7 @@
     const m = C.byId[mid]; if (!m) return; const s = S();
     const qs = u.shuffle(m.quiz.filter(q => q.lvl !== 2)).sort((a, b) => (s.seen[a.id] === undefined ? 0 : 1) - (s.seen[b.id] === undefined ? 0 : 1)).slice(0, 3);
     if (!qs.length) return;
-    Q.start("eclair", qs, { eid: mid, title: t("tu.eclairTitle", { t: m.title }), back: "lesson/" + mid });
+    Q.start("eclair", qs, { title: t("tu.eclairTitle", { t: m.title }), back: "lesson/" + mid });
   };
   T.offerEclair = m => {
     fx.sfx.up(); fx.burst(innerWidth / 2, innerHeight * .4, 30, "rgba(61,220,151,.85)");
@@ -349,7 +349,7 @@
     return start0(mode, qs, opts);
   };
   const restart0 = Q.restart;
-  Q.restart = c => c && c.mode === "drill" ? T.drill(c.notion, c.check) : c && c.mode === "tutor" ? T.session() : c && c.mode === "eclair" && c.eid ? T.eclair(c.eid) : restart0(c);
+  Q.restart = c => c && c.mode === "drill" ? T.drill(c.notion, c.check) : c && c.mode === "tutor" ? T.session() : restart0(c);
   Q.calcs = (mid, n, title) => {
     const keys = G.genKeys(mid).filter(k => T.isRead(C.generators[k].m));
     if (!keys.length) return mid ? T.needRead(mid) : T.needAny();
