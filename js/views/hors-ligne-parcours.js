@@ -192,7 +192,7 @@
   };
   const fmt = x => { if (x == null) return "—"; const r = Math.round(x * 1e6) / 1e6; return String(r).replace(".", ","); };
   const KEYS = ["C", "(", ")", "÷", "7", "8", "9", "×", "4", "5", "6", "−", "1", "2", "3", "+", "0", ",", "⌫", "=", "√", "x²", "%", "Ans"];
-  let expr = "", ans = null;
+  let expr = "", ans = null, fresh = false; /* fresh : on vient d'appuyer sur « = » */
   const panel = () => document.getElementById("divecalc");
   /* Champ de réponse à taper visible : quiz (#numv) ou aventure (#awNum). */
   const target = () => ["numv", "awNum"].map(id => document.getElementById(id)).find(n => n && !n.disabled) || null;
@@ -213,12 +213,15 @@
       const show = () => { const v = Q.calcEval(expr.replace(/Ans/g, ans == null ? "0" : "(" + ans + ")")); u.$("#dcexpr").textContent = expr ? expr : " "; u.$("#dcres").textContent = expr ? fmt(v) : fmt(ans == null ? 0 : ans); u.$("#dcpill").textContent = u.$("#dcres").textContent; AA.calc._v = v; const nin = target(), ib = u.$("#dcins"), had = p.classList.contains("nofield"); p.classList.toggle("nofield", !nin); ib.disabled = !(nin && (v != null || ans != null)); ib.title = ib.disabled && nin ? t("cx.insertOff") : ""; if (had !== !nin) AA.calc._fit(); };
       p.addEventListener("click", e => {
         const b = e.target.closest("[data-k]"); if (!b) return; const k = b.dataset.k; fx.sfx && fx.sfx.tap && fx.sfx.tap();
+        const wasFresh = fresh; fresh = false;
         if (k === "C") { expr = ""; ans = null; }
-        else if (k === "⌫") expr = expr.replace(/(Ans|.)$/, "");
-        else if (k === "=") { const v = Q.calcEval(expr.replace(/Ans/g, ans == null ? "0" : "(" + ans + ")")); if (v != null) { ans = v; expr = ""; p.classList.remove("bubbleup"); void p.offsetWidth; p.classList.add("bubbleup"); } else { const l = u.$("#dcres"); l.classList.add("shake"); setTimeout(() => l.classList.remove("shake"), 400); } }
+        else if (k === "⌫") { if (!expr) fresh = wasFresh; expr = expr.replace(/(Ans|.)$/, ""); }
+        else if (k === "=") { if (!expr) { fresh = wasFresh; return show(); } const v = Q.calcEval(expr.replace(/Ans/g, ans == null ? "0" : "(" + ans + ")")); if (v != null) { ans = v; expr = ""; fresh = true; p.classList.remove("bubbleup"); void p.offsetWidth; p.classList.add("bubbleup"); } else { const l = u.$("#dcres"); l.classList.add("shake"); setTimeout(() => l.classList.remove("shake"), 400); } }
         else if (k === "x²") expr += "²";
         else if (k === "√") expr += "√(";
         else expr += k;
+        /* Après « = », un opérateur (÷ × − + % x²) reprend le résultat ; un chiffre repart à neuf. */
+        if (wasFresh && !expr.startsWith("Ans") && ans != null && /^(÷|×|−|\+|%|²)/.test(expr)) expr = "Ans" + expr;
         show();
       });
       u.$("#dcx").onclick = () => AA.calc.close();

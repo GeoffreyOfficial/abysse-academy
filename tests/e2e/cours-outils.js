@@ -67,7 +67,15 @@ module.exports = E => {
           ok(c1 === "0|", w + " px : C efface tout, résultat compris");
           await p.evaluate(() => { const d = document.getElementById("divecalc"); window.__h = d.offsetHeight; });
           for (const k of ["9", "0", "÷", "2", "="]) await p.click(`#divecalc [data-k="${k}"]`);
-          ok(await p.evaluate(() => Math.abs(document.getElementById("divecalc").offsetHeight - window.__h) < 2), w + " px : la calculette ne bouge pas quand un résultat apparaît"); }
+          ok(await p.evaluate(() => Math.abs(document.getElementById("divecalc").offsetHeight - window.__h) < 2), w + " px : la calculette ne bouge pas quand un résultat apparaît");
+          const sc = async ks => { for (const k of ks) await p.click(`#divecalc [data-k="${k}"]`); return p.evaluate(() => document.getElementById("dcres").textContent + "|" + document.getElementById("dcexpr").textContent.trim()); };
+          ok((await sc(["÷", "5", "="])).startsWith("9|"), w + " px : après « = », « ÷ » reprend le résultat (45 ÷ 5 = 9)");
+          ok((await sc(["="])).startsWith("9|"), w + " px : « = » répété ne change rien");
+          ok((await sc(["×", "2"])).split("|")[0] === "18", w + " px : chaînage × 2 après « = »");
+          await sc(["="]); ok((await sc(["⌫"])).startsWith("18|"), w + " px : retour arrière après « = » ne casse pas le résultat");
+          ok((await sc(["%"])).split("|")[0] === "0,18", w + " px : % après « = » s'applique au résultat");
+          await sc(["="]); ok((await sc(["7", ",", "5"])).split("|")[0] === "7,5", w + " px : un chiffre après « = » repart d'un calcul neuf");
+          await sc(["C", "9", "0", "÷", "2", "="]); }
         await p.click("#dcfold"); const mini = await p.evaluate(() => { const d = document.getElementById("divecalc"), r = d.getBoundingClientRect(), tb = document.querySelector("#tabbar nav").getBoundingClientRect();
           return { mini: d.classList.contains("mini"), pill: document.getElementById("dcpill").textContent, small: r.height < 90, above: innerWidth >= 1024 || r.bottom <= tb.top + 1 }; });
         ok(mini.mini && mini.pill === "45" && mini.small && mini.above, w + " px : réduite en pastille qui garde le résultat, au-dessus des onglets");
