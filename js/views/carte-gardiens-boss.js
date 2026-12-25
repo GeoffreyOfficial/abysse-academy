@@ -97,7 +97,7 @@
   const qPanel = () => {
     const q = B.qs[B.i], ord = B.order[B.i];
     return `<div class="bt-q" id="btQ"><p class="xs muted bt-qn">${C.byId[q.m] ? esc(C.byId[q.m].title) : ""} · ${B.i + 1}</p><h2 class="bt-qt">${esc(q.q)}</h2>
-      <div class="bt-ch">${ord.map((ci, k) => `<button class="choice bt-c" data-ci="${ci}"><span class="kbd">${k + 1}</span><span class="grow">${esc(q.c[ci])}</span></button>`).join("")}</div><button class="btn ghost sm bt-dk" id="btDk">${AA.icon("doubt")} ${t("quiz.dk")}</button><div id="btFb" aria-live="polite"></div></div>`;
+      <div class="bt-ch">${ord.map((ci, k) => `<button class="choice bt-c" data-ci="${ci}"><span class="kbd">${k + 1}</span><span class="grow">${esc(q.c[ci])}</span></button>`).join("")}</div><div class="bt-dkrow"><button class="chip bt-doubt ${B.doubt ? "warn" : ""}" id="btDoubt" aria-pressed="${!!B.doubt}">${AA.icon("doubt")}${t("quiz.doubt")}</button><button class="btn ghost sm bt-dk" id="btDk">${AA.icon("doubt")} ${t("quiz.dk")}</button></div><div id="btFb" aria-live="polite"></div></div>`;
   };
   const center = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
   const spawn = (A, cls, html, x, y, extra) => { const ar = A.getBoundingClientRect(), d = document.createElement("div"); d.className = cls; d.innerHTML = html || ""; d.style.left = (x - ar.left) + "px"; d.style.top = (y - ar.top) + "px"; Object.entries(extra || {}).forEach(([k, v]) => d.style.setProperty(k, v)); A.appendChild(d); setTimeout(() => d.remove(), 1600); return d; };
@@ -106,10 +106,10 @@
   function answer(ci, btn) {
     if (!B || B.picked != null || B.done) return;
     const q = B.qs[B.i], ok = ci === q.a; B.picked = ci;
-    const prev = G.qPrev(q); G.record(q, ok, false, ci < 0 ? null : ci);
+    const prev = G.qPrev(q); G.record(q, ok, !!B.doubt && ci >= 0, ci < 0 ? null : ci);
     if (!String(q.id).startsWith("tab-")) { if (ok) delete S().errors[q.id]; else S().errors[q.id] = (S().errors[q.id] || 0) + 1; }
     B.answers.push({ q, ok, picked: ci });
-    const dkb = u.$("#btDk"); if (dkb) dkb.remove();
+    const dkb = u.$("#btDk"); if (dkb) dkb.remove(); const dbt = u.$("#btDoubt"); if (dbt) dbt.remove();
     u.$$(".bt-c").forEach(b => { b.disabled = true; const c = +b.dataset.ci; if (c === q.a) b.classList.add("good"); else if (c === ci) b.classList.add("bad");
       const g = u.$(".grow", b) || b.lastElementChild; if (g && ci !== q.a && AA.fix && (c === q.a || c === ci)) g.insertAdjacentHTML("beforeend", AA.fix.qTag(c === q.a ? "right" : "you")); });
     const A = u.$("#btA"), boss = u.$("#btBoss"), me = u.$("#btMe"), fb = u.$("#btFb");
@@ -122,7 +122,7 @@
         spawn(A, "bt-shot" + (crit ? " crit" : ""), "<i></i><i></i><i></i>", x0, y0, { "--dx": (x1 - x0) + "px", "--dy": (y1 - y0) + "px" });
         later(() => { shake(boss, "hit"); spawn(A, "bt-dmg" + (crit ? " crit" : ""), crit ? `−${dmg} · ${t("gm.crit")}` : `−${dmg}`, x1, y1 - 30); fx.burst(x1, y1, crit ? 34 : 16, crit ? "rgba(255,210,90,.95)" : "rgba(120,240,255,.9)"); if (crit) shake(A); B.pend = 0; B.hp -= dmg; checkPhase(); hud(); if (B.hp <= 0) win(); }, 420); B.pend = dmg;
       } else { B.hp -= dmg; if (B.hp <= 0) win(); }
-      fb.innerHTML = `<p class="callout ok bt-fb"><b>${t(crit ? "gm.crit" : "gm.hit")}</b>${q.e ? `<span class="small">${esc(q.e)}</span>` : ""}</p>`;
+      fb.innerHTML = `<p class="callout ok bt-fb"><b>${t(crit ? "gm.crit" : "gm.hit")}</b>${B.doubt ? `<span class="small">${t("quiz.doubtNote")}</span>` : ""}${q.e ? `<span class="small">${esc(q.e)}</span>` : ""}</p>`;
     } else {
       B.combo = 0; B.lives--; fx.sfx.bad(); fx.buzz([40, 40, 60]);
       if (A && boss && me) {
@@ -149,7 +149,7 @@
     if (B.pend) { B.hp -= B.pend; B.pend = 0; checkPhase(); hud(); }
     if (B.hp <= 0) return win();
     if (B.lives <= 0) return lose();
-    B.i++; B.picked = null;
+    B.i++; B.picked = null; B.doubt = false;
     if (B.i >= B.qs.length) return end(false, true);
     const box = u.$("#btQbox"); if (!box) return AA.router.refresh();
     box.innerHTML = qPanel(); bindQ(); box.scrollIntoView && innerWidth < 1100 && u.$("#btA") && window.scrollTo({ top: Math.max(0, u.$("#btA").offsetTop - 60), behavior: reduced() ? "auto" : "smooth" });
@@ -186,6 +186,7 @@
   function bindQ() {
     u.$$(".bt-c").forEach(b => b.onclick = () => answer(+b.dataset.ci, b));
     const dk = u.$("#btDk"); if (dk) dk.onclick = () => answer(-1, dk);
+    const db = u.$("#btDoubt"); if (db) db.onclick = () => { if (B.picked != null) return; B.doubt = !B.doubt; db.classList.toggle("warn", B.doubt); db.setAttribute("aria-pressed", B.doubt); fx.sfx.tap(); };
   }
   document.addEventListener("keydown", e => {
     if (!B || B.done || !u.$("#btA") || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || u.$(".sheet-wrap")) return;

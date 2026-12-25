@@ -16,6 +16,7 @@ module.exports = E => {
           if (q.proc) { tr.cards.filter(c => !c.x).sort((a, b2) => a.g - b2.g).forEach(c => { const e = document.querySelector(`.bx-st[data-k="${c.k}"]`); if (e && !e.disabled) e.click(); }); return; }
           const e = [...document.querySelectorAll(".bt-c")].find(x => +x.dataset.ci === q.a); e && e.click(); });
         const nextT = async () => { await p.waitForSelector("#btNext", { timeout: 4000 }).catch(() => {}); if (await p.$("#btNext")) await p.click("#btNext"); };
+        if (await p.$("#btDoubt")) { await p.click("#btDoubt"); ok(await p.evaluate(() => AA.games.bossFight().doubt === true), "boss : « Je doute » s’active sans toucher au chrono"); await p.click("#btDoubt"); }
         ok((await F()).atk === "bite" && !!(await p.$(".bx-timer")) && !!(await p.$("#bxLamp")) && !!(await p.$("#bxOcto")), "boss : chrono, lampe et octopus");
         /* Temps écoulé : attaque encaissée, air perdu. */
         await p.evaluate(() => { const X = AA.games.bossFight(); X.grace = 0; X.left = 150; });
@@ -133,6 +134,12 @@ module.exports = E => {
         ok(!!(await p.$(".bt-res.won")) && !!(await p.$(".ep-res.win")), "combat : victoire mise en scène");
         await p.evaluate(() => { AA.S.unlockAll = true; AA.store.save(true); }); await p.goto(URL + "#/gardien/pression"); await p.waitForTimeout(400); await p.click("#btGo"); await p.waitForTimeout(500);
         ok(!!(await p.$(".ep-cine")) && !!(await p.$(".bt-hp")) && !(await p.$(".ep-hp")), "gardien : entrée, vies en segments, pas de 2e barre");
+        /* 2.72+ : « Je doute » dans le gardien : réponse juste cochée comme doute = révisée, bouton retiré après la réponse. */
+        ok(!!(await p.$("#btDoubt")) && !!(await p.$("#btDk")), "gardien : « Je doute » à côté de « Je ne sais pas »");
+        await p.click("#btDoubt"); ok(await p.evaluate(() => document.querySelector("#btDoubt").getAttribute("aria-pressed") === "true"), "gardien : « Je doute » s’active");
+        const dq = await p.evaluate(() => { const B = AA.games.battle(), q = AA.games.qs()[B.i]; const e = [...document.querySelectorAll(".bt-c")].find(x => +x.dataset.ci === q.a); e.click(); return q.id; });
+        await p.waitForTimeout(200);
+        ok(await p.evaluate(id => !!AA.S.doubt[id] && !document.querySelector("#btDoubt"), dq), "gardien : bonne réponse + doute = question dans « Je doute », bouton retiré");
         await ctx.close(); }
     }],
     ["Aventures wahou (2.14)", async () => {

@@ -203,6 +203,7 @@
   const tools = (proc) => `<div class="bx-tools">
       ${proc ? "" : `<button class="btn ghost sm bx-tool" id="bxLamp" ${X.items.lamp ? "" : "disabled"} title="${AA.L("Élimine une mauvaise réponse", "Removes a wrong answer")}">${AA.icon("bulb")} ${apn() ? AA.L("Conseil", "Tip") : AA.L("Lampe", "Torch")} <b class="mono">×${X.items.lamp}</b></button>`}
       <button class="btn ghost sm bx-tool" id="bxOcto" ${X.items.octo ? "" : "disabled"} title="${apn() ? AA.L("Ton binôme te guide pour des respirations de récupération : +25 % de souffle", "Your buddy guides your recovery breaths: +25% breath") : AA.L("Ton binôme te donne de l'air : +50 bar", "Your buddy gives you air: +50 bar")}">${AA.icon("users")} ${apn() ? AA.L("Récupération", "Recovery") : "Octopus"} <b class="mono">×${X.items.octo}</b></button>
+      ${proc ? "" : `<button class="chip bt-doubt ${X.doubt ? "warn" : ""}" id="btDoubt" aria-pressed="${!!X.doubt}">${AA.icon("doubt")}${t("quiz.doubt")}</button>`}
       <button class="btn ghost sm bt-dk" id="btDk">${AA.icon("doubt")} ${proc ? AA.L("Abandonner", "Give up") : t("quiz.dk")}</button></div>`;
   const head = (tr) => {
     const a = ATK[tr.atk];
@@ -311,7 +312,7 @@
     if (!X || X.picked != null || X.done) return;
     const q = cur(), tr = turn(), ok = ci === q.a; X.picked = ci;
     const fast = ok && tr.time && X.left > tr.time * .66;
-    const prev = G.qPrev(q); G.record(q, ok, false, ci < 0 ? null : ci);
+    const prev = G.qPrev(q); G.record(q, ok, !!X.doubt && ci >= 0, ci < 0 ? null : ci);
     if (!String(q.id).startsWith("tab-")) { if (ok) delete S().errors[q.id]; else S().errors[q.id] = (S().errors[q.id] || 0) + 1; }
     X.answers.push({ q, ok, picked: ci, atk: tr.atk });
     u.$$(".bx-tools").forEach(x => x.remove());
@@ -325,7 +326,7 @@
     if (ok) {
       const r = hitBoss(tr, btn, fast);
       const xp = G.answerXp(q, prev, { mode: "boss", combo: X.combo }); X.xp += xp; G.addXp(xp, btn);
-      msg = `<p class="callout ok bt-fb"><b>${r.label}</b>${q.e ? `<span class="small">${esc(q.e)}</span>` : ""}</p>`;
+      msg = `<p class="callout ok bt-fb"><b>${r.label}</b>${X.doubt ? `<span class="small">${t("quiz.doubtNote")}</span>` : ""}${q.e ? `<span class="small">${esc(q.e)}</span>` : ""}</p>`;
     } else {
       const bait = blind;
       const loss = hurtMe(tr, bait ? 2 : 1, ci);
@@ -468,7 +469,7 @@
     hud(); checkPhase();
     if (X.hp <= 0) return win();
     if (X.air <= 0) return lose();
-    X.i++; X.picked = null; makeTurn(X); X.left = turn().time; X.grace = (X.grace > 0 ? X.grace : 0) + 1100;
+    X.i++; X.picked = null; X.doubt = false; makeTurn(X); X.left = turn().time; X.grace = (X.grace > 0 ? X.grace : 0) + 1100;
     const box = u.$("#btQbox"); if (!box) return AA.router.refresh();
     box.innerHTML = qPanel(); bindQ(); telegraph();
     if (innerWidth < 1100 && u.$("#btA")) window.scrollTo({ top: Math.max(0, (u.$("#btQbox") || u.$("#btA")).getBoundingClientRect().top + scrollY - u.$("#btA").offsetHeight - 12), behavior: reduced() ? "auto" : "smooth" });
@@ -528,6 +529,7 @@
   function bindQ() {
     u.$$(".bt-c").forEach(b => b.onclick = () => answer(+b.dataset.ci, b));
     u.$$(".bx-st").forEach(b => b.onclick = () => procTap(b.dataset.k, b));
+    const db = u.$("#btDoubt"); if (db) db.onclick = () => { if (X.picked != null) return; X.doubt = !X.doubt; db.classList.toggle("warn", X.doubt); db.setAttribute("aria-pressed", X.doubt); fx.sfx.tap(); };
     const dk = u.$("#btDk"); if (dk) dk.onclick = () => (cur().proc ? procEnd(false, -1) : answer(-1, dk));
     const lamp = u.$("#bxLamp"); if (lamp) lamp.onclick = () => {
       const tr = turn(), q = cur(); if (!X.items.lamp || X.picked != null || tr.off != null) return;
@@ -607,7 +609,7 @@
       X.paused = false;
       if (X.done) { el.innerHTML = `<div class="bt-wrap">${resultHtml()}</div>`; u.$("#btAgain", el).onclick = () => { fx.sfx.tap(); GM.begin(def); }; return; }
       if (X.hp <= 0 || X.air <= 0) { end(X.hp <= 0); return render(el, def); }
-      if (X.picked != null) { X.i++; X.picked = null; makeTurn(X); X.left = turn().time; X.grace = 900; }
+      if (X.picked != null) { X.i++; X.picked = null; X.doubt = false; makeTurn(X); X.left = turn().time; X.grace = 900; }
       el.innerHTML = `<div class="bt-wrap fight bx-wrap">${arena(def)}<div class="bt-qbox" id="btQbox">${qPanel()}</div></div>`;
       if (innerWidth < 1100 && !X.shown) { X.shown = 1; const top = () => window.scrollTo(0, 0); top(); requestAnimationFrame(top); setTimeout(top, 160); }
       hud(); markDepth(); bindQ(); ticking();

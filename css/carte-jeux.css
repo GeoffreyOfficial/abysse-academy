@@ -370,6 +370,7 @@ html.reduce-motion .bt-arena *,html.reduce-motion .bt-intro *,html.reduce-motion
 .run-card .grow{display:grid;gap:4px;min-width:160px} .run-card .eyebrow{margin:0} .run-card .medal{width:44px;height:44px;flex:0 0 auto;background:var(--primary);color:var(--primary-ink,#04202c);box-shadow:none} .run-card .medal svg{width:22px;height:22px}
 .run-btns{display:flex;gap:8px;flex:1 1 auto;justify-content:flex-end}
 .qdk-row{justify-content:center;margin-top:4px} .bt-dk{justify-self:center;margin-top:8px}
+.bt-dkrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:8px}.bt-dkrow .bt-dk{margin-top:0}.bx-tools .bt-doubt{align-self:center}
 /* 2.3 · Explique-moi : avance manuelle, étapes lisibles, pas de vide */
 .exp2 .exp-bars{display:flex;gap:6px;margin-right:2.6rem}
 .exp2 .exp-dot{flex:1;height:22px;padding:9px 0;border:0;background:none;cursor:pointer}
