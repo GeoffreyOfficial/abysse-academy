@@ -75,6 +75,7 @@
       if (!n.classList) return;
       if (n.classList.contains("bt-dmg")) {
         const crit = n.classList.contains("crit"); SND.slash(crit);
+        if (A.classList.contains("bx-arena")) return; /* 2.73 : boss, un seul effet (le chiffre) */
         fly(A, "ep-slash" + (crit ? " crit" : ""), "<i></i><i></i>", 900);
         if (crit) fly(A, "ep-crit", `<b>${t("ep.crit")}</b>`, 1300);
       } else if (n.classList.contains("bt-wave")) {

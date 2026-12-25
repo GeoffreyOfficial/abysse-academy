@@ -125,7 +125,7 @@ module.exports = E => {
         const wrong = () => p.evaluate(() => { const B = AA.games.battle(); if (!B) return false; const q = AA.games.qs()[B.i]; const x = [...document.querySelectorAll(".bt-c")].find(e => +e.dataset.ci !== q.a); x && x.click(); return !!x; });
         const right = () => p.evaluate(() => { const B = AA.games.battle(); if (!B) return false; const q = AA.games.qs()[B.i]; const x = [...document.querySelectorAll(".bt-c")].find(e => +e.dataset.ci === q.a); x && x.click(); return !!x; });
         await wrong(); await p.waitForTimeout(300);
-        ok(!!(await p.$(".ep-atk")), "combat : le boss riposte avec une attaque nommée");
+        ok(await p.evaluate(() => !!document.querySelector("#btFb .callout.warn b") && /−\d+ (bar|%)/.test(document.querySelector("#btFb").textContent) && !document.querySelector(".ep-atk,.bx-tele,.bx-fx")), "combat : riposte nommée et chiffrée dans la correction, sans bandeau en double");
         /* « Suivant » pressé avant l’impact : le coup compte. */
         await p.click("#btNext"); await p.waitForTimeout(200); const hp0 = await p.evaluate(() => AA.games.battle().hp);
         await right(); await p.waitForTimeout(80); await p.click("#btNext"); await p.waitForTimeout(150);

@@ -197,7 +197,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 244 | `rangs-situations.css` | couleur des mises en situation selon le résultat | 10 |
 | 245 | `aventures.css` | aventures « wahou » : Mer en coupe animée, ordinateur + manomètre + sécurité, phases de la | 16 |
 | 246 | `rendu-jeu-video.css` | rendu « jeu vidéo » : Profondeur (plans en parallaxe, neige marine, caustiques, absorption | 36 |
-| 247 | `bossfight.css` | combats de boss « jeu vidéo » (js/views/bossfight.js) | 24 |
+| 247 | `bossfight.css` | combats de boss « jeu vidéo » (js/views/bossfight.js) | 18 |
 | 248 | `formules.css` | formules lisibles, sigles cliquables, carnet de | 16 |
 | 249 | `quiz-varies.css` | questions à plusieurs réponses et questions croisées | 1 |
 | 250 | `plongee-par-cours.css` | mises en situation animées (js/views/plongee-par-cours.js) | 10 |
