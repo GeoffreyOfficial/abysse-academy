@@ -33,3 +33,4 @@
 .et-mini .node.sm.cur::after{display:none}
 .et-mini .info b{font-size:.85rem;margin:0}
 .et-mini .info .et-chip{display:block;width:max-content;max-width:100%;margin-top:2px}
+.et-lk{text-decoration:underline;cursor:pointer;color:var(--primary);font-weight:600}

@@ -15,10 +15,12 @@
   const nbr = n => String(n).replace(".", ",");
   const exam = wid => {
     const w = C.worldById[wid], ex = (AA.S.exams || []).filter(e => (e.world || "n2") === wid), best = ex.length ? Math.max(...ex.map(e => e.score)) : null;
-    const left = C.inWorld(wid).filter(m => !AA.tutor.isRead(m.id)).length;
+    const rest = C.inWorld(wid).filter(m => !AA.tutor.isRead(m.id)), left = rest.length;
+    /* Noms des cours restants, cliquables (span et non <a> : la ligne est déjà un lien). */
+    const names = rest.slice(0, 3).map(m => `<span class="et-lk" role="link" tabindex="0" data-lesson="${m.id}">${esc(m.title)}</span>`).join(", ") + (left > 3 ? "…" : "");
     const st = best != null && best >= 10 ? "done" : "todo";
     return { k: "exam", st, icon: "exam", href: "#/examen/" + wid, eyebrow: t("et.exam"), title: t("tu.examStep", { w: esc(w.short) }),
-      sub: st === "done" ? t("et.examOk", { s: nbr(best) }) : best != null ? t("et.examRetry", { s: nbr(best) }) : left ? t("et.examAdv", { n: left }) : t("et.examNow") };
+      sub: st === "done" ? t("et.examOk", { s: nbr(best) }) : best != null ? t("et.examRetry", { s: nbr(best) }) : left ? t(left === 1 ? "et.examAdv1" : "et.examAdv", { n: left, l: names }) : t("et.examNow") };
   };
   const quest = wid => {
     const s = C.storyById && C.storyById["boss-" + wid]; if (!s) return null;
@@ -37,6 +39,9 @@
       sub: won ? t("boss.beaten", { n: rec.best }) : open ? t("boss.ready") : why };
   };
   const of = wid => { const w = C.worldById[wid]; if (!w || w.soon || !C.inWorld(wid).length) return []; return [...(AA.exos ? AA.exos.of(wid) : []), exam(wid), quest(wid), boss(wid)].filter(Boolean); };
+  /* Clic sur un nom de cours restant : ouvre le cours sans passer par le lien de la ligne. */
+  const goLesson = e => { const k = e.target.closest && e.target.closest(".et-lk"); if (!k || (e.type === "keydown" && e.key !== "Enter")) return; e.preventDefault(); e.stopPropagation(); location.hash = "#/lesson/" + k.dataset.lesson; };
+  document.addEventListener("click", goLesson, true); document.addEventListener("keydown", goLesson, true);
   const stLabel = x => t("et.s." + x.st);
   AA.etapes = { of };
 
