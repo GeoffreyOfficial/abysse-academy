@@ -6,7 +6,7 @@
    anti-doublon, limite de débit). Variables : REPO, ORIGINS, LIMIT_PER_HOUR (défaut 10, par adresse ET par appareil), TURNSTILE_SITEKEY (publique, servie
    par GET /config). Secret facultatif : TURNSTILE_SECRET (Cloudflare Turnstile : s'il est posé, chaque envoi doit porter un jeton valide « ts »).
    Anti-spam : Turnstile, limite 10/h, champ piège « hp » (doit rester vide), taille du corps limitée. */
-const MAX_REPORTS = 10, MAX_BODY = 20000, THUMB_ALERT = 3, DEV_OK = /^[\w-]{8,48}$/;
+const MAX_REPORTS = 10, MAX_BODY = 20000, THUMB_ALERT = 1, DEV_OK = /^[\w-]{8,48}$/;
 const KINDS = ["wrong", "unclear", "hard", "disputed", "typo", "other", "source", "idea", "clair", "flou"], TYPES = ["question", "lesson", "step"];
 const ID_OK = /^[\w:./\-]{1,80}$/, REF_OK = /^[\w:./\-]{1,80}(~[a-z]{1,20})?$/;   /* « id~motif » : réf. d'une issue (GET /status) */   /* identifiants d'éléments : lettres, chiffres, : . / - _ seulement */
 const clip = (v, n) => String(v == null ? "" : v).slice(0, n);

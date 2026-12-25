@@ -2,7 +2,7 @@
    Abysse Academy · « Ce cours était clair ? » 👍/👎 en un appui
    Sous chaque cours (onglets Essentiel et Approfondir), deux boutons. Le vote est gardé dans AA.S.thumbs[cours]
    ({ v: 1 | -1, d }) et envoyé tel quel au Worker (type « lesson », motif « clair » ou « flou »). Le Worker les compte
-   et ouvre une issue « retour:flou » dès que 3 personnes jugent un cours flou. Hors ligne ou sans Worker : le vote reste
+   et ouvre une issue « retour:flou » dès que 1 personne juge un cours flou (puis commente à chaque nouveau « Pas clair »). Hors ligne ou sans Worker : le vote reste
    local et repart au prochain appui. Un vote se change en rappuyant sur l'autre bouton.
    ===================================================================== */
 (function () {
@@ -17,6 +17,7 @@
     const b = e.target.closest && e.target.closest("[data-thumb]"); if (!b) return;
     const mid = b.dataset.mid, val = b.dataset.thumb === "up" ? 1 : -1, S = AA.S;
     S.thumbs = S.thumbs || {};
+    if ((S.thumbs[mid] || {}).v === val && S.thumbs[mid].sent) return;   /* même vote déjà envoyé : pas de doublon dans l'issue */
     S.thumbs[mid] = { v: val, d: u.today(), sent: false };
     AA.store.save();
     const box = b.closest(".thumbs");
