@@ -1,0 +1,25 @@
+/* Écran de correction du quiz : verdict, explication, pourquoi, repères (dépliants), puis actions sur une grille. */
+#qc .feedback{display:flex;flex-direction:column;gap:12px;padding:16px 14px;text-align:left}
+#qc .feedback>*{margin:0;min-width:0}
+#qc .feedback h4{font-size:var(--fs-lg);line-height:1.25}
+#qc .feedback .fb-exp{font-size:var(--fs-md,1rem);line-height:1.55;color:var(--ink)}
+#qc .feedback .fb-ans{padding:10px 12px;border-radius:var(--r-md);background:var(--surface);border-left:4px solid var(--ok);line-height:1.45}
+#qc .feedback .why-you{background:var(--surface)}
+/* Tous les dépliants se ressemblent : carte, titre d'au moins 48 px, chevron à droite. */
+#qc .feedback :is(.ctxq,.why-others,.method){padding:0 12px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line)}
+#qc .feedback :is(.ctxq,.why-others,.method)>summary{min-height:48px;display:flex;align-items:center;gap:8px;padding:8px 0;font-size:var(--fs-sm);font-weight:700;line-height:1.35;list-style:none;cursor:pointer}
+#qc .feedback :is(.ctxq,.why-others,.method)>summary::-webkit-details-marker{display:none}
+#qc .feedback :is(.ctxq,.why-others,.method)>summary svg{width:18px;height:18px;flex:0 0 auto}
+#qc .feedback :is(.ctxq,.why-others,.method)>summary::after{content:"▾";margin-left:auto;padding-left:4px;font-size:1.1em;transition:transform .2s}
+#qc .feedback :is(.ctxq,.why-others,.method)[open]>summary::after{transform:rotate(180deg)}
+#qc .feedback :is(.ctxq,.why-others,.method)[open]{padding-bottom:12px}
+#qc .feedback .why-others ul{margin:0;gap:12px}
+#qc .feedback .why-others li{gap:4px;line-height:1.5}
+/* Actions : « Revoir le cours » pleine largeur, puis Noter et Signaler côte à côte. */
+#qc .feedback .rev-btn{width:100%;min-height:48px;padding:10px 14px;gap:10px;line-height:1.35;text-align:center;background:var(--surface);white-space:normal}
+#qc .feedback .rev-btn>span{min-width:0}
+#qc .feedback .fb-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:-4px}
+#qc .feedback .fb-actions>*{flex:1 1 130px;min-width:0;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:none;font-size:var(--fs-sm);font-weight:700;line-height:1.3;text-align:center;text-decoration:none}
+#qc .feedback .fb-actions svg{width:18px;height:18px;flex:0 0 auto}
+#qc .feedback .exp-btn{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;column-gap:8px;row-gap:2px;height:auto;padding:10px 14px;line-height:1.3;text-align:center}
+#qc .feedback .exp-btn .xs{grid-column:1/-1}

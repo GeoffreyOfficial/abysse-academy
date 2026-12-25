@@ -1,0 +1,116 @@
+/* =====================================================================
+   Abysse Academy · six ambiances de plus (3 claires, 3 sombres)
+   Clair : Récif (corail chaud), Aube (lilas et rose), Kelp (vert algue).
+   Sombre : Biolum (nuit bioluminescente), Épave (laiton et vert-de-gris),
+   Crépuscule (violet et orange).
+   Chaque jeton est vérifié par tests/contrast.test.js (4,5:1 texte,
+   boutons pleins compris) : change une couleur, relance le test.
+   ===================================================================== */
+
+/* ---------- Récif corallien (clair chaud) ---------- */
+[data-aa-theme="recif"]{
+  color-scheme:light;
+  --bg:#FFF2E8; --bg-2:#FDE6D6; --bg-grad:radial-gradient(120% 60% at 50% -10%,#FFFFFF 0%,#FFEEE0 45%,#FCE3D1 85%);
+  --surface:#FFFBF7; --surface-2:#FFF3EA; --surface-3:#FCE5D5; --line:#F0CDB6; --line-soft:rgba(90,40,10,.09);
+  --ink:#2B1710; --ink-2:#55352A; --muted:#6A4739;
+  --primary:#B3361C; --primary-ink:#FFFFFF; --primary-soft:rgba(179,54,28,.1);
+  --accent:#0B6770; --accent-ink:#FFFFFF; --accent-soft:rgba(11,103,112,.1);
+  --gold:#7A5200; --gold-ink:#FFFFFF; --gold-soft:rgba(214,150,30,.17);
+  --ok:#1B6B3F; --ok-soft:rgba(27,107,63,.1); --bad:#AE203C; --bad-soft:rgba(174,32,60,.1);
+  --world-n2:#B3361C; --world-rifap:#0B6770; --world-e1:#7A5200; --world-e2:#6A47C4; --world-dec:#0F5F8F; --world-n1:#1B6B3F; --world-nx:#A81F5E; --world-n3:#2A4FB0; --world-n4:#8E2A9C;
+  --shadow:0 1px 2px rgba(90,40,10,.06),0 12px 30px rgba(120,50,20,.12); --glow:0 0 20px rgba(214,90,50,.2);
+  --bubble:rgba(179,54,28,.22);
+}
+[data-aa-theme="recif"] #scene .tint{background:radial-gradient(130% 80% at 50% 0%,rgba(255,240,225,.2),rgba(250,200,170,.5))}
+[data-aa-theme="recif"] #scene .rays{opacity:.4}
+[data-aa-theme="recif"] .tank{background:linear-gradient(180deg,#F59B7A 0%,#D6593B 55%,#9E3A25 100%)}
+
+/* ---------- Aube sur la mer (clair froid, lilas et rose) ---------- */
+[data-aa-theme="aube"]{
+  color-scheme:light;
+  --bg:#F5F0FB; --bg-2:#EAE2F6; --bg-grad:radial-gradient(120% 60% at 50% -10%,#FFE9F1 0%,#F1EAFA 45%,#E6EEFA 85%);
+  --surface:#FEFCFF; --surface-2:#F6F1FC; --surface-3:#ECE4F7; --line:#D9CDEC; --line-soft:rgba(40,20,90,.08);
+  --ink:#1E1A3C; --ink-2:#3F3A66; --muted:#524D78;
+  --primary:#4538B8; --primary-ink:#FFFFFF; --primary-soft:rgba(69,56,184,.1);
+  --accent:#A3305F; --accent-ink:#FFFFFF; --accent-soft:rgba(163,48,95,.1);
+  --gold:#76520A; --gold-ink:#FFFFFF; --gold-soft:rgba(214,150,30,.16);
+  --ok:#17653D; --ok-soft:rgba(23,101,61,.1); --bad:#B0203F; --bad-soft:rgba(176,32,63,.1);
+  --world-n2:#4538B8; --world-rifap:#A3305F; --world-e1:#76520A; --world-e2:#6B3FC0; --world-dec:#1A5FA0; --world-n1:#17653D; --world-nx:#A81F72; --world-n3:#2A4FB0; --world-n4:#8E2A9C;
+  --shadow:0 1px 2px rgba(40,20,90,.06),0 12px 30px rgba(60,40,130,.12); --glow:0 0 20px rgba(100,80,220,.18);
+  --bubble:rgba(69,56,184,.22);
+}
+[data-aa-theme="aube"] #scene .tint{background:radial-gradient(130% 80% at 50% 0%,rgba(255,235,245,.2),rgba(215,200,240,.5))}
+[data-aa-theme="aube"] #scene .rays{opacity:.4}
+[data-aa-theme="aube"] .tank{background:linear-gradient(180deg,#B9A8F0 0%,#7A68D6 55%,#4A3C9C 100%)}
+
+/* ---------- Forêt de kelp (clair, vert algue) ---------- */
+[data-aa-theme="kelp"]{
+  color-scheme:light;
+  --bg:#EDF5E8; --bg-2:#DFEDD7; --bg-grad:radial-gradient(120% 60% at 50% -10%,#F8FFEF 0%,#E8F3DF 45%,#DCEBD2 85%);
+  --surface:#FAFEF6; --surface-2:#F0F7EA; --surface-3:#E1EED8; --line:#C8DDBC; --line-soft:rgba(20,50,20,.09);
+  --ink:#14281A; --ink-2:#2F4A37; --muted:#41584A;
+  --primary:#0E6B55; --primary-ink:#FFFFFF; --primary-soft:rgba(14,107,85,.1);
+  --accent:#8A4A10; --accent-ink:#FFFFFF; --accent-soft:rgba(138,74,16,.1);
+  --gold:#6F5500; --gold-ink:#FFFFFF; --gold-soft:rgba(190,150,20,.16);
+  --ok:#2A6A1C; --ok-soft:rgba(42,106,28,.1); --bad:#A8273B; --bad-soft:rgba(168,39,59,.1);
+  --world-n2:#0E6B55; --world-rifap:#8A4A10; --world-e1:#6F5500; --world-e2:#6244BA; --world-dec:#145F88; --world-n1:#2A6A1C; --world-nx:#A01F5C; --world-n3:#2A4FB0; --world-n4:#85289A;
+  --shadow:0 1px 2px rgba(20,50,20,.06),0 12px 30px rgba(30,70,30,.12); --glow:0 0 20px rgba(30,150,100,.18);
+  --bubble:rgba(14,107,85,.22);
+}
+[data-aa-theme="kelp"] #scene .tint{background:radial-gradient(130% 80% at 50% 0%,rgba(240,255,230,.2),rgba(190,220,170,.5))}
+[data-aa-theme="kelp"] #scene .rays{opacity:.4}
+[data-aa-theme="kelp"] .tank{background:linear-gradient(180deg,#8FD0A0 0%,#2E9068 55%,#1A5E48 100%)}
+
+/* ---------- Biolum (sombre, nuit bioluminescente) ---------- */
+[data-aa-theme="biolum"]{
+  color-scheme:dark;
+  --bg:#04050F; --bg-2:#080A1B; --bg-grad:radial-gradient(120% 60% at 50% -10%,#1A1457 0%,#0A0B26 42%,#04050F 80%);
+  --surface:#0A0C1F; --surface-2:#10132C; --surface-3:#181C3C; --line:#272C58; --line-soft:rgba(130,150,255,.12);
+  --ink:#EEF0FF; --ink-2:#C6CBEE; --muted:#A5ABD8;
+  --primary:#4DF0FF; --primary-ink:#021418; --primary-soft:rgba(77,240,255,.14);
+  --accent:#C98BFF; --accent-ink:#1E0833; --accent-soft:rgba(201,139,255,.15);
+  --gold:#FFE066; --gold-ink:#2E2300; --gold-soft:rgba(255,224,102,.15);
+  --ok:#5CFFB0; --ok-soft:rgba(92,255,176,.14); --bad:#FF72A0; --bad-soft:rgba(255,114,160,.15);
+  --world-n2:#4DF0FF; --world-rifap:#FF9A8A; --world-e1:#FFE066; --world-e2:#C98BFF; --world-dec:#7DD3FC; --world-n1:#7CFFB8; --world-nx:#FF9CD6; --world-n3:#8FA8FF; --world-n4:#F29BFF;
+  --shadow:0 12px 34px rgba(0,0,0,.5); --glow:0 0 28px rgba(77,240,255,.32),0 0 60px rgba(150,90,255,.18);
+  --bubble:rgba(120,240,255,.45);
+}
+[data-aa-theme="biolum"] #scene .tint{background:radial-gradient(130% 80% at 50% 0%,rgba(6,6,30,.35),rgba(2,2,12,.95))}
+[data-aa-theme="biolum"] .tank{background:linear-gradient(180deg,#1B3F8F 0%,#13296A 55%,#0A1745 100%)}
+
+/* ---------- Épave de nuit (sombre, laiton et vert-de-gris) ---------- */
+[data-aa-theme="epave"]{
+  color-scheme:dark;
+  --bg:#0A1311; --bg-2:#0F1C19; --bg-grad:radial-gradient(120% 60% at 50% -10%,#1D3A33 0%,#0F1F1B 42%,#0A1311 80%);
+  --surface:#111D1A; --surface-2:#172723; --surface-3:#1F3430; --line:#2F4A44; --line-soft:rgba(220,190,130,.1);
+  --ink:#EFE9DA; --ink-2:#D0CBBA; --muted:#A9B4AC;
+  --primary:#E0A95C; --primary-ink:#241402; --primary-soft:rgba(224,169,92,.14);
+  --accent:#6CCBB8; --accent-ink:#03221C; --accent-soft:rgba(108,203,184,.14);
+  --gold:#EBC86E; --gold-ink:#2A1D00; --gold-soft:rgba(235,200,110,.14);
+  --ok:#82D494; --ok-soft:rgba(130,212,148,.14); --bad:#F28A74; --bad-soft:rgba(242,138,116,.15);
+  --world-n2:#E0A95C; --world-rifap:#F28A74; --world-e1:#EBC86E; --world-e2:#B8A6EE; --world-dec:#86C5E8; --world-n1:#82D494; --world-nx:#EBA6C8; --world-n3:#92B4EE; --world-n4:#E3A4EA;
+  --shadow:0 12px 32px rgba(0,0,0,.5); --glow:0 0 24px rgba(224,169,92,.22);
+  --bubble:rgba(200,225,215,.38);
+}
+[data-aa-theme="epave"] #scene .tint{background:radial-gradient(130% 80% at 50% 0%,rgba(6,16,14,.35),rgba(2,8,7,.94))}
+[data-aa-theme="epave"] .tank{background:linear-gradient(180deg,#2E6A5F 0%,#1D463F 55%,#102B27 100%)}
+
+/* ---------- Crépuscule (sombre, violet et orange) ---------- */
+[data-aa-theme="crepuscule"]{
+  color-scheme:dark;
+  --bg:#140E24; --bg-2:#1C1432; --bg-grad:radial-gradient(120% 60% at 50% -10%,#5A2D63 0%,#2A1845 40%,#140E24 80%);
+  --surface:#1E1636; --surface-2:#281D45; --surface-3:#342756; --line:#463670; --line-soft:rgba(255,190,150,.11);
+  --ink:#FFF2E8; --ink-2:#EAD6D8; --muted:#C4B3CF;
+  --primary:#FF9F60; --primary-ink:#2B1100; --primary-soft:rgba(255,159,96,.15);
+  --accent:#B9A0FF; --accent-ink:#1A0B3D; --accent-soft:rgba(185,160,255,.15);
+  --gold:#FFD27A; --gold-ink:#33220A; --gold-soft:rgba(255,210,122,.15);
+  --ok:#6CE3AE; --ok-soft:rgba(108,227,174,.14); --bad:#FF7F9C; --bad-soft:rgba(255,127,156,.15);
+  --world-n2:#FF9F60; --world-rifap:#B9A0FF; --world-e1:#FFD27A; --world-e2:#C9AEFF; --world-dec:#85CDF5; --world-n1:#8FE6B0; --world-nx:#FFA9D0; --world-n3:#9BB6FF; --world-n4:#F2A8F2;
+  --shadow:0 12px 32px rgba(0,0,0,.45); --glow:0 0 26px rgba(255,159,96,.26);
+  --bubble:rgba(255,210,190,.4);
+}
+[data-aa-theme="crepuscule"] #scene .tint{background:radial-gradient(130% 80% at 50% 0%,rgba(30,12,40,.3),rgba(12,5,20,.92))}
+[data-aa-theme="crepuscule"] .tank{background:linear-gradient(180deg,#6B3E8C 0%,#432A68 55%,#241543 100%)}
+
+/* Thèmes clairs : badge « top » en blanc sur le vert foncé. */
+[data-aa-theme="recif"] .tq-top .tq-badge,[data-aa-theme="aube"] .tq-top .tq-badge,[data-aa-theme="kelp"] .tq-top .tq-badge{color:#fff}

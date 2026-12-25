@@ -1,0 +1,39 @@
+/* État de chaque cours : repères sur la carte, la liste et la page du cours */
+.cs-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;max-width:100%;min-width:0}
+.spot.r .cs-row{justify-content:flex-end}
+.cs-chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0;flex:0 1 auto;white-space:normal;overflow-wrap:anywhere;line-height:1.2;text-align:left}
+.cs-chip svg{width:14px;height:14px;flex:none}
+.spot .info .cs-chip{font-size:var(--fs-xs)}
+.node.half{background:radial-gradient(circle at 35% 30%,#BFF3EE,var(--primary) 60%,#0B5A60);box-shadow:0 6px 0 #0A3C42,0 0 0 6px var(--warn-soft,rgba(255,176,32,.28));color:#04252A}
+.cs-badge{position:absolute;right:-6px;bottom:-4px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--muted);border:3px solid var(--bg)}
+.cs-badge svg{width:13px!important;height:13px!important}
+.cs-badge.cs-doing{background:var(--primary);color:var(--primary-ink,#04252A)}
+.cs-badge.cs-quiz,.cs-badge.cs-deep,.cs-badge.cs-cert{background:var(--ok);color:#04251A}
+.cs-badge.cs-master{background:var(--gold);color:var(--gold-ink,#2a1a00)}
+.cs-badge.cs-todo,.cs-badge.cs-essential{background:var(--accent);color:var(--accent-ink,#2a1400)}
+.cs-legend{margin-top:var(--sp-3);padding:0}
+.cs-legend summary{cursor:pointer;padding:12px 16px;min-height:44px;display:flex;align-items:center;list-style:none}
+.cs-legend summary::-webkit-details-marker{display:none}
+.cs-legend ul{list-style:none;margin:0;padding:0 16px 14px;display:grid;gap:10px}
+.cs-legend li{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.cs-deepleft{margin:var(--sp-2) 0 0;display:flex;align-items:center;gap:6px;color:var(--accent)}
+.cs-deepleft svg{width:14px;height:14px}
+.tu3.half .tu3-n{background:var(--accent);color:var(--accent-ink,#2a1400)}
+.cs-hint{margin:var(--sp-2) 0 0}
+.lesson-tabs .cs-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
+.thumbs{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-top:var(--sp-4)}
+
+/* 2.66 · Rangée d'étapes cliquable de la carte de cours (hors du lien de la carte) */
+.tu-step.has-act{border:1px solid var(--line-soft);border-radius:var(--r-lg);background:var(--surface);padding-bottom:var(--sp-3)}
+.tu-step.has-act:hover{border-color:var(--primary)}
+.tu-step.has-act.here{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.tu-step.has-act .tu-step-a{border:0;background:none;box-shadow:none;height:auto;padding-bottom:var(--sp-2)}
+.tu-step-act{padding:0 var(--sp-3);display:grid;gap:4px}
+.tu3s.act{gap:4px}
+.tu3s.act .tu3,.tu3s.act .tu3a{min-height:44px;padding:4px 12px 4px 6px;font-size:var(--fs-sm);cursor:pointer;text-decoration:none;font-family:var(--font-body)}
+.tu3s.act .tu3-n{width:26px;height:26px}
+.tu3s.act .tu3-j{flex:1 1 6px;min-width:4px;max-width:20px}
+.tu3s.act .tu3:hover,.tu3s.act .tu3a:hover{border-color:var(--primary)}
+.tu3s.act .tu3:focus-visible,.tu3s.act .tu3a:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.tu3s.act .off{opacity:.65;border-style:dotted;cursor:not-allowed}
+.tu3-why{overflow-wrap:anywhere}
