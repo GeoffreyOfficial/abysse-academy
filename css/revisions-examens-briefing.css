@@ -189,6 +189,15 @@ h1,h2,h3,.pagetitle{overflow-wrap:break-word}
 /* ===== 2.61 · finition « premium » : zones tactiles, texte minimal, lignes de lecture ===== */
 .helpbtn{position:relative}
 .helpbtn::after{content:"";position:absolute;inset:-9px}                                   /* zone tactile 44 px sans changer l'aspect */
+/* Tuiles (Profil, Entraîner…) : « ? » toujours en haut à droite, pastille compteur sous le texte, titres sans mot coupé, grille sans trou. */
+.tile .tile-help{position:absolute;top:8px;right:8px}
+.tile{align-content:start;row-gap:4px}
+.tile>b{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;line-height:1.2}
+.tile:has(.tile-help)>b{padding-right:1.6rem}
+.tile>span:not(.ic):not(.badge):not(.tile-help){line-height:1.35}
+.tile .badge{margin-top:2px}
+@container (max-width:11.5rem){.tile>b{font-size:var(--fs-base)}.tile:has(.tile-help)>b{padding-right:0}}
+@media (max-width:599px){.tiles>.tile:last-child:nth-child(odd){grid-column:1/-1}}
 @media (pointer:coarse),(max-width:700px){
   .seg button{min-height:40px}
   button.chip,a.chip,.chip[tabindex],.chip[role=button],.chip[role=tab]{min-height:40px;display:inline-flex;align-items:center}

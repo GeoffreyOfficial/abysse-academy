@@ -188,7 +188,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 235 | `mise-en-page-adaptative.css` | nouveaux composants et mise en page adaptative | 29 |
 | 236 | `ecrans-profil-aide-cursus.css` | Suite de mise-en-page-adaptative.css (même cascade, chargé juste après) : avatar, simulateur, mode ordinateur,… | 32 |
 | 237 | `appli-ordinateur-cursus.css` | Suite (chargé après ecrans-profil-aide-cursus.css) : appli ordinateur plusieurs colonnes, cursus refait, schémas… | 16 |
-| 238 | `revisions-examens-briefing.css` | Suite (chargé après appli-ordinateur-cursus.css) : révisions, examens, fiches, briefing, plongées successives,… | 21 |
+| 238 | `revisions-examens-briefing.css` | Suite (chargé après appli-ordinateur-cursus.css) : révisions, examens, fiches, briefing, plongées successives,… | 22 |
 | 239 | `tuteur.css` | tuteur, cours lus, parcours, progrès | 21 |
 | 240 | `carte-jeux.css` | carte, gardiens, boss final, mini-jeux | 46 |
 | 241 | `themes-cours.css` | thèmes premium, cours, diagnostic, finitions | 65 |
