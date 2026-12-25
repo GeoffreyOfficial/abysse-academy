@@ -89,6 +89,19 @@
       </svg><figcaption>Le premier étage, vissé sur le robinet du bloc, fait baisser la pression ; quatre flexibles en partent. L’octopus est jaune pour qu’on le trouve tout de suite : c’est celui que tu donnes à ton équipier.</figcaption></figure>`;
     },
 
+    /* 2.73 : le bloc annoté (signalement #17) */
+    "eq-bloc": () => `<figure class="diagram tu-art"><svg viewBox="0 0 620 300" role="img" aria-label="Le bloc de plongée et ses repères">
+      <rect x="60" y="86" width="96" height="190" rx="40" class="d-soft" stroke="var(--line)" stroke-width="2"/>
+      <path d="M60 130h96" stroke="var(--line)" stroke-width="2"/><rect x="70" y="146" width="76" height="46" rx="6" class="d-surf" stroke="var(--line)" stroke-width="1.5"/><text x="108" y="164" class="d-strong" text-anchor="middle">12 L</text><text x="108" y="182" class="d-strong" text-anchor="middle">200 bar</text>
+      <rect x="94" y="52" width="28" height="36" rx="5" fill="#b8c2ca" stroke="#5d6b75" stroke-width="2"/><circle cx="108" cy="42" r="14" fill="none" stroke="#c4302b" stroke-width="5"/>
+      <path d="M156 110h110M122 66h144M156 170h110M156 262h110" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 4"/>
+      <text x="280" y="70" class="d-strong">Robinet</text><text x="280" y="88" class="d-text">Étrier ou DIN (vissé)</text>
+      <text x="280" y="114" class="d-strong">Ogive</text><text x="280" y="132" class="d-text">Poinçons, date d’épreuve</text>
+      <text x="280" y="174" class="d-strong">Marquages</text><text x="280" y="192" class="d-text">Volume, pression de service</text>
+      <text x="280" y="244" class="d-strong">Fût</text><text x="280" y="262" class="d-text">Acier ou aluminium</text>
+      <text x="280" y="290" class="d-text">Jamais vidé complètement</text>
+    </svg><figcaption>Le bloc : repère le robinet, l’ogive et ses marquages. Les pressions de service et d’épreuve sont gravées.</figcaption></figure>`,
+
     "eq-gilet": () => `<figure class="diagram tu-art"><svg viewBox="0 0 700 320" role="img" aria-label="Le gilet stabilisateur et ses commandes"><g transform="translate(110 0)">
       <g class="eq-vest"><path d="M190 40c20-20 70-20 90 0l14 40c10 30 12 80 6 140-2 30-20 50-60 52-40-2-58-22-60-52-6-60-4-110 6-140z" fill="#21485e" stroke="#0f2a38" stroke-width="3"/>
         <path d="M206 60c10-12 48-12 58 0l8 28c6 30 6 80 2 120-2 22-16 34-39 35-23-1-37-13-39-35-4-40-4-90 2-120z" fill="#2b5d78"/></g>

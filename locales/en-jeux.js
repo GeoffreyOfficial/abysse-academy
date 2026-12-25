@@ -717,7 +717,7 @@ AA.i18n.add("en", {
 
 /* ---- content/fr/quiz-varies.js (multi-answer questions) ---- */
 AA.i18n.add("en", {
-  "mx.chip": "Several answers",
+  "mx.chip": "Several answers possible",
   "mx.cross": { one: "Cross-lesson question", other: "Cross-lesson question · {n} lessons" },
   "mx.help": "Tick ALL the right answers (at least two), then confirm. Nothing missed, nothing extra.",
   "mx.go": { one: "Confirm my answer ({n} ticked)", other: "Confirm my answers ({n} ticked)" },

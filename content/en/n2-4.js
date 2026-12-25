@@ -2,7 +2,7 @@
 AA.content.trans("materiel", {
   title: "Equipment",
   sub: "Cylinder, regulator, BCD, maintenance",
-  essentiel: `<h3>The cylinder</h3>
+  essentiel: `<h3>The cylinder</h3><div data-diagram="eq-bloc"></div>
 <ul>
 <li>Steel or aluminium. Filled to its <b>working pressure</b> (often 200 or 230 bar).</li>
 <li>Markings on the shoulder: volume, working and test pressure, test date, stamps.</li>

@@ -28,7 +28,7 @@
       return r;
     };
     if (AA.i18n) AA.i18n.add("fr", {
-      "mx.chip": "Plusieurs réponses", "mx.cross": { one: "Question croisée", other: "Question croisée · {n} cours" },
+      "mx.chip": "Plusieurs réponses possibles", "mx.cross": { one: "Question croisée", other: "Question croisée · {n} cours" },
       "mx.help": "Coche TOUTES les bonnes réponses (au moins deux), puis valide. Rien d’oublié, rien en trop.",
       "mx.go": { one: "Valider ma réponse ({n} cochée)", other: "Valider mes réponses ({n} cochées)" },
       "mx.right": "Les bonnes réponses :"

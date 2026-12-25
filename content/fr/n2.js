@@ -571,6 +571,7 @@ AA.content.module({
   sub: "Bloc, détendeur, gilet, entretien",
   essentiel: `
 <h3>Le bloc</h3>
+<div data-diagram="eq-bloc"></div>
 <ul>
 <li>En acier ou en aluminium. Gonflé à sa <b>pression de service</b> (souvent 200 ou 230 bar).</li>
 <li>Des marquages sur l’ogive : volume, pression de service et d’épreuve, date d’épreuve, poinçons.</li>

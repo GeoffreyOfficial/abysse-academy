@@ -856,7 +856,17 @@
     ["Où", "Where"],
     ["« Ça va »", "“OK”"],
     ["Ça va", "OK"],
-    ["⏱ déroulé de l’intervention", "⏱ course of the intervention"]
+    ["⏱ déroulé de l’intervention", "⏱ course of the intervention"],
+    ["Le bloc de plongée et ses repères", "The diving cylinder and its markings"],
+    ["Robinet", "Valve"],
+    ["Étrier ou DIN (vissé)", "Yoke or DIN (screw-in)"],
+    ["Ogive", "Shoulder"],
+    ["Poinçons, date d’épreuve", "Stamps, test date"],
+    ["Volume, pression de service", "Volume, working pressure"],
+    ["Fût", "Body"],
+    ["Acier ou aluminium", "Steel or aluminium"],
+    ["Jamais vidé complètement", "Never emptied completely"],
+    ["Le bloc : repère le robinet, l’ogive et ses marquages. Les pressions de service et d’épreuve sont gravées.", "The cylinder: find the valve, the shoulder and its markings. The working and test pressures are stamped on it."],
   ]);
   (C.diagExtra || []).forEach(([a, b]) => { if (!D.has(a)) D.set(a, b); });
   const NUM = /\d+(?:[.,]\d+)?/g;

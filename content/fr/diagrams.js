@@ -46,10 +46,20 @@
       <text x="300" y="118" class="t-pri">15 à 17 m/min</text><text x="392" y="62" class="t-ok">palier</text><text x="440" y="22" class="t-pri">6 m/min</text>`,
       "Profil d’une plongée à la table : descente, fond, remontée, palier à 3 m, puis surface lentement."),
 
-    materiel: () => fig("0 0 540 120", [["Bloc", "200 bar", "acc"], ["1er étage", "MP ≈ +9 bar", "gold"], ["2e étage", "P ambiante", "pri"], ["Toi", "à la demande", "ok"]].map(([a, b, c], i) => {
-      const x = 6 + i * 134;
-      return `<rect x="${x}" y="30" width="112" height="58" rx="12" class="d-surf s-${c}" stroke-width="2"/><text x="${x + 56}" y="55" text-anchor="middle" class="d-strong">${a}</text><text x="${x + 56}" y="74" text-anchor="middle" class="t-${c}">${b}</text>${i < 3 ? `<line x1="${x + 114}" y1="59" x2="${x + 128}" y2="59" class="s-muted" stroke-width="2"/><path d="M${x + 127} 54l6 5-6 5z" class="d-text"/>` : ""}`;
-    }).join(""), "Le trajet de l’air : la pression baisse à chaque étape jusqu’à celle qui t’entoure."),
+    /* 2.73 : schéma plus visuel (pictogrammes + colonnes de pression, hauteur indicative) */
+    materiel: () => fig("0 0 540 216", [["Bloc", "200 bar", "acc", 66], ["1er étage", "MP ≈ +9 bar", "gold", 26], ["2e étage", "P ambiante", "pri", 12], ["Toi", "à la demande", "ok", 12]].map(([a, b, c, h], i) => {
+      const x = 8 + i * 133, cx = x + 56;
+      const pic = [
+        `<rect x="${cx - 14}" y="24" width="28" height="44" rx="12" class="d-surf s-${c}" stroke-width="2"/><rect x="${cx - 5}" y="14" width="10" height="12" rx="2" class="s-${c}" fill="none" stroke-width="2"/>`,
+        `<circle cx="${cx}" cy="48" r="20" class="d-surf s-${c}" stroke-width="2"/><circle cx="${cx}" cy="48" r="7" class="s-${c}" fill="none" stroke-width="2"/>`,
+        `<circle cx="${cx}" cy="48" r="16" class="d-surf s-${c}" stroke-width="2"/><rect x="${cx - 9}" y="43" width="18" height="10" rx="5" class="s-${c}" fill="none" stroke-width="2"/>`,
+        `<circle cx="${cx}" cy="40" r="17" class="d-surf s-${c}" stroke-width="2"/><rect x="${cx - 12}" y="34" width="24" height="9" rx="4" class="s-${c}" fill="none" stroke-width="2"/><path d="M${cx - 8} 52q8 6 16 0" class="s-${c}" fill="none" stroke-width="2"/>`
+      ][i];
+      const bh = h * 1.0, by = 204 - bh;
+      return `<rect x="${x}" y="6" width="112" height="98" rx="14" class="d-soft"/>${pic}<text x="${cx}" y="94" text-anchor="middle" class="d-strong">${a}</text>`
+        + `<rect x="${cx - 22}" y="${by}" width="44" height="${bh}" rx="6" class="d-surf s-${c}" stroke-width="2"/><text x="${cx}" y="${by - 6}" text-anchor="middle" class="t-${c}">${b}</text>`
+        + (i < 3 ? `<line x1="${x + 114}" y1="55" x2="${x + 126}" y2="55" class="s-muted" stroke-width="2"/><path d="M${x + 125} 49l7 6-7 6z" class="d-text"/>` : "");
+    }).join("") + `<line x1="8" y1="204" x2="532" y2="204" class="s-line"/>`, "Le trajet de l’air : la pression baisse à chaque étape jusqu’à celle qui t’entoure."),
 
     environnement: () => fig("0 0 520 150", [["#E63946", "rouge", "≈ 5 m"], ["#F4A261", "orange", "≈ 15 m"], ["#FFD166", "jaune", "≈ 25 m"], ["#3DDC97", "vert", "plus bas"], ["#1CB5C9", "bleu", "reste"]].map(([c, n, d], i) => {
       const x = 10 + i * 102;
