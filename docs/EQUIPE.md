@@ -219,6 +219,7 @@ Dire « thème X » au Chef technique donne cette section à jour. Les chemins s
 
 Les plus récents en tête. Format : voir « Fin de travail d'un fil enfant ».
 
+- 2026-12-25 · 2.74.0 · Android/Play · `js/core/ns.js`, `js/views/raccourcis-nouveautes.js`, `store/whatsnew/` · numérote l'écran de correction refait et la table MN90 ; push de `AA.VERSION` = build Android + brouillon alpha.
 - 2026-12-25 · version : à numéroter · tables · `content/fr/table-mn90.js` (valeurs MN90 air + tableaux 2 et 3, lecture `AA.mn90`), `js/views/table-mn90.js` + `css/table-mn90.css` (affichage) · la table est affichée dans les questions de méthode (`gen:ligne/remontee/consec`, `q.table:"mn90"`), l’atelier successives et les boss ; `remontee` et les successives lisent les vraies valeurs (plus de majorations inventées) · issue #21 · valeurs recoupées entre deux publications (ffessm-ctr-aura.fr, jimcontent) : ne les modifie qu’avec une source, `tests/table-mn90.test.js` (zone `contenu`).
 - 2026-12-25 · à numéroter · quiz/design · `css/correction.css` (nouveau), `js/views/quiz.js`, `ambiance-sons.js`, `themes-cours.css` · écran de correction refait : verdict, explication, pourquoi faux, repères, puis actions (Revoir le cours, Noter | Signaler) ; repères repliés après une bonne réponse.
   Glossaire « De quoi parle la question ? » en une colonne (ne jamais remettre `white-space:nowrap` sur `dt` : la définition s'écrasait).
