@@ -49,7 +49,7 @@
 
   /* Doublons de navigation : un seul chemin vers chaque endroit (masqués dans les deux modes, jamais supprimés du DOM). */
   const DUPS = [
-    '.section-title a[href="#/parcours"]', 'a.btn.block[href="#/parcours"]',  /* Profil : « Mon parcours » a déjà sa tuile */
+    '.section-title a[href="#/parcours"]', 'a.btn.block[href="#/parcours"]:not(.bt-card a)',  /* Profil : « Mon parcours » a déjà sa tuile */
     '.tile[data-t="club"]',                                                  /* Profil : le duel est dans Jeux */
     '.tu-mod > a.btn.ghost.sm[href^="#/lesson/"]',                           /* Progrès : le titre du cours est déjà le lien */
     '.gx-jump [data-gxj="gxMore"]',                                          /* Jeux : « Aventures » et l'aquarium ont déjà leur place */

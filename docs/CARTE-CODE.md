@@ -386,6 +386,7 @@ Lancer par zone : `npm run test:zone -- <zone>` (voir `docs/EQUIPE.md`). Suite c
 | `champs-safe-area.test.js` | Champs de saisie : aucun (date, texte, nombre, liste, recherche, zone de texte) ne dépasse son conteneur ni l'écran, |
 | `content.test.js` | tests du contenu (sans navigateur, sans dépendance) |
 | `contrast.test.js` | contrastes des textes (WCAG 2.1 AA) : . |
+| `croix-retour-origine.test.js` | La croix (et le retour du téléphone) de chaque écran ramène à l'écran d'origine, jamais en boucle sur l'écran quitté. |
 | `e2e.test.js` | tests de bout en bout (navigateur Chromium) |
 | `e2e/boss-aventures.js` | e2e · boss, combats, aventures, mise en scène, jeux, aquarium |
 | `e2e/cours-outils.js` | e2e · formules, sigles, calculatrice, faune, simulateur |

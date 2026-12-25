@@ -18,7 +18,7 @@
   /* Une adresse peut-elle servir d'origine ? */
   R.plainRoute = h => {
     const p = clean(h).split("/").filter(Boolean), name = p[0];
-    if (!name || ["quiz", "welcome", "import"].includes(name)) return false;
+    if (!name || ["quiz", "welcome", "import", "procsw", "apx"].includes(name)) return false;
     if (p.some(x => ["full", "quick", "go", "d", "c"].includes(x)) && ["examen", "club", "succ", "brief"].includes(name)) return false;
     return true;
   };
@@ -31,16 +31,26 @@
      et garde le lien prévu quand l'origine est inconnue, identique, ou lance elle-même une série. */
   document.addEventListener("click", e => {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const a = e.target.closest && e.target.closest("#view .pagehead a.closebtn[href^='#/']"); if (!a || a.id === "sxBack") return;
+    const a = e.target.closest && e.target.closest("#view .pagehead a.closebtn[href^='#/'], #view .bt-card a.btn.ghost:not(.ms-hide)[href^='#/']"); if (!a || a.id === "sxBack") return;
     const o = R.origin(null); if (!o) return;
     const href = clean(a.getAttribute("href"));
     if (o === href) return;
     e.preventDefault(); R.go(o);
   });
+  const LAUNCH = ["procsw", "apx"];
   const start0 = Q.start;
   Q.start = function (mode, qs, opts) {
     try {
       const here = clean(location.hash);
+      /* Écran qui lance lui-même une série (exercices spéciaux du parcours) : il ne sert jamais d'origine
+         (la croix y retomberait et relancerait la série en boucle) et son entrée d'historique est
+         remplacée par l'écran d'où l'on venait. */
+      if (LAUNCH.includes(here.split("/")[0])) {
+        const o = clean(R.origin((opts && opts.back) || "parcours"));
+        history.replaceState(null, "", "#/" + o); opts = Object.assign({}, opts, { back: o });
+        AA._qOrigin = o;
+        return start0.call(this, mode, qs, opts);
+      }
       if (here.split("/")[0] === "quiz") { if (AA._qOrigin && opts) opts.back = AA._qOrigin; }
       else if (R.plainRoute(here)) { AA._qOrigin = here; opts = Object.assign({}, opts, { back: here }); }
       else AA._qOrigin = null;
