@@ -335,6 +335,8 @@
         for (const x of sibs) { const r = x.getBoundingClientRect(); if (y < r.top + r.height / 2) { before = x; break; } }
         if (before) { if (li.nextElementSibling !== before) list.insertBefore(li, before); }
         else if (list.lastElementChild !== li) list.appendChild(li);
+        /* numéros en direct : le geste glissé prend tout de suite son nouveau rang */
+        Array.from(list.querySelectorAll(".ord-it[data-s] > b")).forEach((n, k) => { n.textContent = k + 1; });
       };
       const tick = () => {
         if (!on) return;

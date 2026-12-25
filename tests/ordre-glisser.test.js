@@ -28,7 +28,9 @@ let fails = 0; const ok = (c, m) => { if (c) console.log("  ✓ " + m); else { f
     let a = await box(0), c = await box(3);
     await p.mouse.move(a.x + a.width / 2, a.y + a.height / 2); await p.mouse.down();
     await p.mouse.move(a.x + a.width / 2, a.y + a.height / 2 + 15, { steps: 3 });
-    await p.mouse.move(c.x + c.width / 2, c.y + c.height + 6, { steps: 10 }); await p.mouse.up();
+    await p.mouse.move(c.x + c.width / 2, c.y + c.height + 6, { steps: 10 });
+    ok(JSON.stringify(await p.$$eval("#ord .ord-seq .ord-it b", n => n.map(x => x.textContent))) === '["1","2","3","4"]', "numéros renumérotés pendant le glisser");
+    await p.mouse.up();
     const t1 = await texts(); ok(t1.join("|") === [t0[1], t0[2], t0[3], t0[0]].join("|"), "souris : 1er geste glissé en dernier");
     ok(t1.length === 4, "le glisser ne retire rien (pas de clic parasite)");
     /* doigt : poignée du 4e vers le haut */
