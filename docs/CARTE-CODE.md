@@ -202,7 +202,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 249 | `quiz-varies.css` | questions à plusieurs réponses et questions croisées | 1 |
 | 250 | `plongee-par-cours.css` | mises en situation animées (js/views/plongee-par-cours.js) | 10 |
 | 251 | `mise-en-scene.css` | mise en scène des aventures (js/views/mise-en-scene.js) | 12 |
-| 252 | `corrections.css` | corrections lisibles (js/views/corrections-lisibles.js) | 12 |
+| 252 | `corrections.css` | corrections lisibles (js/views/corrections-lisibles.js) | 13 |
 | 253 | `faune.css` | faune et flore en photo (js/views/faune.js) | 5 |
 | 254 | `legendaires.css` | créatures légendaires (js/views/legendaires.js, dessins js/ui/legendaires-dessins.js) | 2 |
 | 255 | `parcours.css` | Parcours : bouton bascule « Liste / Carte » et suggestions repliées | 3 |
@@ -359,14 +359,14 @@ Une clé va dans le fichier de son préfixe, en FR **et** EN, avec le même nom 
 |---|---|---|
 | `disciplines.js` | textes des disciplines (plongée bouteille et apnée) | `un` `lesson` `lv` `tr` |
 | `en-aquarium.js` | textes de l'interface (en) · domaine « aquarium ». | `aq2` `aqua` `lg` `thumb` `aq3` |
-| `en-cours.js` | textes de l'interface (en) · domaine « cours ». | `ex` `an` `cx` `lesson` `mq` `dg` `calc` `st3` |
+| `en-cours.js` | textes de l'interface (en) · domaine « cours ». | `ex` `cx` `an` `lesson` `mq` `dg` `calc` `st3` |
 | `en-ecrans-jeux.js` | textes de l'interface (en) · domaine « ecrans-jeux ». | `g29` `su` `br` `cl` `sim` `mist` `story` `ava` |
 | `en-jeux.js` | English texts that French keeps in the content files | `tu` `sx` `gm` `dir` `aw2` `aw` `cl2` `sr` |
 | `en-parcours.js` | textes de l'interface (en) · domaine « parcours ». | `path` `cur` `exm` `instr` `place` `cert` `map` `tables` |
 | `en-sauvegarde.js` | textes de l'interface (en) · domaine « sauvegarde ». | `bk` `nb` `rs` `net` `dr` `rec` `sy` `lt` |
 | `en.js` | interface texts in English : Same keys as locales/fr.js. | `set` `rep` `lg` `onb` `home` `train` `dv` `about` |
 | `fr-aquarium.js` | textes de l'interface (fr) · domaine « aquarium ». | `aq2` `aqua` `lg` `thumb` `aq3` |
-| `fr-cours.js` | textes de l'interface (fr) · domaine « cours ». | `ex` `an` `cx` `lesson` `mq` `dg` `calc` `st3` |
+| `fr-cours.js` | textes de l'interface (fr) · domaine « cours ». | `ex` `cx` `an` `lesson` `mq` `dg` `calc` `st3` |
 | `fr-ecrans-jeux.js` | textes de l'interface (fr) · domaine « ecrans-jeux ». | `g29` `su` `br` `cl` `sim` `mist` `story` `ava` |
 | `fr-parcours.js` | textes de l'interface (fr) · domaine « parcours ». | `path` `cur` `exm` `instr` `place` `cert` `map` `tables` |
 | `fr-sauvegarde.js` | textes de l'interface (fr) · domaine « sauvegarde ». | `bk` `nb` `rs` `net` `dr` `rec` `sy` `lt` |

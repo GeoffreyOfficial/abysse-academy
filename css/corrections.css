@@ -153,3 +153,19 @@ body .section-title>h3{flex:0 1 auto;max-width:100%;overflow-wrap:break-word;wor
   .tab{min-width:0}
   .tab span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
+
+/* « Ton ordre » : ce que tu as fait, geste par geste, avant le bon ordre */
+.cx-hd2.you{color:var(--ink)}
+.cx-you{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.cx-y{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px}
+.cx-ord.compact .cx-y{grid-template-columns:24px minmax(0,1fr)}
+.cx-y .cx-c{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-sm,10px);background:var(--surface);min-width:0}
+.cx-y .cx-t{flex:1 1 12em;overflow-wrap:anywhere}
+.cx-y .cx-tag{margin-top:0;align-self:center}
+.cx-y.ok .cx-n{background:var(--ok);color:#04231a}
+.cx-y.ok .cx-c{border-color:color-mix(in srgb,var(--ok) 55%,var(--line));background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.cx-y.move .cx-n{background:var(--gold);color:var(--gold-ink)}
+.cx-y.move .cx-c{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
+.cx-y.trap .cx-n{background:var(--bad);color:#fff}
+.cx-y.trap .cx-c{border-color:var(--bad)}
+.cx-tag.okt{background:var(--ok);color:#04231a}

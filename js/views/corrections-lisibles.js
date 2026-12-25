@@ -57,7 +57,7 @@
       }
       rows.push(row);
     }
-    return { rows, n, good, swaps, moved, traps, missing, ok: good === n && seq.length === n };
+    return { rows, n, good, swaps, moved, traps, missing, lab, range, ok: good === n && seq.length === n };
   }
 
   const tag = x => x ? `<em class="cx-tag ${x[0]}">${x[0] === "swap" ? AA.icon("transfer") : x[0] === "trap" ? AA.icon("x") : x[0] === "miss" ? AA.icon("doubt") : ""}${esc(x[1])}</em>` : "";
@@ -65,7 +65,7 @@
   function order(steps, seq, opts) {
     opts = opts || {}; const D = orderDiag(steps, seq);
     const head = D.ok ? `<div class="cx-sum ok" role="status"><span class="cx-chip ok">${AA.icon("check")}${t("cx.allOk")}</span></div>`
-      : sum([["ok", D.good, "check", "cx.sOk"], ["swap", D.swaps, "transfer", "cx.sSwap"], ["move", D.moved, "layers", "cx.sMove"], ["trap", D.traps, "x", "cx.sTrap"], ["miss", D.missing, "doubt", "cx.sMiss"]]);
+      : sum([["ok", D.good, "check", "cx.sOk"], ["move", D.rows.filter(r => r.yt && (r.yt[0] === "swap" || r.yt[0] === "move")).length, "transfer", "cx.sMove"], ["trap", D.traps, "x", "cx.sTrap"], ["miss", D.missing, "doubt", "cx.sMiss"]]);
     /* 2.48.7 : une seule liste verticale = le BON ordre ; à droite, la place où tu avais mis chaque étape. */
     const good = D.rows.filter(r => r.ans != null), extra = D.rows.filter(r => r.yt && r.yt[0] === "trap");
     const rows = good.map(r => {
@@ -76,8 +76,15 @@
     }).join("");
     const pairs = D.rows.filter(r => r.j != null && r.j > r.k).map(r => `n°${r.k + 1} ↔ n°${r.j + 1}`);
     const why = !D.ok && pairs.length && !D.traps && !D.missing && pairs.length <= 2 ? `<p class="cx-why">${AA.icon("transfer")}${t("cx.why", { p: pairs.join(", ") })}</p>` : "";
+    /* 2.7x : « Ton ordre » (ce que tu as fait, geste par geste) puis « Bon ordre ». */
+    const mine = D.ok ? "" : `<p class="cx-hd2 you"><span>${AA.icon("user")} ${t("cx.yourOrder")}</span></p>
+      <ol class="cx-you">${D.rows.filter(r => r.you != null).map(r => {
+        const st = r.ok ? "ok" : !D.range.has(r.you) ? "trap" : "move";
+        const msg = r.ok ? t("cx.youOk") : st === "trap" ? t("cx.youTrap") : t("cx.youMove", { n: D.lab(r.you) });
+        return `<li class="cx-y ${st}"><b class="cx-n">${r.k + 1}</b><div class="cx-c"><span class="cx-t">${esc(r.you)}</span><em class="cx-tag ${st === "ok" ? "okt" : st}">${st === "ok" ? AA.icon("check") : st === "trap" ? AA.icon("x") : AA.icon("transfer")}${esc(msg)}</em></div></li>`;
+      }).join("")}</ol>`;
     const ex = extra.length ? `<div class="cx-traps"><b>${AA.icon("x")} ${t("cx.extra", { n: extra.length })}</b>${extra.map(r => `<span class="cx-trapit">${esc(r.you)}</span>`).join("")}</div>` : "";
-    return `<div class="cx-ord ${opts.compact ? "compact" : ""}">${head}${why}
+    return `<div class="cx-ord ${opts.compact ? "compact" : ""}">${head}${why}${mine}
       ${D.ok ? "" : `<p class="cx-hd2"><span>${AA.icon("check")} ${t("cx.goodOrder")}</span></p>`}
       <ol class="cx-rows ${D.ok ? "allok" : ""}">${rows}</ol>${ex}</div>`;
   }
