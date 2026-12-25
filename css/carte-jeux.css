@@ -213,7 +213,7 @@ html.reduce-motion .bt-arena *,html.reduce-motion .bt-intro *,html.reduce-motion
 .tabbar nav{grid-template-columns:repeat(var(--ntabs,5),minmax(0,1fr));width:min(640px,100%)}
 @media (max-width:420px){.tab span{font-size:.58rem;letter-spacing:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tab svg{width:20px;height:20px}}
 @media (max-width:330px){.tab span{display:none}}
-@media (min-width:1024px),(min-width:700px) and (max-height:520px){.tabbar nav{grid-template-columns:1fr;width:calc(var(--rail) - 16px)}}
+@media (min-width:1024px),(min-width:700px) and (max-height:520px){.tabbar nav{grid-template-columns:1fr;width:calc(var(--rail) - 16px - var(--rail-enc,0px))}}
 .bt-lives{flex-wrap:nowrap}
 .bt-lives span svg{width:14px;height:14px}
 .gm-rv .rv{display:grid;gap:4px;text-align:left}.gm-rv .rv svg{width:14px;height:14px;vertical-align:-2px;display:inline}

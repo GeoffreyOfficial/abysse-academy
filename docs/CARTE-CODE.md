@@ -185,7 +185,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 232 | `assets/fonts/fonts.css` | Polices auto-hébergées (latin, latin-ext). | 2 |
 | 233 | `tokens.css` | jetons de design : Pour créer un thème : copie un bloc [data-aa-theme="..."], change les | 5 |
 | 234 | `base.css` | styles (base, composants, vues) : Toutes les couleurs viennent de tokens.css. | 44 |
-| 235 | `mise-en-page-adaptative.css` | nouveaux composants et mise en page adaptative | 28 |
+| 235 | `mise-en-page-adaptative.css` | nouveaux composants et mise en page adaptative | 29 |
 | 236 | `ecrans-profil-aide-cursus.css` | Suite de mise-en-page-adaptative.css (même cascade, chargé juste après) : avatar, simulateur, mode ordinateur,… | 32 |
 | 237 | `appli-ordinateur-cursus.css` | Suite (chargé après ecrans-profil-aide-cursus.css) : appli ordinateur plusieurs colonnes, cursus refait, schémas… | 16 |
 | 238 | `revisions-examens-briefing.css` | Suite (chargé après appli-ordinateur-cursus.css) : révisions, examens, fiches, briefing, plongées successives,… | 21 |
@@ -202,7 +202,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 249 | `quiz-varies.css` | questions à plusieurs réponses et questions croisées | 1 |
 | 250 | `plongee-par-cours.css` | mises en situation animées (js/views/plongee-par-cours.js) | 10 |
 | 251 | `mise-en-scene.css` | mise en scène des aventures (js/views/mise-en-scene.js) | 12 |
-| 252 | `corrections.css` | corrections lisibles (js/views/corrections-lisibles.js) | 11 |
+| 252 | `corrections.css` | corrections lisibles (js/views/corrections-lisibles.js) | 12 |
 | 253 | `faune.css` | faune et flore en photo (js/views/faune.js) | 5 |
 | 254 | `legendaires.css` | créatures légendaires (js/views/legendaires.js, dessins js/ui/legendaires-dessins.js) | 2 |
 | 255 | `parcours.css` | Parcours : bouton bascule « Liste / Carte » et suggestions repliées | 3 |
