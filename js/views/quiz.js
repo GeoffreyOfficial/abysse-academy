@@ -174,8 +174,14 @@
     else if (m === "boss") Q.boss(c.world);
     else if (m === "five") Q.five();
     else if (m === "gen") Q.start("gen", c.items.map(it => it.q.gen ? G.gen(it.q.gen) : it.q), { title: c.title, air: c.air0, back: c.back });
+    else if (REPLAY.has(m)) {
+      /* Défi éclair (3 questions) : on rejoue les mêmes questions avec les mêmes options (avant : retour à l'écran d'origine, rien ne recommençait). */
+      const o = {}; ["title", "back", "notion", "check", "anchor", "an0", "procs", "world"].forEach(k => { if (c[k] !== undefined) o[k] = c[k]; });
+      Q.start(m, c.items.map(it => it.q.gen ? G.gen(it.q.gen) : it.q), o);
+    }
     else AA.router.go(c.back || "home");
   };
+  const REPLAY = new Set(["eclair"]);
 
   /* ----- Timers ----- */
   function startTimers(c) {

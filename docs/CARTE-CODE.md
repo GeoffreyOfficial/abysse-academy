@@ -410,6 +410,7 @@ Lancer par zone : `npm run test:zone -- <zone>` (voir `docs/EQUIPE.md`). Suite c
 | `overlap.test.js` | chevauchements (2.5) : Sur chaque écran, en petit mobile avec gros texte, en mobile clair et |
 | `perf.test.js` | fluidité : Images par seconde pendant les transitions, la carte, le simulateur |
 | `raccourcis-nouveautes.test.js` | raccourcis clavier et « Nouveautés ». |
+| `recommencer-quiz.test.js` | « Recommencer » en fin de quiz relance vraiment le quiz (défi éclair de 3 questions). |
 | `retour-cours.test.js` | 👍/👎 « Ce cours était clair ? |
 | `retour-telephone.test.js` | Retour du téléphone (2.71.0) : Retour QUITTE une série (jamais « question précédente »), |
 | `scenarios.test.js` | scénarios difficiles : Situations réelles qui cassent souvent une appli : quitter un quiz au |
