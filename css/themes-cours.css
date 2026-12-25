@@ -661,3 +661,10 @@ html.dc-on #view{margin-bottom:var(--dc-h,0px)}
 .dc-top .iconbtn:hover{background:rgba(6,26,44,.85)}
 /* La touche « = » ne dépend plus de --primary (foncé en thème clair : texte sombre sur fond sombre) */
 .dcalc .dc-k.eq{background:radial-gradient(circle at 30% 25%,#BFF3EE,#4FE0D4 60%,#2AA8A8);color:#04252A}
+/* Glisser-déposer des gestes choisis (questions d'ordre) */
+.ord-grip{flex:0 0 auto;width:22px;height:34px;margin:-6px 0 -6px -6px;touch-action:none;cursor:grab;background:radial-gradient(circle,currentColor 1.6px,transparent 2px) 0 0/8px 8px;background-size:8px 8px;background-position:center;background-repeat:repeat;opacity:.55;-webkit-mask:linear-gradient(#000,#000) center/12px 20px no-repeat;mask:linear-gradient(#000,#000) center/12px 20px no-repeat}
+.ord-seq .ord-it{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ord-dragging{touch-action:none}
+.ord-it:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ord-seq li.ord-drag .ord-it{box-shadow:0 8px 22px rgba(0,0,0,.35);border-color:var(--primary);transform:scale(1.02);position:relative;z-index:2;cursor:grabbing}
+.ord-seq li.ord-drag .ord-grip{cursor:grabbing}

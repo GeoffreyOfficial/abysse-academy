@@ -316,7 +316,7 @@ AA.i18n.add("fr", {
  "dv.c.legende.t": "Légende des abysses",
  "dv.c.legende.s": "Tu ne remontes plus.",
  "ord.chip": "Gestes dans l’ordre",
- "ord.help": "Touche les gestes dans l’ordre où tu les fais ({n} bons gestes, les autres sont des pièges). Touche un geste choisi pour le retirer.",
+ "ord.help": "Touche les gestes dans l’ordre où tu les fais ({n} bons gestes, les autres sont des pièges). Touche un geste choisi pour le retirer, ou glisse-le (poignée à gauche) pour changer son ordre.",
  "ord.yours": "Ton enchaînement",
  "ord.pool": "Gestes possibles",
  "ord.empty": "Ton enchaînement apparaîtra ici.",

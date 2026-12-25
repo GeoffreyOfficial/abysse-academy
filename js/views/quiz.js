@@ -289,7 +289,7 @@
     const q = it.q, chk = answered ? Q.procCheck(q, it.seq) : null;
     /* 2.24 : corrigé = « ta réponse / bonne réponse » côte à côte, erreurs nommées. */
     if (answered && AA.fix) return AA.fix.order(q.steps, it.seq);
-    const seq = it.seq.map((s, k) => `<li><button class="ord-it on ${chk ? (chk.marks[k] ? "good" : "wrong") : ""}" data-s="${k}" ${answered ? "disabled" : ""}><b>${k + 1}</b><span>${u.esc(s)}</span>${answered ? AA.icon(chk.marks[k] ? "check" : "x") : AA.icon("close")}</button></li>`).join("");
+    const seq = it.seq.map((s, k) => `<li><button class="ord-it on ${chk ? (chk.marks[k] ? "good" : "wrong") : ""}" data-s="${k}" ${answered ? "disabled" : ""}>${answered ? "" : `<i class="ord-grip" aria-hidden="true"></i>`}<b>${k + 1}</b><span>${u.esc(s)}</span>${answered ? AA.icon(chk.marks[k] ? "check" : "x") : AA.icon("close")}</button></li>`).join("");
     const pool = it.pool.filter(p => !it.seq.includes(p)).map(p => `<button class="ord-it" data-p="${u.esc(p)}" ${answered ? "disabled" : ""}><span>${u.esc(p)}</span>${AA.icon("plus")}</button>`).join("");
     return `<p class="xs muted ord-help">${t("ord.help", { n: flatSteps(q).length })}</p>
       <ol class="ord-seq ${it.seq.length ? "" : "empty"}" aria-label="${t("ord.yours")}">${seq || `<li class="ord-ph">${t("ord.empty")}</li>`}</ol>
@@ -298,12 +298,79 @@
   }
   function bindOrd(el, c, it) {
     const box = u.$("#ord", el); if (!box || c.picked != null) return;
+    const redraw = focusK => { box.innerHTML = ordInner(c, it, false); if (focusK != null) { const b = box.querySelector('.ord-it[data-s="' + focusK + '"]'); if (b) b.focus({ preventScroll: true }); } };
+    let skipClick = 0;
     box.onclick = e => {
+      if (Date.now() < skipClick) return; /* fin d'un glisser : pas de retrait */
       const b = e.target.closest("button"); if (!b || b.disabled) return;
+      if (e.target.closest(".ord-grip")) return; /* simple touche sur la poignée : rien */
       if (b.id === "ordGo") { const r = Q.procCheck(it.q, it.seq); return answer(c, r.ok ? 0 : 1, b); }
       if (b.dataset.p != null) it.seq.push(b.dataset.p); else if (b.dataset.s != null) it.seq.splice(+b.dataset.s, 1); else return;
-      fx.sfx.tap(); box.innerHTML = ordInner(c, it, false);
+      fx.sfx.tap(); redraw();
     };
+    /* Clavier : flèches haut/bas sur un geste choisi = le monter / le descendre. */
+    box.onkeydown = e => {
+      const b = e.target.closest && e.target.closest(".ord-it[data-s]"); if (!b || b.disabled) return;
+      const k = +b.dataset.s, d = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0; if (!d) return;
+      e.preventDefault(); const j = k + d; if (j < 0 || j >= it.seq.length) return;
+      it.seq.splice(j, 0, it.seq.splice(k, 1)[0]); fx.sfx.tap(); redraw(j);
+    };
+    /* Glisser-déposer (doigt, stylet, souris) : poignée = immédiat ; reste de la ligne = souris après 6 px, doigt après appui long. */
+    box.onpointerdown = e => {
+      skipClick = 0; const b = e.target.closest && e.target.closest(".ord-it[data-s]"); if (!b || b.disabled || (e.pointerType === "mouse" && e.button !== 0)) return;
+      const li = b.parentElement, list = li.parentElement, grip = !!e.target.closest(".ord-grip"), touch = e.pointerType !== "mouse";
+      const x0 = e.clientX, y0 = e.clientY; let on = false, timer = 0, raf = 0, lastY = y0;
+      const vals = it.seq.slice(), start = +b.dataset.s;
+      const blockTouch = ev => ev.preventDefault();
+      const begin = () => {
+        on = true; clearTimeout(timer); li.classList.add("ord-drag"); list.classList.add("ord-dragging");
+        try { b.setPointerCapture(e.pointerId); } catch (_) {}
+        document.addEventListener("touchmove", blockTouch, { passive: false });
+        if (navigator.vibrate) try { navigator.vibrate(10); } catch (_) {}
+        tick();
+      };
+      const place = y => {
+        const sibs = Array.from(list.children).filter(x => x !== li && x.querySelector(".ord-it[data-s]"));
+        let before = null;
+        for (const x of sibs) { const r = x.getBoundingClientRect(); if (y < r.top + r.height / 2) { before = x; break; } }
+        if (before) { if (li.nextElementSibling !== before) list.insertBefore(li, before); }
+        else if (list.lastElementChild !== li) list.appendChild(li);
+      };
+      const tick = () => {
+        if (!on) return;
+        const h = window.innerHeight, edge = 70; let dy = 0;
+        if (lastY < edge) dy = -Math.ceil((edge - lastY) / 5); else if (lastY > h - edge) dy = Math.ceil((lastY - (h - edge)) / 5);
+        if (dy) { window.scrollBy(0, dy); place(lastY); }
+        raf = requestAnimationFrame(tick);
+      };
+      const move = ev => {
+        lastY = ev.clientY;
+        if (!on) {
+          const moved = Math.hypot(ev.clientX - x0, ev.clientY - y0);
+          if (grip || !touch) { if (moved > (grip ? 3 : 6)) begin(); else return; }
+          else { if (moved > 10) cleanup(); return; } /* doigt qui défile : on laisse faire */
+        }
+        ev.preventDefault(); place(ev.clientY);
+      };
+      const cleanup = () => {
+        clearTimeout(timer); cancelAnimationFrame(raf);
+        document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", cancel);
+        document.removeEventListener("touchmove", blockTouch);
+      };
+      const finish = ok => {
+        const was = on; cleanup(); on = false; if (!was) return;
+        skipClick = Date.now() + 350; li.classList.remove("ord-drag"); list.classList.remove("ord-dragging");
+        if (!ok) return redraw();
+        const order = Array.from(list.querySelectorAll(".ord-it[data-s]")).map(x => +x.dataset.s);
+        const moved = order.some((v, i) => v !== i); if (moved) { it.seq = order.map(i => vals[i]); fx.sfx.tap(); }
+        redraw(order.indexOf(start));
+      };
+      const up = () => finish(true), cancel = () => finish(false);
+      document.addEventListener("pointermove", move, { passive: false }); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", cancel);
+      if (touch && !grip) timer = setTimeout(begin, 300);
+      if (grip && touch) e.preventDefault();
+    };
+    box.oncontextmenu = e => { if (e.target.closest && e.target.closest(".ord-it")) e.preventDefault(); };
   }
   /* Plusieurs bonnes réponses : on coche tout ce qui est juste, puis on valide.
      Juste seulement si la sélection est exactement la bonne (rien de trop, rien d'oublié). */

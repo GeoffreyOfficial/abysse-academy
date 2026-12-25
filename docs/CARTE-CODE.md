@@ -191,7 +191,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 238 | `revisions-examens-briefing.css` | Suite (chargé après appli-ordinateur-cursus.css) : révisions, examens, fiches, briefing, plongées successives,… | 21 |
 | 239 | `tuteur.css` | tuteur, cours lus, parcours, progrès | 21 |
 | 240 | `carte-jeux.css` | carte, gardiens, boss final, mini-jeux | 46 |
-| 241 | `themes-cours.css` | thèmes premium, cours, diagnostic, finitions | 64 |
+| 241 | `themes-cours.css` | thèmes premium, cours, diagnostic, finitions | 65 |
 | 242 | `themes-ambiances.css` | six ambiances de plus (3 claires, 3 sombres) | 8 |
 | 243 | `simulateur.css` | simulateur de plongée, compteurs « x / y » | 11 |
 | 244 | `rangs-situations.css` | couleur des mises en situation selon le résultat | 10 |
@@ -407,6 +407,7 @@ Lancer par zone : `npm run test:zone -- <zone>` (voir `docs/EQUIPE.md`). Suite c
 | `mode-simple.test.js` | mode Simple / Complet : node tests/mode-simple.test.js |
 | `onboarding-langue.test.js` | changer de langue pendant le premier lancement |
 | `onglet-cours-defilement.test.js` | Changer d'onglet d'un cours (À retenir, À approfondir…) garde la position de défilement ; la croix de la pastille de… |
+| `ordre-glisser.test.js` | Questions « gestes dans l'ordre » : glisser-déposer (souris, doigt via poignée), clavier, tap pour retirer. |
 | `overlap.test.js` | chevauchements (2.5) : Sur chaque écran, en petit mobile avec gros texte, en mobile clair et |
 | `perf.test.js` | fluidité : Images par seconde pendant les transitions, la carte, le simulateur |
 | `raccourcis-nouveautes.test.js` | raccourcis clavier et « Nouveautés ». |

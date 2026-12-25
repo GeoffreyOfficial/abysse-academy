@@ -319,7 +319,7 @@ AA.i18n.add("en", {
  "dv.c.legende.t": "Legend of the deep",
  "dv.c.legende.s": "You’re never coming back up.",
  "ord.chip": "Actions in order",
- "ord.help": "Tap the actions in the order you perform them ({n} right actions, the others are traps). Tap a chosen action to remove it.",
+ "ord.help": "Tap the actions in the order you perform them ({n} right actions, the others are traps). Tap a chosen action to remove it, or drag it (handle on the left) to change its order.",
  "ord.yours": "Your sequence",
  "ord.pool": "Possible actions",
  "ord.empty": "Your sequence will appear here.",
