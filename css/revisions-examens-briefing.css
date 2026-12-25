@@ -98,7 +98,7 @@
 .wk-ic svg{width:1.1rem;height:1.1rem} .wk-ch.done .wk-ic{background:color-mix(in srgb,var(--ok) 22%,var(--surface-2));color:var(--ok)}
 .wk-tx{display:grid;gap:4px;min-width:0} .wk-tx b{overflow-wrap:anywhere}
 .ev-card{margin-top:var(--sp-3);border-left:4px solid var(--ec);background:linear-gradient(135deg,color-mix(in srgb,var(--ec) 14%,var(--surface)),var(--surface) 60%)}
-.ev-card h3{margin:0} .ev-medal{color:var(--ec)} .ev-soon{opacity:.85}
+.ev-card h3{margin:0} .ev-medal{color:var(--ec)} .ev-soon{border-left-style:dashed} /* pas d'opacity : elle faisait passer le texte sous 4,5:1 (kelp, aube) */
 .br-steps{display:flex;gap:6px;margin:0 0 var(--sp-3)} .br-steps i{flex:1;height:5px;border-radius:3px;background:var(--surface-3)} .br-steps i.on{background:var(--accent)} .br-steps i.done{background:var(--ok)}
 .br-card{border-top:4px solid var(--accent)} .br-site{display:flex;gap:var(--sp-3);align-items:center} .br-site h3{margin:0}
 .br-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:8px 14px;margin:var(--sp-3) 0 0}
