@@ -3,5 +3,8 @@
   "appName": "Abysse Academy",
   "webDir": "www",
   "backgroundColor": "#050E1A",
-  "android": { "allowMixedContent": false }
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "SocialLogin": { "providers": { "google": true, "facebook": false } }
+  }
 }
