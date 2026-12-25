@@ -146,6 +146,10 @@
 .aw-lsteps li.done span{background:var(--ok);color:#04261a}
 .aw-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:8px}
 .aw-act{text-align:left;min-height:52px}
+/* .choice = grille 3 colonnes (36px · texte · 22px) : un bouton sans pastille .k ni .mk mettrait son texte dans la colonne de 36px (mots coupés lettre par lettre). Une seule colonne pleine largeur, texte normal. */
+.aw-act.choice{grid-template-columns:minmax(0,1fr);padding:10px 14px;min-height:48px}
+.aw-act.choice>span{overflow-wrap:break-word;word-break:normal;hyphens:manual}
+.aw-acts{scroll-margin-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .aw-act.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface));opacity:.75}
 .aw-act.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface));opacity:.6}
 .aw-act.shake{animation:awShake .4s}

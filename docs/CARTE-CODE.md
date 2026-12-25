@@ -119,7 +119,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 33 | `aquarium.js` | aquarium personnel et antre des boss : L'aquarium grandit avec le niveau (bocal → océan), se décore à la main | `#/aquarium` `#/boss` | `aqua` `aquaCfg` `fedOn` `xp` `boss` | fluidite-safari.test.js, sync-fusion.test.js, e2e/boss-aventures.js +2 |
 | 34 | `aventures-outils.js` | aventures : outils communs (règles de chemin, phases, hasard reproductible) | `AA.storyKit` | `unlockAll` | sweep/overlap (balayage général) |
 | 35 | `aventures-mer-en-coupe.js` | aventures : la mer en coupe (SVG : plongeur, profil, décor des sites) |  |  | sweep/overlap (balayage général) |
-| 36 | `aventures.js` | mode aventure (moteur 2.14 « wahou ») : Liste des aventures (#/story), groupées par niveau, et lecture d'une | `#/story` · `AA.story` | `awx` `story` `profile` | stage.test.js, e2e/boss-aventures.js, e2e/cours-outils.js +1 |
+| 36 | `aventures.js` | mode aventure (moteur 2.14 « wahou ») : Liste des aventures (#/story), groupées par niveau, et lecture d'une | `#/story` · `AA.story` | `awx` `story` `profile` | secours-intervenir.test.js, stage.test.js, e2e/boss-aventures.js +2 |
 | 37 | `recherche-base.js` | recherche globale et glossaire illustré : AA.search.run(texte) cherche dans les cours, le glossaire, les cartes | `#/search` `#/glossary` | `glossSeen` `searches` `snippet` `build` `run` `mark` | raccourcis-nouveautes.test.js, scenarios.test.js, e2e/boss-aventures.js +1 |
 | 38 | `mistakes.js` | Mes erreurs fréquentes : Analyse toutes les réponses passées (AA.S.stats, AA.S.wrong) pour | `#/mistakes` · `AA.mistakes` | `wrong` `stats` `doubt` `errors` | sweep/overlap (balayage général) |
 | 39 | `backup.js` | sauvegarde, synchronisation et transfert | `#/backup` `#/import` · `AA.backupStatus` `AA.backup` | `profile` `xp` `savedAt` | mode-simple.test.js, scenarios.test.js, e2e/boss-aventures.js +1 |
@@ -196,7 +196,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 243 | `simulateur.css` | simulateur de plongée, compteurs « x / y » | 11 |
 | 244 | `rangs-situations.css` | couleur des mises en situation selon le résultat | 10 |
 | 245 | `aventures.css` | aventures « wahou » : Mer en coupe animée, ordinateur + manomètre + sécurité, phases de la | 16 |
-| 246 | `rendu-jeu-video.css` | rendu « jeu vidéo » : Profondeur (plans en parallaxe, neige marine, caustiques, absorption | 35 |
+| 246 | `rendu-jeu-video.css` | rendu « jeu vidéo » : Profondeur (plans en parallaxe, neige marine, caustiques, absorption | 36 |
 | 247 | `bossfight.css` | combats de boss « jeu vidéo » (js/views/bossfight.js) | 24 |
 | 248 | `formules.css` | formules lisibles, sigles cliquables, carnet de | 16 |
 | 249 | `quiz-varies.css` | questions à plusieurs réponses et questions croisées | 1 |
@@ -417,6 +417,7 @@ Lancer par zone : `npm run test:zone -- <zone>` (voir `docs/EQUIPE.md`). Suite c
 | `retour-telephone.test.js` | Retour du téléphone (2.71.0) : Retour QUITTE une série (jamais « question précédente »), |
 | `scenarios.test.js` | scénarios difficiles : Situations réelles qui cassent souvent une appli : quitter un quiz au |
 | `schemas-lisibles.test.js` | Tous les schémas des cours : aucun texte coupé, hors cadre, hors de sa case ou superposé ; |
+| `secours-intervenir.test.js` | Aventures : étape « Intervenir » (secours en direct) lisible (25/12/2026) |
 | `signalement-nav.test.js` | Signalement : chaque écran de jeu affiche « Signaler », et le bouton ouvre la feuille et enregistre une référence. |
 | `signalement.test.js` | Signalement : (1) le script retrouve questions, aventures, scénarios et écrans par identifiant ; |
 | `signalements-file.test.js` | Envoi différé des signalements : file locale hors réseau, renvoi automatique au retour du réseau, sans doublon. |
