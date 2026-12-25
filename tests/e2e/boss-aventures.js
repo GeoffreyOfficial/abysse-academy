@@ -120,7 +120,7 @@ module.exports = E => {
         await p.goto(URL + "#/boss/n2"); await p.waitForTimeout(400);
         ok(await p.evaluate(() => AA.game.bossOpen("n2") && !document.querySelector(".ep-lock")), "boss ouvert une fois l’aventure terminée");
         await p.click("#btGo"); await p.waitForTimeout(500);
-        ok(!!(await p.$(".ep-cine")) && !!(await p.$(".ep-hp")), "combat : entrée du boss et barre de vie");
+        ok(!!(await p.$(".ep-cine")) && !!(await p.$(".bt-hp")) && !(await p.$(".ep-hp")), "combat : entrée du boss, vies en segments, pas de 2e barre");
         const wrong = () => p.evaluate(() => { const B = AA.games.battle(); if (!B) return false; const q = AA.games.qs()[B.i]; const x = [...document.querySelectorAll(".bt-c")].find(e => +e.dataset.ci !== q.a); x && x.click(); return !!x; });
         const right = () => p.evaluate(() => { const B = AA.games.battle(); if (!B) return false; const q = AA.games.qs()[B.i]; const x = [...document.querySelectorAll(".bt-c")].find(e => +e.dataset.ci === q.a); x && x.click(); return !!x; });
         await wrong(); await p.waitForTimeout(300);
@@ -132,7 +132,7 @@ module.exports = E => {
         for (let i = 0; i < 40 && !(await p.$(".bt-res")); i++) { if (await p.$("#btNext")) await p.click("#btNext", { timeout: 3000 }).catch(() => {}); await p.waitForTimeout(120); await right(); await p.waitForTimeout(520); }
         ok(!!(await p.$(".bt-res.won")) && !!(await p.$(".ep-res.win")), "combat : victoire mise en scène");
         await p.evaluate(() => { AA.S.unlockAll = true; AA.store.save(true); }); await p.goto(URL + "#/gardien/pression"); await p.waitForTimeout(400); await p.click("#btGo"); await p.waitForTimeout(500);
-        ok(!!(await p.$(".ep-cine")) && !!(await p.$(".ep-hp")), "gardien : entrée et barre de vie");
+        ok(!!(await p.$(".ep-cine")) && !!(await p.$(".bt-hp")) && !(await p.$(".ep-hp")), "gardien : entrée, vies en segments, pas de 2e barre");
         await ctx.close(); }
     }],
     ["Aventures wahou (2.14)", async () => {

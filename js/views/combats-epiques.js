@@ -69,14 +69,7 @@
     const A = u.$("#btA", el); if (!A || A.dataset.ep) return;
     A.dataset.ep = "1"; A.classList.add("ep-arena");
     const def = defOf(name, args) || {};
-    /* Barre de vie continue */
-    const hud = u.$(".bt-hud .grow", A);
-    if (hud) hud.insertAdjacentHTML("beforeend", `<div class="ep-hp" aria-hidden="true"><i class="ghost"></i><i class="fill"></i></div>`);
-    const pv = u.$("#btPv", A);
-    const upd = () => { const m = (pv && pv.textContent || "").match(/(\d+)\s*\/\s*(\d+)/); if (!m) return; const p = Math.max(0, +m[1] / +m[2]) * 100, bar = u.$(".ep-hp", A); if (!bar) return;
-      bar.querySelector(".fill").style.width = p + "%"; setTimeout(() => { const g = bar.querySelector(".ghost"); if (g) g.style.width = p + "%"; }, 450); bar.classList.toggle("low", p <= 34); };
-    if (pv) new MutationObserver(upd).observe(pv, { childList: true, characterData: true, subtree: true });
-    upd();
+    /* Pas de 2e barre de vie : les segments .bt-hp du moteur suffisent (retirée en 2.x, doublon) */
     /* Coups, attaques, phases, vies */
     new MutationObserver(muts => muts.forEach(mu => mu.addedNodes.forEach(n => {
       if (!n.classList) return;
