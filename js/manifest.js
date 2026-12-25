@@ -13,7 +13,7 @@ var AA_FILES = {
     "assets/fonts/fonts.css", "css/tokens.css", "css/base.css", "css/mise-en-page-adaptative.css", "css/ecrans-profil-aide-cursus.css", "css/appli-ordinateur-cursus.css", "css/revisions-examens-briefing.css", "css/tuteur.css",
     "css/carte-jeux.css", "css/themes-cours.css", "css/themes-ambiances.css", "css/simulateur.css", "css/rangs-situations.css",
     "css/aventures.css", "css/rendu-jeu-video.css", "css/bossfight.css", "css/formules.css", "css/quiz-varies.css",
-    "css/plongee-par-cours.css", "css/mise-en-scene.css", "css/corrections.css", "css/faune.css", "css/legendaires.css", "css/parcours.css", "css/etat-cours.css", "css/niveaux-debutant.css", "css/mode-simple.css", "css/contrastes.css", "css/univers.css", "css/univers-transition.css", "css/pourquoi-faux.css", "css/ecran-question-quiz.css", "css/safari.css"
+    "css/plongee-par-cours.css", "css/mise-en-scene.css", "css/corrections.css", "css/faune.css", "css/legendaires.css", "css/parcours.css", "css/etat-cours.css", "css/niveaux-debutant.css", "css/mode-simple.css", "css/contrastes.css", "css/univers.css", "css/univers-transition.css", "css/pourquoi-faux.css", "css/ecran-question-quiz.css", "css/safari.css", "css/ordinateur-visuels.css"
   ],
   js: [
     // Noyau : espace de noms, textes, sauvegarde, utilitaires, effets, règles du jeu, navigation
@@ -52,7 +52,7 @@ var AA_FILES = {
     "content/fr/illustrations-animees.js", "content/fr/recherche-synonymes.js",
     "content/fr/textes-carte-jeux-boss.js", "content/fr/textes-serie-club.js", "content/fr/n3-plus.js",
     "content/fr/n4-plus.js", "content/fr/e1-plus.js", "content/fr/e2-plus.js", "content/fr/rifap-nx-plus.js",
-    "content/fr/n2-ordi.js", "content/fr/cours-enrichis.js", "content/fr/questions-complementaires.js",
+    "content/fr/n2-ordi.js", "content/fr/ordinateur-visuels.js", "content/fr/cours-enrichis.js", "content/fr/questions-complementaires.js",
     "content/fr/audit-qcm.js", "content/fr/aventures-audit.js", "content/fr/aventures-par-role.js",
     "content/fr/boss-quests.js", "content/fr/procs.js", "content/fr/sigles.js", "content/fr/mises-en-situation.js",
     "content/fr/chasse-erreurs.js", "content/fr/aventure-plongee-guidee.js", "content/fr/audit-qcm-indices.js", "content/fr/pourquoi-faux-lib.js", "content/fr/pourquoi-faux-n2.js",

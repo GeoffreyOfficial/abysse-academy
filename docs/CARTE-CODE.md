@@ -176,45 +176,46 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 90 | `disciplines.js` | disciplines : icône de l'en-tête + menu, XP court, | `AA.xpShort` `AA.askLevel` `AA.disciplinesDecorate` |  | sweep/overlap (balayage général) |
 | 91 | `apnee-outils.js` | Outils d'apnée (#/apnee-outils) : Tables CO₂ et O₂ interactives : on saisit sa meilleure statique, l'appli | `#/apnee-outils` |  | sweep/overlap (balayage général) |
 | 92 | `pourquoi-faux.js` | « Pourquoi cette réponse est fausse » : Les questions ont un texte court par mauvaise réponse dans |  |  | sweep/overlap (balayage général) |
-| 231 | `js/app.js` | démarrage : . |  | `profile` | sweep/overlap (balayage général) |
+| 232 | `js/app.js` | démarrage : . |  | `profile` | sweep/overlap (balayage général) |
 
 ## Styles (`css/`), dans l'ordre de la cascade
 
 | N° | Fichier | Rôle | Ko |
 |---|---|---|---|
-| 232 | `assets/fonts/fonts.css` | Polices auto-hébergées (latin, latin-ext). | 2 |
-| 233 | `tokens.css` | jetons de design : Pour créer un thème : copie un bloc [data-aa-theme="..."], change les | 5 |
-| 234 | `base.css` | styles (base, composants, vues) : Toutes les couleurs viennent de tokens.css. | 44 |
-| 235 | `mise-en-page-adaptative.css` | nouveaux composants et mise en page adaptative | 29 |
-| 236 | `ecrans-profil-aide-cursus.css` | Suite de mise-en-page-adaptative.css (même cascade, chargé juste après) : avatar, simulateur, mode ordinateur,… | 32 |
-| 237 | `appli-ordinateur-cursus.css` | Suite (chargé après ecrans-profil-aide-cursus.css) : appli ordinateur plusieurs colonnes, cursus refait, schémas… | 16 |
-| 238 | `revisions-examens-briefing.css` | Suite (chargé après appli-ordinateur-cursus.css) : révisions, examens, fiches, briefing, plongées successives,… | 22 |
-| 239 | `tuteur.css` | tuteur, cours lus, parcours, progrès | 21 |
-| 240 | `carte-jeux.css` | carte, gardiens, boss final, mini-jeux | 46 |
-| 241 | `themes-cours.css` | thèmes premium, cours, diagnostic, finitions | 65 |
-| 242 | `themes-ambiances.css` | six ambiances de plus (3 claires, 3 sombres) | 8 |
-| 243 | `simulateur.css` | simulateur de plongée, compteurs « x / y » | 11 |
-| 244 | `rangs-situations.css` | couleur des mises en situation selon le résultat | 10 |
-| 245 | `aventures.css` | aventures « wahou » : Mer en coupe animée, ordinateur + manomètre + sécurité, phases de la | 16 |
-| 246 | `rendu-jeu-video.css` | rendu « jeu vidéo » : Profondeur (plans en parallaxe, neige marine, caustiques, absorption | 36 |
-| 247 | `bossfight.css` | combats de boss « jeu vidéo » (js/views/bossfight.js) | 18 |
-| 248 | `formules.css` | formules lisibles, sigles cliquables, carnet de | 16 |
-| 249 | `quiz-varies.css` | questions à plusieurs réponses et questions croisées | 1 |
-| 250 | `plongee-par-cours.css` | mises en situation animées (js/views/plongee-par-cours.js) | 10 |
-| 251 | `mise-en-scene.css` | mise en scène des aventures (js/views/mise-en-scene.js) | 12 |
-| 252 | `corrections.css` | corrections lisibles (js/views/corrections-lisibles.js) | 13 |
-| 253 | `faune.css` | faune et flore en photo (js/views/faune.js) | 5 |
-| 254 | `legendaires.css` | créatures légendaires (js/views/legendaires.js, dessins js/ui/legendaires-dessins.js) | 2 |
-| 255 | `parcours.css` | Parcours : bouton bascule « Liste / Carte » et suggestions repliées | 3 |
-| 256 | `etat-cours.css` | État de chaque cours : repères sur la carte, la liste et la page du cours | 3 |
-| 257 | `niveaux-debutant.css` | « Les niveaux expliqués » (js/views/niveaux-debutant.js) | 5 |
-| 258 | `mode-simple.css` | Mode Simple / Complet : éléments masqués et carte de bascule (voir js/views/mode-simple.js) | 1 |
-| 259 | `contrastes.css` | contrastes lisibles (WCAG AA) dans tous les thèmes | 5 |
-| 260 | `univers.css` | disciplines (2.55) : L'apnée garde la structure et les jetons de chaque thème ; elle change | 6 |
-| 261 | `univers-transition.css` | Transition entre disciplines (js/ui/univers-transition.js) : ~2,7 s, fond fixe sombre, texte clair (contraste > 7:1). | 5 |
-| 262 | `pourquoi-faux.css` | Pourquoi c'est faux : encadré « ta réponse » et explication de chaque mauvaise réponse (js/views/pourquoi-faux.js) | 1 |
-| 263 | `ecran-question-quiz.css` | Écran de question du quiz (2.69.2) : énoncé plus petit et fluide, Calculatrice à côté de « Je doute », astuce discrète. | 1 |
-| 264 | `safari.css` | ajustements Safari / iPhone (2.45.1) : Chargé en dernier : ne fait que compléter les règles existantes. | 3 |
+| 233 | `assets/fonts/fonts.css` | Polices auto-hébergées (latin, latin-ext). | 2 |
+| 234 | `tokens.css` | jetons de design : Pour créer un thème : copie un bloc [data-aa-theme="..."], change les | 5 |
+| 235 | `base.css` | styles (base, composants, vues) : Toutes les couleurs viennent de tokens.css. | 44 |
+| 236 | `mise-en-page-adaptative.css` | nouveaux composants et mise en page adaptative | 29 |
+| 237 | `ecrans-profil-aide-cursus.css` | Suite de mise-en-page-adaptative.css (même cascade, chargé juste après) : avatar, simulateur, mode ordinateur,… | 32 |
+| 238 | `appli-ordinateur-cursus.css` | Suite (chargé après ecrans-profil-aide-cursus.css) : appli ordinateur plusieurs colonnes, cursus refait, schémas… | 16 |
+| 239 | `revisions-examens-briefing.css` | Suite (chargé après appli-ordinateur-cursus.css) : révisions, examens, fiches, briefing, plongées successives,… | 22 |
+| 240 | `tuteur.css` | tuteur, cours lus, parcours, progrès | 21 |
+| 241 | `carte-jeux.css` | carte, gardiens, boss final, mini-jeux | 46 |
+| 242 | `themes-cours.css` | thèmes premium, cours, diagnostic, finitions | 65 |
+| 243 | `themes-ambiances.css` | six ambiances de plus (3 claires, 3 sombres) | 8 |
+| 244 | `simulateur.css` | simulateur de plongée, compteurs « x / y » | 11 |
+| 245 | `rangs-situations.css` | couleur des mises en situation selon le résultat | 10 |
+| 246 | `aventures.css` | aventures « wahou » : Mer en coupe animée, ordinateur + manomètre + sécurité, phases de la | 16 |
+| 247 | `rendu-jeu-video.css` | rendu « jeu vidéo » : Profondeur (plans en parallaxe, neige marine, caustiques, absorption | 36 |
+| 248 | `bossfight.css` | combats de boss « jeu vidéo » (js/views/bossfight.js) | 18 |
+| 249 | `formules.css` | formules lisibles, sigles cliquables, carnet de | 16 |
+| 250 | `quiz-varies.css` | questions à plusieurs réponses et questions croisées | 1 |
+| 251 | `plongee-par-cours.css` | mises en situation animées (js/views/plongee-par-cours.js) | 10 |
+| 252 | `mise-en-scene.css` | mise en scène des aventures (js/views/mise-en-scene.js) | 12 |
+| 253 | `corrections.css` | corrections lisibles (js/views/corrections-lisibles.js) | 13 |
+| 254 | `faune.css` | faune et flore en photo (js/views/faune.js) | 5 |
+| 255 | `legendaires.css` | créatures légendaires (js/views/legendaires.js, dessins js/ui/legendaires-dessins.js) | 2 |
+| 256 | `parcours.css` | Parcours : bouton bascule « Liste / Carte » et suggestions repliées | 3 |
+| 257 | `etat-cours.css` | État de chaque cours : repères sur la carte, la liste et la page du cours | 3 |
+| 258 | `niveaux-debutant.css` | « Les niveaux expliqués » (js/views/niveaux-debutant.js) | 5 |
+| 259 | `mode-simple.css` | Mode Simple / Complet : éléments masqués et carte de bascule (voir js/views/mode-simple.js) | 1 |
+| 260 | `contrastes.css` | contrastes lisibles (WCAG AA) dans tous les thèmes | 5 |
+| 261 | `univers.css` | disciplines (2.55) : L'apnée garde la structure et les jetons de chaque thème ; elle change | 6 |
+| 262 | `univers-transition.css` | Transition entre disciplines (js/ui/univers-transition.js) : ~2,7 s, fond fixe sombre, texte clair (contraste > 7:1). | 5 |
+| 263 | `pourquoi-faux.css` | Pourquoi c'est faux : encadré « ta réponse » et explication de chaque mauvaise réponse (js/views/pourquoi-faux.js) | 1 |
+| 264 | `ecran-question-quiz.css` | Écran de question du quiz (2.69.2) : énoncé plus petit et fluide, Calculatrice à côté de « Je doute », astuce discrète. | 1 |
+| 265 | `safari.css` | ajustements Safari / iPhone (2.45.1) : Chargé en dernier : ne fait que compléter les règles existantes. | 3 |
+| 266 | `ordinateur-visuels.css` | Cours « L’ordinateur de plongée » (content/fr/ordinateur-visuels.js) : écran numéroté, cas, menus. | 2 |
 
 ## Contenu français (`content/fr/`, référence)
 
@@ -304,6 +305,7 @@ Chaque fichier est chargé par `js/manifest.js` (liste `js`). L'anglais a les **
 | `n3.js` | Monde N3 (autonome jusqu'à 60 m) : Contenu écrit pour l'appli : les points réglementaires sont à faire | `module` |
 | `n4-plus.js` | N4 (guide de palanquée) complet : Six thèmes ajoutés : physique N4, accidents (mécanismes), modèles de | `module` `extend` |
 | `n4.js` | Monde N4 (guide de palanquée) et E2 : Contenu écrit pour l'appli, à faire valider par un moniteur. | `module` |
+| `ordinateur-visuels.js` | cours « L’ordinateur de plongée » : dessins de |  |
 | `pitfalls.js` | Pièges fréquents : Utilisés par la page « Mes erreurs fréquentes » pour expliquer POURQUOI |  |
 | `plongee-cours-n2.js` | Mises en situation N2 : Une plongée réaliste par cours, racontée étape par étape (js/views/plongee-par-cours.js). | `situ` |
 | `plongee-cours-niveaux.js` | Mises en situation des autres niveaux : Découverte, N1, RIFAP, Nitrox, N3, N4, initiateur (E1) et E2. | `situ` |

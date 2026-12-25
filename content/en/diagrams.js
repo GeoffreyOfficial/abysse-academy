@@ -786,7 +786,6 @@
     ["Vitesse de remontée : trop vite = alarme.", "Ascent speed: too fast = alarm."],
     ["STOP / DECO", "STOP / DECO"],
     ["Palier de sécurité conseillé ou palier obligatoire : profondeur et durée.", "Recommended safety stop or compulsory stop: depth and duration."],
-    ["Lire l’écran en cinq zones, de haut en bas (la disposition varie selon les modèles).", "Reading the screen in five zones, from top to bottom (the layout varies by model)."],
     ["Prof.", "Depth"],
     ["DTR", "TAT"],
     ["GPS", "GPS"],

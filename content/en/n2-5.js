@@ -132,6 +132,10 @@ AA.content.trans("n2-ordi", {
 <tr><td>STOP / SAFETY</td><td>Recommended safety stop</td><td>You do it, it reduces the risk</td></tr>
 <tr><td>DECO / mandatory STOP</td><td>Depth and duration of a required stop</td><td>You do it, at that depth, for at least that time</td></tr></table></div>
 <div class="callout ex"><span class="eyebrow">Example</span><p>At 18 m, your screen shows <b>NDL 6</b>. That does not mean "6 more minutes of touring": within 6 minutes, a stop will become mandatory. You show it to your buddy and you start going up to shallower depths, where the NDL goes back up.</p></div>
+<h3>Four screens to recognise</h3>
+<div data-diagram="n2-ordi-cas"></div>
+<h3>The menus, sorted by moment</h3>
+<div data-diagram="n2-ordi-menus"></div>
 <h3>Setting it before diving</h3>
 <p>A badly set computer calculates correctly… on false data. Before the dive, check:</p>
 <ul><li>the <b>mix</b>: air (21%) or the analysed Nitrox percentage;</li><li>the <b>conservatism factor</b>: more cautious if you are tired, if the water is cold, if you are getting back into it;</li><li>the <b>altitude</b> for a mountain lake;</li><li>the <b>battery</b> and the time.</li></ul>

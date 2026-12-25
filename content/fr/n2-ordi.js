@@ -9,8 +9,7 @@
   const C = AA.content, D = C.dgb || {};
 
   if (D.flow) C.addDiagrams({
-    "n2-ordi": () => D.flow([["Capteur", "Il mesure la pression (donc la profondeur) et le temps, plusieurs fois par seconde."], ["Modèle", "Des « tissus » théoriques se chargent en azote selon la profondeur et la durée."], ["Écran", "Profondeur, durée, temps sans palier, vitesse de remontée, paliers."], ["Remontée", "Il calcule où et combien de temps s’arrêter pour que l’azote sorte doucement."], ["Après", "Il continue à compter : désaturation, plongée successive, avion."]], "Ce que fait ton ordinateur : il mesure, il modélise, il te dit quoi faire, puis il continue après la plongée."),
-    "n2-ordi-ecran": () => D.flow([["Profondeur", "Actuelle, et maximale atteinte."], ["Durée", "Depuis le début de la descente."], ["NDL", "Temps restant sans palier obligatoire à cette profondeur."], ["Flèches ou barre", "Vitesse de remontée : trop vite = alarme."], ["STOP / DECO", "Palier de sécurité conseillé ou palier obligatoire : profondeur et durée."]], "Lire l’écran en cinq zones, de haut en bas (la disposition varie selon les modèles).")
+    "n2-ordi": () => D.flow([["Capteur", "Il mesure la pression (donc la profondeur) et le temps, plusieurs fois par seconde."], ["Modèle", "Des « tissus » théoriques se chargent en azote selon la profondeur et la durée."], ["Écran", "Profondeur, durée, temps sans palier, vitesse de remontée, paliers."], ["Remontée", "Il calcule où et combien de temps s’arrêter pour que l’azote sorte doucement."], ["Après", "Il continue à compter : désaturation, plongée successive, avion."]], "Ce que fait ton ordinateur : il mesure, il modélise, il te dit quoi faire, puis il continue après la plongée.")
   });
 
   const ex = (h) => `<div class="callout ex"><span class="eyebrow">Exemple</span>${h}</div>`;
@@ -31,6 +30,10 @@
 <tr><td>STOP / SAFETY</td><td>Palier de sécurité conseillé</td><td>Tu le fais, il réduit le risque</td></tr>
 <tr><td>DECO / STOP obligatoire</td><td>Profondeur et durée d’un palier imposé</td><td>Tu le fais, à cette profondeur, au moins cette durée</td></tr></table></div>
 ${ex("<p>À 18 m, ton écran indique <b>NDL 6</b>. Ça ne veut pas dire « encore 6 minutes de balade » : en 6 minutes, un palier deviendra obligatoire. Tu le montres à ton binôme et vous commencez à remonter vers des profondeurs moindres, où le NDL remonte.</p>")}
+<h3>Quatre écrans à reconnaître</h3>
+<div data-diagram="n2-ordi-cas"></div>
+<h3>Les menus, rangés par moment</h3>
+<div data-diagram="n2-ordi-menus"></div>
 <h3>Le régler avant de plonger</h3>
 <p>Un ordinateur mal réglé calcule juste… sur de fausses données. Avant la plongée, vérifie :</p>
 <ul><li>le <b>mélange</b> : air (21 %) ou le pourcentage de Nitrox analysé ;</li><li>le <b>facteur de prudence</b> (conservatisme) : plus prudent si tu es fatigué, si l’eau est froide, si tu reprends ;</li><li>l’<b>altitude</b> pour un lac de montagne ;</li><li>la <b>batterie</b> et l’heure.</li></ul>
