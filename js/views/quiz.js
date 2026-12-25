@@ -84,7 +84,7 @@
     const me = Q.methodFor(q), pf = okNow ? null : Q.pitfallFor(q), mod = C.byId[q.m];
     return `${me ? `<details class="method" ${okNow ? "" : "open"}><summary>${AA.icon("brain")} ${t("ex.steps")} · ${u.esc(me.title)}</summary><ol>${me.steps.map(s => `<li>${s}</li>`).join("")}</ol>${me.tip ? `<p class="method-tip">${AA.icon("bolt")} ${me.tip}</p>` : ""}</details>` : ""}
       ${pf ? `<div class="pit"><b>${AA.icon("info")} ${t("ex.trap")} : ${u.esc(pf.title)}</b><p>${u.esc(pf.why)}</p><p><b>${t("ex.fix")}</b> ${u.esc(pf.fix)}</p></div>` : ""}
-      ${mod ? `<button class="btn ghost sm rev-btn" id="revcours">${AA.icon("book")} ${t("ex.review", { title: u.esc(mod.title) })}</button>` : ""}`;
+      ${mod ? `<button class="btn ghost rev-btn" id="revcours">${AA.icon("book")}<span>${t("ex.review", { title: u.esc(mod.title) })}</span></button>` : ""}`;
   };
   /* Revoir le cours sans quitter la série : l'essentiel et « À retenir » dans un panneau. */
   Q.review = mid => {
@@ -469,11 +469,12 @@
           ${AA.S.profile.gestures !== false && (AA.S.gestHint || 0) < 2 ? `<p class="xs muted gesture-hint">${AA.icon("hand")} ${t("gest.quizHint")}</p>` : ""}` : ""}
         ${!answered && c.mode !== "duel" ? `<div class="qactions qdk-row"><button class="btn ghost sm qdk" id="qdk">${AA.icon("doubt")} ${t("quiz.dk")}</button></div>` : ""}
         ${answered ? `<div class="feedback ${okNow ? "ok" : "bad"}" role="status"><h4>${okNow ? u.pick(AA.i18n.raw("quiz.okList")) : c.picked === -1 ? t("quiz.dkT") : t("quiz.bad")}</h4>
-          ${Q.context ? Q.context(q, !okNow) : ""}
-          ${isMul ? (okNow || AA.fix ? "" : `<p><b>${t("mx.right")}</b></p><ul class="mx-ok">${q.ok.map(i => `<li>${u.esc(q.opts[i])}</li>`).join("")}</ul>`) : isOrd ? (() => { const r = Q.procCheck(q, it.seq); return `<p class="small"><b>${t("ord.score", { g: r.good, n: r.n })}</b></p>${okNow || AA.fix ? "" : `<p><b>${t("ord.right")}</b></p><ol class="ord-ok">${q.steps.map(g => `<li>${Array.isArray(g) ? g.map(u.esc).join(" <i>+</i> ") + ` <span class="chip">${t("ord.free")}</span>` : u.esc(g)}</li>`).join("")}</ol>${(q.extra || []).some(x => it.seq.includes(x)) ? `<p class="small"><b>${t("ord.extraT")}</b> ${(q.extra || []).filter(x => it.seq.includes(x)).map(u.esc).join(" · ")}</p>` : ""}`}`; })() : okNow ? "" : `<p><b>${t("quiz.answer")}</b> ${u.esc(q.c[q.a])}</p>`}<p>${u.esc(q.e)}</p>
+          ${isMul ? (okNow || AA.fix ? "" : `<p><b>${t("mx.right")}</b></p><ul class="mx-ok">${q.ok.map(i => `<li>${u.esc(q.opts[i])}</li>`).join("")}</ul>`) : isOrd ? (() => { const r = Q.procCheck(q, it.seq); return `<p class="small"><b>${t("ord.score", { g: r.good, n: r.n })}</b></p>${okNow || AA.fix ? "" : `<p><b>${t("ord.right")}</b></p><ol class="ord-ok">${q.steps.map(g => `<li>${Array.isArray(g) ? g.map(u.esc).join(" <i>+</i> ") + ` <span class="chip">${t("ord.free")}</span>` : u.esc(g)}</li>`).join("")}</ol>${(q.extra || []).some(x => it.seq.includes(x)) ? `<p class="small"><b>${t("ord.extraT")}</b> ${(q.extra || []).filter(x => it.seq.includes(x)).map(u.esc).join(" · ")}</p>` : ""}`}`; })() : okNow ? "" : `<p class="fb-ans"><b>${t("quiz.answer")}</b> ${u.esc(q.c[q.a])}</p>`}<p class="fb-exp">${u.esc(q.e)}</p>
           ${AA.whyWrong ? AA.whyWrong.html(q, c.picked, okNow) : ""}
           ${c.doubt && okNow ? `<p class="small muted">${t("quiz.doubtNote")}</p>` : ""}
-          ${okNow || isOrd || isMul || !C.byId[q.m] ? "" : `<button class="btn exp-btn block" id="qexp">${AA.icon("play")} ${t("exp.btn")}<span class="xs">${t("exp.btnS")}</span></button>`}${Q.explain(q, okNow)}<div class="row" style="justify-content:flex-end">${AA.reportBtn('id="qrep"')}</div></div>
+          ${Q.context ? Q.context(q, !okNow, okNow) : ""}
+          ${okNow || isOrd || isMul || !C.byId[q.m] ? "" : `<button class="btn exp-btn block" id="qexp">${AA.icon("play")} ${t("exp.btn")}<span class="xs">${t("exp.btnS")}</span></button>`}${Q.explain(q, okNow)}
+          <div class="fb-actions">${AA.reportBtn('id="qrep"')}</div></div>
           <div class="qactions"><button class="btn block" id="nextq">${isEnd(c) ? t("quiz.seeResult") : t("quiz.next")} ${AA.icon("next")}</button></div>` : ""}
       </div>`;
     u.$("#qclose").onclick = () => AA.ui.confirm(t("quiz.quitQ"), t("quiz.quitYes"), () => { clearInterval(c.timer); AA.router.go(c.back || "home"); }, c.answers.length === 0);

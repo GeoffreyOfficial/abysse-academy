@@ -151,12 +151,13 @@
     gl.slice(0, 2).forEach(g => out.push({ k: g.t, f: "", d: g.d }));
     return out.slice(0, 4);
   };
-  Q.context = (q, open) => {
+  /* fold : bonne réponse, la carte reste repliée pour ne pas charger la correction. */
+  Q.context = (q, open, fold) => {
     if (!q || !q.m || !C.byId[q.m]) return "";
     const items = Q.contextItems(q);
     let notion = ""; try { const nid = T && T.notionOf(q), n = nid && T.notion(nid); if (n) notion = n.t; } catch (e) { /* tuteur absent */ }
     const theme = C.byId[q.m].title;
-    return `<details class="ctxq" ${open || items.length ? "open" : ""}><summary>${AA.icon("info")} ${t("cq.title")}</summary>
+    return `<details class="ctxq" ${!fold && (open || items.length) ? "open" : ""}><summary>${AA.icon("info")} ${t("cq.title")}</summary>
       <p class="small ctx-th">${t("cq.theme", { t: esc(theme) })}${notion && norm(notion) !== norm(theme) ? " · " + t("cq.notion", { n: esc(notion) }) : ""}</p>
       ${items.length ? `<dl class="ctx-dl">${items.map(x => `<div><dt>${esc(x.k)}</dt><dd>${x.f ? `<b>${esc(x.f)}</b>. ` : ""}${esc(x.d)}</dd></div>`).join("")}</dl>` : ""}</details>`;
   };

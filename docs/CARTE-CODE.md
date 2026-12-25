@@ -216,6 +216,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 264 | `ecran-question-quiz.css` | Écran de question du quiz (2.69.2) : énoncé plus petit et fluide, Calculatrice à côté de « Je doute », astuce discrète. | 1 |
 | 265 | `safari.css` | ajustements Safari / iPhone (2.45.1) : Chargé en dernier : ne fait que compléter les règles existantes. | 3 |
 | 266 | `ordinateur-visuels.css` | Cours « L’ordinateur de plongée » (content/fr/ordinateur-visuels.js) : écran numéroté, cas, menus. | 2 |
+| 267 | `correction.css` | Écran de correction du quiz : verdict, explication, pourquoi, repères (dépliants), puis actions sur une grille. | 3 |
 
 ## Contenu français (`content/fr/`, référence)
 
