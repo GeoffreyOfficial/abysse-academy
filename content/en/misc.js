@@ -147,7 +147,7 @@
     ["Simulator", "Simplified teaching model, thresholds chosen for the example."],
     ["Simplified values", "Air 21% / 79%, 1 bar per 10 m, sea water 1.03."]
   ]);
-  C.succNote = "The penalties in this workshop are exercise values, made up. For a real dive, always read your official table or follow your computer. MN90 rules: an interval of less than 15 min = consecutive, from 15 min to 12 h = repetitive, more than 12 h = isolated. To be validated with your instructor.";
+  C.succNote = "The values in this workshop come from the MN90 table shown on screen. For a real dive, always read your club’s official table or follow your computer. MN90 rules: an interval of less than 15 min = consecutive, from 15 min to 12 h = repetitive, more than 12 h = isolated. To be validated with your instructor.";
 
   /* Sources */
   if (C.sources) C.merge(C.sources, {
@@ -163,7 +163,7 @@
       ["DAN Europe: prevention resources", "https://www.daneurope.org", "Decompression accidents, oxygen therapy, prevention."],
       ["RIFAP: FFESSM syllabus", "https://ffessm.fr", "Alert, oxygenation, first-aid actions."]] },
     deco: { t: "Decompression and tables", list: [
-      ["MN90 tables (French Navy) and federal procedures", "", "The table values are not reproduced here: enter your club's table in the workshop."],
+      ["MN90 tables (French Navy) and federal procedures", "", "The MN90 air table is shown in the method questions. For a real dive, read your club's official table."],
       ["Your dive computer's manuals", "", "Every model has its own algorithm: always follow its manual."]] },
     gear: { t: "Equipment", list: [
       ["Manufacturers' data sheets and cylinder inspection rules (requalification, visual inspection)", "", "Frequencies to be confirmed by your club: they depend on the rules in force."]] },

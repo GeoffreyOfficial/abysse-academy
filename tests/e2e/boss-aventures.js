@@ -307,7 +307,7 @@ module.exports = E => {
         await p.goto(URL + "#/jeux"); await p.waitForSelector(".g29-tiles", { state: "attached", timeout: 5000 }); await p.evaluate(() => { location.hash = "#/quests"; }); await p.waitForFunction(() => AA.router.name === "quests", null, { timeout: 5000 });
         ok(await p.evaluate(() => document.querySelector(".pagehead a.closebtn").getAttribute("href") === "#/jeux"), "Quêtes ouvertes depuis Jeux : le retour mène à Jeux");
         /* Retour à l'écran d'origine après une série (2.49.0) */
-        { const finish = async () => { for (let i = 0; i < 12 && !(await p.$(".result")); i++) { const a = await p.evaluate(() => { const it = AA.ctx.items[AA.ctx.idx]; return it ? it.q.a : 0; }); const c = await p.$(`.choice[data-ci="${a}"]`); if (c) await c.click(); await p.waitForTimeout(60); const n = await p.$("#nextq"); if (n) await n.click(); await p.waitForTimeout(60); } };
+        { const finish = async () => { for (let i = 0; i < 12 && !(await p.$(".result")); i++) { const a = await p.evaluate(() => { const it = AA.ctx.items[AA.ctx.idx]; return it ? it.q.a : 0; }); /* clic dans la page : l’écran peut être redessiné entre la recherche et le clic. */ await p.evaluate(x => { const c = document.querySelector(`.choice[data-ci="${x}"]`); if (c) c.click(); }, a); await p.waitForTimeout(60); await p.evaluate(() => { const n = document.querySelector("#nextq"); if (n) n.click(); }); await p.waitForTimeout(60); } };
           const run = async (from, label) => {
             await p.goto(URL + "#/" + from); await p.waitForTimeout(250);
             await p.evaluate(() => { const qs = AA.content.questions.filter(q => !q.gen && !q.steps && q.c && q.c.length >= 3).slice(0, 3); AA.quiz.start("errors", qs, { title: "t", back: "home" }); });
@@ -628,7 +628,7 @@ module.exports = E => {
         ok(gap, "deux erreurs sur une notion : lacune détectée");
         await p.evaluate(() => AA.tutor.drill("archimede:poussee")); await p.waitForTimeout(300);
         ok(await p.evaluate(() => AA.ctx.mode === "drill" && AA.ctx.items.length >= 4), "lacune : série ciblée sur la notion");
-        for (let i = 0; i < 8 && !(await p.$(".result")); i++) { const a = await p.evaluate(() => { const it = AA.ctx.items[AA.ctx.idx]; return it ? it.q.a : 0; }); const c = await p.$(`.choice[data-ci="${a}"]`); if (c) await c.click(); await p.waitForTimeout(60); const n = await p.$("#nextq"); if (n) await n.click(); await p.waitForTimeout(60); }
+        for (let i = 0; i < 8 && !(await p.$(".result")); i++) { const a = await p.evaluate(() => { const it = AA.ctx.items[AA.ctx.idx]; return it ? it.q.a : 0; }); /* clic dans la page : l’écran peut être redessiné entre la recherche et le clic. */ await p.evaluate(x => { const c = document.querySelector(`.choice[data-ci="${x}"]`); if (c) c.click(); }, a); await p.waitForTimeout(60); await p.evaluate(() => { const n = document.querySelector("#nextq"); if (n) n.click(); }); await p.waitForTimeout(60); }
         ok(await p.evaluate(() => !!(AA.S.gapChk || {})["archimede:poussee"]), "lacune travaillée : vérification programmée");
         await p.goto(URL + "#/cours/n2"); await p.waitForTimeout(250); const nExo = await p.evaluate(() => AA.exos.of("n2").length); ok(nExo >= 4 && (await p.$$(".tu-step")).length === 15 + nExo, "écran Cours : 12 cours dans l’ordre, puis les exercices pratiques, l’examen blanc, l’aventure et le boss");
         /* 2.48 : la Liste et la Carte montrent les mêmes étapes de fin de niveau, avec le même état. */

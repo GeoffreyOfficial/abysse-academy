@@ -10,7 +10,7 @@ const T = f => "node tests/" + f;
 const E = (...mots) => "node tests/e2e.test.js " + mots.map(m => JSON.stringify(m)).join(" ");
 const BASE = ["python3 build.py", T("carte-code.test.js"), T("content.test.js")];
 const ZONES = {
-  contenu:       { quoi: "contenu FR (cours, quiz, aventures…) sans navigateur", cmd: [T("i18n.test.js"), T("i18n-content.test.js")] },
+  contenu:       { quoi: "contenu FR (cours, quiz, aventures…) sans navigateur", cmd: [T("i18n.test.js"), T("i18n-content.test.js"), T("table-mn90.test.js")] },
   quiz:          { quoi: "questions, maîtrise, séries, vrai/faux", cmd: [T("i18n.test.js"), E("Maîtrise", "Jamais deux", "Plongée du jour", "Questions", "Procédures"), T("fermer-quiz.test.js"), T("ordre-glisser.test.js"), T("recommencer-quiz.test.js"), T("retour-telephone.test.js"), T("croix-retour-origine.test.js")] },
   cours:         { quoi: "cours, schémas, formules, faune", cmd: [T("approfondir.test.js"), T("onglet-cours-defilement.test.js"), T("largeur-cours.test.js") + " rapide", T("schemas-lisibles.test.js") + " rapide", T("faune-cartes.test.js"), E("Formules", "Calculatrice", "Faune"), T("sweep.test.js") + " rapide"] },
   traduction:    { quoi: "anglais : clés d'interface, contenu traduit, débordements EN", cmd: [T("i18n.test.js"), T("i18n-content.test.js"), T("onboarding-langue.test.js"), T("sweep.test.js") + " rapide"] },

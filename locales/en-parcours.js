@@ -23,7 +23,7 @@ AA.i18n.add("en", {
   "exam.timeT": "Time’s up",
  "exam.timeS": "Unanswered questions count as wrong.",
   "tables.whyT": "Why you enter it yourself",
-  "tables.why": "The app does not reproduce the values of the MN90 table (the French reference dive table): a copying mistake would be dangerous. Copy a few rows from your club’s official table, then the app trains you on them. What you enter stays on your phone.",
+  "tables.why": "The MN90 table is shown in the method questions. Here, copy a few rows from your club’s official table: the app trains you on them. What you type stays on your phone.",
   "tables.methodT": "Table method",
  "tables.methodS": "Picking the right row, working out an ascent time, recognising a repetitive dive.",
  "tables.method": "Practise · 8 questions",

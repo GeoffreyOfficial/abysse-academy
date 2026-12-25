@@ -13,6 +13,7 @@ AA.i18n.add("en", {
   /* Navigation */
   "nav.label": "Main navigation",
  "nav.back": "Back",
+  "mn90.title": "MN90 table", "mn90.time": "Time", "mn90.jump": "Go to depth", "mn90.n2": "Residual nitrogen (table 2)", "mn90.maj": "Penalty in minutes (table 3)",
  "nav.settings": "Settings",
   "tab.home": "Home",
  "tab.map": "Map",

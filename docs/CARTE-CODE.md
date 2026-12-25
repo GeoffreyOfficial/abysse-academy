@@ -161,62 +161,64 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 75 | `plongee-par-cours.js` | mises en situation animées dans les cours | `AA.situHtml` `AA.situGo` |  | sweep/overlap (balayage général) |
 | 76 | `mise-en-scene.js` | mise en scène des aventures (AA.dir) : La scène animée raconte ce que dit le texte : chaque scène montre les |  |  | sweep/overlap (balayage général) |
 | 77 | `corrections-lisibles.js` | corrections lisibles : AA.fix fabrique les corrections visuelles communes, pour ne plus | `AA.fix` |  | sweep/overlap (balayage général) |
-| 78 | `faune.js` | faune et flore en photo : Dans les cours (et les corrections, les fiches du glossaire, les | `#/faune` |  | e2e/cours-outils.js |
-| 79 | `about.js` | écran « À propos et crédits » (2.30) : Version, éditeur et contact, droits, mentions, crédits des photos | `#/about` |  | sweep/overlap (balayage général) |
-| 80 | `raccourcis-nouveautes.js` | raccourcis clavier (PC) et écran « Nouveautés » | `#/news` · `AA.NEWS` `AA.shortcutsHelp` | `profile` `createdAt` `xp` | raccourcis-nouveautes.test.js |
-| 81 | `parcours.js` | Parcours : la liste des cours et la carte réunies | `AA.parcours` |  | sweep/overlap (balayage général) |
-| 82 | `etat-cours.js` | État de chaque cours (liste, carte, page du cours) |  | `read` | sweep/overlap (balayage général) |
-| 83 | `niveaux-debutant.js` | « Les niveaux expliqués » pour les grands débutants | `#/niveaux` |  | sweep/overlap (balayage général) |
-| 84 | `xp-directe.js` | l'XP tout de suite, plus rien à « récupérer » |  | `profile` `claimed` | sweep/overlap (balayage général) |
-| 85 | `exercices-parcours.js` | exercices spéciaux dans le parcours : Briefing, plongées successives, que faire en cas de problème, scénarios | `#/apx` `#/procsw` · `AA.exos` |  | e2e/boss-aventures.js |
-| 86 | `etapes-parcours.js` | mêmes étapes en Liste et en Carte : Dans chaque niveau, le parcours se termine par trois étapes : | `AA.etapes` | `boss` `exams` `story` | sweep/overlap (balayage général) |
-| 87 | `mode-simple.js` | mode Simple / Complet : Trop de choses à l'écran pour un débutant : en mode Simple, les écrans | `AA.uiSimple` `AA.setUiMode` | `profile` | sweep/overlap (balayage général) |
-| 88 | `entrainer-regroupe.js` | Entraîner regroupé (variante Y) : Entraîner passait de 21 tuiles à 6 entrées : Séance du tuteur, Réviser, | `AA.msProcsLink` | `errors` `apnee` `doubt` `five` | sweep/overlap (balayage général) |
-| 89 | `retour-origine.js` | Retour à l'écran d'origine (2.49.0). |  |  | sweep/overlap (balayage général) |
-| 90 | `disciplines.js` | disciplines : icône de l'en-tête + menu, XP court, | `AA.xpShort` `AA.askLevel` `AA.disciplinesDecorate` |  | sweep/overlap (balayage général) |
-| 91 | `apnee-outils.js` | Outils d'apnée (#/apnee-outils) : Tables CO₂ et O₂ interactives : on saisit sa meilleure statique, l'appli | `#/apnee-outils` |  | sweep/overlap (balayage général) |
-| 92 | `pourquoi-faux.js` | « Pourquoi cette réponse est fausse » : Les questions ont un texte court par mauvaise réponse dans |  |  | sweep/overlap (balayage général) |
-| 232 | `js/app.js` | démarrage : . |  | `profile` | sweep/overlap (balayage général) |
+| 78 | `table-mn90.js` | la table MN90 sous les yeux : Affiche la table (données : content/fr/table-mn90.js) dans les questions de méthode… |  |  | table-mn90.test.js |
+| 79 | `faune.js` | faune et flore en photo : Dans les cours (et les corrections, les fiches du glossaire, les | `#/faune` |  | e2e/cours-outils.js |
+| 80 | `about.js` | écran « À propos et crédits » (2.30) : Version, éditeur et contact, droits, mentions, crédits des photos | `#/about` |  | sweep/overlap (balayage général) |
+| 81 | `raccourcis-nouveautes.js` | raccourcis clavier (PC) et écran « Nouveautés » | `#/news` · `AA.NEWS` `AA.shortcutsHelp` | `profile` `createdAt` `xp` | raccourcis-nouveautes.test.js |
+| 82 | `parcours.js` | Parcours : la liste des cours et la carte réunies | `AA.parcours` |  | sweep/overlap (balayage général) |
+| 83 | `etat-cours.js` | État de chaque cours (liste, carte, page du cours) |  | `read` | sweep/overlap (balayage général) |
+| 84 | `niveaux-debutant.js` | « Les niveaux expliqués » pour les grands débutants | `#/niveaux` |  | sweep/overlap (balayage général) |
+| 85 | `xp-directe.js` | l'XP tout de suite, plus rien à « récupérer » |  | `profile` `claimed` | sweep/overlap (balayage général) |
+| 86 | `exercices-parcours.js` | exercices spéciaux dans le parcours : Briefing, plongées successives, que faire en cas de problème, scénarios | `#/apx` `#/procsw` · `AA.exos` |  | e2e/boss-aventures.js |
+| 87 | `etapes-parcours.js` | mêmes étapes en Liste et en Carte : Dans chaque niveau, le parcours se termine par trois étapes : | `AA.etapes` | `boss` `exams` `story` | sweep/overlap (balayage général) |
+| 88 | `mode-simple.js` | mode Simple / Complet : Trop de choses à l'écran pour un débutant : en mode Simple, les écrans | `AA.uiSimple` `AA.setUiMode` | `profile` | sweep/overlap (balayage général) |
+| 89 | `entrainer-regroupe.js` | Entraîner regroupé (variante Y) : Entraîner passait de 21 tuiles à 6 entrées : Séance du tuteur, Réviser, | `AA.msProcsLink` | `errors` `apnee` `doubt` `five` | sweep/overlap (balayage général) |
+| 90 | `retour-origine.js` | Retour à l'écran d'origine (2.49.0). |  |  | sweep/overlap (balayage général) |
+| 91 | `disciplines.js` | disciplines : icône de l'en-tête + menu, XP court, | `AA.xpShort` `AA.askLevel` `AA.disciplinesDecorate` |  | sweep/overlap (balayage général) |
+| 92 | `apnee-outils.js` | Outils d'apnée (#/apnee-outils) : Tables CO₂ et O₂ interactives : on saisit sa meilleure statique, l'appli | `#/apnee-outils` |  | sweep/overlap (balayage général) |
+| 93 | `pourquoi-faux.js` | « Pourquoi cette réponse est fausse » : Les questions ont un texte court par mauvaise réponse dans |  |  | sweep/overlap (balayage général) |
+| 234 | `js/app.js` | démarrage : . |  | `profile` | sweep/overlap (balayage général) |
 
 ## Styles (`css/`), dans l'ordre de la cascade
 
 | N° | Fichier | Rôle | Ko |
 |---|---|---|---|
-| 233 | `assets/fonts/fonts.css` | Polices auto-hébergées (latin, latin-ext). | 2 |
-| 234 | `tokens.css` | jetons de design : Pour créer un thème : copie un bloc [data-aa-theme="..."], change les | 5 |
-| 235 | `base.css` | styles (base, composants, vues) : Toutes les couleurs viennent de tokens.css. | 44 |
-| 236 | `mise-en-page-adaptative.css` | nouveaux composants et mise en page adaptative | 29 |
-| 237 | `ecrans-profil-aide-cursus.css` | Suite de mise-en-page-adaptative.css (même cascade, chargé juste après) : avatar, simulateur, mode ordinateur,… | 32 |
-| 238 | `appli-ordinateur-cursus.css` | Suite (chargé après ecrans-profil-aide-cursus.css) : appli ordinateur plusieurs colonnes, cursus refait, schémas… | 16 |
-| 239 | `revisions-examens-briefing.css` | Suite (chargé après appli-ordinateur-cursus.css) : révisions, examens, fiches, briefing, plongées successives,… | 22 |
-| 240 | `tuteur.css` | tuteur, cours lus, parcours, progrès | 21 |
-| 241 | `carte-jeux.css` | carte, gardiens, boss final, mini-jeux | 46 |
-| 242 | `themes-cours.css` | thèmes premium, cours, diagnostic, finitions | 65 |
-| 243 | `themes-ambiances.css` | six ambiances de plus (3 claires, 3 sombres) | 8 |
-| 244 | `simulateur.css` | simulateur de plongée, compteurs « x / y » | 11 |
-| 245 | `rangs-situations.css` | couleur des mises en situation selon le résultat | 10 |
-| 246 | `aventures.css` | aventures « wahou » : Mer en coupe animée, ordinateur + manomètre + sécurité, phases de la | 16 |
-| 247 | `rendu-jeu-video.css` | rendu « jeu vidéo » : Profondeur (plans en parallaxe, neige marine, caustiques, absorption | 36 |
-| 248 | `bossfight.css` | combats de boss « jeu vidéo » (js/views/bossfight.js) | 18 |
-| 249 | `formules.css` | formules lisibles, sigles cliquables, carnet de | 16 |
-| 250 | `quiz-varies.css` | questions à plusieurs réponses et questions croisées | 1 |
-| 251 | `plongee-par-cours.css` | mises en situation animées (js/views/plongee-par-cours.js) | 10 |
-| 252 | `mise-en-scene.css` | mise en scène des aventures (js/views/mise-en-scene.js) | 12 |
-| 253 | `corrections.css` | corrections lisibles (js/views/corrections-lisibles.js) | 13 |
-| 254 | `faune.css` | faune et flore en photo (js/views/faune.js) | 5 |
-| 255 | `legendaires.css` | créatures légendaires (js/views/legendaires.js, dessins js/ui/legendaires-dessins.js) | 2 |
-| 256 | `parcours.css` | Parcours : bouton bascule « Liste / Carte » et suggestions repliées | 3 |
-| 257 | `etat-cours.css` | État de chaque cours : repères sur la carte, la liste et la page du cours | 3 |
-| 258 | `niveaux-debutant.css` | « Les niveaux expliqués » (js/views/niveaux-debutant.js) | 5 |
-| 259 | `mode-simple.css` | Mode Simple / Complet : éléments masqués et carte de bascule (voir js/views/mode-simple.js) | 1 |
-| 260 | `contrastes.css` | contrastes lisibles (WCAG AA) dans tous les thèmes | 5 |
-| 261 | `univers.css` | disciplines (2.55) : L'apnée garde la structure et les jetons de chaque thème ; elle change | 6 |
-| 262 | `univers-transition.css` | Transition entre disciplines (js/ui/univers-transition.js) : ~2,7 s, fond fixe sombre, texte clair (contraste > 7:1). | 5 |
-| 263 | `pourquoi-faux.css` | Pourquoi c'est faux : encadré « ta réponse » et explication de chaque mauvaise réponse (js/views/pourquoi-faux.js) | 1 |
-| 264 | `ecran-question-quiz.css` | Écran de question du quiz (2.69.2) : énoncé plus petit et fluide, Calculatrice à côté de « Je doute », astuce discrète. | 1 |
-| 265 | `safari.css` | ajustements Safari / iPhone (2.45.1) : Chargé en dernier : ne fait que compléter les règles existantes. | 3 |
-| 266 | `ordinateur-visuels.css` | Cours « L’ordinateur de plongée » (content/fr/ordinateur-visuels.js) : écran numéroté, cas, menus. | 2 |
-| 267 | `correction.css` | Écran de correction du quiz : verdict, explication, pourquoi, repères (dépliants), puis actions sur une grille. | 3 |
+| 235 | `assets/fonts/fonts.css` | Polices auto-hébergées (latin, latin-ext). | 2 |
+| 236 | `tokens.css` | jetons de design : Pour créer un thème : copie un bloc [data-aa-theme="..."], change les | 5 |
+| 237 | `base.css` | styles (base, composants, vues) : Toutes les couleurs viennent de tokens.css. | 44 |
+| 238 | `mise-en-page-adaptative.css` | nouveaux composants et mise en page adaptative | 29 |
+| 239 | `ecrans-profil-aide-cursus.css` | Suite de mise-en-page-adaptative.css (même cascade, chargé juste après) : avatar, simulateur, mode ordinateur,… | 32 |
+| 240 | `appli-ordinateur-cursus.css` | Suite (chargé après ecrans-profil-aide-cursus.css) : appli ordinateur plusieurs colonnes, cursus refait, schémas… | 16 |
+| 241 | `revisions-examens-briefing.css` | Suite (chargé après appli-ordinateur-cursus.css) : révisions, examens, fiches, briefing, plongées successives,… | 22 |
+| 242 | `tuteur.css` | tuteur, cours lus, parcours, progrès | 21 |
+| 243 | `carte-jeux.css` | carte, gardiens, boss final, mini-jeux | 46 |
+| 244 | `themes-cours.css` | thèmes premium, cours, diagnostic, finitions | 65 |
+| 245 | `themes-ambiances.css` | six ambiances de plus (3 claires, 3 sombres) | 8 |
+| 246 | `simulateur.css` | simulateur de plongée, compteurs « x / y » | 11 |
+| 247 | `rangs-situations.css` | couleur des mises en situation selon le résultat | 10 |
+| 248 | `aventures.css` | aventures « wahou » : Mer en coupe animée, ordinateur + manomètre + sécurité, phases de la | 16 |
+| 249 | `rendu-jeu-video.css` | rendu « jeu vidéo » : Profondeur (plans en parallaxe, neige marine, caustiques, absorption | 36 |
+| 250 | `bossfight.css` | combats de boss « jeu vidéo » (js/views/bossfight.js) | 18 |
+| 251 | `formules.css` | formules lisibles, sigles cliquables, carnet de | 16 |
+| 252 | `quiz-varies.css` | questions à plusieurs réponses et questions croisées | 1 |
+| 253 | `plongee-par-cours.css` | mises en situation animées (js/views/plongee-par-cours.js) | 10 |
+| 254 | `mise-en-scene.css` | mise en scène des aventures (js/views/mise-en-scene.js) | 12 |
+| 255 | `corrections.css` | corrections lisibles (js/views/corrections-lisibles.js) | 13 |
+| 256 | `table-mn90.css` | La table MN90 affichée sous la question | 1 |
+| 257 | `faune.css` | faune et flore en photo (js/views/faune.js) | 5 |
+| 258 | `legendaires.css` | créatures légendaires (js/views/legendaires.js, dessins js/ui/legendaires-dessins.js) | 2 |
+| 259 | `parcours.css` | Parcours : bouton bascule « Liste / Carte » et suggestions repliées | 3 |
+| 260 | `etat-cours.css` | État de chaque cours : repères sur la carte, la liste et la page du cours | 3 |
+| 261 | `niveaux-debutant.css` | « Les niveaux expliqués » (js/views/niveaux-debutant.js) | 5 |
+| 262 | `mode-simple.css` | Mode Simple / Complet : éléments masqués et carte de bascule (voir js/views/mode-simple.js) | 1 |
+| 263 | `contrastes.css` | contrastes lisibles (WCAG AA) dans tous les thèmes | 5 |
+| 264 | `univers.css` | disciplines (2.55) : L'apnée garde la structure et les jetons de chaque thème ; elle change | 6 |
+| 265 | `univers-transition.css` | Transition entre disciplines (js/ui/univers-transition.js) : ~2,7 s, fond fixe sombre, texte clair (contraste > 7:1). | 5 |
+| 266 | `pourquoi-faux.css` | Pourquoi c'est faux : encadré « ta réponse » et explication de chaque mauvaise réponse (js/views/pourquoi-faux.js) | 1 |
+| 267 | `ecran-question-quiz.css` | Écran de question du quiz (2.69.2) : énoncé plus petit et fluide, Calculatrice à côté de « Je doute », astuce discrète. | 1 |
+| 268 | `safari.css` | ajustements Safari / iPhone (2.45.1) : Chargé en dernier : ne fait que compléter les règles existantes. | 3 |
+| 269 | `ordinateur-visuels.css` | Cours « L’ordinateur de plongée » (content/fr/ordinateur-visuels.js) : écran numéroté, cas, menus. | 2 |
+| 270 | `correction.css` | Écran de correction du quiz : verdict, explication, pourquoi, repères (dépliants), puis actions sur une grille. | 3 |
 
 ## Contenu français (`content/fr/`, référence)
 
@@ -346,6 +348,7 @@ Chaque fichier est chargé par `js/manifest.js` (liste `js`). L'anglais a les **
 | `sigles.js` | sigles et abréviations : Chaque sigle employé dans une question, une réponse ou une explication |  |
 | `simulateur-missions.js` | Simulateur de plongée (remplace « Palier en |  |
 | `structure-pedagogique.js` | structure pédagogique : Prérequis entre cours (ordre logique vers l'examen blanc). |  |
+| `table-mn90.js` | table MN90 (air), Marine nationale, version utilisée par la FFESSM. |  |
 | `textes-carte-jeux-boss.js` | textes : onglet Carte, jeux, gardiens et boss |  |
 | `textes-serie-club.js` | textes : la flamme (série) et le Club |  |
 | `worlds.js` | Mondes de la carte : Pour ajouter un monde : un AA.content.world({...}), puis un fichier de | `world` |
@@ -363,14 +366,14 @@ Une clé va dans le fichier de son préfixe, en FR **et** EN, avec le même nom 
 | `disciplines.js` | textes des disciplines (plongée bouteille et apnée) | `un` `lesson` `lv` `tr` |
 | `en-aquarium.js` | textes de l'interface (en) · domaine « aquarium ». | `aq2` `aqua` `lg` `thumb` `aq3` |
 | `en-cours.js` | textes de l'interface (en) · domaine « cours ». | `ex` `cx` `an` `lesson` `mq` `dg` `calc` `st3` |
-| `en-ecrans-jeux.js` | textes de l'interface (en) · domaine « ecrans-jeux ». | `g29` `su` `br` `cl` `sim` `mist` `story` `ava` |
+| `en-ecrans-jeux.js` | textes de l'interface (en) · domaine « ecrans-jeux ». | `g29` `br` `su` `cl` `sim` `mist` `story` `ava` |
 | `en-jeux.js` | English texts that French keeps in the content files | `tu` `sx` `gm` `dir` `aw2` `aw` `cl2` `sr` |
 | `en-parcours.js` | textes de l'interface (en) · domaine « parcours ». | `path` `cur` `exm` `instr` `place` `cert` `map` `tables` |
 | `en-sauvegarde.js` | textes de l'interface (en) · domaine « sauvegarde ». | `bk` `nb` `rs` `net` `dr` `rec` `sy` `lt` |
 | `en.js` | interface texts in English : Same keys as locales/fr.js. | `set` `rep` `lg` `onb` `home` `train` `dv` `about` |
 | `fr-aquarium.js` | textes de l'interface (fr) · domaine « aquarium ». | `aq2` `aqua` `lg` `thumb` `aq3` |
 | `fr-cours.js` | textes de l'interface (fr) · domaine « cours ». | `ex` `cx` `an` `lesson` `mq` `dg` `calc` `st3` |
-| `fr-ecrans-jeux.js` | textes de l'interface (fr) · domaine « ecrans-jeux ». | `g29` `su` `br` `cl` `sim` `mist` `story` `ava` |
+| `fr-ecrans-jeux.js` | textes de l'interface (fr) · domaine « ecrans-jeux ». | `g29` `br` `su` `cl` `sim` `mist` `story` `ava` |
 | `fr-parcours.js` | textes de l'interface (fr) · domaine « parcours ». | `path` `cur` `exm` `instr` `place` `cert` `map` `tables` |
 | `fr-sauvegarde.js` | textes de l'interface (fr) · domaine « sauvegarde ». | `bk` `nb` `rs` `net` `dr` `rec` `sy` `lt` |
 | `fr.js` | textes de l'interface en français : Pour traduire : copie ce fichier en locales/<code>.js, change | `set` `rep` `lg` `onb` `home` `train` `dv` `about` |
@@ -432,6 +435,7 @@ Lancer par zone : `npm run test:zone -- <zone>` (voir `docs/EQUIPE.md`). Suite c
 | `survol-tactile.test.js` | contour collant des réponses sur Safari tactile (2.43.3) |
 | `sweep.test.js` | balayage visuel : Chaque écran et chaque cours (tous les onglets), à toutes les largeurs |
 | `sync-fusion.test.js` | Fusion téléphone -> PC : la progression la plus avancée n'est jamais perdue (2.68). |
+| `table-mn90.test.js` | Table MN90 : contrôle de cohérence de la recopie (node tests/table-mn90.test.js). |
 | `visual.test.js` | contrôle visuel : Pour chaque écran, à chaque taille d'appareil : |
 | `webkit.test.js` | test de fumée dans WebKit (le moteur de Safari / iPhone) |
 | `e2e/boss-aventures.js` | e2e · boss, combats, aventures, mise en scène, jeux, aquarium |

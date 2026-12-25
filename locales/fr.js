@@ -10,6 +10,7 @@ AA.i18n.add("fr", {
   /* Navigation */
   "nav.label": "Navigation principale",
  "nav.back": "Retour",
+  "mn90.title": "Table MN90", "mn90.time": "Durée", "mn90.jump": "Aller à la profondeur", "mn90.n2": "Azote résiduel (tableau 2)", "mn90.maj": "Majoration en minutes (tableau 3)",
  "nav.settings": "Réglages",
   "tab.home": "Accueil",
  "tab.map": "Carte",

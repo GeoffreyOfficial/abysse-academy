@@ -13,7 +13,7 @@ var AA_FILES = {
     "assets/fonts/fonts.css", "css/tokens.css", "css/base.css", "css/mise-en-page-adaptative.css", "css/ecrans-profil-aide-cursus.css", "css/appli-ordinateur-cursus.css", "css/revisions-examens-briefing.css", "css/tuteur.css",
     "css/carte-jeux.css", "css/themes-cours.css", "css/themes-ambiances.css", "css/simulateur.css", "css/rangs-situations.css",
     "css/aventures.css", "css/rendu-jeu-video.css", "css/bossfight.css", "css/formules.css", "css/quiz-varies.css",
-    "css/plongee-par-cours.css", "css/mise-en-scene.css", "css/corrections.css", "css/faune.css", "css/legendaires.css", "css/parcours.css", "css/etat-cours.css", "css/niveaux-debutant.css", "css/mode-simple.css", "css/contrastes.css", "css/univers.css", "css/univers-transition.css", "css/pourquoi-faux.css", "css/ecran-question-quiz.css", "css/safari.css", "css/ordinateur-visuels.css", "css/correction.css"
+    "css/plongee-par-cours.css", "css/mise-en-scene.css", "css/corrections.css", "css/table-mn90.css", "css/faune.css", "css/legendaires.css", "css/parcours.css", "css/etat-cours.css", "css/niveaux-debutant.css", "css/mode-simple.css", "css/contrastes.css", "css/univers.css", "css/univers-transition.css", "css/pourquoi-faux.css", "css/ecran-question-quiz.css", "css/safari.css", "css/ordinateur-visuels.css", "css/correction.css"
   ],
   js: [
     // Noyau : espace de noms, textes, sauvegarde, utilitaires, effets, règles du jeu, navigation
@@ -34,7 +34,7 @@ var AA_FILES = {
     "js/views/questions-variees.js", "js/views/combats-epiques.js", "js/views/maitrise-lisible-boss.js", "js/views/aventure-du-jour.js",
     "js/views/simulateur-plongee.js", "js/views/rangs-situations.js", "js/views/rendu-jeu-video.js",
     "js/views/formules-sigles-notes.js", "js/views/quiz-varies.js", "js/views/plongee-par-cours.js", "js/views/mise-en-scene.js",
-    "js/views/corrections-lisibles.js", "js/views/faune.js", "js/views/about.js", "js/views/raccourcis-nouveautes.js", "js/views/parcours.js", "js/views/etat-cours.js", "js/views/niveaux-debutant.js", "js/views/xp-directe.js", "js/views/exercices-parcours.js", "js/views/etapes-parcours.js", "js/views/mode-simple.js", "js/views/entrainer-regroupe.js", "js/views/retour-origine.js", "js/views/disciplines.js", "js/views/apnee-outils.js", "js/views/pourquoi-faux.js",
+    "js/views/corrections-lisibles.js", "js/views/table-mn90.js", "js/views/faune.js", "js/views/about.js", "js/views/raccourcis-nouveautes.js", "js/views/parcours.js", "js/views/etat-cours.js", "js/views/niveaux-debutant.js", "js/views/xp-directe.js", "js/views/exercices-parcours.js", "js/views/etapes-parcours.js", "js/views/mode-simple.js", "js/views/entrainer-regroupe.js", "js/views/retour-origine.js", "js/views/disciplines.js", "js/views/apnee-outils.js", "js/views/pourquoi-faux.js",
     // Textes de l'interface
     
     "locales/fr.js", "locales/fr-sauvegarde.js", "locales/fr-cours.js", "locales/fr-ecrans-jeux.js", "locales/fr-parcours.js", "locales/fr-aquarium.js",
@@ -43,7 +43,7 @@ var AA_FILES = {
     // Contenus (mondes, cours, questions, aventures, jeux) : toujours chargés avant app.js
     "content/fr/worlds.js", "content/fr/decouverte.js", "content/fr/n1.js", "content/fr/n2.js",
     "content/fr/rifap.js", "content/fr/e1.js", "content/fr/n3.js", "content/fr/n4.js", "content/fr/cards.js",
-    "content/fr/computer.js", "content/fr/scenarios.js", "content/fr/generators.js",
+    "content/fr/computer.js", "content/fr/scenarios.js", "content/fr/generators.js", "content/fr/table-mn90.js",
     "content/fr/generators-niveaux.js", "content/fr/diagrams.js", "content/fr/progress.js", "content/fr/aquarium.js", "content/fr/legendaires.js",
     "content/fr/companions.js", "content/fr/methods.js", "content/fr/glossary.js", "content/fr/aventures.js",
     "content/fr/pitfalls.js", "content/fr/help.js", "content/fr/complements-cours.js", "content/fr/cursus.js",

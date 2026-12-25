@@ -51,7 +51,7 @@
     scen: { t: "Les scénarios d’accident", ic: "heart", go: "scen", goL: "Ouvrir",
       html: `<p>Une situation réelle (essoufflement, panne d’air, malaise…) : tu choisis les bons gestes, dans le bon ordre.</p>` },
     tables: { t: "L’atelier des tables", ic: "table", go: "tables", goL: "Ouvrir",
-      html: `<p>Saisis la table de décompression de <b>ton club</b> pour t’entraîner à la lire. L’appli ne reproduit pas les tables officielles : c’est la tienne qui compte.</p>` },
+      html: `<p>Saisis la table de décompression de <b>ton club</b> pour t’entraîner à la lire. La table MN90 est affichée dans les questions de méthode ; pour une vraie plongée, c’est la table de ton club qui compte.</p>` },
     calc: { t: "La calculette de plongée", ic: "calc", go: "calc", goL: "Ouvrir",
       html: `<p>Des outils pour vérifier un calcul : pression, volume, autonomie, pressions partielles.</p>` },
     example: { t: "Les exemples pas à pas", ic: "bulb", go: "calcs", goL: "S’entraîner aux calculs",
@@ -104,7 +104,7 @@
       ["DAN Europe : ressources de prévention", "https://www.daneurope.org", "Accidents de décompression, oxygénothérapie, prévention."],
       ["RIFAP : référentiel de la FFESSM", "https://ffessm.fr", "Alerte, oxygénation, gestes de premiers secours."] ] },
     deco: { t: "Décompression et tables", list: [
-      ["Tables MN90 (Marine nationale) et procédures fédérales", "", "Les valeurs des tables ne sont pas reproduites ici : saisis la table de ton club dans l’atelier."],
+      ["Tables MN90 (Marine nationale) et procédures fédérales", "", "La table MN90 (air) est affichée dans les questions de méthode. Pour une vraie plongée, lis la table officielle de ton club."],
       ["Manuels de ton ordinateur de plongée", "", "Chaque modèle a son algorithme : suis toujours son manuel."] ] },
     gear: { t: "Matériel", list: [
       ["Fiches techniques des fabricants et règles d’inspection des blocs (requalification, inspection visuelle)", "", "Fréquences à faire confirmer par ton club : elles dépendent des règles en vigueur."] ] },

@@ -2,7 +2,7 @@
    Abysse Academy 1.9
    - Briefing de palanquée simulé (choisir, ordonner, répondre, modèle).
    - Atelier plongées successives : la méthode pas à pas, avec des
-     majorations d'exercice (jamais les valeurs de la table).
+     la table MN90 sous les yeux (valeurs lues dans AA.mn90).
    - Défis de la semaine (3 par semaine) et événements de saison.
    - Duels à distance par code ou lien, classement de club sans serveur
      (cartes de score échangées, codes vérifiés par une somme de contrôle).
@@ -292,7 +292,7 @@
         const q = c.qs[c.qi], ans = c.pick != null;
         el.innerHTML = `${briefHead(c, 3)}<p class="eyebrow">${t("br.p3")} · ${c.qi + 1}/${c.qs.length}</p>
           <section class="qcard"><p class="story">${AA.icon("chat")} ${t("br.asks")}</p><h2 class="qtext">${u.esc(q.q)}</h2>
-          ${q.c.map((o, k) => `<button class="opt ${ans ? (k === q.a ? "good" : k === c.pick ? "wrong" : "") : ""}" data-k="${k}" ${ans ? "disabled" : ""}>${u.esc(o)}${ans && c.pick !== q.a && AA.fix && (k === q.a || k === c.pick) ? AA.fix.qTag(k === q.a ? "right" : "you") : ""}</button>`).join("")}
+        ${q.c.map((o, k) => `<button class="opt ${ans ? (k === q.a ? "good" : k === c.pick ? "wrong" : "") : ""}" data-k="${k}" ${ans ? "disabled" : ""}>${u.esc(o)}${ans && c.pick !== q.a && AA.fix && (k === q.a || k === c.pick) ? AA.fix.qTag(k === q.a ? "right" : "you") : ""}</button>`).join("")}
           ${ans ? `<div class="feedback ${c.pick === q.a ? "ok" : "bad"}"><h4>${c.pick === q.a ? t("scen.good") : t("scen.bad")}</h4><p>${u.esc(q.e)}</p></div><div class="qactions"><button class="btn block" id="brn">${t("quiz.next")} ${AA.icon("next")}</button></div>` : ""}</section>`;
         u.$$(".opt", el).forEach(x => x.onclick = () => { c.pick = +x.dataset.k; const ok = c.pick === q.a; if (ok) { c.sc[2] += 1 / c.qs.length; fx.sfx.ok(); fx.buzz(15); } else { fx.sfx.bad(); fx.buzz([40, 40, 40]); } G.markDay(); AA.router.refresh(); });
         const nn = u.$("#brn"); if (nn) { nn.focus({ preventScroll: true }); nn.onclick = () => { c.qi++; c.pick = null; if (c.qi >= c.qs.length) c.phase = 3; AA.router.refresh(); }; }
@@ -317,14 +317,14 @@
      ===================================================================== */
   const hm = min => min >= 60 ? Math.floor(min / 60) + " h" + (min % 60 ? " " + String(min % 60).padStart(2, "0") : "") : min + " min";
   V.newSucc = () => {
-    const kind = u.pick(["succ", "succ", "succ", "succ", "consec", "isol"]);
-    const p1 = u.pick([15, 18, 20, 22, 25, 28, 30, 35, 40]), t1 = R(3, 9) * 5;
+    const T = AA.mn90, kind = u.pick(["succ", "succ", "succ", "succ", "consec", "isol"]);
+    const p1 = u.pick([15, 18, 20, 22, 25, 28, 30, 35, 40]), r1 = u.pick(T.rows(T.lineFor(p1)).filter(r => r.t <= 45 && r.gps !== "*")), t1 = r1.t;
     const inv = kind === "succ" && Math.random() < .25;
     const p2 = inv ? Math.min(40, p1 + u.pick([5, 8, 10])) : u.pick([12, 15, 18, 20, 22, 25].filter(x => x <= p1) .concat([12]));
     const t2 = R(4, 9) * 5;
-    const I = kind === "consec" ? R(3, 14) : kind === "isol" ? R(13, 20) * 60 : u.pick([20, 30, 45, 60, 90, 120, 150, 180, 240, 300, 360, 480]);
-    const maj = R(3, 30);
-    return { kind, p1, t1, p2, t2, I, maj, inv };
+    const I = kind === "consec" ? R(3, 14) : kind === "isol" ? R(13, 20) * 60 : u.pick([20, 30, 45, 60, 90, 120, 150, 180, 240, 300, 360]);
+    const gps = r1.gps, n2 = kind === "succ" ? T.n2(gps, I) : null, maj = n2 ? T.maj(n2, p2) : 0;
+    return { kind, p1, t1, p2, t2, I, gps, n2, maj, inv };
   };
   const succSteps = s => {
     const steps = [], O = (good, w, e, q) => { const o = opts4(good, w); return { q, c: o.c, a: o.a, e }; };
@@ -336,9 +336,12 @@
     } else if (s.kind === "isol") {
       steps.push(O(t("su.aIsol"), [t("su.wIsol1"), t("su.wIsol2"), t("su.wIsol3")], t("su.eIsol"), t("su.qIsol")));
     } else {
-      steps.push(O(t("su.aGps"), [t("su.wGps1"), t("su.wGps2"), t("su.wGps3")], t("su.eGps"), t("su.qGps", { p: s.p1, t: s.t1 })));
-      steps.push(O(t("su.aN2"), [t("su.wN21"), t("su.wN22"), t("su.wN23")], t("su.eN2"), t("su.qN2", { i: hm(s.I) })));
-      steps.push(O(t("su.aMaj"), [t("su.wMaj1"), t("su.wMaj2"), t("su.wMaj3")], t("su.eMaj"), t("su.qMaj", { p: s.p2 })));
+      const T = AA.mn90, L1 = T.lineFor(s.p1), around = (v, list, txt) => { const k = list.indexOf(v); return u.shuffle([-2, -1, 1, 2, 3].map(d => list[k + d]).filter(x => x !== undefined && x !== v)).map(txt); };
+      const letters = "ABCDEFGHIJKLMNOP".split(""), n2s = Object.keys(AA.MN90.majoration).map(Number).concat([s.n2]).sort((a, b) => a - b).filter((x, i, A) => A.indexOf(x) === i);
+      steps.push(O(s.gps, around(s.gps, letters, x => x), t("su.eGps", { l: L1, t: s.t1 }), t("su.qGps", { p: s.p1, t: s.t1 })));
+      steps.push(O(T.n2txt(s.n2), around(s.n2, n2s, T.n2txt), t("su.eN2"), t("su.qN2", { g: s.gps, i: hm(s.I) })));
+      const majs = [s.maj, s.maj + 4, Math.max(1, s.maj - 3), s.maj + 9, s.maj + 15];
+      steps.push(O(s.maj + " min", majs.slice(1).map(x => x + " min"), t("su.eMaj"), t("su.qMaj", { n: T.n2txt(s.n2), p: s.p2 })));
       const dt = s.t2 + s.maj;
       steps.push(O(dt + " min", [s.t2 + " min", s.maj + " min", (dt + s.t1) + " min", (s.t2 - s.maj > 0 ? s.t2 - s.maj : dt + 5) + " min"], t("su.eDur", { t: s.t2, m: s.maj, d: dt }), t("su.qDur", { m: s.maj, t: s.t2 })));
       steps.push(O(s.p2 + " m", [s.p1 + " m", Math.max(s.p1, s.p2) + 3 + " m", Math.round((s.p1 + s.p2) / 2) + " m"].filter(x => x !== s.p2 + " m"), t("su.eDepth", { p: s.p2 }), t("su.qDepth")));
@@ -382,6 +385,7 @@
       const ans = c.pick != null;
       el.innerHTML = `<div class="pagehead"><a class="closebtn" href="#/succ" aria-label="${t("nav.back")}">${AA.icon("back")}</a><span class="eyebrow grow">${t("su.title")} · ${t("scen.step", { i: c.i + 1, n: c.steps.length })}</span></div>
         ${caseCard}<section class="qcard" style="margin-top:var(--sp-3)"><h2 class="qtext">${u.esc(q.q)}</h2>
+        ${AA.mn90.htmlSucc()}
         ${q.c.map((o, k) => `<button class="opt ${ans ? (k === q.a ? "good" : k === c.pick ? "wrong" : "") : ""}" data-k="${k}" ${ans ? "disabled" : ""}>${u.esc(o)}${ans && c.pick !== q.a && AA.fix && (k === q.a || k === c.pick) ? AA.fix.qTag(k === q.a ? "right" : "you") : ""}</button>`).join("")}
         ${ans ? `<div class="feedback ${c.pick === q.a ? "ok" : "bad"}"><h4>${c.pick === q.a ? t("scen.good") : t("scen.bad")}</h4><p>${u.esc(q.e)}</p></div><div class="qactions"><button class="btn block" id="sun">${t("quiz.next")} ${AA.icon("next")}</button></div>` : ""}</section>`;
       u.$$(".opt", el).forEach(x => x.onclick = () => { c.pick = +x.dataset.k; const ok = c.pick === q.a; bump("ans"); if (ok) { c.good++; bump("ok"); if (/\d/.test(q.c[q.a])) bump("calcOk"); fx.sfx.ok(); fx.buzz(15); } else { fx.sfx.bad(); fx.buzz([40, 40, 40]); } G.markDay(); AA.router.refresh(); });

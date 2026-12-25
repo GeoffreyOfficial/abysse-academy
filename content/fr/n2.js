@@ -504,7 +504,7 @@ AA.content.module({
 3. Azote résiduel + profondeur 20 m → majoration en min (table 3)
 4. Durée fictive = 35 + majoration
 5. On lit les paliers à 20 m avec cette durée fictive.</pre>
-Fais l’exercice avec la table officielle de ton club : les valeurs ne sont pas reproduites ici pour éviter toute erreur de recopie.</div>
+Fais l’exercice avec la table officielle de ton club : la table MN90 affichée dans les questions de méthode sert à t’entraîner, pas à plonger.</div>
 <h3>Ordinateur de plongée</h3>
 <ul>
 <li>Il calcule en continu sur ton <b>profil réel</b> (plusieurs niveaux), avec un modèle mathématique.</li>

@@ -23,7 +23,7 @@ AA.i18n.add("fr", {
   "exam.timeT": "Temps écoulé",
  "exam.timeS": "Les questions sans réponse comptent faux.",
   "tables.whyT": "Pourquoi tu saisis toi-même",
-  "tables.why": "L’appli ne reproduit pas les valeurs de la table MN90 : une erreur de recopie serait dangereuse. Recopie quelques lignes de la table officielle de ton club, l’appli t’entraîne ensuite dessus. Ta saisie reste sur ton téléphone.",
+  "tables.why": "La table MN90 est affichée dans les questions de méthode. Ici, recopie quelques lignes de la table officielle de ton club : l’appli t’entraîne dessus. Ta saisie reste sur ton téléphone.",
   "tables.methodT": "Méthode des tables",
  "tables.methodS": "Choisir la bonne ligne, calculer une durée de remontée, reconnaître une plongée consécutive.",
  "tables.method": "S’entraîner · 8 questions",

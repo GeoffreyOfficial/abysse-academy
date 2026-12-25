@@ -248,7 +248,7 @@
         <div class="bx-cards" id="bxCards">${tr.cards.map(c => `<button class="choice bx-st ${tr.done.includes(c.k) ? "bx-ok" : ""} ${(tr.trap || []).includes(c.k) ? "bx-trap" : ""}" data-k="${c.k}" ${tr.done.includes(c.k) || (tr.trap || []).includes(c.k) ? "disabled" : ""}><span class="grow">${esc(c.s)}</span></button>`).join("")}</div>
         ${tools(true)}<div id="btFb" aria-live="polite"></div></div>`;
     }
-    return `<div class="bt-q bx-q bx-a-${tr.atk}" id="btQ">${head(tr)}<p class="xs muted bt-qn">${C.byId[q.m] ? esc(C.byId[q.m].title) : ""} · ${X.i + 1}</p><h2 class="bt-qt">${esc(q.q)}</h2>
+    return `<div class="bt-q bx-q bx-a-${tr.atk}" id="btQ">${head(tr)}<p class="xs muted bt-qn">${C.byId[q.m] ? esc(C.byId[q.m].title) : ""} · ${X.i + 1}</p><h2 class="bt-qt">${esc(q.q)}</h2>${AA.mn90 ? AA.mn90.forQuestion(q) : ""}
       <div class="bt-ch ${tr.atk === "narcose" ? "bx-narc" : tr.atk === "courant" ? "bx-cur" : tr.atk === "trouble" ? "bx-trb" + (murky(tr) ? " bx-murky" : "") : ""}" id="bxCh">${choicesHtml()}</div>
       ${tools(false)}<div id="btFb" aria-live="polite"></div></div>`;
   };

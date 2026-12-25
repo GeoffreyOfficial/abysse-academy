@@ -1,0 +1,13 @@
+/* La table MN90 affichée sous la question */
+.mn90{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);margin:var(--sp-3) 0;max-width:100%}
+.mn90 summary{cursor:pointer;padding:10px 12px;font-weight:700}
+.mn90-scroll{max-height:38vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.mn90 table{width:100%;border-collapse:collapse;font-size:.8rem;font-variant-numeric:tabular-nums;text-align:center}
+.mn90 td,.mn90 th{padding:4px 3px}
+.mn90 thead th{position:sticky;top:0;z-index:1;background:var(--surface-3);color:var(--ink)}
+.mn90 .mn90-depth th{background:var(--surface);color:var(--ink);text-align:left;padding-left:12px;border-top:1px solid var(--line)}
+.mn90-jump{display:flex;align-items:center;gap:8px;padding:0 12px 8px;font-size:.85rem}
+.mn90-jump select{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit}
+.mn90 table.mn90-wide{width:max-content;min-width:100%}
+.mn90 .mn90-wide td,.mn90 .mn90-wide th{padding:4px 7px;white-space:nowrap}
+.mn90 .mn90-wide tbody th{position:sticky;left:0;background:var(--surface-3);color:var(--ink)}

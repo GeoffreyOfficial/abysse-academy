@@ -458,6 +458,7 @@
         ${c.mode === "pc" ? AA.lab.computerScreen(q.scr) : ""}
         <div class="qhead"><h2 class="qtext" id="qtext">${u.esc(q.q)}</h2>${AA.a11y.button("#qc .qread", t("a11y.listenQ"))}</div>
         ${q.fig && C.qfig && C.qfig[q.fig] ? C.qfig[q.fig]() : ""}
+        ${AA.mn90 ? AA.mn90.forQuestion(q) : ""}
         <div class="qread" hidden>${u.esc(q.q)} ${isOrd ? it.pool.map(u.esc).join(". ") : isMul ? it.mo.map((oi, k) => "ABCDEF"[k] + ". " + u.esc(q.opts[oi]) + ".").join(" ") : isNum ? "" : it.order.map((ci, k) => "ABCD"[k] + ". " + u.esc(q.c[ci]) + ".").join(" ")}</div>
         ${isOrd ? `<div class="ord" id="ord">${ordInner(c, it, answered)}</div>` : isMul ? `<div class="mx" id="mx">${mulInner(c, it, answered)}</div>` : isNum ? numHtml(c, it, answered) : `<div class="choices ${c.mode !== "pc" && q.c.every(x => String(x).length <= 38) ? "two" : ""}" role="group" aria-labelledby="qtext">${it.order.map((ci, k) => {
           let cls = ""; if (answered) { if (ci === q.a) cls = "good"; else if (ci === c.picked) cls = "wrong"; }

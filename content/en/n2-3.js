@@ -107,7 +107,7 @@ AA.content.trans("deco", {
 3. Residual nitrogen + depth 20 m → penalty in min (table 3)
 4. Fictitious time = 35 + penalty
 5. You read the stops at 20 m with this fictitious time.</pre>
-Do the exercise with your club's official table: the values are not reproduced here to avoid any copying error.</div>
+Do the exercise with your club's official table: the MN90 table shown in the method questions is for practice, not for diving.</div>
 <h3>Dive computer</h3>
 <ul>
 <li>It calculates continuously on your <b>real profile</b> (several levels), with a mathematical model.</li>

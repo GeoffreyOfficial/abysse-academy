@@ -4,7 +4,7 @@
    M(question, bonne réponse, [leurres], unité, explication, décimales). */
 (function () {
   const u = AA.u, G = AA.game, R = u.rand, PK = u.pick, N = u.num, M = G.mkCalc;
-  /* Profondeurs des lignes de la table MN90, utilisées seulement pour la méthode « ligne immédiatement supérieure ». À vérifier sur ta table. */
+  /* Profondeurs des lignes de la table MN90 (données : table-mn90.js). */
   const MN90_DEPTHS = [6,8,10,12,15,18,20,22,25,28,30,32,35,38,40,42,45,48,50,52,55,58,60];
   AA.content.addGenerators({
   pabs: { m: "pression", make: () => {const d=R(3,45);return M(`Pression absolue à ${d} m en mer ?`,1+d/10,[d/10,d/10+2,1+d],` bar`,`P abs = 1 + ${d}/10 = ${N(1+d/10)} bar.`);} },
@@ -25,9 +25,10 @@
   maxo2: { m: "dalton", make: () => {const o=PK([21,28,32,36,40]),lim=PK([1.6,1.4]);const d=(lim/(o/100)-1)*10;return M(`Profondeur maximale pour une Pp O₂ de ${N(lim)} bar avec ${o} % d’O₂ ?`,Math.floor(d),[Math.floor(lim/(o/100)*10),Math.floor(d)+10,Math.floor((lim*(o/100))*100)],` m`,`P abs max = ${N(lim)} / ${N(o/100)} = ${N(lim/(o/100))} bar → (${N(lim/(o/100))} − 1) × 10 ≈ ${N(d,1)} m.`,0);} },
   co: { m: "dalton", make: () => {const d=R(2,6)*10,pc=PK([0.1,0.05,0.2]);const p=1+d/10;return M(`Air pollué à ${N(pc)} % de CO. À ${d} m, l’effet équivaut en surface à…`,pc*p,[pc,pc*d/10,pc*2],` %`,`Pp × ${N(p)} : ${N(pc)} % × ${N(p)} = ${N(pc*p)} % équivalent surface.`);} },
   ligne: { m: "deco", make: () => {let d;do{d=R(7,59)}while(MN90_DEPTHS.includes(d));const L=MN90_DEPTHS.find(x=>x>=d);const i=MN90_DEPTHS.indexOf(L);
-  return M(`Profondeur maxi ${d} m. Quelle ligne de la table MN90 lis-tu ?`,L,[MN90_DEPTHS[i-1]||L-3,MN90_DEPTHS[i+1]||L+3,d],` m`,`On prend toujours la profondeur immédiatement supérieure : ${L} m. (Liste des profondeurs à vérifier sur ta table.)`,0);} },
-  remontee: { m: "deco", make: () => {const d=PK([20,25,30,35,40]),p3=R(1,9),p6=d>=30?R(0,4):0;const first=p6?6:3;const t=(d-first)/15+(p6?p6+0.5:0)+p3+0.5;
-  return M(`Remontée depuis ${d} m (MN90 : 15 m/min jusqu’au 1er palier, 6 m/min ensuite). La table t’indique ${p6?p6+" min à 6 m et ":""}${p3} min à 3 m. Durée totale de remontée (DTR) environ ?`,Math.round(t*2)/2,[Math.round((d/15+p3+p6)*2)/2,p3+p6,Math.round((d/6+p3+p6)*2)/2],` min`,`Fond → ${first} m : ${d-first}/15 ≈ ${N((d-first)/15,1)} min.${p6?` Palier 6 m : ${p6} min, puis 6 → 3 m : 0,5 min.`:""} Palier 3 m : ${p3} min. 3 m → surface : 0,5 min. Total ≈ ${N(t,1)} min.`,1);} },
+  return M(`Profondeur maxi ${d} m. Quelle ligne de la table MN90 lis-tu ?`,L,[MN90_DEPTHS[i-1]||L-3,MN90_DEPTHS[i+1]||L+3,d],` m`,`On prend toujours la profondeur immédiatement supérieure : ${L} m.`,0);} },
+  remontee: { m: "deco", make: () => {const T=AA.mn90;let d;do{d=R(17,41)}while(MN90_DEPTHS.includes(d));const L=T.lineFor(d),rows=T.rows(L).filter(r=>r.p[3]&&r.gps!=="*"&&r.t<=60),i=R(0,Math.min(5,rows.length-1)),r=rows[i],t=r.t-R(1,4);
+  const below=T.rowFor(MN90_DEPTHS[MN90_DEPTHS.indexOf(L)-1],r.t);
+  return M(`Plongée à ${d} m pendant ${t} min. Avec la table MN90, quelle est ta durée totale de remontée (DTR) ?`,r.dtr,[(rows[i+1]||{}).dtr||r.dtr+5,(rows[i-1]||{}).dtr||r.dtr+9,below?below.dtr:r.dtr+3],` min`,`On lit la ligne ${L} m, durée ${r.t} min (immédiatement supérieures) : DTR = ${r.dtr} min, paliers compris.`,0);} },
   consec: { m: "deco", make: () => {const d1=R(3,6)*5,d2=R(2,5)*5,t1=R(2,5)*5,t2=R(2,5)*5,i=R(5,14);return M(`1re plongée ${d1} m / ${t1} min, intervalle ${i} min, 2e plongée ${d2} m / ${t2} min. Quelle durée retiens-tu pour la table ?`,t1+t2,[t2,Math.max(t1,t2),t1+t2+i],` min`,`Intervalle < 15 min : plongée consécutive. Profondeur = ${Math.max(d1,d2)} m, durée = ${t1} + ${t2} = ${t1+t2} min.`,0);}}
   });
 })();

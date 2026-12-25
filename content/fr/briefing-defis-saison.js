@@ -2,7 +2,7 @@
    Briefing de palanquée simulé, atelier plongées successives, nouveaux cas
    du mode ordinateur, défis de la semaine, événements de saison.
    Rien ici ne reproduit de valeurs de table : les majorations de l’atelier
-   sont des valeurs d’exercice inventées. */
+   sont lues dans la table MN90 (table-mn90.js). */
 (function () {
   const C = AA.content;
 
@@ -56,7 +56,7 @@
   };
 
   /* ---------- Atelier plongées successives ---------- */
-  C.succNote = "Les majorations de cet atelier sont des valeurs d’exercice, inventées. Pour une vraie plongée, lis toujours ta table officielle ou suis ton ordinateur. Règles de la MN90 : intervalle de moins de 15 min = consécutive, de 15 min à 12 h = successive, plus de 12 h = isolée. À faire valider par ton moniteur.";
+  C.succNote = "Les valeurs de cet atelier viennent de la table MN90 affichée à l’écran. Pour une vraie plongée, lis toujours la table officielle de ton club ou suis ton ordinateur. Règles de la MN90 : intervalle de moins de 15 min = consécutive, de 15 min à 12 h = successive, plus de 12 h = isolée. À faire valider par ton moniteur.";
 
   /* ---------- Défis de la semaine (3 tirés chaque lundi) ---------- */
   C.weekly = [
@@ -116,7 +116,7 @@
     brief: { t: "Le briefing de palanquée", ic: "chat", go: "brief", goL: "Faire un briefing",
       html: `<p>Avant chaque plongée, le guide (ou le binôme en autonomie) fait un briefing. Ici, tu prépares celui d’une plongée tirée au hasard : site, conditions, palanquée.</p><p>En 3 étapes : choisir ce qu’il faut dire, le mettre dans l’ordre, puis répondre aux questions de la palanquée. À la fin, tu obtiens un briefing modèle à relire.</p>` },
     succ: { t: "L’atelier plongées successives", ic: "table", go: "succ", goL: "Ouvrir l’atelier",
-      html: `<p>Chaque cas te fait dérouler la méthode, étape par étape : type de plongée, groupe de plongée successive (GPS), azote résiduel, majoration, durée et profondeur pour lire la 2e plongée.</p><p>Les majorations sont des valeurs d’exercice : la vraie valeur se lit toujours dans ta table.</p>` },
+      html: `<p>Chaque cas te fait dérouler la méthode, étape par étape : type de plongée, groupe de plongée successive (GPS), azote résiduel, majoration, durée et profondeur pour lire la 2e plongée.</p><p>La table MN90 et ses tableaux sont affichés sous chaque question : tu lis les vraies valeurs.</p>` },
     week: { t: "Défis de la semaine et événements", ic: "trophy", go: "quests", goL: "Voir les défis",
       html: `<p>Chaque lundi, 3 nouveaux défis. Chacun rapporte 50 XP, et les 3 réussis donnent un bonus de 100 XP.</p><p>Selon la période de l’année, un événement de saison propose un objectif plus long et une récompense.</p>` },
     club: { t: "Le club : duels et classement", ic: "users", go: "club", goL: "Ouvrir le club",

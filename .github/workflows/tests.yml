@@ -21,7 +21,7 @@ jobs:
       - name: La carte du code (docs/CARTE-CODE.md) est à jour
         run: git diff --exit-code -- docs/CARTE-CODE.md || (echo "Lance python3 build.py puis commite docs/CARTE-CODE.md" && exit 1)
       - name: Tests du contenu
-        run: node tests/content.test.js
+        run: node tests/content.test.js && node tests/table-mn90.test.js
       - name: Carte du code complète
         run: node tests/carte-code.test.js
       - name: Installer le navigateur de test
