@@ -27,7 +27,7 @@ jobs:
       - name: Installer le navigateur de test
         run: npm install --no-save playwright && npx playwright install --with-deps chromium
       - name: Tests dans le navigateur
-        run: node tests/e2e.test.js
+        run: node tests/sync-fusion.test.js && node tests/synchro-appareils.test.js && node tests/e2e.test.js
       - name: Débordements et chevauchements (rapide)
         run: node tests/sweep.test.js rapide && node tests/iphone.test.js && node tests/overlap.test.js rapide && node tests/stage.test.js rapide
       - name: Contrastes des textes, tous les thèmes
