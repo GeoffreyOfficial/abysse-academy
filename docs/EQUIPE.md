@@ -25,7 +25,7 @@ Pas de framework. **Où quoi** : `js/core/` moteur · `js/ui/` éléments · `js
 | un **toast / bannière / son / vibration** | `js/core/fx.js` (`AA.fx.toast`), bannière de mise à jour `js/core/pwa.js` + `maj-android.js`, sons `js/views/ambiance-sons.js` | `design` |
 | la **voix de lecture** | `js/core/a11y.js` (speechSynthesis), réglages dans `js/views/profile.js` | `design` |
 | le **signalement** (envoi, états, 👍/👎) | `js/views/help.js` (`AA.REPORT`), `signaler-partout.js`, `retour-cours.js`, `js/core/journal-erreurs.js`, `worker/index.mjs`, `scripts/signalement.js` | `signalements` |
-| la **sauvegarde / synchro Drive** | `js/core/store.js` (schéma, migrations), `sync.js` (Drive), `js/views/backup.js` | `sauvegarde` |
+| la **sauvegarde / synchro Drive** | `js/core/store.js` (schéma, migrations, fusion), `sync.js` (Drive), `reseau.js` (en ligne ou non), `js/views/backup.js` | `sauvegarde` |
 | les **couleurs, thèmes, mise en page** | `css/tokens.css` (jetons), `contrastes.css`, `mise-en-page-adaptative.css` + suites, un fichier CSS par fonction | `design` |
 | le **build, la version, le cache web** | `build.py`, `sw.template.js`, `AA.VERSION` dans `js/core/ns.js` (ne pas bumper : Chef technique) | `android` |
 | l'**appli Android / Play** | `android/`, `scripts/prepare-www.js`, `.github/workflows/android.yml`, `store/`, `ANDROID.md` | `android` |
@@ -195,7 +195,7 @@ Dire « thème X » au Chef technique donne cette section à jour. Les chemins s
 ### Android et Play
 - Fichiers : `android/`, `capacitor.config.json`, `scripts/prepare-www.js`, `js/core/maj-android.js`, `ANDROID.md`, `store/`, `.github/workflows/android.yml`.
 - Tests : `maj-android.test.js`, `build-fresh.test.js`.
-- Pièges : `AA.native` désactive service worker et synchro Drive ; appId immuable ; bump de `AA.VERSION` = build Android ; sauvegarde Auto Backup + Drive en repli ; secrets/Play Console côté Geoffrey.
+- Pièges : `AA.native` désactive le service worker (la synchro Drive passe par `DriveAuthPlugin`) ; appId immuable ; bump de `AA.VERSION` = build Android ; sauvegarde Auto Backup + Drive en repli ; secrets/Play Console côté Geoffrey.
 
 ### Tests et CI
 - Fichiers : `tests/`, `.github/workflows/tests.yml`.
@@ -219,7 +219,11 @@ Dire « thème X » au Chef technique donne cette section à jour. Les chemins s
 
 Les plus récents en tête. Format : voir « Fin de travail d'un fil enfant ».
 
+- 2026-12-26 · 2.75.0 · Android/Play · `js/core/ns.js`, `js/views/raccourcis-nouveautes.js`, `store/whatsnew/`, `js/core/sync.js` (`st.webAt`) · numérote la synchro Drive refaite ; le jeton reçu par lien profond au démarrage (`takeWeb`) n'est accepté que si la connexion a été lancée dans l'appli depuis moins de 15 min (sinon un lien web pouvait brancher l'appli sur un autre Drive).
 - 2026-12-25 · 2.74.0 · Android/Play · `js/core/ns.js`, `js/views/raccourcis-nouveautes.js`, `store/whatsnew/` · numérote l'écran de correction refait et la table MN90 ; push de `AA.VERSION` = build Android + brouillon alpha.
+- 2026-12-26 · version : à numéroter · synchro Drive + hors ligne · `js/core/reseau.js` (nouveau), `js/core/sync.js`, `js/core/store.js` (`write`, `adopt`, `empreinte`, `merge`, `S.pAt`), `js/views/backup.js`, `DriveAuthPlugin.java` (`takeWeb`, `clearToken`, `info`), manifeste Android, `drive-android.html`, `.github/workflows/android-compile.yml` · faux « Hors ligne » : permission `ACCESS_NETWORK_STATE` absente, + vérification réelle du réseau ; « application is not registered » était affiché « pas de connexion » (« gis »).
+  Fusion : un PC neuf effaçait prénom/objectif, gardiens et notions d'un seul appareil perdus, erreurs corrigées qui revenaient ; doublons Drive réunis ; déconnecter le PC coupait le téléphone ; sur Android la synchro s'arrêtait en silence après 1 h (pastille « Reprendre » maintenant).
+  Écran : synchro en tête (plus repliée sur Android), un état à la fois, compte Google affiché, étapes « Continuer sur l'ordinateur », SHA-1 de l'appli affiché si Google la refuse · tests `tests/synchro-appareils.test.js` (téléphone + PC + faux Drive, zone `sauvegarde`) · la permission et le plugin n'arrivent qu'avec une nouvelle version Play ; à tester sur vrai téléphone.
 - 2026-12-25 · version : à numéroter · tables · `content/fr/table-mn90.js` (valeurs MN90 air + tableaux 2 et 3, lecture `AA.mn90`), `js/views/table-mn90.js` + `css/table-mn90.css` (affichage) · la table est affichée dans les questions de méthode (`gen:ligne/remontee/consec`, `q.table:"mn90"`), l’atelier successives et les boss ; `remontee` et les successives lisent les vraies valeurs (plus de majorations inventées) · issue #21 · valeurs recoupées entre deux publications (ffessm-ctr-aura.fr, jimcontent) : ne les modifie qu’avec une source, `tests/table-mn90.test.js` (zone `contenu`).
 - 2026-12-25 · à numéroter · quiz/design · `css/correction.css` (nouveau), `js/views/quiz.js`, `ambiance-sons.js`, `themes-cours.css` · écran de correction refait : verdict, explication, pourquoi faux, repères, puis actions (Revoir le cours, Noter | Signaler) ; repères repliés après une bonne réponse.
   Glossaire « De quoi parle la question ? » en une colonne (ne jamais remettre `white-space:nowrap` sur `dt` : la définition s'écrasait).

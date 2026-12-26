@@ -137,6 +137,14 @@ const TESTS = {
     await tel.evaluate(() => { __calls.length = 0; }); ok(await sync(tel) && D.data().xp === 1600 && (await tel.evaluate(() => __calls.join())).replace("silent,", "") === "web", "« Reprendre » ouvre directement le navigateur, sans refaire la fenêtre qui échoue");
     await tel.close2();
   },
+  "lien de retour du navigateur : seulement si on l'a demandé": async b => {
+    const D = new Drive(), p = await device(b, D, { native: true }); await setup(p, "Geo", 40);
+    const essai = async ago => { await p.evaluate(async ago => { AA.sync.disconnect(); if (ago != null) { const o = JSON.parse(localStorage.getItem("abysse-sync") || "{}"); o.webAt = Date.now() - ago; localStorage.setItem("abysse-sync", JSON.stringify(o)); } }, ago);
+      const c = p.context(); if (!p.lien) { p.lien = 1; await c.addInitScript(() => { window.Capacitor.Plugins.DriveAuth.takeWeb = async () => ({ accessToken: "jeton-du-lien", expiresIn: "3600" }); }); }
+      await p.reload(); await ready(p); await p.waitForTimeout(700); return p.evaluate(() => AA.sync.linked()); };
+    ok(await essai(null) === false, "jeton arrivé sans demande : refusé (sinon un lien piégé brancherait l'appli sur le Drive d'un autre)");
+    ok(await essai(60e3) === true, "demandé il y a 1 min : accepté"); ok(await essai(36e5) === false, "demandé il y a 1 h : refusé"); await p.close2();
+  },
   "règles de fusion": async b => {
     const p = await device(b, new Drive(), { w: 1280 });
     const r = await p.evaluate(() => {

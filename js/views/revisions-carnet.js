@@ -107,7 +107,8 @@
   /* On n'écrit en quittant que s'il reste une écriture différée (base de données) en attente. */
   let dirty = false; const sv = AA.store.save;
   AA.store.save = (now, quiet) => { sv(now, quiet); dirty = now !== true; };
-  const flush = () => { if (!dirty) return; dirty = false; try { sv(true, true); AA.store.snapshot().catch(() => {}); } catch (e) {} };
+  const wr = AA.store.write; AA.store.write = () => { wr(); dirty = false; };
+  const flush = () => { if (!dirty) return; dirty = false; try { wr(); AA.store.snapshot().catch(() => {}); } catch (e) {} };
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
   addEventListener("pagehide", flush);
   setInterval(() => { if (document.visibilityState === "visible" && S().profile.onboarded) AA.store.snapshot().catch(() => {}); }, 10 * 60 * 1000);

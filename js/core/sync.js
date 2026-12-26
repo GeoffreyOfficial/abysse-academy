@@ -75,15 +75,17 @@
      Revenu dans l'appli sans avoir autorisé : on arrête d'attendre au bout de 8 s au lieu de rester sur « Synchronisation… ». */
   const nativeTokenWeb = async () => {
     const DA = nativeDA(); let vis = null, tmr = 0;
+    st.webAt = Date.now(); ls.set(st);
     const abandon = new Promise((_, rej) => { vis = () => { clearTimeout(tmr); if (!document.hidden) tmr = setTimeout(() => rej(new Error("popup_closed")), 8000); }; document.addEventListener("visibilitychange", vis); });
     try {
       const r = await within(Promise.race([DA.authorizeWeb({ url: SITE + "drive-android.html?cid=" + encodeURIComponent(sy.clientId()) }), abandon]), 180e3);
       if (!r || !r.accessToken) throw new Error("vide");
       return garde(r.accessToken, Math.max(300, (+r.expiresIn || 3600) - 120) * 1000, "web");
-    } finally { clearTimeout(tmr); document.removeEventListener("visibilitychange", vis); }
+    } finally { clearTimeout(tmr); document.removeEventListener("visibilitychange", vis); delete st.webAt; ls.set(st); }
   };
-  /* Android a fermé l'appli pendant que le navigateur était ouvert : le jeton attend dans le plugin. */
-  const reprendWeb = async () => { try { const DA = nativeDA(), r = DA && DA.takeWeb && await DA.takeWeb(); if (r && r.accessToken) garde(r.accessToken, Math.max(300, (+r.expiresIn || 3600) - 120) * 1000, "web"); } catch (e) { /* ancien plugin */ } };
+  /* Android a fermé l'appli pendant que le navigateur était ouvert : le jeton attend dans le plugin.
+     Accepté seulement si l'utilisateur a lancé la connexion il y a moins de 15 min : sinon n'importe quel lien web pourrait brancher l'appli sur le Drive d'un autre. */
+  const reprendWeb = async () => { try { const DA = nativeDA(), r = DA && DA.takeWeb && await DA.takeWeb(), dt = Date.now() - (st.webAt || 0); delete st.webAt; ls.set(st); if (r && r.accessToken && dt >= 0 && dt < 15 * 60e3) garde(r.accessToken, Math.max(300, (+r.expiresIn || 3600) - 120) * 1000, "web"); } catch (e) { /* ancien plugin */ } };
   /* Identité de l'appli vue par Google (nom de paquet + empreinte SHA-1) : à recopier dans Google Cloud si Google refuse l'appli. */
   sy.appInfo = async () => { try { const DA = nativeDA(); return DA && DA.info ? await DA.info() : null; } catch (e) { return null; } };
   const nativeTokenSL = async interactive => {

@@ -414,13 +414,16 @@ module.exports = E => {
         const ab = await p.evaluate(async () => {
           const n0 = AA.native, out = {}, wait = async f => { for (let i = 0; i < 30 && !f(); i++) await new Promise(r => setTimeout(r, 100)); };
           AA.S.profile.onboarded = true;
+          const cap0 = window.Capacitor; window.Capacitor = { Plugins: { DriveAuth: {} } };
           AA.native = true; AA.router.go("backup", {}, true); await wait(() => document.querySelector("#drivebox"));
-          out.card = !!document.querySelector("#androidbk"); out.det = !!document.querySelector("#drivedet") && !document.querySelector("#drivedet").open; out.sendFile = !!document.querySelector("#sendfile");
+          out.card = !!document.querySelector("#androidbk"); out.det = !document.querySelector("#drivedet") && !!document.querySelector("#don") && !!(document.querySelector("#drive").compareDocumentPosition(document.querySelector("#androidbk")) & 4); out.sendFile = !!document.querySelector("#sendfile");
+          if (cap0) window.Capacitor = cap0; else delete window.Capacitor;
           AA.native = false; AA.router.go("home", {}, true); AA.router.go("backup", {}, true); await wait(() => document.querySelector("#drivebox"));
-          out.webCard = !!document.querySelector("#androidbk"); out.webDet = !!document.querySelector("#drivedet");
+          out.webCard = !!document.querySelector("#androidbk"); out.webDet = !document.querySelector("#don");
           AA.native = n0; return out;
         });
-        ok(ab.card && ab.det && ab.sendFile && !ab.webCard && !ab.webDet, "Sauvegarde : sur Android, carte « Sauvegarde intégrée » + Drive replié ; sur le site, Drive seul comme avant");
+        /* 2.75 : la synchro n'est plus repliée sur Android (c'est la seule voie vers l'ordinateur). */
+        ok(ab.card && ab.det && ab.sendFile && !ab.webCard && !ab.webDet, "Sauvegarde : sur Android, synchro Drive visible en premier + « Sauvegarde intégrée » ; sur le site, Drive seul");
         const man = fs.readFileSync(path.join(ROOT, "android/app/src/main/AndroidManifest.xml"), "utf8"), dxr = fs.readFileSync(path.join(ROOT, "android/app/src/main/res/xml/data_extraction_rules.xml"), "utf8");
         ok(/allowBackup="true"/.test(man) && /dataExtractionRules="@xml\/data_extraction_rules"/.test(man) && /fullBackupContent="@xml\/backup_rules"/.test(man) && /<cloud-backup>[\s\S]*include domain="root" path="app_webview"/.test(dxr), "Android : Auto Backup activé, règles incluant la WebView (progression)");
         /* 2.46.1 : autorisation Drive directe (plugin DriveAuth) : jeton obtenu sans connexion Credential Manager ; un échec garde les deux erreurs. */

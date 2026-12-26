@@ -460,6 +460,7 @@ Lancer par zone : `npm run test:zone -- <zone>` (voir `docs/EQUIPE.md`). Suite c
 | `store-screenshots.js` | Fabrique les captures d'écran de la fiche Google Play, en français et en anglais. |
 | `test-zone.js` | Lance les tests utiles pour une zone de travail (au lieu de la suite complète). |
 | `verifier-docs.js` | Contrôle « la doc suit le code » : tout commit qui touche js/, css/, content/, locales/, worker/ ou un workflow doit… |
+| `android-compile.yml` | Vérifie que le code Java de l'appli Android compile et que le manifeste final a les bonnes permissions, |
 | `android.yml` | Appli Android (Google Play) : construit le bundle .aab signé et, si la clé de service |
 | `deploy-worker.yml` | Déploie le Worker des signalements (worker/) sur Cloudflare. |
 | `docs.yml` | La documentation suit le code : chaque commit qui touche js/css/content/locales met à jour docs/EQUIPE.md (Journal) |

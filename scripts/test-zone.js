@@ -19,7 +19,7 @@ const ZONES = {
   aventures:     { quoi: "aventures, boss, mer en coupe, scénarios", cmd: [E("Boss", "Combats", "Aventures", "Mise en scène", "Parties"), T("stage.test.js") + " rapide", T("overlap.test.js") + " rapide", T("secours-intervenir.test.js")] },
   apnee:         { quoi: "discipline apnée (contenu, outils, avatar)", cmd: [T("i18n.test.js"), T("i18n-content.test.js"), E("Premier lancement", "Mon parcours"), T("stage.test.js") + " rapide"] },
   signalements:  { quoi: "signalements, 👍/👎, journal d'erreurs, Worker", cmd: [T("signalement.test.js"), T("signalement-nav.test.js"), T("signalements-suivi.test.js"), T("signalements-worker.test.mjs"), T("retour-cours.test.js"), T("signalements-retour.test.js"), T("signalements-file.test.js")] },
-  sauvegarde:    { quoi: "sauvegarde, synchro Drive, hors ligne, mise à jour", cmd: [T("sync-fusion.test.js"), E("Sauvegarde", "Hors ligne"), T("maj-android.test.js")] },
+  sauvegarde:    { quoi: "sauvegarde, synchro Drive, hors ligne, mise à jour", cmd: [T("sync-fusion.test.js"), T("synchro-appareils.test.js"), E("Sauvegarde", "Hors ligne", "Briefing"), T("maj-android.test.js")] },
   android:       { quoi: "build et appli Android (le détail est dans ANDROID.md)", cmd: [T("build-fresh.test.js"), T("maj-android.test.js")] },
   outils:        { quoi: "simulateur, calculatrice, calculs", cmd: [E("simulateur", "Calculatrice", "Bouton retour"), T("scenarios.test.js")] },
 };

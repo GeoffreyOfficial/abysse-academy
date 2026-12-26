@@ -79,6 +79,7 @@ async function run(b, name, cfg, fn) {
   const man = fs.readFileSync(path.join(ROOT, "android/app/src/main/AndroidManifest.xml"), "utf8");
   console.log("• Manifeste Android");
   check(/AD_ID"[^>]*tools:node="remove"/.test(man), "AD_ID retirée");
-  check((man.match(/<uses-permission /g) || []).length === 2, "aucune autre permission ajoutée (INTERNET + retrait AD_ID)");
+  check((man.match(/<uses-permission /g) || []).length === 3, "aucune autre permission ajoutée (INTERNET, état du réseau + retrait AD_ID)");
+  check(/android\.permission\.ACCESS_NETWORK_STATE/.test(man), "état du réseau lisible (sans elle, l'appli affichait « Hors ligne » à tort)");
   console.log(ko ? `\n${ko} échec(s).` : "\nTout est vert."); process.exit(ko ? 1 : 0);
 })();
