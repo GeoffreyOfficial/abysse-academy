@@ -86,14 +86,16 @@
   AA.net = { last: 0 };
   const inArt = () => !!(window.claude && window.claude.use);
   AA.netSheet = async () => {
-    const on = await AA.reseau.verifie(), sw = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
-    let cached = false; try { cached = !!(window.caches && (await caches.keys()).some(k => /abysse/i.test(k))); } catch (e) {}
+    const on = await AA.reseau.verifie();
+    /* Appli Android et fichier téléchargé : tout est déjà sur l'appareil (pas de service worker ni de cache à attendre). Site : prêt quand le service worker a tout copié. */
+    let pret = !!(AA.native || location.protocol === "file:" || (navigator.serviceWorker && navigator.serviceWorker.controller));
+    if (!pret) try { pret = !!(window.caches && await caches.match("index.html", { ignoreSearch: true })); } catch (e) {}
     let snaps = []; try { snaps = await AA.store.snapshots(); } catch (e) {}
     const when = S().savedAt ? new Date(S().savedAt).toLocaleTimeString(AA.i18n.locale, { hour: "2-digit", minute: "2-digit" }) : "—";
     const row = (ok, title, sub) => `<div class="net-row ${ok ? "ok" : "warn"}">${AA.icon(ok ? "check" : "info")}<div><b>${title}</b><span class="small muted">${sub}</span></div></div>`;
     const close = ui.sheet(`<div class="help-sheet stack"><div class="help-ic">${AA.icon(on ? "shield" : "offline")}</div><h3>${t(on ? "net.onT" : "net.offT")}</h3>
       ${row(true, t("net.saveT", { h: when }), t("net.saveS"))}
-      ${inArt() ? row(false, t("net.artT"), t("net.artS")) : row(sw || cached, t(sw || cached ? "net.offOkT" : "net.offNoT"), t(sw || cached ? "net.offOkS" : "net.offNoS"))}
+      ${inArt() ? row(false, t("net.artT"), t("net.artS")) : row(pret, t(pret ? "net.offOkT" : "net.offNoT"), t(!pret ? "net.offNoS" : AA.native ? "net.offAppS" : "net.offOkS"))}
       ${row(snaps.length > 0, t("net.snapT", { n: snaps.length }), snaps[0] ? t("net.snapS", { d: u.fmtDate ? u.fmtDate(snaps[0].date) : snaps[0].date }) : t("net.snapNone"))}
       ${row(!!(S().profile.driveAt || (AA.sync && AA.sync.linked && AA.sync.linked())), t("net.driveT"), t("net.driveS"))}
       <button class="btn block" id="snapnow">${AA.icon("save")} ${t("net.snapNow")}</button><a class="btn ghost block" href="#/backup">${t("net.more")}</a></div>`, t("net.title"));

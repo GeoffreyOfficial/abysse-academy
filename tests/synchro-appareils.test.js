@@ -147,6 +147,15 @@ const TESTS = {
     ok(await p.waitForFunction(() => !document.getElementById("netbar") && AA.sync.status().last && !AA.sync.status().err, null, { timeout: 9000 }).then(() => 1, () => 0), "réseau revenu : bandeau retiré, synchro faite toute seule");
     ok(!p.errs.length, "aucune erreur JavaScript " + p.errs.join()); await p.close2();
   },
+  "panneau réseau : jamais « hors ligne » quand on est connecté": async b => {
+    const feuille = async p => { await p.evaluate(() => AA.netSheet()); await p.waitForSelector(".net-row"); return p.textContent(".help-sheet"); };
+    const tel = await device(b, new Drive(), { native: true }); await setup(tel, "Geo", 100); const a = await feuille(tel);
+    ok(/En ligne/.test(a) && /Mode sans réseau : prêt/.test(a) && !/hors ligne|pas encore prêt/i.test(a), "appli Android : prête sans réseau, aucun « hors ligne »");
+    const pc = await device(b, new Drive(), { w: 1280 }); await setup(pc, "Geo", 100); const c = await feuille(pc);
+    ok(/Mode sans réseau : pas encore prêt/.test(c) && !/hors ligne/i.test(c), "site sans cache : « mode sans réseau pas encore prêt », pas « hors ligne »");
+    await pc.evaluate(async () => { AA.ui.sheet("<i></i>")(); const x = await caches.open("abysse-academy-test"); await x.put("index.html", new Response("ok")); }); const d = await feuille(pc);
+    ok(/Mode sans réseau : prêt/.test(d), "site avec l'appli en cache : prêt"); await tel.close2(); await pc.close2();
+  },
   "téléphone vers PC neuf, puis retour": async b => {
     const D = new Drive(), tel = await device(b, D, { native: true }); await setup(tel, "Geoffrey", 5000, "e2"); await sync(tel);
     const pc = await device(b, D, { w: 1280 }); await pc.waitForTimeout(50); await sync(pc); const a = await S(pc);
