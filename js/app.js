@@ -39,8 +39,8 @@
     AA.pwa.init();
     AA.maj && AA.maj.init();
     /* Indicateur hors ligne discret. */
-    const net = () => document.documentElement.classList.toggle("offline", !navigator.onLine);
-    addEventListener("online", net); addEventListener("offline", net); net();
+    const net = () => document.documentElement.classList.toggle("offline", !AA.reseau.on());
+    AA.reseau.ecoute(net); net();
     document.documentElement.classList.add("ready");
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

@@ -1,0 +1,37 @@
+# Vérifie que le code Java de l'appli Android compile et que le manifeste final a les bonnes permissions,
+# sans construire de version ni rien envoyer sur Google Play (ça, c'est android.yml).
+name: Android (compilation)
+on:
+  push:
+    paths: ["android/**", "capacitor.config.json", "package-lock.json", ".github/workflows/android-compile.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: android-compile-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Accepter les licences du SDK Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - run: npm ci
+      - run: npm run android:sync
+      - name: Compiler
+        run: cd android && ./gradlew :app:compileReleaseJavaWithJavac :app:processReleaseManifest
+      - name: Vérifier les permissions du manifeste final
+        run: |
+          M=$(find android/app/build/intermediates -path '*merged_manifest*/release*' -name AndroidManifest.xml | head -1)
+          grep -o 'uses-permission[^>]*' "$M"
+          grep -q 'android.permission.ACCESS_NETWORK_STATE' "$M" || { echo "ACCESS_NETWORK_STATE absente : l'appli afficherait « Hors ligne » à tort."; exit 1; }
+          if grep -qE 'AD_ID|ACCESS_ADSERVICES|com\.facebook' "$M"; then echo "Publicité ou SDK Facebook présents !"; exit 1; fi

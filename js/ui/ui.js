@@ -32,7 +32,7 @@
     top.innerHTML = `<a class="brand" href="#/home" aria-label="${t("app.name")}">${AA.logo()}<b>Abysse<span>Academy</span></b></a>
       <span class="grow"></span>
       ${dx != null && dx >= 0 ? `<button class="pill cd" data-hud="countdown" title="${t("hud.exam")}" aria-label="${t("hud.exam")} : J−${dx}">${AA.icon("calendar")}J−${dx}</button>` : ""}
-      <button class="pill net ${navigator.onLine ? "" : "off"}" data-hud="net" title="${t("net.title")}" aria-label="${t("net.title")}">${AA.icon(navigator.onLine ? "shield" : "offline")}</button>
+      <button class="pill net ${AA.reseau.on() ? "" : "off"}" data-hud="net" title="${t("net.title")}" aria-label="${t("net.title")}">${AA.icon(AA.reseau.on() ? "shield" : "offline")}</button>
       <button class="pill fire" data-hud="streak" title="${t("hud.streak")}" aria-label="${t("hud.streak")} : ${st}">${AA.icon("flame")}${st}</button>
       <button class="pill xp" data-hud="xp" title="${t("hud.level", { l: lv.l })}" aria-label="${S.xp} XP · ${t("hud.level", { l: lv.l })}">${AA.icon("bolt")}${S.xp}</button>
       <a class="iconbtn" href="#/search" aria-label="${t("search.title")}">${AA.icon("search")}</a>

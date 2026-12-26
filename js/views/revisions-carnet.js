@@ -86,7 +86,7 @@
   AA.net = { last: 0 };
   const inArt = () => !!(window.claude && window.claude.use);
   AA.netSheet = async () => {
-    const on = navigator.onLine, sw = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+    const on = await AA.reseau.verifie(), sw = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
     let cached = false; try { cached = !!(window.caches && (await caches.keys()).some(k => /abysse/i.test(k))); } catch (e) {}
     let snaps = []; try { snaps = await AA.store.snapshots(); } catch (e) {}
     const when = S().savedAt ? new Date(S().savedAt).toLocaleTimeString(AA.i18n.locale, { hour: "2-digit", minute: "2-digit" }) : "—";
@@ -100,9 +100,8 @@
     const b = document.getElementById("snapnow"); if (b) b.onclick = async () => { AA.store.save(true); await AA.store.snapshot("manuel"); fx.toast(t("net.snapDoneT"), t("net.snapDoneS"), "save"); close(); };
   };
   const hs = AA.hudSheet; AA.hudSheet = k => (k === "net" ? AA.netSheet() : hs(k));
-  const setNet = () => { const p = document.querySelector(".pill.net"); if (p) { p.innerHTML = AA.icon(navigator.onLine ? "shield" : "offline"); p.classList.toggle("off", !navigator.onLine); } };
-  addEventListener("offline", () => { setNet(); fx.toast(t("net.offT"), t("net.offToast"), "offline"); });
-  addEventListener("online", () => { setNet(); fx.toast(t("net.onT"), t("net.onToast"), "shield"); });
+  const setNet = () => { const p = document.querySelector(".pill.net"); if (p) { p.innerHTML = AA.icon(AA.reseau.on() ? "shield" : "offline"); p.classList.toggle("off", !AA.reseau.on()); } };
+  AA.reseau.ecoute(on => { setNet(); if (on) fx.toast(t("net.onT"), t("net.onToast"), "shield"); else fx.toast(t("net.offT"), t("net.offToast"), "offline"); });
   /* Sauvegarde automatique : à chaque réponse (déjà), et en quittant ou en cachant l'appli,
      avec une copie de secours du jour mise à jour. */
   /* On n'écrit en quittant que s'il reste une écriture différée (base de données) en attente. */
