@@ -18,7 +18,7 @@
     clearTimeout(timer); if (!v) timer = setTimeout(R.verifie, ESPACE);
     if (v === etat) return; etat = v; suivi.forEach(f => { try { f(v); } catch (e) { /* un écran ne bloque pas les autres */ } });
   };
-  R.on = () => etat;
+  R.on = () => AA.native ? etat : dit(); /* site : toujours la valeur du moment */
   R.ecoute = f => suivi.push(f);
   R.verifie = () => {
     if (!AA.native || dit()) { pose(dit()); return Promise.resolve(etat); }

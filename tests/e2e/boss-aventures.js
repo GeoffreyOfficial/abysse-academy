@@ -414,8 +414,10 @@ module.exports = E => {
         const ab = await p.evaluate(async () => {
           const n0 = AA.native, out = {}, wait = async f => { for (let i = 0; i < 30 && !f(); i++) await new Promise(r => setTimeout(r, 100)); };
           AA.S.profile.onboarded = true;
+          const cap0 = window.Capacitor; window.Capacitor = { Plugins: { DriveAuth: {} } };
           AA.native = true; AA.router.go("backup", {}, true); await wait(() => document.querySelector("#drivebox"));
           out.card = !!document.querySelector("#androidbk"); out.det = !document.querySelector("#drivedet") && !!document.querySelector("#don") && !!(document.querySelector("#drive").compareDocumentPosition(document.querySelector("#androidbk")) & 4); out.sendFile = !!document.querySelector("#sendfile");
+          if (cap0) window.Capacitor = cap0; else delete window.Capacitor;
           AA.native = false; AA.router.go("home", {}, true); AA.router.go("backup", {}, true); await wait(() => document.querySelector("#drivebox"));
           out.webCard = !!document.querySelector("#androidbk"); out.webDet = !document.querySelector("#don");
           AA.native = n0; return out;
