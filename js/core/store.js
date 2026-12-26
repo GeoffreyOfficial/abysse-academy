@@ -132,18 +132,21 @@
   };
 
   /* Copies de secours automatiques : une par jour, les 5 dernières, dans IndexedDB. */
-  store.snapshot = async name => {
-    if (!AA.S.xp) return;
-    const key = "snap-" + (name ? name + "-" : "") + u.today(), list = (await DB.get("snaps")) || [];
+  /* etat : autre chose que l'état de l'appareil (ex. la copie du Drive avant de l'écraser). */
+  store.snapshot = async (name, etat) => {
+    const src = etat || AA.S; if (!src.xp) return;
+    /* « force » / « drive » (remplacement voulu) : l'heure est dans la clé, deux remplacements le même jour gardent deux copies. */
+    const h = /^(force|drive)$/.test(name || "") ? new Date().toTimeString().slice(0, 8).replace(/:/g, "") + "-" : "";
+    const key = "snap-" + (name ? name + "-" : "") + h + u.today(), list = (await DB.get("snaps")) || [];
     /* « sync » : copie faite juste avant de fusionner avec le Drive ; une seule par jour, la toute première (l'état d'avant). */
     if (name === "sync" && list.includes(key)) return;
-    DB.put(key, u.clone(AA.S));
+    DB.put(key, u.clone(src));
     if (!list.includes(key)) {
       list.push(key);
-      /* 5 copies quotidiennes + 4 copies nommées (avant réinitialisation / avant synchro) : les unes n'effacent pas les autres. */
-      const date = k => k.slice(-10), named = k => !/^snap-\d/.test(k);
+      /* 5 copies quotidiennes + 6 copies nommées (avant réinitialisation / avant synchro) : les unes n'effacent pas les autres. */
+      const date = k => k.slice(-10) + ((k.match(/-(\d{6})-/) || [])[1] || ""), named = k => !/^snap-\d/.test(k);
       const trim = (isNamed, max) => { const g = list.filter(k => named(k) === isNamed).sort((a, b) => (date(a) < date(b) ? -1 : date(a) > date(b) ? 1 : 0)); while (g.length > max) { const k = g.shift(); DB.del(k); list.splice(list.indexOf(k), 1); } };
-      trim(false, 5); trim(true, 4);
+      trim(false, 5); trim(true, 6);
       list.sort(); DB.put("snaps", list);
     }
   };
@@ -152,12 +155,18 @@
     for (const k of list.slice().sort((a, b) => (a.slice(-10) < b.slice(-10) ? -1 : a.slice(-10) > b.slice(-10) ? 1 : 0)).reverse()) { const v = await DB.get(k); if (valid(v)) out.push({ key: k, date: k.slice(-10), reset: /^snap-reset-/.test(k), kind: (k.match(/^snap-([a-z]+)-/) || [])[1] || "", xp: v.xp, savedAt: v.savedAt }); }
     return out;
   };
-  store.restoreSnapshot = async key => { const v = await DB.get(key); if (!valid(v)) return false; try { await store.snapshot("restore"); } catch (e) {} AA.S = migrate(v); AA.S.profile.onboarded = true; store.save(true); return true; };
+  /* Remplacement voulu : cette copie l'emporte sur toutes les autres (Drive, autres appareils, ancienne sauvegarde Android restaurée),
+     par le même marqueur que la réinitialisation. min : marqueur à dépasser (copie du Drive, horloge en avance). */
+  store.impose = min => { AA.S.resetAt = Math.max(Date.now(), (AA.S.resetAt || 0) + 1, (min || 0) + 1); AA.S.resetBy = "force"; };
+  /* Une copie remise à la main n'est pas battue par le marqueur d'une réinitialisation déjà vue ici. */
+  const garde = (o, avant) => { if ((avant.resetAt || 0) > (o.resetAt || 0)) { o.resetAt = avant.resetAt; if (avant.resetBy) o.resetBy = avant.resetBy; else delete o.resetBy; } return o; };
+  /* impose : revenir VRAIMENT à cette copie, Drive compris ; sinon elle sera réunie avec le Drive à la prochaine synchro. */
+  store.restoreSnapshot = async (key, impose) => { const v = await DB.get(key); if (!valid(v)) return false; try { await store.snapshot("restore"); } catch (e) {} AA.S = garde(migrate(v), AA.S); AA.S.profile.onboarded = true; if (impose) store.impose(); store.save(true); return true; };
 
   let t = null;
   /* Réglages choisis par la personne : S.pAt = date du dernier changement, pour que la fusion garde les derniers choisis. */
   const PREFS = ["name", "goal", "dailyGoal", "theme", "examDate", "level", "dives", "sound", "haptics", "textSize", "cvd", "voiceRate", "gestures", "motion", "scene", "uiMode", "avatar", "autoRead"];
-  const prefs = o => JSON.stringify(PREFS.map(k => o.profile[k]));
+  const prefs = o => JSON.stringify([PREFS.map(k => o.profile[k]), o.path || {}]);
   let vuS = null, vuP = "";
   const suitPrefs = () => { const p = prefs(AA.S); if (vuS === AA.S && vuP !== p) AA.S.pAt = Date.now(); vuS = AA.S; vuP = p; };
   /* Écrit l'état tel quel, sans le dater (démarrage, fin de synchro). */
@@ -188,18 +197,18 @@
   store.reset = async (mark) => {
     const keep = AA.S.profile;
     try { await store.snapshot("reset"); } catch (e) {}
-    AA.S = FRESH();
+    const vieux = AA.S.resetAt || 0; AA.S = FRESH();
     AA.S.profile = Object.assign(FRESH().profile, { theme: keep.theme, lang: keep.lang, textSize: keep.textSize, cvd: keep.cvd });
     /* 2.2 : « tout recommencer, Drive compris » : ce marqueur gagne sur toute copie plus ancienne. */
-    if (mark) AA.S.resetAt = Date.now();
+    if (mark) AA.S.resetAt = Math.max(Date.now(), vieux + 1);
     store.save(true);
   };
   store.exportText = () => JSON.stringify(Object.assign({ app: "abysse-academy", version: AA.VERSION }, AA.S));
   store.parse = txt => { let o; try { o = typeof txt === "string" ? JSON.parse(txt) : txt; } catch (e) { return null; } return valid(o) ? migrate(o) : null; };
   /* mode : "replace" (remplace tout) ou "merge" (garde le meilleur des deux). */
-  store.importText = (txt, mode) => {
+  store.importText = (txt, mode, impose) => {
     const o = store.parse(txt); if (!o) return false;
-    AA.S = mode === "merge" ? store.merge(AA.S, o) : o; AA.S.profile.onboarded = true; store.save(true);
+    AA.S = mode === "merge" ? store.reunit(AA.S, o) : garde(o, AA.S); AA.S.profile.onboarded = true; if (impose) store.impose(); store.save(true);
     return true;
   };
 
@@ -232,7 +241,6 @@
     byKey("certs", (x, y) => (x < y ? x : y));
     byKey("placed", (x, y) => (x > y ? x : y));
     byKey("placeDone", (x, y) => ((y.pct || 0) >= (x.pct || 0) ? y : x));
-    byKey("path", (x, y) => y);
     byKey("qsrs", (x, y) => ((y.t || 0) >= (x.t || 0) ? y : x));
     byKey("instr", (x, y) => ((y.t || 0) >= (x.t || 0) ? y : x));
     byKey("legend", (x, y) => ({ d: (x.d || "9") < (y.d || "9") ? x.d : y.d, n: max(x.n, y.n) }));
@@ -255,11 +263,15 @@
     const ua = (o.univers || {}).actifs || ["bouteille"], ub = (n.univers || {}).actifs || ["bouteille"];
     /* Réglages : ceux qui ont été choisis en dernier (pAt), pas ceux de l'appareil ouvert en dernier. */
     const [q, p] = onb(o) === onb(n) && (o.pAt || 0) > (n.pAt || 0) ? [n, o] : [o, n], pq = q.profile || {}, pp = p.profile || {};
+    r.path = Object.assign({}, q.path || {}, p.path || {}); /* à apprendre / réviser / passé : un choix, comme les réglages */
     r.univers = { actifs: Array.from(new Set(ua.concat(ub))), courant: (p.univers || {}).courant || "bouteille" };
     r.profile = Object.assign({}, pq, pp, { onboarded: onb(o) || onb(n), backupAt: (pq.backupAt || "") > (pp.backupAt || "") ? pq.backupAt : pp.backupAt || "", lvs: Object.assign({}, pq.lvs || {}, pp.lvs || {}) });
     r.pAt = max(o.pAt, n.pAt); r.savedAt = max(o.savedAt, n.savedAt);
     return migrate(r);
   };
+
+  /* Réunion demandée par la personne : même si une seule des deux copies a connu une réinitialisation, on réunit. */
+  store.reunit = (a, b) => { const x = (a.resetAt || 0) >= (b.resetAt || 0) ? a : b, m = { resetAt: x.resetAt || 0, resetBy: x.resetBy }; return store.merge(Object.assign({}, a, m), Object.assign({}, b, m)); };
 
   /* Code de transfert : JSON compressé (deflate) puis base64 URL. Préfixe AA3.
      Les anciens codes (base64 simple) restent acceptés. */

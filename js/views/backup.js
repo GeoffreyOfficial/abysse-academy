@@ -4,6 +4,7 @@
    2. Synchronisation Google Drive (js/core/sync.js) entre téléphone et PC : carte en
       tête d'écran, un seul état à la fois (à relier, à jour, en attente, en pause, hors
       ligne, erreur), les étapes pour l'autre appareil et le compte Google utilisé.
+      « Remplacer au lieu de réunir » : écraser le Drive ou cet appareil, après comparaison.
    3. Transfert sans compte : fichier ou lien/code à ouvrir sur l'autre appareil.
    4. Copies de secours quotidiennes (5 derniers jours).
    À l'import, on propose FUSIONNER (le meilleur des deux) ou REMPLACER.
@@ -31,11 +32,41 @@
       <div class="tbl"><table><tr><th></th><th>${t("bk.here")}</th><th>${t("bk.there")}</th></tr>
         ${row("XP", a.xp, b.xp)}${row(t("bk.themes"), a.themes, b.themes)}${row(t("bk.answers"), a.answers, b.answers)}${row(t("bk.saved"), a.saved ? a.saved.toLocaleString(AA.i18n.locale) : "—", b.saved ? b.saved.toLocaleString(AA.i18n.locale) : "—")}</table></div>
       <button class="btn block" id="imerge">${AA.icon("transfer")} ${t("bk.merge")}</button><p class="xs muted" style="margin:-6px 0 0">${t("bk.mergeS")}</p>
-      <button class="btn ghost block" id="ireplace">${t("bk.replace")}</button></div>`, t("bk.importT"));
-    const done = async mode => { try { await st.snapshot("import"); } catch (e) {} AA.S = mode === "merge" ? st.merge(AA.S, o) : o; AA.S.profile.onboarded = true; st.save(true); AA.ui.applyTheme(); AA.a11y.apply(); AA.game.checkBadges(); close(); fx.sfx.up(); msg && msg(t("set.restored", { xp: AA.S.xp })); AA.router.refresh(); };
+      <button class="btn ghost block" id="ireplace">${t("bk.replace")}</button>${AA.sync.linked() ? `<p class="xs muted" style="margin:-6px 0 0">${t("bk.imposeS")}</p>` : ""}</div>`, t("bk.importT"));
+    const done = async mode => { try { await st.snapshot("import"); } catch (e) {} st.importText(o, mode, mode === "replace" && AA.sync.linked()); AA.ui.applyTheme(); AA.a11y.apply(); AA.game.checkBadges(); close(); fx.sfx.up(); msg && msg(t("set.restored", { xp: AA.S.xp })); AA.router.refresh(); };
     u.$("#imerge").onclick = () => done("merge"); u.$("#ireplace").onclick = () => done("replace");
   }
-  AA.backup = { askImport };
+
+  /* ---------- Remplacer au lieu de réunir ---------- */
+  const tableau = l => { const row = (k, f) => `<tr><td>${k}</td><td class="mono">${f(l.ici)}</td><td class="mono">${l.drive ? f(l.drive) : "—"}</td></tr>`;
+    return `<div class="tbl"><table><tr><th></th><th>${t("bk.colHere")}</th><th>${t("bk.colDrive")}</th></tr>${row(t("bk.colName"), x => u.esc(x.name || "—"))}${row("XP", x => x.xp)}${row(t("bk.themes"), x => x.themes)}${row(t("bk.answers"), x => x.answers)}${row(t("bk.saved"), x => (x.saved ? x.saved.toLocaleString(AA.i18n.locale, { dateStyle: "short", timeStyle: "short" }) : "—"))}</table></div>`; };
+  const redraw = () => { if (AA.router.name === "backup" && AA.backup.redraw) AA.backup.redraw(); };
+  const applique = async (mode, close, b) => {
+    if (b) { b.disabled = true; b.textContent = t("bk.syncing"); }
+    const ok = await AA.sync.remplace(mode); close();
+    if (ok) { AA.ui.applyTheme(); AA.a11y.apply(); AA.game.checkBadges(); fx.sfx.up(); AA.router.refresh(); }
+    fx.toast(t(ok ? { envoyer: "bk.sentOk", recevoir: "bk.gotOk", fusion: "sy.synced" }[mode] : "bk.driveErr"), t(ok ? "bk.syncOk" : "bk.koS", { xp: AA.S.xp }), ok ? "check" : "info", null, ok ? "success" : "error"); redraw();
+  };
+  /* Un sens : on relit le Drive, on montre les deux copies côte à côte, puis on demande confirmation. */
+  const remplacer = async mode => {
+    const env = mode === "envoyer"; AA.sync.errClear();
+    if (!await AA.sync.now(true, "lire")) { redraw(); return; }
+    const l = AA.sync.lu, vide = !l.drive && !l.illisible; redraw();
+    if (!env && !l.drive) { fx.toast(t("bk.driveEmptyT"), t(vide ? "bk.driveEmptyS" : "bk.err_format"), "info"); return; }
+    const close = ui.sheet(`<div class="stack" id="remplace"><h3>${t(env ? "bk.sendQ" : "bk.getQ")}</h3>${tableau(l)}
+      <p class="small" style="margin:0">${t(env ? "bk.sendWarn" : "bk.getWarn")}</p><p class="xs muted" style="margin:0">${t(env ? "bk.sendKeep" : "bk.getKeep")}</p>
+      <button class="btn accent block" id="rok">${t(env ? "bk.sendYes" : "bk.getYes")}</button><button class="btn ghost block" data-no>${t("common.cancel")}</button></div>`, t(env ? "bk.sendQ" : "bk.getQ"));
+    u.$("#rok").onclick = e => applique(mode, close, e.currentTarget);
+  };
+  /* Deux progressions qui ne vont peut-être pas ensemble (autre compte, autre prénom, réinitialisation) : la personne décide, rien n'a encore été écrit. */
+  const choisir = () => {
+    const l = AA.sync.lu; if (!l || !l.drive) return;
+    const close = ui.sheet(`<div class="stack" id="choix"><h3>${t("bk.choixT")}</h3><p class="small" style="margin:0">${t("bk.choixS")}</p>${l.email ? `<p class="xs muted" style="margin:0;overflow-wrap:anywhere">${t("bk.account", { m: u.esc(l.email) })}</p>` : ""}${tableau(l)}
+      <button class="btn block" data-mode="fusion">${AA.icon("transfer")} ${t("bk.choixBoth")}</button><button class="btn ghost block" data-mode="recevoir">${t("bk.choixDrive")}</button><button class="btn ghost block" data-mode="envoyer">${t("bk.choixHere")}</button>
+      <p class="xs muted" style="margin:0">${t("bk.choixKeep")}</p></div>`, t("bk.choixT"));
+    u.$$("#choix [data-mode]").forEach(b => (b.onclick = () => { u.$$("#choix [data-mode]").forEach(x => (x.disabled = true)); applique(b.dataset.mode, close, b); }));
+  };
+  AA.backup = { askImport, choisir, remplacer };
 
   AA.view("backup", {
     tab: "profile", depth: 4,
@@ -48,7 +79,7 @@
         <section class="card" style="margin-top:var(--sp-4)"><div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal ok">${AA.icon("save")}</span><div class="grow"><h3>${t("bk.autoT")}</h3><p class="small muted" style="margin:2px 0 0">${t("bk.autoS", { when: ago(S.savedAt) })}</p></div></div>
           <p class="xs muted" id="persist"></p>
           ${AA.native ? `<details id="androidbk"><summary class="small"><b>${t("bk.andT")}</b></summary><p class="small muted">${t("bk.andS")}</p>
-          <ul class="small" style="margin:var(--sp-3) 0 0;padding-left:1.2em"><li>${t("bk.and1")}</li><li>${t("bk.and2")}</li><li>${t("bk.and3")}</li></ul>
+          <ul class="small" style="margin:var(--sp-3) 0 0;padding-left:1.2em"><li>${t("bk.and1")}</li><li>${t("bk.and2")}</li><li>${t("bk.and3")}</li><li>${t("bk.and4")}</li></ul>
           <p class="xs muted" style="margin-bottom:0">${t("bk.andLimit")}</p></details>` : ""}</section>
 
         <section class="card" style="margin-top:var(--sp-4)"><h3>${t("bk.sendT")}</h3><p class="small muted">${t("bk.sendS")}</p>
@@ -70,15 +101,18 @@
       /* Google Drive */
       /* Erreur Drive visible juste sous le bouton, avec son code (2.43.1) : liée ou non, plus jamais silencieuse. */
       const errBlock = s => { if (!s.err) return ""; const k = AA.sync.errKind();
-        return `<div class="callout trap" id="driveerr" role="alert"><span class="eyebrow">${t(k === "network" ? "bk.errNetT" : "bk.errT")}</span>${t({ cancel: "bk.err_cancel", timeout: "bk.err_timeout", network: "bk.err_network", config: "bk.err_config", format: "bk.err_format", scope: "bk.err_scope", blocked: "bk.err_blocked", quota: "bk.err_quota" }[k] || "bk.err_other")}
+        return `<div class="callout trap" id="driveerr" role="alert"><span class="eyebrow">${t(k === "network" ? "bk.errNetT" : "bk.errT")}</span>${t({ cancel: "bk.err_cancel", timeout: "bk.err_timeout", network: "bk.err_network", config: "bk.err_config", format: "bk.err_format", scope: "bk.err_scope", blocked: "bk.err_blocked", quota: "bk.err_quota", vide: "bk.driveEmptyS" }[k] || "bk.err_other")}
           ${s.native && (k === "config" || k === "cancel") ? `<div id="appinfo"></div>` : ""}<details class="xs"><summary class="muted">${t("bk.errCode")}</summary><code style="overflow-wrap:anywhere">${u.esc(s.err)}</code></details></div>`; };
       /* Un seul état affiché, du plus gênant au plus normal. */
-      const state = s => s.busy ? ["", "refresh", "bk.syncing"] : !AA.reseau.on() ? ["warn", "offline", "bk.stOff"] : s.err ? ["warn", "info", "bk.driveErr"] : s.stale ? ["warn", "info", "bk.driveStale"] : s.dirty ? ["", "refresh", "bk.stWait"] : ["ok", "check", "bk.driveOn"];
+      const state = s => s.busy ? ["", "refresh", "bk.syncing"] : !AA.reseau.on() ? ["warn", "offline", "bk.stOff"] : s.err ? ["warn", "info", "bk.driveErr"] : s.choix ? ["warn", "info", "bk.stChoix"] : s.stale ? ["warn", "info", "bk.driveStale"] : s.dirty ? ["", "refresh", "bk.stWait"] : ["ok", "check", "bk.driveOn"];
       /* L'autre appareil : trois étapes, avec l'adresse à s'envoyer et le compte à choisir. */
       const site = "https://geoffreyofficial.github.io/abysse-academy/";
       const other = s => `<details class="syn-other" id="other" ${s.last && Date.now() - s.last < 6e5 ? "open" : ""}><summary><b>${t(s.native ? "bk.otherPcT" : "bk.otherT")}</b></summary>
         <ol class="small"><li>${t(s.native ? "bk.otherPc1" : "bk.other1")} <a href="${site}" target="_blank" rel="noopener" style="overflow-wrap:anywhere">${site.replace("https://", "")}</a></li><li>${t("bk.other2")}</li><li>${s.email ? t("bk.other3m", { m: `<b style="overflow-wrap:anywhere">${u.esc(s.email)}</b>` }) : t("bk.other3")}</li></ol>
         <button class="btn ghost sm" id="sendsite">${AA.icon("share")} ${t("bk.sendSite")}</button></details>`;
+      const regle = `<details class="syn-other" id="regle"><summary><b>${t("bk.ruleT")}</b></summary><ul class="small"><li>${t("bk.rule1")}</li><li>${t("bk.rule2")}</li><li>${t("bk.rule3")}</li><li>${t("bk.rule4")}</li></ul></details>`;
+      const ecraser = `<details class="syn-other" id="ecraser"><summary><b>${t("bk.overT")}</b></summary><p class="small muted">${t("bk.overS")}</p>
+        <div class="stack"><button class="btn ghost block" id="oenv">${AA.icon("upload")} ${t("bk.overSend")}</button><button class="btn ghost block" id="orec">${AA.icon("download")} ${t("bk.overGet")}</button></div></details>`;
       const run = async first => {
         AA.sync.errClear(); msg(t("bk.syncing")); const ok = await (first ? AA.sync.connect() : AA.sync.now(true));
         msg(ok ? t("bk.syncOk", { xp: AA.S.xp }) : ""); if (ok) fx.sfx.up(); drive();
@@ -87,19 +121,20 @@
       const drive = () => {
         const s = AA.sync.status(), box = u.$("#drivebox"); if (!box) return;
         if (!s.possible) { box.innerHTML = `<p class="callout"><span class="eyebrow">${t("bk.driveHere")}</span>${t("bk.driveOnly")} <a href="${appUrl()}" target="_blank" rel="noopener">${u.esc(appUrl().replace(/^https:\/\//, ""))}</a></p>`; return; }
-        const [cls, ic, key] = state(s), wasOpen = u.$("#other") && u.$("#other").open;
+        const [cls, ic, key] = state(s), ouverts = ["other", "regle", "ecraser"].filter(i => u.$("#" + i) && u.$("#" + i).open);
         box.innerHTML = s.linked
           ? `<div class="stack" style="gap:6px"><span class="chip ${cls}" id="dstate" role="status" style="align-self:flex-start">${AA.icon(ic)} ${t(key)}</span>
              <p class="small" style="margin:0">${t("bk.driveLast", { when: ago(s.last) })}${s.email ? `<br><span class="muted" style="overflow-wrap:anywhere">${t("bk.account", { m: u.esc(s.email) })}</span>` : ""}</p>
-             ${s.stale && !s.err ? `<p class="small muted" style="margin:0">${t("bk.staleS")}</p>` : ""}</div>
+             ${s.stale && !s.err && !s.choix ? `<p class="small muted" style="margin:0">${t("bk.staleS")}</p>` : ""}</div>
              ${errBlock(s)}
-             <button class="btn block" id="dsync" style="margin-top:var(--sp-3)" ${s.busy ? "disabled" : ""}>${AA.icon("refresh")} ${t(s.busy ? "bk.syncing" : s.stale ? "bk.resume" : "bk.syncNow")}</button>
-             ${other(s)}<button class="linkbtn small" id="doff">${t("bk.driveOff")}</button>`
+             <button class="btn block" id="dsync" style="margin-top:var(--sp-3)" ${s.busy ? "disabled" : ""}>${AA.icon("refresh")} ${t(s.busy ? "bk.syncing" : s.choix ? "bk.choixGo" : s.stale ? "bk.resume" : "bk.syncNow")}</button>
+             ${other(s)}${regle}${ecraser}<button class="linkbtn small" id="doff">${t("bk.driveOff")}</button>`
           : `<button class="btn block" id="don" ${s.hasId && !s.busy ? "" : "disabled"}>${AA.icon("transfer")} ${s.busy ? t("bk.syncing") : t("bk.driveConnect")}</button>
              ${s.busy && s.native ? `<p class="small muted center">${t("bk.browserS")}</p>` : ""}${errBlock(s)}
              <p class="xs muted">${t("bk.drivePriv")}</p>`;
         box.innerHTML += `<details class="xs" style="margin-top:var(--sp-3)"><summary class="muted">${t("bk.advanced")}</summary><label class="xs muted" for="cid">${t("bk.clientId")}</label><input class="input mono xs" id="cid" value="${u.esc(AA.sync.clientId())}" spellcheck="false"><p class="xs muted">${t("bk.clientIdS")}</p></details>`;
-        if (wasOpen) u.$("#other").open = true;
+        ouverts.forEach(i => { const d = u.$("#" + i); if (d) d.open = true; });
+        const oe = u.$("#oenv"), or = u.$("#orec"); if (oe) { oe.onclick = () => remplacer("envoyer"); or.onclick = () => remplacer("recevoir"); if (s.busy) oe.disabled = or.disabled = true; }
         const on = u.$("#don"); if (on) on.onclick = () => run(true);
         const sn = u.$("#dsync"); if (sn) sn.onclick = () => run(false);
         const of = u.$("#doff"); if (of) of.onclick = () => ui.confirm(t("bk.driveOffQ"), t("bk.driveOff"), () => { AA.sync.disconnect(); drive(); });
@@ -138,8 +173,8 @@
       /* Copies de secours */
       st.snapshots().then(list => {
         const box = u.$("#snaps"); if (!box) return;
-        box.innerHTML = list.length ? list.map(s => `<div class="dq"><span class="ck">${AA.icon("calendar")}</span><span><b class="small">${s.kind ? ({ reset: t("bk.snap_reset"), sync: t("bk.snap_sync"), restore: t("bk.snap_restore"), import: t("bk.snap_import") }[s.kind] || "") + " · " : ""}${s.date}</b><span class="xs muted"> · ${s.xp} XP</span></span><button class="btn ghost sm" data-snap="${s.key}">${t("bk.restore")}</button></div>`).join("") : `<p class="xs muted">${t("bk.noSnap")}</p>`;
-        u.on(box, "click", "[data-snap]", (e, b) => ui.confirm(t("bk.restoreQ"), t("bk.restore"), async () => { if (await st.restoreSnapshot(b.dataset.snap)) { msg(t("set.restored", { xp: AA.S.xp })); AA.ui.applyTheme(); AA.router.refresh(); } }));
+        box.innerHTML = list.length ? list.map(s => `<div class="dq"><span class="ck">${AA.icon("calendar")}</span><span><b class="small">${s.kind ? ({ reset: t("bk.snap_reset"), sync: t("bk.snap_sync"), restore: t("bk.snap_restore"), import: t("bk.snap_import"), force: t("bk.snap_force"), drive: t("bk.snap_drive") }[s.kind] || "") + " · " : ""}${s.date}</b><span class="xs muted"> · ${s.xp} XP</span></span><button class="btn ghost sm" data-snap="${s.key}">${t("bk.restore")}</button></div>`).join("") : `<p class="xs muted">${t("bk.noSnap")}</p>`;
+        u.on(box, "click", "[data-snap]", (e, b) => ui.confirm(t(AA.sync.linked() ? "bk.restoreQd" : "bk.restoreQ"), t("bk.restore"), async () => { if (await st.restoreSnapshot(b.dataset.snap, AA.sync.linked())) { msg(t("set.restored", { xp: AA.S.xp })); AA.ui.applyTheme(); AA.router.refresh(); } }));
       }).catch(() => {});
     }
   });

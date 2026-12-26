@@ -7,6 +7,11 @@
      locale (AA.store.merge : le plus avancé gagne), puis on renvoie le tout.
    - Plusieurs fichiers (deux appareils reliés en même temps) : réunis en un
      seul, les autres vont à la corbeille du Drive.
+   - Remplacer au lieu de réunir : seulement sur demande, sy.remplace("envoyer" | "recevoir").
+     Premier lien ou changement de compte entre deux progressions qui ne vont
+     pas ensemble : rien n'est écrit, st.choix demande à la personne (sy.lu).
+   - Sauvegarde Android (Auto Backup) : elle remet aussi « abysse-sync » ; une
+     vieille copie restaurée est réunie comme celle d'un appareil en retard.
    - Jeton expiré : redemandé en silence sur Android ; sinon la pastille
      « Synchro en pause · Reprendre » (jamais de fenêtre Google surprise).
    - Tests : tests/synchro-appareils.test.js (téléphone + PC + faux Drive).
@@ -17,7 +22,7 @@
   "use strict";
   const AA = window.AA, u = AA.u;
   const sy = (AA.sync = {});
-  const KEY = "abysse-sync", FILE = "abysse-academy-sauvegarde.json", BAK = "abysse-academy-sauvegarde-avant-ecrasement.json";
+  const KEY = "abysse-sync", CPT = "abysse-compte", FILE = "abysse-academy-sauvegarde.json", BAK = "abysse-academy-sauvegarde-avant-ecrasement.json";
   const SITE = "https://geoffreyofficial.github.io/abysse-academy/";
   const SCOPE = "https://www.googleapis.com/auth/drive.file";
   const API = "https://www.googleapis.com/drive/v3/files", UP = "https://www.googleapis.com/upload/drive/v3/files";
@@ -35,7 +40,7 @@
   const nativeSL = () => AA.native && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SocialLogin;
   sy.possible = () => AA.native ? !!(nativeDA() || nativeSL()) : /^https?:$/.test(location.protocol) && !(window.claude && window.claude.use) && !AA.BUNDLED;
   /* Synchro automatique permise sans toucher l'écran : jeton valable, ou appli Android qui peut encore en redemander un en silence (st.besoin = Google veut un geste). */
-  sy.canAuto = () => sy.tokenOk() || (!!AA.native && sy.linked() && !st.besoin);
+  sy.canAuto = () => !st.choix && (sy.tokenOk() || (!!AA.native && sy.linked() && !st.besoin));
   sy.linked = () => !!st.linked;
   sy.tokenOk = () => !!(st.token && st.exp > Date.now() + 60e3);
   /* 2.68 : sur le web, le jeton Google dure 1 h et ne se renouvelle pas sans geste : la synchro automatique s'arrêtait donc en silence. */
@@ -43,7 +48,7 @@
   sy.dirty = () => (AA.S.savedAt || 0) > (st.pushed || (st.last || 0) + 1000);
   /* En pause : il faut un geste, et il y a quelque chose à envoyer (ou peut-être à recevoir : plus de 30 min sans synchro). */
   sy.stale = () => sy.linked() && !sy.canAuto() && (sy.dirty() || Date.now() - (st.last || 0) > 30 * 60e3);
-  sy.status = () => ({ stale: sy.stale(), dirty: sy.linked() && sy.dirty(), native: !!AA.native, possible: sy.possible(), hasId: !!sy.clientId(), linked: sy.linked(), tokenOk: sy.tokenOk(), last: st.last || 0, err: st.err || "", busy: !!busy, email: st.email || "" });
+  sy.status = () => ({ choix: !!st.choix, stale: sy.stale(), dirty: sy.linked() && sy.dirty(), native: !!AA.native, possible: sy.possible(), hasId: !!sy.clientId(), linked: sy.linked(), tokenOk: sy.tokenOk(), last: st.last || 0, err: st.err || "", busy: !!busy, email: st.email || "" });
 
   const loadGis = () => new Promise((res, rej) => {
     if (window.google && google.accounts && google.accounts.oauth2) return res();
@@ -58,7 +63,7 @@
   /* 2.46.1 : autorisation Drive directe (plugin DriveAuth, Google Play Services) en premier : pas de connexion « Credential Manager »,
      donc plus de « [16] Account reauth failed ». Si elle échoue (sauf fenêtre fermée), on retente l'ancienne voie, et les deux erreurs s'affichent. */
   const nativeDA = () => AA.native && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.DriveAuth;
-  const garde = (tk, ms, via) => { st.token = tk; st.exp = Date.now() + ms; st.linked = true; st.via = via; delete st.besoin; ls.set(st); return tk; };
+  const garde = (tk, ms, via) => { st.token = tk; st.exp = Date.now() + ms; st.linked = true; st.via = via; delete st.vu; delete st.besoin; ls.set(st); return tk; };
   const nativeTokenRaw = async interactive => {
     const DA = nativeDA();
     if (!DA) return nativeTokenSL(interactive);
@@ -157,15 +162,15 @@
   };
   sy.mergeSafe = (local, remote) => AA.store.merge(local, remote);
   /* Lit toutes les copies du Drive et les réunit. Une copie illisible (abîmée, format inconnu) arrête tout : on n'écrase JAMAIS. */
-  const pull = async () => {
-    const ids = await liste(FILE); let o = null;
+  const pull = async souple => {
+    const ids = await liste(FILE), illisibles = []; let o = null;
     for (const id of ids) {
       let txt = ""; try { txt = await (await api(`${API}/${id}?alt=media`)).text(); } catch (e) { if (/404/.test(e.message)) continue; throw e; }
       if (!txt.trim()) continue;
-      const c = AA.store.parse(txt); if (!c) throw new Error("format");
+      const c = AA.store.parse(txt); if (!c) { if (souple) { illisibles.push(id); continue; } throw new Error("format"); }
       o = o ? AA.store.merge(o, c) : c;
     }
-    return { ids, copie: o };
+    return { ids, copie: o, illisibles };
   };
   const push = async id => {
     const body = AA.store.exportText(), at = AA.S.savedAt || 0, fin = () => { st.pushed = at; ls.set(st); };
@@ -177,28 +182,64 @@
   /* Doublons, une fois leur contenu réuni ET renvoyé : à la corbeille (récupérables 30 jours), jamais effacés. */
   const range = async ids => { for (const id of ids) { try { await api(`${API}/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ trashed: true }) }); } catch (e) { /* à la prochaine synchro */ } } };
 
+  /* Compte Google vu la dernière fois sur cet appareil : gardé même après « Déconnecter », pour repérer un changement de compte. */
+  const compte = { get: () => { try { return localStorage.getItem(CPT) || ""; } catch (e) { return ""; } }, set: m => { try { if (m) localStorage.setItem(CPT, m); } catch (e) {} } };
+  const vecu = o => !!(o && o.profile && o.profile.onboarded && ((o.xp || 0) > 0 || Object.keys(o.stats || {}).length));
+  const nom = o => String(o.profile.name || "").trim().toLowerCase();
+  /* Deux vraies progressions qui ne vont peut-être pas ensemble : autre compte, autre prénom, ou une réinitialisation que l'autre copie n'a pas vue. */
+  const doute = (remote, autre) => vecu(AA.S) && vecu(remote) && (autre || (nom(remote) && nom(AA.S) && nom(remote) !== nom(AA.S)) || (remote.resetAt || 0) !== (AA.S.resetAt || 0));
+  /* Ce que la dernière lecture a trouvé sur le Drive (pour comparer avant de remplacer). */
+  sy.lu = null;
+  const lecture = (remote, ill) => { sy.lu = { drive: remote ? AA.store.summary(remote) : null, ici: AA.store.summary(AA.S), illisible: !!(ill && ill.length), email: st.email || "" }; };
+  const recu = univ => {
+    if (AA.univers && univ !== JSON.stringify(AA.S.univers)) AA.univers._s = null;
+    try { AA.v19 && AA.v19.resetTotals && AA.v19.resetTotals(); } catch (e) {}
+    AA.store.write();
+  };
+  const fini = () => { st.last = Date.now(); st.err = ""; delete st.choix; ls.set(st); compte.set(st.email); };
+
+  /* Remplacement voulu, dans un sens ou dans l'autre. La copie remplacée est toujours gardée d'abord : sans copie, on ne remplace pas. */
+  const force = async mode => {
+    const { ids, copie: remote, illisibles } = await pull(mode === "envoyer");
+    if (mode === "envoyer") {
+      if (remote) { try { await AA.store.snapshot("drive", remote); } catch (e) {} await keepRemote(remote); }
+      AA.store.impose(remote && remote.resetAt); AA.store.save(true);
+      const bons = ids.filter(i => illisibles.indexOf(i) < 0);
+      await push(bons[0]); await range(bons.slice(1).concat(illisibles)); /* fichier abîmé : à la corbeille du Drive, jamais effacé */
+    } else {
+      if (!remote) throw new Error("vide");
+      await AA.store.snapshot("force");
+      const univ = JSON.stringify(AA.S.univers), m = AA.store.migrate(u.clone(remote)), at = AA.S.savedAt || 0;
+      delete m.app; delete m.version; if (AA.i18n && AA.i18n.lang) m.profile.lang = AA.i18n.lang;
+      m.savedAt = Math.max(at, remote.savedAt || 0); AA.store.adopt(m); recu(univ);
+      st.pushed = AA.S.savedAt;
+      if (ids.length > 1) { await push(ids[0]); await range(ids.slice(1)); }
+    }
+    fini();
+  };
+
   /* Une passe : lire, réunir, écrire. Aucun « await » entre la fusion et l'adoption : une réponse donnée pendant la lecture n'est jamais perdue. */
-  const passe = async () => {
-    if (!st.email) { try { const r = await api("https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)"), j = await r.json(); if (j.user && j.user.emailAddress) { st.email = j.user.emailAddress; ls.set(st); } } catch (e) { if (/auth|scope|network|timeout/.test(e.message)) throw e; /* sinon facultatif */ } }
-    const { ids, copie: remote } = await pull(), premiere = !st.last;
+  const passe = async mode => {
+    if (!st.vu) { try { const r = await api("https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)"), j = await r.json(); if (j.user && j.user.emailAddress) { st.email = j.user.emailAddress; st.vu = 1; ls.set(st); } } catch (e) { if (/auth|scope|network|timeout/.test(e.message)) throw e; /* sinon facultatif */ } }
+    if (mode === "envoyer" || mode === "recevoir") return force(mode);
+    const { ids, copie: remote, illisibles } = await pull(mode === "lire"), autre = !!(st.email && compte.get() && compte.get() !== st.email), premiere = !st.last || autre;
+    if (mode === "lire") return lecture(remote, illisibles);
+    if (premiere && mode !== "fusion" && remote && doute(remote, autre)) { lecture(remote); st.choix = 1; st.err = ""; ls.set(st); return "choix"; }
     let changed = false, pareil = false;
     if (remote) {
-      const adopt = (remote.resetAt || 0) > (AA.S.resetAt || 0), wasOnb = !!AA.S.profile.onboarded;
-      if (adopt) { try { await AA.store.snapshot("reset"); } catch (e) {} if (AA.fx) AA.fx.toast(AA.t("rs.remoteT"), AA.t("rs.remoteS"), "refresh"); }
+      const adopt = mode !== "fusion" && (remote.resetAt || 0) > (AA.S.resetAt || 0), forcee = remote.resetBy === "force", wasOnb = !!AA.S.profile.onboarded;
+      if (adopt) { try { await AA.store.snapshot(forcee ? "force" : "reset"); } catch (e) {} if (AA.fx) AA.fx.toast(AA.t(forcee ? "rs.forceT" : "rs.remoteT"), AA.t(forcee ? "rs.forceS" : "rs.remoteS"), "refresh"); }
       try { await AA.store.snapshot("sync"); } catch (e) {}
       const avant = AA.store.empreinte(AA.S), univ = JSON.stringify(AA.S.univers);
       /* Appareil relié pour la première fois et moins avancé que le Drive : ses réglages tout neufs ne remplacent pas les vrais. */
       const local = premiere && (remote.xp || 0) >= (AA.S.xp || 0) ? Object.assign({}, AA.S, { savedAt: 0, pAt: 0 }) : AA.S;
-      const m = AA.store.merge(local, remote); m.profile.onboarded = sy.onbAfter(wasOnb, remote, adopt); if (AA.i18n && AA.i18n.lang) m.profile.lang = AA.i18n.lang;
+      const m = (mode === "fusion" ? AA.store.reunit : AA.store.merge)(local, remote); m.profile.onboarded = sy.onbAfter(wasOnb, remote, adopt); if (AA.i18n && AA.i18n.lang) m.profile.lang = AA.i18n.lang;
       const apres = AA.store.empreinte(m); changed = avant !== apres; pareil = apres === AA.store.empreinte(remote);
-      m.savedAt = Math.max(AA.S.savedAt || 0, remote.savedAt || 0); AA.store.adopt(m);
-      if (AA.univers && univ !== JSON.stringify(AA.S.univers)) AA.univers._s = null;
-      try { AA.v19 && AA.v19.resetTotals && AA.v19.resetTotals(); } catch (e) {}
-      AA.store.write();
+      m.savedAt = Math.max(AA.S.savedAt || 0, remote.savedAt || 0); AA.store.adopt(m); recu(univ);
       if ((remote.xp || 0) > (AA.S.xp || 0)) { try { await keepRemote(remote); } catch (e) {} }
     }
     if (pareil && ids.length === 1) { st.pushed = AA.S.savedAt || 0; } else { await push(ids[0]); await range(ids.slice(1)); }
-    st.last = Date.now(); st.err = ""; ls.set(st);
+    fini();
     if (changed && AA.router) { AA.ui.applyTheme(); AA.a11y.apply(); redessine(); }
   };
   /* Nouvelles données reçues : on redessine seulement un écran calme. En plein quiz, combat ou saisie, l'écran suivant les montrera. */
@@ -206,20 +247,22 @@
   const redessine = () => { const a = document.activeElement; if (calme() && !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) AA.router.refresh(); else if (AA.ui.hud) AA.ui.hud(); };
 
   /* Synchronisation complète. interactive : l'utilisateur a touché un bouton (fenêtre Google permise). */
-  sy.now = (interactive) => {
-    if (busy) return busy;
+  /* mode : rien = réunir ; "fusion" = réunir même en cas de doute ; "envoyer" / "recevoir" = remplacer ; "lire" = seulement comparer (sy.lu). */
+  sy.now = (interactive, mode) => {
+    if (busy) return mode ? busy.then(() => sy.now(interactive, mode)) : busy;
     if (!sy.possible() || !sy.clientId()) return Promise.resolve(false);
     busy = (async () => {
-      emit();
+      emit(); let r;
       try {
         if (!sy.tokenOk()) { if (!interactive && !sy.canAuto()) return false; await token(interactive); }
-        try { await passe(); }
+        try { r = await passe(mode); }
         catch (e) {
           /* Jeton refusé avant l'heure : on l'oublie (Android en garde une copie), on en redemande un et on recommence une seule fois. */
           if (e.message !== "auth" || (!AA.native && !interactive)) throw e;
-          await token(AA.native ? false : interactive); await passe();
+          await token(AA.native ? false : interactive); r = await passe(mode);
         }
         sy.arme();
+        if (r === "choix") { if (interactive && AA.backup && AA.backup.choisir) setTimeout(AA.backup.choisir, 0); return false; }
         return true;
       } catch (e) {
         /* Synchro automatique qui a besoin d'un geste : pas d'erreur, la pastille « Reprendre » s'en charge. */
@@ -230,6 +273,7 @@
     })();
     return busy;
   };
+  sy.remplace = mode => sy.now(true, mode);
   sy.connect = () => sy.now(true);
   /* Après une synchro : l'accueil (prénom, niveau, plongées, objectif) n'est sauté que si l'une
      des deux copies l'a déjà fait. Une réinitialisation venue du Drive le redemande. (2.2.1) */
@@ -246,14 +290,14 @@
       const ids = await liste(FILE);
       /* Rien sur le Drive (jamais de sauvegarde, ou déjà supprimée) : il n'y a rien à effacer, c'est une réussite. */
       if (ids.length) { for (const id of ids.slice(1)) { try { await api(`${API}/${id}`, { method: "DELETE" }); } catch (e) {} } await push(ids[0]); }
-      st.last = Date.now(); st.err = ""; ls.set(st); emit(); return true;
+      fini(); emit(); return true;
     } catch (e) { st.err = e.message || "?"; ls.set(st); emit(); return false; }
   };
   /* Raison lisible d'un échec : "network", "blocked" (script Google bloqué), "cancel", "scope" (case Drive décochée), "config" (réglage Google Cloud), "timeout", "quota", "format" ou "other".
      L'ordre compte : « not reGIStered » a longtemps été pris pour une panne de réseau (« gis »), donc affiché « pas de connexion ». */
   sy.errKind = () => {
     const e = st.err || "";
-    if (e === "format" || e === "quota" || e === "scope") return e;
+    if (e === "format" || e === "quota" || e === "scope" || e === "vide") return e;
     if (/web: .*\bscope\b/.test(e)) return "scope";
     if (/not registered|28444|\[(10|16)\]|developer|reauth|no.?credential|not configured|invalid.*client|origin_mismatch|unauthorized|not set up|sha-?1|webclientid|noaccess|^config|^plugin|^init:/i.test(e)) return "config";
     if (/^(gis|.*web: .*\bgis)\b/i.test(e)) return AA.reseau.on() ? "blocked" : "network";
