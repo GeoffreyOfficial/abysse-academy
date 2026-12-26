@@ -33,6 +33,7 @@ async function open(b, st) {
   await p.waitForSelector("#newscard", { timeout: 15000 }).catch(() => {});
   check(await p.locator("#newscard").count() === 1, "carte « Nouveautés » sur l'accueil");
   await p.click("#newsgo"); await p.waitForFunction(() => location.hash === "#/news");
+  await p.waitForFunction(() => /Version 2\.57/.test(document.querySelector("#view").innerText), null, { timeout: 15000 }).catch(() => {});
   check(/Version 2\.57/.test(await p.locator("#view").innerText()), "l'écran liste la version 2.57");
   check(/Nouveau/.test(await p.locator("#view").innerText()), "les entrées récentes portent « Nouveau »");
   check(await p.evaluate(() => AA.S.profile.seenVer === AA.VERSION), "version marquée comme vue");
