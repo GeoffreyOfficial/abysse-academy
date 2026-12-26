@@ -124,7 +124,8 @@
       const old = await L.get("state");
       if (valid(old) && old.xp > 0) { AA.S = migrate(old); changed = true; }
     }
-    store.save(true);
+    /* Ouvrir l'appli n'est pas un changement : savedAt ne bouge pas (sinon un appareil en retard, juste ouvert, passait pour le plus récent). */
+    store.write();
     store.snapshot().catch(() => {});
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     return changed;
@@ -154,8 +155,25 @@
   store.restoreSnapshot = async key => { const v = await DB.get(key); if (!valid(v)) return false; try { await store.snapshot("restore"); } catch (e) {} AA.S = migrate(v); AA.S.profile.onboarded = true; store.save(true); return true; };
 
   let t = null;
+  /* Réglages choisis par la personne : S.pAt = date du dernier changement, pour que la fusion garde les derniers choisis. */
+  const PREFS = ["name", "goal", "dailyGoal", "theme", "examDate", "level", "dives", "sound", "haptics", "textSize", "cvd", "voiceRate", "gestures", "motion", "scene", "uiMode", "avatar", "autoRead"];
+  const prefs = o => JSON.stringify(PREFS.map(k => o.profile[k]));
+  let vuS = null, vuP = "";
+  const suitPrefs = () => { const p = prefs(AA.S); if (vuS === AA.S && vuP !== p) AA.S.pAt = Date.now(); vuS = AA.S; vuP = p; };
+  /* Écrit l'état tel quel, sans le dater (démarrage, fin de synchro). */
+  store.write = () => { vuS = AA.S; vuP = prefs(AA.S); lsSet(KEY, AA.S); clearTimeout(t); DB.put("state", u.clone(AA.S)); store.listeners.forEach(f => { try { f(true); } catch (e) {} }); };
+  /* Remplace l'état EN GARDANT le même objet : un écran ouvert (quiz, combat) qui tient AA.S continue d'écrire au bon endroit. */
+  store.adopt = o => {
+    const p = AA.S.profile, np = o.profile;
+    Object.keys(AA.S).forEach(k => { if (!(k in o)) delete AA.S[k]; }); Object.assign(AA.S, o);
+    Object.keys(p).forEach(k => { if (!(k in np)) delete p[k]; }); AA.S.profile = Object.assign(p, np);
+  };
+  /* Empreinte du contenu (ordre des clés, dates et langue de l'appareil ignorés) : dit si deux copies sont vraiment différentes. */
+  const trie = v => Array.isArray(v) ? v.map(trie) : v && typeof v === "object" ? Object.keys(v).sort().reduce((r, k) => { if (v[k] !== undefined) r[k] = trie(v[k]); return r; }, {}) : v;
+  store.empreinte = o => { const c = Object.assign({}, o, { savedAt: 0, pAt: 0, app: 0, version: 0, legendLog: 0, v19: Object.assign({}, o.v19, { cid: 0 }), profile: Object.assign({}, o.profile, { lang: "" }) }); return JSON.stringify(trie(c)); };
   store.save = (now, quiet) => {
-    AA.S.savedAt = Date.now();
+    AA.S.savedAt = Math.max(Date.now(), (AA.S.savedAt || 0) + 1); /* toujours croissant, même si l'autre appareil a une horloge en avance */
+    suitPrefs();
     lsSet(KEY, AA.S);
     clearTimeout(t);
     const put = () => DB.put("state", u.clone(AA.S));
@@ -191,8 +209,10 @@
     /* Une réinitialisation « Drive compris » l'emporte sur les copies qui ne l'ont pas vue. */
     const ra = a.resetAt || 0, rb = b.resetAt || 0;
     if (ra !== rb) return migrate(u.clone(ra > rb ? a : b));
-    const [o, n] = (a.savedAt || 0) >= (b.savedAt || 0) ? [b, a] : [a, b]; /* n = la plus récente */
-    const r = u.clone(n), max = (x, y) => Math.max(x || 0, y || 0);
+    /* n = la plus récente ; un profil encore vide (appareil neuf, accueil pas fait) ne passe jamais devant un vrai profil. */
+    const onb = x => !!(x.profile && x.profile.onboarded), aNew = onb(a) !== onb(b) ? onb(a) : (a.savedAt || 0) >= (b.savedAt || 0);
+    const [o, n] = aNew ? [b, a] : [a, b];
+    const r = Object.assign(u.clone(o), u.clone(n)), max = (x, y) => Math.max(x || 0, y || 0); /* une clé présente d'un seul côté est gardée */
     ["simOk", "flashCount", "duels", "apnee", "bestCombo", "rescued", "five", "pcBest", "pcRuns"].forEach(k => (r[k] = max(o[k], n[k])));
     r.days = Array.from(new Set((o.days || []).concat(n.days || []))).sort().slice(-400);
     r.xp = max(o.xp, n.xp);
@@ -201,7 +221,14 @@
     byKey("stats", (x, y) => (y.n >= x.n ? y : x));
     byKey("cards", (x, y) => (y.box >= x.box ? y : x));
     byKey("last", (x, y) => (y > x ? y : x));
-    byKey("boss", (x, y) => ({ best: max(x.best, y.best), won: x.won || y.won, tries: max(x.tries, y.tries) }));
+    byKey("boss", (x, y) => ({ best: max(x.best, y.best), won: x.won || y.won, tries: max(x.tries, y.tries), day: (x.day || "") > (y.day || "") ? x.day : y.day }));
+    /* Gardiens vaincus, notions maîtrisées, jeux, compteurs du jour… : oubliés par la fusion jusqu'à la 2.74 (la copie la plus récente écrasait l'autre). */
+    const obj = v => v && typeof v === "object" && !Array.isArray(v);
+    const rec = (x, y) => { if (!obj(x) || !obj(y)) return typeof x === "string" && typeof y === "string" && x > y ? x : y; if (x.n != null && y.n != null) return y.n >= x.n ? y : x;
+      const z = Object.assign({}, x, y); Object.keys(z).forEach(k => { if (typeof x[k] === "number" && typeof y[k] === "number") z[k] = max(x[k], y[k]); else if (!y[k]) z[k] = x[k]; }); return z; };
+    ["minis", "nstat", "games", "introSeen", "validOk", "procs", "modDay", "dayc"].forEach(k => { if (o[k] || n[k]) byKey(k, rec); });
+    ["explained", "eclairOk", "tuSess"].forEach(k => { if (o[k] || n[k]) r[k] = max(o[k], n[k]); });
+    r.reports = (n.reports || []).concat((o.reports || []).filter(x => !(n.reports || []).some(y => y.id === x.id)));
     byKey("certs", (x, y) => (x < y ? x : y));
     byKey("placed", (x, y) => (x > y ? x : y));
     byKey("placeDone", (x, y) => ((y.pct || 0) >= (x.pct || 0) ? y : x));
@@ -213,7 +240,10 @@
     r.legendLog = (((o.legendLog || {}).t || 0) > ((n.legendLog || {}).t || 0) ? o.legendLog : n.legendLog) || {};
     byKey("story", (x, y) => ((y.done || 0) >= (x.done || 0) ? y : x));
     byKey("wrong", (x, y) => { const z = Object.assign({}, x); Object.entries(y).forEach(([c, v]) => (z[c] = max(z[c], v))); return z; });
-    ["seen", "errors", "doubt", "daily", "scen", "badges", "claimed", "real", "read", "notes", "aqua", "glossSeen"].forEach(k => byKey(k, (x, y) => y));
+    ["daily", "scen", "badges", "claimed", "real", "read", "notes", "aqua", "glossSeen"].forEach(k => byKey(k, (x, y) => y));
+    /* « À revoir », « Je doute » et dernière réponse : la copie qui a le plus répondu à la question décide (sinon une erreur corrigée revenait à chaque synchro). */
+    const nb = (c, id) => ((c.stats || {})[id] || {}).n || 0;
+    ["seen", "errors", "doubt"].forEach(k => { r[k] = {}; new Set(Object.keys(o[k] || {}).concat(Object.keys(n[k] || {}))).forEach(id => { const src = nb(o, id) > nb(n, id) ? o : n, v = (src[k] || {})[id]; if (v != null) r[k][id] = v; }); });
     r.exams = (o.exams || []).concat(n.exams || []).filter((e, i, A) => A.findIndex(f => f.date === e.date && f.score === e.score && f.full === e.full) === i).slice(-100);
     r.table = (n.table && n.table.length ? n.table : o.table) || [];
     r.unlockAll = !!(o.unlockAll || n.unlockAll);
@@ -223,8 +253,11 @@
     r.nbMig = max(o.nbMig, n.nbMig);
     /* 2.55 : disciplines étudiées (réunion des deux copies) et niveau de chacune. */
     const ua = (o.univers || {}).actifs || ["bouteille"], ub = (n.univers || {}).actifs || ["bouteille"];
-    r.univers = { actifs: Array.from(new Set(ua.concat(ub))), courant: (n.univers || {}).courant || "bouteille" };
-    r.profile = Object.assign({}, r.profile, { lvs: Object.assign({}, (o.profile || {}).lvs || {}, (n.profile || {}).lvs || {}) });
+    /* Réglages : ceux qui ont été choisis en dernier (pAt), pas ceux de l'appareil ouvert en dernier. */
+    const [q, p] = onb(o) === onb(n) && (o.pAt || 0) > (n.pAt || 0) ? [n, o] : [o, n], pq = q.profile || {}, pp = p.profile || {};
+    r.univers = { actifs: Array.from(new Set(ua.concat(ub))), courant: (p.univers || {}).courant || "bouteille" };
+    r.profile = Object.assign({}, pq, pp, { onboarded: onb(o) || onb(n), backupAt: (pq.backupAt || "") > (pp.backupAt || "") ? pq.backupAt : pp.backupAt || "", lvs: Object.assign({}, pq.lvs || {}, pp.lvs || {}) });
+    r.pAt = max(o.pAt, n.pAt); r.savedAt = max(o.savedAt, n.savedAt);
     return migrate(r);
   };
 

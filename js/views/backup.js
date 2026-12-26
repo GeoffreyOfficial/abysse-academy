@@ -1,7 +1,9 @@
 /* =====================================================================
    Abysse Academy · sauvegarde, synchronisation et transfert
    1. Sauvegarde automatique sur l'appareil (localStorage + IndexedDB).
-   2. Synchronisation Google Drive (js/core/sync.js) entre téléphone et PC.
+   2. Synchronisation Google Drive (js/core/sync.js) entre téléphone et PC : carte en
+      tête d'écran, un seul état à la fois (à relier, à jour, en attente, en pause, hors
+      ligne, erreur), les étapes pour l'autre appareil et le compte Google utilisé.
    3. Transfert sans compte : fichier ou lien/code à ouvrir sur l'autre appareil.
    4. Copies de secours quotidiennes (5 derniers jours).
    À l'import, on propose FUSIONNER (le meilleur des deux) ou REMPLACER.
@@ -40,17 +42,14 @@
     render(el) {
       const S = AA.S, sy = AA.sync.status();
       el.innerHTML = `${ui.head(t("bk.title"), "settings")}
-        ${lastCard()}
+        <section class="card" id="drive"><div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal">${AA.icon("transfer")}</span><div class="grow"><h3>${t("bk.driveT")}</h3><p class="small muted" style="margin:2px 0 0">${t("bk.driveS")}</p></div></div>
+          <div id="drivebox" style="margin-top:var(--sp-3)"></div></section>
+        <div style="margin-top:var(--sp-4)">${lastCard()}</div>
         <section class="card" style="margin-top:var(--sp-4)"><div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal ok">${AA.icon("save")}</span><div class="grow"><h3>${t("bk.autoT")}</h3><p class="small muted" style="margin:2px 0 0">${t("bk.autoS", { when: ago(S.savedAt) })}</p></div></div>
-          <p class="xs muted" id="persist"></p></section>
-
-        ${AA.native ? `<section class="card" style="margin-top:var(--sp-4)" id="androidbk"><div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal ok">${AA.icon("shield")}</span><div class="grow"><h3>${t("bk.andT")}</h3><p class="small muted" style="margin:2px 0 0">${t("bk.andS")}</p></div></div>
+          <p class="xs muted" id="persist"></p>
+          ${AA.native ? `<details id="androidbk"><summary class="small"><b>${t("bk.andT")}</b></summary><p class="small muted">${t("bk.andS")}</p>
           <ul class="small" style="margin:var(--sp-3) 0 0;padding-left:1.2em"><li>${t("bk.and1")}</li><li>${t("bk.and2")}</li><li>${t("bk.and3")}</li></ul>
-          <p class="xs muted" style="margin-bottom:0">${t("bk.andLimit")}</p></section>` : ""}
-
-        <section class="card" style="margin-top:var(--sp-4)" id="drive">${AA.native ? `<details id="drivedet"><summary class="row" style="gap:var(--sp-3);flex-wrap:nowrap;cursor:pointer"><span class="medal">${AA.icon("transfer")}</span><span class="grow"><b>${t("bk.driveAltT")}</b><span class="small muted" style="display:block">${t("bk.driveAltS")}</span></span></summary><div id="drivebox" style="margin-top:var(--sp-3)"></div></details>`
-          : `<div class="row" style="gap:var(--sp-3);flex-wrap:nowrap"><span class="medal">${AA.icon("transfer")}</span><div class="grow"><h3>${t("bk.driveT")}</h3><p class="small muted" style="margin:2px 0 0">${t("bk.driveS")}</p></div></div>
-          <div id="drivebox" style="margin-top:var(--sp-3)"></div>`}</section>
+          <p class="xs muted" style="margin-bottom:0">${t("bk.andLimit")}</p></details>` : ""}</section>
 
         <section class="card" style="margin-top:var(--sp-4)"><h3>${t("bk.sendT")}</h3><p class="small muted">${t("bk.sendS")}</p>
           <div class="stack"><button class="btn block" id="sendfile">${AA.icon("share")} ${t("bk.sendFile")}</button>
@@ -70,24 +69,50 @@
 
       /* Google Drive */
       /* Erreur Drive visible juste sous le bouton, avec son code (2.43.1) : liée ou non, plus jamais silencieuse. */
-      const errBlock = s => { if (!s.err) return ""; const k = s.err === "format" ? "format" : AA.sync.errKind(); return `<div class="callout trap" id="driveerr" role="alert"><span class="eyebrow">${t("bk.errT")}</span>${t({ cancel: "bk.err_cancel", timeout: "bk.err_timeout", network: "bk.err_network", config: "bk.err_config", format: "bk.err_format" }[k] || "bk.err_other")}<br><span class="xs muted">${t("bk.errCode")} : <code>${u.esc(s.err)}</code></span></div>`; };
+      const errBlock = s => { if (!s.err) return ""; const k = AA.sync.errKind();
+        return `<div class="callout trap" id="driveerr" role="alert"><span class="eyebrow">${t(k === "network" ? "bk.errNetT" : "bk.errT")}</span>${t({ cancel: "bk.err_cancel", timeout: "bk.err_timeout", network: "bk.err_network", config: "bk.err_config", format: "bk.err_format", scope: "bk.err_scope", blocked: "bk.err_blocked", quota: "bk.err_quota" }[k] || "bk.err_other")}
+          ${s.native && (k === "config" || k === "cancel") ? `<div id="appinfo"></div>` : ""}<details class="xs"><summary class="muted">${t("bk.errCode")}</summary><code style="overflow-wrap:anywhere">${u.esc(s.err)}</code></details></div>`; };
+      /* Un seul état affiché, du plus gênant au plus normal. */
+      const state = s => s.busy ? ["", "refresh", "bk.syncing"] : !AA.reseau.on() ? ["warn", "offline", "bk.stOff"] : s.err ? ["warn", "info", "bk.driveErr"] : s.stale ? ["warn", "info", "bk.driveStale"] : s.dirty ? ["", "refresh", "bk.stWait"] : ["ok", "check", "bk.driveOn"];
+      /* L'autre appareil : trois étapes, avec l'adresse à s'envoyer et le compte à choisir. */
+      const site = "https://geoffreyofficial.github.io/abysse-academy/";
+      const other = s => `<details class="syn-other" id="other" ${s.last && Date.now() - s.last < 6e5 ? "open" : ""}><summary><b>${t(s.native ? "bk.otherPcT" : "bk.otherT")}</b></summary>
+        <ol class="small"><li>${t(s.native ? "bk.otherPc1" : "bk.other1")} <a href="${site}" target="_blank" rel="noopener" style="overflow-wrap:anywhere">${site.replace("https://", "")}</a></li><li>${t("bk.other2")}</li><li>${s.email ? t("bk.other3m", { m: `<b style="overflow-wrap:anywhere">${u.esc(s.email)}</b>` }) : t("bk.other3")}</li></ol>
+        <button class="btn ghost sm" id="sendsite">${AA.icon("share")} ${t("bk.sendSite")}</button></details>`;
+      const run = async first => {
+        AA.sync.errClear(); msg(t("bk.syncing")); const ok = await (first ? AA.sync.connect() : AA.sync.now(true));
+        msg(ok ? t("bk.syncOk", { xp: AA.S.xp }) : ""); if (ok) fx.sfx.up(); drive();
+        const e = u.$("#driveerr"); if (e && e.scrollIntoView) e.scrollIntoView({ block: "center" });
+      };
       const drive = () => {
         const s = AA.sync.status(), box = u.$("#drivebox"); if (!box) return;
         if (!s.possible) { box.innerHTML = `<p class="callout"><span class="eyebrow">${t("bk.driveHere")}</span>${t("bk.driveOnly")} <a href="${appUrl()}" target="_blank" rel="noopener">${u.esc(appUrl().replace(/^https:\/\//, ""))}</a></p>`; return; }
+        const [cls, ic, key] = state(s), wasOpen = u.$("#other") && u.$("#other").open;
         box.innerHTML = s.linked
-          ? `<div class="row between"><span class="chip ${s.err || s.stale ? "warn" : "ok"}">${AA.icon(s.err || s.stale ? "info" : "check")} ${s.err ? t("bk.driveErr") : s.stale ? t("bk.driveStale") : t("bk.driveOn")}</span><span class="xs muted">${t("bk.driveLast", { when: ago(s.last) })}</span></div>
+          ? `<div class="stack" style="gap:6px"><span class="chip ${cls}" id="dstate" role="status" style="align-self:flex-start">${AA.icon(ic)} ${t(key)}</span>
+             <p class="small" style="margin:0">${t("bk.driveLast", { when: ago(s.last) })}${s.email ? `<br><span class="muted" style="overflow-wrap:anywhere">${t("bk.account", { m: u.esc(s.email) })}</span>` : ""}</p>
+             ${s.stale && !s.err ? `<p class="small muted" style="margin:0">${t("bk.staleS")}</p>` : ""}</div>
              ${errBlock(s)}
-             <div class="row" style="margin-top:var(--sp-3)"><button class="btn grow" id="dsync" ${s.busy ? "disabled" : ""}>${AA.icon("refresh")} ${s.busy ? t("bk.syncing") : t("bk.syncNow")}</button><button class="btn ghost" id="doff">${t("bk.driveOff")}</button></div>`
-          : `<button class="btn block" id="don" ${s.hasId ? "" : "disabled"}>${AA.icon("transfer")} ${s.busy ? t("bk.syncing") : t("bk.driveConnect")}</button>
-             <p class="small center" id="drivemsg" role="status"></p>${errBlock(s)}
+             <button class="btn block" id="dsync" style="margin-top:var(--sp-3)" ${s.busy ? "disabled" : ""}>${AA.icon("refresh")} ${t(s.busy ? "bk.syncing" : s.stale ? "bk.resume" : "bk.syncNow")}</button>
+             ${other(s)}<button class="linkbtn small" id="doff">${t("bk.driveOff")}</button>`
+          : `<button class="btn block" id="don" ${s.hasId && !s.busy ? "" : "disabled"}>${AA.icon("transfer")} ${s.busy ? t("bk.syncing") : t("bk.driveConnect")}</button>
+             ${s.busy && s.native ? `<p class="small muted center">${t("bk.browserS")}</p>` : ""}${errBlock(s)}
              <p class="xs muted">${t("bk.drivePriv")}</p>`;
         box.innerHTML += `<details class="xs" style="margin-top:var(--sp-3)"><summary class="muted">${t("bk.advanced")}</summary><label class="xs muted" for="cid">${t("bk.clientId")}</label><input class="input mono xs" id="cid" value="${u.esc(AA.sync.clientId())}" spellcheck="false"><p class="xs muted">${t("bk.clientIdS")}</p></details>`;
-        const on = u.$("#don"); if (on) on.onclick = async () => { AA.sync.errClear(); msg(t("bk.syncing")); const dm = u.$("#drivemsg"); if (dm) dm.textContent = t("bk.syncing"); const ok = await AA.sync.connect(); msg(ok ? t("bk.syncOk", { xp: AA.S.xp }) : t("bk.syncFail")); if (ok) { fx.sfx.up(); AA.sync.init(); } drive(); const e = u.$("#driveerr"); if (e && e.scrollIntoView) e.scrollIntoView({ block: "center" }); };
-        const sn = u.$("#dsync"); if (sn) sn.onclick = async () => { AA.sync.errClear(); const ok = await AA.sync.now(true); msg(ok ? t("bk.syncOk", { xp: AA.S.xp }) : t("bk.syncFail")); if (ok) fx.sfx.ok(); drive(); };
+        if (wasOpen) u.$("#other").open = true;
+        const on = u.$("#don"); if (on) on.onclick = () => run(true);
+        const sn = u.$("#dsync"); if (sn) sn.onclick = () => run(false);
         const of = u.$("#doff"); if (of) of.onclick = () => ui.confirm(t("bk.driveOffQ"), t("bk.driveOff"), () => { AA.sync.disconnect(); drive(); });
+        const ss = u.$("#sendsite"); if (ss) ss.onclick = async () => {
+          const link = site + "#/backup";
+          if (navigator.share && matchMedia("(pointer:coarse)").matches) { try { await navigator.share({ title: t("app.name"), text: t("bk.siteText"), url: link }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+          try { await navigator.clipboard.writeText(link); fx.toast(t("bk.siteCopied"), link, "check"); } catch (e) { fx.toast(t("bk.siteText"), link, "info"); }
+        };
+        const ai = u.$("#appinfo"); if (ai) AA.sync.appInfo().then(i => { if (i && i.sha1 && ai.isConnected) ai.innerHTML = `<details class="xs"><summary class="muted">${t("bk.infoT")}</summary><p>${t("bk.infoS")}</p><code style="overflow-wrap:anywhere">${u.esc(i.package)}<br>${u.esc(i.sha1)}</code></details>`; });
         u.$("#cid").onchange = e => { AA.sync.setClientId(e.target.value); drive(); };
       };
-      drive(); { const dd = u.$("#drivedet"); if (dd && (AA.sync.status().linked || AA.sync.status().err)) dd.open = true; } if (!AA.backup.wired) { AA.backup.wired = true; AA.sync.on(() => { if (AA.router.name === "backup") AA.backup.redraw && AA.backup.redraw(); }); }
+      drive();
+      if (!AA.backup.wired) { AA.backup.wired = true; const maj = () => { if (AA.router.name === "backup" && AA.backup.redraw) AA.backup.redraw(); }; AA.sync.on(maj); AA.reseau.ecoute(maj); }
       AA.backup.redraw = drive;
 
       const refreshLast = () => { const c = u.$("#lastbk"); if (c) c.outerHTML = lastCard(); };

@@ -156,7 +156,7 @@
         <section class="card" style="margin-top:var(--sp-4)" id="install"><h3>${t("set.install")}</h3><p class="small muted">${t(AA.native ? "set.installPlayS" : "set.installS")}</p>
           <div class="stack"><button class="btn block" id="dlapp">${AA.icon("install")} ${t("set.installBtn")}</button></div>
           <p class="small" id="dlmsg" role="status"></p>
-          <p class="xs muted"><span class="chip ${navigator.onLine ? "ok" : "warn"}">${AA.icon(navigator.onLine ? "check" : "offline")} ${navigator.onLine ? t("set.online") : t("set.offline")}</span> ${t("set.offlineS")}</p></section>
+          <p class="xs muted"><span class="chip ${AA.reseau.on() ? "ok" : "warn"}">${AA.icon(AA.reseau.on() ? "check" : "offline")} ${AA.reseau.on() ? t("set.online") : t("set.offline")}</span> ${t("set.offlineS")}</p></section>
         <section class="card" style="margin-top:var(--sp-4)" id="valider"><h3>${t("set.validate")}</h3><p class="small muted">${t("val.whatShort")}</p>
           <div class="row"><a class="btn ghost sm" href="#/valider">${AA.icon("check")} ${t("val.open", { n: C.validate.filter(([a]) => (S.validOk || {})[a]).length, tot: C.validate.length })}</a><a class="btn ghost sm" href="#/sources">${AA.icon("book")} ${t("src.page")}</a><a class="btn ghost sm" href="#/reports">${AA.icon("flag")} ${t("rep.list")}</a></div></section>
         <section class="card danger-zone" style="margin-top:var(--sp-4)"><h3>${AA.icon("info")} ${t("set.danger")}</h3><p class="small muted">${t("rs.zoneS")}</p><button class="btn ghost block danger" id="reset">${t("set.reset")}</button></section>

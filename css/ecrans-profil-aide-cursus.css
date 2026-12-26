@@ -313,3 +313,6 @@ details.sources ul,.src-list{padding-left:1.1em;margin:.3em 0} details.sources l
 .lvbadge .lvmore{display:inline-flex;align-items:center;gap:4px;color:var(--primary);font-weight:700} .lvbadge svg{width:13px;height:13px}
 .lvchip{text-decoration:none;font-size:var(--fs-xs);border-color:var(--wc);color:var(--ink);white-space:nowrap;max-width:55%;overflow:hidden;text-overflow:ellipsis}
 .reduce-motion .grow-bar{animation:none}
+/* Sauvegarde : étapes pour continuer sur l'autre appareil */
+.syn-other{margin:var(--sp-3) 0;padding:12px 14px;border-radius:var(--r-md);background:var(--surface-2)}
+.syn-other summary{cursor:pointer;min-height:28px} .syn-other ol{margin:var(--sp-2) 0 var(--sp-3);padding-left:1.3em;display:grid;gap:6px}

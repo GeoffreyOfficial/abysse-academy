@@ -20,7 +20,7 @@
   /* ---------- Hors ligne ---------- */
   const netbar = () => {
     let b = document.getElementById("netbar");
-    const off = !navigator.onLine;
+    const off = !AA.reseau.on();
     if (!off) { if (b) { clearTimeout(b._t); b.remove(); } return; }
     const linked = !!(AA.sync && AA.sync.linked && AA.sync.linked());
     const txt = inArt() ? t("nb.art") : linked ? t("nb.sync") : t("nb.local");
@@ -31,12 +31,11 @@
     if (!b._seen) { b._seen = 1; b.classList.remove("calm"); clearTimeout(b._t); b._t = setTimeout(() => b.classList.add("calm"), 6000); }
   };
   AA.netbar = netbar;
-  addEventListener("offline", netbar);
-  addEventListener("online", () => {
-    netbar();
+  AA.reseau.ecoute(on => {
+    netbar(); if (!on) return;
     const sy = AA.sync;
     if (sy && sy.linked && sy.linked() && sy.possible && sy.possible()) {
-      setTimeout(() => sy.now(false).then(ok => { if (ok) fx.toast(t("nb.syncedT"), t("nb.syncedS"), "refresh"); }), 1500);
+      setTimeout(() => sy.now(false).then(ok => { if (ok === true) fx.toast(t("nb.syncedT"), t("nb.syncedS"), "refresh"); }), 1500);
     }
   });
   setTimeout(netbar, 300);

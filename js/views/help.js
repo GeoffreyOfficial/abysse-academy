@@ -192,7 +192,7 @@
      fermée sans « fondé » = « Examiné ». Un signalement fondé corrigé rapporte 15 XP de remerciement (3 par jour au plus, une seule fois chacun). */
   const XP_THANKS = 15, XP_DAY_MAX = 3;
   AA.reportsStatus = async () => {
-    const R = AA.REPORT, S = AA.S; if (!R.endpoint || navigator.onLine === false) return 0;
+    const R = AA.REPORT, S = AA.S; if (!R.endpoint || !AA.reseau.on()) return 0;
     const sent = (S.reports || []).filter(r => r.status === "sent" && (r.qid || r.ref) && !(r.fix && r.fix.s === "closed" && r.xpd));
     if (!sent.length) return 0;
     const refOf = r => (r.qid || r.ref) + "~" + r.kind;   /* une issue par élément ET par motif (Worker) */
@@ -337,7 +337,7 @@
      pour qu'un signalement refusé ne bloque pas les autres. */
   let flushing = false;
   const flush = async force => {
-    if (flushing || !AA.REPORT.endpoint || (navigator.onLine === false && !force)) return;
+    if (flushing || !AA.REPORT.endpoint || (!AA.reseau.on() && !force)) return;
     const q = (AA.S.reports || []).filter(r => r.status === "queued" && (force || !r.nt || r.nt <= Date.now())); if (!q.length) return;
     flushing = true; let sent = 0;
     try {

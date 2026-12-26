@@ -49,6 +49,8 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Sans elle, la WebView ne sait pas si le téléphone est connecté : l'appli affichait « Hors ligne » à tort. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- L'appli n'utilise aucun identifiant publicitaire (déclaration Play « Non ») :
          on retire la permission que certaines bibliothèques Google ajoutent à la fusion. -->

@@ -18,7 +18,7 @@
 <body>
 <main>
 <h1>Google Drive</h1>
-<div class="card"><p>Autorise Abysse Academy à écrire <b>un seul fichier</b> de sauvegarde dans ton Drive (droit « drive.file » : l’appli ne voit rien d’autre).</p>
+<div class="card"><p>Choisis le même compte Google que sur ton ordinateur, coche la case Google Drive, et tu reviens dans l’appli. Abysse Academy ne pourra écrire que <b>un seul fichier</b> de sauvegarde dans ton Drive : elle ne voit rien d’autre.</p>
 <button id="go" type="button">Autoriser Google Drive</button></div>
 <p id="msg" class="mut" role="status"></p>
 <p id="back" hidden><a class="btn" id="backa" href="#">Retourner dans Abysse Academy</a></p>
@@ -40,7 +40,7 @@
     if (!(window.google && google.accounts && google.accounts.oauth2)) { msg.textContent = "Chargement de Google…"; return; }
     var c = google.accounts.oauth2.initTokenClient({
       client_id: cid, scope: "https://www.googleapis.com/auth/drive.file",
-      callback: function (r) { if (r.error) return fail(r.error); msg.textContent = "Autorisé. Retour dans l’appli…"; back("token=" + encodeURIComponent(r.access_token) + "&exp=" + (r.expires_in || 3600)); },
+      callback: function (r) { if (r.error) return fail(r.error); if (r.scope && r.scope.indexOf("auth/drive.file") < 0) return fail("scope"); msg.textContent = "C’est autorisé. Si l’appli ne s’ouvre pas toute seule, touche le bouton ci-dessous."; back("token=" + encodeURIComponent(r.access_token) + "&exp=" + (r.expires_in || 3600)); },
       error_callback: function (e) { fail((e && e.type) || "popup"); }
     });
     c.requestAccessToken({ prompt: "consent" });
