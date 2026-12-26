@@ -148,7 +148,7 @@
   });
 
   /* Rattache un schéma aux thèmes qui n'en avaient pas. */
-  const DIAG = { "d-bapteme": "fl-bapteme", "n1-signes": "sg-n1", "n1-secu": "fl-n1secu", "n1-accidents": "fl-n1acc", physio: "cy-circu", accidents: "bub-add", regles: "zn-regles", pa20: "pr-pa20",
+  const DIAG = { "d-bapteme": "fl-bapteme", "n1-signes": "sg-n1", "n1-secu": "fl-n1secu", "n1-accidents": "fl-n1acc", physio: "o2co2", accidents: "bub-add", regles: "zn-regles", pa20: "pr-pa20",
     "r-role": "fl-rifap", "r-alerte": "fl-alerte", "r-o2": "gg-o2", "r-vict": "fl-vict", "r-cas": "fl-cas", "e2-role": "cy-role", "e2-peda": "cy-peda", "e2-seance": "fl-seance", "e2-secu": "fl-stress", "e2-com": "cy-com", "e1-piscine": "fl-piscine",
     "n3-autonomie": "gg-n3", "n3-accidents": "bub-n3", "n3-cadre": "zn-cadre", "n3-physio": "cy-circu", "n4-guide": "team-n4", "n4-air": "gg-n4", "n4-assistance": "fl-assist", "n4-orga": "fl-orga", "n4-deco": "pr-n4deco", "n4-physio": "bub-n4",
     "e2-enseigner20": "cy-ens20", "e2-securite": "fl-stress", "e2-evaluer": "cy-eval", "nx-pratique": "fl-nx" };

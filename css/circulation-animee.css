@@ -1,0 +1,41 @@
+/* Schéma animé O₂ / CO₂ (content/fr/circulation-animee.js). */
+.o2-wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:center}
+.o2-scene{flex:1.4 1 320px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.diagram .o2-scene svg.o2co2{width:100%;max-width:480px;min-width:0}
+.o2-side{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}
+.o2-btn{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.o2co2 text{fill:var(--ink);font-size:13px;font-weight:700}
+.o2co2 .o2-title{font-size:16px}
+.o2co2 .o2-room-t{text-anchor:middle}
+.o2co2 .o2-mid,.o2co2 .o2-gas text{text-anchor:middle}
+.o2co2 .o2-lbl{font-size:12.5px;font-weight:600}
+.o2co2 .o2-room-t{font-size:12px}
+.o2co2 .o2-lung{fill:#e8788a;opacity:.14;stroke:#e8788a;stroke-width:2}
+.o2co2 .o2-alv{fill:#f29aa8;fill-opacity:.2;stroke:#e8788a;stroke-width:4}
+.o2co2 .o2-bronch{stroke:#e8788a;stroke-width:30;fill:none;opacity:.3}
+.o2co2 .o2-walls,.o2co2 .o2-lumen{fill:none;stroke-linecap:round}
+.o2co2 .o2-walls{stroke:var(--ink);opacity:.18}
+.o2co2 .o2-lumen{opacity:.45}
+.o2co2 .o2-heart{fill:#b8455a;fill-opacity:.2;stroke:#b8455a;stroke-width:3}
+.o2co2 .o2-venous{fill:#4f5fd0;fill-opacity:.22;stroke:#b8455a}
+.o2co2 .o2-arterial{fill:#dd2f45;fill-opacity:.2;stroke:#b8455a}
+.o2co2 .o2-valve{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.o2co2 .o2-muscle{fill:#c4566a;fill-opacity:.24;stroke:#c4566a;stroke-width:1.5}
+.o2co2 .o2-nucleus{fill:#c4566a;fill-opacity:.55}
+.o2co2 .o2-cell{stroke:#fff;stroke-opacity:.55;stroke-width:1}
+.o2co2 .o2-dimple{fill:#000;opacity:.2}
+.o2co2 .o2-follow{fill:none;stroke:#f5b800;stroke-width:3}
+.o2co2 .o2-gas-o circle{fill:#8ce9ff;stroke:#0a6f8a}
+.o2co2 .o2-gas-c circle{fill:#ffc453;stroke:#8a5200}
+.o2co2 .o2-gas text{fill:#06202c;font-size:9.5px;font-weight:800}
+.o2-legend{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--fs-sm)}
+.o2-legend li{display:flex;align-items:center;gap:6px}
+.o2-k{width:13px;height:13px;border-radius:50%;flex:none}
+.o2-k-red{background:#dd2f45}.o2-k-blue{background:#4f5fd0}.o2-k-o{background:#8ce9ff;border:1px solid #0a6f8a}.o2-k-c{background:#ffc453;border:1px solid #8a5200}.o2-k-f{border:3px solid #f5b800}
+.o2-steps{margin:0 0 10px;padding-left:22px;display:grid;gap:8px}
+.o2-steps b{display:block}
+.o2-steps span{font-size:var(--fs-sm);color:var(--muted)}
+.o2-more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.o2-more table{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.o2-more th,.o2-more td{border-bottom:1px solid var(--line);padding:5px 3px;text-align:left;vertical-align:top}
+.o2-more ul{padding-left:20px;font-size:var(--fs-sm)}

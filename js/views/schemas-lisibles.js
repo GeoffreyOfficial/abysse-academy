@@ -11,7 +11,7 @@
 (function () {
   "use strict";
   const AA = window.AA, NS = "http://www.w3.org/2000/svg";
-  const SEL = ".diagram svg:not(.aa-i):not(.gauge)";
+  const SEL = ".diagram svg:not(.aa-i):not(.gauge):not(.o2co2)";
   const num = v => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
 
   const xform = el => { for (let n = el; n && n.nodeName !== "svg"; n = n.parentNode) if (n.getAttribute && n.getAttribute("transform")) return n; return null; };

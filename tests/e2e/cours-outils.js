@@ -282,5 +282,21 @@ module.exports = E => {
         ok(await p.evaluate(() => AA.S.profile.voices.fr === "Google français" && AA.a11y.currentVoice().name === "Google français"), "choix de voix mémorisé");
         await ctx.close(); }
     }],
+    ["Schéma animé O₂ / CO₂ : pause, mouvement réduit, rien hors cadre (animation o2co2)", async () => {
+      for (const reducedMotion of ["no-preference", "reduce"]) {
+        const { ctx, p } = await newPage(b, 390, 844);
+        await p.emulateMedia({ reducedMotion });
+        await p.goto(URL); await seed(p);
+        await p.goto(URL + "#/lesson/physio"); await p.waitForSelector(".o2fig svg.o2co2");
+        const paused = () => p.evaluate(() => document.querySelector("svg.o2co2").animationsPaused());
+        await p.evaluate(() => document.querySelector(".o2-scene").scrollIntoView());
+        await p.waitForFunction(want => document.querySelector("svg.o2co2").animationsPaused() === want, reducedMotion === "reduce", { timeout: 4000 });
+        await p.evaluate(() => document.querySelector("[data-o2-toggle]").click());
+        ok(await paused() === (reducedMotion !== "reduce"), `schéma O₂/CO₂ (${reducedMotion}) : le bouton inverse lecture et pause`);
+        const out = await p.evaluate(() => { const s = document.querySelector("svg.o2co2"), r = s.getBoundingClientRect(); return [...s.querySelectorAll("text:not(.o2-gas text)")].filter(t => { const q = t.getBoundingClientRect(); return q.left < r.left - 1 || q.right > r.right + 1; }).map(t => t.textContent); });
+        ok(!out.length, "schéma O₂/CO₂ : aucun libellé hors du dessin " + out.join(", "));
+        await ctx.close();
+      }
+    }],
   ];
 };

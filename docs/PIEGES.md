@@ -32,6 +32,7 @@ Regroupe ce qui a déjà fait échouer la CI ou casser l'appli. La carte fichier
 - **Largeur des cours** : ne JAMAIS poser de `max-width` (ch ou px) sur un bloc de cours (texte, table, callout, schéma, exemple, mise en situation) : les blocs s'arrêtent avant le bord droit alors que les titres vont au bout. La colonne du cours est celle de la grille ; la règle unique est dans `appli-ordinateur-cursus.css` (« Largeur des cours »), contrôlée par `tests/largeur-cours.test.js` (zone `cours`).
 - **Tuiles** (`.tile`) : le « ? » (`.tile-help`) est en `position:absolute` ; une règle `.helpbtn{position:relative}` plus tardive l'avait écrasé (règle spécifique `.tile .tile-help` dans `revisions-examens-briefing.css`). Vérifier à 320 px et en EN.
 - **Boss en paysage** (844×390) : pas de padding paysage supplémentaire.
+- **Animations SVG SMIL** (`<animate>`) : le CSS « réduire les animations » et `.aa-off` ne les arrêtent pas ; il faut `svg.pauseAnimations()` en JS (voir `circulation-animee.js`).
 - **Décors animés** : en pause hors écran (`offscreen.js`), sinon fluidité Safari.
 
 ## Tests

@@ -26,7 +26,7 @@ let fails = 0;
         const r = await p.evaluate(() => {
           AA.schemas.run(); const out = [], body = parseFloat(getComputedStyle(document.querySelector(".lesson-body") || document.body).fontSize);
           let count = 0;
-          document.querySelectorAll("#view .diagram svg:not(.aa-i)").forEach(svg => {
+          document.querySelectorAll("#view .diagram svg:not(.aa-i):not(.o2co2)").forEach(svg => {
             const vb = svg.viewBox && svg.viewBox.baseVal; if (!vb || !vb.width || svg.getBoundingClientRect().width < 80) return; count++;
             const lab = ((svg.querySelector("text") || {}).textContent || "?").trim().slice(0, 24), s = svg.getBoundingClientRect().width / vb.width;
             AA.schemas.audit(svg).forEach(x => out.push(lab + " → " + x));
