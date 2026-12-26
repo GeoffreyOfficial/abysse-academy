@@ -315,4 +315,4 @@ details.sources ul,.src-list{padding-left:1.1em;margin:.3em 0} details.sources l
 .reduce-motion .grow-bar{animation:none}
 /* Sauvegarde : étapes pour continuer sur l'autre appareil */
 .syn-other{margin:var(--sp-3) 0;padding:12px 14px;border-radius:var(--r-md);background:var(--surface-2)}
-.syn-other summary{cursor:pointer;min-height:28px} .syn-other ol{margin:var(--sp-2) 0 var(--sp-3);padding-left:1.3em;display:grid;gap:6px}
+.syn-other summary{cursor:pointer;min-height:28px} .syn-other ul{margin:var(--sp-2) 0 0;padding-left:1.2em;display:grid;gap:6px} .syn-other ol{margin:var(--sp-2) 0 var(--sp-3);padding-left:1.3em;display:grid;gap:6px}

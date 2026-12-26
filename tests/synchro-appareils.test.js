@@ -9,7 +9,7 @@
 "use strict";
 const { server, URL, chromium } = require("./e2e/lib.js");
 const ALS = new (require("async_hooks").AsyncLocalStorage)();
-let good = 0, bad = 0;
+let good = 0, bad = 0, jeton = 0;
 const ok = (c, m) => { if (c) good++; else bad++; ALS.getStore().push((c ? "  ✓ " : "  ✗ ") + m); };
 const FILE = "abysse-academy-sauvegarde.json";
 
@@ -28,7 +28,7 @@ class Drive {
     const tk = (r.headers().authorization || "").replace("Bearer ", "");
     if (!this.tokens.has(tk)) return send(401, { error: { code: 401 } });
     if (!this.scopeOk) return send(403, { error: { code: 403, errors: [{ reason: "insufficientPermissions" }] } });
-    if (/about$/.test(url.pathname)) return send(200, { user: { emailAddress: "plongeur@example.com" } });
+    if (/about$/.test(url.pathname)) return send(200, { user: { emailAddress: this.mail || "plongeur@example.com" } });
     const id = (url.pathname.match(/files\/([^/]+)$/) || [])[1], f = id && this.files.find(x => x.id === id);
     if (id && !f) return send(404, {});
     if (m === "GET" && f) return url.searchParams.get("alt") === "media" ? send(200, f.body) : send(200, f);
@@ -42,12 +42,12 @@ class Drive {
 }
 
 /* ---------- Appareils ---------- */
-async function device(b, D, { native, onLine = true, cfg = {}, w = 390 } = {}) {
-  const ctx = await b.newContext({ viewport: { width: w, height: 844 }, locale: "fr-FR", serviceWorkers: "block" }), p = await ctx.newPage();
+async function device(b, D, { native, onLine = true, cfg = {}, w = 390, sauve } = {}) {
+  const ctx = await b.newContext({ storageState: sauve, viewport: { width: w, height: 844 }, locale: "fr-FR", serviceWorkers: "block" }), p = await ctx.newPage();
   p.errs = []; p.on("pageerror", e => p.errs.push(e.message));
   await ctx.route("https://www.googleapis.com/**", r => D.handle(r));
   await ctx.route("https://geoffreyofficial.github.io/**", r => (D.net ? r.fulfill({ status: 200, body: "ok" }) : r.abort("internetdisconnected")));
-  await ctx.exposeFunction("__mint", () => { const t = "tk" + ++D.n; D.tokens.add(t); return t; });
+  await ctx.exposeFunction("__mint", () => { const t = "tk" + ++jeton; D.tokens.add(t); return t; });
   await ctx.addInitScript(({ native, onLine, cfg }) => {
     window.AA_PLAIN = 1; window.AA_NOGUARD = 1; window.__cfg = cfg; window.__calls = [];
     window.__online = onLine; Object.defineProperty(navigator, "onLine", { configurable: true, get: () => window.__online });
@@ -71,7 +71,70 @@ const sync = p => p.evaluate(() => AA.sync.now(true));
 const S = p => p.evaluate(() => ({ xp: AA.S.xp, name: AA.S.profile.name, goal: AA.S.profile.goal, onb: AA.S.profile.onboarded, theme: AA.S.profile.theme, stats: Object.keys(AA.S.stats).length, st: AA.sync.status() }));
 const expire = p => p.evaluate(() => { AA.sync._expire ? AA.sync._expire() : (() => { const o = JSON.parse(localStorage.getItem("abysse-sync")); o.token = ""; o.exp = 0; localStorage.setItem("abysse-sync", JSON.stringify(o)); })(); });
 
+/* Sauvegarde Android (Auto Backup) : copie de tout le stockage de l'appli (localStorage et IndexedDB) ; la remettre = réinstaller. */
+const autoBackup = p => p.context().storageState({ indexedDB: true });
+const joue = (p, k, n = 3) => p.evaluate(([k, n]) => { AA.content.questions.slice(k, k + n).forEach(q => (AA.S.stats[q.id] = { n: 1, ok: 1 })); AA.S.xp += 100; AA.store.save(true); }, [k, n]);
+const remplace = (p, m) => p.evaluate(m => AA.sync.remplace(m), m);
+const copies = p => p.evaluate(() => AA.store.snapshots().then(l => l.map(x => x.kind + ":" + x.xp)));
+
 const TESTS = {
+  "Auto Backup : réinstallation avec une vieille copie": async b => {
+    const D = new Drive(), tel = await device(b, D, { native: true }), pc = await device(b, D, { w: 1280 }); await setup(tel, "Geo", 1000); await sync(tel);
+    const vieille = await autoBackup(tel); ok(JSON.stringify(vieille).includes("abysse-sync"), "la copie Android contient la progression et le lien Drive");
+    await joue(tel, 100); await tel.evaluate(() => { AA.S.profile.goal = "n3"; AA.S.path.n1 = "skip"; AA.store.save(true); }); await sync(tel); await sync(pc); await joue(pc, 200); await sync(pc); await tel.close2(); D.tokens.clear();
+    const neuf = await device(b, D, { native: true, sauve: vieille }); await neuf.waitForFunction(() => AA.S.xp >= 1200, null, { timeout: 9000 }).catch(() => {});
+    let r = await S(neuf); ok(r.xp === 1200 && r.stats === 18 && r.goal === "n3", "vieille copie remise : complétée toute seule par le Drive au démarrage " + [r.xp, r.stats, r.goal]); ok(D.data().xp === 1200 && Object.keys(D.data().stats).length === 18, "le Drive n'a rien perdu");
+    /* Pire cas : hors ligne au premier lancement, la personne joue sur la vieille copie, qui devient « la plus récente ». */
+    D.net = false; const hl = await device(b, D, { native: true, sauve: vieille }); await joue(hl, 300); D.net = true; await sync(hl); r = await S(hl);
+    const pth = await hl.evaluate(() => AA.S.path.n1);
+    ok(r.xp === 1200 && r.stats === 21 && r.goal === "n3" && pth === "skip", "jouer d'abord hors ligne sur la vieille copie : réponses réunies, réglages récents gardés " + [r.xp, r.stats, r.goal, pth]);
+    await sync(pc); ok((await S(pc)).stats === 21, "le PC reçoit tout"); ok(!hl.errs.length && !neuf.errs.length, "aucune erreur JavaScript"); await neuf.close2(); await hl.close2(); await pc.close2();
+  },
+  "Auto Backup : copie d'avant le lien Drive, Google redemande l'accord": async b => {
+    const D = new Drive(), tel = await device(b, D, { native: true }); await setup(tel, "Geo", 500); const avant = await autoBackup(tel); await sync(tel); await joue(tel, 100); await sync(tel); await tel.close2();
+    const n = await device(b, D, { native: true, sauve: avant }); let r = await S(n); ok(!r.st.linked && r.xp === 500, "copie d'avant le lien : l'appli repart non reliée"); ok(await sync(n) && (await S(n)).xp === 600 && D.save().length === 1, "relier : réuni avec le Drive, un seul fichier"); 
+    const s2 = await autoBackup(n); await n.close2(); D.tokens.clear(); const m = await device(b, D, { native: true, sauve: s2, cfg: { native: "non" } }); await expire(m); await m.reload(); await ready(m); await m.waitForTimeout(700);
+    await m.evaluate(() => { const o = AA.S; o.xp = 650; AA.store.save(true); }); ok((await S(m)).st.stale, "accord Google à redonner après réinstallation : « en pause » est affiché, rien de silencieux"); ok(await sync(m) && D.data().xp === 650, "un appui et tout repart"); await m.close2();
+  },
+  "Auto Backup contre réinitialisation ou remplacement voulu": async b => {
+    const D = new Drive(), tel = await device(b, D, { native: true }), pc = await device(b, D, { w: 1280 }); await setup(tel, "Geo", 9000); await sync(tel); await sync(pc); const vieille = await autoBackup(tel); await tel.close2();
+    await pc.evaluate(() => { AA.S.xp = 50; AA.S.stats = {}; AA.store.save(true); }); ok(await remplace(pc, "envoyer") && D.data().xp === 50, "le PC écrase le Drive avec moins d'XP");
+    const n = await device(b, D, { native: true, sauve: vieille }); await n.waitForFunction(() => AA.S.xp === 50, null, { timeout: 9000 }).catch(() => {}); await sync(n);
+    ok((await S(n)).xp === 50 && D.data().xp === 50, "téléphone réinstallé avec 9000 XP : ne défait pas le choix"); ok((await copies(n)).some(x => x === "force:9000"), "sa progression écartée reste dans Copies de secours");
+    await n.evaluate(async () => { const k = (await AA.store.snapshots()).find(x => x.kind === "force").key; await AA.store.restoreSnapshot(k, true); }); await sync(n); await sync(pc); ok(D.data().xp === 9000 && (await S(pc)).xp === 9000, "copie de secours restaurée : vaut aussi pour le Drive et le PC"); await n.close2(); await pc.close2();
+  },
+  "écraser le Drive": async b => {
+    const D = new Drive(), tel = await device(b, D, { native: true }), pc = await device(b, D, { w: 1280 }); await setup(tel, "Geo", 5000); await sync(tel); await sync(pc); await joue(pc, 100); await sync(pc);
+    await tel.evaluate(() => { AA.S.xp = 300; AA.S.stats = {}; AA.store.save(true); }); ok(await remplace(tel, "envoyer") && D.data().xp === 300 && Object.keys(D.data().stats).length === 0, "le Drive prend exactement l'appareil");
+    ok((await copies(tel)).includes("drive:5100") && JSON.parse(D.files.find(f => /avant-ecrasement/.test(f.name)).body).xp === 5100, "l'ancienne copie du Drive est gardée (appareil et Drive)");
+    await joue(pc, 200); await sync(pc); await sync(tel); ok((await S(pc)).xp === 300 && D.data().xp === 300 && (await copies(pc)).some(x => /^force:/.test(x)), "le PC, plus avancé, suit et garde sa copie de secours");
+    await joue(pc, 210); await sync(pc); await sync(tel); ok((await S(tel)).xp === 400 && (await S(tel)).stats === 3, "ensuite la synchro normale reprend");
+    D.save()[0].body = "{abîmé"; ok(await sync(tel) === false, "Drive illisible : synchro normale refusée"); ok(await remplace(tel, "envoyer") && D.data().xp === 400 && D.save().length === 1 && D.files.some(f => f.trashed && f.body === "{abîmé"), "« Envoyer » répare un Drive illisible (l'ancien va à la corbeille)");
+    D.data(); const f = D.save()[0], o = D.data(); o.resetAt = Date.now() + 864e5; f.body = JSON.stringify(o); await tel.evaluate(() => { AA.S.xp = 10; AA.store.save(true); }); await remplace(tel, "envoyer"); await sync(tel); ok(D.data().xp === 10, "horloge en avance d'un jour ailleurs : le choix tient quand même");
+    D.net = false; await tel.evaluate(() => { AA.S.xp = 20; AA.store.save(true); }); ok(await remplace(tel, "envoyer") === false && D.data().xp === 10, "sans réseau : rien n'est remplacé, l'échec est dit"); D.net = true; await tel.close2(); await pc.close2();
+  },
+  "remplacer l'appareil par le Drive": async b => {
+    const D = new Drive(), tel = await device(b, D, { native: true }), pc = await device(b, D, { w: 1280 }); await setup(tel, "Geo", 800); ok(await remplace(tel, "recevoir") === false && (await S(tel)).xp === 800 && (await tel.evaluate(() => AA.sync.errKind())) === "vide", "Drive vide : rien n'est effacé"); await sync(tel); await sync(pc);
+    await joue(pc, 100); await pc.evaluate(() => { AA.S.xp = 7000; AA.store.save(true); }); ok(await remplace(pc, "recevoir"), "remplacement fait"); const r = await S(pc);
+    ok(r.xp === 800 && r.stats === 12 && D.data().xp === 800, "le PC prend exactement le Drive, même moins avancé"); ok((await copies(pc)).includes("force:7000"), "ce qui était ici est dans Copies de secours");
+    await pc.reload(); await ready(pc); await pc.waitForTimeout(900); await sync(pc); ok((await S(pc)).xp === 800 && D.data().xp === 800, "après relance et synchro, l'ancien état ne revient pas"); await tel.close2(); await pc.close2();
+  },
+  "changement de compte Google et appareil partagé": async b => {
+    const A = new Drive(), p = await device(b, A, { w: 1280 }); await setup(p, "Geo", 2000); await sync(p); const deGeo = await autoBackup(p);
+    const B = new Drive(); B.mail = "autre@example.com"; const q = await device(b, B, { native: true }); await setup(q, "Sam", 300); await sync(q);
+    /* Même appareil, branché cette fois sur le compte de Sam. */
+    const x = await device(b, B, { w: 1280, sauve: deGeo }); await expire(x); await x.reload(); await ready(x);
+    ok(await sync(x) === false && (await S(x)).st.choix && B.data().xp === 300 && (await S(x)).xp === 2000, "autre compte : on demande, rien n'est mélangé ni écrit " + JSON.stringify([B.data().xp, B.data().profile.name, await S(x)])); ok(await x.waitForSelector("#choix [data-mode]", { timeout: 4000 }).then(() => 1, () => 0), "la fenêtre de choix s'ouvre");
+    ok(!(await x.evaluate(() => AA.sync.canAuto())), "pas de synchro automatique tant que le choix n'est pas fait"); await x.click("#choix [data-mode=recevoir]"); await x.waitForFunction(() => AA.S.xp === 300, null, { timeout: 6000 }).catch(() => {});
+    const r = await S(x); ok(r.name === "Sam" && r.xp === 300 && !r.st.choix && B.data().xp === 300, "« Garder celle du Drive » : l'appareil devient celui de Sam"); ok((await copies(x)).includes("force:2000"), "la progression de Geo reste en copie de secours"); ok(A.data().xp === 2000, "le Drive de Geo n'a pas bougé"); 
+    const y = await device(b, B, { native: true }); await setup(y, "Sam", 100); ok(await sync(y), "même prénom, premier lien : réuni sans question"); 
+    const z = await device(b, B, { native: true }); await setup(z, "Zoe", 900); await z.evaluate(() => { AA.S.resetAt = 5; AA.store.save(true); }); ok(await sync(z) === false && B.data().xp === 300, "premier lien après une réinitialisation, autre prénom : le Drive n'est pas écrasé " + B.data().xp); ok(await remplace(z, "fusion") && B.data().xp === 900 && Object.keys(B.data().stats).length === 12, "« Réunir les deux » réunit"); for (const d of [p, q, x, y, z]) await d.close2();
+  },
+  "écran : remplacer, avec comparaison et confirmation": async b => {
+    const D = new Drive(), p = await device(b, D, { native: true }); await setup(p, "Geo", 700); await sync(p); await p.evaluate(() => { AA.S.xp = 40; AA.store.save(true); AA.router.go("backup"); }); await p.waitForSelector("#ecraser"); await p.click("#ecraser summary"); await p.click("#oenv"); await p.waitForSelector("#remplace");
+    ok(/40/.test(await p.textContent("#remplace")) && /700/.test(await p.textContent("#remplace")), "les deux copies sont comparées"); await p.click("#remplace [data-no]"); ok(D.data().xp === 700, "Annuler : rien n'a bougé");
+    await p.click("#oenv"); await p.waitForSelector("#rok"); await p.click("#rok"); await p.waitForFunction(() => !document.querySelector("#remplace")); ok(D.data().xp === 40, "confirmé : Drive remplacé"); ok(!p.errs.length, "aucune erreur JavaScript " + p.errs.join()); await p.close2();
+  },
   "faux « hors ligne » dans l'appli Android": async b => {
     const D = new Drive(), p = await device(b, D, { native: true, onLine: false }); await setup(p, "Geo", 900); await p.waitForTimeout(1200);
     const r = await p.evaluate(() => ({ bar: !!document.getElementById("netbar"), cls: document.documentElement.classList.contains("offline"), pill: !!document.querySelector(".pill.net.off") }));

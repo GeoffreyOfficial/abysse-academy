@@ -78,7 +78,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 2 | `reseau.js` | état du réseau (une seule source pour toute l'appli) |  |  | sweep/overlap (balayage général) |
 | 3 | `journal-erreurs.js` | journal des erreurs JavaScript (signalements) | `AA.errLog` |  | sweep/overlap (balayage général) |
 | 4 | `i18n.js` | traduction de l'interface : AA.t("clé", {var}) renvoie le texte de la langue active, sinon le | `AA.L` `AA.t` | `profile` | i18n-content.test.js, quiz-metrics.js |
-| 5 | `store.js` | sauvegarde : État unique AA.S, sauvé dans localStorage (lecture immédiate) et | `AA.S` | `profile` `savedAt` `pAt` `xp` `resetAt` | sync-fusion.test.js |
+| 5 | `store.js` | sauvegarde : État unique AA.S, sauvé dans localStorage (lecture immédiate) et | `AA.S` | `profile` `resetAt` `savedAt` `pAt` `resetBy` `xp` | sync-fusion.test.js |
 | 6 | `plus-tard.js` | « Plus tard » mémorisé (2.70.x) : Quand on répond « Plus tard » à une carte de l'accueil (sauvegarde Drive, export,… |  | `later` `profile` | sweep/overlap (balayage général) |
 | 7 | `content.js` | registre des contenus : Les fichiers de content/<langue>/ déclarent des mondes, des modules |  |  | i18n-content.test.js, quiz-metrics.js |
 | 8 | `vrai-faux.js` | Vrai ou faux : transformer un QCM en affirmation |  |  | sweep/overlap (balayage général) |
@@ -89,7 +89,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 20 | `univers.js` | disciplines (2.55 : plongée bouteille et apnée) |  | `univers` | sweep/overlap (balayage général) |
 | 22 | `router.js` | navigation : Routes en hash (#/carte/n2) : le bouton retour du téléphone marche, | `AA.ctx` | `profile` | sweep/overlap (balayage général) |
 | 25 | `pwa.js` | version installable (PWA) et fichiers : Service worker : hors ligne, mise à jour proposée par un toast. |  |  | sweep/overlap (balayage général) |
-| 26 | `sync.js` | synchronisation Google Drive (sans serveur) |  | `savedAt` `univers` `xp` `profile` `resetAt` | sync-fusion.test.js |
+| 26 | `sync.js` | synchronisation Google Drive (sans serveur) |  | `savedAt` `univers` `resetAt` `xp` `profile` | sync-fusion.test.js |
 | 27 | `maj-android.js` | appli Android : signale une version plus récente sur le Play Store |  |  | sweep/overlap (balayage général) |
 
 ## Éléments d'interface (`js/ui/`)
@@ -123,7 +123,7 @@ Le **dernier** fichier de la liste est celui qui est affiché ; les précédents
 | 37 | `aventures.js` | mode aventure (moteur 2.14 « wahou ») : Liste des aventures (#/story), groupées par niveau, et lecture d'une | `#/story` · `AA.story` | `awx` `story` `profile` | secours-intervenir.test.js, stage.test.js, e2e/boss-aventures.js +2 |
 | 38 | `recherche-base.js` | recherche globale et glossaire illustré : AA.search.run(texte) cherche dans les cours, le glossaire, les cartes | `#/search` `#/glossary` | `glossSeen` `searches` `snippet` `build` `run` `mark` | raccourcis-nouveautes.test.js, scenarios.test.js, e2e/boss-aventures.js +1 |
 | 39 | `mistakes.js` | Mes erreurs fréquentes : Analyse toutes les réponses passées (AA.S.stats, AA.S.wrong) pour | `#/mistakes` · `AA.mistakes` | `wrong` `stats` `doubt` `errors` | sweep/overlap (balayage général) |
-| 40 | `backup.js` | sauvegarde, synchronisation et transfert | `#/backup` `#/import` · `AA.backupStatus` `AA.backup` | `profile` `xp` `savedAt` | mode-simple.test.js, scenarios.test.js, e2e/boss-aventures.js +1 |
+| 40 | `backup.js` | sauvegarde, synchronisation et transfert | `#/backup` `#/import` · `AA.backupStatus` `AA.backup` | `profile` `xp` `savedAt` | mode-simple.test.js, scenarios.test.js, synchro-appareils.test.js +2 |
 | 41 | `path.js` | « Mon parcours » : Niveau, expérience, objectif, et pour chaque monde : j'apprends, | `#/parcours` | `profile` `certs` `placeDone` `placed` | mode-simple.test.js, retour-telephone.test.js, e2e/demarrage-parcours.js |
 | 42 | `help.js` | aide, orientation, sources et signalements | `#/reports` `#/sources` `#/valider` · `AA.goTo` `AA.help` `AA.helpBtn` `AA.hudSheet` `AA.REPORT` `AA.report` | `reports` `validOk` `repXp` `introSeen` `profile` `xp` | signalements-file.test.js, signalements-retour.test.js, signalements-suivi.test.js +1 |
 | 43 | `signaler-partout.js` | « Signaler » partout : Les écrans qui posent une question ou attendent une réponse (aventures, boss, gardiens,… | `AA.REPORT_SCREENS` `AA.reportScreen` `AA.afterRender` |  | signalement.test.js |
