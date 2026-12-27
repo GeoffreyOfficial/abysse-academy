@@ -204,7 +204,16 @@
     store.save(true);
   };
   store.exportText = () => JSON.stringify(Object.assign({ app: "abysse-academy", version: AA.VERSION }, AA.S));
-  store.parse = txt => { let o; try { o = typeof txt === "string" ? JSON.parse(txt) : txt; } catch (e) { return null; } return valid(o) ? migrate(o) : null; };
+  /* Sécurité : tout ce qui vient de l'extérieur (fichier, lien, code, Drive) est rendu inoffensif avant d'entrer dans AA.S.
+     Beaucoup d'écrans écrivent ces valeurs dans du HTML : une sauvegarde piégée pouvait exécuter du code. Les signes < > "
+     sont remplacés par leurs sosies ＜ ＞ ” (textes et noms de clés), et la clé « __proto__ » est écartée. */
+  store.propre = v => {
+    if (typeof v === "string") return v.replace(/</g, "＜").replace(/>/g, "＞").replace(/"/g, "”");
+    if (Array.isArray(v)) return v.map(store.propre);
+    if (!v || typeof v !== "object") return v;
+    const o = {}; Object.keys(v).forEach(k => { if (k !== "__proto__") o[store.propre(k)] = store.propre(v[k]); }); return o;
+  };
+  store.parse = txt => { let o; try { o = typeof txt === "string" ? JSON.parse(txt) : txt; } catch (e) { return null; } return valid(o) ? migrate(store.propre(o)) : null; };
   /* mode : "replace" (remplace tout) ou "merge" (garde le meilleur des deux). */
   store.importText = (txt, mode, impose) => {
     const o = store.parse(txt); if (!o) return false;

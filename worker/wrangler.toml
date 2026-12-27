@@ -6,6 +6,8 @@ compatibility_date = "2026-12-01"
 REPO = "geoffreyofficial/abysse-academy"
 # Origines autorisées : PWA GitHub Pages + application Android (Capacitor).
 LIMIT_PER_HOUR = "10"
+# Plafond de signalements par jour, tous confondus (anti-inondation).
+LIMIT_PER_DAY = "150"
 ORIGINS = "https://geoffreyofficial.github.io,https://localhost,capacitor://localhost"
 
 [[kv_namespaces]]

@@ -28,11 +28,15 @@
   var q = new URLSearchParams(location.search), cid = q.get("cid") || "", msg = document.getElementById("msg");
   var SCHEME = "com.geoffreyofficial.abysseacademy://oauth";
   function back(params) {
-    var url = SCHEME + "?" + params; document.getElementById("backa").href = url; document.getElementById("back").hidden = false;
+    var url = SCHEME + "?" + params + (state ? "&state=" + state : ""); document.getElementById("backa").href = url; document.getElementById("back").hidden = false;
     try { location.href = url; } catch (e) {}
   }
   function fail(code) { msg.textContent = "Échec : " + code; back("error=" + encodeURIComponent(code)); }
-  if (!/^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(cid)) { msg.textContent = "Identifiant client manquant ou invalide."; document.getElementById("go").disabled = true; return; }
+  /* Sécurité : seul l'identifiant d'Abysse Academy est accepté (sinon un lien piégé affichait ici la demande d'une autre appli).
+     « state » : numéro tiré par l'appli, renvoyé tel quel pour qu'elle reconnaisse sa propre demande. */
+  var OUR = "846329946315-b0akqn39adk8t9ufn7o99iqmu11les54.apps.googleusercontent.com", state = q.get("state") || "";
+  if (!/^[a-z0-9]{0,64}$/.test(state)) state = "";
+  if (cid !== OUR) { msg.textContent = "Identifiant client manquant ou invalide."; document.getElementById("go").disabled = true; return; }
   var s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
   s.onerror = function () { fail("gis"); };
   document.head.appendChild(s);

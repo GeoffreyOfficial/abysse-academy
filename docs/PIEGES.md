@@ -24,6 +24,11 @@ Regroupe ce qui a déjà fait échouer la CI ou casser l'appli. La carte fichier
 - **Réseau** : `AA.reseau.on()` partout, jamais `navigator.onLine` (faux dans la WebView Android sans `ACCESS_NETWORK_STATE`).
 - **Sauvegarde** : changer la forme de `AA.S` = augmenter `SCHEMA` et ajouter une migration (`js/core/store.js`) ; la fusion Drive/téléphone ne doit jamais perdre la progression la plus avancée (`tests/sync-fusion.test.js`).
 
+## Sécurité
+- **Tout ce qui vient de l'extérieur** (fichier, lien `#/import`, code de duel, Drive) passe par `AA.store.parse` / `AA.store.propre`, et l'adresse par `router.parse`. Un nouvel import doit faire pareil ; `u.esc` reste obligatoire sur les textes saisis.
+- **CSP** (`build.py`) : pas de `onclick="…"` dans le HTML ni de script ajouté dans la page ; un nouveau site de scripts doit être ajouté à la règle. Retirée de l'appli Android par `prepare-www.js`.
+- **Dépôt public** : tout signalement (et le prénom saisi) est lisible par tous.
+
 ## CSS fragile
 - **Débordements à 280 px et texte ×1,4** : cause n°1 des échecs CI. Mots longs : `overflow-wrap:anywhere`. Teste aussi en anglais (plus long) : `sweep.test.js rapide`.
 - **Contrastes** : chaque texte 4,5:1 sur les fonds de **tous** les thèmes (`css/tokens.css`, exceptions dans `contrastes.css`). `contrast.test.js` échoue sinon.

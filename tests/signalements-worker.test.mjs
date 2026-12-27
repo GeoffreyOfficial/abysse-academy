@@ -52,4 +52,9 @@ globalThis.fetch = real; delete env.TURNSTILE_SECRET; env.LIMIT_PER_HOUR = "6"; 
 globalThis.fetch = async (url, o) => new Response(JSON.stringify({ state: "closed", labels: [{ name: "fondé" }, { name: "corrigé:2.66.0" }] }), { status: 200 });
 r = await W.fetch(new Request("https://w/status?refs=n2-12~wrong,n2-12~idea,inconnu,bad%20ref", { headers: { Origin: "https://a.io" } }), env); const sj = await r.json();
 ok(r.status === 200 && sj["n2-12~wrong"] && sj["n2-12~wrong"].s === "closed" && sj["n2-12~wrong"].f === "2.66.0" && sj["n2-12~wrong"].q === 1 && sj["n2-12~idea"] && !sj.inconnu && !sj["bad ref"], "GET /status : fermée, fondée, corrigée en 2.66.0 ; inconnues ignorées");
+/* Sécurité : contenu piégé et plafond du jour */
+globalThis.fetch = real; kv.clear(); calls.length = 0; env.LIMIT_PER_HOUR = "50";
+await post([R("s1", { ref: "sec1", qid: "sec1", note: '<img src=https://espion.example/x> ![a](https://espion.example) [clic](https://espion.example)' })]);
+const sb = calls[0][2].body; ok(!sb.includes("<img") && !sb.includes("![") && !sb.includes("](") && !sb.includes("://"), "HTML, images et liens d'un signalement neutralisés");
+env.LIMIT_PER_DAY = "2"; r = await post(many("j", 2), "https://a.io", {}, "8.8.8.8"); ok(r.status === 429, "plafond du jour atteint, même depuis une nouvelle adresse"); delete env.LIMIT_PER_DAY;
 process.exitCode = fails ? 1 : 0; console.log(fails ? "\n" + fails + " échec(s)" : "\nTout est vert.");

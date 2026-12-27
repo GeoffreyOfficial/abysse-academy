@@ -202,5 +202,19 @@ module.exports = E => {
         else ok(true, "lecture du cours : synthèse vocale absente ici (bouton masqué)");
         await ctx.close(); }
     }],
-  ];
+  ["Sécurité : sauvegarde et adresse piégées", async () => {
+    const { ctx, p } = await newPage(b, 390, 844); await p.goto(URL); await ready(p);
+    const n = await p.evaluate(async () => {
+      window.__x = 0; const bad = `"'><img src=x onerror="window.__x++">`, o = JSON.parse(AA.store.exportText());
+      o.profile.onboarded = true; o.pcBest = bad; o.table = [{ k: bad, p: bad, t: bad, p6: 0, p3: 0, g: "A" }];
+      AA.store.importText(JSON.stringify(o), "replace");
+      for (const r of ["train", "tables", "flash/" + encodeURIComponent(bad)]) { AA.router.go(r); await new Promise(f => setTimeout(f, 300)); }
+      return window.__x;
+    });
+    ok(n === 0, "aucun code exécuté depuis une sauvegarde ou une adresse piégée");
+    const csp = await p.evaluate(() => (document.querySelector('meta[http-equiv="Content-Security-Policy"]') || {}).content || "");
+    ok(/script-src 'self'/.test(csp) && !/unsafe-/.test(csp), "règle CSP posée, sans script libre dans la page");
+    await ctx.close();
+  }]
+];
 };

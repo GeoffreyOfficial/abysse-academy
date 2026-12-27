@@ -14,8 +14,10 @@
 
   const R = (AA.router = {});
   R.parse = () => {
-    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
-    const [name, ...args] = h.split("/").filter(Boolean);
+    let h = location.hash.replace(/^#\/?/, "");
+    try { h = decodeURIComponent(h); } catch (e) { /* adresse mal formée : gardée telle quelle */ }
+    /* Sécurité : des écrans recopient l'adresse dans leur HTML (ex. #/flash/…) : aucun signe qui permettrait d'y glisser du code. */
+    const [name, ...args] = h.replace(/[<>"'`]/g, "").split("/").filter(Boolean);
     return { name: name || "home", args };
   };
   /* go("lesson/pression") ; go("quiz", {…}) passe un contexte en mémoire. */

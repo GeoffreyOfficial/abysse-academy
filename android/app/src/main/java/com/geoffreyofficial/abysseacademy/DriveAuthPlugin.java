@@ -33,6 +33,7 @@ public class DriveAuthPlugin extends Plugin {
     private static PluginCall pending, pendingWeb;
     private static Uri lateWeb;
     private static long launchedAt;
+    private static String expected;
 
     @PluginMethod
     public void authorize(PluginCall call) {
@@ -95,6 +96,7 @@ public class DriveAuthPlugin extends Plugin {
         String url = call.getString("url");
         if (url == null || !url.startsWith("https://")) { call.reject("Adresse invalide"); return; }
         pendingWeb = call;
+        expected = Uri.parse(url).getQueryParameter("state");
         try {
             Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -109,6 +111,8 @@ public class DriveAuthPlugin extends Plugin {
         super.handleOnNewIntent(intent);
         Uri d = oauthUri(intent);
         if (d == null) return;
+        /* Lien de retour qui ne porte pas le numéro de NOTRE demande (autre page web ou appli) : ignoré. */
+        if (pendingWeb != null && expected != null && !expected.equals(d.getQueryParameter("state"))) return;
         PluginCall call = pendingWeb; pendingWeb = null;
         if (call == null) { lateWeb = d; return; }
         String err = d.getQueryParameter("error"), tok = d.getQueryParameter("token");
@@ -141,7 +145,7 @@ public class DriveAuthPlugin extends Plugin {
         Uri d = lateWeb; lateWeb = null;
         JSObject o = new JSObject();
         String tok = d == null ? null : d.getQueryParameter("token");
-        if (tok != null && !tok.isEmpty()) { o.put("accessToken", tok); o.put("expiresIn", d.getQueryParameter("exp")); }
+        if (tok != null && !tok.isEmpty()) { o.put("accessToken", tok); o.put("expiresIn", d.getQueryParameter("exp")); o.put("state", d.getQueryParameter("state")); }
         call.resolve(o);
     }
 

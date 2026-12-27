@@ -406,7 +406,7 @@
     const m = String(txt || "").match(/(AAD1|AAC1)\.([A-Za-z0-9_-]{8,4000})\.([0-9a-z]{4})/);
     if (!m) return { ok: false, err: "cl.errNone" };
     if (sum(m[1] + m[2]) !== m[3]) return { ok: false, err: "cl.errSum" };
-    try { const d = JSON.parse(unb64u(m[2])); if (!d || typeof d !== "object") throw 0; return { ok: true, kind: m[1] === "AAD1" ? "duel" : "card", data: d, code: m[0] }; }
+    try { const d = AA.store.propre(JSON.parse(unb64u(m[2]))); if (!d || typeof d !== "object") throw 0; return { ok: true, kind: m[1] === "AAD1" ? "duel" : "card", data: d, code: m[0] }; }
     catch (e) { return { ok: false, err: "cl.errSum" }; }
   };
   const clean = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n || 20);

@@ -5,6 +5,8 @@ on:
   pull_request:
 # Plusieurs envois rapprochés : seul le dernier est testé, les runs devenus inutiles
 # sont annulés (pas d'e-mail « Run failed » pour un commit déjà remplacé).
+permissions:
+  contents: read
 concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: true

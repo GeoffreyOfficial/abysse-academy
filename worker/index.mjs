@@ -11,8 +11,14 @@ const KINDS = ["wrong", "unclear", "hard", "disputed", "typo", "other", "source"
 const ID_OK = /^[\w:./\-]{1,80}$/, REF_OK = /^[\w:./\-]{1,80}(~[a-z]{1,20})?$/;   /* « id~motif » : réf. d'une issue (GET /status) */   /* identifiants d'éléments : lettres, chiffres, : . / - _ seulement */
 const clip = (v, n) => String(v == null ? "" : v).slice(0, n);
 /* Neutralise les @mentions et les blocs de code pour qu'un signalement ne notifie personne. */
-const safe = s => s.replace(/@/g, "@​").replace(/```/g, "'''");
+const safe = s => s.replace(/@/g, "@​").replace(/```/g, "'''")
+  /* Ni HTML (images espionnes), ni image ou lien cliquable vers un site piégé dans une fiche : le texte reste lisible. */
+  .replace(/<(?!\/?(details|summary)>)/g, "&lt;").replace(/!\[/g, "!\\[").replace(/\]\(/g, "]\\(").replace(/:\/\//g, ":​//").replace(/\bwww\./gi, "www​.");
 
+/* IPv6 : un particulier dispose de milliards d'adresses dans le même préfixe /64, on compte le préfixe. */
+const net = ip => ip.includes(":") ? ip.split("::")[0].split(":").slice(0, 4).join(":") : ip;
+/* GET /status : réponse de GitHub gardée 5 min en mémoire, pour qu'on ne puisse pas épuiser le quota du jeton en boucle. */
+const SEEN = new Map();
 const univOf = r => (r.univers === "apnee" ? "apnee" : "bouteille");
 const TYPE_FR = { question: "Question", lesson: "Cours", step: "Aventure" };
 const KIND_FR = { wrong: "C’est faux", unclear: "Pas clair", hard: "Trop compliqué", disputed: "Réponse discutable", typo: "Faute ou coquille", other: "Autre", source: "Source à vérifier", idea: "Idée" };
@@ -44,10 +50,14 @@ async function status(req, env, cors) {
   for (const id of refs) {
     /* « id~motif » → issue de ce motif ; à défaut (anciennes issues regroupées par élément) → issue de l'élément. */
     const known = await env.REPORTS.get("el:" + id) || await env.REPORTS.get("el:" + id.split("~")[0]); if (!known) continue;
-    const g = await fetch("https://api.github.com/repos/" + env.REPO + "/issues/" + JSON.parse(known).n, { headers: { Authorization: "Bearer " + env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "abysse-signalements" } });
+    const n = JSON.parse(known).n, ck = env.REPO + "#" + n, hit = SEEN.get(ck);
+    if (hit && hit.until > Date.now() && hit.env === env.REPORTS) { res[id] = hit.v; continue; }
+    const g = await fetch("https://api.github.com/repos/" + env.REPO + "/issues/" + n, { headers: { Authorization: "Bearer " + env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "abysse-signalements" } });
     if (!g.ok) continue;
     const j = await g.json(), names = (j.labels || []).map(l => l.name), fix = names.find(n => n.startsWith("corrigé:"));
     res[id] = { s: j.state === "closed" ? "closed" : "open", f: fix ? fix.slice(8) : "", q: names.includes("fondé") ? 1 : 0 };
+    if (SEEN.size > 500) SEEN.clear();
+    SEEN.set(ck, { v: res[id], until: Date.now() + 300000, env: env.REPORTS });
   }
   return new Response(JSON.stringify(res), { status: 200, headers: Object.assign({ "Content-Type": "application/json", "Cache-Control": "public, max-age=300" }, cors) });
 }
@@ -76,11 +86,13 @@ export default {
       if (!j.ts || !v || !v.success) return out(403, "captcha");
     }
     /* Limite de débit : LIMIT_PER_HOUR signalements par heure, par adresse ET par appareil (identifiant « dev » tiré au hasard par l'appli). */
-    const bucket = Math.floor(Date.now() / 3600000), limit = parseInt(env.LIMIT_PER_HOUR || "10", 10), keys = ["rl:" + ip + ":" + bucket];
+    const bucket = Math.floor(Date.now() / 3600000), limit = parseInt(env.LIMIT_PER_HOUR || "10", 10), keys = ["rl:" + net(ip) + ":" + bucket];
     if (j.dev && DEV_OK.test(String(j.dev))) keys.push("rd:" + j.dev + ":" + bucket);
+    /* Plafond global par jour : même en changeant d'adresse et d'appareil, on ne peut pas inonder le dépôt. */
+    keys.push("rg:" + Math.floor(Date.now() / 86400000));
     const used = [];
-    for (const k of keys) { const u = parseInt(await env.REPORTS.get(k) || "0", 10); if (u + list.length > limit) return out(429, "rate"); used.push(u); }
-    for (let i = 0; i < keys.length; i++) await env.REPORTS.put(keys[i], String(used[i] + list.length), { expirationTtl: 7200 });
+    for (const k of keys) { const u = parseInt(await env.REPORTS.get(k) || "0", 10); if (u + list.length > (k.startsWith("rg:") ? parseInt(env.LIMIT_PER_DAY || "150", 10) : limit)) return out(429, "rate"); used.push(u); }
+    for (let i = 0; i < keys.length; i++) await env.REPORTS.put(keys[i], String(used[i] + list.length), { expirationTtl: keys[i].startsWith("rg:") ? 172800 : 7200 });
     const gh = (path, method, body) => fetch("https://api.github.com/repos/" + env.REPO + path, {
       method, headers: { Authorization: "Bearer " + env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "abysse-signalements", "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
     let res;

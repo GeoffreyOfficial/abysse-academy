@@ -12,6 +12,8 @@ on:
         description: "Langues (fr, en)"
         default: "fr,en"
 
+permissions:
+  contents: read
 jobs:
   visuels:
     runs-on: ubuntu-latest

@@ -88,7 +88,14 @@ links = "\n".join([
 styles = "\n".join(f'<link rel="stylesheet" href="{c}?v={BUILD}">' for c in FILES["css"])
 lang_urls = {k: [f"{f}?v={BUILD}" for f in v] for k, v in LANG_FILES.items()}
 scripts = f'<script>window.AA_LANG_FILES={json.dumps(lang_urls)};</script>\n' + "\n".join(f'<script src="{j}?v={BUILD}"></script>' for j in FILES["js"])
-write("index.html", HEAD.format(links=links, styles=styles, scripts=scripts))
+page = HEAD.format(links=links, styles=styles, scripts=scripts)
+# Sécurité (site web) : seuls les scripts de l'appli, Google (Drive) et Cloudflare (anti-robot) peuvent s'exécuter. Un script
+# glissé dans la page (sauvegarde ou lien piégé) est refusé par le navigateur. Les deux scripts écrits dans la page sont
+# autorisés par leur empreinte. prepare-www.js retire cette ligne pour l'appli Android (Capacitor injecte son propre script).
+hashes = " ".join("'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'" for s in re.findall(r"<script>(.*?)</script>", page, re.S))
+csp = f"script-src 'self' {hashes} https://accounts.google.com/gsi/client https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'"
+page = page.replace('<meta charset="utf-8">\n', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{csp}">\n<meta name="referrer" content="strict-origin-when-cross-origin">\n', 1)
+write("index.html", page)
 
 # 2. sw.js
 assets = ["./", "index.html", "manifest.webmanifest"] + [f"{f}?v={BUILD}" for f in FILES["css"] + FILES["js"] + [x for v in LANG_FILES.values() for x in v]]

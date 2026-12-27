@@ -14,4 +14,7 @@ fs.mkdirSync(out, { recursive: true });
 for (const item of ["index.html", "manifest.webmanifest", "assets", "css", "js", "content", "locales"]) {
   fs.cpSync(path.join(root, item), path.join(out, item), { recursive: true });
 }
+/* La règle de sécurité du site (CSP) bloquerait le script que Capacitor injecte dans la page : retirée ici. */
+const idx = path.join(out, "index.html");
+fs.writeFileSync(idx, fs.readFileSync(idx, "utf8").replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n/, ""));
 console.log("www/ prêt :", fs.readdirSync(out).join(", "));

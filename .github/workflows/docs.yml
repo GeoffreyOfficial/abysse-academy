@@ -4,6 +4,8 @@ name: Documentation
 on:
   push:
     branches: [main]
+permissions:
+  contents: read
 concurrency:
   group: docs-${{ github.ref }}
   cancel-in-progress: false
