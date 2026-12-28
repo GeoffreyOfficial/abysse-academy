@@ -219,6 +219,7 @@ Dire « thème X » au Chef technique donne cette section à jour. Les chemins s
 
 Les plus récents en tête. Format : voir « Fin de travail d'un fil enfant ».
 
+- 2026-12-28 · 2.78.0 · Android/Play · `js/core/ns.js`, `js/views/raccourcis-nouveautes.js`, `store/whatsnew/` · numérote les questions « Trouve l'erreur » réécrites (d3d31ac) ; push de `AA.VERSION` = build Android + brouillon alpha.
 - 2026-12-28 · version : à numéroter · quiz · `content/fr/audit-*.js`, EN, `pourquoi-faux-*.js` · 13 questions « Trouve l'erreur » réécrites : une consigne claire et une seule réponse juste. Ne plus écrire « trouve l'erreur » quand les propositions sont elles-mêmes des erreurs ; ids, nombre de choix et index de la bonne réponse inchangés.
 - 2026-12-27 · 2.77.0 · Android/Play · `js/core/ns.js`, `js/views/raccourcis-nouveautes.js`, `store/whatsnew/` · numérote le durcissement sécurité (3746dbf, dont `DriveAuthPlugin.java`) et le schéma animé O₂/CO₂ ; push de `AA.VERSION` = build Android + brouillon alpha.
 - 2026-12-27 · version : à numéroter · sécurité · store.js (`propre`), router.js, build.py (CSP), worker/index.mjs, drive-android.html + DriveAuthPlugin.java (`state`), workflows · les données importées et les adresses ne peuvent plus exécuter de code ; signalements sans HTML ni liens, plafond de 150 par jour ; voir PIEGES « Sécurité » ; tests `e2e.test.js piégées`, `signalements-worker`.
