@@ -1,0 +1,30 @@
+/* Cours « L’ordinateur de plongée » (content/fr/ordinateur-visuels.js) : écran numéroté, cas, menus. Écran sombre dans tous les thèmes. */
+.od-watch{max-width:320px;margin:0 auto}
+.od-watch .dc-scr{display:grid;gap:4px;padding:12px}
+.od-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #1D3A2B}
+.od-row:last-child{border-bottom:0}
+.od-row>div{flex:1;min-width:0}
+.od-row small{display:block;font-size:.68rem;color:#7FCF98}
+.od-row b{font:700 1.7rem/1.1 var(--font-mono);color:#D8FFE2}
+.od-row b i{font-size:.8rem;font-style:normal;margin-left:3px;color:#7FCF98}
+.od-row b.od-txt{font-size:1rem;overflow-wrap:anywhere}
+.od-side{font-size:.75rem;color:#7FCF98}
+.od-n{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--primary);color:var(--primary-ink);font:700 13px/1 var(--font-body);font-style:normal}
+.od-key{list-style:none;margin:var(--sp-4) 0 0;padding:0;display:grid;gap:8px;text-align:left}
+.od .od-key li{display:flex;gap:10px;align-items:flex-start;margin:0}
+.od-key li span{min-width:0;overflow-wrap:anywhere}
+.od-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:var(--sp-4);text-align:left}
+.od-case{display:flex;flex-direction:column;gap:6px;min-width:0}
+.od-case .dc-scr{margin-bottom:8px;border-width:5px;border-radius:20px;padding:10px 12px}
+.od-case .dc-main b{font-size:1.6rem}
+.od-case .dc-main b.dc-deco{font-size:1.05rem!important}
+.od-menu{min-width:0;border:1px solid var(--line);border-radius:var(--r-md,14px);padding:var(--sp-3)}
+.od .od-menu>b{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.od .od-menu>b svg{width:20px;height:20px;min-width:0;max-width:20px;margin:0;flex:none;color:var(--primary)}
+.od .od-menu ul{margin:8px 0 0;padding-left:18px}
+.od .od-menu li{margin:2px 0;overflow-wrap:anywhere}
+/* Pas de surlignage « mot clé » dans les dessins ; texte de l’écran clair même en thème clair. */
+.od.od b{background:none!important;padding:0}
+.od.od .dc-scr b{color:#D8FFE2!important}
+.od.od .dc-scr b.dc-al{color:#FF8A8A!important}
+.od.od .dc-scr b.dc-deco{color:#FFD27A!important}
